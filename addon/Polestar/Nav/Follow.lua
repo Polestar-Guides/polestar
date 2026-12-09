@@ -157,12 +157,13 @@
 --     FLOOR_STEP above or below, further along than across (along - across over
 --     DBL_ACROSS: the path went away and came back). Indoors (no `hill`) a
 --     marked point keeps the strict floor rule, every other point 45°.
---   Follow.Catch(xs, ys, zs, left, n, S, px, py, upto, within, stop, z) -> caught
+--   Follow.Catch(xs, ys, zs, left, n, S, px, py, upto, within, stop, z, minMove) -> caught
 --     after Reset, for a path searched from a place `upto` yards from the
 --     player: the projection starts at the player's place on it, the nearest
 --     point within `upto` + WINDOW yards along and `within` yards of them,
 --     never past `stop`; with `z` (their floor, when known) only a place
---     within CATCH_DZ yards of it. False (left as Reset left it) when none.
+--     within CATCH_DZ yards of it. The minimum displacement defaults to
+--     REACH. False (left as Reset left it) when none.
 --   Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, reach) -> ax, ay | nil
 --     the point to aim at; nil once the player is within REACH of the last
 --     point (from there: straight at the goal). Indoors (no `hill`) with S.dbl
@@ -282,8 +283,8 @@ function Follow.Mark(xs, ys, zs, left, n, S)
 	S.marked = true
 end
 
-function Follow.Catch(xs, ys, zs, left, n, S, px, py, upto, within, stop, z)
-	if n < 2 or not upto or upto <= REACH then return false end
+function Follow.Catch(xs, ys, zs, left, n, S, px, py, upto, within, stop, z, minMove)
+	if n < 2 or not upto or upto <= (minMove or REACH) then return false end
 	local start, limitAlong = left[1], upto + WINDOW
 	local last = n - 1
 	if stop and stop - 1 < last then last = stop - 1 end

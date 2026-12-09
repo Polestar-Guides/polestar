@@ -927,6 +927,7 @@ local function sample()
 	if W then
 		local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, tC, tX, tY, (leg and leg.handmade) or W.FollowsGoto(target), nil, nil, checkedOnly)
 		-- The walk still to come: the straight bearing meanwhile, but for a checked detour (Walk.checkedOnly).
+		if unmapped == "rejoining" then return "routing" end
 		if unmapped == "routing" then
 			if checkedOnly then return "routing" end
 			return "routing", dist, angle, dn, dw

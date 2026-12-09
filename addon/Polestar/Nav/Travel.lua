@@ -4665,6 +4665,7 @@ function Travel.Aim(pc, px, py)
 					local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, gc, gx, gy, leg.handmade, gz, P and leg.stop, checked)
 					-- The walk still to come: straight to the leg's end meanwhile, but for a checked detour (a corpse on
 					-- enemy ground, a priced crossing), whose straight way is the one it goes round.
+					if unmapped == "rejoining" then return "routing" end
 					if unmapped == "routing" then
 						if checked then return "routing" end
 						return "routing", gc, gx, gy

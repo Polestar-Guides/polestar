@@ -421,7 +421,7 @@ end
 -- One grid search loop; splitting moves its retained arrays to upvalues on the hot path
 -- limit: with goal, give up once the cheapest open node's cost plus its heuristic passes it (the goal costs more);
 -- without, stop the Dijkstra once the cheapest open node costs more (every node settled costs at most limit).
-local function search(st, k, swim, mult, source, tree, goal, targets, left, back, limit)
+local function search(st, k, swim, mult, source, tree, goal, targets, left, back, limit, localBudget)
 	-- Search only enters populated grids, through snapped endpoints or decoded entrances. A paused search keeps its
 	-- cluster's strings even if another job evicts the cluster.
 	local c = grid(st, k)
@@ -442,6 +442,27 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 	local open = 2 * tree.gen * SPAN -- pm at or above it: open in this search; at or above settled: settled
 	local settled = open + SPAN
 	tree.k = k
+	-- Only dry, adjacent native moves are eligible for a local connector.
+	-- Octile distance times the least terrain factor is a lower bound to
+	-- every candidate. Off-mesh arcs and player trails can be cheaper.
+	local localGoals, localBound
+	if localBudget then
+		localGoals = {}
+		for node in pairs(targets) do
+			local cell = cellOf(st, k, node)
+			localGoals[#localGoals+1] = {floor(cell / C), cell % C}
+		end
+		localBound = function(cell)
+			local x, y = floor(cell / C), cell % C
+			local best = huge
+			for _, point in ipairs(localGoals) do
+				local dx, dy = abs(x - point[1]), abs(y - point[2])
+				local bound = (math.max(dx,dy) + (SQRT2-1)*math.min(dx,dy)) * hs
+				if bound < best then best = bound end
+			end
+			return best
+		end
+	end
 	local gx, gy = 0, 0
 	if goal then
 		local cell = goal < N and goal or floorCell(c, goal)
@@ -480,9 +501,10 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 	local function relax(v, length)
 		local i = v + 1
 		local kb = byte(kind, i)
+		if localGoals and VAL[kb] ~= 1 then return end
 		local gv
 		local cell = v
-		if v >= N and (dz or goal or gate) then
+		if v >= N and (dz or goal or gate or localGoals) then
 			local a, b = byte(fl, 2 * (v - N) + 1, 2 * (v - N) + 2)
 			cell = a * 256 + b
 		end
@@ -507,7 +529,7 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 			if weighted then
 				page[j + 2 * PAGE + 1] = yu + length * cs
 			end
-			local h = 0
+			local h = localGoals and localBound(cell) or 0
 			if goal then
 				local ax, ay = floor(cell / C) - gx, cell % C - gy
 				if ax < 0 then
@@ -529,6 +551,9 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 		local page = tree[(u - j) / PAGE + 1]
 		local mk = page[j + 1]
 		if mk < settled then
+			if localBudget then
+				if not localBudget:take() or page[j+PAGE+1]+localBound(cellOf(st,k,u)) > limit then return false end
+			end
 			page[j + 1] = mk + SPAN
 			tick()
 			if u == goal then
@@ -642,7 +667,7 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 						end
 					end
 				else
-					if e == arcTag then
+					if e == arcTag and not localGoals then
 						local t1, t2, t3, y1, y2 = byte(xs, a + 2, a + 6)
 						relax((t1 * 256 + t2) * 256 + t3, (y1 * 256 + y2) / unit)
 					end
@@ -650,7 +675,7 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 				end
 			end
 			-- The player's own steps where the grid has no way (Path.SetTrail): both ways, at their length.
-			local t = trail and trail[u]
+			local t = not localGoals and trail and trail[u]
 			if t then
 				for e = 1, #t, 2 do
 					relax(t[e], t[e + 1])
@@ -3849,6 +3874,223 @@ local function runManyReach(map, from, targets, waterWalking, reverse, job, prof
 	return costs, reason, yards
 end
 
+-- A short forward search on one resident tile. Trial chords and discarded tree
+-- expansions share the allowance. Declining a jump, lift or missing floor here
+-- lets the ordinary search handle it with the original endpoints and options.
+local function rejoin(job, r)
+	local st, a, b = State(job.map), job.from, job.to
+	local policy = r.policy
+	if not a.z or not b.z or not st or not st.classed or not st.zoned
+		or policy.profile ~= (job.report or job.profile) or policy.style ~= job.style
+		or policy.walkLevel ~= job.walkLevel or policy.waterWalking ~= job.waterWalking
+		or (policy.homeHub or false) ~= (job.profile == nil)
+		or select(2, dangerOf(policy.danger)) ~= select(2, dangerOf(job.danger))
+		or Safe.setup(job) then return end
+	local k, cell = locate(st, a.x, a.y)
+	local cluster = k and st.cl[k]
+	if not cluster then return end
+	local source, gap = surface(st, k, cell, -1, a.z, cluster)
+	if not source or gap > 1 or VAL[byte(cluster.kind, source+1)] ~= 1 then return end
+	local budget = { used = 0, frame = job.frames, at = Grid.clock(), limit = Path.rejoinBudget or 1700 }
+	function budget:take()
+		if self.used >= self.limit then return false end
+		self.used = self.used + 1
+		job.rejoinWork = self.used
+		local now = Grid.clock()
+		-- The grid search can yield at its own checkpoint between two
+		-- take() calls. Only charge work done since this resume.
+		if self.frame ~= job.frames then self.frame, self.at = job.frames, now end
+		if now-self.at >= .65 or Grid.remaining(now) < .16 then
+			yield("next-frame")
+			self.frame, self.at = job.frames, Grid.clock()
+		end
+		return true
+	end
+	local function distance(p, q) return sqrt((p.x-q.x)^2 + (p.y-q.y)^2) end
+	local mult = weights(st,job.profile,job.style,job.danger)
+	local function price(state,tile,node)
+		local class = CLS[byte(state.cl[tile].kind,node+1)]
+		local zone = mult.danger and zoneAt(state,tile,cellOf(state,tile,node))
+		return mult[class] * (zone and mult.danger[zone] or 1)
+	end
+	local function clear(p, q, physical, cells)
+		if not budget:take() or not p.z or not q.z or distance(p, q) > 128 then return end
+		if job.check(p.x, p.y, q.x, q.y) then return end
+		local ok, cost = Path.Sight(job.map, p.x, p.y, p.z, q.x, q.y, q.z, policy.profile, true, physical and price or nil, cells, physical)
+		return ok and (cost or 0)
+	end
+
+	-- A ray between two grid cells is not necessarily the line between the
+	-- player's world coordinates. Compile each leg in the direction of travel.
+	-- Keep the straight line if both tests pass, otherwise follow the centres
+	-- visited by the native sight test. No jump or unobserved floor transition
+	-- can be substituted for an edge that failed.
+	local function compile(p, q)
+		local cells = {}
+		if not clear(p, q, false, cells) then return end
+		local direct = clear(p, q, true)
+		if direct then return {q}, direct, distance(p,q) end
+		cells[#cells+1] = q
+		local line, cost, length, prev = {}, 0, 0, p
+		local function append(t, value)
+			local d = distance(prev,t)
+			if d > .00001 then line[#line+1] = t end
+			cost, length, prev = cost+value, length+d, t
+		end
+		local i = 1
+		while i <= #cells do
+			local cell = cells[i]
+			local value = clear(prev,cell,true)
+			if value then
+				append(cell,value)
+				i = i+1
+			else
+				-- One cell may have two different surfaces at the same Z.
+				-- A player sample could snap to the other node mid-ray.
+				-- Try the two flanks and price only edges the engine accepts.
+				local after = cells[i+1]
+				if not after then return end
+				local flank, best
+				for _, offset in ipairs({{-1,0},{1,0},{0,-1},{0,1}}) do
+					local at, trial, total = prev, {}, 0
+					for _, anchor in ipairs({prev, cell, after}) do
+						local x, y = anchor.x+st.cs*offset[1], anchor.y+st.cs*offset[2]
+						local tile, lc = locate(st,x,y)
+						local c = tile and st.cl[tile]
+						local v = c and surface(st,tile,lc,-1,anchor.z,c)
+						local m = v and {map=job.map, x=x, y=y, z=zOf(c,v)}
+						local step = m and clear(at,m,true)
+						if not step then break end
+						trial[#trial+1], total, at = {m,step}, total+step, m
+					end
+					local last = #trial==3 and clear(at,after,true)
+					if last and (not best or total+last < best) then
+						trial[#trial+1] = {after,last}
+						flank, best = trial, total+last
+					end
+				end
+				if not flank then return end
+				for _, edge in ipairs(flank) do append(edge[1],edge[2]) end
+				i = i+2
+			end
+		end
+		-- The raster detour may double back at the edge of a cell. Remove
+		-- redundant turns only when the replacement passes both directed tests.
+		local simple, simpleCost, simpleLength, anchor = {}, 0, 0, p
+		i = 1
+		while i <= #line do
+			local to, value = i, nil
+			for j=math.min(i+5,#line),i,-1 do
+				local candidate = line[j]
+				if clear(anchor,candidate) then value=clear(anchor,candidate,true) end
+				if value then to=j; break end
+			end
+			if not value then return end
+			local t=line[to]
+			simple[#simple+1], simpleCost = t, simpleCost+value
+			simpleLength, anchor, i = simpleLength+distance(anchor,t), t, to+1
+		end
+		if simpleCost <= cost then return simple,simpleCost,simpleLength end
+		return line, cost, length
+	end
+
+	local suffix, choices = {}, {}
+	for i = r.last, r.first, -1 do
+		local p = { x=r.x[i], y=r.y[i], z=r.z[i], map=job.map }
+		if not p.z then break end
+		if i == r.last and (p.x ~= b.x or p.y ~= b.y or p.z ~= b.z) then return end
+		local q = suffix[i+1]
+		if q then
+			local line, cost, length = compile(p,q)
+			if not line then break end
+			p.line, p.remaining, p.left = line, q.remaining+cost, q.left+length
+			p.following = #line + q.following
+		else
+			p.remaining, p.left, p.following = 0, 0, 0
+		end
+		suffix[i] = p
+		p.offset = distance(a,p)
+		if p.offset <= 80 then choices[#choices+1] = i end
+	end
+	table.sort(choices, function(i,j)
+		if suffix[i].offset == suffix[j].offset then return i > j end
+		return suffix[i].offset < suffix[j].offset
+	end)
+	local best, bestCost, bestLength, bestIndex, winningTrialWork
+	local trialWork = 0
+	local function consider(prefix, length, cost, i, work)
+		if #prefix + suffix[i].following > 64 then return end
+		job.rejoinVerified = (job.rejoinVerified or 0) + 1
+		local score = cost + suffix[i].remaining
+		if not bestCost or score < bestCost then
+			best,bestCost,bestLength,bestIndex = prefix,score,length+suffix[i].left,i
+			winningTrialWork = work
+		end
+	end
+	job.rejoinCandidates = math.min(4,#choices)
+	local targets, nodes, n = {}, {}, 0
+	for j=1, job.rejoinCandidates do
+		local i, p = choices[j], suffix[choices[j]]
+		local before = budget.used
+		local direct = clear(a,p,true)
+		if direct and clear(a,p) then consider({a,p}, p.offset, direct, i, budget.used-before) end
+		trialWork = trialWork+budget.used-before
+		local tile, lc = locate(st,p.x,p.y)
+		if tile == k then
+			local node, dz = surface(st,k,lc,-1,p.z,cluster)
+			if node and dz <= 1 then
+				nodes[i] = node
+				if not targets[node] then targets[node], n = true, n+1 end
+			end
+		end
+	end
+	if not best and n > 0 then
+		local tree = trees.R
+		local limit = budget.limit
+		budget.limit = math.floor(limit * .8)
+		search(st,k,job.waterWalking and 1 or st.swim,mult,source,tree,nil,targets,n,false,140,budget)
+		budget.limit = limit
+		for j=1,job.rejoinCandidates do
+			local i = choices[j]
+			local node = nodes[i]
+			if node and reached(tree,node) then
+				local before = budget.used
+				local back = trace(tree,node,{})
+				local prefix, prev, length, cost, valid = {a}, a, 0, 0, true
+				for m=#back,0,-1 do
+					local p = suffix[i]
+					if m > 0 then
+						local v = back[m]
+						local x,y = Safe.xy(st,k,cellOf(st,k,v))
+						p = {map=job.map,x=x,y=y,z=zOf(cluster,v)}
+					end
+					local line, value, yards = compile(prev,p)
+					if not line then valid=false; break end
+					for _, t in ipairs(line) do
+						if distance(prefix[#prefix],t)>0 then prefix[#prefix+1]=t end
+					end
+					cost, length, prev = cost+value, length+yards, p
+				end
+				if valid then consider(prefix,length,cost,i,budget.used-before) end
+				trialWork = trialWork+budget.used-before
+			end
+		end
+	end
+	job.rejoinDiscardedTrials = trialWork-(winningTrialWork or 0)
+	if not best then return end
+	best.joinEnd = #best
+	for i=bestIndex,r.last-1 do
+		for _,p in ipairs(suffix[i].line) do best[#best+1] = p end
+	end
+	for index, p in ipairs(best) do
+		best[index] = {map=job.map, x=p.x, y=p.y, z=p.z}
+	end
+	job.walkChecked, job.yards, job.endFloor, job.rejoined = true, bestLength, b.z, true
+	best.rejoined = true
+	recordHubs(job, st.D.hubs, best, policy.profile)
+	return best, bestCost
+end
+
 local function start(job)
 	if job.prefetch then
 		Grid.prefetch(job.st, job.k)
@@ -3868,6 +4110,13 @@ local function start(job)
 	end
 	Expansions(0)
 	if job.walkLevel ~= nil then
+		if job.rejoin then
+			local points, price = rejoin(job, job.rejoin)
+			job.rejoin, job.rejoinExpansions = nil, Expansions()
+			if points then return points, price end
+			Expansions(0)
+			if job.rejoinWork then yield("next-frame") end
+		end
 		if job.targets then return Safe.many(job) end
 		-- A sketch across clusters (FindCoarse) is a drawn shape over the entrance graph (points.coarse), never a walk
 		-- the arrow follows or a leg is priced on: it is drawn at once, as before strict jobs, and the checked walk

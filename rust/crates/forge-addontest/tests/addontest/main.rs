@@ -382,6 +382,8 @@ mod nav_pins;
 mod nav_pins_look;
 #[path = "nav-prompts.rs"]
 mod nav_prompts;
+#[path = "nav-rejoin.rs"]
+mod nav_rejoin;
 #[path = "nav-reported.rs"]
 mod nav_reported;
 #[path = "nav-route-lines.rs"]

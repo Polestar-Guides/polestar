@@ -368,6 +368,8 @@ local function slices()
 			end
 			-- A pause drops the queued answer; a batch's costs are already on the job, and this keeps why.
 			job.reason = type(cost) == "string" and cost or nil
+			-- Let the arrow draw its recovered bearing before pricing background legs.
+			if (job.notify and job.owner.rejoined) or (job.rejoined and finish-clock() < .5) then finish = 0 end
 			inHand = nil
 			if not job.cancelled then
 				notify(job, job.callback, points, cost)
@@ -387,7 +389,7 @@ local function slices()
 				end
 			end
 		else
-			if points == "load" then
+			if points == "load" or points == "next-frame" then
 				finish = 0
 			end
 			if job.notify then
