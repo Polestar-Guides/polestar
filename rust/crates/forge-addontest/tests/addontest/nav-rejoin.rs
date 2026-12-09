@@ -62,3 +62,8 @@ fn an_intermediate_travel_stop_cannot_aim_across_blocked_ground() {
 fn an_open_walk_keeps_a_visible_forward_aim_on_the_first_frame_without_a_new_search() {
 	scene("open");
 }
+
+#[test]
+fn a_player_without_client_height_can_still_rejoin_on_a_single_dry_floor() {
+	scene("inferred");
+}

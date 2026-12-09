@@ -1660,7 +1660,8 @@ local function ask(P, pc, px, py, flat, terminal, rejoinPolicy)
 		-- the player walks on, every frame it waits is yards it lands behind them.
 		if type(handle) == "table" then
 			handle.urgent = true
-			if rejoinPolicy and count <= 64 and sz and not flat and not Walk.checkedOnly then
+			if rejoinPolicy and count <= 64 and sz and not flat and not Walk.checkedOnly
+				and (not tracked or (P.SingleDryFloor and P.SingleDryFloor(pc,px,py,sz))) then
 				handle.rejoin = { policy = rejoinPolicy, first = math.max(2, idx), last = count,
 					x = ptsX, y = ptsY, z = ptsZ }
 			end
@@ -2021,8 +2022,10 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	end
 	local tz = (type(goalZ) == "number" and goalZ) or targetZ(goalC, goalX, goalY) or false
 	local staleRejoin = ptsX.rejoined and count > 0 and Walk.StaleRejoin(pc,px,py,goalX,goalY)
+	local goalShifted = gx ~= goalX or gy ~= goalY
+	if goalShifted then Walk.rejoinPolicy = nil end
 	if gc ~= goalC or gx == nil or tz ~= gzFor or Walk.checkedOnly ~= checkedOnly
-		or staleRejoin or ((checkedOnly or Walk.rejoinPolicy or (job and job.rejoin)) and (gx ~= goalX or gy ~= goalY))
+		or staleRejoin or ((checkedOnly or ptsX.rejoined or Walk.pendingRejoin or (job and job.rejoin)) and goalShifted)
 		or (goalX - gx) * (goalX - gx) + (goalY - gy) * (goalY - gy) > GOAL_MOVED * GOAL_MOVED then
 		local had = count > 0 or shape ~= nil
 		Walk.rejoinPolicy, ptsX.joinNext, ptsX.rejoined = nil, nil, nil
@@ -2100,9 +2103,11 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	-- can walk to straight (Follow.lua `reach`).
 	local outdoors = not (IsIndoors and IsIndoors())
 	local join = outdoors and JOIN or nil
-	local look, reach
+	local look, reach, trackedFloor
 	if P.Sight then
-		sightC, sightZ, reach = pc, startZ(pc, px, py), city.Walls
+		sightC, reach = pc, city.Walls
+		sightZ, trackedFloor = startZ(pc, px, py)
+		if ptsX.joinNext and trackedFloor and not (P.SingleDryFloor and P.SingleDryFloor(pc,px,py,sightZ)) then sightZ = nil end
 		if outdoors and sightZ ~= nil then look = sight end
 	end
 	-- A path just in was searched from where the player stood when it was asked, seconds ago: walking on, they
@@ -2200,6 +2205,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	local moved = not ax0 or (px - ax0) * (px - ax0) + (py - ay0) * (py - ay0) > FAIL_MOVED * FAIL_MOVED
 	if moved and fstate.off > STRAY and token == nil and not wanted and GetTime() - askedAt >= every
 		and (not fstate.sighted or (Walk.rejoinPolicy and sightZ and P.Sight
+			and (not trackedFloor or (P.SingleDryFloor and P.SingleDryFloor(pc,px,py,sightZ)))
 			and P.Sight(pc, px, py, sightZ, ax, ay, nil, ns.Compat.GetPlayerFaction(), true) == false)) then
 		away.n = lastLeft >= left[1] and away.n + 1 or 0
 		ask(P, pc, px, py, nil, nil, Walk.rejoinPolicy)

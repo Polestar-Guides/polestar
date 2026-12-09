@@ -1962,6 +1962,22 @@ end
 function Path.WalkSegment(map,x,y,z,tx,ty,tz,profile)
 	return Path.Sight(map,x,y,z,tx,ty,tz,profile,true,nil,nil,true)
 end
+
+-- A height inferred by the arrow cannot identify the player among stacked
+-- floors. Only an unambiguous resident cell can confirm that starting point.
+function Path.SingleDryFloor(map,x,y,z)
+	local st = states[map]
+	if not st or not z then return false end
+	local k, cell = locate(st,x,y)
+	local c = k and st.cl[k]
+	if not c then return false end
+	local first, count = floorsOf(c,cell)
+	local base = byte(c.kind,cell+1) >= KINDS
+	if count + (base and 1 or 0) ~= 1 then return false end
+	local node = base and cell or first
+	return VAL[byte(c.kind,node+1)] == 1 and abs(zOf(c,node)-z) <= 1
+end
+
 function Path.CellCenter(map,x,y)
 	local st = states[map]
 	if st then

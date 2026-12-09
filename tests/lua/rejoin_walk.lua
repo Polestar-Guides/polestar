@@ -21,7 +21,9 @@ function M.setup(case)
 	end
 	nav.Compat.GetPlayerUnitPosition=function()
 		local p=nav.player
-		return p.wx,p.wy,p.z,p.c
+		local height = p.z
+		if case=="inferred" then height=nil end
+		return p.wx,p.wy,height,p.c
 	end
 	local starts={oneway=upper,open={-9465.5,74,56.8}}
 	place(starts[case] or inn)
@@ -71,7 +73,7 @@ function M.run(case)
 	local function at(p,t)
 		return p and math.abs(p.x-t[1])<.001 and math.abs(p.y-t[2])<.001 and math.abs(p.z-t[3])<.001
 	end
-	local goals={oneway=drop,retarget=mine,budget=mine,open=mine}
+	local goals={oneway=drop,retarget=mine,budget=mine,open=mine,inferred=mine}
 	local goal=goals[case] or elwynn
 	target(goal)
 	untilFrame(lastAnswered)
@@ -133,6 +135,12 @@ function M.run(case)
 		return
 	end
 	assert(job.rejoined and line.joinEnd>1,"expected a local turn onto the remaining walk")
+	if case=="inferred" then
+		local floors={}
+		assert(E.SurfacesAt(0,stray[1],stray[2],floors)==1 and floors[1]==stray[3])
+		assert(job.walkChecked and #jobs==2)
+		return
+	end
 	if case=="moving" then
 		local state,_,_,dx,dy,measured=N.Sample()
 		local p,q=line[5],line[6]
