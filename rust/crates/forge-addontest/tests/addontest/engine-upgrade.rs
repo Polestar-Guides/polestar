@@ -976,3 +976,180 @@ fn a_saved_feeder_step_from_a_step_the_guide_before_changed_is_read_from_its_rel
 	assert_eq!(out["tabs"], json!(["test/a", "test/b"]), "{out}");
 }
 const LEGACY_WOLVES: &str = r#"["test/a"] = { [h("goto:1429,kill:500,turnin:500")] = "goto:1429,kill:500,turnin:500" }"#;
+
+// #4875. Every `train` goal reads "train:" in its step's key (its skill, skill line and rank are no
+// id), so by keys alone a save's "Artisan Mining" paired with an update's "Learn Mining" (0.4.3.1 ->
+// 0.4.4's Mining). What tells the training stops apart is stored beside the keys
+// (CharState().stepTrains, Own.stepTrains), and a step matches only where these agree: missing on
+// either side agrees, so a save from before they were stored matches as it did.
+const TRAIN_GOALS: &str = r#"
+local M = 1429
+local function tr(rank, cap) return { t = "train", skill = "Mining", skillLine = 186, rank = rank, rankMax = cap } end
+local function go(x) return { t = "goto", map = M, x = x, y = 50 } end
+"#;
+
+// The guide as an update wrote it: "Learn Mining" comes first, the walks stay. The guide as the save
+// knew it is the save's own (train_saved): a walk, "Train Artisan Mining", a walk. By keys alone the
+// longest common subsequence ties (the rank step and a walk, or the two walks) and takes the first.
+const TRAIN_AFTER: &str = r#"
+Polestar.RegisterGuide({ id = "test/train", pack = "test", title = "Mining", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Learn Mining", goals = { tr(1, 75) } },
+	{ title = "Mine copper", goals = { go(60) } },
+	{ title = "Mine iron", goals = { go(70) } },
+} })
+"#;
+
+const TRAIN_SAME: &str = r#"
+Polestar.RegisterGuide({ id = "test/train", pack = "test", title = "Mining", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Learn Mining", goals = { tr(1, 75) } },
+	{ title = "Mine copper", goals = { go(60) } },
+	{ title = "Train Journeyman Mining", goals = { tr(2, 150) } },
+	{ title = "Mine tin", goals = { go(65) } },
+	{ title = "Train Artisan Mining", goals = { tr(3, 225) } },
+	{ title = "Mine iron", goals = { go(70) } },
+} })
+"#;
+
+// djb2 as Own.hash, for a save's step keys and its shape.
+const KEYS_OF: &str = r#"local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+local function keysOf(parts) local keys = {} for i, p in ipairs(parts) do keys[i] = h(p) end return keys end"#;
+
+// The player skipped the old step 2 (Artisan Mining), ticked its goal, was looking at it, and ticked
+// the iron walk's. `trains`: CharState().stepTrains, or nothing (a save from before they were stored).
+fn train_saved(trains: &str) -> String {
+	format!(
+		r#"{KEYS_OF}
+PolestarCharDB = {{ schema = 1, tabs = {{ "test/train" }}, activeTab = 1, shapes = {{ ["test/train"] = "3-1" }},
+	stepKeys = {{ ["test/train"] = keysOf({{ "goto:1429", "train:", "goto:1429" }}) }}, {trains}
+	skipped = {{ ["test/train"] = {{ [2] = true }} }}, manual = {{ ["test/train"] = {{ ["2:1"] = "tick", ["3:1"] = true }} }},
+	pins = {{ ["test/train"] = {{ step = 2, done = true }} }} }}"#
+	)
+}
+
+// The same guide, as the save knows it: its shape and keys are the guide's own.
+fn train_saved_same() -> String {
+	format!(
+		r#"{KEYS_OF}
+PolestarCharDB = {{ schema = 1, tabs = {{ "test/train" }}, activeTab = 1,
+	shapes = {{ ["test/train"] = "6-" .. h("train:|goto:1429|train:|goto:1429|train:|goto:1429") }},
+	stepKeys = {{ ["test/train"] = keysOf({{ "train:", "goto:1429", "train:", "goto:1429", "train:", "goto:1429" }}) }},
+	skipped = {{ ["test/train"] = {{ [5] = true }} }}, manual = {{ ["test/train"] = {{ ["3:1"] = true, ["5:1"] = "tick" }} }},
+	pins = {{ ["test/train"] = {{ step = 5, done = true }} }} }}"#
+	)
+}
+
+const TRAIN_SCRIPT: &str = r#"
+E = Polestar.Engine
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local db = PolestarCharDB
+emit({ skipped = db.skipped["test/train"] or false, manual = db.manual["test/train"] or false,
+	pin = db.pins and db.pins["test/train"] and db.pins["test/train"].step or false,
+	trains = db.stepTrains and db.stepTrains["test/train"] or false, added = db.added and db.added["test/train"] or false })
+"#;
+
+fn train_run(saved: Option<String>, guide: &str) -> Value {
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: saved.map(|s| ("Polestar".to_string(), s)).into_iter().collect(),
+		login: false,
+		script: format!("{TEST_PACK}\n{TEST_SOURCE}\n{TRAIN_GOALS}\n{guide}\n{TRAIN_SCRIPT}"),
+	})
+	.remove(0)
+}
+
+// A rank step, a walk, a class trainer's stop with a level gate, one without, a `train` goal with an NPC
+// of its own (a key of its own).
+const TRAIN_MIXED: &str = r#"
+Polestar.RegisterGuide({ id = "test/train", pack = "test", title = "Mixed", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Learn Mining", goals = { tr(1, 75) } },
+	{ title = "Walk", goals = { go(60) } },
+	{ title = "Spells", goals = { { t = "level", level = 10 }, { t = "train", class = true } } },
+	{ title = "More spells", goals = { { t = "train", class = true } } },
+	{ title = "At a trainer", goals = { { t = "train", npc = 911, npcName = "Trainer" } } },
+} })
+"#;
+
+#[test]
+fn an_unchanged_guide_s_save_loads_without_remapping_and_stores_its_train_details_4875() {
+	// The save is from before the details were stored.
+	let out = train_run(Some(train_saved_same()), TRAIN_SAME);
+	// Nothing was mapped: Artisan Mining's skip, tick and view stay its own, at step 5, and nothing reads as added.
+	assert_eq!(out["skipped"], json!({ "5": true }), "{out}");
+	assert_eq!(out["manual"], json!({ "3:1": true, "5:1": "tick" }), "{out}");
+	assert_eq!(out["pin"], 5, "{out}");
+	assert_eq!(out["added"], json!(false), "{out}");
+	assert_eq!(out["trains"], json!({ "1": "186:75", "3": "186:150", "5": "186:225" }), "stored for the next update: {out}");
+}
+
+#[test]
+fn a_saved_artisan_mining_no_longer_pairs_with_the_update_s_learn_mining_once_the_details_are_stored_4875() {
+	let out = train_run(Some(train_saved(r#"stepTrains = { ["test/train"] = { [2] = "186:225" } },"#)), TRAIN_AFTER);
+	// Artisan Mining is nobody else's in the new guide: its skip and tick go with it, and the view goes to
+	// the next step kept after it.
+	assert_eq!(out["skipped"], json!(false), "{out}");
+	assert_eq!(out["manual"], json!({ "3:1": true }), "{out}");
+	assert_eq!(out["pin"], 3, "{out}");
+	assert_eq!(out["trains"], json!(["186:75"]), "the update's own details are stored: {out}");
+}
+
+#[test]
+fn a_save_from_before_the_details_were_stored_matches_by_its_keys_as_before_4875() {
+	let out = train_run(Some(train_saved("")), TRAIN_AFTER);
+	assert_eq!(out["skipped"], json!([true]), "as it did: Artisan to Learn Mining: {out}");
+	assert_eq!(out["manual"], json!({ "1:1": "tick", "2:1": true }), "{out}");
+	assert_eq!(out["pin"], 1, "{out}");
+	assert_eq!(out["trains"], json!(["186:75"]), "stored now, for the next update: {out}");
+}
+
+#[test]
+fn a_rank_step_s_details_are_its_skill_line_and_rank_a_class_trainer_s_stop_its_level_gate_4875() {
+	// No earlier shape in the save (a tab of the guide, nothing else): the details are stored with the keys.
+	let out = train_run(Some(r#"PolestarCharDB = { schema = 1, tabs = { "test/train" }, activeTab = 1 }"#.to_string()), TRAIN_MIXED);
+	assert_eq!(out["trains"], json!({ "1": "186:75", "3": "class:10" }), "{out}");
+}
+
+// Engine.ReplaceSteps: the player is past all three steps (each skipped). The new list carries Learn
+// Mining and the walk on, not Artisan Mining: that done step stays in front, with its skip.
+#[test]
+fn steps_put_in_place_of_a_guide_s_carry_a_done_rank_step_on_only_where_it_is_the_same_stop_4875() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: Default::default(),
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{TRAIN_GOALS}
+Polestar.RegisterGuide({{ id = "test/train", pack = "test", title = "Mining", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {{
+	{{ title = "Learn Mining", goals = {{ tr(1, 75) }} }},
+	{{ title = "Walk", goals = {{ go(60) }} }},
+	{{ title = "Train Artisan Mining", goals = {{ tr(3, 225) }} }},
+}} }})
+E = Polestar.Engine
+stub.login(); stub.advance(0.25)
+E.OpenTab("test/train", true); stub.advance(11)
+for i = 1, 3 do E.Skip(); stub.advance(1) end
+local r = {{ live = E.GetLiveStep() }}
+r.ok = {{ E.ReplaceSteps("test/train", {{ {{ title = "Learn Mining", goals = {{ tr(1, 75) }} }}, {{ title = "Walk", goals = {{ go(60) }} }} }}) }}
+stub.advance(1)
+local titles = {{}}
+for i, s in ipairs(E.GetGuide().steps) do titles[i] = s.title end
+r.titles, r.liveAfter = titles, E.GetLiveStep()
+local db = PolestarCharDB
+r.skipped, r.trains = db.skipped["test/train"] or false, db.stepTrains and db.stepTrains["test/train"] or false
+emit(r)"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["ok"], json!([true]), "{out}");
+	assert!(out["live"].is_null(), "past all three: {out}");
+	assert_eq!(out["titles"], json!(["Train Artisan Mining", "Learn Mining", "Walk"]), "{out}");
+	assert_eq!(out["skipped"], json!([true, true, true]), "{out}");
+	assert_eq!(out["trains"], json!(["186:225", "186:75"]), "{out}");
+	assert!(out["liveAfter"].is_null(), "{out}");
+}

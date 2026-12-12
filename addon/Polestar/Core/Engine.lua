@@ -6789,7 +6789,7 @@ function Own.savedOrder()
 	local o = Own.reworkedOrder[guide.id]
 	if not o then return {} end
 	local m
-	if o.guide ~= guide then m = Own.matchSteps(Own.stepKeys(o.guide), Own.stepKeys(guide)) end
+	if o.guide ~= guide then m = Own.matchSteps(Own.stepKeys(o.guide), Own.stepKeys(guide), Own.stepTrains(o.guide), Own.stepTrains(guide)) end
 	local out = {}
 	for i = #o.at, 1, -1 do
 		local j = o.at[i]
@@ -10079,17 +10079,54 @@ function Own.stepKeys(g)
 	return keys
 end
 
+-- What tells apart two steps whose key is one: a `train` goal reads "train:"
+-- (its skill, skill line and rank are no id), so every rank step of a
+-- profession guide and every class training stop hash alike. Per step with a
+-- `train` goal, its skill line and rank ("186:225"); a class trainer's stop,
+-- which has neither, its level gate ("class:10") where the step has one. No
+-- other step has an entry, and a save stores them beside the step keys
+-- (CharState().stepTrains[guideId], checkShape; #4875).
+Own.trainsCache = setmetatable({}, { __mode = "k" })
+function Own.stepTrains(g)
+	local t = Own.trainsCache[g]
+	if t then return t end
+	t = {}
+	for s, step in ipairs(g.steps) do
+		local level, d = nil, {}
+		for _, goal in ipairs(step.goals) do
+			if goal.t == "level" then level = goal.level end
+		end
+		for _, goal in ipairs(step.goals) do
+			if goal.t == "train" then
+				if goal.class then
+					if level ~= nil then d[#d + 1] = "class:" .. tostring(level) end
+				elseif goal.skillLine or goal.skill then
+					d[#d + 1] = tostring(goal.skillLine or goal.skill) .. ":" .. tostring(rankCap(goal) or goal.rank or "")
+				end
+			end
+		end
+		if #d > 0 then t[s] = table.concat(d, ",") end
+	end
+	Own.trainsCache[g] = t
+	return t
+end
+
 -- Old step index -> new index for the steps a pack update kept, in order:
--- the longest common subsequence of the two key lists.
-function Own.matchSteps(old, new)
+-- the longest common subsequence of the two key lists. `oldTrains` and
+-- `newTrains` (Own.stepTrains) tell apart the steps whose key is one: two
+-- steps match when their keys are equal and these do not disagree. Missing
+-- on either side agrees, so a save from before they were stored matches as
+-- it did (#4875).
+function Own.matchSteps(old, new, oldTrains, newTrains)
 	local n, m = #old, #new
+	local a, b = oldTrains or NONE, newTrains or NONE
 	local len = {}
 	for i = n + 1, 1, -1 do
 		local row, below = {}, len[i + 1]
 		for j = m + 1, 1, -1 do
 			if i > n or j > m then
 				row[j] = 0
-			elseif old[i] == new[j] then
+			elseif old[i] == new[j] and not (a[i] and b[j] and a[i] ~= b[j]) then
 				row[j] = below[j + 1] + 1
 			else
 				row[j] = math.max(below[j], row[j + 1])
@@ -10099,7 +10136,7 @@ function Own.matchSteps(old, new)
 	end
 	local map, i, j = {}, 1, 1
 	while i <= n and j <= m do
-		if old[i] == new[j] then
+		if old[i] == new[j] and not (a[i] and b[j] and a[i] ~= b[j]) then
 			map[i] = j
 			i, j = i + 1, j + 1
 		elseif len[i + 1][j] >= len[i][j + 1] then
@@ -10145,17 +10182,30 @@ function Own.stepsKept(from, live, g)
 	local old, new = Own.stepKeys(from), Own.stepKeys(g)
 	local n, m = #old, #new
 	local has, keep, map = {}, {}, {}
+	local oldTrains, newTrains = Own.stepTrains(from), Own.stepTrains(g)
 	for j = 1, m do has[new[j]] = true end
 	for k = 1, live - 1 do
-		if not has[old[k]] then
+		-- A training stop's goals the new list has only where it is the same stop (Own.stepTrains).
+		local had = has[old[k]]
+		if oldTrains[k] then
+			had = false
+			for j = 1, m do
+				if new[j] == old[k] and not (newTrains[j] and newTrains[j] ~= oldTrains[k]) then had = true break end
+			end
+		end
+		if not had then
 			keep[#keep + 1] = from.steps[k]
 			map[k] = #keep
 		end
 	end
-	local ra, rb = {}, {}
-	for k = n, 1, -1 do ra[#ra + 1] = old[k] end
-	for j = m, 1, -1 do rb[#rb + 1] = new[j] end
-	for a, b in pairs(Own.matchSteps(ra, rb)) do map[n + 1 - a] = #keep + m + 1 - b end
+	local ra, rb, da, db = {}, {}, {}, {}
+	for k = n, 1, -1 do
+		ra[#ra + 1], da[#ra] = old[k], oldTrains[k]
+	end
+	for j = m, 1, -1 do
+		rb[#rb + 1], db[#rb] = new[j], newTrains[j]
+	end
+	for a, b in pairs(Own.matchSteps(ra, rb, da, db)) do map[n + 1 - a] = #keep + m + 1 - b end
 	return keep, map
 end
 
@@ -10169,9 +10219,11 @@ end
 -- old guide is at hand), so its check-offs, skips and view go to the step
 -- that has the same goal now instead of being dropped; one with nothing in
 -- common is dropped.
-function Own.remap(id, map, old, g, oldParts)
+-- `trains`: the saved steps' train details (CharState().stepTrains[id], beside `old`), which
+-- keep a training stop's own from going to another (#4875).
+function Own.remap(id, map, old, g, oldParts, trains)
 	local s = ns.CharState()
-	local stepTo, goalTo, changedGoals = Own.legacyMaps(id, map, old, g, oldParts)
+	local stepTo, goalTo, changedGoals = Own.legacyMaps(id, map, old, g, oldParts, trains)
 	local function moved(k)
 		if type(k) == "number" then return stepTo(k) end
 		local a, b = tostring(k):match("^(%d+):(%d+)$")
@@ -10541,7 +10593,10 @@ end
 -- nearest step that has it. The old goals: `oldParts` (the old guide's
 -- Own.stepParts) when given, else an earlier release's (Own.legacyGoals).
 -- Without them (no `old`, or a step no release had): dropped as before.
-function Own.legacyMaps(id, map, old, g, oldParts)
+-- `trains`: the saved steps' train details (Own.stepTrains). A training stop is another stop's
+-- place only when these agree, so a step moved whole is the same stop, and a bare `train` goal
+-- goes nowhere else (#4875).
+function Own.legacyMaps(id, map, old, g, oldParts, trains)
 	local function plain(k) return map[k] end
 	if type(old) ~= "table" or not g then
 		return plain, function(a, b)
@@ -10550,6 +10605,9 @@ function Own.legacyMaps(id, map, old, g, oldParts)
 		end
 	end
 	local parts = Own.stepParts(g)
+	local saved = trains or NONE
+	local detail = function(k) return saved[k] end
+	local newTrains = Own.stepTrains(g)
 	local newGoals = {}
 	local function goalsOf(j)
 		local list = newGoals[j]
@@ -10569,24 +10627,18 @@ function Own.legacyMaps(id, map, old, g, oldParts)
 	end
 	-- A planned guide (Own.rebuilt): a step of the guide as registered that the
 	-- plan copied with fewer goals is that copy, its goals the registered step's.
-	local baseAt, baseParts = {}, nil
-	if g.base and g.fromBase then
-		baseParts = Own.stepParts(g.base)
-		for b, key in ipairs(Own.stepKeys(g.base)) do
-			if not baseAt[key] then baseAt[key] = b end
-		end
-	end
+	local baseParts = nil
+	local baseWith = g.base and g.fromBase and Own.stepsWithKey(g.base, nil) or nil
+	if baseWith then baseParts = Own.stepParts(g.base) end
 	-- A step the update moved whole (the same goals elsewhere, past the kept
 	-- order): that step, among those not kept.
-	local keptNew, hereAt = {}, {}
+	local keptNew = {}
 	for _, j in pairs(map) do keptNew[j] = true end
-	for j, key in ipairs(Own.stepKeys(g)) do
-		if not keptNew[j] and not hereAt[key] then hereAt[key] = j end
-	end
+	local hereWith = Own.stepsWithKey(g, keptNew)
 	local function oldGoals(k)
-		local h = hereAt[old[k]]
+		local h = hereWith(old[k], detail(k))
 		if h then return goalsOf(h) end
-		local b = baseAt[old[k]]
+		local b = baseWith and baseWith(old[k], detail(k))
 		if b then
 			local list = {}
 			for x in ((baseParts[b] or "") .. ","):gmatch("([^,]*),") do list[#list + 1] = x end
@@ -10603,11 +10655,12 @@ function Own.legacyMaps(id, map, old, g, oldParts)
 	local function stepTo(k)
 		if map[k] then return map[k] end
 		if best[k] ~= nil then return best[k] or nil end
-		if hereAt[old[k]] then
-			best[k] = hereAt[old[k]]
+		local h = hereWith(old[k], detail(k))
+		if h then
+			best[k] = h
 			return best[k]
 		end
-		local b = baseAt[old[k]]
+		local b = baseWith and baseWith(old[k], detail(k))
 		if b and g.fromBase[b] then
 			best[k] = g.fromBase[b]
 			return best[k]
@@ -10660,7 +10713,8 @@ function Own.legacyMaps(id, map, old, g, oldParts)
 			local inGap = jj >= lo and jj <= hi
 			if inGap or own then
 				for gi, y in ipairs(goalsOf(jj)) do
-					if y == x then
+					-- A bare `train` goal only to the saved step's own training stop.
+					if y == x and (x ~= "train:" or Own.sameTrain(newTrains[jj], detail(a))) then
 						local better = not topJ or (inGap and not topIn)
 							or (inGap == topIn and math.abs(jj - near) < math.abs(topJ - near))
 						if better then topJ, topG, topIn = jj, gi, inGap end
@@ -10677,6 +10731,33 @@ function Own.legacyMaps(id, map, old, g, oldParts)
 		return list and #list or 0
 	end
 	return stepTo, goalTo, changedGoals
+end
+
+-- Whether a saved step and a step of the guide now are the same training stop (Own.matchSteps,
+-- Own.stepsWithKey): the train details stored for them (Own.stepTrains) do not disagree, and none
+-- stored on either side agrees (#4875).
+function Own.sameTrain(a, b)
+	return not (a and b and a ~= b)
+end
+
+-- A lookup for Own.legacyMaps, Own.noteAdded and Own.oldOrder: a saved step's key and its stored
+-- train details -> the first step of guide g with that key that `skip` leaves out (a table of
+-- steps to pass over: those the saved steps kept; none: every step) and that is the same
+-- training stop (Own.sameTrain).
+function Own.stepsWithKey(g, skip)
+	local with = {}
+	for j, key in ipairs(Own.stepKeys(g)) do
+		if not (skip and skip[j]) then
+			with[key] = with[key] or {}
+			with[key][#with[key] + 1] = j
+		end
+	end
+	local trains = Own.stepTrains(g)
+	return function(key, d)
+		for _, j in ipairs(with[key] or NONE) do
+			if Own.sameTrain(trains[j], d) then return j end
+		end
+	end
 end
 
 -- What Own.remap rewrites for guide id, copied (Own.snapRestore puts it back).
@@ -10725,10 +10806,11 @@ local function checkShape(g)
 	if type(s.ownShapes) ~= "table" then s.ownShapes = {} end
 	local h = shapeOf(g)
 	local stored = s.shapes[g.id]
+	local trains = type(s.stepTrains) == "table" and s.stepTrains[g.id] or nil
 	if stored ~= nil and stored ~= h then
 		local old = s.stepKeys[g.id]
 		-- Saved before step keys existed: nothing to match them by, all dropped.
-		local map = type(old) == "table" and (g.reorders and Own.matchKeys or Own.matchSteps)(old, Own.stepKeys(g)) or {}
+		local map = type(old) == "table" and (g.reorders and Own.matchKeys or Own.matchSteps)(old, Own.stepKeys(g), trains, Own.stepTrains(g)) or {}
 		-- An update that changed the guide (Own.updated): its new steps behind
 		-- the player pass for them (Own.passAdded). Once: the save is stamped
 		-- with this version below. Any error in that mapping puts the save
@@ -10747,11 +10829,11 @@ local function checkShape(g)
 			-- from the quest log instead (Own.followReworked, Own.noteMovedBehind),
 			-- by the save's own order of the steps it still has (Own.oldOrder).
 			if Own.reworkedTabs[g.id] then
-				Own.reworkedOrder[g.id] = Own.oldOrder(g, map, old)
+				Own.reworkedOrder[g.id] = Own.oldOrder(g, map, old, trains)
 			else
-				Own.noteAdded(g, map, old)
+				Own.noteAdded(g, map, old, trains)
 			end
-			Own.remap(g.id, map, old, g)
+			Own.remap(g.id, map, old, g, nil, trains)
 		end) then
 			if snap then Own.snapRestore(g.id, snap) end
 			Own.remap(g.id, map, nil, g)
@@ -10782,6 +10864,21 @@ local function checkShape(g)
 		for i, k in ipairs(Own.stepKeys(g)) do copy[i] = k end
 		s.stepKeys[g.id] = copy
 	end
+	-- What tells the guide's training stops apart, their keys being one (Own.stepTrains): beside the
+	-- keys, for a guide with a `train` step only. Stored with the keys of a guide an update changed,
+	-- and once for a save from before they were kept (a guide the update left as it was): the next
+	-- update reads them. A save without them matches as it did (#4875).
+	local own = Own.stepTrains(g)
+	if next(own) then
+		if stored ~= h or type(s.stepTrains) ~= "table" or type(s.stepTrains[g.id]) ~= "table" then
+			local copy = {}
+			for i, d in pairs(own) do copy[i] = d end
+			if type(s.stepTrains) ~= "table" then s.stepTrains = {} end
+			s.stepTrains[g.id] = copy
+		end
+	elseif stored ~= h and type(s.stepTrains) == "table" then
+		s.stepTrains[g.id] = nil -- the guide trains nothing now
+	end
 end
 
 -- The version of guide g's pack, as a save stores it beside the guide's shape
@@ -10809,17 +10906,17 @@ function Own.goalId(goal)
 	return goal.t .. ":" .. tostring(id)
 end
 
-function Own.noteAdded(g, map, old)
+-- `trains`: the saved steps' train details (CharState().stepTrains[id]): a training stop is
+-- another stop's place only when they agree (Own.sameTrain, #4875).
+function Own.noteAdded(g, map, old, trains)
 	local kept = {}
 	for _, j in pairs(map) do kept[j] = true end
 	-- Where the save's guide had each goal, in the new guide's numbers: a kept
 	-- step's new number, a changed step's first place after the kept step
 	-- before it. A goal now before that place moved back: added here too.
 	local parts = Own.stepParts(g)
-	local hereAt = {}
-	for j, key in ipairs(Own.stepKeys(g)) do
-		if not kept[j] and not hereAt[key] then hereAt[key] = j end
-	end
+	local hereWith = Own.stepsWithKey(g, kept)
+	local saved = trains or NONE
 	local had, upTo, prev, changed, unknown, keptHas, inChanged = {}, {}, 0, {}, {}, {}, {}
 	for k = 1, #old do
 		local list, at, last
@@ -10828,8 +10925,8 @@ function Own.noteAdded(g, map, old)
 			last = at
 			for x in ((parts[map[k]] or "") .. ","):gmatch("([^,]*),") do list[#list + 1] = x end
 		else
-			-- A step moved whole is still in the guide under its key.
-			local h = hereAt[old[k]]
+			-- A step moved whole is still in the guide under its key, the same training stop.
+			local h = hereWith(old[k], saved[k])
 			if h then
 				list = {}
 				for x in ((parts[h] or "") .. ","):gmatch("([^,]*),") do list[#list + 1] = x end
@@ -11404,7 +11501,7 @@ function Own.reworked(g)
 	if not stored or stored == shapeOf(g) or type(old) ~= "table" or #old == 0 then return false end
 	if not Own.updated(g) then return false end
 	local kept = 0
-	local map = Own.matchSteps(old, Own.stepKeys(g))
+	local map = Own.matchSteps(old, Own.stepKeys(g), type(s.stepTrains) == "table" and s.stepTrains[g.id] or nil, Own.stepTrains(g))
 	for _ in pairs(map) do kept = kept + 1 end
 	local ok, _, now = pcall(Own.plannedSteps, g, map, old)
 	for k, key in ipairs(old) do
@@ -11417,9 +11514,11 @@ end
 -- (`map`: those kept, old index -> new; then those the update moved whole,
 -- out of the kept order, each step of g once): { guide = g, at = { new
 -- index, ... } } for Own.logPlaced's anchor (anchorStep), noted by
--- checkShape for a tab an update reworked.
-function Own.oldOrder(g, map, old)
+-- checkShape for a tab an update reworked. `trains`: the saved steps' train details, which
+-- keep a training stop to its own (#4875).
+function Own.oldOrder(g, map, old, trains)
 	local keys, keptNew, free = Own.stepKeys(g), {}, {}
+	local own, saved = Own.stepTrains(g), trains or NONE
 	for _, j in pairs(map) do keptNew[j] = true end
 	for j, key in ipairs(keys) do
 		if not keptNew[j] then
@@ -11429,7 +11528,13 @@ function Own.oldOrder(g, map, old)
 	end
 	local at = {}
 	for k, key in ipairs(old) do
-		local j = map[k] or (free[key] and table.remove(free[key], 1))
+		local j = map[k]
+		if not j then
+			local list = free[key]
+			for i, f in ipairs(list or NONE) do
+				if Own.sameTrain(own[f], saved[k]) then j = table.remove(list, i) break end
+			end
+		end
 		if j then at[#at + 1] = j end
 	end
 	return { guide = g, at = at }
@@ -23823,7 +23928,7 @@ function Own.replan(id)
 	local changed = false
 	for _, t in ipairs(tabs) do
 		if t.guide.id == id and g2 ~= t.guide then
-			local map = Own.matchSteps(Own.stepKeys(t.guide), Own.stepKeys(g2))
+			local map = Own.matchSteps(Own.stepKeys(t.guide), Own.stepKeys(g2), Own.stepTrains(t.guide), Own.stepTrains(g2))
 			t.pin = t.pin and map[t.pin] or nil
 			t.guide = g2
 			t.current, t.computed, t.lastSig, t.passedUpTo = nil, nil, nil, 0
@@ -23881,7 +23986,7 @@ function Engine.ReplaceSteps(id, steps)
 		g = g2
 	end
 	if mapped then
-		Own.remap(id, map, Own.stepKeys(from), g, Own.stepParts(from))
+		Own.remap(id, map, Own.stepKeys(from), g, Own.stepParts(from), Own.stepTrains(from))
 		s.shapes[id] = nil
 		checkShape(g) -- stamps the new shape: nothing left to map
 	end
