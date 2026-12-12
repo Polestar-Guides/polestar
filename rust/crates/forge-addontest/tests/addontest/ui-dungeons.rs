@@ -1198,8 +1198,18 @@ fn speed_pages_reuse_pooled_frames_only_cards_in_view_are_painted_open_and_tab_s
 		local t0 = clock()
 		Polestar.Dungeons.Open()
 		local tHome = clock() - t0
+		local journal, reads = Polestar.Dungeons.JournalQuests, 0
+		Polestar.Dungeons.JournalQuests = function(...)
+			reads = reads + 1
+			return journal(...)
+		end
 		DS.SetBand("all")
 		local cards, painted = DS.Shown().cards, DS.Shown().painted
+		assert(reads > 0 and reads < 16, "only check journals near the viewport")
+		local firstReads = reads
+		DS.PaintVisible()
+		assert(reads == firstReads, "do not recheck the same cards on every scroll tick")
+		Polestar.Dungeons.JournalQuests = journal
 		t0 = clock()
 		DS.Open("wailing-caverns")
 		local tOpen = clock() - t0
@@ -2758,4 +2768,51 @@ fn chosen_dungeons_show_a_bar_from_two_on_in_level_order_kept_per_character_and_
 	assert_eq!(out["gid"], "lookup/pickups/wailing-caverns,blackmaw-hold");
 	assert_eq!(out["cleared"], 0);
 	assert_eq!(out["kept"], 0);
+}
+
+#[test]
+fn dungeon_card_marks_only_a_nonempty_completed_personal_journal_6203() {
+	let f = fixture("dungeons.json");
+	let mut codex = f["codex"].clone();
+	codex["quests"]["1486"]["classes"] = json!(256); // Warlock only, not this Druid.
+	let script = r#"
+		local D = Polestar.Dungeons
+		D.Open()
+		DS.SetBand("all")
+		local function badge()
+			for _, c in ipairs(DS.cards) do
+				if c:IsShown() and c.psKey == "wailing-caverns" then
+					return rawget(c, "psComplete") and c.psComplete:IsShown() and c.psComplete.Text:GetText() or false
+				end
+			end
+			error("Missing Wailing Caverns card")
+		end
+		local out = { initial = badge() }
+		done[959], done[6981] = true, true -- 914 ready, Warlock-only 1486 untouched.
+		Polestar.Compat.IsQuestReadyForTurnIn = function(id) return id == 914 end
+		DS.Render()
+		out.ready = badge()
+		log[914], done[914] = nil, true
+		stub.fire("QUEST_TURNED_IN", 914)
+		stub.advance(0.5)
+		out.complete = badge()
+		DS.SetFaction("All")
+		out.catalog = badge()
+		DS.SetFaction("Alliance")
+		out.opposite = badge()
+		DS.SetFaction("Horde")
+		out.back = badge()
+		D.JournalQuests = function() return {} end
+		stub.fire("QUEST_REMOVED", 914)
+		stub.advance(0.5)
+		out.empty = badge()
+		emit(out)"#;
+	let out = run_pack(script, Some(pack_of(&codex, &f["inputs"]))).remove(0);
+	assert_eq!(
+		out,
+		json!({
+			"initial": false, "ready": false, "complete": "All quests completed",
+			"catalog": false, "opposite": false, "back": "All quests completed", "empty": false
+		})
+	);
 }
