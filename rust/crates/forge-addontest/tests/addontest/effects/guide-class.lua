@@ -71,5 +71,38 @@ return {
 			while B:IsShown() and B.psKind == "outlevel" do B.Close:Click(); flush() end
 			return out
 		end,
+		-- Camping a kill step near its waypoint with no progress for 3 min: the smart pivot banner appears, or not (#6087).
+		["ui.smartPivot"] = function()
+			if not Polestar.Guides.Get("test/pivot") then
+				Polestar.RegisterGuide({ id = "test/pivot", pack = "test", title = "Pivot", minLevel = 1, maxLevel = 60,
+					steps = { { goals = { { t = "kill", target = "Kobold Vermin", count = 5, map = 1429, x = 48, y = 42 } } } } })
+			end
+			E.SetGuide("test/pivot")
+			flush()
+			Polestar.QoL.Pivot.Reset()
+			Polestar.QoL.Pivot.Check()
+			stub.advance(185)
+			local out = banner()
+			E.SetGuide("test/elwynn")
+			Polestar.QoL.Pivot.Reset()
+			flush()
+			return out
+		end,
+		["ui.smartPivotMinutes"] = function()
+			if not Polestar.Guides.Get("test/pivot") then
+				Polestar.RegisterGuide({ id = "test/pivot", pack = "test", title = "Pivot", minLevel = 1, maxLevel = 60,
+					steps = { { goals = { { t = "kill", target = "Kobold Vermin", count = 5, map = 1429, x = 48, y = 42 } } } } })
+			end
+			E.SetGuide("test/pivot")
+			flush()
+			Polestar.QoL.Pivot.Reset()
+			Polestar.QoL.Pivot.Check()
+			stub.advance(185)
+			local out = banner()
+			E.SetGuide("test/elwynn")
+			Polestar.QoL.Pivot.Reset()
+			flush()
+			return out
+		end,
 	},
 }

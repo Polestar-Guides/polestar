@@ -197,6 +197,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			if bags then return "bags", bags end
 			local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
 			if wear then return "wear", wear end
+			local pivot = Q and Q.Pivot and Q.Pivot.Banner and Q.Pivot.Banner()
+			if pivot then return "pivot", pivot end
 		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
@@ -781,6 +783,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Wear it"], 0, -4)
 			placeLink(banner.Later, L["Not this one"], w + 10, -4)
 			banner.Close:Show()
+		elseif kind == "pivot" then
+			banner.Icon:SetTexture(Theme.Media("icon-use"))
+			banner.Text:SetText(string.format(L["Spot crowded? No progress in %dm."], n.minutes or 3))
+			local w = placeLink(banner.Jump, L["See alternatives"], 0, -4)
+			placeLink(banner.Later, L["Dismiss"], w + 10, -4)
+			banner.Close:Show()
 		elseif kind == "update" then
 			banner.Icon:SetTexture(Theme.Media("reset"))
 			banner.Text:SetText(UI.UpdateCard.BannerText(n))
@@ -992,6 +1000,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Press()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Take()
+		elseif kind == "pivot" then
+			ns.QoL.Pivot.ShowAlternatives(banner.Jump)
+			return
 		elseif kind == "update" then
 			UI.UpdateCard.Show(true)
 		end
@@ -1059,6 +1070,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Dismiss()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Dismiss()
+		elseif kind == "pivot" then
+			ns.QoL.Pivot.Dismiss()
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
 		elseif kind then
@@ -1213,6 +1226,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if F and ns.IsLoggedIn() then GF.Layout() end
 		end)
 		ns.On("WEAR_OFFER", function()
+			if F and ns.IsLoggedIn() then GF.Layout() end
+		end)
+		ns.On("PIVOT_CHANGED", function()
 			if F and ns.IsLoggedIn() then GF.Layout() end
 		end)
 	end

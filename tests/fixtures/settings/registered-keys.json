@@ -676,6 +676,8 @@
 	"ui.sidebarColor",
 	"ui.skin",
 	"ui.smallSize",
+	"ui.smartPivot",
+	"ui.smartPivotMinutes",
 	"ui.sounds",
 	"ui.starAlpha",
 	"ui.style",
