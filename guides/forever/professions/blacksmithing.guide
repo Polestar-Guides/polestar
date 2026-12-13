@@ -745,12 +745,12 @@ step Craft 17 Mithril Plate Pants until 210
 step Choose your specialisation
   when !knows 9788
   when !knows 9787
-  spec 9788 npc 5164 only Alliance either -- Plate armour, best for tanks
-  spec 9788 npc 11177 only Horde either -- Plate armour, best for tanks
-  spec 9787 npc 11146 only Alliance either -- Weapon recipes, then a master
-  spec 9787 npc 11178 only Horde either -- Weapon recipes, then a master
+  spec 9788 npc 11145 only Alliance either -- Plate armour, best for tanks
+  spec 9788 npc 11176 only Horde either -- Plate armour, best for tanks
+  spec 9787 npc 11145 only Alliance either -- Weapon recipes, then a master
+  spec 9787 npc 11176 only Horde either -- Weapon recipes, then a master
   task "Not now" either
-  note "Final once you finish its quest. Unlearning Blacksmithing resets it."
+  note "Buy the finished gear or have it made. The quest locks your choice."
 
 step Reach level 40
   when spec 9788
@@ -762,7 +762,15 @@ step Accept The Art of the Armorsmith
   when spec 9788
   when !knows 9788
   only Alliance
+  tip Myolor Sunderfury opens this quest.
   accept 5283
+
+step Hand in The Art of the Armorsmith
+  when spec 9788
+  when !knows 9788
+  when complete 5283
+  only Alliance
+  turnin 5283
 
 step Accept The Origins of Smithing
   when spec 9788
@@ -911,7 +919,15 @@ step Accept The Art of the Armorsmith
   when spec 9788
   when !knows 9788
   only Horde
+  tip Krathok Moltenfist opens this quest.
   accept 5301
+
+step Hand in The Art of the Armorsmith
+  when spec 9788
+  when !knows 9788
+  when complete 5301
+  only Horde
+  turnin 5301
 
 step Accept The Old Ways
   when spec 9788
@@ -1257,13 +1273,29 @@ step Accept The Way of the Weaponsmith
   when spec 9787
   when !knows 9787
   only Alliance
+  tip Myolor Sunderfury opens this quest.
   accept 5284
+
+step Hand in The Way of the Weaponsmith
+  when spec 9787
+  when !knows 9787
+  when complete 5284
+  only Alliance
+  turnin 5284
 
 step Accept The Way of the Weaponsmith
   when spec 9787
   when !knows 9787
   only Horde
+  tip Krathok Moltenfist opens this quest.
   accept 5302
+
+step Hand in The Way of the Weaponsmith
+  when spec 9787
+  when !knows 9787
+  when complete 5302
+  only Horde
+  turnin 5302
 
 step Get 32 Coal
   when spec 9787

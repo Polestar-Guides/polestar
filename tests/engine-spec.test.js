@@ -67,3 +67,42 @@ test('"Not now" passes the choice with no pick: no specialisation\'s steps apply
 	assert.equal(snap.steps[1].applies, false);
 	assert.equal(snap.steps[2].applies, false);
 });
+
+const READY_HAND_IN = [
+	...GUIDE.slice(0, 6),
+	'step Accept the specialization quest',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  accept 7',
+	'step Hand in the specialization quest',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  when complete 7',
+	'  turnin 7',
+	'step Prepare the quest items',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  task "Prepare items"',
+	'step Hand in after preparing the items',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  turnin 7',
+	...GUIDE.slice(-2),
+];
+
+test('a ready specialization quest goes straight to hand-in and a partial set goes to preparation', () => {
+	const [ready, learned] = playGuide(READY_HAND_IN, `E.ToggleGoal(1, 1)
+		w.accept(7, { 10 })
+		w.finish(7)
+		snap()
+		w.turnIn(7)
+		w.learnSpell(9788)
+		snap()`);
+	const [partial] = playGuide(READY_HAND_IN, `E.ToggleGoal(1, 1)
+		w.accept(7, { 10 })
+		w.progress(7, 1, 9)
+		snap()`);
+	assert.equal(ready.live, 3);
+	assert.equal(learned.live, 6);
+	assert.equal(partial.live, 4);
+});

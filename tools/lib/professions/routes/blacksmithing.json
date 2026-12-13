@@ -153,12 +153,13 @@
 			"title": "Choose your specialisation",
 			"at": 200,
 			"skip": "Not now",
-			"note": "Final once you finish its quest. Unlearning Blacksmithing resets it.",
+			"note": "Buy the finished gear or have it made. The quest locks your choice.",
 			"options": [
 				{
-					"spell": 9788, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 5164, "Horde": 11177},
+					"spell": 9788, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5283, "only": "Alliance"},
+						{"accept": 5283, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"turnin": 5283, "only": "Alliance", "when": ["complete 5283"]},
 						{"accept": 2758, "only": "Alliance"},
 						{"get": 3857, "count": 30, "ways": ["vendor"], "when": ["skill Mining 165"], "only": "Alliance", "unless": [6040, 6]},
 						{"get": 3859, "count": 30, "only": "Alliance", "unless": [6040, 6]},
@@ -168,7 +169,8 @@
 						{"turnin": 2758, "only": "Alliance"},
 						{"accept": 2759, "only": "Alliance"},
 						{"turnin": 2759, "only": "Alliance"},
-						{"accept": 5301, "only": "Horde"},
+						{"accept": 5301, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"turnin": 5301, "only": "Horde", "when": ["complete 5301"]},
 						{"accept": 2756, "only": "Horde"},
 						{"get": 3857, "count": 120, "ways": ["vendor"], "when": ["skill Mining 165"], "only": "Horde"},
 						{"get": 3859, "count": 120, "only": "Horde"},
@@ -230,10 +232,12 @@
 					]
 				},
 				{
-					"spell": 9787, "gives": "Weapon recipes, then a master", "npc": {"Alliance": 11146, "Horde": 11178},
+					"spell": 9787, "gives": "Weapon recipes, then a master", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5284, "only": "Alliance"},
-						{"accept": 5302, "only": "Horde"},
+						{"accept": 5284, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"turnin": 5284, "only": "Alliance", "when": ["complete 5284"]},
+						{"accept": 5302, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"turnin": 5302, "only": "Horde", "when": ["complete 5302"]},
 						{"get": 3857, "count": 32, "ways": ["vendor"], "when": ["skill Mining 165"]},
 						{"get": 3859, "count": 32},
 						{"get": 2838, "count": 48},

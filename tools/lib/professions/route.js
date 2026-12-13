@@ -304,8 +304,8 @@ function checkSpecs(route, prof, data, errs) {
 				if (kind === 'accept' || kind === 'turnin' || kind === 'complete') {
 					const q = quests[e[kind]];
 					if (!q) errs.push(`${eat}: quest ${e[kind]} is not in quests.json`);
-					// A hand-in takes the items it asks for (the Pledge's signed copy comes from its `use`).
-					else if (kind === 'turnin') {
+					// A hand-in takes its items. When gated on the quest being ready, the player can bring the items from elsewhere.
+					else if (kind === 'turnin' && !(Array.isArray(e.when) && e.when.includes(`complete ${e.turnin}`))) {
 						for (const ob of q.objectives || []) {
 							if (ob.type !== 'item' || o.steps.some((x) => x.use !== undefined && x.quest === e.turnin)) continue;
 							if (least(ob.id) < ob.count) errs.push(`${eat}: ${q.title} asks for ${ob.count} of item ${ob.id}; the steps before get or make ${least(ob.id)}`);

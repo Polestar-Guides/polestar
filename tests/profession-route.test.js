@@ -746,6 +746,25 @@ test('specialisations: each option\'s quests are complete on both sides, behind 
 	}
 });
 
+test('Blacksmithing offers a ready specialization hand-in before asking for crafting materials', () => {
+	const cases = [
+		['Alliance', 9788, 5283], ['Horde', 9788, 5301],
+		['Alliance', 9787, 5284], ['Horde', 9787, 5302],
+	];
+	for (const name of ['blacksmithing', 'mining-blacksmithing']) {
+		const steps = specSteps(read(name));
+		for (const [side, spell, quest] of cases) {
+			const own = steps.filter((s) => (!s.only || s.only === side) && s.when.includes(`spec ${spell}`));
+			const accept = own.findIndex((s) => s.lines.includes(`accept ${quest}`));
+			assert.ok(accept >= 0, `${name}: ${side} accepts ${quest}`);
+			assert.ok(own[accept + 1].lines.includes(`turnin ${quest}`));
+			assert.ok(own[accept + 1].when.includes(`complete ${quest}`));
+			assert.ok(own.slice(accept + 2).some((s) => s.lines.some((l) => l.startsWith('craft '))));
+			assert.ok(own.slice(accept + 2).some((s) => s.lines.includes(`turnin ${quest}`) && !s.when.includes(`complete ${quest}`)));
+		}
+	}
+});
+
 // #5299 (Tom, 0.4.4.1): a player who loaded Alchemy at 225 had 195-225 passed, its Buy Recipe: Nature Protection
 // Potion step with it; the 225-235 section used the recipe with nothing to buy it. A section whose Use of a vendor
 // recipe comes after a Buy in an earlier section (a repeat, or the first Use after a book seller's visit) buys it
