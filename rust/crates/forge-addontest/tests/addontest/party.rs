@@ -602,7 +602,7 @@ Polestar.Widgets.OnOptionsRegistered(function(spec)
 end)
 emit(keys)
 emit({ Polestar.Get("party.share"), Polestar.Get("party.show"), Polestar.Get("party.waitForGroup"), Polestar.Get("party.lootNeeds"), Polestar.Get("party.panel"), Polestar.Get("party.chat"), Polestar.Get("party.chatLoot") })
-emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Polestar.Get("party.chatOnlyNeeded") })"#,
+emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Polestar.Get("party.chatOnlyNeeded"), Polestar.Get("party.autoShare") })"#,
 		LIVE_STUBS,
 		SHOWN_FILES,
 		true,
@@ -615,6 +615,8 @@ emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Pol
 			"Questing/Group/party.show",
 			"Questing/Group/party.waitForGroup",
 			"Questing/Group/party.lootNeeds",
+			// Sharing what you accept: its own switch, off.
+			"Questing/Group/party.autoShare",
 			"Questing/Group/party.panel",
 			// What Polestar says in party chat has its own section; your own lines and the Polestar-only quiet under
 			// the objectives' switch, the loot's after them.
@@ -629,7 +631,7 @@ emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Pol
 		])
 	);
 	assert_eq!(out[1], json!([true, true, true, true, true, true, true]), "the panel opens by itself once a member is heard (#1018)");
-	assert_eq!(out[2], json!([false, false, false]), "own lines, hiding others' and the Polestar-only quiet start off");
+	assert_eq!(out[2], json!([false, false, false, false]), "own lines, hiding others', the Polestar-only quiet and sharing what you accept start off");
 }
 
 // Found by the final review (Codex and a fresh reviewer).
@@ -1334,6 +1336,44 @@ emit(P.ShareFor(goal) == nil)"#
 	assert_eq!(out[5], true, "the game said Dee has done it");
 	assert_eq!(out[6], "Not on this quest: Ben (level 8, needs 10), Dee (already done)");
 	assert_eq!(out[7], true, "a quest the game will not share: no Share");
+}
+
+#[test]
+fn party_auto_share_sends_a_quest_you_accept_when_a_member_lacks_it_and_can_take_it() {
+	let out = group(&format!(
+		"{QDB}{}",
+		r#"
+p.join("Ana"); p.join("Ben")
+w.accept(40, { 8 }); stub.advance(1)
+emit(#p.shared)
+Polestar.Set("party.autoShare", true)
+p.onQuest.Ana = { [41] = true }
+w.accept(41, { 8 }); stub.advance(1)
+emit(p.shared)
+p.onQuest.Ben = { [42] = true }; p.onQuest.Ana[42] = true
+w.accept(42, { 8 }); stub.advance(1)
+p.set("Ben", { level = 8, class = "WARRIOR", race = "Human" }); p.onQuest.Ana[33] = true
+w.accept(33, { 8 }); stub.advance(1)
+p.pushable[43] = false
+w.accept(43, { 8 }); stub.advance(1)
+p.connect("Ben", false); p.onQuest.Ana[44] = true
+w.accept(44, { 8 }); stub.advance(1)
+p.connect("Ben", true)
+p.raid(true)
+w.accept(45, { 8 }); stub.advance(1)
+p.raid(false)
+emit(p.shared)
+Polestar.Set("ui.mode", "lite")
+w.accept(46, { 8 }); stub.advance(1)
+Polestar.Set("ui.mode", nil)
+p.disband()
+w.accept(47, { 8 }); stub.advance(1)
+emit(p.shared)"#
+	));
+	assert_eq!(out[0], 0, "off by default: nothing shared");
+	assert_eq!(out[1], json!([41]), "Ben lacks it");
+	assert_eq!(out[2], json!([41]), "not 42 (both have it), 33 (Ana has it, Ben too low), 43 (the game won't share it), 44 (only Ben lacks it, offline), nor 45 in a raid");
+	assert_eq!(out[3], json!([41]), "nor in Lite mode, nor solo");
 }
 
 #[test]
