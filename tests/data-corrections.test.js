@@ -1461,3 +1461,9 @@ test('Lord Banehollow (7623) explains the Shadowy Potion from Gorzeeki Wildeyes 
 	assert.match(step.fact, /Shadowy Potion/);
 	assert.match(step.fact, /Gorzeeki Wildeyes/);
 });
+
+// #6102: Wandering Forest Walker (7584) in Feralas drops Splintered Log (9590), not Metallic Fragments (9592);
+// including 7584 on 9592 put Metallic Fragments pins at treant spots and labeled them Metallic Fragments.
+test('Wandering Forest Walker (7584) is not a dropper of Metallic Fragments (#6102)', () => {
+	assert.deepEqual(corrections.items[9592].removeDrops.npc, [7584]);
+});

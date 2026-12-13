@@ -1162,5 +1162,19 @@
 			}
 		],
 		"note": "Rune Thread is sold by tailoring and leatherworking suppliers on Forever. The other vendors on its list (Edna Mullby, Helenia Olden and 23 more) never list it in players' recorded merchant windows, and Forever's world data has no such sale. The merged data still had these sales, which sent the Tailoring and Leatherworking guides' shopping steps to them (#4040)."
+	},
+	"9592": {
+		"removeDrops": {
+			"npc": [
+				7584
+			]
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#6102 (Arasal, Horde Paladin 51 in Feralas): Wandering Forest Walker (npc 7584) drops Splintered Log (9590) for Natural Materials (3128), not Metallic Fragments (9592)"
+			}
+		],
+		"note": "Wandering Forest Walker (npc 7584, treant in Feralas) drops Splintered Log (9590) for Natural Materials (3128), not Metallic Fragments (9592). The merged drop data included 7584 on 9592, placing Metallic Fragments spots at the treants near Camp Mojache and labeling Wandering Forest Walkers with Metallic Fragments in the target list instead of Splintered Log (#6102)."
 	}
 }
