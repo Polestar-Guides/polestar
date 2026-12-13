@@ -7022,6 +7022,20 @@
 	},
 	"92745": {
 		"set": {
+			"objectives": [
+				{
+					"type": "kill",
+					"id": 1236,
+					"count": 4,
+					"text": "Kobold Digger"
+				},
+				{
+					"type": "kill",
+					"id": 1426,
+					"count": 6,
+					"text": "Riverpaw Miner"
+				}
+			],
 			"races": 4294967373,
 			"pre": [
 				92742,
@@ -7035,6 +7049,10 @@
 		},
 		"source": [
 			{
+				"kind": "recording",
+				"ref": "data/recorded/quests.json, quest 92745: trusted objective lines 1 and 2 in builds 70790 to 70959; forever-db/data/quest_objective.jsonl supplies the matching NPC IDs"
+			},
+			{
 				"kind": "eg",
 				"ref": "players' caches (EG Link): raceMask 0x55155555b1354c4d (every Alliance race, Human included), builds 1.60.1.70170-70450"
 			},
@@ -7047,7 +7065,7 @@
 				"ref": "players' in-game recordings (20261105T120850Z-ebbdcba586d21118-66ohidx7acie-9cfulxow9a, 20261105T212224Z-41b277df15449810-dxn9pk0e4yll-93hn4vw6jp): Alba Fairmoon refuses 92745 with only one of 92742 and 92744 handed in, and offers it in the window after the other's turn-in"
 			}
 		],
-		"note": "The State of the Mines (Alba Fairmoon's Toxic Soil chain, Westfall) is open to every Alliance race, Humans included: the server's race mask in players' caches is the Alliance mask with Human in every build from 1.60.1.70170 to 70450, and a Human paladin's dialog captures show him doing the chain at Alba and in Stormwind. The merged data had Dwarf, Night Elf, Gnome and Skyborne only (4294967372) from Forever's quest page, whose race lists leave Humans out of a whole group of Forever's new Alliance quests the server opens to them (#144, #389). Checked 2026-10-29. Alba offers it only once both Testing the Wells (92742) and Murloc Gills (92744) are handed in: a level 16 Night Elf druid with 92742 done and 92744 in the log was refused it, and offered it two seconds later, right after handing in 92744; a level 17 Night Elf druid with 92744 done was refused it until 92742 was handed in. The merged data had 92742 only. An offer window that opens within a second of a turn-in still lists the handed-in quest in the log, so it does not show 92745 offered without 92744."
+		"note": "The State of the Mines counts four Kobold Diggers on line 1 and six Riverpaw Miners on line 2. The merged data put Riverpaw Miners first and attributed line 2 to Defias Smugglers. The State of the Mines (Alba Fairmoon's Toxic Soil chain, Westfall) is open to every Alliance race, Humans included: the server's race mask in players' caches is the Alliance mask with Human in every build from 1.60.1.70170 to 70450, and a Human paladin's dialog captures show him doing the chain at Alba and in Stormwind. The merged data had Dwarf, Night Elf, Gnome and Skyborne only (4294967372) from Forever's quest page, whose race lists leave Humans out of a whole group of Forever's new Alliance quests the server opens to them (#144, #389). Checked 2026-10-29. Alba offers it only once both Testing the Wells (92742) and Murloc Gills (92744) are handed in: a level 16 Night Elf druid with 92742 done and 92744 in the log was refused it, and offered it two seconds later, right after handing in 92744; a level 17 Night Elf druid with 92744 done was refused it until 92742 was handed in. The merged data had 92742 only. An offer window that opens within a second of a turn-in still lists the handed-in quest in the log, so it does not show 92745 offered without 92744."
 	},
 	"92747": {
 		"set": {
