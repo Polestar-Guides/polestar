@@ -5371,7 +5371,13 @@ function Own.sectionPassed(s)
 	if not sec then return false end
 	local rank = skillRank(sec)
 	if not rank or rank < sec.to then return false end
-	for g, goal in ipairs(guide.steps[s].goals) do
+	local step = guide.steps[s]
+	-- A specialisation is earned from its quest. Skill alone cannot finish the choice or its work.
+	for _, predicate in ipairs(step.when or NONE) do
+		if predicate.k == "spec" and not predicate.neg then return false end
+	end
+	for g, goal in ipairs(step.goals) do
+		if goal.t == "spec" and goalApplies(goal) then return false end
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
 		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
 		if goal.t == "skill" and not (goal.skillLine and sec.skillLine and goal.skillLine == sec.skillLine or goal.skill == sec.skill) then

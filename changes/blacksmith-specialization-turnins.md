@@ -1,5 +1,6 @@
 ---
 section: players
 ---
-- Blacksmithing guides send you straight to the Armorsmith or Weaponsmith
-  turn-in when you bring the finished gear.
+- Blacksmithing guides offer Armorsmith and Weaponsmith at skill 200, keep
+  the choice visible when you open the guide above that skill, and send you
+  straight to the turn-in if you bring the finished gear.

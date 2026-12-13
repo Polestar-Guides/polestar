@@ -274,6 +274,7 @@ function checkSpecs(route, prof, data, errs) {
 		const list = opts.length ? specList(opts[0].spell) : null;
 		for (const o of opts) {
 			const oat = `${at} spec ${o.spell}`;
+			if (o.at !== undefined && !Number.isFinite(o.at)) errs.push(`${oat}: \`at\` is a skill`);
 			if (!list || !list.some(([s]) => s === o.spell)) errs.push(`${oat}: not one choice with spec ${opts[0].spell} (tools/lib/dsl/when.js SPECS)`);
 			line(`${oat} gives`, o.gives);
 			for (const side of SIDES) {
@@ -946,7 +947,7 @@ function routeGuide(name, data, opts = {}) {
 	};
 	// Bands into groups that share one get: consecutive bands whose gathered material is one and the same, and
 	// parts crafted for a band (`make`) with that band.
-	const groups = (list) => {
+	const groups = (list, splitAtSpecialisations = false) => {
 		const gathered = (b) => Object.keys(b.mats).filter((k) => route.materials[k] && !vendorOnly(k)).join();
 		const out2 = [];
 		let parts = [];
@@ -961,7 +962,8 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const g = out2[out2.length - 1];
 			const a = gathered(b);
-			if (!parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a && (x.only || null) === (b.only || null))) g.push(b);
+			const specialisationDue = splitAtSpecialisations && specQueue.some((x) => x.at === b.from);
+			if (!specialisationDue && !parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a && (x.only || null) === (b.only || null))) g.push(b);
 			else out2.push([...parts, b]);
 			parts = [];
 		}
@@ -1114,7 +1116,7 @@ function routeGuide(name, data, opts = {}) {
 	let prevOnly = null; // the `only` of the last group written
 	const runList = (sec, list) => {
 		curSec = sec;
-		groups(list).forEach((g, i) => {
+		groups(list, !curWay).forEach((g, i) => {
 			if (!curWay) specSteps();
 			const real = g.filter((b) => !b.make);
 			if (real.length) section(real[0].from, real[real.length - 1].to);
@@ -1148,7 +1150,7 @@ function routeGuide(name, data, opts = {}) {
 	const specQueue = [];
 	(route.specs || []).forEach((b, bi) => {
 		specQueue.push({ at: b.at, bi, oi: -1, ei: 0, block: b });
-		b.options.forEach((o, oi) => o.steps.forEach((e, ei) => specQueue.push({ at: e.at !== undefined ? e.at : b.at, bi, oi, ei, block: b, option: o, entry: e })));
+		b.options.forEach((o, oi) => o.steps.forEach((e, ei) => specQueue.push({ at: e.at ?? o.at ?? b.at, bi, oi, ei, block: b, option: o, entry: e })));
 	});
 	specQueue.sort((x, y) => x.at - y.at || x.bi - y.bi || x.oi - y.oi || x.ei - y.ei);
 	const sideOf = (q) => {

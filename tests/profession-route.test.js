@@ -753,6 +753,12 @@ test('Blacksmithing offers a ready specialization hand-in before asking for craf
 	];
 	for (const name of ['blacksmithing', 'mining-blacksmithing']) {
 		const steps = specSteps(read(name));
+		const choice = steps.findIndex((s) => s.title === 'Choose your specialisation');
+		const finishPants = steps.findIndex((s) => s.lines.includes('craft 9931 until 210'));
+		assert.ok(steps[choice - 1].lines.includes('craft 9931 until 200'));
+		for (const spell of [9916, 3496, 3498]) {
+			assert.ok(steps.slice(choice + 1, finishPants).some((s) => s.lines.includes(`craft ${spell} x4`)));
+		}
 		for (const [side, spell, quest] of cases) {
 			const own = steps.filter((s) => (!s.only || s.only === side) && s.when.includes(`spec ${spell}`));
 			const accept = own.findIndex((s) => s.lines.includes(`accept ${quest}`));

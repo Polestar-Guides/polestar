@@ -106,3 +106,12 @@ test('a ready specialization quest goes straight to hand-in and a partial set go
 	assert.equal(learned.live, 6);
 	assert.equal(partial.live, 4);
 });
+
+
+test('passing a skill section keeps its specialization choice and any selected quest work', () => {
+	const [choice, selected] = playGuide(['section Blacksmithing 195-210', ...GUIDE], `snap()
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(choice.live, 1);
+	assert.equal(selected.live, 2);
+});

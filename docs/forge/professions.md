@@ -104,7 +104,7 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   choosing yet (`skip`), and the choice's `note` once (how lasting the pick is); it carries `when !knows` of
   every option, so a character with a specialisation never sees it. A choice with `requires` (the weapon
   masters) comes only for that specialisation. Each option's `steps` come where the skill reaches their `at`
-  (the choice's by default), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
+  (the option's `at` when set, otherwise the choice's), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
   **Get N <item>** (`get`, its `ways` or the route's
   `materials`), **Learn**/**Use <plans>**/**Buy <plans>** and **Craft N <item>** (`make`, `learn` trainer, item
   or quest; `!has` the items, so a player who kept them passes), **Use <item>** for a quest's item (`use`),
