@@ -706,7 +706,7 @@ test('specialisations: one choice step where the route first reaches it, a row p
 				for (const side of SIDES) assert.ok(choice.lines.includes(`spec ${o.spell} npc ${o.npc[side]} only ${side} either -- ${o.gives}`), `${name}: ${o.spell}'s ${side} row`);
 			}
 			assert.ok(choice.lines.includes(`task "${b.skip}" either`), `${name}: the way of not choosing yet`);
-			assert.equal(choice.lines.filter((l) => /^note /.test(l)).length, 1, `${name}: the note once`);
+			assert.deepEqual(choice.lines.filter((l) => l.startsWith('note ')), [b.note, ...(b.examples || [])].filter(Boolean).map((text) => `note ${JSON.stringify(text)}`), `${name}: the note and examples once`);
 			if (b.requires) assert.ok(choice.when.includes(`spec ${b.requires}`), `${name}: "${b.title}" only for ${b.requires}`);
 			// Where the route first reaches the choice's skill: the last craft before it gets there, none before that.
 			const ups = steps.slice(0, i).flatMap((s) => s.lines.map((l) => /^craft \d+ until (\d+)/.exec(l)).filter(Boolean).map((m) => Number(m[1])));
