@@ -683,7 +683,7 @@ emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, detail
 	assert_eq!(text(&o["page"]), "questing");
 	assert_eq!(text(&o["tab"]), "Quests");
 	assert!(truthy(&o["hints"]) && truthy(&o["details"]));
-	assert_eq!(strs(&o["choices"]), ["balanced", "near", "xp"]);
+	assert_eq!(strs(&o["choices"]), ["balanced", "near", "xp", "zone"]);
 	assert_eq!(text(&o["default"]), "balanced");
 	assert_eq!(text(&o["button"]), "Open");
 	assert!(truthy(&o["shown"]), "the main window opens");
