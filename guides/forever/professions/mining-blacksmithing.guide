@@ -1377,12 +1377,18 @@ step Craft 5 Mithril Plate Pants until 200
 step Choose your specialisation
   when !knows 9788
   when !knows 9787
-  spec 9788 npc 11145 only Alliance either -- Plate armour, best for tanks
-  spec 9788 npc 11176 only Horde either -- Plate armour, best for tanks
-  spec 9787 npc 11145 only Alliance either -- Weapon recipes, then a master
-  spec 9787 npc 11176 only Horde either -- Weapon recipes, then a master
+  when level>=40
+  when skill Blacksmithing 200
+  label specialisation-choice
+  spec 9788 npc 11145 only Alliance either -- For plate gear and tanking
+  spec 9788 npc 11176 only Horde either -- For plate gear and tanking
+  spec 9787 npc 11145 only Alliance either -- For melee weapons and mastery
+  spec 9787 npc 11176 only Horde either -- For melee weapons and mastery
   task "Not now" either
-  note "Buy the finished gear or have it made. The quest locks your choice."
+  note "Either path is optional for 300. The quest locks your choice."
+  note "Armorsmith crafts Truesilver Breastplate and Lionheart Helm."
+  note "Weaponsmith crafts Phantom Blade and Truesilver Champion."
+  note "Buy the finished quest gear or craft it for skill-ups."
 
 step Reach level 40
   when spec 9788

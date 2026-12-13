@@ -1,6 +1,6 @@
 ---
 section: players
 ---
-- Blacksmithing guides offer Armorsmith and Weaponsmith at skill 200, keep
-  the choice visible when you open the guide above that skill, and send you
-  straight to the turn-in if you bring the finished gear.
+- At character level 40 and Blacksmithing 200, open the Armorsmith and
+  Weaponsmith choice from the guide header. Compare example recipes and go
+  straight to the turn-in if you bring the finished quest gear.

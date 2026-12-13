@@ -268,6 +268,10 @@ function checkSpecs(route, prof, data, errs) {
 		if (!Number.isFinite(b.at)) errs.push(`${at}: \`at\` is the skill the choice comes at`);
 		line(`${at} skip`, b.skip);
 		if (b.note && b.note.length > SPEC_NOTE_MAX) errs.push(`${at} note: over ${SPEC_NOTE_MAX} characters`);
+		if (b.shortcutLevel !== undefined && (!Number.isInteger(b.shortcutLevel) || b.shortcutLevel < 1)) errs.push(`${at}: shortcutLevel must be a positive character level`);
+		if (b.examples !== undefined && (!Array.isArray(b.examples) || b.examples.some((example) => typeof example !== 'string' || !example || example.length > SPEC_NOTE_MAX))) {
+			errs.push(`${at}: examples must be short notes up to ${SPEC_NOTE_MAX} characters`);
+		}
 		if (b.requires && !spells.has(b.requires)) errs.push(`${at}: requires ${b.requires}, no option of this route`);
 		const opts = b.options || [];
 		if (opts.length < 2) errs.push(`${at}: a choice of two options or more`);
@@ -1158,13 +1162,15 @@ function routeGuide(name, data, opts = {}) {
 		return f.has('A') && !f.has('H') ? 'Alliance' : f.has('H') && !f.has('A') ? 'Horde' : null;
 	};
 	const specChoice = (b) => {
-		const lines = [];
+		const lines = b.shortcutLevel ? ['  label specialisation-choice'] : [];
 		for (const o of b.options) {
 			for (const side of SIDES) lines.push(`  spec ${o.spell} npc ${o.npc[side]} only ${side} either -- ${o.gives}`);
 		}
 		lines.push(`  task "${b.skip}" either`);
-		if (b.note) lines.push(`  note "${b.note}"`);
+		if (b.note) lines.push(`  note ${JSON.stringify(b.note)}`);
+		for (const example of b.examples || []) lines.push(`  note ${JSON.stringify(example)}`);
 		const also = [...b.options.map((o) => `!knows ${o.spell}`), ...(b.requires ? [`spec ${b.requires}`] : [])];
+		if (b.shortcutLevel) also.push(`level>=${b.shortcutLevel}`, `skill ${pq} ${b.at}`);
 		step('choice', b.title, { lines, also });
 	};
 	// The level each option's steps have asked for so far (a "Reach level" step comes once per option).

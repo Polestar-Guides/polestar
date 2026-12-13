@@ -16717,6 +16717,12 @@ function Own.lookable(i)
 	return step ~= nil and stepApplies(step) and not Own.numbersOf(guide).hidden[i]
 end
 
+-- Available from any step of a guide that marks its main specialisation choice.
+function Engine.GetSpecializationStep()
+	local index = guide and Own.marksOf().labels["specialisation-choice"]
+	if index and not Own.whenFails(guide.steps[index]) and Own.lookable(index) then return index end
+end
+
 -- `when` predicate p in one line for the window (Own.stepWhy): what has to
 -- hold for the step to apply. A kind with no wording of its own, a negated
 -- level, an `onquest` of several quests: the generic line.

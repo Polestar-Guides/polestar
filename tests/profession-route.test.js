@@ -746,7 +746,7 @@ test('specialisations: each option\'s quests are complete on both sides, behind 
 	}
 });
 
-test('Blacksmithing offers a ready specialization hand-in before asking for crafting materials', () => {
+test('Blacksmithing offers a shortcut at level 40 and skill 200 with early quest crafts and ready hand-ins', () => {
 	const cases = [
 		['Alliance', 9788, 5283], ['Horde', 9788, 5301],
 		['Alliance', 9787, 5284], ['Horde', 9787, 5302],
@@ -756,6 +756,11 @@ test('Blacksmithing offers a ready specialization hand-in before asking for craf
 		const choice = steps.findIndex((s) => s.title === 'Choose your specialisation');
 		const finishPants = steps.findIndex((s) => s.lines.includes('craft 9931 until 210'));
 		assert.ok(steps[choice - 1].lines.includes('craft 9931 until 200'));
+		assert.ok(steps[choice].when.includes('level>=40'));
+		assert.ok(steps[choice].when.includes('skill Blacksmithing 200'));
+		assert.ok(steps[choice].lines.includes('label specialisation-choice'));
+		assert.ok(steps[choice].lines.some((line) => line.includes('Truesilver Breastplate')));
+		assert.ok(steps[choice].lines.some((line) => line.includes('Phantom Blade')));
 		for (const spell of [9916, 3496, 3498]) {
 			assert.ok(steps.slice(choice + 1, finishPants).some((s) => s.lines.includes(`craft ${spell} x4`)));
 		}

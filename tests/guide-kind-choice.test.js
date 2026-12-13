@@ -29,11 +29,11 @@ const GUIDE = `{ id = "test/smith", pack = "test", title = "Blacksmithing 1-300"
 
 // `atlas`: with Polestar_Skins' Atlas skin and layout loaded (tests/layout-atlas.test.js loads them the same way).
 const ATLAS = { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] };
-const run = (body, guide = GUIDE, atlas = false) => runAddon({ stubs: ['stub_world.lua'], addons: atlas ? ['Polestar', ATLAS] : ['Polestar'], script: `
+const run = (body, guide = GUIDE, atlas = false, level = 40) => runAddon({ stubs: ['stub_world.lua'], addons: atlas ? ['Polestar', ATLAS] : ['Polestar'], script: `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 48, 42)
-w.setLevel(40)
+w.setLevel(${level})
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 12, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide(${guide})
 stub.login()
@@ -139,4 +139,59 @@ for _, fs in ipairs(opt and opt:IsShown() and opt.Notes or {}) do if fs:IsShown(
 emit({ rows = rows(), notes = #notes, first = notes[1] or false })`, GUIDE, true);
 	assert.ok(out.rows.some((r) => r.line === 'Its quest makes it final; only unlearning Blacksmithing undoes it.'), 'under the choice');
 	assert.deepEqual({ notes: out.notes, first: out.first }, { notes: 0, first: false }, 'not on the card of notes');
+});
+
+const SHORTCUT_GUIDE = GUIDE
+	.replace('title = "Choose your specialisation", section = 1,', 'title = "Choose your specialisation", section = 1, label = "specialisation-choice",')
+	.replace('when = { { k = "knows"', 'when = { { k = "level", op = ">=", n = 40 }, { k = "skill", name = "Blacksmithing", skillLine = 164, n = 200 }, { k = "knows"')
+	.replace('only unlearning Blacksmithing undoes it." } } },', 'only unlearning Blacksmithing undoes it." },'
+		+ ' { t = "note", text = "Armorsmith crafts Truesilver Breastplate and Lionheart Helm." },'
+		+ ' { t = "note", text = "Weaponsmith crafts Phantom Blade and Truesilver Champion." } } },');
+
+test('the header opens the specialization choice from later steps once eligible, including after Not now', () => {
+	const out = run(`local button = GF.parts.nav.Specialization
+		local earlyLevel = button:IsShown()
+		local rank = 199
+		C.GetSkillRank = function() return rank, 300 end
+		w.setLevel(40); stub.advance(1)
+		local earlySkill = button:IsShown()
+		rank = 200
+		stub.fire("SKILL_LINES_CHANGED"); stub.advance(1)
+		local ready = button:IsShown()
+		E.ToggleGoal(1, 3)
+		E.Goto(4); stub.advance(1)
+		local later = button:IsShown() and E.GetStepIndex() == 4
+		button:Click(); stub.advance(1)
+		local opened, examples = E.GetStepIndex(), rows()
+		E.ToggleGoal(1, 2); stub.advance(1)
+		local picked = E.GetStepView(1).goals[2].specState
+		w.learnSpell(9787); stub.advance(1)
+		emit({ earlyLevel = earlyLevel, earlySkill = earlySkill, ready = ready, later = later,
+			opened = opened, examples = examples, picked = picked, learned = button:IsShown() })`, SHORTCUT_GUIDE, false, 39);
+	assert.deepEqual({ ...out, examples: undefined }, { earlyLevel: false, earlySkill: false, ready: true, later: true,
+		opened: 1, picked: 'picked', learned: false, examples: undefined });
+	assert.deepEqual(out.examples.filter((row) => row.line?.includes('crafts')).map((row) => row.line), [
+		'Armorsmith crafts Truesilver Breastplate and Lionheart Helm.',
+		'Weaponsmith crafts Phantom Blade and Truesilver Champion.',
+	]);
+});
+
+test('super compact offers the specialization through the guide menu', () => {
+	const out = run(`Polestar.Set("ui.minimal", true)
+		GF.Layout(); stub.advance(1)
+		E.ToggleGoal(1, 3); E.Goto(4); stub.advance(1)
+		local W = Polestar.Widgets
+		local action
+		W.ShowMenu = function(_, items)
+			for _, item in ipairs(items) do
+				if item.text == "Choose Blacksmithing specialization" then action = item.onClick end
+			end
+		end
+		GF.OpenMenu(GF.mini.Menu)
+		if action then action() end
+		stub.advance(1)
+		emit({ action = action ~= nil, step = E.GetStepIndex(), examples = rows() })`, SHORTCUT_GUIDE);
+	assert.equal(out.action, true);
+	assert.equal(out.step, 1);
+	assert.ok(out.examples.some((row) => row.line?.includes('Phantom Blade')));
 });

@@ -101,8 +101,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
 - **Choose your specialisation** (`specs`, Blacksmithing, Engineering and Leatherworking): one step where the
   route's skill first reaches the choice's `at`, between the route's groups and never inside a fork way: a
   `spec` goal per option and side (its `gives` as the row's line, its first giver as `npc`), a `task` for not
-  choosing yet (`skip`), and the choice's `note` once (how lasting the pick is); it carries `when !knows` of
-  every option, so a character with a specialisation never sees it. A choice with `requires` (the weapon
+  choosing yet (`skip`), and the choice's `note` and `examples` under its rows. The choice carries `when !knows`
+  for each option. Use `shortcutLevel` on the main choice to offer it from the guide header and gate it on that
+  character level and the choice's `at` skill. A choice with `requires` (the weapon
   masters) comes only for that specialisation. Each option's `steps` come where the skill reaches their `at`
   (the option's `at` when set, otherwise the choice's), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
   **Get N <item>** (`get`, its `ways` or the route's

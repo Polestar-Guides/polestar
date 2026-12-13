@@ -2815,6 +2815,15 @@ GF.Part(function(GF)
 	end
 	local function anchorSkip() GF.AnchorHeader() end
 
+	function GF.OpenSpecialization()
+		local E = Engine()
+		local index = E and E.GetSpecializationStep and E.GetSpecializationStep()
+		if not index then return end
+		local SL = UI.StepList
+		if SL and SL.On() then SL.Toggle() end
+		E.Goto(index)
+	end
+
 	-- The navigator's count for step `index` of `guide`: "11 / 199"; in a profession guide with skill-band sections
 	-- (`section Tailoring 75-150`), where the step stands in its band instead, "Tailoring 75-150 · 3 of 12" (the
 	-- steps before the first band under the first band's profession), its short form "75-150 · 3/12" for Atlas and
@@ -2908,7 +2917,7 @@ GF.Part(function(GF)
 		local navW = nav:GetWidth() or 0
 		if guide and navW > 0 and nav.psCountShort and nav.psCountShort ~= nav.psCountFull and not compact() then
 			local right = 0
-			for _, b in ipairs({ nav.Menu, nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Skip }) do
+			for _, b in ipairs({ nav.Menu, nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Skip, nav.Specialization }) do
 				if b:IsShown() then right = right + b:GetWidth() end
 			end
 			nav.Steps.Count:SetText(nav.psCountFull)
@@ -4351,11 +4360,12 @@ GF.Part(function(GF)
 		end)
 		nav.HandIn.psTipLines = { L["Points the arrow at every quest ready to hand in."] }
 		nav.ChooseGuide = W.IconButton(nav, "guides", 24, L["Choose guide"], function() UI.ShowPicker() end)
-		for _, b in ipairs({ nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide }) do b:Hide() end
+		nav.Specialization = W.IconButton(nav, "icon-skill", 24, L["Choose Blacksmithing specialization"], GF.OpenSpecialization)
+		for _, b in ipairs({ nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide, nav.Specialization }) do b:Hide() end
 		-- The header's buttons right of Skip, from the menu leftwards: each
 		-- shown one sits left of the one before (GF.AnchorHeader). A layout
 		-- that sets the row out itself walks the same list.
-		nav.psButtons = { nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide }
+		nav.psButtons = { nav.Specialization, nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Settings, nav.QuickSettings, nav.HandIn, nav.ChooseGuide }
 		-- Unskip all: while the step browser is open and a step is skipped, a
 		-- quiet link left of the icons (GF.Layout places it and gives the title
 		-- the room first); its click asks first (GF.AskUnskipAll).

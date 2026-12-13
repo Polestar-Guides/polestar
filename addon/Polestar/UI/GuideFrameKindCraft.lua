@@ -1614,6 +1614,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local list = f.List
 			for i = #list, 1, -1 do list[i] = nil end
 			local compact = mode == "compact"
+			local showDetails = not compact or m.shortcut
 			local known, picked = false, m.skip and m.skip.on or false
 			for _, o in ipairs(m.options) do
 				if o.state == "known" then known = true end
@@ -1648,8 +1649,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				g.index, g.status = gi, "active"
 				GF.PaintGoalRow(r, g, false)
 				W.Color(r.Text, (on or not picked) and "text" or "textDim")
-				UI.SetCounted(r.Sub, (not compact and sub) or "")
-				r.Sub:SetShown(not compact and sub ~= nil)
+				UI.SetCounted(r.Sub, showDetails and sub or "")
+				r.Sub:SetShown(showDetails and sub ~= nil or false)
 				r.psStep, r.psGoalIndex, r.psLocked, r.psIndent = m.step, gi, known, 16
 				list[#list + 1] = r
 				return r
@@ -1684,7 +1685,9 @@ ns.UI.GuideFrame.Part(function(GF)
 				r.psButton:Hide()
 			end
 			for i = n + 1, #f.Rows do f.Rows[i]:Hide() end
-			if m.note and not compact then label(m.note) end
+			if showDetails then
+				for _, note in ipairs(m.notes or {}) do label(note) end
+			end
 			for i = np + 1, #f.Picks do f.Picks[i]:Hide() end
 		end,
 		layout = function(f, _, width) return layoutList(f, width) end,

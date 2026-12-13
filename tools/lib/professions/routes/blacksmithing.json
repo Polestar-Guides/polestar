@@ -153,11 +153,17 @@
 		{
 			"title": "Choose your specialisation",
 			"at": 200,
+			"shortcutLevel": 40,
 			"skip": "Not now",
-			"note": "Buy the finished gear or have it made. The quest locks your choice.",
+			"note": "Either path is optional for 300. The quest locks your choice.",
+			"examples": [
+				"Armorsmith crafts Truesilver Breastplate and Lionheart Helm.",
+				"Weaponsmith crafts Phantom Blade and Truesilver Champion.",
+				"Buy the finished quest gear or craft it for skill-ups."
+			],
 			"options": [
 				{
-					"spell": 9788, "at": 210, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 11145, "Horde": 11176},
+					"spell": 9788, "at": 210, "gives": "For plate gear and tanking", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
 						{"accept": 5283, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
 						{"turnin": 5283, "at": 200, "only": "Alliance", "when": ["complete 5283"]},
@@ -233,7 +239,7 @@
 					]
 				},
 				{
-					"spell": 9787, "gives": "Weapon recipes, then a master", "npc": {"Alliance": 11145, "Horde": 11176},
+					"spell": 9787, "gives": "For melee weapons and mastery", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
 						{"accept": 5284, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
 						{"turnin": 5284, "at": 200, "only": "Alliance", "when": ["complete 5284"]},
