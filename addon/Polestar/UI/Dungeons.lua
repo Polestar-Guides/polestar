@@ -1157,9 +1157,10 @@ local function paintDungeon(art, d, index, banner)
 	return nil
 end
 
+DS.Completion = {}
 -- Use the same personal list as the Quests tab, including class restrictions
 -- and equivalent offers. A ready hand-in still needs a trip to the giver.
-local function paintCompletion(c)
+function DS.Completion.paint(c)
 	local side = rawget(c, "psCheckSide")
 	if not side then return end
 	c.psCheckSide = nil
@@ -1191,7 +1192,7 @@ function DS.PaintVisible()
 				shown.painted = (shown.painted or 0) + 1
 			end
 			-- Only decode a journal when its card comes into view (#6203).
-			paintCompletion(c)
+			DS.Completion.paint(c)
 		end
 	end
 end
@@ -2846,26 +2847,25 @@ Theme.OnChanged(function() if root and root:IsVisible() then DS.Render() end end
 W.OnFontChanged(forget)
 -- A hand-in can fire several events. Refresh the overview once, after the
 -- quest log settles. Learning a profession can also change the personal list.
-local homePending
-local function refreshHome()
-	homePending = nil
+function DS.Completion.refreshHome()
+	DS.Completion.pending = nil
 	if root and root:IsVisible() and not page then DS.Render() end
 end
-local function journalChanged()
+function DS.Completion.journalChanged()
 	forget()
-	if not homePending and root and root:IsVisible() and not page then
-		homePending = true
-		ns.After(0, refreshHome)
+	if not DS.Completion.pending and root and root:IsVisible() and not page then
+		DS.Completion.pending = true
+		ns.After(0, DS.Completion.refreshHome)
 	end
 end
-local function questsChanged()
-	journalChanged()
+function DS.Completion.questsChanged()
+	DS.Completion.journalChanged()
 	if root and root:IsVisible() and page then DS.Render() end
 end
-ns.On("QUESTDB_LOADED", journalChanged)
-ns.RegisterEvent("SKILL_LINES_CHANGED", journalChanged)
+ns.On("QUESTDB_LOADED", DS.Completion.journalChanged)
+ns.RegisterEvent("SKILL_LINES_CHANGED", DS.Completion.journalChanged)
 for _, ev in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
-	ns.RegisterEvent(ev, questsChanged)
+	ns.RegisterEvent(ev, DS.Completion.questsChanged)
 end
 -- An objective done (a quest ready to hand in) or XP gained changes the
 -- plans; the page shows them with its next render.
