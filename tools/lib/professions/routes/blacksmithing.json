@@ -154,6 +154,7 @@
 			"title": "Choose your specialisation",
 			"at": 200,
 			"shortcutLevel": 40,
+			"cheaperCrafts": true,
 			"skip": "Not now",
 			"note": "Either path is optional for 300. The quest locks your choice.",
 			"examples": [

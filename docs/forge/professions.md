@@ -94,6 +94,12 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   "Disenchant greens you have"`, a note: from quests and mobs), **Buy cheap greens at the Auction House (level
   5-15)** (a `task`), or the band's `skip` ("Skip: the bracer enchants next get you to 20", a `task`).
 - **Craft N <recipe> until <skill>**; **Craft N <part>** for parts, and for a tool the profession makes.
+- **Cheaper specialization crafts** (`cheaperCrafts` on a specialization choice): compare the expected material
+  cost of its recipes with the shared recipe for each point in a leveling band, using the recipe colors and
+  the profession planner's material estimates for both factions. A cheaper recipe the character already knows
+  takes that band's place before the guide asks for materials. The shared recipe stays available when none of
+  the cheaper recipes is known. Bands that teach a quest recipe or make parts for later keep their shared craft.
+  The estimates do not use realm auction prices or count proceeds from selling the gear.
 - **Buy <plans> at the Auction House** (`auction … either` beside a "none listed" task; plans two ways share
   are bought once), **Hand in <quest>**. A fork way holds while all its plans are known (or, learned later,
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots

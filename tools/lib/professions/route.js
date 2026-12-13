@@ -36,6 +36,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const D = require('./describe');
 const { INSTRUCTION, TIP_MAX } = require('./tips');
+const { expectedCrafts } = require('./plan');
+const { sourceOf } = require('./materials');
 
 const DIR = path.join(__dirname, 'routes');
 const SIDES = ['Alliance', 'Horde'];
@@ -489,12 +491,79 @@ function stationPlaces(focus, prof, route, data) {
 	return kept.map(({ map, x, y, f, side }) => ({ map, x, y, f, side }));
 }
 
+// Compare recipes the character could already know. Unknown sources and gear whose
+// value depends on selling it never make an alternative look cheaper.
+function specializationAlternatives(route, prof, data) {
+	const specs = new Set((route.specs || []).filter((choice) => choice.cheaperCrafts)
+		.flatMap((choice) => choice.options.map((option) => option.spell)));
+	if (!specs.size) return () => [];
+	const recipes = new Map(prof.recipes.map((recipe) => [recipe.spell, recipe]));
+	const tools = new Set((route.tools || []).map((tool) => tool.item));
+	const components = new Set(bandsOf(route).flatMap(({ band }) => Object.keys(band.mats || {}).map(Number)));
+	const ctx = { professions: data.professions, npcs: data.npcs || {}, objects: data.objects || {}, zones: data.zones || {}, self: prof.id };
+	const prices = new Map();
+	const price = (item, side, depth = 0) => {
+		const material = (prof.materials || {})[item];
+		const value = sourceOf(item, material, side, ctx).cost;
+		if (depth >= 3) return value;
+		// Components that Blacksmithing itself makes are costed at their own reagents.
+		const spell = madeHere(prof, item, route);
+		const maker = recipes.get(spell);
+		if (!maker || maker.requires) return value;
+		const craft = maker.reagents.reduce((sum, g) => sum + g.count * price(g.item, side, depth + 1), 0);
+		return Math.min(value, craft / (maker.itemCount || 1));
+	};
+	const recipePrices = (recipe) => {
+		if (!prices.has(recipe.spell)) {
+			prices.set(recipe.spell, SIDES.map((side) => recipe.reagents.reduce((sum, g) => sum + g.count * price(g.item, side), 0)));
+		}
+		return prices.get(recipe.spell);
+	};
+	const options = prof.recipes.filter((r) => specs.has(r.requires) && !r.races && !r.classes
+		&& r.focus === 'Anvil' && (r.tools || []).every((item) => tools.has(item))
+		&& r.reagents.length && r.reagents.every((g) => route.materials[g.item]
+			|| ((prof.materials || {})[g.item] && (data.items || {})[g.item] && !data.items[g.item].bop && !prof.materials[g.item].bop)));
+	const cached = new Map();
+	return (band) => {
+		if (cached.has(band)) return cached.get(band);
+		const found = [];
+		cached.set(band, found);
+		const base = recipes.get(band.recipe);
+		if (!base || band.keep || band.quests?.length || components.has(base.item)
+			|| !Number.isFinite(band.from) || !Number.isFinite(band.to)) return found;
+		const baseCosts = recipePrices(base);
+		if (!baseCosts.every(Number.isFinite)) return found;
+		const shared = { ...base, ...(route.colours || {})[base.spell] };
+		for (const recipe of options) {
+			if (!Number.isFinite(recipe.learnedAt) || recipe.learnedAt > band.from) continue;
+			const costs = recipePrices(recipe);
+			if (!costs.every(Number.isFinite)) continue;
+			const alternate = { ...recipe, ...(route.colours || {})[recipe.spell] };
+			let skill = band.from;
+			let savings = 0;
+			// A whole-band swap keeps one shopping list. Each remaining point
+			// must still be cheaper for a player who joins partway through it.
+			for (; skill < band.to; skill++) {
+				const baseCrafts = expectedCrafts(shared, skill, skill + 1);
+				const altCrafts = expectedCrafts(alternate, skill, skill + 1);
+				const saved = Math.min(...costs.map((cost, i) => baseCrafts * baseCosts[i] - altCrafts * cost));
+				if (!Number.isFinite(saved) || saved <= 0) break;
+				savings += saved;
+			}
+			if (skill === band.to) found.push({ recipe, count: Math.ceil(expectedCrafts(alternate, band.from, band.to)), savings });
+		}
+		found.sort((a, b) => b.savings - a.savings || a.recipe.spell - b.recipe.spell);
+		return found;
+	};
+}
+
 function routeGuide(name, data, opts = {}) {
 	const { itemAreas } = require('./guide');
 	const profs = data.professions || {};
 	const prof = Object.values(profs).find((p) => p && String(p.name).toLowerCase() === String(name).toLowerCase());
 	const route = opts.route || loadRoute(prof.name);
 	checkRoute(route, prof, data);
+	const alternativesFor = specializationAlternatives(route, prof, data);
 	const P = prof.name;
 	const pq = /\s/.test(P) ? `"${P}"` : P;
 	const recipes = new Map((prof.recipes || []).map((r) => [r.spell, r]));
@@ -566,8 +635,7 @@ function routeGuide(name, data, opts = {}) {
 		return { lines: l.lines, skill: Math.max(l.skill, t.rank), prof: 'Mining', smelt };
 	};
 	// The goal lines of a Get step: the ways of `materials`, in order.
-	const getLines = (item, count) => {
-		const ways = route.materials[item];
+	const getLines = (item, count, ways = route.materials[item]) => {
 		const out = [];
 		for (const way of ways) {
 			if (way === 'gather') {
@@ -725,7 +793,7 @@ function routeGuide(name, data, opts = {}) {
 		if (curWay || i < 0) return;
 		for (const b of list.slice(self ? i : i + 1)) {
 			const x = recipes.get(b.recipe || b.make);
-			if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > now) continue;
+			if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > now || alternativesFor(b).length) continue;
 			learned.add(x.spell);
 			const use = b.make ? 'For parts later' : `For ${b.from}-${b.to}`;
 			const xl = [`  learn ${x.spell} npc ${teacherIds(sec).join(',')}`];
@@ -967,7 +1035,8 @@ function routeGuide(name, data, opts = {}) {
 			const g = out2[out2.length - 1];
 			const a = gathered(b);
 			const specialisationDue = splitAtSpecialisations && specQueue.some((x) => x.at === b.from);
-			if (!specialisationDue && !parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a && (x.only || null) === (b.only || null))) g.push(b);
+			const hasAlternatives = alternativesFor(b).length > 0 || (g && alternativesFor(g[0]).length > 0);
+			if (!specialisationDue && !hasAlternatives && !parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a && (x.only || null) === (b.only || null))) g.push(b);
 			else out2.push([...parts, b]);
 			parts = [];
 		}
@@ -1117,15 +1186,45 @@ function routeGuide(name, data, opts = {}) {
 	// again in its own section for a player who has not got them (the engine passes a section once the skill is
 	// past its end, #5199); per group its gets, the rank when it is due (after the first gets, so one trip to the
 	// trainer trains it and learns the recipe; Apprentice first), the learns, quests, stations and crafts.
+	const alternativeSteps = (band) => {
+		const options = alternativesFor(band);
+		const fallback = [];
+		for (const { recipe, count } of options) {
+			const only = band.only || null;
+			// The recipe is already learned, which also establishes access to
+			// its specialization. One set of materials applies to the band.
+			const also = [...fallback, `knows ${recipe.spell}`];
+			fallback.push(`!knows ${recipe.spell}`);
+			lastSection = null;
+			section(band.from, band.to);
+			for (const { item, count: each } of recipe.reagents) {
+				const n = each * count;
+				step('alternative', `Get ${countOf(n, item)}`, { only, also, lines: getLines(item, n, route.materials[item] || ['auction']),
+					tip: `For the cheaper crafts to ${band.to}.` });
+			}
+			step('alternative', 'Go to an anvil', { only, also, lines: stationLines(recipe.focus) });
+			step('alternative', `Craft ${D.crafts(count, recipe.name)} until ${band.to}`, {
+				only, also, tip: 'Lower estimated material cost for these points.', lines: [`  craft ${recipe.spell} until ${band.to}`],
+			});
+		}
+		if (options.length) {
+			lastSection = null;
+			lastKind = lastFocus = null;
+		}
+		return fallback;
+	};
 	let prevOnly = null; // the `only` of the last group written
 	const runList = (sec, list) => {
 		curSec = sec;
+		const splitVendorGoods = list.some((band) => alternativesFor(band).length > 0);
 		groups(list, !curWay).forEach((g, i) => {
 			if (!curWay) specSteps();
 			const real = g.filter((b) => !b.make);
+			const outerWhen = when;
+			if (g[0] === real[0] && trained.has(sec.rank)) when = [...when, ...alternativeSteps(real[0])];
 			if (real.length) section(real[0].from, real[real.length - 1].to);
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
-			vendorSteps(i === 0 ? list : g, i > 0);
+			vendorSteps(i === 0 && !splitVendorGoods ? list : g, i > 0 || splitVendorGoods);
 			if (g[0].disenchant) return disenchantStep(g[0]);
 			// A group of bands for some characters (`only`): its steps are theirs; a station steps' run starts again.
 			const only = g[0].only || null;
@@ -1138,6 +1237,7 @@ function routeGuide(name, data, opts = {}) {
 			curOnly = only;
 			for (const b of g) bandSteps(b, sec);
 			curOnly = null;
+			when = outerWhen;
 		});
 	};
 
