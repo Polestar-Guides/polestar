@@ -619,7 +619,11 @@ fn every_file_of_the_game_names_its_authors_and_licence() {
 		let path = dir.join(line.replace('\\', "/"));
 		let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{line}: {e}"));
 		let head: String = text.lines().take(4).collect::<Vec<_>>().join("\n");
-		let whose = head.contains("petllama") || head.contains("Contributors to the Freedoom project") || head.contains("Sky Jewels by RikyZ90") || head.contains("Tetris by beemerwt") || head.contains("Deep Driller by kraemernet");
+		let whose = head.contains("petllama")
+			|| head.contains("Contributors to the Freedoom project")
+			|| head.contains("Sky Jewels by RikyZ90")
+			|| head.contains("Tetris by beemerwt")
+			|| head.contains("Deep Driller by kraemernet");
 		let licence = head.contains("GPL") || head.contains("BSD licence: see FREEDOOM-COPYING.txt");
 		if !(head.starts_with("-- ") && whose && licence) {
 			missing.push(line.to_string());
