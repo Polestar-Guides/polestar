@@ -38,6 +38,16 @@ local function clear()
 	end
 end
 
+local function nearWaypoint(N)
+	if not N then return false end
+	if N.Sample then
+		local st = N.Sample()
+		if st == "arrived" or st == "arrived-underwater" or st == "search" then return true end
+	end
+	local dist = N.GetDistance and N.GetDistance()
+	return dist ~= nil and dist <= NEAR_YARDS
+end
+
 -- Returns guideId, stepIndex, progressSum when the player is camping an active
 -- kill/collect/use step near its waypoint; else nil.
 local function eligible()
@@ -68,8 +78,7 @@ local function eligible()
 		end
 	end
 	if not hasWork then return nil end
-	local dist = N and N.GetDistance and N.GetDistance()
-	if dist == nil or dist > NEAR_YARDS then return nil end
+	if not nearWaypoint(N) then return nil end
 	return g.id, idx, sum
 end
 
