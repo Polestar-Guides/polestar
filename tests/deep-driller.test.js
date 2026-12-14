@@ -264,3 +264,16 @@ test('every text Deep Driller shows is translated in each of Polestar\'s languag
 		assert.deepEqual(missing, [], `${dir} lacks Deep Driller texts`);
 	}
 });
+
+test('the flight card shows every game\'s credit, Deep Driller\'s too, on a second line rather than cut off', { skip }, () => {
+	const { emitted } = runAddon({
+		...login,
+		script: `${ARCADE}
+local A = Polestar.Arcade
+A.ShowCard("ask")
+local by = A.Card().Ask.By
+emit({ wraps = by.wordWrap == true, text = by:GetText() })`,
+	});
+	assert.equal(emitted[0].wraps, true, 'the credits line does not wrap');
+	assert.match(emitted[0].text, /Deep Driller by kraemernet$/);
+});

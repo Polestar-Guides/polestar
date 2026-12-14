@@ -429,6 +429,7 @@ local function build()
 	q.By:SetPoint("TOPLEFT", q.Title, "BOTTOMLEFT", 0, -3)
 	q.By:SetPoint("RIGHT", q, "RIGHT", -PAD, 0)
 	q.By:SetJustifyH("LEFT")
+	q.By:SetWordWrap(true) -- four games' credits are wider than the card: a second line, never cut off
 	q.Games = {}
 	for _, g in ipairs(GAMES) do
 		q.Games[g.id] = W.Button(q, g.name, function() Arcade.Play(g.id) end, { primary = true, height = BTN_H })
