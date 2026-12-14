@@ -298,17 +298,17 @@ end
 function Party.EncodeAt(pos, request)
 	if type(pos) ~= "table" or type(pos.guide) ~= "string" or pos.guide == "" then return nil end
 	if type(pos.key) ~= "string" or not pos.key:match("^[%w%.]+$") then return nil end
-	local text = UNIT_VERSION .. (request and "G|" or "P|") .. pos.key .. "|" .. pos.guide
+	local text = UNIT_VERSION .. (request == "catchup" and "C|" or request and "G|" or "P|") .. pos.key .. "|" .. pos.guide
 	return #text <= Party.MAX_BYTES and text or nil
 end
 
--- "2P|"/"2G|" -> { key, guide }, and whether it is a sync request; nil for
+-- "2P|"/"2G|"/"2C|" -> { key, guide }, jump request, catch-up request; nil for
 -- anything else.
 function Party.DecodeAt(text)
 	if type(text) ~= "string" then return nil end
-	local mark, key, guide = text:match("^" .. UNIT_VERSION .. "([PG])|([%w%.]+)|(.+)$")
+	local mark, key, guide = text:match("^" .. UNIT_VERSION .. "([PGC])|([%w%.]+)|(.+)$")
 	if not mark then return nil end
-	return { key = key, guide = guide }, mark == "G"
+	return { key = key, guide = guide }, mark == "G", mark == "C"
 end
 
 -- The answer to a sync request: "y" accepted, "n" declined, "x" cannot (no
@@ -1293,7 +1293,7 @@ end
 -- already that your guide passes there) }; passed and done are lists of
 -- goals, one per quest. The steps the member does not have (your class's,
 -- your race's) are never skipped (Engine.SkipUpTo's keep).
-function Party.SyncOffer(at, who)
+function Party.ResolveSyncStep(at)
 	local G, E, C = ns.Guides, ns.Engine, ns.Compat
 	local g = type(at) == "table" and G and G.Get and G.Get(at.guide)
 	-- Another build of the guide you are on (Party.SameGuide): yours.
@@ -1304,6 +1304,14 @@ function Party.SyncOffer(at, who)
 	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil, "c" end
 	local t, byHint = Party.StepFor(g, at)
 	if not t then return nil, "s" end
+	return g, t, byHint
+end
+
+function Party.SyncOffer(at, who)
+	local G, E, C = ns.Guides, ns.Engine, ns.Compat
+	local g, t, byHint = Party.ResolveSyncStep(at)
+	if not g then return nil, t end
+	local me = C.GetPlayerInfo()
 	local cur = E.GetGuide()
 	local active = cur ~= nil and cur.id == g.id
 	local live = active and E.GetLiveStep() or nil
@@ -1454,11 +1462,13 @@ end
 -- that step already. A newer request takes the prompt over. With the
 -- gamepad interface (its focus owns the game's dialogs) no prompt shows:
 -- chat says so and the answer is "n".
-local function onSyncRequest(key, name, at)
+local function onSyncRequest(key, name, at, catchUp)
+	if catchUp and not (ns.PartyCatchUp and Party.CatchUpLeader(key)) then return end
 	local now = GetTime()
 	local last = sync.heardAt[key]
 	if last and now - last < SYNC_GAP then return end
 	sync.heardAt[key] = now
+	if catchUp then return ns.PartyCatchUp.Receive(at,key,name) end
 	local who = memberWho(key)
 	local offer, why = Party.SyncOffer(at, who)
 	if not offer then
@@ -1552,7 +1562,12 @@ end
 -- Polestar builds for your character ("lookup/<kind>/<id>": a dungeon's
 -- pick-up run, a Lookup guide, Free mode) is not asked for: the others'
 -- copies lack it, and theirs would hold other steps (#4787).
-function Party.RequestSync()
+function Party.RequestSync(kind)
+	local catchUp = kind == "catchup"
+	if catchUp and not (sharing() and UnitIsGroupLeader and UnitIsGroupLeader("player")) then
+		ns.Print(ns.L["Only the party leader can invite the party to catch up."])
+		return false
+	end
 	local L = ns.L
 	if not grouped() or next(spoken) == nil then
 		ns.Print(L["No one else in your party has been heard running Polestar yet."])
@@ -1572,7 +1587,7 @@ function Party.RequestSync()
 		ns.Print(L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."])
 		return false
 	end
-	local text = Party.EncodeAt(pos, true)
+	local text = Party.EncodeAt(pos, catchUp and "catchup" or true)
 	if not text then
 		ns.Print(L["You have no step to sync to: open a guide you haven't finished."])
 		return false
@@ -1589,9 +1604,18 @@ function Party.RequestSync()
 		return false
 	end
 	sync.askedAt = now
+	if catchUp then
+		ns.Print(L["Sent a catch-up invitation for your current guide step."])
+		return true
+	end
 	for key in pairs(spoken) do sync.asked[key] = now end
 	ns.Print(L["Asked your party to sync to your step. Each of them chooses."])
 	return true
+end
+
+function Party.CatchUpLeader(key)
+	local unit = key and units[key]
+	return grouped() and ns.Get("party.show") and unit and roster[key] and UnitIsGroupLeader and UnitIsGroupLeader(unit) or false
 end
 
 local function onAddonMessage(_, prefix, text, channel, sender)
@@ -1658,14 +1682,15 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		sync.hint[key] = hint
 		return
 	end
-	local at, request = Party.DecodeAt(text)
+	local at, request, catchUp = Party.DecodeAt(text)
+	if catchUp and #text > Party.MAX_BYTES then return end
 	if at then
 		heard(key, false)
 		at.hint, sync.hint[key] = sync.hint[key], nil
 		local m = members[key]
 		local p = m and m.pos
 		if p and p.guide == at.guide then at.near = p.step end
-		if request then return onSyncRequest(key, short, at) end
+		if request or catchUp then return onSyncRequest(key, short, at, catchUp) end
 		if not ns.Get("party.show") then return end
 		memberFor(key, short).at = at
 		progressChanged()
