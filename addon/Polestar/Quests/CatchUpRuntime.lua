@@ -2,7 +2,7 @@
 -- receiver's quest log and database; an invite contains only a guide + key.
 local _, ns = ...
 local P, E, C, U = ns.Party, ns.Engine, ns.Compat, ns.PartyCatchUp
-local invite, counter = nil, 0
+local invite = nil
 local TTL = 90
 local L = ns.L
 
@@ -245,17 +245,14 @@ local function preview(build)
 	-- their guide or open it unexpectedly after reload.
 	local steps,why=U.Materialize(plan,refs,ns.QuestDB)
 	if not steps then return ns.Print(why) end
-	counter=counter+1
-	local id="lookup/catchup/"..math.floor(GetTime()*1000).."-"..counter
-	local ok,e=ns.RegisterGuide({id=id,pack="lookup",tier="free",title="Catch up: "..label,
-		category="Party",steps=steps,lookup={kind="catchup",id=counter}})
-	if not ok then return ns.Print(L["Could not create catch-up route: %s"]:format(tostring(e))) end
-	if not E.OpenTab(id,true,false) then return ns.Print(L["Close a guide tab to open the catch-up route."]) end
+	return U.StartTogether(plan,steps,label,invite.key,invite.at)
+
+end
+
+function U.TogetherStarted()
 	invite=nil
-	if ns.SharedRoute and ns.SharedRoute.IsFollowing() then ns.SharedRoute.SetMode("off") end
 	ns.Fire("PARTY_CATCHUP_INVITE")
 	ns.Fire("SHOW_FRAME")
-	return id
 end
 
 function U.Receive(at,key,name)

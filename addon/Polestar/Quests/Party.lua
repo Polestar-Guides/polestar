@@ -1605,6 +1605,7 @@ function Party.RequestSync(kind)
 	end
 	sync.askedAt = now
 	if catchUp then
+		if ns.PartyCatchUp.InviteSent then ns.PartyCatchUp.InviteSent(pos) end
 		ns.Print(L["Sent a catch-up invitation for your current guide step."])
 		return true
 	end
@@ -1616,6 +1617,19 @@ end
 function Party.CatchUpLeader(key)
 	local unit = key and units[key]
 	return grouped() and ns.Get("party.show") and unit and roster[key] and UnitIsGroupLeader and UnitIsGroupLeader(unit) or false
+end
+
+-- Catch Up's bounded route/progress messages use the same party transport.
+function Party.SendCatchUp(messages)
+	if not sharing() or type(messages)~="table" or #messages>16 then return false end
+	for _,text in ipairs(messages) do
+		if type(text)~="string" or text:sub(1,3)~="2J|" or #text>Party.MAX_BYTES then return false end
+	end
+	return send(messages)==#messages
+end
+function Party.CatchUpSelf() return memberKey("player") end
+function Party.CatchUpMember(key)
+	return grouped() and ns.Get("party.show") and key and units[key] and roster[key] and spoken[key] or false
 end
 
 local function onAddonMessage(_, prefix, text, channel, sender)
@@ -1641,6 +1655,12 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		if not short then return end
 	end
 	diag.matched = diag.matched + 1
+	if type(text)=="string" and text:sub(1,3)=="2J|" then
+		if #text<=Party.MAX_BYTES and spoken[key] and ns.PartyCatchUp and ns.PartyCatchUp.ReceiveRun then
+			ns.PartyCatchUp.ReceiveRun(text,key,short)
+		end
+		return
+	end
 	local mark, version = Party.DecodeHello(text)
 	-- Every member's Polestar version tells the update notices (Core/Update.lua).
 	if mark and ns.Update then ns.Update.NotePeer(version) end

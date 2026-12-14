@@ -252,7 +252,7 @@ local function catchUpView(p)
 	v.Accept=W.Button(v,L["Start catch-up"],function() ns.PartyCatchUp.Command("accept") end,{ghost=true,height=18})
 	v.Accept.psTight=true
 	v.Accept.psTip=L["Open a temporary guide tab"]
-	v.Accept.psTipLines={L["Your main guide stays unchanged."]}
+	v.Accept.psTipLines={L["Both players open temporary tabs. The leader follows your quest progress."],L["Your main guide stays unchanged."]}
 	v:Hide()
 	local G=ns.Gamepad
 	if G and G.Register then

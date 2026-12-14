@@ -29,6 +29,16 @@ p.join("Bob","TestRealm")
 function UnitIsGroupLeader(unit) return unit=="party1" end
 p.receive("Ana-TestRealm",P.EncodeHello(true))
 p.receive("Bob-TestRealm",P.EncodeHello(true))
+-- The ordinary recipient fixtures acknowledge from the leader. Separate
+-- tests below exercise the leader receiver and an unacknowledged request.
+p.autoCatchUp=true
+local transport=C_ChatInfo.SendAddonMessage
+C_ChatInfo.SendAddonMessage=function(prefix,message,...)
+ local result=transport(prefix,message,...)
+ local token=message:match("^2J|E|([%d%-]+)|")
+ if token and result==0 and p.autoCatchUp then p.receive("Ana-TestRealm","2J|Y|"..token) end
+ return result
+end
 local before=E.GetGuide()
 local step=E.GetStepIndex()
 local text="2C|"..P.StepKey(before,3).."|"..before.id
@@ -224,4 +234,254 @@ emit(E.GetGuide()==before)
 E.SelectTab(2)
 emit(E.GetGuide().id==id)
 `),[true,true,true,true,true,true]);
+});
+
+
+test('accept waits for the inviting leader; unrelated acknowledgements and timeout do not open a tab',()=>{
+	assert.deepEqual(run(`
+p.autoCatchUp=false
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+emit(type(id)=="string" and E.GetGuide()==before and #E.GetTabs()==1)
+local token
+for _,m in ipairs(p.sent) do token=token or m.text:match("^2J|A|([%d%-]+)|") end
+p.receive("Bob-TestRealm","2J|Y|"..token)
+emit(E.GetGuide()==before)
+stub.advance(11)
+p.receive("Ana-TestRealm","2J|Y|"..token)
+emit(E.GetGuide()==before and #E.GetTabs()==1)
+`),[true,true,true]);
+});
+
+test('the leader helper uses recipient progress even when the leader already finished every quest',()=>{
+	assert.deepEqual(run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+stub.world.complete({783})
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.5)
+assert(U.Command("send"))
+local at=P.MyPos()
+local token="12345-1-111"
+local a="2J|A|"..token.."|"..at.key.."|"..at.guide
+p.receive("Ana-TestRealm",a)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1,783:2,783:3")
+p.receive("Ana-TestRealm","2J|E|"..token.."|3")
+local id=E.GetGuide().id
+emit(id:find("lookup/catchup/help-",1,true)==1 and #E.GetTabs()==2)
+emit(E.GetLiveStep()==1 and E.GetGuide().steps[1].goals[1].t=="task")
+p.receive("Bob-TestRealm","2J|P|"..token.."|1|111")
+emit(E.GetLiveStep()==1)
+p.receive("Ana-TestRealm","2J|P|"..token.."|1|100")
+stub.advance(0.5)
+emit(E.GetLiveStep()==2)
+p.receive("Ana-TestRealm","2J|P|"..token.."|1|111")
+emit(E.GetLiveStep()==2)
+p.receive("Ana-TestRealm","2J|P|"..token.."|2|111")
+stub.advance(0.5)
+emit(E.GetTabs()[2].complete)
+p.receive("Ana-TestRealm","2J|X|"..token)
+emit(E.GetGuide()==before and #E.GetTabs()==1)
+p.receive("Ana-TestRealm",a)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==1)
+`),[true,true,true,true,true,true,true,true]);
+});
+
+test('unsolicited, incomplete, and unrelated quest manifests cannot open a leader tab',()=>{
+	assert.deepEqual(run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+local token="12345-1-222"
+local function offer()
+ p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(before,3).."|"..before.id)
+end
+offer()
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==1)
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+offer()
+p.receive("Ana-TestRealm","2J|R|"..token.."|2|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==1)
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+offer()
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|999999:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==1 and E.GetGuide()==before)
+`),[true,true,true]);
+});
+
+test('real recipient packets open the leader helper and its acknowledgement opens the recipient tab',()=>{
+	const emitted=run(`
+p.autoCatchUp=false
+p.receive("Ana-TestRealm",text)
+U.Command("accept")
+local out={}
+for _,m in ipairs(p.sent) do if m.text:sub(1,3)=="2J|" then out[#out+1]=m.text end end
+emit(out)
+emit(E.GetGuide()==before)
+`);
+	assert.equal(emitted[1],true);
+	const deliver=emitted[0].map(message=>`p.receive("Ana-TestRealm",${JSON.stringify(message)})`).join('\n');
+	const leader=run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+${deliver}
+local ack
+for _,m in ipairs(p.sent) do if m.text:match("^2J|Y|") then ack=m.text end end
+emit(ack)
+emit(E.GetGuide().id:find("lookup/catchup/help-",1,true)==1)
+`);
+	assert.equal(leader[1],true);
+	assert.match(leader[0],/^2J\|Y\|/);
+	assert.deepEqual(run(`
+p.autoCatchUp=false
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+p.receive("Ana-TestRealm",${JSON.stringify(leader[0])})
+emit(E.GetGuide().id==id and #E.GetTabs()==2)
+`),[true]);
+});
+
+
+test('catch-up manifests stay bounded and within party message limits for 180 actions',()=>{
+	assert.deepEqual(run(`
+p.autoCatchUp=false
+local plan={actions={}}
+for q=1,60 do for stage=1,3 do plan.actions[#plan.actions+1]={id=q,stage=stage} end end
+local steps=U.Materialize(plan,{},Q)
+U.StartTogether(plan,steps,"Large route","ana-testrealm",{guide=before.id,key=P.StepKey(before,3)})
+local n,valid=0,true
+for _,m in ipairs(p.sent) do
+ if m.text:sub(1,3)=="2J|" then n=n+1; valid=valid and #m.text<=P.MAX_BYTES end
+end
+emit(n>2 and n<=16 and valid)
+emit(E.GetGuide()==before)
+`),[true,true]);
+});
+
+test('the recipient reports earned stage progress and cancelling returns both sides to their main tabs',()=>{
+	assert.deepEqual(run(`
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+local token=id:match("lookup/catchup/(.+)")
+local function latest()
+ local bits
+ for _,m in ipairs(p.sent) do local t,b=m.text:match("^2J|P|([%d%-]+)|%d+|([01]+)$"); if t==token then bits=b end end
+ return bits
+end
+emit(latest()=="000")
+stub.world.accept(783,{1},"Quest 783")
+stub.advance(0.5)
+emit(latest()=="100")
+stub.world.finish(783)
+stub.advance(0.5)
+emit(latest()=="110")
+stub.world.turnIn(783)
+stub.advance(0.5)
+emit(latest()=="111")
+p.receive("Ana-TestRealm","2J|X|"..token)
+emit(E.GetGuide()==before and #E.GetTabs()==1)
+`),[true,true,true,true,true]);
+});
+
+
+test('a leader unable to open a helper tab rejects the run without replacing the main guide',()=>{
+	assert.deepEqual(run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+local token="12345-1-333"
+E.OpenTab=function() return false end
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(before,3).."|"..before.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+local rejected=false
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then rejected=true end end
+emit(rejected and E.GetGuide()==before and #E.GetTabs()==1)
+`),[true]);
+});
+
+test('a catch-up helper closes if the recipient leaves while another party member remains',()=>{
+	assert.deepEqual(run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+local token="12345-1-444"
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(before,3).."|"..before.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==2)
+p.leave("Ana")
+stub.advance(0.5)
+emit(#E.GetTabs()==1 and E.GetGuide()==before)
+`),[true,true]);
+});
+
+
+test('leader progress follows the actual planned objective even before the whole quest is ready',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/objective",pack="test",title="One objective",steps={
+ {goals={{t="kill",quest=783,npc=1,target="Fixture",count=1,oi=1}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+stub.world.accept(783,{1,1},"Quest 783")
+stub.advance(0.5)
+local g=Polestar.Guides.Get("test/objective")
+p.receive("Ana-TestRealm","2C|"..P.StepKey(g,2).."|"..g.id)
+local id=U.Command("accept")
+emit(#E.GetGuide().steps==1)
+stub.world.progress(783,1,1)
+stub.advance(0.5)
+emit(not Polestar.Compat.IsQuestReadyForTurnIn(783))
+local done=false
+for _,m in ipairs(p.sent) do if m.text:match("^2J|P|[%d%-]+|%d+|1$") then done=true end end
+emit(done)
+`),[true,true,true]);
+});
+
+test('a throttled progress packet is retried without losing earned progress',()=>{
+	assert.deepEqual(run(`
+p.receive("Ana-TestRealm",text)
+U.Command("accept")
+p.result=3
+stub.world.accept(783,{1},"Quest 783")
+stub.advance(0.2)
+p.result=0
+stub.advance(1)
+local attempts=0
+for _,m in ipairs(p.sent) do if m.text:match("^2J|P|[%d%-]+|%d+|100$") then attempts=attempts+1 end end
+emit(attempts>=2)
+`),[true]);
+});
+
+
+test('leader helper keeps the recipient objective target in its instructions',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/help",pack="test",title="Helper detail",steps={
+ {goals={{t="kill",quest=783,npc=1,target="Fixture",count=1,oi=1}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+function UnitIsGroupLeader(unit) return unit=="player" end
+local g=Polestar.Guides.Get("test/help")
+U.InviteSent({guide=g.id,key=P.StepKey(g,2)})
+local token="12345-1-555"
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(g,2).."|"..g.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:2")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+local goal=E.GetGuide().steps[1].goals[1]
+emit(goal.t=="task" and goal.text:find("Kill Fixture",1,true)~=nil)
+`),[true]);
+});
+
+
+test('other party members ignore a catch-up transfer intended for the leader',()=>{
+	assert.deepEqual(run(`
+local token="12345-1-666"
+p.receive("Bob-TestRealm","2J|A|"..token.."|"..P.StepKey(before,3).."|"..before.id)
+p.receive("Bob-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Bob-TestRealm","2J|E|"..token.."|1")
+local responded=false
+for _,m in ipairs(p.sent) do if m.text:sub(1,3)=="2J|" then responded=true end end
+emit(not responded and E.GetGuide()==before and #E.GetTabs()==1)
+`),[true]);
 });

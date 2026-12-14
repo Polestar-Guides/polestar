@@ -15,6 +15,7 @@
 	<Script file="Party.lua"/>
 	<Script file="CatchUp.lua"/>
 	<Script file="CatchUpRuntime.lua"/>
+	<Script file="CatchUpTogether.lua"/>
 	<Script file="PartyChat.lua"/>
 	<Script file="GroupFinder.lua"/>
 	<Script file="QuestLogLink.lua"/>

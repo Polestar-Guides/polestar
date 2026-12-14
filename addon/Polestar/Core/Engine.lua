@@ -6271,6 +6271,11 @@ function Own.ticked(s, g)
 end
 
 function Own.goalDoneLive(s, g, goal)
+	-- A catch-up helper follows the recipient, not their own quest history.
+	local catchup = guide and guide.lookup and guide.lookup.catchUpRun
+	if catchup and ns.PartyCatchUp and ns.PartyCatchUp.HelperDone then
+		return ns.PartyCatchUp.HelperDone(catchup,s)
+	end
 	local t = goal.t
 	local C = Compat()
 	-- One of a set (`either`): done once any other goal of the set is.
