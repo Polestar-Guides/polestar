@@ -609,13 +609,17 @@ fn every_file_of_the_game_names_its_authors_and_licence() {
 	for f in ["LICENSE", "CREDITS.md", "FREEDOOM-COPYING.txt", "FREEDOOM-CREDITS.txt", "games/skyjewels/CREDITS.md", "games/tetris/LICENSE"] {
 		assert!(dir.join(f).is_file(), "{f} is missing from Polestar_Arcade");
 	}
+	// Deep Driller once the pinned Arcade has it.
+	if dir.join("games/driller").is_dir() {
+		assert!(dir.join("games/driller/CREDITS.md").is_file(), "games/driller/CREDITS.md is missing from Polestar_Arcade");
+	}
 	let toc = std::fs::read_to_string(dir.join("Polestar_Arcade.toc")).unwrap();
 	let mut missing = vec![];
 	for line in toc.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
 		let path = dir.join(line.replace('\\', "/"));
 		let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{line}: {e}"));
 		let head: String = text.lines().take(4).collect::<Vec<_>>().join("\n");
-		let whose = head.contains("petllama") || head.contains("Contributors to the Freedoom project") || head.contains("Sky Jewels by RikyZ90") || head.contains("Tetris by beemerwt");
+		let whose = head.contains("petllama") || head.contains("Contributors to the Freedoom project") || head.contains("Sky Jewels by RikyZ90") || head.contains("Tetris by beemerwt") || head.contains("Deep Driller by kraemernet");
 		let licence = head.contains("GPL") || head.contains("BSD licence: see FREEDOOM-COPYING.txt");
 		if !(head.starts_with("-- ") && whose && licence) {
 			missing.push(line.to_string());
@@ -898,12 +902,12 @@ fn the_card_offers_each_game_and_the_one_played_becomes_the_choice() {
 		stub.frame("PolestarArcadeOffer").Row:Click()
 		emit({{ asked = asked, played = played, landing = landing, notices = notices, landed = landed, again = again, row = row, open = A.Active() }})"#
 	));
-	assert_eq!(out["asked"], json!({ "mode": "ask", "games": ["freedoom", "skyjewels", "tetris"], "loaded": false }));
+	assert_eq!(out["asked"], json!({ "mode": "ask", "games": ["freedoom", "skyjewels", "tetris", "driller"], "loaded": false }));
 	assert_eq!(out["played"], json!({ "card": false, "open": "skyjewels", "choice": "skyjewels", "loaded": true }));
 	assert_eq!(out["landing"], false, "Sky Jewels was not put away before the landing");
 	assert_eq!(out["notices"], json!([["Landing in 10 seconds", "Sky Jewels is saved and paused.", 10]]));
 	assert_eq!(out["landed"], json!(["Polestar: Landed. Sky Jewels is saved and paused: type /polestar jewels to continue."]));
-	assert_eq!(out["again"], json!(["skyjewels", "freedoom", "tetris"]));
+	assert_eq!(out["again"], json!(["skyjewels", "freedoom", "tetris", "driller"]));
 	assert_eq!(out["row"], "Play Sky Jewels");
 	assert_eq!(out["open"], "skyjewels");
 }
@@ -1001,12 +1005,12 @@ fn tetris_played_from_the_card_becomes_the_choice_and_is_put_away_before_landing
 		local again = games()
 		emit({{ offered = offered, played = played, landing = landing, notices = notices, landed = landed, again = again }})"#
 	));
-	assert_eq!(out["offered"], json!(["freedoom", "skyjewels", "tetris"]));
+	assert_eq!(out["offered"], json!(["freedoom", "skyjewels", "tetris", "driller"]));
 	assert_eq!(out["played"], json!({ "open": "tetris", "choice": "tetris" }));
 	assert_eq!(out["landing"], json!({ "open": false, "paused": true, "respawn": true }));
 	assert_eq!(out["notices"], json!([["Landing in 10 seconds", "Tetris is saved and paused.", 10]]));
 	assert_eq!(out["landed"], json!(["Polestar: Landed. Tetris is saved and paused: type /polestar tetris to continue."]));
-	assert_eq!(out["again"], json!(["tetris", "freedoom", "skyjewels"]));
+	assert_eq!(out["again"], json!(["tetris", "freedoom", "skyjewels", "driller"]));
 }
 
 // A fight on a flight closes Tetris with its run saved and paused, and one line says how to go on.
