@@ -171,7 +171,7 @@ Good to know:
   **Walk real paths** (Options, Arrow & routes) off never loads them.
 - **Optional:** [Polestar Arcade](https://github.com/Polestar-Guides/polestar-arcade)
   (`Polestar_Arcade`) is a separate optional addon that adds the flight arcade
-  games (Freedoom Arcade, Sky Jewels and Tetris), loaded on demand only when
+  games (Freedoom Arcade, Sky Jewels, Tetris and Deep Driller), loaded on demand only when
   you press Play — install it from the Polestar Client's Add-ons page,
   CurseForge, or its own GitHub releases. `Polestar_Recorder`
   (`Polestar_Recorder-<version>.zip` in the same release, or from the Polestar

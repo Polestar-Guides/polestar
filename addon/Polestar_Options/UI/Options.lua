@@ -965,6 +965,7 @@ local function buildAbout(view)
 		.. hex .. "/polestar arcade|r  \226\128\148  " .. L["play Freedoom Arcade by petllama"] .. "\n"
 		.. hex .. "/polestar jewels|r  \226\128\148  " .. L["play Sky Jewels by RikyZ90"] .. "\n"
 		.. hex .. "/polestar tetris|r  \226\128\148  " .. L["play Tetris by beemerwt"] .. "\n"
+		.. hex .. "/polestar drill|r  \226\128\148  " .. L["play Deep Driller, a digging game"] .. "\n"
 		.. hex .. "/polestar help|r  \226\128\148  " .. L["every command"])
 	-- Install (UI/Welcome.lua) and what's new, first under the hero: the
 	-- setup a new character gets, again whenever the player wants it.

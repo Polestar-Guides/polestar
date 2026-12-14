@@ -905,6 +905,96 @@
 -- line below, and take its key off this list.
 --   Every sound Polestar plays, each with its own switch.
 --   Language, sounds, profiles and gamepad.
+-- Machine-translated, to be reviewed (Deep Driller, a fourth flight game in Polestar Arcade, 14 Dec 2026): translated
+-- by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix its line below, and take its key off this list.
+--   Coal
+--   Copper
+--   Tin
+--   Iron
+--   Silver
+--   Moonstone
+--   Star sapphire
+--   Dragon glass
+--   Ember Heart
+--   Drill
+--   Hull
+--   Fuel tank
+--   Cargo bay
+--   Thruster
+--   Recall rune
+--   Repair kit
+--   Fuel can
+--   Blasting charge
+--   Deep Driller
+--   +%d coins
+--   A new claim! Drill for ore and sell it at the station.
+--   +1 %s
+--   Cargo bay full: %s lost.
+--   You found the Ember Heart! Bring it to the station.
+--   The Ember Heart is safe. You have conquered the deep!
+--   Sold for %d coins.
+--   Lava! Hull -%d
+--   A gas pocket explodes! Hull -%d
+--   Hard landing! Hull -%d
+--   Your driller is wrecked! The rescue costs %d coins and the cargo is lost.
+--   Out of fuel! Towed back for %d coins.
+--   The rescue team towed you back for %d coins.
+--   Fuel is low: head back to the station!
+--   Granite is too hard for any drill.
+--   Not enough coins.
+--   %s upgraded to level %d.
+--   %s bought.
+--   %s used.
+--   Start over
+--   %d coins
+--   Value: %d coins
+--   %d L
+--   Sell ore: +%d
+--   No ore to sell
+--   Refuel: %d
+--   Tank is full
+--   Repair: %d
+--   Hull is whole
+--   %s, next %s
+--   Drill station
+--   Services
+--   Upgrades
+--   Max
+--   Back to drilling (E)
+--   Really? Click again
+--   Station
+--   Press E to enter the station
+--   Paused
+--   Resume (P)
+--   Stuck? Call the rescue team
+--   Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up.
+--   Arrows / WASD
+--   drive, drill
+--   Up / W / Space
+--   thrust
+--   station
+--   pause
+--   close
+--   Ctrl + wheel
+--   window size
+--   Claim
+--   Depth
+--   Record
+--   Coins
+--   Driller
+--   Fuel
+--   Cargo
+--   Deep Driller is saved and paused for the fight: type %s to continue.
+--   Deep Driller by kraemernet
+--   Play Deep Driller
+--   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
+--   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
+--   Deep Driller opens after the fight.
+--   Deep Driller is saved and paused.
+--   Landed. Deep Driller is saved and paused: type %s to continue.
+--   Deep Driller by kraemernet, a digging game, opens with /polestar drill.
+--   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -3885,6 +3975,7 @@ L["Nothing to reset"] = "沒有可重置的內容"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "將指南視窗、箭頭、卡片和警示拖到你想要的位置。在你按下「儲存並退出」之前，此視窗會暫時讓開。也可使用 /polestar unlock。"
 L["play Sky Jewels by RikyZ90"] = "玩 RikyZ90 的 Sky Jewels"
 L["play Tetris by beemerwt"] = "玩 beemerwt 的 Tetris"
+L["play Deep Driller, a digging game"] = "玩 Deep Driller，一款挖掘遊戲"
 L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "指向目前目標。關閉只會隱藏箭頭：路線線條在「路線」下有自己的開關。它的外觀和顏色在「箭頭」頁面。"
 L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "在地圖和小地圖上顯示通往目標的路，無論箭頭開關與否：步行處為線或點，飛行、航行或騎乘處為線，之後的路段顏色較淡。畫法與 Cillian Berragan 的 Shortest Path Forever 相同。"
 L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "如果更快，路線可以從你會的傳送法術開始：法師的城市傳送、德魯伊的月光林地，或薩滿的星界傳送（相當於第二顆爐石）。城市傳送需要背包裡有傳送符文，除非有天賦免除它（材料經濟）。"
@@ -6027,6 +6118,7 @@ L["Flight arcade"] = "飛行街機"
 L["Game on flights"] = "飛行時的遊戲"
 L["None: don't offer a game"] = "無：不提供遊戲"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "在剩餘一分鐘或更長的飛行中，Polestar 會提供一個遊戲供你等待時玩：petllama 的 Freedoom Arcade（Freedoom 的三個關卡，安裝了 Freedoom Arcade 插件則為完整遊戲）、RikyZ90 的三消遊戲 Sky Jewels，或 beemerwt 的 Tetris。飛行計時器下方的卡片會執行你選的遊戲。著陸前 10 秒，遊戲會儲存、暫停並關閉。/polestar arcade、/polestar jewels 和 /polestar tetris 可隨時開啟它們。 開啟遊戲的控制器介面時，只提供 Tetris，因為它可以用控制器玩：Freedoom Arcade 和 Sky Jewels 需要鍵盤和滑鼠。此時斜線指令不可用：請從指南視窗的選單或「執行指令」輸入框開啟 Tetris。"
+L["Deep Driller by kraemernet, a digging game, opens with /polestar drill."] = "kraemernet 的挖掘遊戲 Deep Driller，可用 /polestar drill 開啟。"
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "同所有地城"
@@ -6252,6 +6344,15 @@ L["Tetris opens after the fight."] = "Tetris 將在戰鬥後開啟。"
 L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris 已因戰鬥儲存並暫停：輸入 %s 繼續。"
 L["Tetris is saved and paused."] = "Tetris 已儲存並暫停。"
 L["Landed. Tetris is saved and paused: type %s to continue."] = "已著陸。Tetris 已儲存並暫停：輸入 %s 繼續。"
+L["Deep Driller"] = "Deep Driller"
+L["Deep Driller by kraemernet"] = "kraemernet 的 Deep Driller"
+L["Play Deep Driller"] = "玩 Deep Driller"
+L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller 需要 Polestar Arcade，這是一個獨立的插件。請在 Polestar Client 的插件頁面安裝，或在 CurseForge 取得 Polestar Arcade。"
+L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller 需要 Polestar Arcade：請在角色選擇畫面的插件清單中啟用它。"
+L["Deep Driller opens after the fight."] = "Deep Driller 將在戰鬥後開啟。"
+L["Deep Driller is saved and paused for the fight: type %s to continue."] = "Deep Driller 已因戰鬥儲存並暫停：輸入 %s 繼續。"
+L["Deep Driller is saved and paused."] = "Deep Driller 已儲存並暫停。"
+L["Landed. Deep Driller is saved and paused: type %s to continue."] = "已著陸。Deep Driller 已儲存並暫停：輸入 %s 繼續。"
 L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s 需要鍵盤和滑鼠。開啟遊戲的控制器介面時，只能玩 Tetris。"
 -- L["Freedoom Arcade needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = ""
 -- L["Freedoom Arcade needs Polestar Arcade: turn it on in the AddOns list at character select."] = ""
@@ -6404,6 +6505,84 @@ L["Hold"] = "暫存"
 L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "方向鍵 移動\nX/Z 旋轉  |  C 暫存\n空白鍵 直接落下\nP 暫停  |  N 新遊戲"
 L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "十字鍵 移動\nA/B 旋轉  |  Y 暫存\nX 直接落下  |  Start 暫停"
 L["RB close"] = "RB 關閉"
+
+-- games/driller/Driller.lua, DrillerEngine.lua
+L["Coal"] = "煤"
+L["Copper"] = "銅"
+L["Tin"] = "錫"
+L["Iron"] = "鐵"
+L["Silver"] = "銀"
+L["Moonstone"] = "月光石"
+L["Star sapphire"] = "星光藍寶石"
+L["Dragon glass"] = "龍玻璃"
+L["Ember Heart"] = "餘燼之心"
+L["Drill"] = "鑽頭"
+L["Hull"] = "船體"
+L["Fuel tank"] = "油箱"
+L["Cargo bay"] = "貨艙"
+L["Thruster"] = "推進器"
+L["Recall rune"] = "召回符文"
+L["Repair kit"] = "修理包"
+L["Fuel can"] = "油罐"
+L["Blasting charge"] = "炸藥"
+L["+%d coins"] = "+%d 金幣"
+L["A new claim! Drill for ore and sell it at the station."] = "新礦區！鑽探礦石，然後到站點出售。"
+L["+1 %s"] = "+1 %s"
+L["Cargo bay full: %s lost."] = "貨艙已滿：%s遺失。"
+L["You found the Ember Heart! Bring it to the station."] = "你找到了餘燼之心！把它帶回站點。"
+L["The Ember Heart is safe. You have conquered the deep!"] = "餘燼之心已安全。你征服了深淵！"
+L["Sold for %d coins."] = "以 %d 金幣售出。"
+L["Lava! Hull -%d"] = "熔岩！船體 -%d"
+L["A gas pocket explodes! Hull -%d"] = "瓦斯囊爆炸了！船體 -%d"
+L["Hard landing! Hull -%d"] = "硬著陸！船體 -%d"
+L["Your driller is wrecked! The rescue costs %d coins and the cargo is lost."] = "你的鑽機被毀了！救援花費 %d 金幣，貨物遺失。"
+L["Out of fuel! Towed back for %d coins."] = "燃料耗盡！花費 %d 金幣拖回。"
+L["The rescue team towed you back for %d coins."] = "救援隊花費 %d 金幣把你拖了回來。"
+L["Fuel is low: head back to the station!"] = "燃料不足：返回站點！"
+L["Granite is too hard for any drill."] = "花崗岩太硬，任何鑽頭都鑽不動。"
+L["Not enough coins."] = "金幣不足。"
+L["%s upgraded to level %d."] = "%s已升級到 %d 級。"
+L["%s bought."] = "已購買%s。"
+L["%s used."] = "已使用%s。"
+L["Start over"] = "重新開始"
+L["%d coins"] = "%d 金幣"
+L["Value: %d coins"] = "價值：%d 金幣"
+L["%d L"] = "%d 公升"
+L["Sell ore: +%d"] = "出售礦石：+%d"
+L["No ore to sell"] = "沒有可出售的礦石"
+L["Refuel: %d"] = "加油：%d"
+L["Tank is full"] = "油箱已滿"
+L["Repair: %d"] = "修理：%d"
+L["Hull is whole"] = "船體完好"
+L["%s, next %s"] = "%s，下一級 %s"
+L["Drill station"] = "鑽探站"
+L["Services"] = "服務"
+L["Upgrades"] = "升級"
+L["Max"] = "最高"
+L["Back to drilling (E)"] = "繼續鑽探 (E)"
+L["Really? Click again"] = "確定嗎？再點一次"
+L["Station"] = "站點"
+L["Press E to enter the station"] = "按 E 進入站點"
+L["Paused"] = "已暫停"
+L["Resume (P)"] = "繼續 (P)"
+L["Stuck? Call the rescue team"] = "卡住了？呼叫救援隊"
+L["Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up."] = "礦區深處埋藏著餘燼之心。向下挖掘，在站點出售礦石，升級你的鑽機，把心帶上來。"
+L["Arrows / WASD"] = "方向鍵 / WASD"
+L["drive, drill"] = "行駛、鑽探"
+L["Up / W / Space"] = "上 / W / 空白鍵"
+L["thrust"] = "推進"
+L["station"] = "站點"
+L["pause"] = "暫停"
+L["close"] = "關閉"
+L["Ctrl + wheel"] = "Ctrl + 滾輪"
+L["window size"] = "視窗大小"
+L["Claim"] = "礦區"
+L["Depth"] = "深度"
+L["Record"] = "紀錄"
+L["Coins"] = "金幣"
+L["Driller"] = "鑽機"
+L["Fuel"] = "燃料"
+L["Cargo"] = "貨物"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "已開啟的指南"

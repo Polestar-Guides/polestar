@@ -64,14 +64,14 @@ test('with the gamepad interface the flight card offers Tetris alone, and a save
 		local shown = {}
 		for id, b in pairs(games) do shown[id] = b:IsShown() end
 		emit({ card = card(), shown = shown, choice = A.Choice().id, saved = Polestar.Get("arcade.game"),
-			available = { freedoom = A.Available("freedoom"), skyjewels = A.Available("skyjewels"), tetris = A.Available("tetris") } })`,
+			available = { freedoom = A.Available("freedoom"), skyjewels = A.Available("skyjewels"), tetris = A.Available("tetris"), driller = A.Available("driller") } })`,
 		{ saved: SKY_JEWELS },
 	);
 	assert.equal(out.card, 'ask');
-	assert.deepEqual(out.shown, { freedoom: false, skyjewels: false, tetris: true });
+	assert.deepEqual(out.shown, { freedoom: false, skyjewels: false, tetris: true, driller: false });
 	assert.equal(out.choice, 'tetris');
 	assert.equal(out.saved, 'skyjewels', 'the saved choice is left alone');
-	assert.deepEqual(out.available, { freedoom: false, skyjewels: false, tetris: true });
+	assert.deepEqual(out.available, { freedoom: false, skyjewels: false, tetris: true, driller: false });
 });
 
 test('Tetris from the card: the D-pad moves, A rotates, Start pauses, RB closes and the buttons go back to the game', () => {
@@ -196,6 +196,6 @@ test('the Flight arcade settings show with the gamepad interface, a search finds
 	assert.deepEqual(pad.found, { arcade: true, 'game on flights': true, tetris: true });
 	assert.match(pad.help, /only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse/);
 	const keys = settings(false, SKY_JEWELS);
-	assert.deepEqual(keys.values, ['freedoom', 'skyjewels', 'tetris', 'none'], 'the keyboard and mouse picker is as before');
+	assert.deepEqual(keys.values, ['freedoom', 'skyjewels', 'tetris', 'driller', 'none'], 'the keyboard and mouse picker lists every game');
 	assert.equal(keys.picker, 'skyjewels');
 });

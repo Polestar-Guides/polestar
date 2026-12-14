@@ -4,6 +4,96 @@
 -- There is no Turkish game client: Turkish is chosen with Polestar's Language setting, on an
 -- English client, so game names (NPCs, quests, items, places, classes, spells) stay English.
 
+-- Machine-translated, to be reviewed (Deep Driller, a fourth flight game in Polestar Arcade, 14 Dec 2026): translated
+-- by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix its line below, and take its key off this list.
+--   Coal
+--   Copper
+--   Tin
+--   Iron
+--   Silver
+--   Moonstone
+--   Star sapphire
+--   Dragon glass
+--   Ember Heart
+--   Drill
+--   Hull
+--   Fuel tank
+--   Cargo bay
+--   Thruster
+--   Recall rune
+--   Repair kit
+--   Fuel can
+--   Blasting charge
+--   Deep Driller
+--   +%d coins
+--   A new claim! Drill for ore and sell it at the station.
+--   +1 %s
+--   Cargo bay full: %s lost.
+--   You found the Ember Heart! Bring it to the station.
+--   The Ember Heart is safe. You have conquered the deep!
+--   Sold for %d coins.
+--   Lava! Hull -%d
+--   A gas pocket explodes! Hull -%d
+--   Hard landing! Hull -%d
+--   Your driller is wrecked! The rescue costs %d coins and the cargo is lost.
+--   Out of fuel! Towed back for %d coins.
+--   The rescue team towed you back for %d coins.
+--   Fuel is low: head back to the station!
+--   Granite is too hard for any drill.
+--   Not enough coins.
+--   %s upgraded to level %d.
+--   %s bought.
+--   %s used.
+--   Start over
+--   %d coins
+--   Value: %d coins
+--   %d L
+--   Sell ore: +%d
+--   No ore to sell
+--   Refuel: %d
+--   Tank is full
+--   Repair: %d
+--   Hull is whole
+--   %s, next %s
+--   Drill station
+--   Services
+--   Upgrades
+--   Max
+--   Back to drilling (E)
+--   Really? Click again
+--   Station
+--   Press E to enter the station
+--   Paused
+--   Resume (P)
+--   Stuck? Call the rescue team
+--   Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up.
+--   Arrows / WASD
+--   drive, drill
+--   Up / W / Space
+--   thrust
+--   station
+--   pause
+--   close
+--   Ctrl + wheel
+--   window size
+--   Claim
+--   Depth
+--   Record
+--   Coins
+--   Driller
+--   Fuel
+--   Cargo
+--   Deep Driller is saved and paused for the fight: type %s to continue.
+--   Deep Driller by kraemernet
+--   Play Deep Driller
+--   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
+--   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
+--   Deep Driller opens after the fight.
+--   Deep Driller is saved and paused.
+--   Landed. Deep Driller is saved and paused: type %s to continue.
+--   Deep Driller by kraemernet, a digging game, opens with /polestar drill.
+--   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "trTR") then return end
 local L = ns.L
@@ -1859,6 +1949,7 @@ L["Nothing to reset"] = "Sıfırlanacak bir şey yok"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "Rehber penceresini, oku, kartları ve uyarıları istediğin yere sürükle. Kaydet ve çık düğmesine basana kadar bu pencere kenara çekilir. /polestar unlock komutu da aynı işi görür."
 L["play Sky Jewels by RikyZ90"] = "RikyZ90'ın Sky Jewels oyununu oyna"
 L["play Tetris by beemerwt"] = "beemerwt'in Tetris oyununu oyna"
+L["play Deep Driller, a digging game"] = "Deep Driller oyna, bir kazı oyunu"
 L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "Geçerli hedefi gösterir. Kapalıyken yalnızca ok gizlenir: rota çizgilerinin Rotalar altında kendi anahtarı vardır. Okun görünümü ve renkleri Ok sayfasındadır."
 L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "Ok açık da olsa kapalı da olsa dünya haritasında ve mini haritada hedefe giden yol: yürüdüğün yerlerde bir çizgi ya da noktalar, uçtuğun, gemiyle gittiğin ya da bindiğin yerlerde çizgiler; bundan sonraki etaplar daha soluk. Cillian Berragan'ın Shortest Path Forever eklentisinin çizdiği gibi çizilir."
 L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "Daha hızlıysa rotalar bildiğin bir Teleport büyüsüyle başlayabilir: Mage'in şehir ışınlanmaları, Druid'in Moonglade'i ya da Shaman'ın Astral Recall'u (ikinci bir Hearthstone gibi). Şehir ışınlanması için çantanda bir Rune of Teleportation gerekir; bir yetenek bunu kaldırıyorsa gerekmez (Reagent Economy)."
@@ -5099,6 +5190,7 @@ L["Flight arcade"] = "Uçuşta oyun"
 L["Game on flights"] = "Uçuşlarda oyun"
 L["None: don't offer a game"] = "Hiçbiri: oyun önerme"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "Bitmesine bir dakika ya da daha fazla kalan bir uçuşta Polestar, beklerken oynaman için bir oyun önerir: Freedoom Arcade (yapımcısı petllama; Freedoom'un üç bölümü ya da Freedoom Arcade eklentisi kuruluysa oyunun tamamı), üçlü eşleştirme oyunu Sky Jewels (yapımcısı RikyZ90) ya da Tetris (yapımcısı beemerwt). Uçuş sayacının altındaki kart seçtiğin oyunu başlatır. İnişten 10 saniye önce oyun kaydedilir, duraklatılır ve kapatılır. /polestar arcade, /polestar jewels ve /polestar tetris onları her zaman açar. Oyunun gamepad arayüzü açıkken yalnızca Tetris önerilir, çünkü gamepad ile oynanır: Freedoom Arcade ve Sky Jewels klavye ve fare ister. Bu durumda slash komutları kapalıdır: Tetris'i rehber penceresinin menüsünden ya da Komut çalıştır kutusundan aç."
+L["Deep Driller by kraemernet, a digging game, opens with /polestar drill."] = "kraemernet'in kazı oyunu Deep Driller, /polestar drill ile açılır."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "Tüm zindanlardaki gibi"
@@ -5324,6 +5416,15 @@ L["Tetris opens after the fight."] = "Tetris savaştan sonra açılır."
 L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris savaş için kaydedildi ve duraklatıldı: devam etmek için %s yaz."
 L["Tetris is saved and paused."] = "Tetris kaydedildi ve duraklatıldı."
 L["Landed. Tetris is saved and paused: type %s to continue."] = "İndin. Tetris kaydedildi ve duraklatıldı: devam etmek için %s yaz."
+L["Deep Driller"] = "Deep Driller"
+L["Deep Driller by kraemernet"] = "Deep Driller, yapımcı: kraemernet"
+L["Play Deep Driller"] = "Deep Driller oyna"
+L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller için ayrı bir eklenti olan Polestar Arcade gerekir. Polestar Client'ın Eklentiler sayfasından kur ya da Polestar Arcade'i CurseForge'dan indir."
+L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller için Polestar Arcade gerekir: karakter seçiminde AddOns listesinden aç."
+L["Deep Driller opens after the fight."] = "Deep Driller dövüşten sonra açılır."
+L["Deep Driller is saved and paused for the fight: type %s to continue."] = "Deep Driller dövüş için kaydedildi ve duraklatıldı: devam etmek için %s yaz."
+L["Deep Driller is saved and paused."] = "Deep Driller kaydedildi ve duraklatıldı."
+L["Landed. Deep Driller is saved and paused: type %s to continue."] = "İnildi. Deep Driller kaydedildi ve duraklatıldı: devam etmek için %s yaz."
 L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s klavye ve fare ister. Oyunun gamepad arayüzü açıkken oynanabilen oyun Tetris."
 -- L["Freedoom Arcade needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = ""
 -- L["Freedoom Arcade needs Polestar Arcade: turn it on in the AddOns list at character select."] = ""
@@ -5481,6 +5582,84 @@ L["Hold"] = "Tut"
 L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "Oklar: hareket\nX/Z: döndür  |  C: tut\nSpace: hızlı düşür\nP: duraklat  |  N: yeni oyun"
 L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "D-pad: hareket\nA/B: döndür  |  Y: tut\nX: hızlı düşür  |  Start: duraklat"
 L["RB close"] = "RB kapat"
+
+-- games/driller/Driller.lua, DrillerEngine.lua
+L["Coal"] = "Kömür"
+L["Copper"] = "Bakır"
+L["Tin"] = "Kalay"
+L["Iron"] = "Demir"
+L["Silver"] = "Gümüş"
+L["Moonstone"] = "Ay taşı"
+L["Star sapphire"] = "Yıldız safiri"
+L["Dragon glass"] = "Ejder camı"
+L["Ember Heart"] = "Kor Kalp"
+L["Drill"] = "Matkap"
+L["Hull"] = "Gövde"
+L["Fuel tank"] = "Yakıt deposu"
+L["Cargo bay"] = "Yük bölmesi"
+L["Thruster"] = "İtici"
+L["Recall rune"] = "Geri dönüş runu"
+L["Repair kit"] = "Tamir kiti"
+L["Fuel can"] = "Bidon"
+L["Blasting charge"] = "Patlayıcı"
+L["+%d coins"] = "+%d jeton"
+L["A new claim! Drill for ore and sell it at the station."] = "Yeni bir maden sahası! Cevher için kaz ve istasyonda sat."
+L["+1 %s"] = "+1 %s"
+L["Cargo bay full: %s lost."] = "Yük bölmesi dolu: %s kaybedildi."
+L["You found the Ember Heart! Bring it to the station."] = "Kor Kalp'i buldun! Onu istasyona götür."
+L["The Ember Heart is safe. You have conquered the deep!"] = "Kor Kalp güvende. Derinlikleri fethettin!"
+L["Sold for %d coins."] = "%d jetona satıldı."
+L["Lava! Hull -%d"] = "Lav! Gövde -%d"
+L["A gas pocket explodes! Hull -%d"] = "Bir gaz cebi patladı! Gövde -%d"
+L["Hard landing! Hull -%d"] = "Sert iniş! Gövde -%d"
+L["Your driller is wrecked! The rescue costs %d coins and the cargo is lost."] = "Sondaj aracın parçalandı! Kurtarma %d jeton tutuyor ve yük kayboldu."
+L["Out of fuel! Towed back for %d coins."] = "Yakıt bitti! %d jetona çekildin."
+L["The rescue team towed you back for %d coins."] = "Kurtarma ekibi seni %d jetona geri çekti."
+L["Fuel is low: head back to the station!"] = "Yakıt azaldı: istasyona dön!"
+L["Granite is too hard for any drill."] = "Granit hiçbir matkap için yeterince yumuşak değil."
+L["Not enough coins."] = "Yeterli jeton yok."
+L["%s upgraded to level %d."] = "%s seviye %d'e yükseltildi."
+L["%s bought."] = "%s satın alındı."
+L["%s used."] = "%s kullanıldı."
+L["Start over"] = "Baştan başla"
+L["%d coins"] = "%d jeton"
+L["Value: %d coins"] = "Değer: %d jeton"
+L["%d L"] = "%d L"
+L["Sell ore: +%d"] = "Cevher sat: +%d"
+L["No ore to sell"] = "Satılacak cevher yok"
+L["Refuel: %d"] = "Yakıt al: %d"
+L["Tank is full"] = "Depo dolu"
+L["Repair: %d"] = "Tamir: %d"
+L["Hull is whole"] = "Gövde sağlam"
+L["%s, next %s"] = "%s, sonra %s"
+L["Drill station"] = "Sondaj istasyonu"
+L["Services"] = "Hizmetler"
+L["Upgrades"] = "Geliştirmeler"
+L["Max"] = "Maksimum"
+L["Back to drilling (E)"] = "Kazmaya dön (E)"
+L["Really? Click again"] = "Emin misin? Tekrar tıkla"
+L["Station"] = "İstasyon"
+L["Press E to enter the station"] = "İstasyona girmek için E'ye bas"
+L["Paused"] = "Duraklatıldı"
+L["Resume (P)"] = "Devam (P)"
+L["Stuck? Call the rescue team"] = "Sıkıştın mı? Kurtarma ekibini çağır"
+L["Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up."] = "Sahanın derinliklerinde Kor Kalp yatıyor. Aşağı kaz, cevherini istasyonda sat, sondajını geliştir ve kalbi yukarı çıkar."
+L["Arrows / WASD"] = "Oklar / WASD"
+L["drive, drill"] = "sür, kaz"
+L["Up / W / Space"] = "Yukarı / W / Boşluk"
+L["thrust"] = "itki"
+L["station"] = "istasyon"
+L["pause"] = "duraklat"
+L["close"] = "kapat"
+L["Ctrl + wheel"] = "Ctrl + tekerlek"
+L["window size"] = "pencere boyutu"
+L["Claim"] = "Saha"
+L["Depth"] = "Derinlik"
+L["Record"] = "Rekor"
+L["Coins"] = "Jeton"
+L["Driller"] = "Sondaj aracı"
+L["Fuel"] = "Yakıt"
+L["Cargo"] = "Yük"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "Açık rehberler"
