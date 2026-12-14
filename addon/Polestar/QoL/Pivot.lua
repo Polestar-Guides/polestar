@@ -64,7 +64,7 @@ local function eligible()
 	local g = E.GetGuide()
 	local idx, live = E.GetStepIndex(), E.GetLiveStep()
 	if not (g and idx and live and idx == live) then return nil end
-	local view = E.GetStepView()
+	local view = E.GetStepView(idx, true)
 	if not (view and view.goals) then return nil end
 	local hasWork, sum = false, 0
 	for _, goal in ipairs(view.goals) do
