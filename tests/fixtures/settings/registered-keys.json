@@ -431,6 +431,7 @@
 	"qol.oldRanks",
 	"qol.pingTarget",
 	"qol.questBagMarks",
+	"qol.questCompleteSound",
 	"qol.questDB",
 	"qol.questDropChance",
 	"qol.questGuides",
