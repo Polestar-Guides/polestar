@@ -17,7 +17,24 @@ local function close(id)
 	local i=id and tabOf(id)
 	if i then closing=true; E.CloseTab(i,true); closing=false end
 end
-local function reject(token) send(packet("X",token)) end
+-- Keep cancellation transport alive after local run state is cleared.
+-- Back off to one retry per five seconds until sent or the peer leaves.
+local cancellations={}
+local function reject(token,key)
+	local text=packet("X",token)
+	if send(text) then cancellations[token]=nil; return true end
+	if not key or not P.CatchUpMember(key) or cancellations[token] then return false end
+	local queued={key=key,delay=0.5}
+	cancellations[token]=queued
+	local function retry()
+		if cancellations[token]~=queued then return end
+		if not P.CatchUpMember(queued.key) or send(text) then cancellations[token]=nil; return end
+		queued.delay=math.min(queued.delay*2,5)
+		C_Timer.After(queued.delay,retry)
+	end
+	C_Timer.After(queued.delay,retry)
+	return false
+end
 
 function U.InviteSent(at)
 	offered={guide=at.guide,key=at.key,time=GetTime(),used={}}
@@ -52,12 +69,12 @@ function U.StartTogether(plan,steps,label,key,at)
 	messages[#messages+1]=packet("E",token,tostring(#plan.actions))
 	pending={token=token,key=key,id=id,actions=plan.actions,time=GetTime()}
 	if not P.SendCatchUp(messages) then
-		pending=nil; reject(token)
+		pending=nil; reject(token,key)
 		return ns.Print(L["The catch-up request was not sent. Try again."])
 	end
 	C_Timer.After(10,function()
 		if pending and pending.token==token then
-			pending=nil; reject(token)
+			pending=nil; reject(token,key)
 			ns.Print(L["The leader did not join the catch-up run. Ask for a fresh invitation."])
 		end
 	end)
@@ -97,7 +114,7 @@ local function openHelper(run,name)
 	if not (Q and (Q.IsLoaded() or Q.Load())) then return false end
 	-- Use registered steps: the leader's planned copy may have removed a
 	-- quest for the recipient's class, which the leader can still help with.
-	local g=ns.Guides.Get(offered.guide)
+	local g=U.SourceGuide(ns.Guides.Get(offered.guide))
 	local at=g and P.StepAt(g,offered.key)
 	if not at then return false end
 	local refs,allowed=refsAndAllowed(g,at,Q)
@@ -111,7 +128,7 @@ local function openHelper(run,name)
 			local what=({L["Pick up"],L["Do objectives"],L["Hand in"]})[stage]
 			local subject=step.title
 			if stage==2 then
-				what=({kill=L["Kill"],collect=L["Collect"],talk=L["Talk to"],use=L["Use"],complete=L["Complete"]})[goal.t] or what
+				what=({kill=L["Kill"],collect=L["Collect"],talk=L["Talk to"],use=L["Use"],complete=L["Complete"],interact=L["Interact with"]})[goal.t] or what
 				subject=goal.target or goal.itemName or goal.npcName or goal.title or subject
 			end
 			goal.t,goal.quest,goal.oi="task",nil,nil
@@ -138,23 +155,14 @@ local sending=false
 local function progress()
 	if not owner or sending then return end
 	if not P.CatchUpLeader(owner.key) then
-		local run=owner; owner=nil; reject(run.token); close(run.id); return
+		local run=owner; owner=nil; reject(run.token,run.key); close(run.id); return
 	end
-	if not tabOf(owner.id) then
-		local token=owner.token; owner=nil; reject(token); return
+	local done=E.TabStepDone(owner.id)
+	if not done then
+		local run=owner; owner=nil; reject(run.token,run.key); return
 	end
 	local bits={}
-	local active=E.GetGuide()
-	active=active and active.id==owner.id and active
-	for i,a in ipairs(owner.actions) do
-		local rank=C.IsQuestCompleted(a.id) and 3 or C.IsOnQuest(a.id) and (C.IsQuestReadyForTurnIn(a.id) and 2 or 1) or 0
-		local done=rank>=a.stage
-		if active then
-			done=true
-			for j in ipairs(active.steps[i].goals) do if not E.GoalDone(i,j) then done=false; break end end
-		elseif rank>0 and owner.bits then done=done or owner.bits:sub(i,i)=="1" end
-		bits[i]=done and "1" or "0"
-	end
+	for i in ipairs(owner.actions) do bits[i]=done[i] and "1" or "0" end
 	bits=table.concat(bits)
 	if owner.bits==bits then return end
 	owner.seq=owner.seq+1
@@ -204,12 +212,12 @@ function U.ReceiveRun(text,key,name)
 		incoming=nil
 		if tonumber(body)~=#run.actions or #run.actions==0 then return reject(token) end
 		offered.used[key]=true
-		if not openHelper(run,name) then reject(token); ns.Print(L["Could not open the shared catch-up tab."]) end
+		if not openHelper(run,name) then reject(token,key); ns.Print(L["Could not open the shared catch-up tab."]) end
 	elseif kind=="Y" then
 		if not pending or pending.token~=token or pending.key~=key or not P.CatchUpLeader(key) then return end
 		local run=pending; pending=nil
 		owner={token=token,key=key,id=run.id,actions=run.actions,seq=0}
-		if not E.OpenTab(run.id,true,false) then owner=nil; reject(token); return ns.Print(L["Close a guide tab to join the catch-up run."]) end
+		if not E.OpenTab(run.id,true,false) then owner=nil; reject(token,key); return ns.Print(L["Close a guide tab to join the catch-up run."]) end
 		U.TogetherStarted(); progress()
 	elseif kind=="P" then
 		if not helper or helper.token~=token or helper.key~=key or not leader() then return end
@@ -234,13 +242,13 @@ local function requestProgress()
 end
 local function tabsChanged()
 	if closing then return end
-	if helper and not tabOf(helper.id) then local token=helper.token; helper=nil; reject(token) end
+	if helper and not tabOf(helper.id) then local run=helper; helper=nil; reject(run.token,run.key) end
 	requestProgress()
 end
 ns.On("TABS_CHANGED",tabsChanged)
 ns.On("PARTY_PROGRESS",function()
 	if helper and (not leader() or not P.CatchUpMember(helper.key)) then
-		local run=helper; helper=nil; reject(run.token); close(run.id)
+		local run=helper; helper=nil; reject(run.token,run.key); close(run.id)
 	end
 	requestProgress()
 end)
@@ -249,6 +257,7 @@ ns.RegisterEvent("QUEST_LOG_UPDATE",requestProgress)
 ns.On("PARTY_LIVE",function(on)
 	if not on then
 		local h,o=helper,owner
+		cancellations={}
 		helper,owner,pending,incoming,offered=nil,nil,nil,nil,nil
 		close(h and h.id); close(o and o.id)
 	end

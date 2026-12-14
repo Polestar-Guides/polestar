@@ -84,3 +84,23 @@ emit(#rows)
 plan(rows)
 `),[1,'72:3','',false]);
 });
+
+
+test('review: an active quest interaction before the anchor remains required work',()=>{
+	assert.deepEqual(run(`
+q(1,{},"active")
+local g={steps={{goals={{t="accept",quest=1}}},{goals={{t="interact",quest=1,oi=1}}},{goals={}}}}
+plan(C.Scope(g,3,nil,env.state))
+`),['1:2','',false]);
+});
+
+test('review: a direct hand-in needs its prerequisites but no pickup or objectives of its own',()=>{
+	assert.deepEqual(run(`
+q(1,{preAll={2}})
+q(2)
+local g={steps={{goals={{t="turnin",quest=1,direct=true}}},{goals={}}}}
+local scope=C.Scope(g,2,nil,env.state)
+emit(scope[1].direct==true)
+plan(scope)
+`),[true,'2:1,2:2,2:3,1:3','',false]);
+});

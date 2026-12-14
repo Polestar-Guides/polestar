@@ -485,3 +485,240 @@ for _,m in ipairs(p.sent) do if m.text:sub(1,3)=="2J|" then responded=true end e
 emit(not responded and E.GetGuide()==before and #E.GetTabs()==1)
 `),[true]);
 });
+
+
+test('review: materialized work keeps interactions, locations, indices and partial-objective caps',()=>{
+	assert.deepEqual(run(`
+local steps=U.Materialize({actions={{id=783,stage=2}}},{[783]={
+ {t="kill",quest=783,target="Fixture",npc=1,count=10,oi=1,upto=4},
+ {t="interact",quest=783,object=2,oi=2,map=1429,x=40,y=45},
+}},Q)
+emit(#steps[1].goals)
+emit(steps[1].goals[1].upto==4)
+local g=steps[1].goals[2]
+emit(g and g.t=="interact" and g.object==2 and g.oi==2 and g.map==1429 and g.x==40 and g.y==45 or false)
+`),[2,true,true]);
+});
+
+test('review: direct hand-ins remain direct through preview, opening and the hand-in event',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/direct",pack="test",title="Direct fixture",steps={
+ {goals={{t="turnin",quest=783,title="Quest 783",direct=true}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+local g=Polestar.Guides.Get("test/direct")
+p.receive("Ana-TestRealm","2C|"..P.StepKey(g,2).."|"..g.id)
+local plan=U.Command("preview")
+emit(#plan.actions==1 and plan.actions[1].stage==3)
+local id=U.Command("accept")
+emit(E.GetGuide().steps[1].goals[1].direct==true)
+stub.world.repeatable[783]=true
+stub.world.turnIn(783)
+stub.advance(0.5)
+emit(not Polestar.Compat.IsQuestCompleted(783) and E.GetTabs()[2].complete)
+`),[true,true,true]);
+});
+
+test('review: recipient scopes rebuilt guides from their base and reports a missing prerequisite blocker',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/rebuilt",pack="test",title="Rebuilt fixture",steps={
+ {goals={{t="accept",quest=783,title="Quest 783"}}},
+ {goals={{t="turnin",quest=783,title="Quest 783"}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+local base=Polestar.Guides.Get("test/rebuilt")
+local rebuilt={}
+for k,v in pairs(base) do rebuilt[k]=v end
+rebuilt.steps,rebuilt.base,rebuilt.fromBase={base.steps[3]},base,{[3]=1}
+Polestar.Guides.Replace(base.id,rebuilt)
+function Q.GetQuest(q) return {id=q,title="Quest "..q,pre={},preAll=q==783 and {784} or {},excl={},start={},finish={}} end
+function Q.CheckAvailable(q) return q~=784,"level" end
+p.receive("Ana-TestRealm","2C|"..P.StepKey(base,3).."|"..base.id)
+local plan=U.Command("preview")
+emit(plan and #plan.blocked==1 and plan.blocked[1].at==784 or false)
+local model=U.CurrentPreview()
+emit(model and model.blocks==1 and model.count==0 or false)
+emit(E.GetGuide()==before and E.GetStepIndex()==step)
+`),[true,true,true]);
+});
+
+test('review: the leader validates a recipient quest against the base of a rebuilt guide',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/help-rebuilt",pack="test",title="Rebuilt helper fixture",steps={
+ {goals={{t="accept",quest=783,title="Quest 783"}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+local base=Polestar.Guides.Get("test/help-rebuilt")
+local rebuilt={}
+for k,v in pairs(base) do rebuilt[k]=v end
+rebuilt.steps,rebuilt.base,rebuilt.fromBase={base.steps[2]},base,{[2]=1}
+Polestar.Guides.Replace(base.id,rebuilt)
+function UnitIsGroupLeader(unit) return unit=="player" end
+U.InviteSent({guide=base.id,key=P.StepKey(base,2)})
+local token="12345-1-777"
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(base,2).."|"..base.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+emit(#E.GetTabs()==2 and E.GetGuide().id:find("lookup/catchup/help-",1,true)==1)
+`),[true]);
+});
+
+test('review: closing the recipient tab retries a throttled cancellation after clearing local state',()=>{
+	assert.deepEqual(run(`
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+local token=id:match("lookup/catchup/(.+)")
+p.result=3
+E.CloseTab(2)
+stub.advance(0.2)
+p.result=0
+stub.advance(2)
+local attempts=0
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then attempts=attempts+1 end end
+emit(attempts>=2)
+emit(E.GetGuide()==before and #E.GetTabs()==1)
+`),[true,true]);
+});
+
+test('review: closing the leader helper retries a throttled cancellation',()=>{
+	assert.deepEqual(run(`
+function UnitIsGroupLeader(unit) return unit=="player" end
+U.InviteSent({guide=before.id,key=P.StepKey(before,3)})
+local token="12345-1-888"
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(before,3).."|"..before.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1")
+p.receive("Ana-TestRealm","2J|E|"..token.."|1")
+p.result=3
+E.CloseTab(2)
+p.result=0
+stub.advance(2)
+local attempts=0
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then attempts=attempts+1 end end
+emit(attempts>=2)
+emit(E.GetGuide()==before and #E.GetTabs()==1)
+`),[true,true]);
+});
+
+test('review: a partial objective completed on the main tab advances helper progress without switching tabs',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/background",pack="test",title="Background fixture",steps={
+ {goals={{t="kill",quest=783,npc=1,target="Fixture",count=1,oi=1}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+stub.world.accept(783,{1,1},"Quest 783")
+stub.advance(0.5)
+local g=Polestar.Guides.Get("test/background")
+p.receive("Ana-TestRealm","2C|"..P.StepKey(g,2).."|"..g.id)
+local id=U.Command("accept")
+E.SelectTab(1)
+local mainStep=E.GetStepIndex()
+local wrongFocus=false
+Polestar.On("TABS_CHANGED",function() if E.GetGuide().id~=before.id then wrongFocus=true end end)
+stub.world.progress(783,1,1)
+stub.advance(0.5)
+local done=false
+for _,m in ipairs(p.sent) do if m.text:match("^2J|P|[%d%-]+|%d+|1$") then done=true end end
+emit(done)
+emit(not Polestar.Compat.IsQuestReadyForTurnIn(783))
+emit(E.GetGuide().id==before.id and E.GetStepIndex()==mainStep and not wrongFocus)
+`),[true,true,true]);
+});
+
+
+test('review: an omitted leader anchor maps to its exact base step, not the next kept step',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/anchor-base",pack="test",title="Anchor fixture",steps={
+ {goals={{t="accept",quest=783,title="Quest 783"}}},
+ {goals={{t="turnin",quest=783,title="Quest 783"}}},
+ {title="Later",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+local base=Polestar.Guides.Get("test/anchor-base")
+local rebuilt={}
+for k,v in pairs(base) do rebuilt[k]=v end
+rebuilt.steps,rebuilt.base,rebuilt.fromBase={base.steps[3]},base,{[3]=1}
+Polestar.Guides.Replace(base.id,rebuilt)
+p.receive("Ana-TestRealm","2C|"..P.StepKey(base,2).."|"..base.id)
+local plan=U.Command("preview")
+emit(plan and #plan.actions==1 and plan.actions[1].stage==1 or false)
+`),[true]);
+});
+
+
+test('review: an upto objective finishes at its planned cap while the catch-up tab is in the background',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/cap",pack="test",title="Partial cap fixture",steps={
+ {goals={{t="kill",quest=783,npc=1,target="Fixture",count=10,oi=1,upto=4}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+stub.world.accept(783,{10},"Quest 783")
+stub.advance(0.5)
+local g=Polestar.Guides.Get("test/cap")
+p.receive("Ana-TestRealm","2C|"..P.StepKey(g,2).."|"..g.id)
+local id=U.Command("accept")
+E.SelectTab(1)
+stub.world.progress(783,1,4)
+stub.advance(0.5)
+emit(not Polestar.Compat.IsQuestReadyForTurnIn(783))
+emit(E.TabStepDone(id)[1])
+emit(E.GetGuide().id==before.id)
+`),[true,true,true]);
+});
+
+test('review: mixed kill and interaction work cannot complete until both objectives finish',()=>{
+	assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/interact",pack="test",title="Interaction fixture",steps={
+ {goals={{t="kill",quest=783,npc=1,target="Fixture",count=1,oi=1},
+         {t="interact",quest=783,object=2,objName="Fixture object",oi=2,map=1429,x=40,y=45}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+stub.world.accept(783,{1,1},"Quest 783")
+stub.advance(0.5)
+local g=Polestar.Guides.Get("test/interact")
+p.receive("Ana-TestRealm","2C|"..P.StepKey(g,2).."|"..g.id)
+local id=U.Command("accept")
+stub.world.progress(783,1,1)
+stub.advance(0.5)
+emit(not E.TabStepDone(id)[1])
+stub.world.progress(783,2,1)
+stub.advance(0.5)
+emit(E.TabStepDone(id)[1])
+`),[true,true]);
+});
+
+test('review: cancellation keeps retrying through a prolonged throttle and stops after success',()=>{
+	assert.deepEqual(run(`
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+local token=id:match("lookup/catchup/(.+)")
+p.result=3
+E.CloseTab(2)
+for i=1,5 do stub.advance(6) end
+p.result=0
+stub.advance(6)
+local attempts=0
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then attempts=attempts+1 end end
+emit(attempts>=6)
+local sent=#p.sent
+stub.advance(12)
+local after=0
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then after=after+1 end end
+emit(after==attempts)
+`),[true,true]);
+});
+
+test('review: cancellation retries stop when the target leaves the party',()=>{
+	assert.deepEqual(run(`
+p.receive("Ana-TestRealm",text)
+local id=U.Command("accept")
+local token=id:match("lookup/catchup/(.+)")
+p.result=3
+E.CloseTab(2)
+stub.advance(0.2)
+p.leave("Ana")
+p.result=0
+stub.advance(6)
+local attempts=0
+for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then attempts=attempts+1 end end
+emit(attempts==1)
+`),[true]);
+});

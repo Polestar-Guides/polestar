@@ -11703,6 +11703,22 @@ function Engine.TabLiveSteps()
 	return out
 end
 
+-- A snapshot of an open tab's completed steps without selecting it or
+-- broadcasting a view change. Uses the same per-tab context as GetTabs.
+function Engine.TabStepDone(id)
+	local index=tabIndexOf(id)
+	if not index then return nil end
+	if not player then refreshPlayer() end
+	local was,memo=loaded,Own.doneMemo
+	use(tabs[index])
+	Own.doneMemo=nil
+	local out={}
+	for i=1,#guide.steps do out[i]=stepDone(i) and true or false end
+	use(was or tabs[activeIndex])
+	Own.doneMemo=memo
+	return out
+end
+
 -- counts: also each tab's done and total (progressLoaded: the done rules over
 -- every step of its guide), for the views that show them (the tab tooltip,
 -- the guide menu); left out otherwise, as the tab strip's every repaint and

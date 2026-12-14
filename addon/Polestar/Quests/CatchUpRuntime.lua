@@ -80,13 +80,13 @@ local function plain(goal)
 	-- directives or automation from an unrelated route into this temporary tab.
 	local out={}
 	for _,k in ipairs({"t","quest","title","text","npc","npcName","object","objName","map","x","y","f","z","area",
-		"target","count","item","itemName","oi","fromNpcs","note","location","objType","logLine","group","npcFaction"}) do
+		"target","count","item","itemName","oi","fromNpcs","note","location","objType","logLine","group","npcFaction","upto","direct"}) do
 		out[k]=goal[k]
 	end
 	return out
 end
 
-local work={kill=true,collect=true,complete=true,talk=true,use=true}
+local work={kill=true,collect=true,complete=true,talk=true,use=true,interact=true}
 
 function U.Materialize(plan, refs, Q)
 	local steps={}
@@ -103,7 +103,7 @@ function U.Materialize(plan, refs, Q)
 		end
 		if #goals==0 then
 			local t=({"accept","complete","turnin"})[a.stage]
-			local goal={t=t,quest=a.id,title=title}
+			local goal={t=t,quest=a.id,title=title,direct=a.direct}
 			if a.stage~=2 then place(Q,r,a.stage==1 and r.start or r.finish,goal) end
 			goals[1]=goal
 		end
@@ -209,6 +209,17 @@ function U.PanelClick()
 	if label then return U.Command("send") end
 end
 
+-- Engine plans may remove quest work. Catch Up must read registered work
+-- and map the resolved anchor key into that source, not reuse its index.
+function U.SourceGuide(g)
+	local seen={}
+	while g and g.base do
+		if seen[g] then return nil end
+		seen[g]=true; g=g.base
+	end
+	return g
+end
+
 local function preview(build)
 	if not invite or GetTime()-invite.time > TTL or not P.CatchUpLeader(invite.key) then
 		invite=nil
@@ -217,6 +228,10 @@ local function preview(build)
 	if C.InCombat and C.InCombat() then return ns.Print(L["Check the catch-up route after combat."]) end
 	local g,at,byHint=P.ResolveSyncStep(invite.at)
 	if not g then return ns.Print(({g=L["The leader's guide is not installed."],c=L["The leader's guide isn't for this character."],s=L["Your copy does not contain the leader's step."]})[at] or L["The catch-up step could not be found."]) end
+	local anchor=P.StepKey(g,at)
+	g=U.SourceGuide(g)
+	at=g and (P.StepAt(g,invite.at.key) or P.StepAt(g,anchor))
+	if not at then return ns.Print(L["Your copy does not contain the leader's step."]) end
 	local plan,refs=splitGuide(g,at)
 	if not plan then return ns.Print(refs) end
 	local label=g.steps[at].title or L["Step %d"]:format(at)

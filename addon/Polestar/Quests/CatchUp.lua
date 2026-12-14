@@ -8,7 +8,7 @@ ns.PartyCatchUp = CatchUp
 local ACCEPT, OBJECTIVES, TURN_IN = 1, 2, 3
 local MAX_SCOPE, MAX_VISITS, MAX_DEPTH, MAX_ACTIONS = 60, 1500, 30, 180
 local goals = { accept=ACCEPT, kill=OBJECTIVES, collect=OBJECTIVES,
-	complete=OBJECTIVES, talk=OBJECTIVES, use=OBJECTIVES, turnin=TURN_IN, direct=TURN_IN }
+	complete=OBJECTIVES, talk=OBJECTIVES, use=OBJECTIVES, interact=OBJECTIVES, turnin=TURN_IN, direct=TURN_IN }
 
 local stateRank = { done=TURN_IN, ready=OBJECTIVES, active=ACCEPT, unstarted=0 }
 
@@ -31,8 +31,9 @@ function CatchUp.Scope(guide, anchor, qualifies, state)
 			if q and stage and (not qualifies or qualifies(step,goal)) then
 				if seen[q] then
 					seen[q].stage = math.max(seen[q].stage,stage)
+					seen[q].direct = seen[q].direct or goal.direct or goal.t=="direct"
 				else
-					local entry={id=q,stage=stage}
+					local entry={id=q,stage=stage,direct=goal.direct or goal.t=="direct"}
 					seen[q],out[#out+1]=entry,entry
 				end
 			end
@@ -58,6 +59,8 @@ end
 function CatchUp.Plan(scope, env)
 	if type(scope) ~= "table" or #scope > MAX_SCOPE then return nil,"scope too large" end
 	local actions,done,blocked,visits = {},{},{},0
+	local direct={}
+	for _,root in ipairs(scope) do if root.direct then direct[root.id]=true end end
 	local function rank(id) return stateRank[env.state(id)] end
 	local function resolve(q,stage,plan,sim,stack,depth)
 		visits=visits+1
@@ -99,9 +102,9 @@ function CatchUp.Plan(scope, env)
 			end
 			stack[q]=nil
 		end
-		for i=cur+1,stage do
+		for i=direct[q] and TURN_IN or cur+1,stage do
 			if #plan>=MAX_ACTIONS then return false,"plan too large",q end
-			plan[#plan+1]={id=q,stage=i,title=quest.title}
+			plan[#plan+1]={id=q,stage=i,title=quest.title,direct=direct[q]}
 		end
 		sim[q]=stage
 		return true
