@@ -79,9 +79,14 @@ return {
 			end
 			E.SetGuide("test/pivot")
 			flush()
+			local B = GF.parts.banner
+			local guard = 0
+			while B:IsShown() and B.psKind ~= "pivot" and guard < 10 do B.Close:Click(); flush(); guard = guard + 1 end
 			Polestar.QoL.Pivot.Reset()
 			Polestar.QoL.Pivot.Check()
 			stub.advance(185)
+			guard = 0
+			while B:IsShown() and B.psKind ~= "pivot" and guard < 10 do B.Close:Click(); flush(); guard = guard + 1 end
 			local out = banner()
 			E.SetGuide("test/elwynn")
 			Polestar.QoL.Pivot.Reset()
@@ -95,9 +100,14 @@ return {
 			end
 			E.SetGuide("test/pivot")
 			flush()
+			local B = GF.parts.banner
+			local guard = 0
+			while B:IsShown() and B.psKind ~= "pivot" and guard < 10 do B.Close:Click(); flush(); guard = guard + 1 end
 			Polestar.QoL.Pivot.Reset()
 			Polestar.QoL.Pivot.Check()
 			stub.advance(185)
+			guard = 0
+			while B:IsShown() and B.psKind ~= "pivot" and guard < 10 do B.Close:Click(); flush(); guard = guard + 1 end
 			local out = banner()
 			E.SetGuide("test/elwynn")
 			Polestar.QoL.Pivot.Reset()
