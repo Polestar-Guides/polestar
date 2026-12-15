@@ -547,8 +547,8 @@ run (the claim's cells, the driller, its upgrades and items) account-wide in
 With the game's gamepad interface on, only Tetris is offered
 (`Arcade.Available`, the picker, the flight card, the guide menu's Play
 row): it plays with the gamepad (D-pad, A, B, X, Y and Start through
-`Polestar.Gamepad`, window `PolestarTetrisFrame`), and Freedoom Arcade and
-Sky Jewels (and Deep Driller) need the keyboard and mouse (`GAMES[].pad` marks a game that
+`Polestar.Gamepad`, window `PolestarTetrisFrame`), and Freedoom Arcade, Sky
+Jewels and Deep Driller need the keyboard and mouse (`GAMES[].pad` marks a game that
 plays with the gamepad). A saved `arcade.game` of another game stays as
 saved: the flight offers Tetris instead, the picker shows Tetris
 (`Arcade.Shown`), and playing Tetris from the card leaves the saved game

@@ -606,12 +606,8 @@ fn neither_the_flight_code_nor_the_game_calls_a_protected_function() {
 #[test]
 fn every_file_of_the_game_names_its_authors_and_licence() {
 	let dir = addons_dir().join("Polestar_Arcade");
-	for f in ["LICENSE", "CREDITS.md", "FREEDOOM-COPYING.txt", "FREEDOOM-CREDITS.txt", "games/skyjewels/CREDITS.md", "games/tetris/LICENSE"] {
+	for f in ["LICENSE", "CREDITS.md", "FREEDOOM-COPYING.txt", "FREEDOOM-CREDITS.txt", "games/skyjewels/CREDITS.md", "games/tetris/LICENSE", "games/driller/CREDITS.md"] {
 		assert!(dir.join(f).is_file(), "{f} is missing from Polestar_Arcade");
-	}
-	// Deep Driller once the pinned Arcade has it.
-	if dir.join("games/driller").is_dir() {
-		assert!(dir.join("games/driller/CREDITS.md").is_file(), "games/driller/CREDITS.md is missing from Polestar_Arcade");
 	}
 	let toc = std::fs::read_to_string(dir.join("Polestar_Arcade.toc")).unwrap();
 	let mut missing = vec![];

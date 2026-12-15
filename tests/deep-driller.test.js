@@ -13,7 +13,6 @@ const { findLua } = require('../tools/lib/lua');
 const ROOT = path.join(__dirname, '..');
 const DRILLER = path.join(ROOT, 'addon/Polestar_Arcade/games/driller');
 const skip = (() => {
-	if (!fs.existsSync(path.join(DRILLER, 'Driller.lua'))) return 'no Polestar_Arcade submodule with Deep Driller';
 	try {
 		findLua();
 		return false;
