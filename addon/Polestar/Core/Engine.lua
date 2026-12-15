@@ -3268,13 +3268,14 @@ function Own.untouched(g)
 end
 
 -- Another race's starting zone on the character's side (Guides.OtherStart),
--- per guide for the character's race and class.
+-- per guide for the character's race, class and side (a side picked after
+-- login, NEUTRAL_FACTION_SELECT_RESULT, reads it again).
 Own.otherCache = setmetatable({}, { __mode = "k" })
 function Own.otherStart(g)
 	if not (g and player) then return false end
 	local c = Own.otherCache[g]
-	if not (c and c.race == player.race and c.class == player.class) then
-		c = { race = player.race, class = player.class, v = Guides.OtherStart(g, player) }
+	if not (c and c.race == player.race and c.class == player.class and c.faction == player.faction) then
+		c = { race = player.race, class = player.class, faction = player.faction, v = Guides.OtherStart(g, player) }
 		Own.otherCache[g] = c
 	end
 	return c.v
@@ -23832,7 +23833,9 @@ ns.RegisterEvent("UNIT_SPELLCAST_SUCCEEDED", function(_, unit, cast, spellID)
 end, "player")
 
 ns.On("PLAYER_FACTION_CHANGED", function()
-	Own.laterCache.ids = nil
+	-- Which later quests count is the faction's (QuestDB.IsEligible): the
+	-- lists and what chainPast read from them are both read again.
+	Own.laterCache.ids, Own.pastIds = nil, nil
 	refreshPlayer()
 	requestUpdate()
 end)
