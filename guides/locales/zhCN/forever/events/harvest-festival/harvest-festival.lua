@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Harvest Festival"] = "",
+	["Harvest Festival"] = "收获节",
 
 	-- Step 2: Honor Uther at his tomb
 	["Honor Uther at his tomb"] = "",

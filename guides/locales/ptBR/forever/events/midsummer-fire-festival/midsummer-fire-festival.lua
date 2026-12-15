@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Midsummer Fire Festival"] = "",
+	["Midsummer Fire Festival"] = "Festival do Fogo do Solstício",
 
 	-- Step 1: Pick up the capital and travel quests
 	["Pick up the capital and travel quests"] = "",

@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Stranglethorn Fishing Extravaganza"] = "",
+	["Stranglethorn Fishing Extravaganza"] = "荊棘谷釣魚大賽",
 
 	-- Step 1: Get ready in Booty Bay
 	-- {area:35} Booty Bay

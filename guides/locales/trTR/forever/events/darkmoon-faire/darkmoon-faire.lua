@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Darkmoon Faire"] = "",
+	["Darkmoon Faire"] = "Kara Ay Panayırı",
 
 	-- Step 1: Which fairground is open?
 	["Which fairground is open?"] = "",

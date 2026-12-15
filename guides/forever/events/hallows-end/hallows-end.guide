@@ -15,100 +15,72 @@ step Flex for Stormwind Nougat
   when onquest 8311
   when !has 20492
   accept 8356
-
-step Flex for Stormwind Nougat
-  only Alliance
-  when onquest 8356
   task "Target the quest giver and type /flex" optional
   turnin 8356
+  collect 20492 quest 8311.1 npc 6740
 
 step Cluck for Ironforge Mint
   only Alliance
   when onquest 8311
   when !has 20490
   accept 8353
-
-step Cluck for Ironforge Mint
-  only Alliance
-  when onquest 8353
   task "Target the quest giver and type /chicken" optional
   turnin 8353
+  collect 20490 quest 8311.3 npc 5111
 
 step Do a train impression for Gnomeregan Gumdrop
   only Alliance
   when onquest 8311
   when !has 20494
   accept 8355
-
-step Do a train impression for Gnomeregan Gumdrop
-  only Alliance
-  when onquest 8355
   task "Target the quest giver and type /train" optional
   turnin 8355
+  collect 20494 quest 8311.2 npc 6826
 
 step Dance for Darnassus Marzipan
   only Alliance
   when onquest 8311
   when !has 20496
   accept 8357
-
-step Dance for Darnassus Marzipan
-  only Alliance
-  when onquest 8357
   task "Target the quest giver and type /dance" optional
   turnin 8357
+  collect 20496 quest 8311.4 npc 6735
 
 step Flex for Orgrimmar Nougat
   only Horde
   when onquest 8312
   when !has 20493
   accept 8359
-
-step Flex for Orgrimmar Nougat
-  only Horde
-  when onquest 8359
   task "Target the quest giver and type /flex" optional
   turnin 8359
+  collect 20493 quest 8312.1 npc 6929
 
 step Do a train impression for Darkspear Gumdrop
   only Horde
   when onquest 8312
   when !has 20495
   accept 8358
-
-step Do a train impression for Darkspear Gumdrop
-  only Horde
-  when onquest 8358
   task "Target the quest giver and type /train" optional
   turnin 8358
+  collect 20495 quest 8312.2 npc 11814
 
 step Dance for Thunder Bluff Marzipan
   only Horde
   when onquest 8312
   when !has 20497
   accept 8360
-
-step Dance for Thunder Bluff Marzipan
-  only Horde
-  when onquest 8360
   task "Target the quest giver and type /dance" optional
   turnin 8360
+  collect 20497 quest 8312.4 npc 6746
 
 step Cluck for Undercity Mint
   only Horde
   when onquest 8312
   when !has 20491
   accept 8354
-
-step Cluck for Undercity Mint
-  only Horde
-  when onquest 8354
   task "Target the quest giver and type /chicken" optional
   turnin 8354
-
-step Check the orphan's treat list
-  complete 8311 only Alliance
-  complete 8312 only Horde
+  collect 20491 quest 8312.3 npc 6741
 
 step Deliver the candy
   turnin 8311 only Alliance

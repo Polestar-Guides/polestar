@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Lunar Festival"] = "",
+	["Lunar Festival"] = "Festival da Lua",
 
 	-- Step 1: Visit a Lunar Festival Emissary
 	-- {npc:15892} Lunar Festival Emissary

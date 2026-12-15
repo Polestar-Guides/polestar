@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Noblegarden"] = "",
+	["Noblegarden"] = "Jardín Noble",
 
 	-- Step 1: Hunt for eggs in Elwynn Forest
 	-- {zone:1429} Elwynn Forest

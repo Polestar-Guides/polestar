@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Fireworks Spectacular"] = "",
+	["Fireworks Spectacular"] = "Spectacle de feux d’artifice",
 
 	-- Step 1: An evening of fireworks
 	["An evening of fireworks"] = "",
