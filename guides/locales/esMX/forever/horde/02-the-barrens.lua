@@ -55,7 +55,7 @@ return {
 	["{npc:3429}, on the tower"] = "{npc:3429}, en la torre",
 
 	-- Step 10: The Demon Seed
-	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed (no name in this language: may be words)
+	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed
 	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "",
 	-- {object:3525} Altar of Fire · {area:384} Dreadmist Peak
 	["{object:3525}, on {area:384}"] = "",
@@ -205,6 +205,8 @@ return {
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill
 	-- plural, as words: Razormane Flesheaters = {npc:267308} Razormane Flesheater
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:267307} (level 20 elite) needs a group of 3 and sits deep in the cave under {area:1699}, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone."] = "Estos son enemigos élite: se recomienda agruparse, busca gente con quien hacerlo. {npc:267307} (élite de nivel 20) necesita un grupo de 3 y está en lo profundo de la cueva bajo {area:1699}, pasando los Comecarnes y Rabiosos Crines de Acero (18-19, élite). Sáltalo si vas solo.",
+	-- {area:1699} Thorn Hill
+	["{area:1699} cave"] = "",
 
 	-- Step 45: The Crossroads
 	-- {npc:3338} Sergra Darkthorn · {npc:3429} Thork · {npc:3449} Darsok Swiftdagger · {npc:3432} Mankrik · {npc:3448} Tonga Runetotem · {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis · {area:383} Dry Hills · {quest:853} Apothecary Zamah · {zone:1456} Thunder Bluff
