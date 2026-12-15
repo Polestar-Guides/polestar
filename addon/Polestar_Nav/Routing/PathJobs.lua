@@ -497,8 +497,11 @@ local function slices()
 		local jobFinish = isFg and fgFinish or bgFinish
 		local jobBudget = isFg and budget or bgBudget
 		local t0 = clock()
-		local goalNeedsFreshSlice = queue[at].goalSearch and jobFinish - t0 <= math.min(0.25, jobBudget / 2)
-		if goalNeedsFreshSlice or ran and (t0 >= jobFinish or (queue[at].notify ~= nil and t0 - now >= Path.sliceMin)) then
+		local expired = t0 >= jobFinish
+		-- The first goal job can use a short remainder. Deferring it every frame
+		-- would also block the searches queued behind it.
+		local goalNeedsFreshSlice = queue[at].goalSearch and (expired or ran and jobFinish - t0 <= math.min(0.25, jobBudget / 2))
+		if goalNeedsFreshSlice or ran and (expired or (queue[at].notify ~= nil and t0 - now >= Path.sliceMin)) then
 			break
 		end
 		ran = true

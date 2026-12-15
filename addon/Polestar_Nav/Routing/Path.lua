@@ -170,16 +170,18 @@ function Safe.line(job, points, from, to)
 	local solid = st and st.D.solidSamples and Grid.solidChord
 	local a = from
 	for i = 1, #points do
+		if job.goalSearch then Path.Checkpoint() end
 		local b = points[i]
 		if b.rideFrom == a then
 			if Safe.segment(job, a.x, a.y, a.x, a.y) or Safe.segment(job, b.x, b.y, b.x, b.y) then return false end
-			if solid and (solid(st,a.x,a.y,a.z,a.x,a.y,a.z) or solid(st,b.x,b.y,b.z,b.x,b.y,b.z)) then return false end
-		elseif solid and solid(st,a.x,a.y,a.z,b.x,b.y,b.z) then return false
+			if solid and (solid(st,a.x,a.y,a.z,a.x,a.y,a.z,true) or solid(st,b.x,b.y,b.z,b.x,b.y,b.z,true)) then return false end
+		elseif solid and solid(st,a.x,a.y,a.z,b.x,b.y,b.z,true) then return false
 		elseif Safe.segment(job, a.x, a.y, b.x, b.y) then return false end
 		a = b
 		tick()
 	end
-	return not Safe.segment(job, a.x, a.y, to.x, to.y) and not (solid and solid(st,a.x,a.y,a.z,to.x,to.y,to.z))
+	if job.goalSearch then Path.Checkpoint() end
+	return not Safe.segment(job, a.x, a.y, to.x, to.y) and not (solid and solid(st,a.x,a.y,a.z,to.x,to.y,to.z,true))
 end
 function Safe.xy(st, k, cell)
 	return st.x0 + (floor(k / st.ny) * st.C + floor(cell / st.C) + .5) * st.cs,
@@ -236,8 +238,8 @@ function Safe.departure(st, P, from, b)
 	local flat = math.sqrt(dx*dx + dy*dy)
 	if flat > 1.5 * SQRT2 * st.cs or math.abs(dz) > Safe.STEP + Safe.SLOPE * flat then return false end
 	local z = from.z or nz
-	return not (Grid.solidChord(st, from.x, from.y, z, nx, ny, nz)
-		or (b and Grid.solidChord(st, from.x, from.y, z, b.x, b.y, b.z or nz)))
+	return not (Grid.solidChord(st, from.x, from.y, z, nx, ny, nz, true)
+		or (b and Grid.solidChord(st, from.x, from.y, z, b.x, b.y, b.z or nz, true)))
 end
 -- A decoded cluster owns one bounded cache for its current policy. Local cells (not
 -- floors) identify this symmetric XY predicate, including long directed jump arcs.
@@ -3994,7 +3996,7 @@ local function runAny(job)
 	-- cannot cross known masonry. Check the final line, after local detours.
 	if not job.check and job.from.z and type(line) == "table" and line[2] then
 		local a, b = line[1], line[2]
-		if not b.rideFrom and Grid.solidChord(State(job.map), a.x, a.y, a.z, b.x, b.y, b.z) then
+		if not b.rideFrom and Grid.solidChord(State(job.map), a.x, a.y, a.z, b.x, b.y, b.z, true) then
 			job.yards = nil
 			return nil, "unreachable"
 		end

@@ -1924,7 +1924,7 @@ end
 -- Sparse points on fixed collision faces, not filled boxes or extra walking edges.
 -- Each point is indexed in every cluster within shoulder reach. Visit only clusters
 -- crossed by the actual chord; no grid decode, even for a long line across tiles.
-local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z)
+local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z, sliced)
 	local r, c = floor((x-x0)/TILE), floor((y-y0)/TILE)
 	local R, C = floor((X-x0)/TILE), floor((Y-y0)/TILE)
 	local points = bins[r*ny+c]
@@ -1933,8 +1933,10 @@ local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z)
 	local ds = dx*dx + dy*dy
 	local sx, sy = dx >= 0 and 1 or -1, dy >= 0 and 1 or -1
 	while true do
+		if sliced then slice() end
 		if points then
 			for i = 1, #points, 3 do
+				if sliced and i > 1 and i % 96 == 1 then slice() end
 				local u, v = points[i]-x, points[i+1]-y
 				local t = ds > 0 and math.min(1, max(0, (u*dx+v*dy)/ds)) or 0
 				local h = points[i+2] - (z+t*dz)
@@ -1952,9 +1954,11 @@ local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z)
 		points = bins[r*ny+c]
 	end
 end
-local function solidChord(st, x, y, z, X, Y, Z)
+-- Goal-owner searches can suspend a dense collision scan. The live sight
+-- reader must still return synchronously even when called during a search.
+local function solidChord(st, x, y, z, X, Y, Z, sliced)
 	local bins = st.D.solidSamples
-	return bins and z and Z and solidSweep(bins,st.x0,st.y0,st.ny,x,y,z,X,Y,Z) or false
+	return bins and z and Z and solidSweep(bins,st.x0,st.y0,st.ny,x,y,z,X,Y,Z,sliced and reserve > 0) or false
 end
 
 -- Line of sight between two path entries, walking every cell the segment between their cell centres crosses and
@@ -1968,7 +1972,7 @@ local function sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, d
 		local first, last = a == 1 and P.from, b == #P.x and P.to
 		if solidChord(st, first and first.x or st.x0+(ax+.5)*st.cs, first and first.y or st.y0+(ay+.5)*st.cs,
 			first and first.z or zOf(st.cl[k] or grid(st,k),node), last and last.x or st.x0+(bx+.5)*st.cs,
-			last and last.y or st.y0+(by+.5)*st.cs, last and last.z or zOf(st.cl[P.k[b]] or grid(st,P.k[b]),P.n[b])) then return false end
+			last and last.y or st.y0+(by+.5)*st.cs, last and last.z or zOf(st.cl[P.k[b]] or grid(st,P.k[b]),P.n[b]), true) then return false end
 	end
 	local dx, dy = bx - ax, by - ay
 	local sx, sy = dx > 0 and 1 or -1, dy > 0 and 1 or -1

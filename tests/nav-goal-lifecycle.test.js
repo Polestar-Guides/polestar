@@ -301,3 +301,68 @@ drain()
 emit({first=first,total=resumes,done=job.done})`);
 	assert.deepEqual(got, {first:0,total:1,done:true});
 });
+
+test('the first search uses an unexpired short slice and lets the next search run', () => {
+	const got = exercise(`
+P.budget,P.rushBudget,P.calmBudget=.5,.5,.5
+local now,frameAt,worst=0,0,0
+P.clock=function() return now end
+GetTime=function() return frameAt/1000 end
+GetFramerate=function() now=now+.30; return 60 end
+local point={x=-9434,y=22,z=58}
+local function search(opts)
+	local job,result=ask(0,point,point,opts)
+	job.co=coroutine.create(function()
+		now=now+.04
+		return {point},0
+	end)
+	return result
+end
+local goal,plain=search({goalSearch={}}),search({})
+for _=1,10 do
+	if not step() then break end
+	worst=math.max(worst,now-frameAt)
+	frameAt=frameAt+1000/60
+	now=frameAt
+end
+emit({goal=goal.n or 0,plain=plain.n or 0,worst=worst})`);
+	assert.equal(got.goal, 1);
+	assert.equal(got.plain, 1);
+	assert.ok(got.worst <= 0.500001, `longest shared slice took ${got.worst} ms`);
+});
+
+test('checking a dense collision tile can yield without changing the last sample hit', () => {
+	const got = exercise(`
+local ns={}
+assert(loadfile("addon/Polestar_Nav/Routing/Costs.lua"))("Polestar_Nav",ns)
+assert(loadfile("addon/Polestar_Nav/Routing/PathGrid.lua"))("Polestar_Nav",ns)
+local G,P=ns.PathGrid,ns.Path
+local points={}
+for i=1,512 do
+	points[#points+1],points[#points+2],points[#points+3]=2,2,1
+end
+points[#points+1],points[#points+2],points[#points+3]=2,1,1
+local st={D={solidSamples={[0]=points}},x0=0,y0=0,ny=1}
+local now,worst=0,0
+P.clock=function() return now end
+local answer
+local job=coroutine.create(function() answer=G.solidChord(st,1,1,0,3,1,0,true) end)
+-- Price the collision work itself with a deterministic clock in a shared half-slice.
+debug.sethook(job,function() now=now+.0015 end,"",20)
+local slices=0
+while coroutine.status(job)~="dead" do
+	local start=now
+	G.Deadline(start+.25,.125)
+	local ok,why=coroutine.resume(job)
+	assert(ok,why)
+	worst=math.max(worst,now-start)
+	slices=slices+1
+end
+debug.sethook(job)
+G.Deadline(now-.01,.125)
+local direct=G.solidChord(st,1,1,0,3,1,0)
+	emit({slices=slices,answer=answer,direct=direct,worst=worst})`);
+	assert.ok(got.slices > 1, 'collision verification resumes across slices');
+	assert.ok(got.worst <= 0.250001, `longest collision slice took ${got.worst} ms`);
+	assert.ok(got.answer && got.direct, 'both checks reach the final collision sample');
+});
