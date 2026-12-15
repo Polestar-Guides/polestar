@@ -277,3 +277,27 @@ emit({visits=visited,nodes=finished.field.nodes,active=active,worst=worst})`);
 	assert.ok(got.active >= 6, 'frontier construction spans multiple slices');
 	assert.ok(got.worst <= 0.500001, `longest slice took ${got.worst} ms`);
 });
+
+test('a goal search waits if selecting the first job already used its lane allowance', () => {
+	const got = exercise(`
+P.budget,P.rushBudget,P.calmBudget=.5,.5,.5
+local now, laneOverhead, resumes=0,0,0
+GetFramerate=function() now=now+laneOverhead; return 60 end
+P.clock=function() return now end
+local point={x=-9434,y=22,z=58}
+local job=P.Find(0,point,point,function() end,{goalSearch={}})
+job.background=true
+job.co=coroutine.create(function()
+	resumes=resumes+1
+	now=now+.04
+	return {point},0
+end)
+laneOverhead=.5
+assert(step())
+local first=resumes
+laneOverhead=0
+now=1000/60
+drain()
+emit({first=first,total=resumes,done=job.done})`);
+	assert.deepEqual(got, {first:0,total:1,done:true});
+});
