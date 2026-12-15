@@ -2785,6 +2785,17 @@ L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vend
 -- L["Friendly"] = ""
 -- L["Neutral auction house"] = ""
 -- L["Any"] = ""
+L["City"] = "Şehir"
+L["Booty Bay"] = "Booty Bay"
+L["Gadgetzan"] = "Gadgetzan"
+L["Ratchet"] = "Ratchet"
+L["Everlook"] = "Everlook"
+L["Battlemaster (%s)"] = "Savaş Ustası (%s)"
+L["Arrow to %s, about %s away."] = "Ok %s yönünde, yaklaşık %s uzakta."
+L["Arrow to %s."] = "Ok %s yönünde."
+L["Cities"] = "Şehirler"
+L["Battlegrounds"] = "Savaş alanları"
+L["Raid entrances"] = "Raid girişleri"
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "Bu etabı atlamak için sağ tıkla."

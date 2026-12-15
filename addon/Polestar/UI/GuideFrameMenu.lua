@@ -341,6 +341,37 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.ShowMenu(button, items)
 	end
 
+	-- The places page (Nearby.Places, its lists Nearby.PlaceLists): cities,
+	-- battlegrounds (the nearest battlemaster for each), dungeon and raid
+	-- entrances, each a list of its own. Back returns to the places, then to
+	-- the services.
+	local openPlaces
+	local function openPlaceList(button, entry, list)
+		local fight = InCombatLockdown and InCombatLockdown()
+		local items = {
+			{ text = L["Back"], icon = "chevron-left", onClick = function() openPlaces(button, entry) end },
+			{ separator = true },
+		}
+		for _, p in ipairs(list) do items[#items + 1] = { text = p.text, disabled = fight, onClick = p.go } end
+		W.ShowMenu(button, items)
+	end
+
+	function openPlaces(button, entry)
+		local fight = InCombatLockdown and InCombatLockdown()
+		local items = {
+			{ text = L["Back"], icon = "chevron-left", onClick = function() openNearby(button) end },
+			{ separator = true },
+		}
+		for _, page in ipairs(ns.Nav.nearby.PlaceLists(entry)) do
+			local list = page[2]
+			if #list > 0 then
+				items[#items + 1] = { text = page[1] .. "  \226\128\186", disabled = fight,
+					onClick = function() openPlaceList(button, entry, list) end }
+			end
+		end
+		W.ShowMenu(button, items)
+	end
+
 	function openNearby(button)
 		if W.MenuShown(button) then return W.HideMenu() end
 		local Nearby = ns.Nav and ns.Nav.nearby
@@ -362,6 +393,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				-- A page of its own: what to buy.
 				items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
 					onClick = function() openPage(button, e) end }
+			elseif e.places then
+				-- A page of its own: cities, battlegrounds, entrances.
+				items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
+					onClick = function() openPlaces(button, e) end }
 			elseif e.weapons then
 				-- A page of its own: which weapon to learn.
 				items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,

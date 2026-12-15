@@ -121,7 +121,101 @@ local KINDS = {
 	{ key = "stable", role = "stablemaster", label = L["Stable master"] },
 	{ key = "battlemaster", role = "battlemaster", label = L["Battlemaster"] },
 	{ key = "transmogrifier", role = "transmogrifier", label = L["Transmogrifier"] },
+	-- The places page (Nearby.Places): a city. A battleground's battlemaster
+	-- is the battlemaster kind with that battleground as its line.
+	{ key = "city", label = L["City"], under = "places" },
 }
+
+-- Cities the places page leads to: the capitals of the player's side and the
+-- neutral towns. The arrow goes to the city's innkeeper (the Codex's), the
+-- town's heart; `near`: the town's spot on its zone's map, for a town that
+-- shares the map with other inns (its innkeeper is the nearest neutral one
+-- within NEAR_TOWN map percent). With no innkeeper found, the spot itself
+-- (`near`, else the map's middle).
+local CITIES = {
+	{ key = "orgrimmar", name = "Orgrimmar", map = 1454, side = "H" },
+	{ key = "thunder-bluff", name = "Thunder Bluff", map = 1456, side = "H" },
+	{ key = "undercity", name = "Undercity", map = 1458, side = "H" },
+	{ key = "stormwind", name = "Stormwind City", map = 1453, side = "A" },
+	{ key = "ironforge", name = "Ironforge", map = 1455, side = "A" },
+	{ key = "darnassus", name = "Darnassus", map = 1457, side = "A" },
+	{ key = "booty-bay", map = 1434, near = { 27.5, 77.5 }, label = L["Booty Bay"] },
+	{ key = "gadgetzan", map = 1446, near = { 52, 28 }, label = L["Gadgetzan"] },
+	{ key = "ratchet", map = 1413, near = { 62.5, 37.5 }, label = L["Ratchet"] },
+	{ key = "everlook", map = 1452, near = { 61, 38.5 }, label = L["Everlook"] },
+}
+local NEAR_TOWN = 6
+local CITY_BY_KEY = {}
+for _, c in ipairs(CITIES) do CITY_BY_KEY[c.key] = c end
+Nearby.CITIES = CITIES
+
+-- A city's name: the client's for a capital's own map, the label for a town.
+function Nearby.CityName(city)
+	if city.label then return city.label end
+	return ns.Compat.GetMapName(city.map) or L[city.name]
+end
+
+-- The cities for this character: its side's capitals, then the neutral towns.
+function Nearby.Cities()
+	local info = ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo() or {}
+	local code = FACTION[info.faction]
+	local out = {}
+	for _, c in ipairs(CITIES) do
+		if not c.side or not code or c.side == code then
+			out[#out + 1] = { key = c.key, label = Nearby.CityName(c) }
+		end
+	end
+	return out
+end
+
+-- The battleground a battlemaster's title names ("Warsong Gulch Battlemaster"
+-- -> "Warsong Gulch"), nil for any other title. The Codex's titles are
+-- English.
+function Nearby.Battleground(sub)
+	if type(sub) ~= "string" then return nil end
+	local bg = sub:match("^(.-)%s+Battlemaster$")
+	return bg ~= "" and bg or nil
+end
+
+-- The dungeon and raid entrances (Polestar.Dungeons), in level order:
+-- { { key, label, raid, level } }; label "Name (13-18)". Empty when the
+-- Dungeons data is off or not built.
+function Nearby.Instances()
+	local D = ns.Dungeons
+	if not (D and D.IsEnabled and D.IsEnabled() and D.List and D.Load) then return {} end
+	if not D.Load() then return {} end
+	local out = {}
+	for _, d in ipairs(D.List()) do
+		if d.entrance and (d.kind == "dungeon" or d.kind == "raid") then
+			local range = ""
+			if d.minLevel and d.maxLevel then
+				range = d.minLevel == d.maxLevel and format(" (%d)", d.minLevel) or format(" (%d-%d)", d.minLevel, d.maxLevel)
+			end
+			out[#out + 1] = { key = d.key, label = d.name .. range, raid = d.kind == "raid", min = d.minLevel, max = d.maxLevel }
+		end
+	end
+	return out
+end
+
+-- The arrow to a dungeon's or raid's entrance (Dungeons.GuideTo: a trip that ends through its portal).
+function Nearby.GoInstance(key)
+	if InCombatLockdown and InCombatLockdown() then
+		ns.Print(L["Nearby services can be looked up after combat."])
+		return false
+	end
+	local D = ns.Dungeons
+	return D and D.GuideTo and D.GuideTo(key) or false
+end
+
+-- The places page, for the menus: { cities, battlegrounds, dungeons, raids }
+-- (each as above; the instances split in two, dungeons then raids).
+function Nearby.Places()
+	local dungeons, raids = {}, {}
+	for _, e in ipairs(Nearby.Instances()) do
+		if e.raid then raids[#raids + 1] = e else dungeons[#dungeons + 1] = e end
+	end
+	return { cities = Nearby.Cities(), battlegrounds = Nearby.Battlegrounds(), dungeons = dungeons, raids = raids }
+end
 local BY_KEY = {}
 for _, k in ipairs(KINDS) do BY_KEY[k.key] = k end
 local ALIAS = {
@@ -485,6 +579,38 @@ local function candidates(kind, line)
 		if not (info and info.class) then return nil, "none" end
 		return rolePlaces("class:" .. info.class)
 	end
+	if kind.key == "city" then
+		local city = CITY_BY_KEY[line or ""]
+		if not city then return nil, "none" end
+		local C = ns.Compat
+		local name = Nearby.CityName(city)
+		local best, bestD
+		for _, p in ipairs(rolePlaces("innkeeper")) do
+			if p.map == city.map then
+				local d = 0
+				if city.near then d = (p.x - city.near[1]) ^ 2 + (p.y - city.near[2]) ^ 2 end
+				if (not city.near or d <= NEAR_TOWN * NEAR_TOWN) and (not bestD or d < bestD) then best, bestD = p, d end
+			end
+		end
+		local x, y = 50, 50
+		if city.near then x, y = city.near[1], city.near[2] end
+		local place = best and { id = best.id, map = best.map, x = best.x, y = best.y, f = best.f, z = best.z }
+			or { id = 0, map = city.map, x = x, y = y }
+		place.name = name
+		place.c, place.wx, place.wy = C.MapToWorld(place.map, place.x, place.y, place.f)
+		if not place.c then return nil, "none" end
+		return { place }
+	end
+	if kind.key == "battlemaster" and line then
+		-- One battleground's battlemasters, by the battleground they queue for
+		-- (their title: "Alterac Valley Battlemaster").
+		local out = {}
+		for _, p in ipairs(rolePlaces("battlemaster")) do
+			local bg = Nearby.Battleground(p.sub)
+			if bg == line then out[#out + 1] = p end
+		end
+		return out
+	end
 	if kind.object then return objectPlaces(kind.object) end
 	local list = rolePlaces(kind.role)
 	if kind.without or kind.skip then
@@ -643,7 +769,23 @@ function Nearby.PlacesOn(key, c)
 	return list
 end
 
+-- The battlegrounds this character's side has a battlemaster for, by name:
+-- { name, ... } (empty in combat or without the Codex).
+function Nearby.Battlegrounds()
+	local list = codexReady() and candidates(BY_KEY.battlemaster)
+	if not list then return {} end
+	local seen, out = {}, {}
+	for _, p in ipairs(list) do
+		local bg = Nearby.Battleground(p.sub)
+		if bg and not seen[bg] then seen[bg] = true; out[#out + 1] = bg end
+	end
+	table.sort(out)
+	return out
+end
+
 local function kindLabel(key, line, rank)
+	if key == "city" and CITY_BY_KEY[line or ""] then return Nearby.CityName(CITY_BY_KEY[line]) end
+	if key == "battlemaster" and line then return format(L["Battlemaster (%s)"], line) end
 	if key == "trainer" and line then
 		local name = Nearby.ProfessionName(line)
 		-- Literal keys only: a translated value can arrive after Nearby loads
@@ -690,7 +832,10 @@ function Nearby.Go(key, line)
 	local zone = ns.Compat.GetMapName(place.map) or "?"
 	local Q = ns.QoL
 	local time = seconds and Q and Q.Duration and Q.Duration(seconds)
-	if time then
+	if key == "city" then
+		if time then ns.Print(format(L["Arrow to %s, about %s away."], name, time))
+		else ns.Print(format(L["Arrow to %s."], name)) end
+	elseif time then
 		ns.Print(format(L["Nearest %s: %s, %s, about %s away."], lower(kindLabel(key, line, rank)), name, zone, time))
 	else
 		ns.Print(format(L["Nearest %s: %s, %s."], lower(kindLabel(key, line, rank)), name, zone))
@@ -779,10 +924,34 @@ local function addMenu(_, root)
 				page:CreateButton(v.label, function() Nearby.Go(key) end)
 			end
 		elseif k.under then
-			-- On its page (the vendor's, the auction house's).
+			-- On its page (the vendor's, the auction house's), or the places page below.
 		else
 			local key = k.key
 			sub:CreateButton(k.label, function() Nearby.Go(key) end)
+		end
+	end
+	-- The places page: cities, battlemasters, dungeon and raid entrances.
+	local P = Nearby.Places()
+	local places = sub:CreateButton(L["Places"])
+	local cities = places:CreateButton(L["Cities"])
+	for _, c in ipairs(P.cities) do
+		local key = c.key
+		cities:CreateButton(c.label, function() Nearby.Go("city", key) end)
+	end
+	if #P.battlegrounds > 0 then
+		local bgs = places:CreateButton(L["Battlegrounds"])
+		bgs:CreateButton(L["Nearest"], function() Nearby.Go("battlemaster") end)
+		for _, bg in ipairs(P.battlegrounds) do
+			bgs:CreateButton(bg, function() Nearby.Go("battlemaster", bg) end)
+		end
+	end
+	for _, group in ipairs({ { P.dungeons, L["Dungeon entrances"] }, { P.raids, L["Raid entrances"] } }) do
+		if #group[1] > 0 then
+			local g = places:CreateButton(group[2])
+			for _, e in ipairs(group[1]) do
+				local key = e.key
+				g:CreateButton(e.label, function() Nearby.GoInstance(key) end)
+			end
 		end
 	end
 end
@@ -826,6 +995,9 @@ function Nearby.MenuItems()
 			items[#items + 1] = { key = key, label = BY_KEY[key].label, icon = ICONS[key] }
 		end
 	end
+	-- Cities, battlemasters and instance entrances: a page of their own (`places`, Nearby.Places).
+	items[#items + 1] = { separator = true }
+	items[#items + 1] = { key = "places", label = L["Places"], icon = "icon-fly", places = Nearby.Places() }
 	return items
 end
 
@@ -869,6 +1041,68 @@ local function openPage(anchor, entry, opts)
 	W.ShowMenu(anchor, items, opts and opts.menuOpts)
 end
 
+-- The places page (Nearby.Places): cities, battlegrounds, dungeon and raid
+-- entrances, each a list of its own. Back returns to the places, then to the
+-- services. The dungeons and raids for the character's level are green.
+local function placeLists(entry)
+	local P = entry.places
+	local level = UnitLevel and UnitLevel("player") or 0
+	local lists = {}
+	local cities = {}
+	for _, c in ipairs(P.cities) do
+		local key = c.key
+		cities[#cities + 1] = { text = c.label, go = function() Nearby.Go("city", key) end }
+	end
+	lists[#lists + 1] = { L["Cities"], cities }
+	local bgs = {}
+	if #P.battlegrounds > 0 then bgs[1] = { text = L["Nearest"], go = function() Nearby.Go("battlemaster") end } end
+	for _, bg in ipairs(P.battlegrounds) do
+		bgs[#bgs + 1] = { text = bg, go = function() Nearby.Go("battlemaster", bg) end }
+	end
+	lists[#lists + 1] = { L["Battlegrounds"], bgs }
+	for _, group in ipairs({ { P.dungeons, L["Dungeon entrances"] }, { P.raids, L["Raid entrances"] } }) do
+		local list = {}
+		for _, e in ipairs(group[1]) do
+			local fits = e.min and e.max and level >= e.min - 2 and level <= e.max
+			local key = e.key
+			list[#list + 1] = { text = fits and ("|cff7fd45f" .. e.label .. "|r") or e.label, go = function() Nearby.GoInstance(key) end }
+		end
+		lists[#lists + 1] = { group[2], list }
+	end
+	return lists
+end
+Nearby.PlaceLists = placeLists
+
+local openPlaces
+local function openPlaceList(anchor, entry, list, opts)
+	local W = ns.Widgets
+	local fight = InCombatLockdown and InCombatLockdown()
+	local items = {
+		{ text = L["Back"], icon = "chevron-left", onClick = function() openPlaces(anchor, entry, opts) end },
+		{ separator = true },
+	}
+	for _, p in ipairs(list) do items[#items + 1] = { text = p.text, disabled = fight, onClick = p.go } end
+	W.ShowMenu(anchor, items, opts and opts.menuOpts)
+end
+
+function openPlaces(anchor, entry, opts, back)
+	local W = ns.Widgets
+	if not (W and W.ShowMenu) then return end
+	local fight = InCombatLockdown and InCombatLockdown()
+	local items = {
+		{ text = L["Back"], icon = "chevron-left", onClick = back or function() Nearby.ShowMenu(anchor, opts) end },
+		{ separator = true },
+	}
+	for _, page in ipairs(placeLists(entry)) do
+		local list = page[2]
+		if #list > 0 then
+			items[#items + 1] = { text = page[1] .. "  \226\128\186", disabled = fight,
+				onClick = function() openPlaceList(anchor, entry, list, opts) end }
+		end
+	end
+	W.ShowMenu(anchor, items, opts and opts.menuOpts)
+end
+
 function Nearby.ShowMenu(anchor, opts)
 	local W = ns.Widgets
 	if not (W and W.ShowMenu and anchor) then return end
@@ -892,6 +1126,9 @@ function Nearby.ShowMenu(anchor, opts)
 		elseif e.weapons then
 			items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
 				onClick = function() openWeaponPage(anchor, e, opts) end }
+		elseif e.places then
+			items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
+				onClick = function() openPlaces(anchor, e, opts) end }
 		else
 			local key, line = e.key, e.line
 			items[#items + 1] = { text = e.label, icon = e.icon, disabled = fight,

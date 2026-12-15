@@ -5023,6 +5023,13 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   class, weapon (a weapon skill's line, or any), repair, reagents, vendor,
   food, general, arrows, bullets, ranged, innkeeper, bank, mailbox, auction,
   flight, stable, battlemaster.
+  The menus also have a Places page (`Nearby.Places`, `Nearby.PlaceLists`):
+  the cities (`Nearby.CITIES`: the player's side's capitals to their
+  innkeeper, the neutral towns to the inn nearest their spot on a shared
+  map, kind `city` with the city's key as its line), the battlegrounds (kind
+  battlemaster with the battleground as its line: the battlemasters whose
+  title names it, "Warsong Gulch Battlemaster"), and the dungeon and raid
+  entrances (`Dungeons.GuideTo`), those for the player's level in green.
   Food, arrows, bullets and ranged are vendors by what they sell:
   `forge data codex` gives every NPC an item lists as its vendor a role from
   the item's class and subclass (`sells_role` in forge-data's
