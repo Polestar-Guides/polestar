@@ -22,7 +22,7 @@ function M.setup(case)
 	nav.Compat.GetPlayerUnitPosition=function()
 		local p=nav.player
 		local height = p.z
-		if case=="inferred" then height=nil end
+		if case=="inferred" or case=="initialFloor" then height=nil end
 		return p.wx,p.wy,height,p.c
 	end
 	local starts={oneway=upper,open={-9465.5,74,56.8}}
@@ -73,12 +73,15 @@ function M.run(case)
 	local function at(p,t)
 		return p and math.abs(p.x-t[1])<.001 and math.abs(p.y-t[2])<.001 and math.abs(p.z-t[3])<.001
 	end
-	local goals={oneway=drop,retarget=mine,budget=mine,open=mine,inferred=mine}
+	local goals={oneway=drop,retarget=mine,budget=mine,open=mine,inferred=mine,initialFloor=mine}
 	local goal=goals[case] or elwynn
 	target(goal)
 	untilFrame(lastAnswered)
 	local old=assert(jobs[1].points)
-	for _=1,180 do step() end
+	-- A floor discovered in the five seconds after an initial heightless ask
+	-- triggers its own fresh search. Exercise that separately from a later stray.
+	local settleFrames = case=="inferred" and 360 or 180
+	for _=1,settleFrames do step() end
 	if case=="open" then
 		local x,y,z=-9530,76,58
 		place({x,y,z})
@@ -132,6 +135,15 @@ function M.run(case)
 		else
 			assert(job.rejoinWork<=20 and job.expansions>job.rejoinWork)
 		end
+		return
+	end
+	if case=="inferred" or case=="initialFloor" then
+		assert(jobs[1].job.from.z==nil and at(job.from,stray),
+			"the first ask had no client height and the recovery starts on the resolved floor")
+	end
+	if case=="initialFloor" then
+		assert(not job.rejoined and job.walkChecked and at(line[#line],goal),
+			"a newly resolved starting floor must get a checked path to the goal")
 		return
 	end
 	assert(job.rejoined and line.joinEnd>1,"expected a local turn onto the remaining walk")
