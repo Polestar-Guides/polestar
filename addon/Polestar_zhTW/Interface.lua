@@ -986,14 +986,14 @@
 --   Fuel
 --   Cargo
 --   Deep Driller is saved and paused for the fight: type %s to continue.
---   Deep Driller by kraemernet
+--   Deep Driller by hologramm0220
 --   Play Deep Driller
 --   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
 --   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
 --   Deep Driller opens after the fight.
 --   Deep Driller is saved and paused.
 --   Landed. Deep Driller is saved and paused: type %s to continue.
---   Deep Driller by kraemernet, a digging game, opens with /polestar drill.
+--   Deep Driller by hologramm0220, a digging game, opens with /polestar drill.
 --   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
@@ -6045,7 +6045,7 @@ L["Flight arcade"] = "飛行街機"
 L["Game on flights"] = "飛行時的遊戲"
 L["None: don't offer a game"] = "無：不提供遊戲"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "在剩餘一分鐘或更長的飛行中，Polestar 會提供一個遊戲供你等待時玩：petllama 的 Freedoom Arcade（Freedoom 的三個關卡，安裝了 Freedoom Arcade 插件則為完整遊戲）、RikyZ90 的三消遊戲 Sky Jewels，或 beemerwt 的 Tetris。飛行計時器下方的卡片會執行你選的遊戲。著陸前 10 秒，遊戲會儲存、暫停並關閉。/polestar arcade、/polestar jewels 和 /polestar tetris 可隨時開啟它們。 開啟遊戲的控制器介面時，只提供 Tetris，因為它可以用控制器玩：Freedoom Arcade 和 Sky Jewels 需要鍵盤和滑鼠。此時斜線指令不可用：請從指南視窗的選單或「執行指令」輸入框開啟 Tetris。"
-L["Deep Driller by kraemernet, a digging game, opens with /polestar drill."] = "kraemernet 的挖掘遊戲 Deep Driller，可用 /polestar drill 開啟。"
+L["Deep Driller by hologramm0220, a digging game, opens with /polestar drill."] = "hologramm0220 的挖掘遊戲 Deep Driller，可用 /polestar drill 開啟。"
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "同所有地城"
@@ -6272,7 +6272,7 @@ L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris �
 L["Tetris is saved and paused."] = "Tetris 已儲存並暫停。"
 L["Landed. Tetris is saved and paused: type %s to continue."] = "已著陸。Tetris 已儲存並暫停：輸入 %s 繼續。"
 L["Deep Driller"] = "Deep Driller"
-L["Deep Driller by kraemernet"] = "kraemernet 的 Deep Driller"
+L["Deep Driller by hologramm0220"] = "hologramm0220 的 Deep Driller"
 L["Play Deep Driller"] = "玩 Deep Driller"
 L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller 需要 Polestar Arcade，這是一個獨立的插件。請在 Polestar Client 的插件頁面安裝，或在 CurseForge 取得 Polestar Arcade。"
 L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller 需要 Polestar Arcade：請在角色選擇畫面的插件清單中啟用它。"

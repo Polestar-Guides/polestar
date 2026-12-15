@@ -904,14 +904,14 @@
 --   Fuel
 --   Cargo
 --   Deep Driller is saved and paused for the fight: type %s to continue.
---   Deep Driller by kraemernet
+--   Deep Driller by hologramm0220
 --   Play Deep Driller
 --   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
 --   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
 --   Deep Driller opens after the fight.
 --   Deep Driller is saved and paused.
 --   Landed. Deep Driller is saved and paused: type %s to continue.
---   Deep Driller by kraemernet, a digging game, opens with /polestar drill.
+--   Deep Driller by hologramm0220, a digging game, opens with /polestar drill.
 --   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ptBR") then return end
@@ -5964,7 +5964,7 @@ L["Flight arcade"] = "Arcade de voo"
 L["Game on flights"] = "Jogo nos voos"
 L["None: don't offer a game"] = "Nenhum: não oferecer jogo"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "Em um voo com um minuto ou mais pela frente, o Polestar oferece um jogo para a espera: Freedoom Arcade de petllama (três níveis de Freedoom, ou o jogo inteiro quando o addon Freedoom Arcade está instalado), Sky Jewels de RikyZ90, um jogo de combinar três, ou Tetris de beemerwt. O cartão abaixo do cronômetro de voo abre o que você escolher. 10 segundos antes de pousar, o jogo é salvo, pausado e fechado. /polestar arcade, /polestar jewels e /polestar tetris os abrem a qualquer momento. Com a interface de controle do jogo ativada, só o Tetris é oferecido, porque ele se joga com o controle: Freedoom Arcade e Sky Jewels precisam de teclado e mouse. Nela, os comandos de barra ficam desativados: abra o Tetris pelo menu da janela do guia ou pela caixa “Executar um comando”."
-L["Deep Driller by kraemernet, a digging game, opens with /polestar drill."] = "Deep Driller de kraemernet, um jogo de escavação, abre com /polestar drill."
+L["Deep Driller by hologramm0220, a digging game, opens with /polestar drill."] = "Deep Driller de hologramm0220, um jogo de escavação, abre com /polestar drill."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "Como todas as masmorras"
@@ -6191,7 +6191,7 @@ L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris fo
 L["Tetris is saved and paused."] = "Tetris foi salvo e pausado."
 L["Landed. Tetris is saved and paused: type %s to continue."] = "Pousou. Tetris foi salvo e pausado: digite %s para continuar."
 L["Deep Driller"] = "Deep Driller"
-L["Deep Driller by kraemernet"] = "Deep Driller de kraemernet"
+L["Deep Driller by hologramm0220"] = "Deep Driller de hologramm0220"
 L["Play Deep Driller"] = "Jogar Deep Driller"
 L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller precisa do Polestar Arcade, um addon separado. Instale-o pela página Add-ons do Polestar Client ou baixe o Polestar Arcade no CurseForge."
 L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller precisa do Polestar Arcade: ative-o na lista de AddOns na seleção de personagem."

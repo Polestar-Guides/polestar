@@ -1,5 +1,5 @@
 'use strict';
-// Deep Driller by kraemernet, one of the flight games in Polestar_Arcade (games/driller; Maps/Arcade.lua opens
+// Deep Driller by hologramm0220, one of the flight games in Polestar_Arcade (games/driller; Maps/Arcade.lua opens
 // it): loaded with the folder on the first /polestar drill, played with its keys (drilling down, the station's
 // shop, the items, pause, starting over), put away with its run saved by a fight and by a landing, offered by
 // the flight card and the settings' picker, and every text it shows translated in each of Polestar's languages.
@@ -275,5 +275,5 @@ local by = A.Card().Ask.By
 emit({ wraps = by.wordWrap == true, text = by:GetText() })`,
 	});
 	assert.equal(emitted[0].wraps, true, 'the credits line does not wrap');
-	assert.match(emitted[0].text, /Deep Driller by kraemernet$/);
+	assert.match(emitted[0].text, /Deep Driller by hologramm0220$/);
 });

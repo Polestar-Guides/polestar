@@ -623,7 +623,7 @@ fn every_file_of_the_game_names_its_authors_and_licence() {
 			|| head.contains("Contributors to the Freedoom project")
 			|| head.contains("Sky Jewels by RikyZ90")
 			|| head.contains("Tetris by beemerwt")
-			|| head.contains("Deep Driller by kraemernet");
+			|| head.contains("Deep Driller by hologramm0220");
 		let licence = head.contains("GPL") || head.contains("BSD licence: see FREEDOOM-COPYING.txt");
 		if !(head.starts_with("-- ") && whose && licence) {
 			missing.push(line.to_string());

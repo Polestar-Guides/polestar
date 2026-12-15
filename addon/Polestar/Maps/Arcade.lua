@@ -1,7 +1,7 @@
 -- The games to play on a flight while the flight timer counts down:
 -- Freedoom Arcade (petllama's Doom port), Sky Jewels (RikyZ90's
 -- match-three), Tetris (beemerwt's falling blocks) and Deep Driller (a
--- digging game by kraemernet). One setting picks the game the flight
+-- digging game by hologramm0220). One setting picks the game the flight
 -- card offers (Integrations > Flight arcade, arcade.game: "freedoom" |
 -- "skyjewels" | "tetris" | "driller" | "none", which offers nothing).
 --
@@ -107,7 +107,7 @@ local GAMES = {
 		landed = L["Landed. Tetris is saved and paused: type %s to continue."],
 	},
 	{
-		id = "driller", command = "drill", name = L["Deep Driller"], credit = L["Deep Driller by kraemernet"], play = L["Play Deep Driller"],
+		id = "driller", command = "drill", name = L["Deep Driller"], credit = L["Deep Driller by hologramm0220"], play = L["Play Deep Driller"],
 		missing = L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."],
 		disabled = L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."],
 		afterFight = L["Deep Driller opens after the fight."],
