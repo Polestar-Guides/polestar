@@ -1,4 +1,4 @@
--- env: world
+-- env: install
 -- Observe Install on a new character after the account has completed it.
 return { probes = {
 	["ui.installForAlts"] = { login = true, prepare = function()

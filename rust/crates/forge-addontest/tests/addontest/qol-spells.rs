@@ -423,7 +423,7 @@ local function card()
 	return { shown = on, kind = m and m.kind or nil, title = on and f.Title:GetText() or nil, giver = on and f.Giver:IsShown() and f.Giver:GetText() or nil,
 		route = on and f.Route:IsShown() and f.Route:GetText() or nil, icons = icons, more = on and f.SpellMore:IsShown() and f.SpellMore:GetText() or nil,
 		act = on and f.Act:IsShown() and (f.Act.Label and f.Act.Label:GetText() or f.Act:GetText()) or nil,
-		buttons = on and (f.Act:IsShown() or f.Open:IsShown() or f.ShowMe:IsShown()) or false,
+		buttons = on and f.Act:IsShown() or false,
 		laterFirst = on and select(2, f.Later:GetPoint(1)) == f or false }
 end
 local function lastCall(name)
@@ -620,4 +620,19 @@ fn a_spell_tooltip_sits_beside_the_card_never_over_its_lines() {
 	);
 	assert_eq!(out[0], json!({ "point": "TOPLEFT", "rel": true, "relPoint": "TOPRIGHT", "side": "right" }));
 	assert_eq!(out[1], json!({ "point": "TOPRIGHT", "rel": true, "relPoint": "TOPLEFT", "side": "left" }));
+}
+
+#[test]
+fn class_trainer_panel_is_removed() {
+	let out = run_qol(
+		r#"
+		emit({
+			panel = (Polestar.UI and Polestar.UI.TrainerPanel) == nil,
+			spellValue = Polestar.QoL.SpellValue == nil,
+			trainerPlan = S.TrainerPlan == nil,
+			frame = PolestarTrainerPanel == nil,
+		})
+		"#,
+	);
+	assert_eq!(out[0], json!({ "panel": true, "spellValue": true, "trainerPlan": true, "frame": true }));
 }

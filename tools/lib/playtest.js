@@ -597,9 +597,15 @@ function playData(dir, diag) {
 // simulator takes the guide's optional `train` of each like any goal and then
 // plays the steps behind `when skill` they open (on its own it takes no
 // optional goal, so it never learns a profession).
+// `skills` ({ name, rank }): the player starts with these professions at that
+// rank, whether the guide teaches them or not — a character resuming a
+// profession, so the steps behind `when skill` play from the first step on.
+// The cap is the first band the rank fits (a miner at 50 is still capped at
+// 75 until the next training), and having the profession means it was chosen:
+// the guide's optional `train` of it is taken, as with `learn`.
 // `levelOffset` (a whole number): the player is that many levels ahead of the
 // guide's level (tools/lib/playtest-level.js).
-async function playtest({ dir, manifest, official = false, filter = null, classes = null, groups = 'skip', dungeons = null, dataDir = DATA, data = null, contextDir = OFFICIAL_DIR, contextDataDir = DATA, onResult = null, workers = null, honest = false, kb = undefined, learn = null, levelOffset = 0, openStartGates = false }) {
+async function playtest({ dir, manifest, official = false, filter = null, classes = null, groups = 'skip', dungeons = null, dataDir = DATA, data = null, contextDir = OFFICIAL_DIR, contextDataDir = DATA, onResult = null, workers = null, honest = false, kb = undefined, learn = null, skills = null, levelOffset = 0, openStartGates = false }) {
 	// Validate before loading data. The pool starts processes only when a play is queued.
 	const pool = honest ? null : new LuaPool({ size: workers ?? (process.env.POLESTAR_PLAY_WORKERS === undefined ? undefined : Number(process.env.POLESTAR_PLAY_WORKERS)) });
 	const dataDiag = new Diagnostics();
@@ -611,6 +617,17 @@ async function playtest({ dir, manifest, official = false, filter = null, classe
 		const prof = data.professionNamed(name);
 		if (!prof) dataDiag.error('--learn', 0, `profession "${name}" is not in the reference data (professions.json)`);
 		else skillLines.push(prof.id);
+	}
+	const started = [];
+	for (const s of skills || []) {
+		const prof = data.professionNamed(s.name);
+		if (!prof) {
+			dataDiag.error('--skill', 0, `profession "${s.name}" is not in the reference data (professions.json)`);
+		} else {
+			const cap = (prof.ranks || []).map((r) => r.max).find((m) => m >= s.rank) || 300;
+			started.push(`w.learnSkill(${prof.id}, ${luaValue(prof.name)}, ${s.rank}, ${cap})`);
+			if (!skillLines.includes(prof.id)) skillLines.push(prof.id);
+		}
 	}
 	if (dataDiag.hasErrors()) return { results: [], diag: dataDiag, played: 0 };
 	const learnt = skillLines.length ? [`PLAYTEST_LEARN = ${luaValue(Object.fromEntries(skillLines.map((id) => [id, true])))}`] : [];
@@ -671,19 +688,22 @@ async function playtest({ dir, manifest, official = false, filter = null, classe
 			let personas = personasFor(g, arriving.get(g.id));
 			personas = [...personas, ...classPersonas(data, g, personas)];
 			for (const { race, faction } of personas) {
-				for (const cls of classesFor(data, g, race, faction, classes)) {
+				for (const [cls, way] of classesFor(data, g, race, faction, classes).flatMap((c) => waysOf(g).map((x) => [c, x]))) {
 					const pre = chainDone(chained, g, { race, faction, cls }, groups, chosen);
 					const before = levelOffsetLua(levelOffset) + [
 						pre.done.length ? `w.complete(${luaValue(pre.done)})` : '',
 						...pre.carried.map((q) => `w.onQuest(${q}, {})`),
 						...pre.open.map((q) => `w.onQuest(${q}, ${luaValue(objectivesIn(g, q))})`),
 						...learnt,
+						...started,
+						// Each way of the guide's choice is played on its own (the simulated player picks PLAYTEST_WAY).
+						...(way ? [`PLAYTEST_WAY = ${luaValue(way)}`] : []),
 					].join('\n');
 					const k = results.length;
 					results.push(null);
 					pending.push(playGuideIn(pool, sim, g, { race, faction, cls, handOver, before, groups, dungeonMaps, openStartGates }).then(([out, hand]) => {
 						const { stuck, problems } = outcome(out, handOver, hand, { race, faction, cls });
-						results[k] = { guide: g.id, race, faction, cls, ok: !stuck && !problems.length, stuck, problems, landed: hand ? hand.guide || null : null };
+						results[k] = { guide: g.id, race, faction, cls, ...(way ? { way } : {}), ok: !stuck && !problems.length, stuck, problems, landed: hand ? hand.guide || null : null };
 						if (out.startGates) results[k].startGates = out.startGates;
 						flush();
 					}));
@@ -884,8 +904,15 @@ const raceName = (r) => RACE_NAMES[r] || r;
 
 // "ok  mini/a (Human Warrior)"; "stuck mini/a (Orc Warrior) at step 2
 // "Kobolds": goal 1 (kill) stays active".
+// The ways of guide g's choice (its `way` goals: docs/GUIDE_FORMAT.md, "Ways"), each played on its own; [null] for a
+// guide without one.
+function waysOf(g) {
+	const keys = g.steps.flatMap((s) => s.goals.filter((x) => x.t === 'way').map((x) => x.way));
+	return keys.length ? keys : [null];
+}
+
 function resultLines(r) {
-	const who = `${raceName(r.race)} ${titleCase(r.cls)}`;
+	const who = `${raceName(r.race)} ${titleCase(r.cls)}${r.way ? `, way ${r.way}` : ''}`;
 	const lines = (r.startGates || []).map((gate) => `${r.guide} (${who}): start gate opened: ${gate}`);
 	if (r.ok) return [...lines, `ok  ${r.guide} (${who})`];
 	if (r.stuck && r.stuck.handOver) lines.push(`stuck ${r.guide} (${who}) at hand-over to ${r.stuck.handOver}: ${r.stuck.reason}`);
@@ -1229,6 +1256,14 @@ local function act(i, g, r)
 	elseif t == "spec" then
 		-- A specialisation: picked in the window (Engine.ToggleGoal), as a player clicks its row.
 		E.ToggleGoal(i, g.index)
+	elseif t == "way" then
+		-- A way of the guide's choice: picked in the window (Engine.ToggleGoal), as a player clicks its row; with
+		-- PLAYTEST_WAY, the way of that key (the playtest plays each way of a guide).
+		local gi = g.index
+		for k, x in ipairs(PLAYTEST_WAY and G.steps[i].goals or {}) do
+			if x.t == "way" and x.way == PLAYTEST_WAY then gi = k end
+		end
+		E.ToggleGoal(i, gi)
 	elseif t == "craft" then
 		if r.untilSkill then
 			local line = r.skillLine or r.skill
