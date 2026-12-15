@@ -637,3 +637,34 @@ emit({ holds = holds, seen = seen, closed = not F:IsShown() })
 	assert!(seen.iter().any(|v| v == "item 4306") && seen.iter().any(|v| v == "go"), "{seen:?}");
 	assert_eq!(out[1]["closed"], json!(true));
 }
+
+// #6506: row font strings must get an explicit width before SetText/GetStringHeight so wrapped
+// multi-line descriptions size the row tall enough and never overlap the next row.
+#[test]
+fn auction_buys_rows_set_explicit_text_width_before_measuring_height_6506() {
+	let db = db();
+	let out = run_with(
+		&db,
+		"",
+		"",
+		r#"
+E.SetGuide("test/ah")
+acceptAll()
+w.bank[4306] = 3
+stub.advance(1)
+AU.Show()
+stub.advance(0.5)
+local F = PolestarAuctionBuys
+local r1 = F.rows[1]
+emit({
+	rowW = r1:GetWidth() > 0,
+	titleW = r1.Title:GetWidth() > 0,
+	whyW = r1.Why:GetWidth() > 0,
+	priceW = r1.Price:GetWidth() > 0,
+	sameW = r1.Title:GetWidth() == r1.Why:GetWidth() and r1.Why:GetWidth() == r1.Price:GetWidth(),
+	fitsRow = r1.Why:GetWidth() < r1:GetWidth(),
+})
+"#,
+	);
+	assert_eq!(out[0], json!({ "rowW": true, "titleW": true, "whyW": true, "priceW": true, "sameW": true, "fitsRow": true }));
+}

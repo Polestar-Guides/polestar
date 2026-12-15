@@ -386,25 +386,26 @@ end
 
 -- A row's texts run up to its Search button while the Auction House is open, else to its edge. wait: every Search
 -- reads "Wait…", disabled (Materials.SearchWait); a search of the row's item dropped twice adds a line saying so.
-local function fill(r, item, count, title, why, open, price, wait)
+-- Set explicit widths before SetText/GetStringHeight so wrapped multi-line rows measure at their rendered width (#6506).
+local function fill(r, item, count, title, why, open, price, wait, rowW)
 	r.psItem, r.psCount, r.Item.psItem = item, count, item
 	r.Item.Icon:SetTexture(ns.Compat.ItemIcon(item) or 134400)
-	r.Title:SetText(title)
-	r.Why:SetText(why)
 	if open and ns.Materials.SearchFailed(item) then
 		price = (price and price .. "\n" or "") .. L["Auction House busy, try again"]
 	end
-	r.Price:SetText(price or "")
-	r.Price:SetShown(price ~= nil)
 	r.Search:SetShown(open)
 	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
 	r.Search:SetEnabled(not wait)
 	r.Wait:SetShown(open and wait or false)
-	local right = open and r.Search or r
-	local point = open and "LEFT" or "RIGHT"
-	r.Title:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Why:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Price:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
+	r:SetWidth(rowW)
+	local textW = math.max(1, rowW - ICON - 10 - (open and (r.Search:GetWidth() + 8) or 0))
+	r.Title:SetWidth(textW)
+	r.Why:SetWidth(textW)
+	r.Price:SetWidth(textW)
+	r.Title:SetText(title)
+	r.Why:SetText(why)
+	r.Price:SetText(price or "")
+	r.Price:SetShown(price ~= nil)
 	r:Show()
 	local height = 13 + r.Title:GetStringHeight() + r.Why:GetStringHeight()
 	if price then height = height + 3 + r.Price:GetStringHeight() end
@@ -453,6 +454,7 @@ function AU.Layout()
 	if canSearch and (#list + #mats) > 0 then hint = hint .. " " .. L["Search opens one in the Auction House with the count filled in; buying is your click."] end
 	F.Hint:SetText(hint)
 	local top = HEAD_H + 12 + F.Hint:GetStringHeight() + 12
+	local rowW = WIDTH - PAD * 2 - W.ScrollBarRoom(F.Scroll)
 	local y, cost, quoted, incomplete = 0, 0, 0, 0
 	for i, e in ipairs(list) do
 		local r = row(i)
@@ -466,7 +468,7 @@ function AU.Layout()
 		if price then cost, quoted = cost + price, quoted + 1 end
 		if not price or (info and info.short) then incomplete = incomplete + 1 end
 		fill(r, e.item, e.need, format(L["%d %s"], e.need, e.name), concat(parts, DOT), canSearch,
-			price and quoteText(price, info) or L["No cached price"], wait)
+			price and quoteText(price, info) or L["No cached price"], wait, rowW)
 		y = y + r:GetHeight() + 6
 	end
 	F.Total:SetShown(#list > 0)
@@ -502,7 +504,7 @@ function AU.Layout()
 		local parts = { e.section }
 		if e.price then parts[#parts + 1] = Theme.Approx() .. " " .. ns.MoneyText(e.price) end
 		if e.have > 0 then parts[#parts + 1] = format(L["%s held"], e.have) end
-		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch, nil, wait)
+		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch, nil, wait, rowW)
 		y = y + r:GetHeight() + 6
 	end
 	for i = #mats + 1, #F.mrows do F.mrows[i]:Hide() end
@@ -532,6 +534,7 @@ function AU.Layout()
 	end
 	-- At the Auction House already, nothing to point the arrow at.
 	local go = (#list + #mats) > 0 and not open
+	if go and matPriced == 0 then y = y + 10 end
 	F.Go:ClearAllPoints()
 	F.Go:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD, -y)
 	F.Go:SetShown(go)
