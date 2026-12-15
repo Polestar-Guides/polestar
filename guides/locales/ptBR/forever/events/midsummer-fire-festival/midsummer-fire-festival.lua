@@ -43,4 +43,31 @@ return {
 
 	-- Step 27: Hand in the dungeon flame quest
 	["Hand in the dungeon flame quest"] = "",
+
+	-- Step 28: Steal the flame of Orgrimmar
+	-- {zone:1454} Orgrimmar
+	["Steal the flame of {zone:1454}"] = "",
+
+	-- Step 29: Steal the flame of Thunder Bluff
+	-- {zone:1456} Thunder Bluff
+	["Steal the flame of {zone:1456}"] = "",
+
+	-- Step 30: Steal the flame of Undercity
+	-- {zone:1458} Undercity
+	["Steal the flame of {zone:1458}"] = "",
+
+	-- Step 31: Deliver the stolen flames
+	["Deliver the stolen flames"] = "",
+
+	-- Step 32: Steal the flame of Stormwind
+	-- {zone:1453} Stormwind
+	["Steal the flame of {zone:1453}"] = "",
+
+	-- Step 33: Steal the flame of Ironforge
+	-- {zone:1455} Ironforge
+	["Steal the flame of {zone:1455}"] = "",
+
+	-- Step 34: Steal the flame of Darnassus
+	-- {zone:1457} Darnassus
+	["Steal the flame of {zone:1457}"] = "",
 }

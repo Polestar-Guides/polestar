@@ -1,6 +1,7 @@
 guide forever/events/lunar-festival
 title Lunar Festival
 category Events
+folder Lunar Festival
 levels 1-60
 zone Moonglade
 next forever/events/lunar-elders-eastern-kingdoms, forever/events/lunar-elders-kalimdor
@@ -37,10 +38,10 @@ step Buy Lunar Fireworks
 
 step Fire the rockets near the matching launchers
   when onquest 8867
-  use 21558 quest 8867.1 @29.92,14.21 map 1455 only Alliance
-  use 21571 quest 8867.2 @29.92,14.21 map 1455 only Alliance
-  use 21558 quest 8867.1 @41.27,32.36 map 1454 only Horde
-  use 21571 quest 8867.2 @41.27,32.36 map 1454 only Horde
+  use 21558 quest 8867.1 @31.42,16.83 map 1455 only Alliance
+  use 21571 quest 8867.2 @31.14,15.12 map 1455 only Alliance
+  use 21558 quest 8867.1 @41.53,32.96 map 1454 only Horde
+  use 21571 quest 8867.2 @41.18,30.57 map 1454 only Horde
 
 step Get the Lunar Festival Invitation
   zone Ironforge
@@ -65,7 +66,10 @@ step Meet Valadar in Nighthaven
 
 step Elune's Blessing
   when level>=40
-  accept 8868 group
+  when !turnedin 8868
+  when !onquest 8868
+  when group 8868
+  accept 8868
 
 step Receive Elune's Blessing at Lake Elune'ara
   when onquest 8868

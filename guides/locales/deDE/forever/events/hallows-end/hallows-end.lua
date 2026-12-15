@@ -76,6 +76,8 @@ return {
 
 	-- Step 23: Clean up a stink bomb
 	["Clean up a stink bomb"] = "",
+	-- {area:271} Southshore
+	["A bomb has to be present in {area:271} before you can clean it."] = "",
 
 	-- Step 24: Stink bombs in Southshore
 	-- {area:271} Southshore

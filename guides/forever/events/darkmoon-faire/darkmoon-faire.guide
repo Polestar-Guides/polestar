@@ -1,6 +1,7 @@
 guide forever/events/darkmoon-faire
 title Darkmoon Faire
 category Events
+folder Darkmoon Faire
 levels 1-60
 zone Azeroth
 keywords event, elwynn, mulgore, tickets, sayge, darkmoon cards
@@ -9,7 +10,7 @@ keywords event, elwynn, mulgore, tickets, sayge, darkmoon cards
 # dialogue instead of using a bag-count gate from the legacy quest data.
 
 step Which fairground is open?
-  note Check your realm calendar before traveling. The Faire alternates between Elwynn Forest and Mulgore.
+  note Open this guide in a new tab to keep your leveling route ready. Check your realm calendar before traveling. The Faire alternates between Elwynn Forest and Mulgore.
   way elwynn "Elwynn Forest, south of Goldshire" either
   way mulgore "Mulgore, below Thunder Bluff" either
 
@@ -218,6 +219,3 @@ step Exchange a completed Darkmoon deck
   when has 19267
   accept 7929
   turnin 7929
-
-step Return to your route
-  note Open your previous guide tab to resume your leveling route.

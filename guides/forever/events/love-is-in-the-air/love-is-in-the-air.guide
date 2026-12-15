@@ -1,6 +1,7 @@
 guide forever/events/love-is-in-the-air
 title Love is in the Air
 category Events
+folder Love is in the Air
 levels 1-60
 zone Azeroth
 keywords holiday, love token, dangerous love, perfume, cologne
@@ -20,7 +21,7 @@ step Buy a token and a fragrance
 
 step Get a card from a city guard
   when onquest 8903,8904
-  task "Use the fragrance and offer a Love Token to an interested guard" optional
+  task "Wear your fragrance, speak to an interested Stormwind City Guard or Undercity Guardian, and offer a Love Token" optional
   complete 8903 only Alliance
   complete 8904 only Horde
 
@@ -68,6 +69,13 @@ step Find the apothecary
   turnin 8984 only Horde
 
 step Finish at the Fragrant Cauldron
+  only Alliance
+  when turnedin 9028
+  turnin 9029 direct
+
+step Finish at the Fragrant Cauldron
+  only Horde
+  when turnedin 8984
   turnin 9029 direct
 
 step Deliver an assembled Alliance Gift Collection

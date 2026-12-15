@@ -1,6 +1,7 @@
 guide forever/events/harvest-festival
 title Harvest Festival
 category Events
+folder Harvest Festival
 levels 30-60
 zone Azeroth
 keywords holiday, uther, grom, tribute
@@ -12,11 +13,13 @@ step Honoring a Hero
 step Honor Uther at his tomb
   only Alliance
   when onquest 8149
+  when !complete 8149
   use 19850 @52.16,83.65 map 1422
 
 step Honor Grom at his monument
   only Horde
   when onquest 8150
+  when !complete 8150
   use 19851 @82.8,79.1 map 1440
 
 step Report back to the festival

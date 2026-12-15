@@ -1,6 +1,7 @@
 guide forever/events/hallows-end
 title Hallow's End
 category Events
+folder Hallow's End
 levels 10-60
 zone Azeroth
 keywords holiday, trick or treat, candy, wickerman, jesper, spoops
@@ -12,89 +13,97 @@ step Pick up the orphan's treat quest
 step Flex for Stormwind Nougat
   only Alliance
   when onquest 8311
+  when !has 20492
   accept 8356
 
 step Flex for Stormwind Nougat
   only Alliance
   when onquest 8356
-  task "Target the quest giver and type /flex"
+  task "Target the quest giver and type /flex" optional
   turnin 8356
 
 step Cluck for Ironforge Mint
   only Alliance
   when onquest 8311
+  when !has 20490
   accept 8353
 
 step Cluck for Ironforge Mint
   only Alliance
   when onquest 8353
-  task "Target the quest giver and type /chicken"
+  task "Target the quest giver and type /chicken" optional
   turnin 8353
 
 step Do a train impression for Gnomeregan Gumdrop
   only Alliance
   when onquest 8311
+  when !has 20494
   accept 8355
 
 step Do a train impression for Gnomeregan Gumdrop
   only Alliance
   when onquest 8355
-  task "Target the quest giver and type /train"
+  task "Target the quest giver and type /train" optional
   turnin 8355
 
 step Dance for Darnassus Marzipan
   only Alliance
   when onquest 8311
+  when !has 20496
   accept 8357
 
 step Dance for Darnassus Marzipan
   only Alliance
   when onquest 8357
-  task "Target the quest giver and type /dance"
+  task "Target the quest giver and type /dance" optional
   turnin 8357
 
 step Flex for Orgrimmar Nougat
   only Horde
   when onquest 8312
+  when !has 20493
   accept 8359
 
 step Flex for Orgrimmar Nougat
   only Horde
   when onquest 8359
-  task "Target the quest giver and type /flex"
+  task "Target the quest giver and type /flex" optional
   turnin 8359
 
 step Do a train impression for Darkspear Gumdrop
   only Horde
   when onquest 8312
+  when !has 20495
   accept 8358
 
 step Do a train impression for Darkspear Gumdrop
   only Horde
   when onquest 8358
-  task "Target the quest giver and type /train"
+  task "Target the quest giver and type /train" optional
   turnin 8358
 
 step Dance for Thunder Bluff Marzipan
   only Horde
   when onquest 8312
+  when !has 20497
   accept 8360
 
 step Dance for Thunder Bluff Marzipan
   only Horde
   when onquest 8360
-  task "Target the quest giver and type /dance"
+  task "Target the quest giver and type /dance" optional
   turnin 8360
 
 step Cluck for Undercity Mint
   only Horde
   when onquest 8312
+  when !has 20491
   accept 8354
 
 step Cluck for Undercity Mint
   only Horde
   when onquest 8354
-  task "Target the quest giver and type /chicken"
+  task "Target the quest giver and type /chicken" optional
   turnin 8354
 
 step Check the orphan's treat list
@@ -125,7 +134,8 @@ step Scout the Wickerman festival
 step Clean up a stink bomb
   only Alliance
   when onquest 8373
-  use 20604 quest 8373.1 @50,57.35 map 1424
+  tip A bomb has to be present in Southshore before you can clean it.
+  use 20604 quest 8373.1 @49.75,56.97 map 1424
 
 step Stink bombs in Southshore
   only Horde

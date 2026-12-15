@@ -27,9 +27,9 @@ return {
 	-- Step 4: Turn in the catch to Riggle Bassbait
 	-- {npc:15077} Riggle Bassbait
 	["Turn in the catch to {npc:15077}"] = "",
-	-- {npc:15078} Jang
-	["If winning places are gone, {npc:15078} takes Tastyfish in batches of five."] = "",
+	-- {npc:15077} Riggle Bassbait · {npc:15078} Jang
+	["If {npc:15077}'s winning places are gone, skip this step. {npc:15078} takes Tastyfish in batches of five."] = "",
 
-	-- Step 5: Optional catch exchange
-	["Optional catch exchange"] = "",
+	-- Step 5: Exchange a catch
+	["Exchange a catch"] = "",
 }

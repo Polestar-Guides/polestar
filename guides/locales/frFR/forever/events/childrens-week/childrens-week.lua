@@ -13,46 +13,38 @@ return {
 	-- Step 2: Meet your ward
 	["Meet your ward"] = "",
 
-	-- Step 3: Buy ice cream in Stormwind while you are here
-	-- {zone:1453} Stormwind
-	["Buy ice cream in {zone:1453} while you are here"] = "",
-
-	-- Step 4: Find out what your ward wants to see
+	-- Step 3: Find out what your ward wants to see
 	["Find out what your ward wants to see"] = "",
 
-	-- Step 7: Darnassus bank
+	-- Step 6: Darnassus bank
 	-- {zone:1457} Darnassus
 	["{zone:1457} bank"] = "",
 
-	-- Step 8: Ask your ward about the next errands
+	-- Step 7: Ask your ward about the next errands
 	["Ask your ward about the next errands"] = "",
 
-	-- Step 9: Get Jaina's autograph
+	-- Step 8: Get Jaina's autograph
 	["Get Jaina's autograph"] = "",
 
-	-- Step 10: Get Tigule's Strawberry Ice Cream
+	-- Step 9: Get Tigule's Strawberry Ice Cream
 	-- {item:7228} Tigule's Strawberry Ice Cream
 	["Get {item:7228}"] = "",
 
-	-- Step 11: Hand your ward the keepsakes
+	-- Step 10: Hand your ward the keepsakes
 	["Hand your ward the keepsakes"] = "",
 
-	-- Step 12: Return the whistle to the matron
+	-- Step 11: Return the whistle to the matron
 	["Return the whistle to the matron"] = "",
 
-	-- Step 13: Meet the Orgrimmar matron
+	-- Step 12: Meet the Orgrimmar matron
 	-- {zone:1454} Orgrimmar
 	["Meet the {zone:1454} matron"] = "",
 
-	-- Step 15: Buy ice cream in Orgrimmar while you are here
-	-- {zone:1454} Orgrimmar
-	["Buy ice cream in {zone:1454} while you are here"] = "",
-
-	-- Step 17: Ratchet docks
+	-- Step 15: Ratchet docks
 	-- {area:392} Ratchet
 	["{area:392} docks"] = "",
 
-	-- Step 21: Get Cairne Bloodhoof's hoofprint
+	-- Step 19: Get Cairne Bloodhoof's hoofprint
 	-- {npc:3057} Cairne Bloodhoof
 	["Get {npc:3057}'s hoofprint"] = "",
 }

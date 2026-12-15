@@ -12,7 +12,7 @@ return {
 	-- Step 1: Which fairground is open?
 	["Which fairground is open?"] = "",
 	-- {zone:1429} Elwynn Forest · {zone:1412} Mulgore
-	["Check your realm calendar before traveling. The Faire alternates between {zone:1429} and {zone:1412}."] = "",
+	["Open this guide in a new tab to keep your leveling route ready. Check your realm calendar before traveling. The Faire alternates between {zone:1429} and {zone:1412}."] = "",
 	-- {zone:1429} Elwynn Forest · {area:87} Goldshire
 	["{zone:1429}, south of {area:87}"] = "",
 	-- {zone:1412} Mulgore · {zone:1456} Thunder Bluff
@@ -45,8 +45,4 @@ return {
 
 	-- Step 33: Exchange a completed Darkmoon deck
 	["Exchange a completed Darkmoon deck"] = "",
-
-	-- Step 37: Return to your route
-	["Return to your route"] = "",
-	["Open your previous guide tab to resume your leveling route."] = "",
 }

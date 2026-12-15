@@ -1,6 +1,7 @@
 guide forever/events/childrens-week
 title Children's Week
 category Events
+folder Children's Week
 levels 10-60
 zone Azeroth
 keywords holiday, orphan, whistle, ice cream, pets
@@ -8,6 +9,7 @@ keywords holiday, orphan, whistle, ice cream, pets
 step Meet the Stormwind matron
   only Alliance
   accept 1468
+  buy 7228 npc 14481 optional
 
 step Meet your ward
   only Alliance
@@ -15,14 +17,10 @@ step Meet your ward
   use 18598 anywhere
   turnin 1468
 
-step Buy ice cream in Stormwind while you are here
-  only Alliance
-  when !turnedin 4822
-  buy 7228 npc 14481 optional
-
 step Find out what your ward wants to see
   only Alliance
   when turnedin 1468
+  when !turnedin 171
   use 18598 anywhere
   accept 1687
   accept 1558
@@ -49,6 +47,7 @@ step Darnassus bank
 step Ask your ward about the next errands
   only Alliance
   when turnedin 1468
+  when !turnedin 171
   use 18598 anywhere
   turnin 1687
   turnin 1558
@@ -71,6 +70,7 @@ step Get Tigule's Strawberry Ice Cream
 step Hand your ward the keepsakes
   only Alliance
   when turnedin 1468
+  when !turnedin 171
   use 18598 anywhere
   turnin 558
   turnin 4822
@@ -84,6 +84,7 @@ step Return the whistle to the matron
 step Meet the Orgrimmar matron
   only Horde
   accept 172
+  buy 7228 npc 14480 optional
 
 step Meet your ward
   only Horde
@@ -91,14 +92,10 @@ step Meet your ward
   use 18597 anywhere
   turnin 172
 
-step Buy ice cream in Orgrimmar while you are here
-  only Horde
-  when !turnedin 915
-  buy 7228 npc 14480 optional
-
 step Find out what your ward wants to see
   only Horde
   when turnedin 172
+  when !turnedin 5502
   use 18597 anywhere
   accept 910
   accept 911
@@ -125,6 +122,7 @@ step Lordaeron Throne Room
 step Ask your ward about the next errands
   only Horde
   when turnedin 172
+  when !turnedin 5502
   use 18597 anywhere
   turnin 910
   turnin 911
@@ -147,6 +145,7 @@ step Get Tigule's Strawberry Ice Cream
 step Hand your ward the keepsakes
   only Horde
   when turnedin 172
+  when !turnedin 5502
   use 18597 anywhere
   turnin 925
   turnin 915

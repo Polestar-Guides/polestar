@@ -1,6 +1,7 @@
 guide forever/events/stranglethorn-fishing-extravaganza
 title Stranglethorn Fishing Extravaganza
 category Events
+folder Stranglethorn Fishing Extravaganza
 levels 1-60
 zone Stranglethorn Vale
 keywords event, booty bay, riggle, speckled tastyfish, fishing, master angler
@@ -28,21 +29,21 @@ step Fish the coastal pools
 step Turn in the catch to Riggle
   when way race
   when has 19807 x40
+  tip If Riggle's winning places are gone, skip this step. Jang takes Tastyfish in batches of five.
   turnin 8193 direct
-  note If winning places are gone, Jang takes Tastyfish in batches of five.
 
-step Optional catch exchange
+step Exchange a catch
   when has 19807 x5
-  turnin 8194 direct optional
+  turnin 8194 direct
 
-step Optional catch exchange
+step Exchange a catch
   when has 19805 x1
-  turnin 8221 direct optional
+  turnin 8221 direct
 
-step Optional catch exchange
+step Exchange a catch
   when has 19806 x1
-  turnin 8224 direct optional
+  turnin 8224 direct
 
-step Optional catch exchange
+step Exchange a catch
   when has 19803 x1
-  turnin 8225 direct optional
+  turnin 8225 direct

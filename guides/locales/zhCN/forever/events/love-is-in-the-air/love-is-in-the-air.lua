@@ -15,8 +15,8 @@ return {
 
 	-- Step 3: Get a card from a city guard
 	["Get a card from a city guard"] = "",
-	-- {item:21815} Love Token
-	["Use the fragrance and offer a {item:21815} to an interested guard"] = "",
+	-- {npc:68} Stormwind City Guard · {npc:5624} Undercity Guardian · {item:21815} Love Token
+	["Wear your fragrance, speak to an interested {npc:68} or {npc:5624}, and offer a {item:21815}"] = "",
 
 	-- Step 4: Show the guard card to the investigator
 	["Show the guard card to the investigator"] = "",
@@ -46,11 +46,11 @@ return {
 	-- {object:181073} Fragrant Cauldron
 	["Finish at the {object:181073}"] = "",
 
-	-- Step 13: Deliver an assembled Alliance Gift Collection
+	-- Step 14: Deliver an assembled Alliance Gift Collection
 	-- {item:22262} Alliance Gift Collection
 	["Deliver an assembled {item:22262}"] = "",
 
-	-- Step 14: Deliver an assembled Horde Gift Collection
+	-- Step 15: Deliver an assembled Horde Gift Collection
 	-- {item:22263} Horde Gift Collection
 	["Deliver an assembled {item:22263}"] = "",
 }

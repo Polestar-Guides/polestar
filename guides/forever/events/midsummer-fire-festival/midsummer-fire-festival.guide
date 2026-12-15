@@ -1,6 +1,7 @@
 guide forever/events/midsummer-fire-festival
 title Midsummer Fire Festival
 category Events
+folder Midsummer Fire Festival
 levels 1-60
 zone Azeroth
 keywords holiday, bonfire, flames, midsummer
@@ -117,7 +118,10 @@ step Return to a festival representative
 
 step A Light in Dark Places
   when level>=50
-  accept 9319 group
+  when !turnedin 9319
+  when !onquest 9319
+  when group 9319
+  accept 9319
 
 step Visit the dungeon flames
   when onquest 9319
@@ -130,3 +134,85 @@ step Visit the dungeon flames
 step Hand in the dungeon flame quest
   when onquest 9319
   turnin 9319
+
+step Steal the flame of Orgrimmar
+  only Alliance
+  when level>=50
+  when !turnedin 9339
+  when group 9339
+  when !turnedin 9324
+  when !onquest 9324
+  collect 23179
+  accept 9324 item 23179
+
+step Steal the flame of Thunder Bluff
+  only Alliance
+  when level>=50
+  when !turnedin 9339
+  when group 9339
+  when !turnedin 9325
+  when !onquest 9325
+  collect 23180
+  accept 9325 item 23180
+
+step Steal the flame of Undercity
+  only Alliance
+  when level>=50
+  when !turnedin 9339
+  when group 9339
+  when !turnedin 9326
+  when !onquest 9326
+  collect 23181
+  accept 9326 item 23181
+
+step Deliver the stolen flames
+  only Alliance
+  when level>=50
+  when !turnedin 9339
+  when group 9339
+  turnin 9324
+  turnin 9325
+  turnin 9326
+  accept 9339
+  turnin 9339
+
+step Steal the flame of Stormwind
+  only Horde
+  when level>=50
+  when !turnedin 9365
+  when group 9365
+  when !turnedin 9330
+  when !onquest 9330
+  collect 23182
+  accept 9330 item 23182
+
+step Steal the flame of Ironforge
+  only Horde
+  when level>=50
+  when !turnedin 9365
+  when group 9365
+  when !turnedin 9331
+  when !onquest 9331
+  collect 23183
+  accept 9331 item 23183
+
+step Steal the flame of Darnassus
+  only Horde
+  when level>=50
+  when !turnedin 9365
+  when group 9365
+  when !turnedin 9332
+  when !onquest 9332
+  collect 23184
+  accept 9332 item 23184
+
+step Deliver the stolen flames
+  only Horde
+  when level>=50
+  when !turnedin 9365
+  when group 9365
+  turnin 9330
+  turnin 9331
+  turnin 9332
+  accept 9365
+  turnin 9365

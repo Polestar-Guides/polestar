@@ -14,6 +14,7 @@ return {
 	-- {area:35} Booty Bay
 	["The calendar marks this July event for US realms. Check your realm calendar for local times. Shows are hourly after dark in the capital cities and {area:35}."] = "",
 	-- {area:35} Booty Bay
+	["Watch a fireworks show in a capital city or {area:35}"] = "",
+	-- {area:35} Booty Bay
 	["{area:35} docks"] = "",
-	["Watch a fireworks show"] = "",
 }
