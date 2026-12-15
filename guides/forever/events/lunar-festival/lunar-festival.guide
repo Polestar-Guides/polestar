@@ -1,0 +1,78 @@
+guide forever/events/lunar-festival
+title Lunar Festival
+category Events
+levels 1-60
+zone Moonglade
+next forever/events/lunar-elders-eastern-kingdoms, forever/events/lunar-elders-kalimdor
+keywords holiday, moonglade, omen, elders, coin of ancestry, fireworks
+
+step Visit a Lunar Festival Emissary
+  only Alliance
+  zone Ironforge
+  accept 8870
+
+step Visit a Lunar Festival Emissary
+  only Horde
+  zone Orgrimmar
+  accept 8873
+
+step Talk to the Lunar Festival Harbinger
+  zone Ironforge
+  only Alliance
+  turnin 8870
+  accept 8867
+
+step Talk to the Lunar Festival Harbinger
+  zone Orgrimmar
+  only Horde
+  turnin 8873
+  accept 8867
+
+step Buy Lunar Fireworks
+  when onquest 8867
+  buy 21558 x8 npc 15898 @29.92,14.21 map 1455 only Alliance
+  buy 21571 x2 npc 15898 @29.92,14.21 map 1455 only Alliance
+  buy 21558 x8 npc 15898 @41.27,32.36 map 1454 only Horde
+  buy 21571 x2 npc 15898 @41.27,32.36 map 1454 only Horde
+
+step Fire the rockets near the matching launchers
+  when onquest 8867
+  use 21558 quest 8867.1 @29.92,14.21 map 1455 only Alliance
+  use 21571 quest 8867.2 @29.92,14.21 map 1455 only Alliance
+  use 21558 quest 8867.1 @41.27,32.36 map 1454 only Horde
+  use 21571 quest 8867.2 @41.27,32.36 map 1454 only Horde
+
+step Get the Lunar Festival Invitation
+  zone Ironforge
+  only Alliance
+  turnin 8867
+  accept 8883
+
+step Get the Lunar Festival Invitation
+  zone Orgrimmar
+  only Horde
+  turnin 8867
+  accept 8883
+
+step Use the invitation in the moonlight
+  when onquest 8883
+  use 21711 @28.85,16.23 map 1455 only Alliance
+  use 21711 @41.66,31.98 map 1454 only Horde
+
+step Meet Valadar in Nighthaven
+  turnin 8883
+  note Elders exchange a greeting for one Coin of Ancestry each. The two outdoor Elder routes are available when you finish. Valadar and Fariel exchange coins for festival goods in Nighthaven.
+
+step Elune's Blessing
+  when level>=40
+  accept 8868 group
+
+step Receive Elune's Blessing at Lake Elune'ara
+  when onquest 8868
+  tip Omen is a raid boss. You can receive the blessing by standing in the moonlight after he dies.
+  goto 63.89,62.50 "Lake Elune'ara" map 1450
+  complete 8868
+
+step Report to Valadar
+  when onquest 8868
+  turnin 8868

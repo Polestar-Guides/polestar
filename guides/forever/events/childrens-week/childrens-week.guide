@@ -1,0 +1,158 @@
+guide forever/events/childrens-week
+title Children's Week
+category Events
+levels 10-60
+zone Azeroth
+keywords holiday, orphan, whistle, ice cream, pets
+
+step Meet the Stormwind matron
+  only Alliance
+  accept 1468
+
+step Meet your ward
+  only Alliance
+  when onquest 1468
+  use 18598 anywhere
+  turnin 1468
+
+step Buy ice cream in Stormwind while you are here
+  only Alliance
+  when !turnedin 4822
+  buy 7228 npc 14481 optional
+
+step Find out what your ward wants to see
+  only Alliance
+  when turnedin 1468
+  use 18598 anywhere
+  accept 1687
+  accept 1558
+  accept 1479
+
+step Westfall Lighthouse
+  only Alliance
+  when onquest 1687
+  use 18598 @30.41,85.61 map 1436
+  complete 1687
+
+step Stonewrought Dam
+  only Alliance
+  when onquest 1558
+  use 18598 @47.63,14.33 map 1432
+  complete 1558
+
+step Darnassus bank
+  only Alliance
+  when onquest 1479
+  use 18598 @41.31,43.54 map 1457
+  complete 1479
+
+step Ask your ward about the next errands
+  only Alliance
+  when turnedin 1468
+  use 18598 anywhere
+  turnin 1687
+  turnin 1558
+  turnin 1479
+  accept 558
+  accept 4822
+
+step Get Jaina's autograph
+  only Alliance
+  when onquest 558
+  talk 4968
+  complete 558 @66.27,49.04 map 1445
+
+step Get Tigule's Strawberry Ice Cream
+  only Alliance
+  when onquest 4822
+  buy 7228 npc 14481 either
+  buy 7228 npc 6496 either
+
+step Hand your ward the keepsakes
+  only Alliance
+  when turnedin 1468
+  use 18598 anywhere
+  turnin 558
+  turnin 4822
+  accept 171
+
+step Return the whistle to the matron
+  only Alliance
+  when onquest 171
+  turnin 171
+
+step Meet the Orgrimmar matron
+  only Horde
+  accept 172
+
+step Meet your ward
+  only Horde
+  when onquest 172
+  use 18597 anywhere
+  turnin 172
+
+step Buy ice cream in Orgrimmar while you are here
+  only Horde
+  when !turnedin 915
+  buy 7228 npc 14480 optional
+
+step Find out what your ward wants to see
+  only Horde
+  when turnedin 172
+  use 18597 anywhere
+  accept 910
+  accept 911
+  accept 1800
+
+step Ratchet docks
+  only Horde
+  when onquest 910
+  use 18597 @62.96,38.04 map 1413
+  complete 910
+
+step Mor'shan Rampart
+  only Horde
+  when onquest 911
+  use 18597 @47.9,5.36 map 1413
+  complete 911
+
+step Lordaeron Throne Room
+  only Horde
+  when onquest 1800
+  use 18597 @65.97,36.12 map 1458
+  complete 1800
+
+step Ask your ward about the next errands
+  only Horde
+  when turnedin 172
+  use 18597 anywhere
+  turnin 910
+  turnin 911
+  turnin 1800
+  accept 925
+  accept 915
+
+step Get Cairne's hoofprint
+  only Horde
+  when onquest 925
+  talk 3057
+  complete 925 @60.3,51.68 map 1456
+
+step Get Tigule's Strawberry Ice Cream
+  only Horde
+  when onquest 915
+  buy 7228 npc 14480 either
+  buy 7228 npc 6496 either
+
+step Hand your ward the keepsakes
+  only Horde
+  when turnedin 172
+  use 18597 anywhere
+  turnin 925
+  turnin 915
+  accept 5502
+
+step Return the whistle to the matron
+  only Horde
+  when onquest 5502
+  turnin 5502

@@ -1,0 +1,11 @@
+guide forever/events/fireworks-spectacular
+title Fireworks Spectacular
+category Events
+levels 1-60
+zone Azeroth
+keywords holiday, midsummer, fireworks, booty bay
+
+step An evening of fireworks
+  note The calendar marks this July event for US realms. Check your realm calendar for local times. Shows are hourly after dark in the capital cities and Booty Bay.
+  goto 26.66,73.51 "Booty Bay docks" map 1434 optional
+  task "Watch a fireworks show"

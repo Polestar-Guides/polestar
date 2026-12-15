@@ -1,0 +1,93 @@
+guide forever/events/lunar-elders-eastern-kingdoms
+title Lunar Festival - Eastern Kingdoms Elders
+category Events
+levels 1-60
+zone Eastern Kingdoms
+pitch Collect Coins of Ancestry from outdoor Elders in Eastern Kingdoms.
+keywords holiday, lunar festival, elder, coin of ancestry
+
+step Before you travel
+  note Visit the elders you can safely reach. High-level zones can be dangerous for a low-level character. City elders shown here are in your own faction's capitals.
+
+step Graveborn the Elder
+  zone map 1420
+  turnin 8652 direct
+
+step Darkcore the Elder
+  only Horde
+  zone map 1458
+  turnin 8648 direct
+
+step Obsidian the Elder
+  zone map 1421
+  turnin 8645 direct
+
+step Meadowrun the Elder
+  zone map 1422
+  turnin 8722 direct
+
+step Moonstrike the Elder
+  zone map 1422
+  turnin 8714 direct
+
+step Windrun the Elder
+  zone map 1423
+  turnin 8688 direct
+
+step Snowcrown the Elder
+  zone map 1423
+  turnin 8650 direct
+
+step Highpeak the Elder
+  zone map 1425
+  turnin 8643 direct
+
+step Silvervein the Elder
+  zone map 1432
+  turnin 8642 direct
+
+step Goldwell the Elder
+  zone map 1426
+  turnin 8653 direct
+
+step Bronzebeard the Elder
+  only Alliance
+  zone map 1455
+  turnin 8866 direct
+
+step Ironband the Elder
+  zone map 1427
+  turnin 8651 direct
+
+step Dawnstrider the Elder
+  zone map 1428
+  turnin 8683 direct
+
+step Rumblerock the Elder
+  zone map 1428
+  turnin 8636 direct
+
+step Hammershout the Elder
+  only Alliance
+  zone map 1453
+  turnin 8646 direct
+
+step Stormbrow the Elder
+  zone map 1429
+  turnin 8649 direct
+
+step Skychaser the Elder
+  zone map 1436
+  turnin 8675 direct
+
+step Bellowrage the Elder
+  zone map 1419
+  turnin 8647 direct
+
+step Starglade the Elder
+  zone map 1434
+  turnin 8716 direct
+
+step Winterhoof the Elder
+  zone map 1434
+  turnin 8674 direct

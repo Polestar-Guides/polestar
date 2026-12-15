@@ -1,0 +1,155 @@
+guide forever/events/hallows-end
+title Hallow's End
+category Events
+levels 10-60
+zone Azeroth
+keywords holiday, trick or treat, candy, wickerman, jesper, spoops
+
+step Pick up the orphan's treat quest
+  accept 8311 only Alliance
+  accept 8312 only Horde
+
+step Flex for Stormwind Nougat
+  only Alliance
+  when onquest 8311
+  accept 8356
+
+step Flex for Stormwind Nougat
+  only Alliance
+  when onquest 8356
+  task "Target the quest giver and type /flex"
+  turnin 8356
+
+step Cluck for Ironforge Mint
+  only Alliance
+  when onquest 8311
+  accept 8353
+
+step Cluck for Ironforge Mint
+  only Alliance
+  when onquest 8353
+  task "Target the quest giver and type /chicken"
+  turnin 8353
+
+step Do a train impression for Gnomeregan Gumdrop
+  only Alliance
+  when onquest 8311
+  accept 8355
+
+step Do a train impression for Gnomeregan Gumdrop
+  only Alliance
+  when onquest 8355
+  task "Target the quest giver and type /train"
+  turnin 8355
+
+step Dance for Darnassus Marzipan
+  only Alliance
+  when onquest 8311
+  accept 8357
+
+step Dance for Darnassus Marzipan
+  only Alliance
+  when onquest 8357
+  task "Target the quest giver and type /dance"
+  turnin 8357
+
+step Flex for Orgrimmar Nougat
+  only Horde
+  when onquest 8312
+  accept 8359
+
+step Flex for Orgrimmar Nougat
+  only Horde
+  when onquest 8359
+  task "Target the quest giver and type /flex"
+  turnin 8359
+
+step Do a train impression for Darkspear Gumdrop
+  only Horde
+  when onquest 8312
+  accept 8358
+
+step Do a train impression for Darkspear Gumdrop
+  only Horde
+  when onquest 8358
+  task "Target the quest giver and type /train"
+  turnin 8358
+
+step Dance for Thunder Bluff Marzipan
+  only Horde
+  when onquest 8312
+  accept 8360
+
+step Dance for Thunder Bluff Marzipan
+  only Horde
+  when onquest 8360
+  task "Target the quest giver and type /dance"
+  turnin 8360
+
+step Cluck for Undercity Mint
+  only Horde
+  when onquest 8312
+  accept 8354
+
+step Cluck for Undercity Mint
+  only Horde
+  when onquest 8354
+  task "Target the quest giver and type /chicken"
+  turnin 8354
+
+step Check the orphan's treat list
+  complete 8311 only Alliance
+  complete 8312 only Horde
+
+step Deliver the candy
+  turnin 8311 only Alliance
+  turnin 8312 only Horde
+
+step Southshore and the Wickerman
+  when level>=25
+  accept 1658 only Alliance
+  accept 1657 only Horde
+  accept 8373 optional only Alliance
+
+step Pick up Rotten Eggs
+  only Horde
+  when level>=30
+  accept 8322
+
+step Scout the Wickerman festival
+  only Alliance
+  when onquest 1658
+  goto 55.48,69.85 "Wickerman Festival" map 1420
+  complete 1658
+
+step Clean up a stink bomb
+  only Alliance
+  when onquest 8373
+  use 20604 quest 8373.1 @50,57.35 map 1424
+
+step Stink bombs in Southshore
+  only Horde
+  when onquest 1657
+  use 20387 quest 1657.1 @50.3,57.6 map 1424
+
+step Spoil the Southshore brew
+  only Horde
+  when level>=30
+  when onquest 8322
+  turnin 8322
+  accept 8409
+
+step Report back about the Wickerman
+  when onquest 1658,1657
+  turnin 1658 only Alliance
+  turnin 1657 only Horde
+
+step Report the cleanup
+  only Alliance
+  when onquest 8373
+  turnin 8373
+
+step Report the ruined keg
+  only Horde
+  when onquest 8409
+  turnin 8409

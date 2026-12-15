@@ -1,0 +1,16 @@
+guide forever/events/noblegarden
+title Noblegarden
+category Events
+levels 1-60
+zone Azeroth
+keywords holiday, egg hunt, brightly colored egg
+
+step Hunt for eggs in Elwynn Forest
+  only Alliance
+  tip Look around buildings, fences and trees near Goldshire for Brightly Colored Eggs. Check the in-game calendar for the short event window.
+  interact 113768 @44.37,66.27 map 1429
+
+step Hunt for eggs in Durotar
+  only Horde
+  tip Look around buildings, fences and trees near Razor Hill for Brightly Colored Eggs. Check the in-game calendar for the short event window.
+  interact 113768 @53.79,43.42 map 1411

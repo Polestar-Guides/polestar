@@ -1,0 +1,18 @@
+guide forever/events/new-year-celebrations
+title New Year Celebrations!
+category Events
+levels 1-60
+zone Azeroth
+keywords holiday, new year, fireworks, smokywood
+
+# Both quest records are in the Forever data; check that the realm is
+# running the event before relying on the seasonal giver.
+
+step New Year supplies
+  note Check your realm's announcements for the holiday. This delivery is available when the Smokywood Pastures Celebrant offers it.
+  accept 8860 only Alliance
+  accept 8861 only Horde
+
+step Deliver the Smokywood Supplies
+  turnin 8860 only Alliance
+  turnin 8861 only Horde

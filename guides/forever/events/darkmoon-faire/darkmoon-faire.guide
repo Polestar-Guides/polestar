@@ -1,0 +1,223 @@
+guide forever/events/darkmoon-faire
+title Darkmoon Faire
+category Events
+levels 1-60
+zone Azeroth
+keywords event, elwynn, mulgore, tickets, sayge, darkmoon cards
+
+# Prize Tickets are a currency in Forever. Leave redemption to Gelvas'
+# dialogue instead of using a bag-count gate from the legacy quest data.
+
+step Which fairground is open?
+  note Check your realm calendar before traveling. The Faire alternates between Elwynn Forest and Mulgore.
+  way elwynn "Elwynn Forest, south of Goldshire" either
+  way mulgore "Mulgore, below Thunder Bluff" either
+
+step Get a fortune from Sayge
+  when way elwynn
+  talk 14822 @42.13,69 map 1429
+
+step Get a fortune from Sayge
+  when way mulgore
+  talk 14822 @37.83,45.18 map 1412 live
+
+step Tickets and prizes
+  note The turn-ins below show when you have the requested materials and meet the quest's level. Low-tier exchanges stop appearing as your Darkmoon Faire reputation rises. You can repeat available exchanges from the NPC's dialogue.
+  task "Choose the ticket rewards you want to save for" optional
+
+step Trade supplies for tickets
+  when !rep 909 Neutral+500
+  when has 2309 x3
+  turnin 7881 direct
+
+step Trade supplies for tickets
+  when !rep 909 Neutral+500
+  when has 3240 x10
+  turnin 7889 direct
+
+step Trade supplies for tickets
+  when !rep 909 Neutral+500
+  when has 4363 x5
+  turnin 7894 direct
+
+step Trade supplies for tickets
+  when !rep 909 Neutral+500
+  when has 5134 x5
+  turnin 7899 direct
+
+step Trade supplies for tickets
+  when level>=10
+  when !rep 909 Neutral+1100
+  when has 2314 x3
+  turnin 7882 direct
+
+step Trade supplies for tickets
+  when level>=10
+  when !rep 909 Neutral+1100
+  when has 3486 x7
+  turnin 7890 direct
+
+step Trade supplies for tickets
+  when level>=10
+  when !rep 909 Neutral+1100
+  when has 4375 x7
+  turnin 7895 direct
+
+step Trade supplies for tickets
+  when level>=10
+  when !rep 909 Neutral+1100
+  when has 11407 x5
+  turnin 7900 direct
+
+step Trade supplies for tickets
+  when level>=20
+  when !rep 909 Neutral+1700
+  when has 5739 x3
+  turnin 7883 direct
+
+step Trade supplies for tickets
+  when level>=20
+  when !rep 909 Neutral+1700
+  when has 3835 x3
+  turnin 7891 direct
+
+step Trade supplies for tickets
+  when level>=20
+  when !rep 909 Neutral+1700
+  when has 9313 x36
+  turnin 7896 direct
+
+step Trade supplies for tickets
+  when level>=20
+  when !rep 909 Neutral+1700
+  when has 4582 x5
+  turnin 7901 direct
+
+step Trade supplies for tickets
+  when level>=30
+  when !rep 909 Neutral+2500
+  when has 8185 x1
+  turnin 7884 direct
+
+step Trade supplies for tickets
+  when level>=30
+  when !rep 909 Neutral+2500
+  when has 7945 x1
+  turnin 7892 direct
+
+step Trade supplies for tickets
+  when level>=30
+  when !rep 909 Neutral+2500
+  when has 11590 x6
+  turnin 7897 direct
+
+step Trade supplies for tickets
+  when level>=30
+  when !rep 909 Neutral+2500
+  when has 5117 x5
+  turnin 7902 direct
+
+step Trade supplies for tickets
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 15564 x8
+  when !turnedin 7885
+  turnin 7885 direct
+
+step Repeat the supplies exchange
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 15564 x8
+  when turnedin 7885
+  turnin 7941 direct
+
+step Trade supplies for tickets
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 12644 x8
+  when !turnedin 7893
+  turnin 7893 direct
+
+step Repeat the supplies exchange
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 12644 x8
+  when turnedin 7893
+  turnin 7939 direct
+
+step Trade supplies for tickets
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 15994 x6
+  when !turnedin 7898
+  turnin 7898 direct
+
+step Repeat the supplies exchange
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 15994 x6
+  when turnedin 7898
+  turnin 7942 direct
+
+step Trade supplies for tickets
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 11404 x10
+  when !turnedin 7903
+  turnin 7903 direct
+
+step Repeat the supplies exchange
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 11404 x10
+  when turnedin 7903
+  turnin 7943 direct
+
+step Trade supplies for tickets
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 19933 x10
+  when !turnedin 8222
+  turnin 8222 direct
+
+step Repeat the supplies exchange
+  when level>=40
+  when !rep 909 Friendly+5999
+  when has 19933 x10
+  when turnedin 8222
+  turnin 8223 direct
+
+step Redeem a Darkmoon prize in Elwynn Forest
+  when way elwynn
+  when level>=6
+  note Check Darkmoon Prize Tickets in your currency tab. Gelvas offers a 14-slot bag for 50 tickets at level 6 and two necklaces for 1,200 tickets each at level 55.
+  talk 14828 @41.5,68.87 map 1429
+
+step Redeem a Darkmoon prize in Mulgore
+  when way mulgore
+  when level>=6
+  note Check Darkmoon Prize Tickets in your currency tab. Gelvas offers a 14-slot bag for 50 tickets at level 6 and two necklaces for 1,200 tickets each at level 55.
+  talk 14828 @38.15,44.66 map 1412 live
+
+step Exchange a completed Darkmoon deck
+  when has 19228
+  accept 7907
+  turnin 7907
+
+step Exchange a completed Darkmoon deck
+  when has 19277
+  accept 7927
+  turnin 7927
+
+step Exchange a completed Darkmoon deck
+  when has 19257
+  accept 7928
+  turnin 7928
+
+step Exchange a completed Darkmoon deck
+  when has 19267
+  accept 7929
+  turnin 7929
+
+step Return to your route
+  note Open your previous guide tab to resume your leveling route.

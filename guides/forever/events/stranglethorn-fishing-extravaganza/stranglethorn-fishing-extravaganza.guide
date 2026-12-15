@@ -1,0 +1,48 @@
+guide forever/events/stranglethorn-fishing-extravaganza
+title Stranglethorn Fishing Extravaganza
+category Events
+levels 1-60
+zone Stranglethorn Vale
+keywords event, booty bay, riggle, speckled tastyfish, fishing, master angler
+
+step Get ready in Booty Bay
+  note The contest begins Sundays at 2 p.m. realm time. Bring a fishing pole, lures and empty bag space. Set your hearth here if you want a faster trip back.
+  goto 27.35,76.88 "Riggle Bassbait"
+
+step Choose a goal
+  way race "Compete for Master Angler" either
+  way exchange "Exchange fish I already have" either
+
+step Fish the coastal pools
+  when way race
+  tip Schools can disappear once the available winning places are filled. Move to the next school when a pool is empty.
+  loop
+  goto 24.9,66.2
+  goto 23.8,62.5
+  goto 26.2,58.3
+  goto 22.9,56.4
+  goto 26.0,48.8
+  goto 27.0,44.3
+  collect 19807 x40
+
+step Turn in the catch to Riggle
+  when way race
+  when has 19807 x40
+  turnin 8193 direct
+  note If winning places are gone, Jang takes Tastyfish in batches of five.
+
+step Optional catch exchange
+  when has 19807 x5
+  turnin 8194 direct optional
+
+step Optional catch exchange
+  when has 19805 x1
+  turnin 8221 direct optional
+
+step Optional catch exchange
+  when has 19806 x1
+  turnin 8224 direct optional
+
+step Optional catch exchange
+  when has 19803 x1
+  turnin 8225 direct optional
