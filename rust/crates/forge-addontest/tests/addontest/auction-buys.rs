@@ -637,3 +637,37 @@ emit({ holds = holds, seen = seen, closed = not F:IsShown() })
 	assert!(seen.iter().any(|v| v == "item 4306") && seen.iter().any(|v| v == "go"), "{seen:?}");
 	assert_eq!(out[1]["closed"], json!(true));
 }
+
+// #6506: long wrapped quest-and-source lines in Auction House buys must size rows with explicit column widths
+// so rows with multi-line explanations and price lines do not overlap the next row.
+#[test]
+fn long_wrapped_rows_keep_explicit_widths_and_grow_above_single_line_height_6506() {
+	let db = db();
+	let out = run(
+		&db,
+		r#"
+E.SetGuide("test/ah")
+stub.advance(5)
+CT.Later()
+w.bank[4306] = 3
+stub.advance(1)
+AU.MenuItem().onClick()
+stub.advance(0.5)
+local F = PolestarAuctionBuys
+local r1, r2 = F.rows[1], F.rows[2]
+local single = 13 + r1.Title:GetLineHeight() + r1.Why:GetLineHeight() + 3 + r1.Price:GetLineHeight()
+emit({
+	w = r1.Why:GetWidth() or 0,
+	whyH = r1.Why:GetStringHeight(),
+	lineH = r1.Why:GetLineHeight(),
+	r1H = r1:GetHeight(),
+	single = single,
+	gapOk = r1:GetHeight() > single and r2:IsShown(),
+})
+"#,
+	);
+	let v = &out[0];
+	assert!(v["w"].as_f64().unwrap_or(0.0) > 100.0, "expected explicit text width on r.Why: {v:?}");
+	assert!(v["whyH"].as_f64().unwrap() > v["lineH"].as_f64().unwrap(), "expected wrapped multi-line height: {v:?}");
+	assert_eq!(v["gapOk"], json!(true), "row height must grow beyond single-line height: {v:?}");
+}

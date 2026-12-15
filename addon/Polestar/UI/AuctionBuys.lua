@@ -326,8 +326,9 @@ local function build()
 
 	-- The running profession guide's materials to buy (Materials.BuyRows), under the quest items.
 	F.MatHead = W.Text(F.Body, "caption", "textDim")
+	F.MatHead:SetWidth(WIDTH - PAD * 2)
 	F.MatHead:SetJustifyH("LEFT")
-	F.MatHead:SetWordWrap(false)
+	F.MatHead:SetWordWrap(true)
 	-- What the materials to buy come to, under the list (#4274).
 	F.MatTotal = W.Text(F, "label", "text")
 	F.MatTotal:SetWidth(WIDTH - PAD * 2)
@@ -384,11 +385,25 @@ local function row(i, pool)
 	return r
 end
 
--- A row's texts run up to its Search button while the Auction House is open, else to its edge. wait: every Search
--- reads "Wait…", disabled (Materials.SearchWait); a search of the row's item dropped twice adds a line saying so.
-local function fill(r, item, count, title, why, open, price, wait)
+-- A row's texts wrap to the row width up to its Search button while the Auction House is open, else to its edge.
+-- Explicit widths before SetText/GetStringHeight let wrapped lines measure immediately on first layout (#6506).
+local function fill(r, item, count, title, why, open, price, wait, rowW)
 	r.psItem, r.psCount, r.Item.psItem = item, count, item
 	r.Item.Icon:SetTexture(ns.Compat.ItemIcon(item) or 134400)
+	r.Search:SetShown(open)
+	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
+	r.Search:SetEnabled(not wait)
+	r.Wait:SetShown(open and wait or false)
+	local tw = math.max(40, (rowW or WIDTH - PAD * 2) - ICON - 10 - (open and ((r.Search:GetWidth() or 0) + 8) or 0))
+	r.Title:ClearAllPoints()
+	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", 10, 0)
+	r.Title:SetWidth(tw)
+	r.Why:ClearAllPoints()
+	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -3)
+	r.Why:SetWidth(tw)
+	r.Price:ClearAllPoints()
+	r.Price:SetPoint("TOPLEFT", r.Why, "BOTTOMLEFT", 0, -3)
+	r.Price:SetWidth(tw)
 	r.Title:SetText(title)
 	r.Why:SetText(why)
 	if open and ns.Materials.SearchFailed(item) then
@@ -396,19 +411,10 @@ local function fill(r, item, count, title, why, open, price, wait)
 	end
 	r.Price:SetText(price or "")
 	r.Price:SetShown(price ~= nil)
-	r.Search:SetShown(open)
-	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
-	r.Search:SetEnabled(not wait)
-	r.Wait:SetShown(open and wait or false)
-	local right = open and r.Search or r
-	local point = open and "LEFT" or "RIGHT"
-	r.Title:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Why:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Price:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
 	r:Show()
-	local height = 13 + r.Title:GetStringHeight() + r.Why:GetStringHeight()
-	if price then height = height + 3 + r.Price:GetStringHeight() end
-	r:SetHeight(math.max(ROW_H, math.ceil(height)))
+	local height = 13 + math.ceil(r.Title:GetStringHeight()) + math.ceil(r.Why:GetStringHeight())
+	if price then height = height + 3 + math.ceil(r.Price:GetStringHeight()) end
+	r:SetHeight(math.max(ROW_H, height))
 end
 
 local function quoteText(price, info)
@@ -454,11 +460,14 @@ function AU.Layout()
 	F.Hint:SetText(hint)
 	local top = HEAD_H + 12 + F.Hint:GetStringHeight() + 12
 	local y, cost, quoted, incomplete = 0, 0, 0, 0
+	local barRoom = W.ScrollBarRoom(F.Scroll)
+	local rowW = (WIDTH - PAD * 2) - barRoom
 	for i, e in ipairs(list) do
 		local r = row(i)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", F.Body, "TOPLEFT", 0, -y)
-		r:SetPoint("TOPRIGHT", F.Body, "TOPRIGHT", -W.ScrollBarRoom(F.Scroll), -y)
+		r:SetPoint("TOPRIGHT", F.Body, "TOPRIGHT", -barRoom, -y)
+		r:SetWidth(rowW)
 		local parts = { format(L["For %s"], questNames(e)), AU.Why(e) }
 		if e.have > 0 then parts[#parts + 1] = format(L["%d in your bags and bank"], e.have) end
 		local price, info
@@ -466,7 +475,7 @@ function AU.Layout()
 		if price then cost, quoted = cost + price, quoted + 1 end
 		if not price or (info and info.short) then incomplete = incomplete + 1 end
 		fill(r, e.item, e.need, format(L["%d %s"], e.need, e.name), concat(parts, DOT), canSearch,
-			price and quoteText(price, info) or L["No cached price"], wait)
+			price and quoteText(price, info) or L["No cached price"], wait, rowW)
 		y = y + r:GetHeight() + 6
 	end
 	F.Total:SetShown(#list > 0)
@@ -491,18 +500,20 @@ function AU.Layout()
 		if #list > 0 then y = y + 6 end
 		F.MatHead:ClearAllPoints()
 		F.MatHead:SetPoint("TOPLEFT", F.Body, "TOPLEFT", 0, -y)
+		F.MatHead:SetWidth(rowW)
 		F.MatHead:SetText(format(L["MATERIALS FOR %s"], ns.Upper(mats[1].guideTitle)))
-		y = y + 20
+		y = y + math.max(20, math.ceil(F.MatHead:GetStringHeight()) + 6)
 	end
 	for i, e in ipairs(mats) do
 		local r = row(i, F.mrows)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", F.Body, "TOPLEFT", 0, -y)
-		r:SetPoint("TOPRIGHT", F.Body, "TOPRIGHT", -W.ScrollBarRoom(F.Scroll), -y)
+		r:SetPoint("TOPRIGHT", F.Body, "TOPRIGHT", -barRoom, -y)
+		r:SetWidth(rowW)
 		local parts = { e.section }
 		if e.price then parts[#parts + 1] = Theme.Approx() .. " " .. ns.MoneyText(e.price) end
 		if e.have > 0 then parts[#parts + 1] = format(L["%s held"], e.have) end
-		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch, nil, wait)
+		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch, nil, wait, rowW)
 		y = y + r:GetHeight() + 6
 	end
 	for i = #mats + 1, #F.mrows do F.mrows[i]:Hide() end
