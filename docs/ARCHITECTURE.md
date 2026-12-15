@@ -4783,6 +4783,9 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   (Walk.Aim), so without it a route from the Ruins of Lordaeron went by the
   Undercity's lift all the way out. `Dismiss` is `Nav.ClearTarget`: the
   guide's goal stays hidden until the guide moves on.
+- **Engine suppression** (minor 2). An addon that suppresses the Engine
+  waypoint must call `SuppressEngine(owner, false)` with the same owner when
+  it disables itself or turns off the feature that asked for suppression.
 - **Plan to anywhere** (`nav.mapPlan`, on): Shift-click empty space on the
   world map (a canvas click handler, so it takes the click before the map
   zooms) or the minimap; Alt-click anywhere on the world map, its icons

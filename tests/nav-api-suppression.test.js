@@ -4,10 +4,10 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-function run(script) {
+function run(script, files = []) {
 	return runAddon({
 		stubs: ['stub_nav.lua'],
-		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml', ...files] }],
 		login: true,
 		script: `local N, API, nav = Polestar.Nav, Polestar.Nav.API, stub.nav
 local function label() local t = N.GetTarget(); return t and t.label or false end
@@ -79,4 +79,48 @@ r.restored = label()
 emit(r)`);
 	assert.deepEqual(out, { held: false, released: 'Camp', stale: false, replaced: 'Replacement',
 		hidden: false, restored: 'First' });
+});
+
+test('the bug report names the owners suppressing the Engine waypoint in order', () => {
+	const out = run(`
+Polestar.Compat = nav.Compat
+local function arrowLine()
+	local details = Polestar.UI.Report.Details()
+	for i, kind in ipairs(details.kinds) do
+		if kind == "arrow" then return details.lines[i] end
+	end
+end
+API.SuppressEngine("Zebra", true)
+API.SuppressEngine("Alpha", true)
+local r = { both = arrowLine() }
+API.Navigate("Helper", 9000, 0.25, 0.75, "Camp")
+r.override = arrowLine()
+API.Cancel("Helper")
+API.SuppressEngine("Alpha", false)
+r.oneLeft = arrowLine()
+N.HoldNothing()
+r.held = arrowLine()
+N.Unhold()
+Polestar.SetPaused(true)
+r.paused = arrowLine()
+Polestar.SetPaused(false)
+nav.setWaypoint(nil)
+r.empty = arrowLine()
+wp("First", 1)
+N.ClearTarget()
+r.dismissed = arrowLine()
+wp("Second", 2)
+r.newWaypoint = arrowLine()
+API.SuppressEngine("Zebra", false)
+r.restored = arrowLine()
+emit(r)`, ['Core/Compat.lua', 'UI/UI.lua', 'UI/Report.lua']);
+	assert.equal(out.both, 'Arrow: kept off by Alpha, Zebra');
+	assert.match(out.override, /^Arrow: Camp/);
+	assert.equal(out.oneLeft, 'Arrow: kept off by Zebra');
+	assert.equal(out.held, 'Arrow: none');
+	assert.equal(out.paused, 'Arrow: none');
+	assert.equal(out.empty, 'Arrow: none');
+	assert.equal(out.dismissed, 'Arrow: none');
+	assert.equal(out.newWaypoint, 'Arrow: kept off by Zebra');
+	assert.match(out.restored, /^Arrow: Second/);
 });

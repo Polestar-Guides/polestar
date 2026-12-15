@@ -264,7 +264,13 @@ end
 local function arrowLine()
 	local N = ns.Nav
 	local t = N and N.GetTarget and N.GetTarget()
-	if not t then return L["Arrow: none"] end
+	if not t then
+		local owners = N and N.GetEngineSuppressors and N.GetEngineSuppressors()
+		if owners then
+			return cut((L["Arrow: kept off by %s"]):format(oneLine(plain(table.concat(owners, ", ")))))
+		end
+		return L["Arrow: none"]
+	end
 	local line = (L["Arrow: %s"]):format(plain(t.label or "?"))
 	local d = N.GetDistance and N.GetDistance()
 	-- Always yards, whatever nav.distanceUnit says: the report is read by
