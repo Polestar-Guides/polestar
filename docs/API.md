@@ -129,7 +129,10 @@ on it carry over to the steps it kept, as for any guide that changed.
 `fn(dungeonKey)` when it builds a dungeon heads-up; return a short line of
 text, or `nil` for no line. Providers are called in owner-name order. A
 provider error or a non-string result leaves its line out without stopping
-the card or other providers. Only the first line of a string is shown.
+the card or other providers. Each provider can contribute the first line of
+its string. The card keeps at most two nonempty provider lines in owner-name
+order. A line longer than 80 UTF-8 characters is shortened to 77 characters
+followed by `...`.
 Registering the same owner replaces its provider; pass `nil` as `fn` to
 remove it. Returns `true`, or `false` for an invalid owner or provider. The
 registration lasts until reload. It does not show or refresh a card itself.

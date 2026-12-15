@@ -37,10 +37,24 @@ end
 
 -- One provider per addon owner; registering again replaces it, nil removes it.
 local headsUpLines = {}
+local HEADS_UP_MAX_LINES, HEADS_UP_MAX_CHARS = 2, 80
 function API.HeadsUpLine(owner, fn)
 	if type(owner) ~= "string" or owner == "" or (fn ~= nil and type(fn) ~= "function") then return false end
 	headsUpLines[owner] = fn
 	return true
+end
+
+local function shortHeadsUpLine(line)
+	if #line <= HEADS_UP_MAX_CHARS then return line end
+	local count, cut = 0, nil
+	local dots = "..."
+	-- Count UTF-8 characters by their starting bytes and leave room for the dots.
+	for pos in line:gmatch("()[%z\1-\127\194-\244]") do
+		count = count + 1
+		if count == HEADS_UP_MAX_CHARS - #dots + 1 then cut = pos - 1 end
+		if count > HEADS_UP_MAX_CHARS then return line:sub(1, cut) .. dots end
+	end
+	return line
 end
 
 -- Providers are isolated: one addon's error cannot prevent the card or the
@@ -51,9 +65,9 @@ function ns.DungeonHeadsUpLines(key)
 	table.sort(owners)
 	for _, owner in ipairs(owners) do
 		local ok, line = pcall(headsUpLines[owner], key)
-		if ok and type(line) == "string" and line ~= "" then
+		if #lines < HEADS_UP_MAX_LINES and ok and type(line) == "string" then
 			line = line:match("^[^\r\n]+")
-			if line then lines[#lines + 1] = line end
+			if line then lines[#lines + 1] = shortHeadsUpLine(line) end
 		end
 	end
 	return lines
