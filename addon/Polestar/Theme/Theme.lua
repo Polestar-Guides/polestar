@@ -2651,6 +2651,8 @@ end
 local function hideBorder(frame)
 	local e = frame.psBorder
 	if e then for i = 1, 4 do e[i]:Hide() end end
+	local hi = rawget(frame, "psTopHi")
+	if hi then hi:Hide() end
 end
 
 -- A soft box: the eight outer slices of Media/UI/shadow round frame `s`,

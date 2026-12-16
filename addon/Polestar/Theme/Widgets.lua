@@ -886,6 +886,7 @@ function W.Button(parent, text, onClick, opts)
 		end
 		local d = self.psSkin
 		local hi = rawget(self, "psTopHi")
+		local edge = self.psBorder and self.psBorder[1]
 		if self.psPrimary then
 			local r, g, bb = Theme.Accent()
 			if d and d.bg then d.bg:SetVertexColor(r, g, bb, 1) end
@@ -893,8 +894,9 @@ function W.Button(parent, text, onClick, opts)
 			W.Uncolor(self.Label)
 			self.Label:SetTextColor(Theme.Color("onAccent"))
 			if icon then icon:SetVertexColor(Theme.Color("onAccent")) end
-			-- The house primary: one lit line inside its top edge.
-			if Theme.SkinKey() == "polestar" and not self.psGhost then
+			-- The house primary: one lit line inside its top edge (omitted when
+			-- a custom skin hides the house border, e.g. Lanterns pills).
+			if Theme.SkinKey() == "polestar" and not self.psGhost and (not edge or edge:IsShown()) then
 				if not hi then
 					hi = self:CreateTexture(nil, "ARTWORK", nil, 7)
 					hi:SetTexture(WHITE)
@@ -913,7 +915,7 @@ function W.Button(parent, text, onClick, opts)
 			W.Color(self.Label, self.psDanger and "danger" or "buttonText")
 			-- The house danger button: red text over a red hairline and the
 			-- faintest red ground.
-			if self.psDanger and not self.psGhost and Theme.SkinKey() == "polestar" then
+			if self.psDanger and not self.psGhost and Theme.SkinKey() == "polestar" and (not edge or edge:IsShown()) then
 				local r, g, bb = Theme.Color("danger")
 				if d and d.bg then d.bg:SetVertexColor(r, g, bb, 0.07) end
 				if self.psBorder then for i = 1, 4 do self.psBorder[i]:SetVertexColor(r, g, bb, 0.45) end end

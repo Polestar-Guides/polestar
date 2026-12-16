@@ -795,3 +795,39 @@ emit({{ results = results, switches = switches }})
 		}
 	}
 }
+
+// #6430: Lanterns draws primary buttons as curved pills (`pillButton`) and calls `kit.hideBorder(frame)`.
+// Because Lanterns extends `base = "polestar"`, `Theme.SkinKey()` still returns `"polestar"`, so
+// Widgets.Button must not paint or re-show the square house `psTopHi` top border across Lanterns pills.
+#[test]
+fn lanterns_primary_buttons_hide_house_top_highlight_6430() {
+	let script = r#"
+		local W = Polestar.Widgets
+		local function hiShown(b)
+			local hi = rawget(b, "psTopHi")
+			return hi ~= nil and hi:IsShown() or false
+		end
+		local holder = CreateFrame("Frame", nil, UIParent)
+		holder:Show()
+		Polestar.Set("ui.skin", "polestar")
+		local btnSwitch = W.Button(holder, "Got it", nil, { primary = true })
+		local polestarHi = hiShown(btnSwitch)
+		Polestar.Set("ui.skin", "lanterns")
+		local afterSwitchHi = hiShown(btnSwitch)
+		W.RepaintButton(btnSwitch)
+		local afterRepaintHi = hiShown(btnSwitch)
+		local btnFresh = W.Button(holder, "Next", nil, { primary = true })
+		local freshHi = hiShown(btnFresh)
+		emit({
+			polestarHi = polestarHi,
+			afterSwitchHi = afterSwitchHi,
+			afterRepaintHi = afterRepaintHi,
+			freshHi = freshHi,
+		})
+	"#;
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: with_skins(), login: true, script: script.to_string(), ..Default::default() }).remove(0);
+	assert_eq!(out["polestarHi"], true, "house polestar skin keeps primary top highlight: {out}");
+	assert_eq!(out["afterSwitchHi"], false, "switching to lanterns hides psTopHi via hideBorder: {out}");
+	assert_eq!(out["afterRepaintHi"], false, "RepaintButton under lanterns does not re-show psTopHi: {out}");
+	assert_eq!(out["freshHi"], false, "primary button created under lanterns has no psTopHi: {out}");
+}
