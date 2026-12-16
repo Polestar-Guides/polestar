@@ -8626,7 +8626,9 @@ end
 function Own.carriedTo(s, g, goal, status)
 	local to = goal.carriedTo
 	if not to or status == "na" or status == "skipped" then return nil end
-	local goals = guide.steps[s].goals
+	local step = guide and guide.steps and guide.steps[s]
+	if not step then return nil end
+	local goals = step.goals
 	for i = g + 1, #goals do
 		local o = goals[i]
 		if o.carriedTo and o.quest == goal.quest and goalApplies(o) then return nil end

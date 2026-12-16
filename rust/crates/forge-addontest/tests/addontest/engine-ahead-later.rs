@@ -179,3 +179,33 @@ fn once_the_route_reaches_the_next_guide_its_accept_taken_ahead_reads_done_and_n
 	// later, so it is no quest off the route.
 	assert_eq!(out, json!({ "started": true, "guide": "test/westfall", "live": 1, "done": true, "timed": false, "plan": "later", "off": "", "skipped": "", "onQuest": true }));
 }
+
+// #6668: later-guide accept rows surface in While you're here with step = Own.NEXT_STEP (-3), which has no entry
+// in guide.steps; Own.carriedTo must not index guide.steps[s] when the goal carries carriedTo.
+#[test]
+fn later_guide_accept_carrying_carriedto_does_not_crash_while_here_6668() {
+	let guides = GUIDES.replace(
+		r#"{ t = "accept", quest = 9, title = "The Killing Fields""#,
+		r#"{ t = "accept", quest = 9, carriedTo = "test/redridge", title = "The Killing Fields""#,
+	);
+	assert_ne!(guides, GUIDES, "fixture goal must carry carriedTo");
+	let out = run_with(
+		&guides,
+		r#"
+		Polestar.Set("behavior.autoAccept", false)
+		w.moveTo(1429, 48.6, 42.2); stub.advance(0.6); stub.advance(0.6)
+		local rows = {}
+		for _, v in ipairs(E.GetWhileHereList()) do
+			rows[#rows + 1] = { step = v.step, quest = v.quest, carriedTo = v.carriedTo }
+		end
+		emit(rows)
+	"#,
+	);
+	assert_eq!(
+		out,
+		json!([
+			{ "step": 2, "quest": 7, "carriedTo": null },
+			{ "step": -3, "quest": 9, "carriedTo": null },
+		])
+	);
+}
