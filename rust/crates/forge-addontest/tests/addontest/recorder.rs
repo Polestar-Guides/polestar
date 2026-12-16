@@ -45,7 +45,7 @@ local WIDTH = {
 	chunk = 3, session = 14, map = 8, level = 5, xp = 3, dropped = 1, mark = 4, pos = 5, zone = 5, ride = 4, taxi = 2,
 	land = 5, death = 5, revive = 4, combat = 4, afk = 1, rest = 2, offer = 10, detail = 7, text = 4, accept = 11,
 	objectives = 2, progress = 7, complete = 1, turnin = 10, abandon = 1, gossip = 7, cast = 7, escort = 5, kill = 10,
-	loot = 8, gather = 7, unit = 8, rare = 7, treasure = 4, enter = 6, encounter = 4, trainer = 5, vendor = 5, flightmaster = 6,
+	loot = 8, gather = 7, fish = 7, unit = 8, rare = 7, treasure = 4, enter = 6, encounter = 4, trainer = 5, vendor = 5, flightmaster = 6,
 	bind = 4, rep = 4, skill = 3, explore = 5, learn = 1, craft = 3, achieve = 1, step = 6, group = 2, spawn = 5, fail = 4,
 	refuse = 6, unitx = 5, imap = 4, engage = 3, poi = 5, where = 4, open = 6,
 }

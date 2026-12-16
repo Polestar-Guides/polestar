@@ -39,6 +39,7 @@ const KINDS: Record<string, string> = {
 	spawn: 'Creature spawn',
 	loot: 'Loot',
 	gather: 'Herb, ore, pool or lock',
+	fish: 'Fishing catch',
 	unit: 'Creature seen',
 	rare: 'Rare seen',
 	treasure: 'Treasure',
@@ -123,6 +124,8 @@ const FIELDS: Record<string, string> = {
 	encounterId: 'boss',
 	difficulty: 'difficulty',
 	spellId: 'spell',
+	seconds: 'seconds',
+	facing: 'facing',
 };
 
 export const kindName = (kind: string): string => KINDS[kind] ?? kind;

@@ -14421,9 +14421,11 @@ schemas (records -> events):
   when an item objective ticked within 3 s, which also adds a schema 1 style
   `loot {item, count, q, oi, map, x, y}`), `unit {npc, npcLvl, cls, react, src,
   map, x, y, inst}`, `rare {npc, npcLvl, cls, src, map, x, y, inst}`,
-  `treasure {object, map, x, y, inst}`, `enter {inst, instType, difficulty, map,
-  x, y}`, `encounter {enc, ok, difficulty, size, inst}` (`inst`: the instance
-  entered last, until a record has a position again).
+  `treasure {object, map, x, y, inst}`, `fish {seconds, map, x, y, facing,
+  targetObject, inst}` (a Fishing cast that ended in a catch, #5599), `enter
+  {inst, instType, difficulty, map, x, y}`, `encounter {enc, ok, difficulty,
+  size, inst}` (`inst`: the instance entered last, until a record has a
+  position again).
 - New: `session {lvl}` (login, reload, each chunk), `xp {xp, xpMax, rested}`,
   `dropped {count}`, `ride {on, map, x, y}`, `land {node, seconds, map, x, y}`,
   `rest {kind, seconds}`, `offer {npc|object|item, map, x, y, available, active,
