@@ -175,7 +175,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not (e and s) then return end
 		if e.GetStepIndex and e.GetStepIndex() ~= s and e.Goto then e.Goto(s) end
 		if gi and e.AimGoal then e.AimGoal(s, gi) end
-		if ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget() end
+		if ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget(true) end
 		if GF.UpdateTargets then GF.UpdateTargets() end
 	end
 

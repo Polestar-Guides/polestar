@@ -354,7 +354,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if button ~= "RightButton" then
 				if not E.AimWhileHere(self.psAt) then return end
 				local nav = ns.Nav
-				if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+				if nav and nav.ReleaseTarget then nav.ReleaseTarget(true) end
 				if GF.UpdateTargets then GF.UpdateTargets() end
 				return
 			end

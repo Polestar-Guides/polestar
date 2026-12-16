@@ -901,7 +901,7 @@ GF.Part(function(GF)
 		if not (goal and goal.index and view and E and E.AimGoal and E.GetStepIndex and E.GetStepIndex() == view.index) then return false end
 		local aimed, why, title = E.AimGoal(view.index, goal.index)
 		if not (aimed or why == "accept") then return false end
-		if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+		if nav and nav.ReleaseTarget then nav.ReleaseTarget(true) end
 		GF.UpdateTargets()
 		if why == "accept" then
 			local message = string.format(L["Take %s first"], ns.Quoted(title) or "")
@@ -1052,7 +1052,7 @@ GF.Part(function(GF)
 			end
 			local nav = ns.Nav
 			if nav and nav.ReleaseTarget and E.GetStepIndex and E.GetStepIndex() == view.index then
-				nav.ReleaseTarget()
+				nav.ReleaseTarget(true)
 				GF.UpdateTargets()
 			end
 		end, 11)

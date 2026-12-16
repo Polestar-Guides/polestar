@@ -811,6 +811,21 @@ function Journey.IsBlizzardTarget(target)
 	return blizzard ~= nil and (blizzard.target == nil or blizzard.target == target)
 end
 
+-- Only a pin we actually followed may be consumed when the guide takes over.
+-- A newer pin (even one whose event has not been read yet) belongs to its
+-- setter. Leave it, unreadable pins, and pins under another arrow alone.
+function Journey.ClearFollowedPin(pick)
+	if not (pick and blizzard and blizzard.target == pick and ns.Get("nav.followBlizzard")) then return end
+	if Nav.HandedOff() or Nav.FollowerPins() then return end
+	local B = Nav.bridges
+	if not (C_Map and C_Map.ClearUserWaypoint and B) or B.OwnsPin() then return end
+	local map, x, y = B.UserWaypoint()
+	if map ~= blizzard.map or x ~= blizzard.x or y ~= blizzard.y then return end
+	-- Clear before the guide's bridge runs. A synchronous waypoint event is
+	-- still deferred; a later pin at the same spot can be followed afresh.
+	if pcall(C_Map.ClearUserWaypoint) and B.UserWaypoint() == nil then blizzard = nil end
+end
+
 local function releaseBlizzard()
 	local old = blizzard
 	blizzard = nil

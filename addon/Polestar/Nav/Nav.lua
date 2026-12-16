@@ -484,10 +484,12 @@ function Nav.ClearTarget()
 	apply(true)
 end
 
--- Drops the override only: the engine's waypoint (if any) is guided to again.
--- No-op without an override.
-function Nav.ReleaseTarget()
+-- Drops the override: the engine's waypoint (if any) is guided to again.
+-- A player explicitly choosing the guide also lets go of the followed
+-- native pin. Internal cancellations (including disabling follow) do not.
+function Nav.ReleaseTarget(toGuide)
 	if not override then return end
+	if toGuide and Nav.journey then Nav.journey.ClearFollowedPin(override) end
 	override = nil
 	apply(true)
 end
@@ -612,7 +614,7 @@ end
 function Nav.BackToGuide()
 	if Nav.EndTrip() then return true end
 	if not Nav.IsOverride() then return false end
-	Nav.ReleaseTarget()
+	Nav.ReleaseTarget(true)
 	ns.Print(L["The arrow is back on the guide."])
 	return true
 end
@@ -1220,6 +1222,10 @@ end)
 
 local function stepMoved()
 	if override == nil and not dismissed then return end
+	-- An actual step/guide change already ends the temporary override. Do
+	-- not leave its native pin behind; ordinary waypoint refreshes do not
+	-- come through here.
+	if override and Nav.journey then Nav.journey.ClearFollowedPin(override) end
 	override, dismissed = nil, false
 	if pendingStep then return end
 	pendingStep = true

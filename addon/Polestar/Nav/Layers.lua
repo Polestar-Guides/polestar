@@ -181,7 +181,7 @@ local function aimAt(index, goal)
 	if not (goal.index and Engine and Engine.AimGoal) then return false end
 	local aimed, why, title = Engine.AimGoal(index, goal.index)
 	if not (aimed or why == "accept") then return false end
-	Nav.ReleaseTarget()
+	Nav.ReleaseTarget(true)
 	if why == "accept" then
 		local message = format(L["Take %s first"], ns.Quoted(title) or "")
 		if UIErrorsFrame and UIErrorsFrame.AddMessage then UIErrorsFrame:AddMessage(message, 1, 0.82, 0) else ns.Print(message) end
@@ -450,7 +450,7 @@ local function updateHere(world, minimap)
 					if ns.PauseHides("arrow") then
 						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
 					elseif Engine.AimWhileHere and Engine.AimWhileHere(i) then
-						Nav.ReleaseTarget()
+						Nav.ReleaseTarget(true)
 					end
 				end,
 			}

@@ -214,7 +214,7 @@ local function build()
 			if E.DismissWhileHere then E.DismissWhileHere(shownIndex()) end
 		elseif E.AimWhileHere then
 			-- Over a point picked by hand too, as the card's row.
-			if E.AimWhileHere(shownIndex()) and ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget() end
+			if E.AimWhileHere(shownIndex()) and ns.Nav and ns.Nav.ReleaseTarget then ns.Nav.ReleaseTarget(true) end
 			T.Hide()
 		end
 	end))
