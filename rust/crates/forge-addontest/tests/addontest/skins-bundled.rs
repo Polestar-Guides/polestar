@@ -807,16 +807,14 @@ fn lanterns_primary_buttons_hide_house_top_highlight_6430() {
 			local hi = rawget(b, "psTopHi")
 			return hi ~= nil and hi:IsShown() or false
 		end
-		local holder = CreateFrame("Frame", nil, UIParent)
-		holder:Show()
 		Polestar.Set("ui.skin", "polestar")
-		local btnSwitch = W.Button(holder, "Got it", nil, { primary = true })
+		local btnSwitch = W.Button(UIParent, "Got it", nil, { primary = true })
 		local polestarHi = hiShown(btnSwitch)
 		Polestar.Set("ui.skin", "lanterns")
 		local afterSwitchHi = hiShown(btnSwitch)
 		W.RepaintButton(btnSwitch)
 		local afterRepaintHi = hiShown(btnSwitch)
-		local btnFresh = W.Button(holder, "Next", nil, { primary = true })
+		local btnFresh = W.Button(UIParent, "Next", nil, { primary = true })
 		local freshHi = hiShown(btnFresh)
 		emit({
 			polestarHi = polestarHi,
