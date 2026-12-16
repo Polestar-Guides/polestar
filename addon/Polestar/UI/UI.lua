@@ -195,19 +195,15 @@ function UI.GuideRange(g)
 	return UI.GuideLevels(g)
 end
 
--- Where players start and finish leveling guide g, on the side that plays it (its own faction, else the player's;
--- Core/RouteLevels.lua): what enough players' recordings show ("From players' recordings: most start around 46.4
--- and finish around 48.1."; how many people is kept in the data, not said), else what the level model expects
--- ("Expected from our route model: start around 46.3, finish around 47.5."), or nil: not one of Polestar's own
--- leveling guides, or neither is known for it.
+-- Where the level model expects a player to start and finish leveling guide g,
+-- on the side that plays it (its own faction, else the player's;
+-- Core/RouteLevels.lua): "Expected from our route model: start around 46.3,
+-- finish around 47.5.", or nil when not known for this guide.
 function UI.GuideRouteLine(g)
 	local R = ns.RouteLevels
 	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
 	if not side then return nil end
-	local arrive, exit, start, finish = R.Get(side, g.id)
-	if start and finish then
-		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(start, 1), ns.Decimal(finish, 1))
-	end
+	local arrive, exit = R.Get(side, g.id)
 	if not (arrive and exit) then return nil end
 	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(arrive, 1), ns.Decimal(exit, 1))
 end
@@ -398,7 +394,7 @@ end
 -- own mark (the hub's), Favorites and Lookup the picker's two extra entries.
 UI.CATEGORY_ICON = {
 	Leveling = "icon-level", Class = "icon-train", Professions = "icon-craft", Reputation = "icon-rep", Exploration = "icon-explore",
-	Legacy = "icon-achieve", Collectibles = "icon-collect", Miscellaneous = "icon-treasure", Dungeons = "icon-dungeon",
+	Legacy = "icon-achieve", Collectibles = "icon-collect", Events = "icon-treasure", Miscellaneous = "icon-treasure", Dungeons = "icon-dungeon",
 	Favorites = "star", Lookup = "search",
 }
 
@@ -933,12 +929,14 @@ function UI.StepMarkGlyph(state)
 end
 
 -- A dungeon's way in (the goal view's `entrance`: a dungeon guide's "Enter
--- <dungeon>" step, a leveling guide's `when dungeon` run): where to find a
--- group, with the player's key for the client's group finder
--- (TOGGLEGROUPFINDER, named as the client names it: "I"), else without a
--- key. Nil once done or skipped, inside an instance, or in a full party.
+-- <dungeon>" step, a leveling guide's `when dungeon` run) or a Lookup goal
+-- placed at a dungeon/raid entrance (`party.finder`): where to find a group,
+-- with the player's key for the client's group finder (TOGGLEGROUPFINDER,
+-- named as the client names it: "I"), else without a key. Nil once done or
+-- skipped, inside an instance, or in a full party.
 function UI.FinderLine(goal)
-	if goal.entrance ~= true or goal.status == "done" or goal.status == "skipped" then return nil end
+	local p = type(goal.party) == "table" and goal.party
+	if not (goal.entrance == true or (p and p.finder == true)) or goal.status == "done" or goal.status == "skipped" then return nil end
 	if IsInInstance and IsInInstance() then return nil end
 	if (GetNumSubgroupMembers and GetNumSubgroupMembers() or 0) >= 4 then return nil end
 	local key = GetBindingKey and GetBindingKey("TOGGLEGROUPFINDER")
