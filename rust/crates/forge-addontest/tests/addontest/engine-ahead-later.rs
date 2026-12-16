@@ -193,7 +193,7 @@ fn later_guide_accept_carrying_carriedto_does_not_crash_while_here_6668() {
 		w.moveTo(1429, 48.6, 42.2); stub.advance(0.6); stub.advance(0.6)
 		local rows = {}
 		for _, v in ipairs(E.GetWhileHereList()) do
-			rows[#rows + 1] = { step = v.step, quest = v.quest, carriedTo = v.carriedTo }
+			rows[#rows + 1] = { step = v.step, quest = v.quest, hasCarried = v.carriedTo ~= nil }
 		end
 		emit(rows)
 	"#,
@@ -201,8 +201,8 @@ fn later_guide_accept_carrying_carriedto_does_not_crash_while_here_6668() {
 	assert_eq!(
 		out,
 		json!([
-			{ "step": 2, "quest": 7, "carriedTo": null },
-			{ "step": -3, "quest": 9, "carriedTo": null },
+			{ "step": 2, "quest": 7, "hasCarried": false },
+			{ "step": -3, "quest": 9, "hasCarried": false },
 		])
 	);
 }
