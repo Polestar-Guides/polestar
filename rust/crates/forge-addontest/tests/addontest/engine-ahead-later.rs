@@ -184,10 +184,7 @@ fn once_the_route_reaches_the_next_guide_its_accept_taken_ahead_reads_done_and_n
 // in guide.steps; Own.carriedTo must not index guide.steps[s] when the goal carries carriedTo.
 #[test]
 fn later_guide_accept_carrying_carriedto_does_not_crash_while_here_6668() {
-	let guides = GUIDES.replace(
-		r#"{ t = "accept", quest = 9, title = "The Killing Fields""#,
-		r#"{ t = "accept", quest = 9, carriedTo = "test/redridge", title = "The Killing Fields""#,
-	);
+	let guides = GUIDES.replace(r#"{ t = "accept", quest = 9, title = "The Killing Fields""#, r#"{ t = "accept", quest = 9, carriedTo = "test/redridge", title = "The Killing Fields""#);
 	assert_ne!(guides, GUIDES, "fixture goal must carry carriedTo");
 	let out = run_with(
 		&guides,
