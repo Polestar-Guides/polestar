@@ -97,7 +97,7 @@ const ARMORSMITH: i64 = 9788;
 /// Specialization recipes taught by trainers without a recipe item to carry the requirement.
 fn specialization(spell: i64) -> Option<i64> {
 	match spell {
-		9954 | 9974 => Some(ARMORSMITH), // Truesilver Gauntlets and Breastplate
+		9954 | 9974 => Some(ARMORSMITH),                    // Truesilver Gauntlets and Breastplate
 		10003 | 10007 | 10011 | 10015 => Some(WEAPONSMITH), // The Shatterer, Phantom Blade, Blight, Truesilver Champion
 		12715 | 12716 | 12717 | 12718 | 12720 | 12722 | 12755 | 12758 | 12760 | 12908 | 13240 | 23078 | 23489 => Some(GOBLIN_ENGINEER),
 		12759 | 12897 | 12899 | 12902 | 12903 | 12904 | 12905 | 12906 | 12907 | 23129 | 23486 => Some(GNOMISH_ENGINEER),
