@@ -4,6 +4,11 @@
 -- For Ana: she still needs 2". Only words on screen: nothing is passed,
 -- rolled or said in chat for you. Listens only while party sync does
 -- (PARTY_LIVE) and party.lootNeeds is on.
+--
+-- The same for one already in your bags (#2566): its tooltip says who needs
+-- it and how many you can spare, "For Ana: she still needs 2  ·  you have
+-- 3 spare". Only an item that does not bind (it can be traded), and only
+-- what your own quests in the log do not keep. Nothing is traded for you.
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -34,6 +39,33 @@ function PL.LinesFor(link)
 	for _, e in ipairs(P.ItemNeeds(id)) do
 		local text = P.NeedText(e)
 		out[#out + 1] = name and (name .. DOT .. text) or text
+	end
+	return out
+end
+
+-- How many of item id you hold beyond what your own quests in the log keep
+-- (each objective that collects it, done or not, keeps its full count);
+-- nil while the quest database cannot say.
+local function spareOf(id)
+	local C, Q = ns.Compat, ns.QuestDB
+	if not (Q and Q.IsLoaded and Q.IsLoaded() and Q.ObjectivesForItem) then return nil end
+	local have = C.GetItemCount(id) or 0
+	if have <= 0 then return nil end
+	local keep = 0
+	for _, o in ipairs(Q.ObjectivesForItem(id) or {}) do keep = keep + (tonumber(o.max) or 1) end
+	return have - keep
+end
+
+-- The tooltip lines for item id in your bags: one per member who still
+-- needs it, while you can spare some and it does not bind.
+function PL.SpareLines(id)
+	local P = ns.Party
+	if not (id and P and P.ItemNeeds) or ns.Compat.ItemBinding(id) ~= 0 then return {} end
+	local spare = spareOf(id)
+	if not spare or spare <= 0 then return {} end
+	local out = {}
+	for _, e in ipairs(P.ItemNeeds(id)) do
+		out[#out + 1] = P.NeedText(e) .. DOT .. L["you have %d spare"]:format(spare)
 	end
 	return out
 end
@@ -144,4 +176,16 @@ end
 ns.On("PARTY_LIVE", PL.Sync)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "party" or path == "party.lootNeeds" or path == "party.show" then PL.Sync() end
+end)
+
+ns.Hooks.ItemLines("partySpare", function(tooltip, _, id)
+	local lines = PL.SpareLines(id)
+	if #lines == 0 then return end
+	local r, g, b = 0.42, 0.85, 0.6
+	local T = ns.Theme
+	if T and T.TipColor then
+		local tr, tg, tb = T.TipColor("success")
+		if tr then r, g, b = tr, tg, tb end
+	end
+	for _, line in ipairs(lines) do ns.Hooks.AddLine(tooltip, line, nil, r, g, b) end
 end)
