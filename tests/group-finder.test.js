@@ -1987,3 +1987,53 @@ C_ChatInfo.SendAddonMessage = origSend
 	assert.equal(leavesAfterSecond, 1, 'cooldown prevents repeated leave/rejoin loops');
 	assert.equal(statusCode, 'InvalidChannel');
 });
+
+// A group quest (`when group`, an elite to kill) is offered while the guide asks "do this group quest?": the
+// player looks for a group before taking it, from the finder button on its accept row, as for an escort.
+test('group quest before accept: its accept row searches while the step asks, and stops once skipped', () => {
+	const [
+		stepIds, rowWanted, otherAccept, btnShown, panelShown, sentList, announce, skippedStep, skippedPre,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/group-accept", pack = "test", title = "Group Accept", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Elite", when = { { k = "group", q = 40 } }, goals = {
+		{ t = "accept", quest = 40, title = "A Fishy Peril", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+	} },
+	{ title = "Next", goals = { { t = "accept", quest = 35, title = "Further Concerns", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 } } },
+} })
+Polestar.Engine.SetGuide("test/group-accept")
+stub.advance(1)
+emit(GF.Private.PolestarStepQuests())
+emit(GF.RowWanted({ t = "accept", quest = 40 }))
+emit(GF.RowWanted({ t = "accept", quest = 35 }))
+local btn
+for _, r in ipairs(Polestar.Theme.GuideParts().rows or {}) do
+	if r:IsShown() and r.psGoal and r.psGoal.quest == 40 and r.psGoal.t == "accept" then btn = r.psFinder end
+end
+emit(btn ~= nil and btn:IsShown())
+if btn then btn:GetScript("OnClick")(btn) end
+stub.advance(1)
+emit(GF.Private.UI.IsShown())
+local lastS
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastS = m.text end end
+emit(lastS and lastS:match("|([^|]*)$") or "")
+emit(GF.Private.Announce.Text(GF.Private.Announce.Quests()) or "")
+GF.Private.Comm.StopSearch()
+Polestar.Engine.AnswerGroup(40, "skip")
+stub.advance(1)
+emit(#GF.Private.PolestarStepQuests())
+emit(GF.Private.Quests.PreAccept(40))
+`);
+	assert.deepEqual(stepIds, [40], 'the live step\'s group quest counts before it is taken');
+	assert.equal(rowWanted, true, 'its accept row shows the finder button');
+	assert.equal(otherAccept, false, 'an accept on a step without the group question does not');
+	assert.equal(btnShown, true, 'the guide window shows the button on the accept row');
+	assert.equal(panelShown, true, 'a click opens the panel');
+	assert.equal(sentList, '40:g', 'and searches for it as a group quest');
+	assert.match(announce, /A Fishy Peril/, 'Announce names it');
+	assert.equal(skippedStep, 0, 'skipped, the step no longer offers it');
+	assert.equal(skippedPre, false);
+});

@@ -140,11 +140,12 @@ end
 
 function Quests.Has(id) return Quests.Log()[id] ~= nil end
 
--- True when `id` is an escort quest not yet in the quest log and not already
--- completed or ready to hand in (accepting starts the escort immediately, so
--- players form a group first).
+-- True when `id` is an escort quest, or the group quest the live step asks
+-- about, not yet in the quest log and not already completed or ready to hand
+-- in (accepting starts the escort immediately, and an elite wants the group
+-- before the walk out, so players form a group first).
 function Quests.PreAccept(id)
-	if not Quests.IsEscort(id) then return false end
+	if not (Quests.IsEscort(id) or (ns.PolestarGroupAsks and ns.PolestarGroupAsks(id))) then return false end
 	if Quests.Log()[id] ~= nil then return false end
 	if isFlaggedCompleted(id) or isReadyForTurnIn(id) then return false end
 	return true

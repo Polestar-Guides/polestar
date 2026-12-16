@@ -134,7 +134,8 @@ end
 
 -- A goal row's "players on this quest" button (UI/GuideFrame.lua): on an open goal of a quest to kill, collect
 -- or complete, and on an open escort accept (accepting an escort starts the NPC right away, so players form a
--- group first), only while the finder is loaded and on; gone otherwise.
+-- group first) or the accept of the group quest the live step asks about, only while the finder is loaded and
+-- on; gone otherwise.
 local ROW_VERBS = { kill = true, collect = true, complete = true }
 local function isEscortGoal(goal)
 	if goal.escort == true then return true end
@@ -147,7 +148,9 @@ function GroupFinder.RowWanted(goal)
 	if (ns.LiteMode and ns.LiteMode()) or not (GroupFinder.loaded and ns.Get("groupFinder.enabled")) then return false end
 	if type(goal) ~= "table" or not goal.quest or goal.status == "done" or goal.status == "skipped" then return false end
 	if ROW_VERBS[goal.t] then return true end
-	return goal.t == "accept" and isEscortGoal(goal)
+	if goal.t ~= "accept" then return false end
+	local F = GroupFinder.Private
+	return isEscortGoal(goal) or (F ~= nil and F.PolestarGroupAsks ~= nil and F.PolestarGroupAsks(tonumber(goal.quest))) or false
 end
 
 -- A quest menu's row (UI/QuestLinks.lua: the quest log's and the tracker's right-click, the quest details'

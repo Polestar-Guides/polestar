@@ -18,6 +18,26 @@ local function isEscort(goal, id, E)
 	return P.EscortQuests and P.EscortQuests.IsEscort and P.EscortQuests.IsEscort(id) or false
 end
 
+-- A group quest the live step asks about (`when group`) and the player has
+-- not skipped: looked for a group before it is taken, as an escort is.
+local function asksGroup(step, id, E)
+	for _, p in ipairs(type(step.when) == "table" and step.when or {}) do
+		if type(p) == "table" and p.k == "group" and p.q == id and not p.neg then
+			return not (E.GroupAnswer and E.GroupAnswer(id) == "skip")
+		end
+	end
+	return false
+end
+
+-- Whether quest `id` is a group quest the live step asks about (asksGroup).
+function ns.PolestarGroupAsks(id)
+	local E = P.Engine
+	local g = E.GetGuide()
+	local i = g and E.GetLiveStep()
+	local step = i and type(g.steps) == "table" and g.steps[i]
+	return type(step) == "table" and asksGroup(step, id, E)
+end
+
 local function isCompleted(id, C)
 	if C and C.IsQuestCompleted and C.IsQuestCompleted(id) then return true end
 	if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
@@ -33,7 +53,7 @@ end
 -- The open quests of the live step (ids, in the step's order): quests in the
 -- log and not ready to hand in (skipping accept/turnin goals), plus open
 -- pre-accept escort quests (players must group before accepting, as accepting
--- immediately starts the escort NPC).
+-- immediately starts the escort NPC) and the group quest the step asks about.
 function ns.PolestarStepQuests()
 	if not stepDirty then return stepCache end
 	stepDirty = false
@@ -52,7 +72,7 @@ function ns.PolestarStepQuests()
 				if onQuest and t ~= "accept" and not C.IsQuestReadyForTurnIn(id) then
 					seen[id] = true
 					out[#out + 1] = id
-				elseif not onQuest and PRE_ACCEPT_VERBS[t] and isEscort(goal, id, E)
+				elseif not onQuest and PRE_ACCEPT_VERBS[t] and (isEscort(goal, id, E) or asksGroup(step, id, E))
 					and not isCompleted(id, C) and not C.IsQuestReadyForTurnIn(id)
 					and not (E.EscortSkipped and E.EscortSkipped(g, id))
 					and not (E.IsQuestSkipped and E.IsQuestSkipped(id)) then
