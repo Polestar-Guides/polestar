@@ -153,6 +153,11 @@ function Maps.ShowMenu(anchor)
 	end
 	items[#items + 1] = { separator = true }
 	items[#items + 1] = { text = L["Report a problem"], icon = "bug", onClick = open("SHOW_REPORT") }
+	local extra = ns.MenuItems and ns.MenuItems()
+	if extra and #extra > 0 then
+		items[#items + 1] = { separator = true }
+		for _, it in ipairs(extra) do items[#items + 1] = it end
+	end
 	W.ShowMenu(anchor, items, { point = "TOPRIGHT", relPoint = "BOTTOMLEFT", x = 4, y = 4 })
 end
 
