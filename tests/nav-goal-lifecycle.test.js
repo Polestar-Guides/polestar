@@ -413,3 +413,42 @@ emit({ordinary=measure(nil),goal=measure({})})`);
 	assert.equal(got.goal.work,got.ordinary.work);
 	assert.ok(got.goal.frames <= got.ordinary.frames + 1, JSON.stringify(got));
 });
+
+test('the first walk takes ordinary slices and repeated failed joins rest on the Eastvale road', () => {
+	const got = exercise(`
+Polestar = {Nav={}, Maps={}}
+for _,name in ipairs({"Core/Init","Maps/WorldMap","Maps/ZoneLevels","Nav/Danger","Nav/GroundSafety"}) do
+	assert(loadfile("addon/Polestar/" .. name .. ".lua"))("Polestar",Polestar)
+end
+local goal,owner={x=-9648,y=-1300},{}
+local function walk(x,y,z,keep,style)
+	local opts={profile="Alliance",style=style or "balanced",walkLevel=60,goalSearch=keep}
+	opts.danger=Polestar.Nav.danger.Table(60,P.ZoneAt(0,x,y),P.ZoneAt(0,goal.x,goal.y))
+	local job,r=ask(0,{x=x,y=y,z=z},goal,opts)
+	drain()
+	assert(r.line)
+	return job
+end
+local control=walk(-9643.75,-771.25,45.2)
+P.ClearCaches()
+local first=walk(-9643.75,-771.25,45.2,owner)
+local a=walk(-9645.4,-736.37,45.21,owner)
+local b=walk(-9646.2,-701.63,45.64,owner)
+local c=walk(-9638.87,-668.03,50,owner)
+local rest=assert(owner.skipUntil)
+-- Last skipped request, then the first eligible retry.
+owner.version=rest-1
+local last=walk(-9638.87,-668.03,50,owner)
+local retry=walk(-9638.87,-668.03,50,owner)
+owner.skipUntil=owner.version+8
+local repriced=walk(-9638.87,-668.03,50,owner,"roads")
+local cleared=not owner.skipUntil
+owner.skipUntil=owner.version+8
+local changed=P.Find(0,{x=-9643.75,y=-771.25,z=45.2},{x=-9648,y=-1200},function() end,{goalSearch=owner})
+P.Cancel(changed)
+emit({ordinary=control.frames,first=first.frames,probes=(a.goalForwardPops or 0)>0 and (b.goalForwardPops or 0)>0,
+	rest=rest,skipped=not c.goalSearch and not last.goalSearch,retry=retry.goalSearch==owner,
+	repriced=repriced.goalSearch==owner and cleared,reset=not owner.skipUntil})`);
+	assert.ok(got.first <= got.ordinary + 1, JSON.stringify(got));
+	assert.ok(got.probes && got.rest === 11 && got.skipped && got.retry && got.repriced && got.reset, JSON.stringify(got));
+});

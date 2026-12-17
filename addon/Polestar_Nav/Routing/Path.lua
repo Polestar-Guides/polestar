@@ -553,7 +553,7 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 		local mk = page[j + 1]
 		if mk < settled then
 			page[j + 1] = mk + SPAN
-			tick()
+			tick(true)
 			if u == goal then
 				return true
 			end
@@ -1180,7 +1180,10 @@ local function connectPoint(st, swim, mult, k, node, h, floors, back, rescue)
 			ends[#ends + 1] = entry
 			-- A route using any displaced or isolated surface depends on this height.
 			if entry.node ~= start or not next(edges) then ends.want = h end
+			local visited = 0
 			for id, cost in pairs(edges) do
+				if visited % 8 == 0 then Path.Checkpoint() end
+				visited = visited + 1
 				if not merged[id] or cost < merged[id] then
 					merged[id], via[id], yards[id] = cost, entry, edgeYards[id]
 				end
@@ -2190,6 +2193,7 @@ function Safe.goalLazy(job, st, from, to, sk, gk, sc, gc, swim, mult, ci, yi, li
 		local x, y = Safe.xy(st, sk, cellOf(st,sk,sc))
 		if mult.check(from.x, from.y, x, y) then return end
 	end
+	Path.Checkpoint()
 	local source, sourceYards, nodes = {}, {}, {}
 	for i, id in ipairs(nodesOf(st,sk)) do
 		if i % 16 == 1 then Path.Checkpoint() end
@@ -2292,6 +2296,7 @@ function Safe.goalRoute(job, st, from, to, sk, gk, swim, mult, ci, yi, lifts, so
 	local key = Safe.goalKey(st, to, gk, swim, ci, mult)
 	if owner.version ~= job.goalVersion then return end
 	if owner.key ~= key or owner.data ~= st.goalEpoch then
+		owner.misses, owner.skipUntil = nil, nil
 		owner.key, owner.data, owner.field, owner.firstRequest, owner.tileFloor = key, st.goalEpoch, nil, job.goalVersion, nil
 	end
 	-- Most targets are asked only once. Their normal walk warms just the pages
@@ -2423,6 +2428,16 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	if not sk or not gk then
 		return nil, "outside"
 	end
+	if job.goalSearch and job.goalSearch.skipUntil and job.goalSearch.version == job.goalVersion then
+		local owner = job.goalSearch
+		if job.goalVersion <= owner.skipUntil and owner.data == st.goalEpoch
+			and owner.key == Safe.goalKey(st, to, gk, swim, ci, mult) then
+			if job.goalParent then job.goalParent.goalSearch = nil end
+			job.goalSearch = nil
+		else
+			owner.skipUntil = nil
+		end
+	end
 	sc, gc = snap(st, sk, sc, from.x, from.y, from.z), snap(st, gk, gc, to.x, to.y, to.z)
 	if not sc or not gc then
 		return nil, "offmesh"
@@ -2456,6 +2471,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	-- (a ride enters through no entrance); otherwise, or when no direct walk is under the bound, the full search.
 	if not hops and not job.filtered and Path.direct ~= false and sk == gk and #(lifts.byCluster[sk] or {}) == 0 then
 		local lower = max(0, 1 - 0.5 / cs) * hmin
+		if job.goalSearch then Path.Checkpoint() end
 		goals, target, targetVia, targetYards = connectPoint(st, swim, mult, gk, gc, to.z, to.floors, true, to.rescue)
 		-- (from each start surface's own cell centre, where its search begins: snap may place it cells from the point)
 		local starts0 = surfaces(st, sk, sc, from.z, from.floors)
@@ -2513,6 +2529,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	local R, complete, full, lazyFull
 	local tries = 0
 	if not hops then
+		if job.goalSearch then Path.Checkpoint() end
 		goals, target, targetVia, targetYards = connectPoint(st, swim, mult, gk, gc, to.z, to.floors, true, to.rescue)
 		key = table.concat({ sk, sc, gk, gc, swim, from.z and 1 or 0, to.z and 1 or 0, mult and mult.tag or "",
 			type(from.floors) == "table" and table.concat(from.floors, ",") or "", type(to.floors) == "table" and table.concat(to.floors, ",") or "" }, ":")
@@ -2528,6 +2545,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 		end
 		local straight = sqrt((to.x - from.x) ^ 2 + (to.y - from.y) ^ 2)
 		if job.goalSearch and not cached and (Path.direct == false or straight > BOUNDED_YARDS) then
+			Path.Checkpoint()
 			hops, cost, yards, starts, source, sourceVia, sourceYards = Safe.goalLazy(job, st, from, to, sk, gk, sc, gc, swim, mult,
 				ci, yi, lifts, target, targetYards, hmin)
 			if hops then liftStart, liftGoal, job.goalHit = {}, {}, true end
@@ -3011,6 +3029,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 		local x, y = from.x, from.y
 		local j = 1
 		while j <= #P.x do
+			if job.goalSearch then Path.Checkpoint() end
 			-- Consecutive equal grid steps trace a single exact swept segment.
 			-- One policy query covers the straight run, never skipping a turn.
 			if j > 1 and not P.rides[j] then
@@ -4465,6 +4484,19 @@ function Safe.publishGoal(job, points, cost)
 		local accepted = points and points == job.goalLine and not job.reached and not job.endMiss
 			and job.goalSearch.version == job.goalVersion
 		if accepted and job.nextOrigin then job.goalSearch.origin = job.nextOrigin end
+		-- A forward probe can keep failing to certify a join on the same
+		-- corridor. Give ordinary routing a turn before probing again.
+		if accepted then
+			local owner = job.goalSearch
+			if job.goalHit then
+				owner.misses = nil
+			elseif (job.goalForwardPops or 0) > 0 then
+				owner.misses = (owner.misses or 0) + 1
+				if owner.misses >= 2 then
+					owner.misses, owner.skipUntil = nil, job.goalVersion + 8
+				end
+			end
+		end
 		job.goalHit = accepted and job.goalHit or nil
 		job.goalLine, job.nextOrigin = nil, nil
 	end
@@ -4575,7 +4607,8 @@ function Safe.find(job)
 	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking,
 		profile = job.profile, report = job.report or job.profile, style = job.style, danger = job.danger,
 		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling,
-		stopAt = job.stopAt, goalSearch = job.goalSearch, goalVersion = job.goalVersion }
+		stopAt = job.stopAt, goalSearch = job.goalSearch, goalVersion = job.goalVersion,
+		goalParent = job.goalSearch and job.goalSearch.skipUntil and job }
 	repeat
 		solve.replan, solve.displaced = nil, nil
 		solve.endMiss, solve.endFloor, solve.yards, solve.reached, solve.localWalk = nil, nil, nil, nil, nil
@@ -4937,6 +4970,9 @@ local function start(job)
 	-- beside a lift. Use the ordinary scheduler on those walks too, so
 	-- reserving time for goal work cannot slow a walk that never uses it.
 	if job.goalSearch then
+		-- A first walk records the goal key but never builds a field. Keep
+		-- the owner for that record and use ordinary slices after setup.
+		job.coldGoal = not job.goalSearch.key and not job.goalSearch.origin
 		local st = State(job.map)
 		if st then
 			local sk = locate(st, job.from.x, job.from.y)

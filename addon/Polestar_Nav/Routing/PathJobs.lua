@@ -511,7 +511,7 @@ local function slices()
 		-- A clock read can only stop the next batch of entrance work. Give
 		-- a retained-goal job room for that batch and its return to the pump.
 		-- A short/shared slice still has at least half its allowance for work.
-		margin = job.goalSearch and math.min(0.25, math.max(0, limit - t0) / 2) or 0
+		margin = job.goalSearch and not job.coldGoal and math.min(0.25, math.max(0, limit - t0) / 2) or 0
 		Deadline(limit, margin)
 		Expansions(job.expansions or 0)
 		-- spare a finished search just left.
@@ -714,6 +714,7 @@ function Path.Find(map, from, to, callback, opts)
 		-- the old field even in that case, and compare the actual world doubles.
 		if owner.map ~= map or owner.x ~= to.x or owner.y ~= to.y or owner.z ~= to.z or owner.reach ~= to.reach then
 			owner.field, owner.origin, owner.key, owner.tileFloor = nil, nil, nil, nil
+			owner.misses, owner.skipUntil = nil, nil
 			owner.map, owner.x, owner.y, owner.z, owner.reach = map, to.x, to.y, to.z, to.reach
 		end
 	end

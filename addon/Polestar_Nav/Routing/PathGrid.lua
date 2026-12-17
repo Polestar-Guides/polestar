@@ -93,12 +93,18 @@ end
 
 Path.Checkpoint = slice
 
-local function tick()
+-- One settled grid cell has bounded local work. Leave the larger
+-- reserve for decoding, policy checks and scans of the entrance graph.
+local function tick(cell)
 	expansions = expansions + 1
 	ops = ops + 1
 	if ops >= checkEvery then
 		ops = 0
-		slice()
+		if cell and reserve > 0 then
+			if clock() > deadline - math.min(reserve, 0.12) then yield() end
+		else
+			slice()
+		end
 	end
 end
 
