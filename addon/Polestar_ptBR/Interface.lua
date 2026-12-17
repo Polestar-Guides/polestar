@@ -823,6 +823,96 @@
 -- line below, and take its key off this list.
 --   Every sound Polestar plays, each with its own switch.
 --   Language, sounds, profiles and gamepad.
+-- Machine-translated, to be reviewed (Deep Driller, a fourth flight game in Polestar Arcade, 14 Dec 2026): translated
+-- by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix its line below, and take its key off this list.
+--   Coal
+--   Copper
+--   Tin
+--   Iron
+--   Silver
+--   Moonstone
+--   Star sapphire
+--   Dragon glass
+--   Ember Heart
+--   Drill
+--   Hull
+--   Fuel tank
+--   Cargo bay
+--   Thruster
+--   Recall rune
+--   Repair kit
+--   Fuel can
+--   Blasting charge
+--   Deep Driller
+--   +%d coins
+--   A new claim! Drill for ore and sell it at the station.
+--   +1 %s
+--   Cargo bay full: %s lost.
+--   You found the Ember Heart! Bring it to the station.
+--   The Ember Heart is safe. You have conquered the deep!
+--   Sold for %d coins.
+--   Lava! Hull -%d
+--   A gas pocket explodes! Hull -%d
+--   Hard landing! Hull -%d
+--   Your driller is wrecked! The rescue costs %d coins and the cargo is lost.
+--   Out of fuel! Towed back for %d coins.
+--   The rescue team towed you back for %d coins.
+--   Fuel is low: head back to the station!
+--   Granite is too hard for any drill.
+--   Not enough coins.
+--   %s upgraded to level %d.
+--   %s bought.
+--   %s used.
+--   Start over
+--   %d coins
+--   Value: %d coins
+--   %d L
+--   Sell ore: +%d
+--   No ore to sell
+--   Refuel: %d
+--   Tank is full
+--   Repair: %d
+--   Hull is whole
+--   %s, next %s
+--   Drill station
+--   Services
+--   Upgrades
+--   Max
+--   Back to drilling (E)
+--   Really? Click again
+--   Station
+--   Press E to enter the station
+--   Paused
+--   Resume (P)
+--   Stuck? Call the rescue team
+--   Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up.
+--   Arrows / WASD
+--   drive, drill
+--   Up / W / Space
+--   thrust
+--   station
+--   pause
+--   close
+--   Ctrl + wheel
+--   window size
+--   Claim
+--   Depth
+--   Record
+--   Coins
+--   Driller
+--   Fuel
+--   Cargo
+--   Deep Driller is saved and paused for the fight: type %s to continue.
+--   Deep Driller by hologramm0220
+--   Play Deep Driller
+--   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
+--   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
+--   Deep Driller opens after the fight.
+--   Deep Driller is saved and paused.
+--   Landed. Deep Driller is saved and paused: type %s to continue.
+--   Deep Driller by hologramm0220, a digging game, opens with /polestar drill.
+--   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ptBR") then return end
 local L = ns.L
@@ -3716,6 +3806,7 @@ L["Nothing to reset"] = "Nada para redefinir"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "Arraste a janela do guia, a seta, os cartões e os alertas para onde quiser. Esta janela sai da frente até você apertar Salvar e sair. Também /polestar unlock."
 L["play Sky Jewels by RikyZ90"] = "jogar Sky Jewels de RikyZ90"
 L["play Tetris by beemerwt"] = "jogar Tetris de beemerwt"
+L["play Deep Driller, a digging game"] = "jogar Deep Driller, um jogo de escavação"
 L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "Aponta para o objetivo atual. Desligada, só a seta some: as linhas da rota têm seu próprio botão, em Rotas. O visual e as cores dela estão na página Seta."
 L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "O caminho até o objetivo no mapa e no minimapa, com a seta ligada ou não: uma linha ou pontos onde você anda, linhas onde você voa, navega ou cavalga, e os trechos seguintes mais apagados. Desenhado como o Shortest Path Forever de Cillian Berragan desenha."
 L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "As rotas podem começar com um feitiço de teleporte que você conhece quando for mais rápido: os teleportes de cidade de um mago, a Clareira da Lua de um druida ou a Revocação Astral de um xamã (como uma segunda Pedra de Regresso). Um teleporte de cidade exige uma Runa de Teleporte nas bolsas, a menos que um talento a dispense (Economia de Reagentes)."
@@ -5873,6 +5964,7 @@ L["Flight arcade"] = "Arcade de voo"
 L["Game on flights"] = "Jogo nos voos"
 L["None: don't offer a game"] = "Nenhum: não oferecer jogo"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "Em um voo com um minuto ou mais pela frente, o Polestar oferece um jogo para a espera: Freedoom Arcade de petllama (três níveis de Freedoom, ou o jogo inteiro quando o addon Freedoom Arcade está instalado), Sky Jewels de RikyZ90, um jogo de combinar três, ou Tetris de beemerwt. O cartão abaixo do cronômetro de voo abre o que você escolher. 10 segundos antes de pousar, o jogo é salvo, pausado e fechado. /polestar arcade, /polestar jewels e /polestar tetris os abrem a qualquer momento. Com a interface de controle do jogo ativada, só o Tetris é oferecido, porque ele se joga com o controle: Freedoom Arcade e Sky Jewels precisam de teclado e mouse. Nela, os comandos de barra ficam desativados: abra o Tetris pelo menu da janela do guia ou pela caixa “Executar um comando”."
+L["Deep Driller by hologramm0220, a digging game, opens with /polestar drill."] = "Deep Driller de hologramm0220, um jogo de escavação, abre com /polestar drill."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "Como todas as masmorras"
@@ -6098,6 +6190,15 @@ L["Tetris opens after the fight."] = "Tetris abre depois do combate."
 L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris foi salvo e pausado para o combate: digite %s para continuar."
 L["Tetris is saved and paused."] = "Tetris foi salvo e pausado."
 L["Landed. Tetris is saved and paused: type %s to continue."] = "Pousou. Tetris foi salvo e pausado: digite %s para continuar."
+L["Deep Driller"] = "Deep Driller"
+L["Deep Driller by hologramm0220"] = "Deep Driller de hologramm0220"
+L["Play Deep Driller"] = "Jogar Deep Driller"
+L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller precisa do Polestar Arcade, um addon separado. Instale-o pela página Add-ons do Polestar Client ou baixe o Polestar Arcade no CurseForge."
+L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller precisa do Polestar Arcade: ative-o na lista de AddOns na seleção de personagem."
+L["Deep Driller opens after the fight."] = "Deep Driller abre depois do combate."
+L["Deep Driller is saved and paused for the fight: type %s to continue."] = "Deep Driller foi salvo e pausado para o combate: digite %s para continuar."
+L["Deep Driller is saved and paused."] = "Deep Driller está salvo e pausado."
+L["Landed. Deep Driller is saved and paused: type %s to continue."] = "Pousou. Deep Driller está salvo e pausado: digite %s para continuar."
 L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s precisa de teclado e mouse. Com a interface de controle do jogo ativada, Tetris é o jogo que dá para jogar."
 -- L["Freedoom Arcade needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = ""
 -- L["Freedoom Arcade needs Polestar Arcade: turn it on in the AddOns list at character select."] = ""
@@ -6206,6 +6307,129 @@ L["Spawn markers: preview off, your quest log again."] = "Marcadores de surgimen
 L["Spawn markers are off: Settings, Map pins, Spawn markers."] = "Os marcadores de surgimento estão desligados: Configurações, Marcadores do mapa, Marcadores de surgimento."
 L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = "Marcadores de surgimento: %d missões, %d surgimentos em posições do mundo, %d marcas de zona em %d mapas (%d no mapa %s), %d marcadores desenhados."
 L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = "Marcadores de surgimento das suas missões: o que encontraram aqui (prévia: 20 missões desta zona)"
+
+-- games/skyjewels/SkyJewels.lua
+L["Nightbloom Glade"] = "Clareira da Flor Noturna"
+L["Sunstone Canyon"] = "Cânion da Pedra-do-sol"
+L["Frostglass Peaks"] = "Picos de Vidrogelo"
+L["Emberforge"] = "Forja das Brasas"
+L["Stormspire Isles"] = "Ilhas do Pináculo da Tempestade"
+L["Astral Sanctum"] = "Santuário Astral"
+L["Row sweep"] = "Varredura de linha"
+L["Column sweep"] = "Varredura de coluna"
+L["Burst"] = "Explosão"
+L["Level %d / %d"] = "Nível %d / %d"
+L["Objectives complete"] = "Objetivos concluídos"
+L["Moves left: %d"] = "Jogadas restantes: %d"
+L["Collect %d / %d"] = "Colete %d / %d"
+L["Bonuses fired: %d / %d"] = "Bônus disparados: %d / %d"
+L["Out of moves"] = "Sem jogadas"
+L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = "Parabéns!\nTodos os %d níveis concluídos!\nObrigado por jogar!"
+L["Level %d complete!"] = "Nível %d concluído!"
+L["Play again"] = "Jogar de novo"
+L["Next level"] = "Próximo nível"
+L["Retry level"] = "Repetir nível"
+L["Line up at least three matching relics."] = "Alinhe pelo menos três relíquias iguais."
+L["%s activated!"] = "%s ativado!"
+L["%s created. Swap the marked relic to activate it."] = "%s criado. Troque a relíquia marcada para ativá-lo."
+L["Cascade x%d   +%d"] = "Cascata x%d   +%d"
+L["No moves left on the board. Relics reshuffled."] = "Não há mais jogadas no tabuleiro. Relíquias embaralhadas."
+L["Sky Jewels paused for combat. Type %s to continue."] = "Sky Jewels pausado pelo combate. Digite %s para continuar."
+L["Swap adjacent relics to line up three."] = "Troque relíquias vizinhas para alinhar três."
+L["Sound off"] = "Som desligado"
+L["Sound on"] = "Som ligado"
+L["Score"] = "Pontos"
+L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = "4 em linha: varredura\n5, T ou L: explosão\nTroque um bônus para dispará-lo."
+
+-- games/tetris/Window.lua
+L["Score %d\nLines %d\nLevel %d\nBest %d"] = "Pontos %d\nLinhas %d\nNível %d\nRecorde %d"
+L["Game over — New game"] = "Fim de jogo — Novo jogo"
+L["Paused — press P or Start"] = "Pausado — aperte P ou Start"
+L["New game"] = "Novo jogo"
+L["Resume"] = "Continuar"
+L["Polestar Tetris"] = "Polestar Tetris"
+L["Hold"] = "Reserva"
+L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "Setas movem\nX/Z giram  |  C reserva\nEspaço queda rápida\nP pausa  |  N novo jogo"
+L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "Direcional move\nA/B giram  |  Y reserva\nX queda rápida  |  Start pausa"
+L["RB close"] = "RB fecha"
+
+-- games/driller/Driller.lua, DrillerEngine.lua
+L["Coal"] = "Carvão"
+L["Copper"] = "Cobre"
+L["Tin"] = "Estanho"
+L["Iron"] = "Ferro"
+L["Silver"] = "Prata"
+L["Moonstone"] = "Pedra-da-lua"
+L["Star sapphire"] = "Safira estrela"
+L["Dragon glass"] = "Vidro de dragão"
+L["Ember Heart"] = "Coração de Brasa"
+L["Drill"] = "Broca"
+L["Hull"] = "Casco"
+L["Fuel tank"] = "Tanque"
+L["Cargo bay"] = "Porão"
+L["Thruster"] = "Propulsor"
+L["Recall rune"] = "Runa de retorno"
+L["Repair kit"] = "Kit de reparo"
+L["Fuel can"] = "Galão"
+L["Blasting charge"] = "Carga explosiva"
+L["+%d coins"] = "+%d moedas"
+L["A new claim! Drill for ore and sell it at the station."] = "Uma nova concessão! Perfure em busca de minério e venda na estação."
+L["+1 %s"] = "+1 %s"
+L["Cargo bay full: %s lost."] = "Porão cheio: %s perdido."
+L["You found the Ember Heart! Bring it to the station."] = "Você encontrou o Coração de Brasa! Leve-o à estação."
+L["The Ember Heart is safe. You have conquered the deep!"] = "O Coração de Brasa está seguro. Você conquistou as profundezas!"
+L["Sold for %d coins."] = "Vendido por %d moedas."
+L["Lava! Hull -%d"] = "Lava! Casco -%d"
+L["A gas pocket explodes! Hull -%d"] = "Um bolsão de gás explode! Casco -%d"
+L["Hard landing! Hull -%d"] = "Pouso forçado! Casco -%d"
+L["Your driller is wrecked! The rescue costs %d coins and the cargo is lost."] = "Sua perfuratriz foi destruída! O resgate custa %d moedas e a carga é perdida."
+L["Out of fuel! Towed back for %d coins."] = "Sem combustível! Rebocado por %d moedas."
+L["The rescue team towed you back for %d coins."] = "O resgate rebocou você por %d moedas."
+L["Fuel is low: head back to the station!"] = "Combustível baixo: volte para a estação!"
+L["Granite is too hard for any drill."] = "O granito é duro demais para qualquer broca."
+L["Not enough coins."] = "Moedas insuficientes."
+L["%s upgraded to level %d."] = "%s melhorado para o nível %d."
+L["%s bought."] = "%s comprado."
+L["%s used."] = "%s usado."
+L["Start over"] = "Recomeçar"
+L["%d coins"] = "%d moedas"
+L["Value: %d coins"] = "Valor: %d moedas"
+L["%d L"] = "%d L"
+L["Sell ore: +%d"] = "Vender minério: +%d"
+L["No ore to sell"] = "Nenhum minério para vender"
+L["Refuel: %d"] = "Abastecer: %d"
+L["Tank is full"] = "Tanque cheio"
+L["Repair: %d"] = "Reparar: %d"
+L["Hull is whole"] = "Casco intacto"
+L["%s, next %s"] = "%s, depois %s"
+L["Drill station"] = "Estação de perfuração"
+L["Services"] = "Serviços"
+L["Upgrades"] = "Melhorias"
+L["Max"] = "Máximo"
+L["Back to drilling (E)"] = "Voltar a perfurar (E)"
+L["Really? Click again"] = "Certeza? Clique de novo"
+L["Station"] = "Estação"
+L["Press E to enter the station"] = "Pressione E para entrar na estação"
+L["Paused"] = "Pausado"
+L["Resume (P)"] = "Continuar (P)"
+L["Stuck? Call the rescue team"] = "Preso? Chame o resgate"
+L["Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up."] = "Sob a concessão está o Coração de Brasa. Cave, venda seu minério na estação, melhore sua perfuratriz e traga o coração para cima."
+L["Arrows / WASD"] = "Setas / WASD"
+L["drive, drill"] = "dirigir, perfurar"
+L["Up / W / Space"] = "Cima / W / Espaço"
+L["thrust"] = "propulsão"
+L["station"] = "estação"
+L["pause"] = "pausar"
+L["close"] = "fechar"
+L["Ctrl + wheel"] = "Ctrl + roda"
+L["window size"] = "tamanho da janela"
+L["Claim"] = "Concessão"
+L["Depth"] = "Profundidade"
+L["Record"] = "Recorde"
+L["Coins"] = "Moedas"
+L["Driller"] = "Perfuratriz"
+L["Fuel"] = "Combustível"
+L["Cargo"] = "Carga"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "Guias abertos"

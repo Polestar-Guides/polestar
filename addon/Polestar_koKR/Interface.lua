@@ -905,6 +905,96 @@
 -- line below, and take its key off this list.
 --   Every sound Polestar plays, each with its own switch.
 --   Language, sounds, profiles and gamepad.
+-- Machine-translated, to be reviewed (Deep Driller, a fourth flight game in Polestar Arcade, 14 Dec 2026): translated
+-- by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix its line below, and take its key off this list.
+--   Coal
+--   Copper
+--   Tin
+--   Iron
+--   Silver
+--   Moonstone
+--   Star sapphire
+--   Dragon glass
+--   Ember Heart
+--   Drill
+--   Hull
+--   Fuel tank
+--   Cargo bay
+--   Thruster
+--   Recall rune
+--   Repair kit
+--   Fuel can
+--   Blasting charge
+--   Deep Driller
+--   +%d coins
+--   A new claim! Drill for ore and sell it at the station.
+--   +1 %s
+--   Cargo bay full: %s lost.
+--   You found the Ember Heart! Bring it to the station.
+--   The Ember Heart is safe. You have conquered the deep!
+--   Sold for %d coins.
+--   Lava! Hull -%d
+--   A gas pocket explodes! Hull -%d
+--   Hard landing! Hull -%d
+--   Your driller is wrecked! The rescue costs %d coins and the cargo is lost.
+--   Out of fuel! Towed back for %d coins.
+--   The rescue team towed you back for %d coins.
+--   Fuel is low: head back to the station!
+--   Granite is too hard for any drill.
+--   Not enough coins.
+--   %s upgraded to level %d.
+--   %s bought.
+--   %s used.
+--   Start over
+--   %d coins
+--   Value: %d coins
+--   %d L
+--   Sell ore: +%d
+--   No ore to sell
+--   Refuel: %d
+--   Tank is full
+--   Repair: %d
+--   Hull is whole
+--   %s, next %s
+--   Drill station
+--   Services
+--   Upgrades
+--   Max
+--   Back to drilling (E)
+--   Really? Click again
+--   Station
+--   Press E to enter the station
+--   Paused
+--   Resume (P)
+--   Stuck? Call the rescue team
+--   Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up.
+--   Arrows / WASD
+--   drive, drill
+--   Up / W / Space
+--   thrust
+--   station
+--   pause
+--   close
+--   Ctrl + wheel
+--   window size
+--   Claim
+--   Depth
+--   Record
+--   Coins
+--   Driller
+--   Fuel
+--   Cargo
+--   Deep Driller is saved and paused for the fight: type %s to continue.
+--   Deep Driller by hologramm0220
+--   Play Deep Driller
+--   Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge.
+--   Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select.
+--   Deep Driller opens after the fight.
+--   Deep Driller is saved and paused.
+--   Landed. Deep Driller is saved and paused: type %s to continue.
+--   Deep Driller by hologramm0220, a digging game, opens with /polestar drill.
+--   play Deep Driller, a digging game
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "koKR") then return end
 local L = ns.L
@@ -3797,6 +3887,7 @@ L["Nothing to reset"] = "초기화할 항목 없음"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "가이드 창, 화살표, 카드, 알림을 원하는 곳으로 끌어 옮기세요. 저장 후 나가기를 누를 때까지 이 창은 비켜 있습니다. /polestar unlock으로도 열 수 있습니다."
 L["play Sky Jewels by RikyZ90"] = "RikyZ90의 Sky Jewels 플레이"
 L["play Tetris by beemerwt"] = "beemerwt의 Tetris 플레이"
+L["play Deep Driller, a digging game"] = "Deep Driller 플레이, 채굴 게임"
 L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "현재 목표를 가리킵니다. 끄면 화살표만 숨겨집니다: 경로 선은 경로 아래에 별도 스위치가 있습니다. 모양과 색상은 화살표 페이지에 있습니다."
 L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "화살표가 켜져 있든 꺼져 있든 지도와 미니맵에 표시되는 목표까지의 길: 걸어가는 곳은 선이나 점, 날거나 배나 탈것으로 가는 곳은 선, 이번 구간 이후는 흐리게 표시됩니다. Cillian Berragan의 Shortest Path Forever와 같은 방식으로 그립니다."
 L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "더 빠를 때는 알고 있는 순간이동 주문으로 경로를 시작할 수 있습니다: 마법사의 도시 순간이동, 드루이드의 달의 숲, 주술사의 영혼의 귀환(두 번째 귀환석처럼). 도시 순간이동에는 가방에 순간이동의 룬이 필요하며, 특성으로 없앨 수 있습니다(재료 경제학)."
@@ -5954,6 +6045,7 @@ L["Flight arcade"] = "비행 아케이드"
 L["Game on flights"] = "비행 중 게임"
 L["None: don't offer a game"] = "없음: 게임 제안 안 함"
 L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "남은 비행 시간이 1분 이상이면 Polestar가 기다리는 동안 할 게임을 제안합니다: petllama의 Freedoom Arcade(Freedoom 세 레벨, Freedoom Arcade 애드온이 설치되어 있으면 게임 전체), RikyZ90의 3매치 게임 Sky Jewels, beemerwt의 Tetris. 비행 타이머 아래 카드에서 고른 게임을 실행합니다. 착륙 10초 전에 게임이 저장되고 일시 정지된 뒤 닫힙니다. /polestar arcade, /polestar jewels, /polestar tetris로 언제든 열 수 있습니다. 게임의 게임패드 인터페이스를 켜면 게임패드로 할 수 있는 Tetris만 제안합니다. Freedoom Arcade와 Sky Jewels는 키보드와 마우스가 필요합니다. 이때는 슬래시 명령어가 꺼져 있으므로 가이드 창의 메뉴나 '명령어 실행' 입력창에서 Tetris를 여세요."
+L["Deep Driller by hologramm0220, a digging game, opens with /polestar drill."] = "hologramm0220의 채굴 게임 Deep Driller는 /polestar drill로 엽니다."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "모든 던전과 같게"
@@ -6179,6 +6271,15 @@ L["Tetris opens after the fight."] = "Tetris는 전투 후에 열립니다."
 L["Tetris is saved and paused for the fight: type %s to continue."] = "전투 때문에 Tetris를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
 L["Tetris is saved and paused."] = "Tetris를 저장하고 일시 정지했습니다."
 L["Landed. Tetris is saved and paused: type %s to continue."] = "착륙했습니다. Tetris를 저장하고 일시 정지했습니다: 계속하려면 %s 입력."
+L["Deep Driller"] = "Deep Driller"
+L["Deep Driller by hologramm0220"] = "hologramm0220의 Deep Driller"
+L["Play Deep Driller"] = "Deep Driller 플레이"
+L["Deep Driller needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = "Deep Driller를 플레이하려면 별도 애드온인 Polestar Arcade가 필요합니다. Polestar Client의 애드온 페이지에서 설치하거나 CurseForge에서 Polestar Arcade를 받으세요."
+L["Deep Driller needs Polestar Arcade: turn it on in the AddOns list at character select."] = "Deep Driller를 플레이하려면 Polestar Arcade가 필요합니다: 캐릭터 선택 화면의 애드온 목록에서 켜세요."
+L["Deep Driller opens after the fight."] = "Deep Driller는 전투 후에 열립니다."
+L["Deep Driller is saved and paused for the fight: type %s to continue."] = "전투로 인해 Deep Driller를 저장하고 일시정지했습니다: 계속하려면 %s 입력."
+L["Deep Driller is saved and paused."] = "Deep Driller가 저장되고 일시정지되었습니다."
+L["Landed. Deep Driller is saved and paused: type %s to continue."] = "착륙했습니다. Deep Driller가 저장되고 일시정지됨: 계속하려면 %s 입력."
 L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s은(는) 키보드와 마우스가 필요합니다. 게임의 게임패드 인터페이스에서는 Tetris만 플레이할 수 있습니다."
 -- L["Freedoom Arcade needs Polestar Arcade, a separate addon. Install it from Polestar Client's Add-ons page, or get Polestar Arcade on CurseForge."] = ""
 -- L["Freedoom Arcade needs Polestar Arcade: turn it on in the AddOns list at character select."] = ""
@@ -6287,6 +6388,129 @@ L["Spawn markers: preview off, your quest log again."] = "생성 위치 표시: 
 L["Spawn markers are off: Settings, Map pins, Spawn markers."] = "생성 위치 표시가 꺼져 있습니다: 설정, 지도 핀, 생성 위치 표시."
 L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = "생성 위치 표시: 퀘스트 %1$d개, 월드 좌표 생성 위치 %2$d개, 지도 %4$d개에 지역 표시 %3$d개 (%6$s 지도에 %5$d개), 그려진 표시 %7$d개."
 L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = "내 퀘스트의 생성 위치 표시: 여기서 찾은 것 (미리보기: 이 지역 퀘스트 20개)"
+
+-- games/skyjewels/SkyJewels.lua
+L["Nightbloom Glade"] = "밤꽃 숲속 빈터"
+L["Sunstone Canyon"] = "태양석 협곡"
+L["Frostglass Peaks"] = "서리유리 봉우리"
+L["Emberforge"] = "잉걸불 대장간"
+L["Stormspire Isles"] = "폭풍첨탑 군도"
+L["Astral Sanctum"] = "별의 성소"
+L["Row sweep"] = "가로줄 쓸기"
+L["Column sweep"] = "세로줄 쓸기"
+L["Burst"] = "폭발"
+L["Level %d / %d"] = "레벨 %d / %d"
+L["Objectives complete"] = "목표 달성"
+L["Moves left: %d"] = "남은 이동: %d"
+L["Collect %d / %d"] = "모으기 %d / %d"
+L["Bonuses fired: %d / %d"] = "발동한 보너스: %d / %d"
+L["Out of moves"] = "이동 없음"
+L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = "축하합니다!\n%d개 레벨을 모두 완료했습니다!\n플레이해 주셔서 감사합니다!"
+L["Level %d complete!"] = "레벨 %d 완료!"
+L["Play again"] = "다시 하기"
+L["Next level"] = "다음 레벨"
+L["Retry level"] = "레벨 다시 하기"
+L["Line up at least three matching relics."] = "같은 유물을 세 개 이상 나란히 맞추십시오."
+L["%s activated!"] = "%s 발동!"
+L["%s created. Swap the marked relic to activate it."] = "%s 생성. 표시된 유물을 바꿔 발동하십시오."
+L["Cascade x%d   +%d"] = "연쇄 x%d   +%d"
+L["No moves left on the board. Relics reshuffled."] = "판에 남은 이동이 없습니다. 유물을 다시 섞었습니다."
+L["Sky Jewels paused for combat. Type %s to continue."] = "전투로 Sky Jewels 일시 정지. 계속하려면 %s 입력."
+L["Swap adjacent relics to line up three."] = "이웃한 유물을 바꿔 셋을 나란히 맞추십시오."
+L["Sound off"] = "소리 끔"
+L["Sound on"] = "소리 켬"
+L["Score"] = "점수"
+L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = "4개 한 줄: 쓸기\n5개, T 또는 L: 폭발\n보너스를 바꾸면 발동합니다."
+
+-- games/tetris/Window.lua
+L["Score %d\nLines %d\nLevel %d\nBest %d"] = "점수 %d\n줄 %d\n레벨 %d\n최고 %d"
+L["Game over — New game"] = "게임 오버 — 새 게임"
+L["Paused — press P or Start"] = "일시 정지 — P 또는 Start"
+L["New game"] = "새 게임"
+L["Resume"] = "계속"
+L["Polestar Tetris"] = "Polestar Tetris"
+L["Hold"] = "홀드"
+L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "화살표 이동\nX/Z 회전  |  C 홀드\nSpace 하드 드롭\nP 일시 정지  |  N 새 게임"
+L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "방향 패드 이동\nA/B 회전  |  Y 홀드\nX 하드 드롭  |  Start 일시 정지"
+L["RB close"] = "RB 닫기"
+
+-- games/driller/Driller.lua, DrillerEngine.lua
+L["Coal"] = "석탄"
+L["Copper"] = "구리"
+L["Tin"] = "주석"
+L["Iron"] = "철"
+L["Silver"] = "은"
+L["Moonstone"] = "월장석"
+L["Star sapphire"] = "별 사파이어"
+L["Dragon glass"] = "용유리"
+L["Ember Heart"] = "불씨의 심장"
+L["Drill"] = "드릴"
+L["Hull"] = "선체"
+L["Fuel tank"] = "연료 탱크"
+L["Cargo bay"] = "화물칸"
+L["Thruster"] = "추진기"
+L["Recall rune"] = "귀환 룬"
+L["Repair kit"] = "수리 도구"
+L["Fuel can"] = "연료통"
+L["Blasting charge"] = "폭약"
+L["+%d coins"] = "+%d 코인"
+L["A new claim! Drill for ore and sell it at the station."] = "새 채굴지! 광석을 채굴해 정거장에서 파세요."
+L["+1 %s"] = "+1 %s"
+L["Cargo bay full: %s lost."] = "화물칸 가득 참: %s 잃음."
+L["You found the Ember Heart! Bring it to the station."] = "불씨의 심장을 찾았습니다! 정거장으로 가져가세요."
+L["The Ember Heart is safe. You have conquered the deep!"] = "불씨의 심장을 지켰습니다. 심연을 정복했습니다!"
+L["Sold for %d coins."] = "%d 코인에 판매함."
+L["Lava! Hull -%d"] = "용암! 선체 -%d"
+L["A gas pocket explodes! Hull -%d"] = "가스 주머니 폭발! 선체 -%d"
+L["Hard landing! Hull -%d"] = "거친 착지! 선체 -%d"
+L["Your driller is wrecked! The rescue costs %d coins and the cargo is lost."] = "굴착기가 부서졌습니다! 구조 비용 %d 코인, 화물은 잃었습니다."
+L["Out of fuel! Towed back for %d coins."] = "연료 고갈! %d 코인에 견인됨."
+L["The rescue team towed you back for %d coins."] = "구조대가 %d 코인에 견인했습니다."
+L["Fuel is low: head back to the station!"] = "연료 부족: 정거장으로 돌아가세요!"
+L["Granite is too hard for any drill."] = "화강암은 어떤 드릴로도 뚫을 수 없습니다."
+L["Not enough coins."] = "코인이 부족합니다."
+L["%s upgraded to level %d."] = "%s 레벨 %d(으)로 강화됨."
+L["%s bought."] = "%s 구매함."
+L["%s used."] = "%s 사용함."
+L["Start over"] = "처음부터"
+L["%d coins"] = "%d 코인"
+L["Value: %d coins"] = "가치: %d 코인"
+L["%d L"] = "%d L"
+L["Sell ore: +%d"] = "광석 판매: +%d"
+L["No ore to sell"] = "팔 광석이 없음"
+L["Refuel: %d"] = "주유: %d"
+L["Tank is full"] = "탱크 가득 참"
+L["Repair: %d"] = "수리: %d"
+L["Hull is whole"] = "선체 정상"
+L["%s, next %s"] = "%s, 다음 %s"
+L["Drill station"] = "채굴 정거장"
+L["Services"] = "서비스"
+L["Upgrades"] = "강화"
+L["Max"] = "최대"
+L["Back to drilling (E)"] = "채굴로 돌아가기 (E)"
+L["Really? Click again"] = "정말요? 다시 클릭"
+L["Station"] = "정거장"
+L["Press E to enter the station"] = "E를 눌러 정거장에 들어가기"
+L["Paused"] = "일시정지"
+L["Resume (P)"] = "계속 (P)"
+L["Stuck? Call the rescue team"] = "갇혔나요? 구조대 호출"
+L["Deep under the claim lies the Ember Heart. Dig down, sell your ore at the station, upgrade your driller and bring the heart up."] = "채굴지 깊은 곳에 불씨의 심장이 있습니다. 파 내려가 정거장에서 광석을 팔고, 드릴을 강화해 심장을 가져오세요."
+L["Arrows / WASD"] = "방향키 / WASD"
+L["drive, drill"] = "주행, 채굴"
+L["Up / W / Space"] = "위 / W / 스페이스"
+L["thrust"] = "추진"
+L["station"] = "정거장"
+L["pause"] = "일시정지"
+L["close"] = "닫기"
+L["Ctrl + wheel"] = "Ctrl + 휠"
+L["window size"] = "창 크기"
+L["Claim"] = "채굴지"
+L["Depth"] = "깊이"
+L["Record"] = "기록"
+L["Coins"] = "코인"
+L["Driller"] = "굴착기"
+L["Fuel"] = "연료"
+L["Cargo"] = "화물"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "열린 가이드"

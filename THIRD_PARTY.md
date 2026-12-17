@@ -160,7 +160,7 @@ Polestar's own code and guides are GPL-3.0 (see LICENSE). What a release
   when it was not found); `forge data pack` refuses a
   pack whose files hold any of them.
 
-- Polestar Arcade (`Polestar_Arcade`: Freedoom Arcade, Sky Jewels and Tetris):
+- Polestar Arcade (`Polestar_Arcade`: Freedoom Arcade, Sky Jewels, Tetris and Deep Driller):
   no longer distributed in Polestar's releases. It lives in its own repository
   ([Polestar-Guides/polestar-arcade](https://github.com/Polestar-Guides/polestar-arcade)),
   with its own releases, CurseForge project, `LICENSE`, `CREDITS.md`,

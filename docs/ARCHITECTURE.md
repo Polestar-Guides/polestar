@@ -41,7 +41,7 @@ one into the other. The addons:
 | `Polestar_GroundTrail` (`addon/Polestar_GroundTrail/`) | The ground trail (#705): its camera math (`Math.lua`), heights and line of sight from the walking maps (`Terrain.lua`), the painter (`Render.lua`) and its introduction (`Intro.lua`). Loaded when the trail is on at login or is turned on, or its introduction is asked for, never in combat; the core keeps its door (`Nav/WorldTrail.lua`: the settings, the looks, `/polestar trail`), so with the trail off none of it is in memory and it has no frame or event. | hand-written | yes | yes |
 | `Polestar_Language` (`addon/Polestar_Language/`) | The Language setting's early copy, `PolestarLanguageEarly`: loads before Polestar, so Polestar's files load in the chosen language (Localisation, "The Language setting"). | hand-written | yes | yes |
 | `Polestar_Skins` (`addon/Polestar_Skins/`) | The ten skins that ship (`Skins/<Name>/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, on the Skin API, named in its TOC's `## X-Polestar-Skin`) and the guide window's layout Atlas on Skin API 2 (`Layouts/Atlas/`, `## X-Polestar-Layout`: the step on a timeline with cards above the window, a beta), each its own addon before 0.4.3; loaded on demand when one of them is wanted (`Theme.LoadSkinAddon`: the saved skin or layout at login, a pick, the settings listing the skins); `Polestar_Skin_Example` never ships (docs/SKINS-API.md) | hand-written | yes | yes |
-| `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | Lives in [Polestar-Guides/polestar-arcade](https://github.com/Polestar-Guides/polestar-arcade), checked out here as a git submodule for tests; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | submodule | no (ships from its own repository and CurseForge project) |
+| `Polestar_Arcade` (`addon/Polestar_Arcade/`) | The games offered on flights by `Maps/Arcade.lua` (one picker, `arcade.game`), loaded on demand the first time Play is pressed. Freedoom Arcade by petllama, a program of its own (GPL-2.0-or-later, its `LICENSE` and `CREDITS.md`): his DOOM engine port and three Freedoom levels; Polestar talks to it only through `LoadAddOn` and `FreedoomArcadeAPI`. Sky Jewels by RikyZ90 (`games/skyjewels/`, GPL-3.0-only, its `CREDITS.md`), a match-three game with 60 levels, progress in `PolestarCharDB.skyJewels`; Tetris by beemerwt (`games/tetris/`, GPL-3.0-only, its `LICENSE`), its run and best score in `Polestar_TetrisDB`; Deep Driller by hologramm0220 (`games/driller/`, GPL-3.0-only, its `CREDITS.md`), a digging game, its run account-wide in `Polestar_DrillerDB`. Each hands `Arcade.Register` its `Open`, `Close` and `IsOpen`. The folder is never loaded when the standalone `FreedoomArcade` addon is installed and enabled (one engine, the same globals): then Freedoom Arcade is the only game offered | Lives in [Polestar-Guides/polestar-arcade](https://github.com/Polestar-Guides/polestar-arcade), checked out here as a git submodule for tests; Sky Jewels' levels by `tools/sky-jewels.lua`, its textures by `tools/media/sky-jewels.js` | submodule | no (ships from its own repository and CurseForge project) |
 | `Polestar_Recorder` (`addon/Polestar_Recorder/`) | The optional standalone recorder of play sessions, for authoring | hand-written | yes | yes, as its own zip |
 
 **Polestar Arcade as a submodule.** `Polestar_Arcade` is its own optional
@@ -49,7 +49,7 @@ addon in [Polestar-Guides/polestar-arcade](https://github.com/Polestar-Guides/po
 with its own version numbers, GitHub releases and CurseForge project. Polestar's
 releases never build or ship it, and `forge release version` skips its TOC. It
 stays pinned as a git submodule at `addon/Polestar_Arcade/` so Polestar's own
-tests that load the games (Tetris, Sky Jewels, Freedoom Arcade, gamepad,
+tests that load the games (Tetris, Sky Jewels, Deep Driller, Freedoom Arcade, gamepad,
 scenes and previews) and `forge i18n sync` (keeping Arcade's `Polestar.L`
 keys) keep running against a known revision; clone with
 `git clone --recurse-submodules` or run `git submodule update --init`.
@@ -535,18 +535,20 @@ modules add theirs (`xp`, `gear`, `instances`, `dungeons`, `lookup`, `mount`,
 `update` (the update card, Core/Update.lua)).
 
 The flight games (`Maps/Arcade.lua`) register `arcade` (Freedoom Arcade),
-`jewels` (Sky Jewels) and `tetris` (Tetris); each loads `Polestar_Arcade` on
+`jewels` (Sky Jewels), `tetris` (Tetris) and `drill` (Deep Driller); each loads `Polestar_Arcade` on
 first use and puts any other game open away first. Sky Jewels keeps the
 current level and settled board in `PolestarCharDB.skyJewels` and its mute in
 `PolestarCharDB.skyJewelsMuted`; a saved board it can't use starts a new
 board at the saved level when that level still exists. Tetris keeps its run
-and best score account-wide in `Polestar_TetrisDB`.
+and best score account-wide in `Polestar_TetrisDB`. Deep Driller keeps its
+run (the claim's cells, the driller, its upgrades and items) account-wide in
+`Polestar_DrillerDB`, with its window's place and size.
 
 With the game's gamepad interface on, only Tetris is offered
 (`Arcade.Available`, the picker, the flight card, the guide menu's Play
 row): it plays with the gamepad (D-pad, A, B, X, Y and Start through
-`Polestar.Gamepad`, window `PolestarTetrisFrame`), and Freedoom Arcade and
-Sky Jewels need the keyboard and mouse (`GAMES[].pad` marks a game that
+`Polestar.Gamepad`, window `PolestarTetrisFrame`), and Freedoom Arcade, Sky
+Jewels and Deep Driller need the keyboard and mouse (`GAMES[].pad` marks a game that
 plays with the gamepad). A saved `arcade.game` of another game stays as
 saved: the flight offers Tetris instead, the picker shows Tetris
 (`Arcade.Shown`), and playing Tetris from the card leaves the saved game
