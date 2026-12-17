@@ -3689,28 +3689,31 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					};
 					// One or two located sources of one kind, each at FEW_SOURCES_BAR% or more, are where the item comes
 					// from whatever their chance: both are named (the Wooden Key, 44% and 45% from two Ancients, #1556).
-					// One or two creatures that are the item's only sources (every dropper located, no object, no
-					// vendor) are named at any chance: Kron's Amulet (10% from two crocolisks), Rackmore's Silver Key.
+					// Up to MAX_NAMED_SOURCES creatures that are the item's only sources (every dropper located, no object,
+					// no vendor) are also named at any chance: Kron's Amulet (10% from two crocolisks), Rackmore's Silver
+					// Key, Rackmore's Golden Key (#6519: eight Slitherblade naga, counting the extras into `fromMore`).
 					// Only when they spawn on a map in common, and their chances are all known or all unknown: an unknown
 					// one beside a known one is a stray record, often in another zone (a Loch Modan Seer beside Durotar's
 					// Burning Blade Cultists for the Reagent Pouch).
 					let maps_of = |s: &V| -> Vec<V> { data.spawns("npc", &s.get("id")).iter().map(|sp| sp.get("map")).collect() };
 					let known = srcs.iter().filter(|s| num(s, "chance") > 0.0).count();
 					let only = !srcs.is_empty()
-						&& srcs.len() <= 2
+						&& srcs.len() <= MAX_NAMED_SOURCES
 						&& cands.len() == srcs.len()
 						&& srcs.iter().all(|s| s.get("kind").as_str() == Some("npc"))
 						&& vendors_of(&it).is_empty()
 						&& (known == 0 || known == srcs.len())
 						&& maps_of(&srcs[0]).iter().any(|m| srcs.iter().all(|s| maps_of(s).iter().any(|n| n.strict_eq(m))));
-					let few = cands.len() <= 2 && named.len() == cands.len() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")) && (only || num(c, "chance") >= FEW_SOURCES_BAR));
-					if widespread || named.is_empty() || !(cands.len() == 1 || num(&named[0], "chance") >= 50.0 || few) {
+					let exclusive = only && named.len() == cands.len() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")));
+					let few = cands.len() <= 2 && named.len() == cands.len() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")) && num(c, "chance") >= FEW_SOURCES_BAR);
+					if widespread || named.is_empty() || !(cands.len() == 1 || num(&named[0], "chance") >= 50.0 || few || exclusive) {
 						return None;
 					}
-					let next = named.get(1).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && (num(n, "chance") >= 50.0 || few)).cloned();
+					let low_only = exclusive && num(&named[0], "chance") < 50.0;
+					let next = named.get(1).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && (num(n, "chance") >= 50.0 || few || low_only)).cloned();
 					// The others that drop it as well as those two (#5516: Wastewander Water Pouch, seven Wastewanders at
 					// about 50%, the objective named two of them and read as if only those carried it): counted, "or 5 more".
-					let more = if next.is_some() { named.iter().skip(2).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && num(n, "chance") >= 50.0).count() } else { 0 };
+					let more = if next.is_some() { named.iter().skip(2).filter(|n| n.get("kind").strict_eq(&named[0].get("kind")) && (num(n, "chance") >= 50.0 || low_only)).count() } else { 0 };
 					Some((named[0].clone(), next, more))
 				};
 				// The goal is placed on the step's map when a source spawns there (pick_spawn), so a better dropper
