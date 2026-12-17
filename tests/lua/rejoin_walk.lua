@@ -52,6 +52,10 @@ function M.run(case)
 				advanced=math.sqrt((p.x-stray[1])^2+(p.y-stray[2])^2)
 				place({p.x,p.y,p.z})
 			end
+			if case=="passage" and record==jobs[1] then
+				for i=2,#points-1 do points[i].terrainTurn=true end
+				for i=#points-2,#points-1 do points[i].covered,points[i].terrainTurn=true,nil end
+			end
 			record.answered,record.points,record.cost=true,points,cost
 			cb(points,cost,job)
 		end,options)
@@ -97,6 +101,10 @@ function M.run(case)
 	local point=case=="oneway" and below or stray
 	place(point)
 	if case=="budget" then E.rejoinBudget=20 end
+	if case=="door" then
+		local x,y,z=stray[1],stray[2],stray[3]
+		table.insert(stub.rejoinDoors[0],{width=.5,sill=2,path={{x-8,y,z},{x-4,y,z},{x,y,z}}})
+	end
 	untilFrame(function() return #jobs>1 end)
 	local recovery=jobs[2]
 	if case=="retarget" then
@@ -111,6 +119,10 @@ function M.run(case)
 		return
 	end
 	untilFrame(function() return recovery.answered end)
+	if case=="door" then
+		assert(not recovery.job.rejoined and not recovery.job.rejoinWork,"a rejoin cut across a surveyed doorway")
+		return
+	end
 	local job,line=recovery.job,assert(recovery.points)
 	if case=="oneway" or case=="budget" then
 		assert(not job.rejoined and job.rejoinWork and job.rejoinWork>0, "local recovery should decline")
@@ -147,6 +159,31 @@ function M.run(case)
 		return
 	end
 	assert(job.rejoined and line.joinEnd>1,"expected a local turn onto the remaining walk")
+	if case=="passage" then
+		local a,b=old[#old-2],old[#old-1]
+		local kept
+		for i=line.joinEnd,#line-1 do
+			if at(line[i],{a.x,a.y,a.z}) then
+				kept=line[i].covered and line[i+1].covered and at(line[i+1],{b.x,b.y,b.z})
+			end
+		end
+		assert(kept,"the rejoined walk lost the turns of a passage")
+		local state=N.Sample()
+		local _,off=N.walk.Progress(0,goal[1],goal[2])
+		local left=N.walk.LiveLeft(0,goal[1],goal[2],goal[3])
+		assert(state=="travel" and off and off<5 and left and left<=job.yards+10,"the planner cannot read the rejoined walk")
+		for i=1,#line do
+			local q=line[i]
+			place({q.x,q.y,q.z})
+			N.Sample()
+			if q.covered then
+				local along,_,covered=N.walk.Progress(0,goal[1],goal[2])
+				assert(along and covered==true,"cover missing on the rejoined passage")
+				return
+			end
+		end
+		error("no covered segment on the rejoined walk")
+	end
 	if case=="inferred" then
 		local floors={}
 		assert(E.SurfacesAt(0,stray[1],stray[2],floors)==1 and floors[1]==stray[3])

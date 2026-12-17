@@ -2785,6 +2785,7 @@ L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vend
 -- L["Friendly"] = ""
 -- L["Neutral auction house"] = ""
 -- L["Any"] = ""
+-- L["Anvil"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "Bu etabı atlamak için sağ tıkla."
@@ -5289,6 +5290,7 @@ L["Play next"] = "Sırada ne var"
 L["Start"] = "Başla"
 L["Other guides"] = "Diğer rehberler"
 L["Review %d skipped"] = "Atlanan %d görevi gözden geçir"
+L["Resume earlier steps"] = "Önceki adımlara devam et"
 L["Next in your route · your level %d"] = "Rotanda sıradaki · seviyen %d"
 L["Next in your route"] = "Rotanda sıradaki"
 L["A later guide"] = "Sonraki rehber"

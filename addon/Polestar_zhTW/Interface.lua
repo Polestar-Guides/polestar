@@ -1566,6 +1566,7 @@ L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vend
 -- L["Friendly"] = ""
 -- L["Neutral auction house"] = ""
 -- L["Any"] = ""
+-- L["Anvil"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "爐石"
@@ -6213,6 +6214,7 @@ L["Play next"] = "接下來玩"
 L["Start"] = "開始"
 L["Other guides"] = "其他指南"
 L["Review %d skipped"] = "查看 %d 個已跳過"
+L["Resume earlier steps"] = "繼續先前的步驟"
 L["Next in your route · your level %d"] = "路線中的下一個 · 你的等級 %d"
 L["Next in your route"] = "路線中的下一個"
 L["A later guide"] = "後續指南"

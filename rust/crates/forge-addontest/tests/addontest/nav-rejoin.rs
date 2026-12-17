@@ -72,3 +72,13 @@ fn a_player_without_client_height_can_still_rejoin_on_a_single_dry_floor() {
 fn an_initial_floor_discovery_gets_a_checked_route_without_reusing_the_flat_search() {
 	scene("initialFloor");
 }
+
+#[test]
+fn a_rejoined_walk_keeps_the_turns_of_a_passage_and_its_progress() {
+	scene("passage");
+}
+
+#[test]
+fn a_player_in_a_surveyed_doorway_leaves_by_its_own_walk() {
+	scene("door");
+}

@@ -1566,6 +1566,7 @@ L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vend
 -- L["Friendly"] = ""
 -- L["Neutral auction house"] = ""
 -- L["Any"] = ""
+-- L["Anvil"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "귀환석"
@@ -6213,6 +6214,7 @@ L["Play next"] = "다음 플레이"
 L["Start"] = "시작"
 L["Other guides"] = "다른 가이드"
 L["Review %d skipped"] = "건너뛴 %d개 검토"
+L["Resume earlier steps"] = "이전 단계 이어서 진행"
 L["Next in your route · your level %d"] = "경로의 다음 · 내 레벨 %d"
 L["Next in your route"] = "경로의 다음"
 L["A later guide"] = "이후 가이드"

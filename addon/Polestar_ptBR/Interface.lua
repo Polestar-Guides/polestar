@@ -1484,6 +1484,7 @@ L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vend
 -- L["Friendly"] = ""
 -- L["Neutral auction house"] = ""
 -- L["Any"] = ""
+-- L["Anvil"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "Pedra de Regresso"
@@ -6132,6 +6133,7 @@ L["Play next"] = "Jogar em seguida"
 L["Start"] = "Começar"
 L["Other guides"] = "Outros guias"
 L["Review %d skipped"] = "Revisar %d puladas"
+L["Resume earlier steps"] = "Retomar etapas anteriores"
 L["Next in your route · your level %d"] = "Próximo na sua rota · seu nível %d"
 L["Next in your route"] = "Próximo na sua rota"
 L["A later guide"] = "Um guia posterior"

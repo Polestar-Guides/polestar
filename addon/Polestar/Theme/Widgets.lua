@@ -95,6 +95,29 @@ function W.Recolor(region)
 	return region
 end
 
+-- Festive Santa hat perched on the top spire of a Polestar logo or emblem
+-- during Feast of Winter Veil (Theme.WinterVeil). Outside the event it returns
+-- nil (or hides `existing`) so the rest of the year allocates nothing.
+function W.SeasonalHat(parent, anchor, size, existing)
+	if not (Theme.WinterVeil and Theme.WinterVeil()) then
+		if existing then existing:Hide() end
+		return existing
+	end
+	if not (parent and anchor and size and size > 0) then return existing end
+	local hat = existing
+	if not hat then
+		hat = parent:CreateTexture(nil, "OVERLAY", nil, 6)
+		hat:SetTexture(Theme.Media("santa-hat"))
+		hat:SetVertexColor(1, 1, 1, 1)
+	end
+	local s = math.max(8, math.floor(size * 0.78 + 0.5))
+	hat:SetSize(s, s)
+	hat:ClearAllPoints()
+	hat:SetPoint("CENTER", anchor, "CENTER", math.floor(size * 0.10 + 0.5), math.floor(size * 0.39 + 0.5))
+	hat:Show()
+	return hat
+end
+
 -- A texture whose strength is its colour's alpha (W.Color) keeps it when
 -- something else sets its alpha: in the client a texture's SetAlpha sets
 -- that same alpha, so a button bar showing our regions at full alpha turned
@@ -3652,7 +3675,7 @@ local function scrollUpdate(sf)
 	if cur ~= sf:GetVerticalScroll() then sf:SetVerticalScroll(cur) end
 	local heard = rawget(sf, "psOnScroll")
 	local bar = sf.Bar
-	if range <= 0 or view <= 0 then
+	if rawget(sf, "psNoBar") or range <= 0 or view <= 0 then
 		bar:Hide()
 		if heard then heard(sf, cur, range) end
 		return
@@ -5367,6 +5390,7 @@ function W.Shell(name, opts)
 	f.Emblem.Hot = W.Tex(emblemParent, "OVERLAY", "emblem-hot")
 	f.Emblem.Hot:SetAllPoints(f.Emblem)
 	f.Emblem.Hot:SetVertexColor(1, 0.93, 0.76)
+	f.Emblem.Hat = W.SeasonalHat(emblemParent, f.Emblem, EMBLEM)
 	f.Emblem.Glow = W.Tex(emblemParent, "BORDER", "glow")
 	f.Emblem.Glow:SetSize(EMBLEM * 2, EMBLEM * 2)
 	f.Emblem.Glow:SetPoint("CENTER", f.Emblem, "CENTER", 0, 0)
@@ -5756,6 +5780,8 @@ end
 -- Page title and subtitle. The title keeps its place with or without a
 -- subtitle, so it never jumps between pages.
 function W.ShellTitle(f, title, subtitle)
+	local pageChanged = f.psLastTitle ~= title
+	f.psLastTitle = title
 	f.Title:SetText(title or "")
 	f.psSubtitle = subtitle or ""
 	f.Subtitle:SetShown(subtitle ~= nil and subtitle ~= "")
@@ -5767,6 +5793,7 @@ function W.ShellTitle(f, title, subtitle)
 	end
 	-- A longer title may take room from the header's search.
 	if rawget(f, "psSearchW") and rawget(f, "HeaderTools") then f.HeaderTools.Place() end
+	if pageChanged and f:IsShown() and Theme.RetextLater then Theme.RetextLater(f) end
 end
 
 -- Lay the body out for `height` px of content (the scroll range).
