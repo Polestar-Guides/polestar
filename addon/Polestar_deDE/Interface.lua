@@ -2871,7 +2871,6 @@ L["A key that does what the step key does and pings the mob or NPC it targets fo
 L["Opens a window with the items you marked as junk and the ones you marked to keep, where you can switch a mark or take it off."] = "Öffnet ein Fenster mit den Gegenständen, die du als Plunder oder als „Behalten“ markiert hast, wo du eine Markierung wechseln oder entfernen kannst."
 L["One-Hand"] = "Einhand"
 L["Disenchanting on item tooltips"] = "Entzauberung in Gegenstands-Tooltips"
-L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = "Für Charaktere mit Verzauberkunst: Zeigt in den Tooltips ungewöhnlicher und seltener Ausrüstung, was ihre Entzauberung ergibt."
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -6397,10 +6396,6 @@ L["Herbs"] = "Kräuter"
 L["Veins"] = "Vorkommen"
 L["Pools"] = "Fischschwärme"
 L["Fish"] = "Fische"
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s (oder %s)"
-L["Disenchants into: %s"] = "Entzaubert zu: %s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "nimmt an"

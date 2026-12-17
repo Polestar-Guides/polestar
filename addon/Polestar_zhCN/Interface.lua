@@ -2090,7 +2090,6 @@ L["One-Hand"] = "单手"
 
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
 L["Disenchanting on item tooltips"] = "在物品提示中显示分解产物"
-L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = "学会附魔的角色可在优秀和稀有装备的物品提示中查看分解产物。"
 L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = "开启“装备推荐”后，若 ForeverLevelingBiS 判断任务奖励比当前装备更好，奖励放入背包且你脱离战斗后会自动穿上。交还任务时按住 Shift 可跳过。"
 L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = "开启“装备推荐”后，绿色箭头标出 ForeverLevelingBiS 判定有提升的奖励，强调色细框标出推荐选择的奖励，硬币标出卖价最高的奖励。"
 L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = "开启“装备推荐”后，若 ForeverLevelingBiS 判断打怪、开箱或从商人处获得的装备更好，指南窗口会提示你穿上。点击“装备它”才会穿上，点击“忽略这件”后不再提示该物品。"
@@ -6505,10 +6504,6 @@ L["Herbs"] = "草药"
 L["Veins"] = "矿脉"
 L["Pools"] = "鱼群"
 L["Fish"] = "鱼类"
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s（或%s）"
-L["Disenchants into: %s"] = "分解为：%s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "接取"
