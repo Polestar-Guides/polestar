@@ -1608,7 +1608,7 @@ end)
 -- tinted by its kind (no tint in a transparent window), with a 3px edge and icon in that colour; its action
 -- sits by the × (guideWindow.bannerLinks "right"). nil: Polestar's own look.
 -- Shown or hidden, never SetAlpha: a texture's alpha is its colour's.
-local BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
+local BANNER_ROLE = { bags = "warning", pivot = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
 local function bannerLook(banner, mode)
 	local W = P.Widgets
 	-- Super compact's banner is plain text (the live window, either bar: GF.Minimal): no fill, tint, edge or rule.

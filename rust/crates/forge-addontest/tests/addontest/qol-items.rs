@@ -1295,3 +1295,84 @@ fn marks_window_lists_junk_then_keep_and_switches_takes_off_and_clears_marks() {
 		json!([false, false, { "junk": false, "keep": false, "clear": false, "rows": {} }, "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it."])
 	);
 }
+
+#[test]
+fn smart_pivot_banner_appears_when_stuck_offers_alternatives_and_clears_on_progress_or_dismiss() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "UI/UI.xml", "QoL/QoL.lua", "QoL/Pivot.lua"])],
+		script: r#"
+		uistub.install()
+		stub.login()
+		local GF = Polestar.UI.GuideFrame
+		local B = GF.parts.banner
+		local P = Polestar.QoL.Pivot
+		uistub.openTabs({ { uistub.elwynn, 1 } }, 1)
+		local dist, have, aimed, gfShown, skipped = 200, 0, false, false, false
+		local afk = false
+		UnitIsAFK = function() return afk end
+		Polestar.Nav = { GetDistance = function() return dist end, IsOverride = function() return false end, Trip = function() return nil end }
+		local E = Polestar.Engine
+		E.GetGuide = function() return { id = "test/elwynn", title = "Elwynn", steps = { { title = "Kobolds" } } } end
+		E.GetStepIndex = function() return 1 end
+		E.GetLiveStep = function() return 1 end
+		E.GetStepView = function() return { index = 1, title = "Kobolds", goals = { { t = "kill", target = "Kobold Vermin", count = 8, have = have, status = "open" } } } end
+		E.GetWhileHereList = function() return { { hereTitle = "Defias Bandana", yards = 120 } } end
+		E.AimWhileHere = function(i) aimed = i; return true end
+		E.Skip = function() skipped = true end
+		Polestar.GroupFinder = { Show = function() gfShown = true end }
+		Polestar.Set("groupFinder.enabled", true)
+		Polestar.Rares = { Nearby = function() return { "Fedfennel" } end }
+
+		-- Far away (>150 yd): stays hidden even after 4 minutes.
+		P.Check()
+		stub.advance(240)
+		emit(GF.BannerNotice() or false)
+
+		-- Arrive near the spot, wait 3 minutes with no progress: pivot banner shows.
+		dist = 40
+		P.Check()
+		stub.advance(185)
+		GF.Layout()
+		emit({ kind = GF.BannerNotice() or false, text = B.Text:GetText(), jump = B.Jump.Label:GetText(), later = B.Later.Label:GetText() })
+
+		-- Alternatives menu lists While you're here, Group Finder, Rare nearby, and Skip.
+		local alts = P.Alternatives()
+		local labels = {}
+		for i, a in ipairs(alts) do labels[i] = a.text end
+		emit(labels)
+
+		-- Making progress resets the stuck timer and clears the banner.
+		have = 1
+		P.Check()
+		emit(GF.BannerNotice() or false)
+
+		-- AFK suppresses the banner even after 4 minutes.
+		afk = true
+		P.Check()
+		stub.advance(240)
+		emit(GF.BannerNotice() or false)
+		afk = false
+
+		-- Stuck again: picking While you're here aims it and dismisses the banner for this step.
+		P.Check()
+		stub.advance(185)
+		local alts2 = P.Alternatives()
+		alts2[1].onClick()
+		emit({ aimed = aimed, after = GF.BannerNotice() or false })
+
+		-- Still dismissed for the same step even after another 4 minutes.
+		stub.advance(240)
+		emit(GF.BannerNotice() or false)
+		"#
+		.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], false, "travelling (>150 yd) never triggers the stuck banner");
+	assert_eq!(out[1], json!({ "kind": "pivot", "text": "Spot crowded? No progress in 3m.", "jump": "See alternatives", "later": "Dismiss" }));
+	assert_eq!(out[2], json!(["Point arrow to Defias Bandana (120 yd)", "Find a group (Group Finder)", "Rare nearby: Fedfennel", "Skip this step"]));
+	assert_eq!(out[3], false, "progress clears the banner");
+	assert_eq!(out[4], false, "AFK never triggers the banner");
+	assert_eq!(out[5], json!({ "aimed": 1, "after": false }), "picking a While you're here alternative aims it and dismisses");
+	assert_eq!(out[6], false, "stays dismissed for this step");
+}
