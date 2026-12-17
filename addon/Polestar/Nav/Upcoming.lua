@@ -12,6 +12,7 @@
 --   nav.upcomingCount     how many steps ahead (0: as many as Up next)
 --   nav.stepPinSize       the pins' size (1: SIZE), their cap on screen with it
 --   nav.stepNumbers       the step's number on its pin (on)
+--   nav.hideTargetOverlapNumber  hide the number near the arrow's target (off)
 --   nav.stepNumberSize    the number's size (1: 0.6 of the pin)
 --   nav.stepNumberColor   the number's colour (false: white)
 --   nav.stepNumberOutline "OUTLINE" (the default), "THICKOUTLINE" or "NONE"
@@ -37,7 +38,7 @@ local UPCOMING_DEFAULT = 5
 -- of the same place (#3197), the target's included (#4127).
 local PRIORITY = 110
 local SIZE = 15
-local NEAR = 0.6         -- map percent: places this close share a pin
+local NEAR = 0.6         -- map percent per axis: places this close share a pin
 local FADE_TO = 0.35     -- the last step's alpha
 
 Upcoming.SIZE, Upcoming.FADE_TO = SIZE, FADE_TO
@@ -46,7 +47,7 @@ Upcoming.PALETTE = { "quest", "npc", "item", "skill", "spell", "faction", "place
 
 ns.RegisterDefaults("nav", {
 	upcomingPins = false, upcomingMinimap = true, upcomingCount = 0,
-	stepPinSize = 1, stepNumbers = true, stepNumberSize = 1, stepNumberColor = false, stepNumberOutline = "OUTLINE",
+	stepPinSize = 1, stepNumbers = true, hideTargetOverlapNumber = false, stepNumberSize = 1, stepNumberColor = false, stepNumberOutline = "OUTLINE",
 	stepColorMode = "accent", stepColor = false, stepRingColor = false, stepAlpha = 1, stepFadeTo = FADE_TO, stepMinimapSize = 1,
 })
 
@@ -55,6 +56,7 @@ Upcoming.KEYS = {
 	["nav.upcomingPins"] = true, ["nav.upcomingMinimap"] = true, ["nav.upcomingCount"] = true, ["ui.upcoming"] = true,
 	["nav.stepPinSize"] = true, ["nav.stepNumbers"] = true, ["nav.stepNumberSize"] = true, ["nav.stepNumberColor"] = true,
 	["nav.stepNumberOutline"] = true,
+	["nav.hideTargetOverlapNumber"] = true,
 	["nav.stepColorMode"] = true, ["nav.stepColor"] = true, ["nav.stepRingColor"] = true, ["nav.stepAlpha"] = true,
 	["nav.stepFadeTo"] = true, ["nav.stepMinimapSize"] = true,
 }
@@ -162,7 +164,7 @@ function Upcoming.Build()
 					else
 						local numbered
 						p, numbered = Upcoming.Look(n, want)
-						p.map, p.x, p.y, p.f = gv.map, gv.x, gv.y, gv.f
+						p.map, p.x, p.y, p.f, p.z = gv.map, gv.x, gv.y, gv.f, gv.z
 						p.text = numbered and tostring(no) or nil
 						p.priority, p.steps, p.lines = PRIORITY, { s }, { line }
 						pins[#pins + 1] = p
@@ -176,10 +178,15 @@ function Upcoming.Build()
 			end
 		end
 	end
+	local target = ns.Get("nav.hideTargetOverlapNumber") and Nav.GetTarget()
 	for _, p in ipairs(pins) do
 		local lines = p.lines
 		p.tooltip = table.concat(lines, "\n")
 		if #p.steps > 1 and p.text then p.text = p.text .. "+" end
+		if target and p.map == target.map and p.f == target.f and math.abs(p.x - target.x) < NEAR and math.abs(p.y - target.y) < NEAR
+			and not Nav.DifferentFloors(p.z, target.z) then
+			p.text = nil
+		end
 	end
 	return pins
 end
@@ -207,6 +214,7 @@ local function soon()
 end
 
 for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED", "TABS_CHANGED", "POLESTAR_PAUSED" }) do ns.On(msg, soon) end
+ns.On("WAYPOINT_CHANGED", function() if ns.Get("nav.hideTargetOverlapNumber") then soon() end end)
 -- A later step done out of turn (While you're here hands it in, a quest
 -- accepted ahead) changes no step the guide is at, so no STEP_ message says
 -- so: its pin stayed on the map until the guide moved on (#3631). The quest

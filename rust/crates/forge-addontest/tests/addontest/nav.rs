@@ -2,7 +2,7 @@
 //! pins, TomTom/Blizzard bridges, live settings. Runs the real Core/Init.lua + Nav/Nav.xml against
 //! tests/lua/stub_nav.lua.
 
-use forge_addontest::{emitted, text, Addon, RunAddon};
+use forge_addontest::{emitted, text, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
 use std::f64::consts::PI;
 
@@ -3123,4 +3123,62 @@ fn a_later_step_done_out_of_turn_loses_its_numbered_pin_on_the_quest_log_event_3
 	assert_eq!(out["before"], json!(["2", "3"]));
 	assert_eq!(out["after"], json!(["3"]), "the done step's pin goes without a step change");
 	assert_eq!(out["offBuilds"], 0, "pins off: the quest log's events build nothing");
+}
+
+#[test]
+fn hide_only_the_number_of_an_upcoming_pin_near_the_target_4282() {
+	let script = r#"
+		Polestar.RegisterGuide({ id = "test/pin-floors", pack = "test", title = "Pin floors", category = "Leveling", minLevel = 1, maxLevel = 60, steps = {
+			{ title = "Current", goals = { { t = "goto", map = 1420, x = 42.5, y = 64.5, z = 108 } } },
+			{ title = "Here", goals = { { t = "goto", map = 1420, x = 42, y = 65, z = 100 } } },
+			{ title = "There", goals = { { t = "goto", map = 1420, x = 60, y = 20, z = 100 } } },
+		} })
+		stub.login()
+		local N, Pins = Polestar.Nav, Polestar.Pins
+		Polestar.Engine.SetGuide("test/pin-floors")
+		Polestar.Set("nav.upcomingPins", true)
+		local function snap()
+			stub.advance(0.5)
+			local p = Pins.GetLayer("nav.upcoming")
+			return { p[1].text or false, p[2].text or false, p[1].tooltip, p[1].priority }
+		end
+		local function move(map, x, y, f, z)
+			N.SetTarget(map, x, y, "Target", f, nil, z)
+			return snap()[1]
+		end
+		local before = snap()
+		Polestar.Set("nav.hideTargetOverlapNumber", true)
+		local hidden = snap()
+		local otherMap = move(1430, 42.5, 64.5, nil, 100)
+		local otherFrame = move(1420, 42.5, 64.5, "e", 100)
+		local otherFloor = move(1420, 42.5, 64.5, nil, 109)
+		local outsideX = move(1420, 42.7, 64.5, nil, 100)
+		local outsideY = move(1420, 42.5, 64.3, nil, 100)
+		local unknownHeight = move(1420, 42.5, 64.5)
+		N.ReleaseTarget()
+		local restored = snap()[1]
+		emit({ before = before, hidden = hidden, otherMap = otherMap, otherFrame = otherFrame, otherFloor = otherFloor,
+			outsideX = outsideX, outsideY = outsideY, unknownHeight = unknownHeight, restored = restored })"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: r#"
+		local w = stub.world
+		w.addMap(1420, { name = "Tirisfal Glades", c = 0, left = 1500, right = -1500, top = 2500, bottom = 500 })
+		w.moveTo(1420, 50, 30)
+		"#
+		.into(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml"])],
+		script: [TEST_PACK, TEST_SOURCE, script].join("\n"),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["before"], json!(["2", "3", "Step 2: Here", 110]));
+	assert_eq!(out["hidden"], json!([false, "3", "Step 2: Here", 110]));
+	assert_eq!(out["otherMap"], "2");
+	assert_eq!(out["otherFrame"], "2");
+	assert_eq!(out["otherFloor"], "2");
+	assert_eq!(out["outsideX"], "2");
+	assert_eq!(out["outsideY"], "2");
+	assert_eq!(out["unknownHeight"], false, "use the map distance when only one height is known");
+	assert_eq!(out["restored"], false, "the layer redraws when the guide's nearby waypoint returns");
 }
