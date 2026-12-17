@@ -366,3 +366,34 @@ local direct=G.solidChord(st,1,1,0,3,1,0)
 	assert.ok(got.worst <= 0.250001, `longest collision slice took ${got.worst} ms`);
 	assert.ok(got.answer && got.direct, 'both checks reach the final collision sample');
 });
+
+test('a planner batch keeps its known price while the arrow searches toward the same goal (#6340, #4956)', () => {
+	const got = exercise(`
+Polestar = {Nav={}, Maps={}}
+for _,name in ipairs({"Core/Init","Maps/WorldMap","Maps/ZoneLevels","Nav/Danger","Nav/GroundSafety"}) do
+	assert(loadfile("addon/Polestar/" .. name .. ".lua"))("Polestar",Polestar)
+end
+local goal, first = {x=-9978,y=214,z=30.456078186035,reach=10}, {x=-9434,y=22,z=58}
+-- First re-ask in the one-minute Elwynn replay.
+local moved = {x=-9409,y=107/6,z=60}
+local function run(keep)
+	P.ClearCaches()
+	local opts = {profile="Alliance",style="balanced",walkLevel=60,goalSearch=keep and {} or nil}
+	ask(0,first,goal,opts);drain()
+	local _,arrow = ask(0,moved,goal,opts)
+	local batch
+	-- A distinctive price exposes any accidental re-pricing or leakage into the arrow.
+	local known = {x=first.x,y=first.y,z=first.z,known=12345.5,knownYards=12000}
+	P.FindMany(0,goal,{known,moved},function(costs,why,job)
+		batch={price=costs[1],yards=job.yards[1],new=costs[2]}
+	end,{walkLevel=60,profile="Alliance"},true)
+	drain()
+	assert(arrow.line and arrow.n==1 and batch and type(batch.new)=="number")
+	return arrow,batch
+end
+local plain,control = run(false)
+local kept,batch = run(true)
+emit({same=plain.cost==kept.cost and stub.json(plain.line)==stub.json(kept.line),
+	hit=not not kept.job.goalHit,price=batch.price,yards=batch.yards,fresh=control.new==batch.new})`);
+	assert.deepEqual(got, {same:true,hit:true,price:12345.5,yards:12000,fresh:true});
+});

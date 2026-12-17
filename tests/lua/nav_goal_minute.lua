@@ -140,8 +140,12 @@ else
 		place(p);sample()
 	end
 	local state,_,_,nx,ny,measured=N.Sample()
-	assert(state=="travel" and measured and N.walk.SightAim())
+	-- The corridor can also supply the visible point when the look stops
+	-- at a bend. Check the actual aim and its visibility on the map below.
+	local c,ax,ay=N.walk.LastAim()
+	assert(state=="travel" and measured and c==0)
 	local x,y=p.x+nx,p.y+ny
+	assert(math.abs(ax-x)<1e-6 and math.abs(ay-y)<1e-6)
 	local along,off=N.walk.Progress(0,gx,gy)
 	local gap,aimAlong,prior=math.huge,0,0
 	for i=2,#initial do
