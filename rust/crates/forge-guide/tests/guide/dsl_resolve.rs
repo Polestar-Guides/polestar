@@ -289,19 +289,11 @@ fn more_exclusive_npc_sources_under_50_percent_name_top_two_and_count_6519() {
 		{
 			npcs[id.to_string()] = json!({ "id": id, "name": name, "level": 35, "faction": null, "spawns": { "1429": { "f": "e", "pts": camp(40.0 + i as f64, 40.0) } } });
 		}
-		let eight: serde_json::Map<String, Value> = [
-			("95080", json!(25)),
-			("95081", json!(22)),
-			("95082", json!(18)),
-			("95083", json!(15)),
-			("95084", json!(14)),
-			("95085", json!(12)),
-			("95086", json!(11)),
-			("95087", json!(10)),
-		]
-		.into_iter()
-		.map(|(k, v)| (k.to_string(), v))
-		.collect();
+		let eight: serde_json::Map<String, Value> =
+			[("95080", json!(25)), ("95081", json!(22)), ("95082", json!(18)), ("95083", json!(15)), ("95084", json!(14)), ("95085", json!(12)), ("95086", json!(11)), ("95087", json!(10))]
+				.into_iter()
+				.map(|(k, v)| (k.to_string(), v))
+				.collect();
 		let mut nine = eight.clone();
 		nine.insert("95088".to_string(), json!(9));
 		let items = t.get_mut("items").unwrap();
