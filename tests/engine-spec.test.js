@@ -108,10 +108,12 @@ test('a ready specialization quest goes straight to hand-in and a partial set go
 });
 
 
-test('passing a skill section keeps its specialization choice and any selected quest work', () => {
-	const [choice, selected] = playGuide(['section Blacksmithing 195-210', ...GUIDE], `snap()
+test('a smith with no specialization past its section opens at their skill\'s range; a picked one\'s quest work still waits', () => {
+	const [opened, selected] = playGuide(['section Blacksmithing 195-210', ...GUIDE,
+		'section Blacksmithing 210-225', 'step The next range', '  task "Next range"'], `snap()
 		E.ToggleGoal(1, 1)
 		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
-	assert.equal(choice.live, 1);
-	assert.equal(selected.live, 2);
+	assert.equal(opened.live, 5, 'not held at the choice: the range the skill is in');
+	assert.equal(opened.steps[0].status, 'done');
+	assert.equal(selected.live, 2, 'Armorsmith picked later: its quest work is next');
 });

@@ -5504,12 +5504,13 @@ function Own.sectionPassed(s)
 	local rank = skillRank(sec)
 	if not rank or rank < sec.to then return false end
 	local step = guide.steps[s]
-	-- A specialisation is earned from its quest. Skill alone cannot finish the choice or its work.
+	-- A specialisation is earned from its quest: skill alone cannot finish a picked specialisation's work. The
+	-- choice itself passes with its section, so a smith with none opens at their skill's range (the header's
+	-- specialization button and the menu still reach it).
 	for _, predicate in ipairs(step.when or NONE) do
 		if predicate.k == "spec" and not predicate.neg then return false end
 	end
 	for g, goal in ipairs(step.goals) do
-		if goal.t == "spec" and goalApplies(goal) then return false end
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
 		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
 		if goal.t == "skill" and not (goal.skillLine and sec.skillLine and goal.skillLine == sec.skillLine or goal.skill == sec.skill) then
