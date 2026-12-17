@@ -7,9 +7,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-// PLAYER_STARTED_LOOKING belongs to the painter. The dungeon tracker keeps
-// the shared LOADING_SCREEN_ENABLED registration for entrance detection.
-const EVENTS = ['LOADING_SCREEN_ENABLED', 'PLAYER_STARTED_LOOKING'];
+// The arrow shares the camera event and the dungeon tracker shares the loading event.
+// Count only deliveries to the painter, not registrations on shared frames.
 
 test('off, the ground trail loads nothing and hears nothing; on, it loads and starts; off again, it lets go', () => {
 	const [out] = runAddon({
@@ -17,11 +16,31 @@ test('off, the ground trail loads nothing and hears nothing; on, it loads and st
 		addons: ['Polestar'],
 		login: true,
 		script: `
-local EVENTS = { ${EVENTS.map((e) => JSON.stringify(e)).join(', ')} }
+local watched = { LOADING_SCREEN_ENABLED = true, PLAYER_STARTED_LOOKING = true }
+local deliveries, proxies = {}, {}
+local register, unregister = Polestar.RegisterEvent, Polestar.UnregisterEvent
+local function fromRender() return debug.getinfo(3, "S").source:find("Render.lua", 1, true) ~= nil end
+Polestar.RegisterEvent = function(ev, fn, ...)
+ if watched[ev] and fromRender() then
+  local own = fn
+  local proxy = function(...) deliveries[ev] = (deliveries[ev] or 0) + 1 return own(...) end
+  proxies[own] = proxy
+  fn = proxy
+ end
+ return register(ev, fn, ...)
+end
+Polestar.UnregisterEvent = function(ev, fn, ...)
+ if watched[ev] and proxies[fn] then fn = proxies[fn] end
+ return unregister(ev, fn, ...)
+end
 local function heard()
- local n = { 0, 0 }
- for _, f in ipairs(stub.frames) do for i, ev in ipairs(EVENTS) do if f.events[ev] then n[i] = n[i] + 1 end end end
- return n
+ local counts = {}
+ for _, ev in ipairs({ "LOADING_SCREEN_ENABLED", "PLAYER_STARTED_LOOKING" }) do
+  local n = deliveries[ev] or 0
+  stub.fire(ev)
+  counts[#counts + 1] = (deliveries[ev] or 0) - n
+ end
+ return counts
 end
 local function painting()
  local R = Polestar.WorldTrail.Render
@@ -40,8 +59,8 @@ out.errors = #Polestar.Errors()
 emit(out)`,
 	}).emitted;
 	assert.deepEqual(out, {
-		offLoaded: false, offRender: false, offHeard: [1, 0],
+		offLoaded: false, offRender: false, offHeard: [0, 0],
 		onLoaded: true, onHeard: [1, 1],
-		againHeard: [1, 0], againPainting: false, errors: 0,
+		againHeard: [0, 0], againPainting: false, errors: 0,
 	});
 });

@@ -84,7 +84,7 @@ pub fn keys_in_source(src: &str, file: &str) -> Result<Vec<(String, usize)>, Str
 /// values come from; a value added there is added here.
 pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	// The guide format's categories (docs/GUIDE_FORMAT.md, `category`; UI/Picker.lua CATEGORIES, UI.Category).
-	("UI/Picker.lua", &["Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Miscellaneous"]),
+	("UI/Picker.lua", &["Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Events", "Miscellaneous"]),
 	// UI.RaceName: Forever's race files (forge-guide races.rs) as RACE_NAMES words them, where the client has
 	// no name for the race (Skyborne) or no C_CreatureInfo.GetRaceInfo; UI.ClassName when the client has no
 	// LOCALIZED_CLASS_NAMES_MALE.
@@ -217,6 +217,14 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 	}
 	for key in talent_specs(addon_dir) {
 		keys.add(key, data("Talents/Builds.lua"));
+	}
+	let mechanics = root.join("data/mechanics-public.json");
+	if addon_dir.join("Lookup/Guide.lua").exists() && mechanics.is_file() {
+		let text = std::fs::read_to_string(&mechanics).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		let doc = parse_json(&text).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		for key in forge_data::codex::merge::quest_tip_keys(&doc) {
+			keys.add(key, data("Lookup/Guide.lua"));
+		}
 	}
 	for key in attunement_notes(root, addon_dir)? {
 		keys.add(key, data("Dungeons/Attune.lua"));

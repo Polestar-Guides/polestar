@@ -210,3 +210,42 @@ test('a quest item drops inside the parent instance and only in the matching win
 	});
 	assert.deepEqual(emitted, [[2, 1], [1, 1], [1, 2]]);
 });
+
+test('Stratholme entrance menu lets the player choose Service Gate, even with no key on them', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Gear/Gear.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml', 'UI/UI.xml'] }],
+		script: `
+			uistub.install()
+			stub.login()
+			local p = Polestar
+			local d, ds, w = p.Dungeons, p.UI.DungeonsSection, p.Widgets
+			d.Register("meta", {schema=3})
+			d.Register("dungeon", {
+				stratholme = {name="Stratholme",map=329,minLevel=58,maxLevel=60},
+			}, {stratholme='return {}'})
+			local choices
+			w.MenuShown = function() return false end
+			w.ShowMenu = function(_, items) choices = items end
+			p.Nav = {
+				SetTarget = function(map, x, y, label, _, _, z, warning)
+					emit({map, x, y, z, label, warning})
+					return {}
+				end,
+				StartTrip = function() end,
+			}
+			d.Open("stratholme")
+			local _, _, pg = ds.Frames()
+			ds.GuideThere(pg.Go)
+			assert(choices and #choices == 3)
+			for _, choice in ipairs(choices) do
+				if choice.text == "Service Gate" then assert(choice.onClick()) end
+			end
+			emit({ds.Page(), d.SelectedWing("stratholme")})
+		`,
+	});
+	assert.deepEqual(emitted, [
+		[1423, 41.57, 16.04, 112, 'Service Gate', 'A party member with the Key to the City can open the Service Gate.'],
+		['stratholme/undead', 'stratholme/undead'],
+	]);
+});
