@@ -217,6 +217,115 @@ function M.run(case)
 		assert(not segment(66,58) and not segment(58,66),"joined two unrelated floors")
 		return
 	end
+	if case=="beside" then
+		-- A player keeping a yard to the side of the road never touches its points.
+		local samples,back=0,0
+		for i=line.joinEnd+1,#line-1 do
+			local p,q=line[i],line[i+1]
+			local dx,dy=q.x-p.x,q.y-p.y
+			local d=math.sqrt(dx*dx+dy*dy)
+			local ux,uy=dx/d,dy/d
+			for s=0,d,.7 do
+				local x,y,z=p.x+ux*s-uy,p.y+uy*s+ux,p.z+(q.z-p.z)*s/d
+				local heights,floor={},nil
+				for k=1,E.SurfacesAt(0,x,y,heights) or 0 do
+					if not floor or math.abs(heights[k]-z)<math.abs(floor-z) then floor=heights[k] end
+				end
+				if floor and math.abs(floor-z)<3 then
+					place({x,y,floor})
+					for _=1,6 do step() end
+					local state,_,_,ax,ay=N.Sample()
+					if state=="travel" and ax then
+						samples=samples+1
+						if ax*ux+ay*uy<math.cos(math.rad(100))*math.sqrt(ax*ax+ay*ay) then back=back+1 end
+					end
+				end
+			end
+		end
+		return {samples=samples,back=back}
+	end
+	if case=="late" then
+		-- A mounted player turns a quarter of a second after the arrow does.
+		local speed,lag=14,15
+		local bearings={}
+		for i=1,60*120 do
+			local state,_,_,dx,dy=step()
+			if state=="arrived" then return {arrived=true,seconds=i/60} end
+			bearings[i]=state=="travel" and dx and math.atan2(dy,dx) or bearings[i-1] or 0
+			local a=bearings[math.max(1,i-lag)]
+			local p=nav.player
+			local x,y=p.wx+math.cos(a)*speed/60,p.wy+math.sin(a)*speed/60
+			local heights,z={},nil
+			for k=1,E.SurfacesAt(0,x,y,heights) or 0 do
+				local h=heights[k]
+				if (not z or math.abs(h-p.z)<math.abs(z-p.z)) and E.Sight(0,p.wx,p.wy,p.z,x,y,h,nav.faction,true) then z=h end
+			end
+			if z then
+				if (x-goal[1])^2+(y-goal[2])^2<30^2 then
+					local terrain=stub.rejoinGround(0,x,y)
+					if terrain and math.abs(terrain-z)<=3 then z=terrain end
+				end
+				place({x,y,z})
+			end
+		end
+		return {arrived=false}
+	end
+	if case=="passed" then
+		local W=N.walk
+		local function near(x,y)
+			for i,p in ipairs(line) do if (p.x-x)^2+(p.y-y)^2<.1 then return i end end
+			error("the rejoined walk changed")
+		end
+		-- Beside the leaving segment of `j`, `s` yards along it and `side` yards off.
+		local function beside(j,s,side)
+			local p,q=line[j],line[j+1]
+			local dx,dy=q.x-p.x,q.y-p.y
+			local d=math.sqrt(dx*dx+dy*dy)
+			return p.x+dx*s/d-dy*side/d,p.y+dy*s/d+dx*side/d,d
+		end
+		local j=near(-9514.6,43)
+		local x,y,d=beside(j,2,1)
+		local z=line[j].z
+		local function passed(px,py,pz,stop) return W.PassedRejoin(E,0,px,py,pz,j,stop,nav.faction) end
+		assert(passed(x,y,z),"a point passed a yard to the side still holds")
+		local bx,by=beside(j,-2,1)
+		assert(not passed(bx,by,z),"a point still ahead was passed")
+		assert(not passed(x,y,z+20),"passed from another floor")
+		assert(not passed(x,y,nil),"passed without a known floor")
+		assert(not passed(x,y,z,j),"passed a travel stop")
+		-- A stop just beyond the point bounds the place that is checked.
+		local walk,far=E.WalkSegment,0
+		E.WalkSegment=function(c,ax,ay,az,tx,ty,...)
+			far=math.max(far,math.sqrt((tx-line[j].x)^2+(ty-line[j].y)^2))
+			return walk(c,ax,ay,az,tx,ty,...)
+		end
+		local clipped=passed(x,y,z,j+3/d)
+		E.WalkSegment=walk
+		assert(clipped and far>0 and far<3.01,"looked past the travel stop")
+		local sight=E.Sight
+		E.Sight=function() return false end
+		local unseen=passed(x,y,z)
+		E.Sight=sight
+		assert(not unseen,"passed towards a place out of sight")
+		local blocked=N.danger.Blocked
+		N.danger.Blocked=function() return true end
+		local unsafe=passed(x,y,z)
+		N.danger.Blocked=blocked
+		assert(not unsafe,"passed across blocked ground")
+		-- A wall of the shipped maps beside the next turn.
+		j=near(-9622.9,31.25)
+		local wx,wy=beside(j,.7,-1)
+		local walked,open=E.WalkSegment,nil
+		E.WalkSegment=function(...)
+			local ok,height=walked(...)
+			open=ok
+			return ok,height
+		end
+		local through=passed(wx,wy,62)
+		E.WalkSegment=walked
+		assert(open==false and not through,"passed through a wall")
+		return
+	end
 	if case=="clip" then
 		-- The travel leg stops half a yard along this first dry segment.
 		local p,q=line[1],line[2]

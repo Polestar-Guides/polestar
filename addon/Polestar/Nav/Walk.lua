@@ -2076,6 +2076,33 @@ function Walk.StaleRejoin(pc, px, py, goalX, goalY)
 	return not Walk.SameRejoinPolicy(Walk.rejoinPolicy, opts(ghost, pc, px, py, goalX, goalY))
 end
 
+-- Whether the player has gone past the composed route's point j without
+-- touching it: nearer the segment that leaves it than the one that leads to
+-- it, within STRAY yards, and less than REACH yards short of it. A place
+-- further along the leaving segment, never past `stop`, must be open on foot
+-- and in sight from the player's own floor, so neither a wall nor another
+-- floor counts as passed.
+function Walk.PassedRejoin(P, pc, px, py, sightZ, j, stop, profile)
+	if not sightZ or j >= count or (stop and j >= stop) then return false end
+	local function project(i)
+		local ex, ey = ptsX[i+1]-ptsX[i], ptsY[i+1]-ptsY[i]
+		local len2 = ex*ex+ey*ey
+		local t = len2>0 and math.max(0,math.min(1,((px-ptsX[i])*ex+(py-ptsY[i])*ey)/len2)) or 1
+		return t, (ptsX[i]+t*ex-px)^2 + (ptsY[i]+t*ey-py)^2, sqrt(len2)
+	end
+	local t0, d0, len0 = project(j-1)
+	local t, d, len = project(j)
+	if t <= 0 or d > d0 or d > STRAY*STRAY or (1-t0)*len0 >= Nav.follow.REACH then return false end
+	local f = len>0 and math.min(1, t+Nav.follow.REACH/len) or 1
+	if stop and stop < j+1 then f = math.min(f, stop-j) end
+	local x, y, z = ptsX[j]+f*(ptsX[j+1]-ptsX[j]), ptsY[j]+f*(ptsY[j+1]-ptsY[j]), ptsZ[j+1]
+	local open = true
+	if f < 1 then open, z = P.WalkSegment(pc,ptsX[j],ptsY[j],ptsZ[j],x,y,nil,profile) end
+	if open then open = P.WalkSegment(pc,px,py,sightZ,x,y,z,profile) end
+	if open == nil then P.Prefetch(pc,x,y) end
+	return open and P.Sight(pc,px,py,sightZ,x,y,z,profile,true) and not Nav.danger.Blocked(pc,px,py,x,y,profile) or false
+end
+
 function Walk.RejoinAim(P, pc, px, py, sightZ, stop)
 	-- Follow the composed route in order. Clip the displayed bearing from
 	-- the player's actual floor so a new look-ahead cannot cut a verified turn.
@@ -2121,6 +2148,9 @@ function Walk.RejoinAim(P, pc, px, py, sightZ, stop)
 			aim(wx, wy, rest+d)
 			return pc,wx,wy,lastLeft
 		end
+		-- A player beside the line, or turning late, goes past the point without
+		-- touching it.
+		if not near then near = Walk.PassedRejoin(P, pc, px, py, sightZ, j, stop, profile) end
 		if near and (j < count or d <= .3) then
 			idx, fstate.idx, fstate.along = j+1, j+1, left[1]-rest
 			ptsX.joinNext = j < count and j+1 or nil
