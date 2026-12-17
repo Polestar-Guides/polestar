@@ -1574,6 +1574,14 @@ function Own.wayGated(step)
 	return false
 end
 
+-- Whether step's `when` asks for a specialisation (Own.specHolds): a pick the player may make after the route passed it.
+function Own.specGated(step)
+	for _, p in ipairs(step.when or NONE) do
+		if p.k == "spec" and not p.neg then return true end
+	end
+	return false
+end
+
 function Own.predicateHolds(p)
 	local C, k, ok = Compat(), p.k, false
 	if k == "level" then
@@ -5508,9 +5516,7 @@ function Own.sectionPassed(s)
 	-- A specialisation is earned from its quest: skill alone cannot finish a picked specialisation's work. The
 	-- choice itself passes with its section, so a smith with none opens at their skill's range (the header's
 	-- specialization button and the menu still reach it).
-	for _, predicate in ipairs(step.when or NONE) do
-		if predicate.k == "spec" and not predicate.neg then return false end
-	end
+	if Own.specGated(step) then return false end
 	for g, goal in ipairs(step.goals) do
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
 		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
@@ -23603,6 +23609,16 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 		local pk = Own.specKey(goal.specs, goal.spell)
 		if picks[pk] == goal.spell then picks[pk] = nil else picks[pk] = goal.spell end
 		st.specPicks = next(picks) and picks or nil
+		-- Picked after the route passed its steps (a smith who opened at their skill's range): the route's skip of
+		-- each step that applies now goes, so the guide comes back to them. A step the player skipped stays skipped.
+		local sk = skippedFor(guide.id)
+		for s, other in ipairs(guide.steps) do
+			if sk and Own.passedBy(s) and Own.specGated(other) and Own.whenFails(other) == nil then
+				sk[s] = nil
+				Own.markPassed(guide.id, s, false)
+			end
+		end
+		if sk and not next(sk) then st.skipped[guide.id] = nil end
 		placing, Own.hereDirty = nil, true
 		evaluate()
 		return true

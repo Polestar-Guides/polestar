@@ -117,3 +117,28 @@ test('a smith with no specialization past its section opens at their skill\'s ra
 	assert.equal(opened.steps[0].status, 'done');
 	assert.equal(selected.live, 2, 'Armorsmith picked later: its quest work is next');
 });
+
+test('a specialization picked once the route passed its steps brings the guide back to them; a step skipped by hand stays skipped', () => {
+	const SECTIONED = ['section Blacksmithing 195-210', ...GUIDE, 'section Blacksmithing 210-225', 'step The next range', '  task "Next range"'];
+	const [passed, picked, worked] = playGuide(SECTIONED, `stub.fire("QUEST_LOG_UPDATE")
+		snap()
+		E.ToggleGoal(1, 1)
+		snap()
+		E.ToggleGoal(2, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(passed.live, 5);
+	assert.equal(passed.steps[1].status, 'skipped', 'passed by the route with no specialization');
+	assert.equal(picked.live, 2, 'Armorsmith picked late: back to its quest work');
+	assert.notEqual(picked.steps[1].status, 'skipped');
+	assert.equal(worked.live, 5, 'the weaponsmith\'s step stays passed');
+	const [kept] = playGuide(SECTIONED, `stub.fire("QUEST_LOG_UPDATE")
+		E.ToggleGoal(1, 1)
+		stub.advance(0.5)
+		E.Skip()
+		E.ToggleGoal(1, 1)
+		stub.advance(0.5)
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(kept.live, 5, 'skipped by hand, the step is not brought back by picking again');
+	assert.equal(kept.steps[1].status, 'skipped');
+});
