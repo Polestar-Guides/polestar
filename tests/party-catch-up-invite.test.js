@@ -268,7 +268,7 @@ p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1,783:2,783:3")
 p.receive("Ana-TestRealm","2J|E|"..token.."|3")
 local id=E.GetGuide().id
 emit(id:find("lookup/catchup/help-",1,true)==1 and #E.GetTabs()==2)
-emit(E.GetLiveStep()==1 and E.GetGuide().steps[1].goals[1].t=="task")
+emit(E.GetLiveStep()==1 and E.GetGuide().steps[1].goals[1].t=="accept")
 p.receive("Bob-TestRealm","2J|P|"..token.."|1|111")
 emit(E.GetLiveStep()==1)
 p.receive("Ana-TestRealm","2J|P|"..token.."|1|100")
@@ -469,7 +469,7 @@ p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(g,2).."|"..g.id)
 p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:2")
 p.receive("Ana-TestRealm","2J|E|"..token.."|1")
 local goal=E.GetGuide().steps[1].goals[1]
-emit(goal.t=="task" and goal.text:find("Kill Fixture",1,true)~=nil)
+emit(goal.t=="kill" and goal.text:find("Kill Fixture",1,true)~=nil)
 `),[true]);
 });
 
@@ -720,5 +720,39 @@ stub.advance(6)
 local attempts=0
 for _,m in ipairs(p.sent) do if m.text=="2J|X|"..token then attempts=attempts+1 end end
 emit(attempts==1)
+`),[true]);
+});
+
+
+test('leader catch-up exposes native target actions while completion follows the recipient',()=>{
+ assert.deepEqual(run(`
+assert(Polestar.RegisterGuide({id="test/targets",pack="test",title="Helper targets",steps={
+ {goals={{t="accept",quest=783,title="Quest 783",npc=500001,npcName="Fixture Giver"}}},
+ {goals={{t="kill",quest=783,title="Quest 783",npc=500002,target="Fixture Enemy",count=3,oi=1}}},
+ {goals={{t="turnin",quest=783,title="Quest 783",npc=500003,npcName="Fixture Receiver"}}},
+ {title="Rejoin",goals={{t="goto",map=1429,x=51,y=51}}},
+}}))
+function UnitIsGroupLeader(unit) return unit=="player" end
+stub.world.complete({783})
+stub.fire("QUEST_LOG_UPDATE")
+local g=Polestar.Guides.Get("test/targets")
+U.InviteSent({guide=g.id,key=P.StepKey(g,4)})
+local token="12345-1-990"
+p.receive("Ana-TestRealm","2J|A|"..token.."|"..P.StepKey(g,4).."|"..g.id)
+p.receive("Ana-TestRealm","2J|R|"..token.."|1|783:1,783:2,783:3")
+p.receive("Ana-TestRealm","2J|E|"..token.."|3")
+local B=Polestar.QoL.Buttons
+local expected={"Fixture Giver","Fixture Enemy","Fixture Receiver"}
+for i,name in ipairs(expected) do
+ assert(E.GetLiveStep()==i,"leader history skipped recipient work")
+ local names,verbs=B.TargetNames(nil,nil,true,false)
+ assert(names[1]==name,"missing target action: "..name)
+ assert(verbs[1]==({"accept","kill","turnin"})[i],"native target verb lost")
+ if i<3 then
+  p.receive("Ana-TestRealm","2J|P|"..token.."|"..i.."|"..(i==1 and "100" or "110"))
+  stub.advance(0.5)
+ end
+end
+emit(E.GetGuide().id:find("lookup/catchup/help-",1,true)==1 and #E.GetTabs()==2)
 `),[true]);
 });

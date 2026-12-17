@@ -131,7 +131,8 @@ local function openHelper(run,name)
 				what=({kill=L["Kill"],collect=L["Collect"],talk=L["Talk to"],use=L["Use"],complete=L["Complete"],interact=L["Interact with"]})[goal.t] or what
 				subject=goal.target or goal.itemName or goal.npcName or goal.title or subject
 			end
-			goal.t,goal.quest,goal.oi="task",nil,nil
+			-- Keep native verbs and target metadata for the action buttons.
+			-- Engine completion is still supplied by the recipient run.
 			goal.text=L["Help %s: %s %s"]:format(name,what,subject)
 		end
 	end
