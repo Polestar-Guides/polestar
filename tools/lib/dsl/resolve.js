@@ -2248,10 +2248,11 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 			const named = level ? level.near : normal;
 			const mapsOf = (s) => data.spawns('npc', s.id).map((sp) => sp.map);
 			const known = sources.filter((s) => s.chance > 0).length;
-			const only = sources.length > 0 && sources.length <= 2 && candidates.length === sources.length && sources.every((s) => s.kind === 'npc') && !((it && it.vendors) || []).length
+			const only = sources.length > 0 && sources.length <= MAX_NAMED_SOURCES && candidates.length === sources.length && sources.every((s) => s.kind === 'npc') && !((it && it.vendors) || []).length
 				&& (known === 0 || known === sources.length) && mapsOf(sources[0]).some((m) => sources.every((s) => mapsOf(s).includes(m)));
-			const few = candidates.length <= 2 && named.length === candidates.length && named.every((c) => c.kind === named[0].kind && (only || c.chance >= FEW_SOURCES_BAR));
-			if (!widespread && named.length && (candidates.length === 1 || named[0].chance >= 50 || few)) {
+			const exclusive = only && named.length === candidates.length && named.every((c) => c.kind === named[0].kind);
+			const few = candidates.length <= 2 && named.length === candidates.length && named.every((c) => c.kind === named[0].kind && c.chance >= FEW_SOURCES_BAR);
+			if (!widespread && named.length && (candidates.length === 1 || named[0].chance >= 50 || few || exclusive)) {
 				const top = named[0];
 				const rec = top.kind === 'npc' ? data.npc(top.id) : data.object(top.id);
 				if (rec && rec.name) {
@@ -2262,11 +2263,14 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 						if (Number(rec.rank) > 0) goal.fromRank = Number(rec.rank);
 						if (['A', 'H', 'AH'].includes(rec.faction)) goal.fromFaction = rec.faction;
 					}
+					const lowOnly = exclusive && top.chance < 50;
 					const next = named[1];
-					const nrec = next && next.kind === top.kind && (next.chance >= 50 || few) && (next.kind === 'npc' ? data.npc(next.id) : data.object(next.id));
+					const nrec = next && next.kind === top.kind && (next.chance >= 50 || few || lowOnly) && (next.kind === 'npc' ? data.npc(next.id) : data.object(next.id));
 					if (nrec && nrec.name && String(nrec.name) !== goal.from) {
 						goal.fromAlso = String(nrec.name);
 						goal.fromAlsoId = next.id;
+						const more = named.slice(2).filter((n) => n.kind === top.kind && (n.chance >= 50 || lowOnly)).length;
+						if (more > 0) goal.fromMore = more;
 					}
 				}
 			}
