@@ -397,3 +397,19 @@ emit({same=plain.cost==kept.cost and stub.json(plain.line)==stub.json(kept.line)
 	hit=not not kept.job.goalHit,price=batch.price,yards=batch.yards,fresh=control.new==batch.new})`);
 	assert.deepEqual(got, {same:true,hit:true,price:12345.5,yards:12000,fresh:true});
 });
+
+test('a lift landing takes ordinary slices when its cluster cannot use the goal field', () => {
+	const route = routes.find(r => r.id === 'bloodhoof-tbtop|TB_west|1');
+	const got = exercise(`
+local function measure(owner)
+	P.ClearCaches()
+	local job,r=ask(${route.map},${point(route.from)},${point(route.to)},{goalSearch=owner})
+	drain()
+	assert(r.line and r.n==1)
+	return {cost=r.cost,frames=job.frames,work=job.expansions}
+end
+emit({ordinary=measure(nil),goal=measure({})})`);
+	assert.equal(got.goal.cost,got.ordinary.cost);
+	assert.equal(got.goal.work,got.ordinary.work);
+	assert.ok(got.goal.frames <= got.ordinary.frames + 1, JSON.stringify(got));
+});

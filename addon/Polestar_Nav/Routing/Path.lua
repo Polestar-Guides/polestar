@@ -4933,6 +4933,18 @@ local function start(job)
 		return
 	end
 	Expansions(0)
+	-- The reverse search cannot price endpoints in the same cluster or
+	-- beside a lift. Use the ordinary scheduler on those walks too, so
+	-- reserving time for goal work cannot slow a walk that never uses it.
+	if job.goalSearch then
+		local st = State(job.map)
+		if st then
+			local sk = locate(st, job.from.x, job.from.y)
+			local gk = locate(st, job.to.x, job.to.y)
+			local landings = liftsOf(st, job.map).byCluster
+			if sk == gk or landings[sk] or landings[gk] then job.goalSearch = nil end
+		end
+	end
 	if job.walkLevel ~= nil then
 		if job.targets then return Safe.many(job) end
 		-- A sketch across clusters (FindCoarse) is a drawn shape over the entrance graph (points.coarse), never a walk
