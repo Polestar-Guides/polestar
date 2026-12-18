@@ -18,7 +18,7 @@
 //! Horde, then one batch as Walk.Measure asks when a waypoint is set: from the Trade District to 16 places
 //! within 3000 yards.
 
-use forge_addontest::run::addons_dir;
+use forge_addontest::run::nav_addons_dir;
 use forge_addontest::{emitted, Addon, RunAddon};
 
 /// KiB (Lua 5.1, 64-bit), measured on the shipped maps on 2026-10-23 (graph edges read where they lie in the
@@ -146,15 +146,8 @@ collectgarbage("stop")"#;
 /// One session on continent `map`: its walks (and, on Eastern Kingdoms, the batch). A continent whose maps are a
 /// part addon (maps format 5: Polestar_Nav_EK, _Kalimdor) has it loaded first, as the router does at its first
 /// search there, so `load` counts Polestar_Nav and that continent's part: what a player on it holds.
-fn script(map: u32, moved: bool) -> String {
-	// Two intermediate vertices of the shipped Goldshire–Stormwind walk. Keep the
-	// same destination alive between these asks, as the arrow does when moving.
-	let mut inputs = WALKS;
-	if moved {
-		inputs[2] = (0, [-9452.08333333334, 52.0833333333339, 58.0], WALKS[1].2);
-		inputs[3] = (0, [-9185.41666666667, 277.083333333334, 76.0], WALKS[1].2);
-	}
-	let walks: Vec<String> = inputs.iter().filter(|w| w.0 == map).map(|(m, a, b)| format!("{{ {m}, {}, {} }}", point(a), point(b))).collect();
+fn script(map: u32) -> String {
+	let walks: Vec<String> = WALKS.iter().filter(|w| w.0 == map).map(|(m, a, b)| format!("{{ {m}, {}, {} }}", point(a), point(b))).collect();
 	let places: Vec<String> = PLACES.iter().map(point).collect();
 	let batch = if map == 0 {
 		format!("Path.FindMany(0, {}, {{ {} }}, function(costs) answered(costs ~= nil) end, {{ profile = \"Horde\" }})\ndrain()", point(&WALKS[1].2), places.join(", "))
@@ -187,13 +180,8 @@ local function answered(found)
 	last = collectgarbage("count")
 end
 local function drain() while #frames > 0 do table.remove(frames, 1)() end end
-local goal = {moved} and {{}} or nil
-local warm = 0
 for _, w in ipairs({{ {walks} }}) do
-	Path.Find(w[1], w[2], w[3], function(points, _, job)
-		if job.goalWarm then warm = warm + 1 end
-		answered(points ~= nil)
-	end, {{ profile = "Horde", goalSearch = goal }})
+	Path.Find(w[1], w[2], w[3], function(points) answered(points ~= nil) end, {{ profile = "Horde" }})
 	drain()
 end
 {batch}
@@ -201,34 +189,31 @@ allocated = allocated + collectgarbage("count") - last - EXCLUDED
 collectgarbage("restart")
 local rest = FULL() - BASE
 stub.advance(Path.restSeconds + 1)
-emit({{ loadResident = loadResident, loadPeak = loadPeak, live = live, allocated = allocated, rest = rest, idle = FULL() - BASE, answers = answers, slices = slices, warm = warm }})"#,
+emit({{ loadResident = loadResident, loadPeak = loadPeak, live = live, allocated = allocated, rest = rest, idle = FULL() - BASE, answers = answers, slices = slices }})"#,
 		walks = walks.join(", "),
 	)
 }
 
 #[test]
 fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_them_live_and_allocated_and_at_rest() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}
 	// A session stays on one continent: Polestar_Nav loads at login, a continent's part the first time a walk
 	// there is searched, and nothing unloads. The budget holds for each continent's session.
 	let mut over = Vec::new();
-	for (map, moved) in [(0u32, false), (1, false), (0, true)] {
-		let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], before: BEFORE.into(), addons: vec![Addon::name("Polestar_Nav")], script: script(map, moved), ..Default::default() }).remove(0);
+	for map in [0u32, 1] {
+		let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], before: BEFORE.into(), addons: vec![Addon::name("Polestar_Nav")], script: script(map), ..Default::default() }).remove(0);
 		let want = WALKS.iter().filter(|w| w.0 == map).count() + usize::from(map == 0);
 		assert_eq!(got["answers"], want as i64, "map {map}: every walk and the batch answered: {got}");
-		if moved {
-			assert!(got["warm"].as_i64().unwrap() > 0, "Goldshire walk did not reuse its field: {got}");
-		}
 		let slices = got["slices"].as_f64().unwrap_or(0.0);
 		assert!(slices > 4.0 * want as f64, "map {map}: the searches ran sliced ({slices} slices for {want})");
 		let kib: Vec<(String, f64)> = BUDGET.iter().map(|(k, _)| (k.to_string(), got[*k].as_f64().unwrap().round())).collect();
-		eprintln!("nav memory, map {map} (moving goal owner: {moved}, KiB): {kib:?}");
+		eprintln!("nav memory, map {map} (KiB): {kib:?}");
 		for ((k, budget), (_, v)) in BUDGET.iter().zip(&kib) {
 			if *v > *budget {
-				over.push(format!("map {map}, moving goal owner {moved}, {k}: {v} KiB, budget {budget} KiB"));
+				over.push(format!("map {map}, {k}: {v} KiB, budget {budget} KiB"));
 			}
 		}
 	}
@@ -242,7 +227,7 @@ fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_
 /// same (every search answered here; the walks' points and the batches' costs byte for byte on a longer session).
 #[test]
 fn walks_and_batches_a_second_apart_reuse_the_grid_trees_given_up() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}

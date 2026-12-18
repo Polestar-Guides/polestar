@@ -1,6 +1,5 @@
--- Elwynn, world yards. Twelve straight legs of a surveyed minute fleeing
--- Goldshire. Surface heights and traversability come from the shipped map.
-local radius, reuse = ...
+-- Walk for a minute along the live 3D mesh, away from the Elwynn goal.
+local reuse = ...
 local N, P, nav = Polestar.Nav, Polestar_NavEngine, stub.nav
 local gx, gy, gz = -9978, 214, 30.456078186035
 local frame = 1/60
@@ -21,69 +20,37 @@ local function distance(p)
 	return math.sqrt((p.x-gx)^2+(p.y-gy)^2)
 end
 
--- Nearest connected deck. Prefetching is allowed only while preparing the
--- independent trace, before clearing the router cache and starting the walk.
-local function stride(prev, x, y, prepare)
-	local floors = {}
-	local n = P.SurfacesAt(0,x,y,floors)
-	if prepare then
-		for i=1,240 do
-			if n then break end
-			stub.advance(frame,frame)
-			n = P.SurfacesAt(0,x,y,floors)
-		end
-	end
-	if prepare and n and n>0 and P.Sight(0,prev.x,prev.y,prev.z,x,y,nil,"Alliance",true)==nil then
-		-- At a tile boundary the idle surface reader can retain just the new
-		-- tile. A short reference walk loads both before checking the stride.
-		local finished=false
-		P.Find(0,prev,{x=x,y=y,z=floors[1]},function() finished=true end,{profile="Alliance"})
-		for i=1,240 do
-			if finished then break end
-			stub.advance(frame,frame)
-		end
-	end
-	local best
-	for i=1,n or 0 do
-		local z = floors[i]
-		if math.abs(z-prev.z)<4 and (not best or math.abs(z-prev.z)<math.abs(best-prev.z))
-			and P.Sight(0,prev.x,prev.y,prev.z,x,y,z,"Alliance",true) then best=z end
-	end
-	assert(best, ("disconnected player stride %.9f %.9f %.3f => %.9f %.9f (%s decks)"):format(prev.x,prev.y,prev.z,x,y,tostring(n)))
-	return {x=x,y=y,z=best}
-end
-
-local start = radius==0 and {x=-9434,y=22,z=58} or {x=-9554,y=78,z=59}
+local start = {x=-9434,y=22,z=58}
 local trace,yards = {},0
-if radius==0 then
-	local legs = {
-		{108,1,0},{36,0,-1},{252,1,0},{108,0,-1},{1764,1,0},{204,1,1},
-		{828,1,0},{72,0,-1},{72,1,0},{36,0,-1},{36,1,0},{84,0,-1},
-	}
-	local prev = start
-	for _,leg in ipairs(legs) do
-		local count,dx,dy = unpack(leg)
-		-- One 25/6 yd cell in 36 frames, one diagonal in 51; both at most 7 yd/s.
-		local step = (25/6)/(dx~=0 and dy~=0 and 51 or 36)
-		for j=1,count do
-			local p = stride(prev,prev.x+dx*step,prev.y+dy*step,true)
-			assert(distance(p)>distance(prev))
-			yards=yards+math.sqrt((p.x-prev.x)^2+(p.y-prev.y)^2)
-			trace[#trace+1],prev=p,p
-		end
+local path = assert(P.FindSync(0,start,{x=-8990,y=-120},{profile="Alliance",walkLevel=60}))
+for i=2,#path do
+	local a,b=path[i-1],path[i]
+	local d=math.sqrt((a.x-b.x)^2+(a.y-b.y)^2)
+	while #trace < 3600 and (#trace+1)*7*frame <= yards+d do
+		local t=((#trace+1)*7*frame-yards)/d
+		trace[#trace+1]={x=a.x+t*(b.x-a.x),y=a.y+t*(b.y-a.y),z=a.z+t*(b.z-a.z)}
 	end
-	assert(#trace==3600)
-	P.ClearCaches()
+	yards=yards+d
 end
+assert(#trace==3600)
+yards=#trace*7*frame
+P.ClearCaches()
 
 -- Attribute actual CPU only while each full search coroutine runs. The scheduler
 -- reads a separate deterministic clock, so host load cannot move the player.
 local elapsed, resume = {}, coroutine.resume
+local longest, resumes, late = 0, 0, 0
 coroutine.resume = function(thread, job, ...)
 	if type(job) ~= "table" or elapsed[job] == nil then return resume(thread, job, ...) end
 	local began = os.clock()
 	local ok, points, cost = resume(thread, job, ...)
-	elapsed[job] = elapsed[job] + (os.clock() - began) * 1000
+	local spent = (os.clock() - began) * 1000
+	if job.repeatGoal then
+		longest = math.max(longest, spent)
+		resumes = resumes + 1
+		if spent > P.lastSlice then late = late + 1 end
+	end
+	elapsed[job] = elapsed[job] + spent
 	return ok, points, cost
 end
 
@@ -99,10 +66,13 @@ P.Find = function(map,from,to,callback,opts)
 	local handle = find(map,from,to,function(line,cost,job)
 		assert(line,tostring(cost))
 		if not initial then initial=line end
-		r.expansions,r.warm,r.hit = job.expansions,job.goalWarm,job.goalHit
+		r.expansions,r.skipped = job.expansions,job.goalSkips or 0
 		r.cpuMs,r.slices = elapsed[job],job.frames
 		callback(line,cost,job)
 	end,o)
+	-- Hold scheduling fixed in the deterministic replay so each pair starts
+	-- at the same XYZ. The timed profile runs the unmodified control.
+	if moving and not reuse and not profiling then handle.repeatGoal=true end
 	elapsed[handle] = 0
 	return handle
 end
@@ -123,44 +93,8 @@ end
 assert(initial,"initial measured walk missing")
 moving=true
 nav.speed=7
-if radius==0 then
-	for _,p in ipairs(trace) do place(p);sample() end
-	moving=false
-	for i=1,300 do sample() end
-	for _,r in ipairs(asks) do assert(r.expansions and r.expansions>0,"unfinished re-ask") end
-	emit({frames=#trace,yards=yards,asks=asks,worstFrameMs=worstFrame,startDistance=distance(start),endDistance=distance(trace[#trace])})
-else
-	local nextPoint = initial[2]
-	local dx,dy = nextPoint.x-start.x,nextPoint.y-start.y
-	local len = math.sqrt(dx*dx+dy*dy)
-	local p = start
-	for i=1,math.ceil(radius/(7*frame)) do
-		local offset = math.min(radius,i*7*frame)
-		p = stride(p,start.x+offset*dy/len,start.y-offset*dx/len)
-		place(p);sample()
-	end
-	local state,_,_,nx,ny,measured=N.Sample()
-	-- The corridor can also supply the visible point when the look stops
-	-- at a bend. Check the actual aim and its visibility on the map below.
-	local c,ax,ay=N.walk.LastAim()
-	assert(state=="travel" and measured and c==0)
-	local x,y=p.x+nx,p.y+ny
-	assert(math.abs(ax-x)<1e-6 and math.abs(ay-y)<1e-6)
-	local along,off=N.walk.Progress(0,gx,gy)
-	local gap,aimAlong,prior=math.huge,0,0
-	for i=2,#initial do
-		local a,b=initial[i-1],initial[i]
-		local vx,vy=b.x-a.x,b.y-a.y
-		local length=math.sqrt(vx*vx+vy*vy)
-		if length>0 then
-			local t=math.max(0,math.min(1,((x-a.x)*vx+(y-a.y)*vy)/(length*length)))
-			local dist=math.sqrt((x-a.x-t*vx)^2+(y-a.y-t*vy)^2)
-			if dist<gap then gap,aimAlong=dist,prior+t*length end
-			prior=prior+length
-		end
-	end
-	local visible=P.Sight(0,p.x,p.y,p.z,x,y,nil,"Alliance",true)
-	nav.speed=0
-	for i=1,600 do sample() end
-	emit({offset=off,along=along,aimAlong=aimAlong,gap=gap,visible=visible,askCount=#asks})
-end
+for _,p in ipairs(trace) do place(p);sample() end
+moving=false
+for i=1,300 do sample() end
+for _,r in ipairs(asks) do assert(r.expansions and r.expansions>0,"unfinished re-ask") end
+emit({longest=longest, resumes=resumes, late=late, frames=#trace,yards=yards,asks=asks,worstFrameMs=worstFrame,startDistance=distance(start),endDistance=distance(trace[#trace])})

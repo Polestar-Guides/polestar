@@ -11,7 +11,7 @@ local ns = select(2, ...)
 -- their scratch; a paused job keeps it.
 ---@class SPFPath
 local Path = ns.Path
-local Grid, Search = ns.PathGrid, ns.PathSearch
+local Grid, Search, Backend = ns.PathGrid, ns.PathSearch, ns.Backend
 local clock, Deadline, Expansions = Grid.clock, Grid.Deadline, Grid.Expansions
 local start, scratch, Spare, options = Search.start, Search.scratch, Search.Spare, Search.options
 
@@ -35,15 +35,6 @@ local function onTaxi()
 		return false
 	end
 	return v and true or false
-end
-
--- A coroutine can stop midway through enumerating an entrance. Its field has
--- an incomplete predecessor list and must never be used by a later request.
-local function discardPartialField(job)
-	local owner = job.goalSearch
-	if owner and owner.version == job.goalVersion and owner.field and owner.field.busy then
-		owner.field.retired, owner.field = "interrupted", nil
-	end
 end
 
 local function notify(job, callback, points, cost)
@@ -486,8 +477,8 @@ local function slices()
 	if t < calmUntil and Path.calmBudget < bgCap then bgCap = Path.calmBudget end
 	local bgBudget = math.max(Path.sliceMin, math.min(budget, bgCap))
 	Path.lastSlice = fg and budget or bgBudget -- for harnesses and the perf probe
+	local reserve = 0
 	local fgFinish, bgFinish, ran = now + budget, now + bgBudget, false
-	local margin
 	repeat
 		if #queue == 0 then
 			break
@@ -497,28 +488,38 @@ local function slices()
 		local jobFinish = isFg and fgFinish or bgFinish
 		local jobBudget = isFg and budget or bgBudget
 		local t0 = clock()
-		local expired = t0 >= jobFinish
-		-- The first goal job can use a short remainder. Deferring it every frame
-		-- would also block the searches queued behind it.
-		local goalNeedsFreshSlice = queue[at].goalSearch and (expired or ran and jobFinish - t0 <= math.min(0.25, jobBudget / 2))
-		if goalNeedsFreshSlice or ran and (expired or (queue[at].notify ~= nil and t0 - now >= Path.sliceMin)) then
+		local repeatGoal = queue[at].repeatGoal
+		if ran and (t0 >= jobFinish or (queue[at].notify ~= nil and t0 - now >= Path.sliceMin)
+			or (repeatGoal and jobFinish - t0 <= math.min(.55, jobBudget * .4))) then
 			break
 		end
 		ran = true
 		local job = table.remove(queue, at)
 		inHand = job
 		local limit = math.min(jobFinish, t0 + (not job.notify and shared and jobBudget / 2 or jobBudget))
-		-- A clock read can only stop the next batch of entrance work. Give
-		-- a retained-goal job room for that batch and its return to the pump.
-		-- A short/shared slice still has at least half its allowance for work.
-		margin = job.goalSearch and not job.coldGoal and math.min(0.25, math.max(0, limit - t0) / 2) or 0
-		Deadline(limit, margin)
+		-- A cold tile can take most of a minimum slice. Keep that margin
+		-- only at the decoder, so warm expansions can use more of the frame.
+		local available = math.max(0, limit - t0)
+		reserve = repeatGoal and math.min(.55, available * .4) or 0
+		local tileReserve = repeatGoal and math.min(.60, available * .85) or 0
+		Deadline(limit - reserve, limit - tileReserve)
 		Expansions(job.expansions or 0)
 		-- spare a finished search just left.
-		local saved = not job.notify and scratch(job.scratch)
+		local saved
+		if not job.notify then
+			if Backend then
+				saved = Backend.Scratch(job, job.scratch)
+			else
+				saved = scratch(job.scratch)
+			end
+		end
 		local ok, points, cost = coroutine.resume(job.co, job)
 		if saved then
-			job.scratch = scratch(saved)
+			if Backend then
+				job.scratch = Backend.Scratch(job, saved)
+			else
+				job.scratch = scratch(saved)
+			end
 		end
 		job.expansions = Expansions()
 		job.frames = job.frames + 1
@@ -528,11 +529,13 @@ local function slices()
 			-- A finished search's or batch's scratch is the next one's (a batch's costs and frontier are its own
 			-- tables, not the scratch's).
 			if job.scratch then
-				Spare(job.scratch)
+				if Backend then Backend.SpareFor(job, job.scratch) else Spare(job.scratch) end
+			end
+			if not ok and Backend and Backend.AbortJob then
+				Backend.AbortJob(job)
 			end
 			job.done, job.scratch, job.co = true, nil, nil
 			if not ok then
-				discardPartialField(job)
 				geterrorhandler()(points)
 				points, cost = nil, "error"
 			end
@@ -547,7 +550,9 @@ local function slices()
 			-- straight estimate (Nav/Walk.lua: the straight arrow, its line dashed, asked again only after a while); a
 			-- batch completes with the places it priced, the rest unpriced (job.capped, as Path.manyCap's). Its
 			-- half-searched scratch is dropped, never the next search's.
-			discardPartialField(job)
+			if Backend and Backend.AbortJob then
+				Backend.AbortJob(job)
+			end
 			job.done, job.scratch, job.co, job.reason, inHand = true, nil, nil, "budget", nil
 			if not job.cancelled then
 				if job.targets then
@@ -575,7 +580,7 @@ local function slices()
 				notify(job, job.progress, job.costs)
 			end
 		end
-	until clock() >= (fg and fgFinish or bgFinish) - margin
+	until clock() >= (fg and fgFinish or bgFinish) - reserve
 	if #queue == 0 then
 		lastAt = nil
 		rest()
@@ -611,6 +616,9 @@ pump = function()
 	local job = inHand
 	inHand = nil
 	if job and not job.cancelled then
+		if Backend and Backend.AbortJob then
+			Backend.AbortJob(job)
+		end
 		job.done, job.scratch, job.co, job.reason = true, nil, nil, "error"
 		notify(job, job.callback, nil, "error")
 	end
@@ -702,33 +710,30 @@ end
 ---@param opts? boolean|{ waterWalking: boolean?, profile: string?, style: string?, danger: table<number, number>? }
 ---@return SPFPathJob
 function Path.Find(map, from, to, callback, opts)
-	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
-	local owner = type(opts) == "table" and opts.goalSearch
-	if type(owner) ~= "table" then owner = nil end
-	if owner then
-		owner.version = (owner.version or 0) + 1
-		if owner.field and owner.field.busy then
-			owner.field.retired, owner.field = "superseded", nil
-		end
-		-- An immediately resolved goal never enters the graph search. Release
-		-- the old field even in that case, and compare the actual world doubles.
-		if owner.map ~= map or owner.x ~= to.x or owner.y ~= to.y or owner.z ~= to.z or owner.reach ~= to.reach then
-			owner.field, owner.origin, owner.key, owner.tileFloor = nil, nil, nil, nil
-			owner.misses, owner.skipUntil = nil, nil
-			owner.map, owner.x, owner.y, owner.z, owner.reach = map, to.x, to.y, to.z, to.reach
-		end
+	local waterWalking, profile, style, danger, report, walkLevel, priceTerrain, swimFactor = options(opts)
+	local tOpts = type(opts) == "table" and opts or nil
+	local owner = tOpts and type(tOpts.goalSearch) == "table" and tOpts.goalSearch
+	if owner and (owner.map ~= map or owner.x ~= to.x or owner.y ~= to.y or owner.z ~= to.z or owner.reach ~= to.reach) then
+		owner.map, owner.x, owner.y, owner.z, owner.reach = map, to.x, to.y, to.z, to.reach
+		owner.attachment, owner.box = nil, nil
 	end
 	return enqueue({
 		map = map,
 		from = from,
 		to = to,
 		waterWalking = waterWalking,
+		swimFactor = swimFactor,
 		profile = profile,
 		style = style,
 		danger = danger,
 		report = report,
 		walkLevel = walkLevel,
-		goalSearch = owner, goalVersion = owner and owner.version,
+		priceTerrain = priceTerrain,
+		walkOnly = tOpts and tOpts.walkOnly or nil,
+		homeHub = tOpts and tOpts.homeHub or nil,
+		noCrowdDrop = tOpts and (tOpts.noCrowdDrop or tOpts.hardcore or tOpts.escort) or nil,
+		goalSearch = owner,
+		repeatGoal = owner and (owner.box ~= nil or owner.attachment ~= nil),
 		callback = callback,
 	})
 end
@@ -748,17 +753,22 @@ end
 ---@param whole? boolean
 ---@return SPFPathJob
 function Path.FindCoarse(map, from, to, callback, opts, whole)
-	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
+	local waterWalking, profile, style, danger, report, walkLevel, _, swimFactor = options(opts)
+	local tOpts = type(opts) == "table" and opts or nil
 	return enqueue({
 		map = map,
 		from = from,
 		to = to,
 		waterWalking = waterWalking,
+		swimFactor = swimFactor,
 		profile = profile,
 		style = style,
 		danger = danger,
 		report = report,
 		walkLevel = walkLevel,
+		walkOnly = tOpts and tOpts.walkOnly or nil,
+		homeHub = tOpts and tOpts.homeHub or nil,
+		noCrowdDrop = tOpts and (tOpts.noCrowdDrop or tOpts.hardcore or tOpts.escort) or nil,
 		callback = callback,
 		coarseOnly = true,
 		whole = whole and true or nil,
@@ -774,6 +784,19 @@ local prefetching
 ---@param y number
 ---@return SPFPathJob?
 function Path.Prefetch(map, x, y)
+	if Backend and Backend.IsNav3D(map) then
+		return Backend.Prefetch(map, x, y, function(job)
+			local p = prefetching
+			if p and not p.done and not p.cancelled then
+				if p.map == job.map and p.key ~= nil and p.key == job.key then
+					return p
+				end
+				Path.Cancel(p)
+			end
+			prefetching = enqueue(job)
+			return prefetching
+		end)
+	end
 	local st = Grid.State(map)
 	local k = st and Grid.locate(st, x, y)
 	if not k or st.cl[k] ~= nil then
@@ -835,7 +858,8 @@ end
 ---@param progress? fun(costs: (number|false)[], reason: nil, job: SPFPathJob)
 ---@return SPFPathJob
 function Path.FindMany(map, from, targets, callback, opts, reverse, progress)
-	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
+	local waterWalking, profile, style, danger, report, walkLevel, priceTerrain, swimFactor = options(opts)
+	local tOpts = type(opts) == "table" and opts or nil
 	local costs, yards, checked = {}, {}, nil
 	for i, t in ipairs(targets) do
 		-- (Only a strict batch's: Routing/Path.lua Safe.many.)
@@ -848,11 +872,16 @@ function Path.FindMany(map, from, targets, callback, opts, reverse, progress)
 		from = from,
 		targets = targets,
 		waterWalking = waterWalking,
+		swimFactor = swimFactor,
 		profile = profile,
 		style = style,
 		danger = danger,
 		report = report,
 		walkLevel = walkLevel,
+		priceTerrain = priceTerrain,
+		walkOnly = tOpts and tOpts.walkOnly or nil,
+		homeHub = tOpts and tOpts.homeHub or nil,
+		noCrowdDrop = tOpts and (tOpts.noCrowdDrop or tOpts.hardcore or tOpts.escort) or nil,
 		reverse = reverse,
 		progress = progress,
 		costs = costs,
@@ -897,6 +926,10 @@ end
 ---@param job SPFPathJob
 function Path.ReleaseMany(job)
 	Path.Pause(job)
+	if Backend then
+		Backend.ReleaseMany(job)
+		if Backend.AbortJob then Backend.AbortJob(job) end
+	end
 	job.co, job.scratch, job.callback, job.progress = nil, nil, nil, nil
 end
 
@@ -906,14 +939,18 @@ function Path.ClearCaches()
 		return
 	end
 	adaptedFrameMs = DEFAULT_FRAME_MS
-	Grid.Reset()
-	Spare(nil)
-	if Search.ClearDeadEnds then Search.ClearDeadEnds() end
+	if Backend then
+		Backend.ClearCaches()
+	else
+		Grid.Reset()
+		Spare(nil)
+		if Search.ClearDeadEnds then Search.ClearDeadEnds() end
+	end
 end
 
 ---@param job SPFPathJob
 function Path.Cancel(job)
-	discardPartialField(job)
 	Path.Pause(job)
+	if Backend and Backend.AbortJob then Backend.AbortJob(job) end
 	job.cancelled, job.scratch, job.co = true, nil, nil
 end

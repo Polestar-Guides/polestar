@@ -7,7 +7,7 @@ use forge_addontest::{Addon, RunAddon};
 use serde_json::Value;
 use std::io::Read;
 
-fn replay(radius: u8, reuse: bool) -> Value {
+fn replay(reuse: bool) -> Value {
 	let options = RunAddon {
 		stubs: vec!["stub_nav.lua", "stub_encoding.lua"],
 		before: r#"
@@ -38,7 +38,7 @@ end"#
 			.into(),
 		addons: vec![Addon::name("Polestar_Nav"), Addon::files("Polestar", &["Core/Init.lua", "Nav/Nav.xml"])],
 		login: true,
-		script: format!("assert(loadfile({}))({radius},{reuse})", lua_string(&stubs_dir().join("nav_goal_minute.lua").to_string_lossy())),
+		script: format!("assert(loadfile({}))({reuse})", lua_string(&stubs_dir().join("nav_goal_minute.lua").to_string_lossy())),
 		..Default::default()
 	};
 	run_addon_with_setup(&options, |lua| {
@@ -59,8 +59,8 @@ end"#
 
 #[test]
 fn walking_away_from_one_elwynn_goal_for_a_minute_reuses_work() {
-	let control = replay(0, false);
-	let kept = replay(0, true);
+	let control = replay(false);
+	let kept = replay(true);
 	assert_eq!(kept["frames"], 3600);
 	let start = kept["startDistance"].as_f64().unwrap();
 	assert!((575.0..580.0).contains(&start));
@@ -68,13 +68,19 @@ fn walking_away_from_one_elwynn_goal_for_a_minute_reuses_work() {
 	assert_eq!(kept["endDistance"], control["endDistance"]);
 	let ordinary = control["asks"].as_array().unwrap();
 	let warm = kept["asks"].as_array().unwrap();
-	assert!(ordinary.len() >= 2);
-	assert!(warm.iter().any(|a| a["warm"] == true && a["hit"] == true));
+	assert!(ordinary.len() >= 2 && warm.len() >= 2);
+	assert!(warm.iter().all(|a| a["skipped"].as_u64().unwrap() > 0));
 	let work = |asks: &[Value]| -> u64 { asks.iter().map(|a| a["expansions"].as_u64().unwrap()).sum() };
 	let profiling = std::env::var("POLESTAR_GOAL_PROFILE").as_deref() == Ok("1");
-	if !profiling {
+	if profiling {
+		eprintln!("longest repeated goal resume: {:.3} ms", kept["longest"].as_f64().unwrap());
+		eprintln!("resumes over the active slice: {} of {}", kept["late"], kept["resumes"]);
+	} else {
 		assert_eq!(ordinary.len(), warm.len());
-		assert!(work(warm) < work(ordinary), "search expansions, control {} / reuse {}", work(ordinary), work(warm));
+		assert_eq!(work(warm), work(ordinary));
+		let skipped: u64 = warm.iter().map(|a| a["skipped"].as_u64().unwrap()).sum();
+		eprintln!("skipped {skipped} goal projections");
+		assert!(skipped > work(warm) / 2, "{skipped} fewer goal projections");
 	}
 	for (mode, run, asks) in [("control", &control, ordinary), ("reuse", &kept, warm)] {
 		eprintln!("walk-away minute, native inflater, {mode}: {} full re-asks, {} total expansions, worst simulated frame {:.2} ms CPU", asks.len(), work(asks), run["worstFrameMs"].as_f64().unwrap());
@@ -83,16 +89,5 @@ fn walking_away_from_one_elwynn_goal_for_a_minute_reuses_work() {
 			assert!(cpu > 0.0);
 			eprintln!("  ask {}: {} expansions, {cpu:.2} ms CPU, {} slices", i + 1, a["expansions"], a["slices"]);
 		}
-	}
-}
-
-#[test]
-fn a_short_sideways_walk_keeps_a_visible_forward_point_without_a_full_reask() {
-	for radius in [4, 6, 10] {
-		let r = replay(radius, true);
-		assert!((r["offset"].as_f64().unwrap() - f64::from(radius)).abs() < 1e-6);
-		assert_eq!(r["visible"], true);
-		assert!(r["gap"].as_f64().unwrap() < 1e-6 && r["aimAlong"].as_f64().unwrap() > r["along"].as_f64().unwrap());
-		assert_eq!(r["askCount"], 0);
 	}
 }

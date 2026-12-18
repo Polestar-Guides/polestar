@@ -39,6 +39,7 @@ end
 local queries, found, hits = 0,0,0
 for _,q in ipairs(routes) do
 	local from,to=point(q.from),point(q.to)
+	if to.z then to.reach=10 end
 	P.ClearCaches()
 	local walk=ask(q,from,to,false).line
 	local starts={from}

@@ -131,12 +131,6 @@ node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon "$NAV_GRID"
 forge nav check
 ```
 
-The import also derives the directed border-arc exceptions from the final
-entrance graph. To reproduce just those tables from the shipped graph, run
-`node tools/lib/nav/incoming.js addon` from the repository root. Each tile's
-compressed lengths and zlib checksums identify the graph pages used for its
-incoming index. Other packs use the full incoming-edge scan.
-
 The importer pins the source manifest and all three sidecars by SHA-256 and
 checks every source part against the manifest. It groups existing compressed
 pages by region. The grid supplies the smaller walking cells used to trace
@@ -160,6 +154,27 @@ string in its continent's folder: `Region<map>_<row>_<col>.lua` in
 `Polestar_Nav/Nav`. The router unpacks a region into its pages the first time
 a walk needs one of them and drops the string; a cost search need not unpack
 both of a sector's regions.
+
+## Sefu's Swiftpath 3D navigation meshes (maps format 6)
+
+Polestar's format-6 3D convex-polygon navigation router (`Nav3D/*.lua`,
+`Routing/Backend.lua`) and offline mesh compiler (`rust/crates/forge-navmesh/`,
+`forge nav pack-mesh`) compile walkable 3D polygon surfaces from the
+[Swiftpath](https://github.com/Sefurio/swiftpath-opensource) `v1.0-navmesh-maps`
+release by **Sefu / Joey** ([Sefurio](https://github.com/Sefurio), commit
+`3b7443b312d357923e8834931f9c6f4934cc07c4`, GPL-3.0, Copyright (C) 2026 Joey),
+used with permission under GPL-3.0. Thank you, Sefu.
+
+Only the three SHA-256-pinned `.wrng` geometry binaries (`karte_0_alle.wrng`,
+`karte_1_alle.wrng` and `karte_2991_alle.wrng`, pinned in
+`rust/crates/forge-navmesh/src/verify.rs`) are consumed as build inputs. All
+raw off-mesh jumps are stripped on ingest; roads, hostile hubs, indoor/WMO
+areas, zone grids, lifts, safe ledge drops, overrides
+(`data/navmesh-overrides.json`), macro portal graphs and aggregate player
+telemetry overlays are built solely by Polestar. Nothing from Swiftpath's
+guides, quests, items, JSON data tables or Lua router is copied or shipped.
+The underlying Recast/Detour convex polygon navigation mesh representation is
+by Mikko Mononen (zlib licence).
 
 ## With Shortest Path Forever installed too
 

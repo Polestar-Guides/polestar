@@ -37,9 +37,6 @@ Both take a few minutes and as much memory as `forge nav pack --leffe` (run them
    holds its ground detail. A recorded wall or two-way jump can trigger a search for a clearer turn.
    The replacement must walk in both directions and keep the joins to the rest of the route on their floor.
    A missing tile, a different grid build or a landing without its pair stops the import.
-   The same import derives the incoming border-arc
-   exceptions from the packed, directed entrance graph. To regenerate those tables alone from the shipped maps,
-   run `node tools/lib/nav/incoming.js addon`.
 5. **The record** (`tools/lib/nav/repack.js record`): `PACK.json`'s `repack` holds the sha256 of each step's
    manifest (`packManifestSha256`, `derivedManifestSha256` = step 3's pin, `rebuiltManifestSha256` = step 4's), of
    0.4.2's maps and the plain pack under them (`graft`), and of the inputs (`inputs`, by role: Leffe's `PACK.json`,
