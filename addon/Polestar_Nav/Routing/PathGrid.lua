@@ -2007,19 +2007,6 @@ end
 
 local INDOOR_CLASS, CITY_CLASS = Costs.CLASS.INDOOR, Costs.CLASS.CITY
 
--- A rejoin starts on the player's observed floor. On sloping outdoor ground
--- the cell's one baked height may differ from the actual terrain at this XY.
--- Admit that correction only for a single base surface with a matching native
--- terrain sample. A live bearing may read only data already in memory.
-local function rejoinFloor(st, k, cell, node, gap, x, y, z)
-	if gap <= 1 then return true end
-	if node ~= cell or gap > st.cs then return false end
-	local _, layers = floorsOf(st.cl[k], cell)
-	if layers ~= 0 then return false end
-	local ground = ns.nativeGround and ns.nativeGround(st.map, x, y, true)
-	return ground ~= nil and abs(ground-z) <= .35
-end
-
 -- Polestar's arrow beside its path (Nav/Follow.lua `sight`): can a player standing at the world point (x1, y1) at
 -- height z1 on map walk straight to (x2, y2)? Walks every cell the segment between the two cells crosses, following
 -- the surface from the node under the start (the one nearest z1, within ZTOL), as the drawn line's straightening does
@@ -2043,7 +2030,7 @@ end
 ---@param walls? boolean
 ---@param visit? fun(k:number, node:number, class:number) internal cost check on decoded ground
 ---@return boolean?
-function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit, price, cells, physical)
+function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit)
 	local st = states[map]
 	if not (st and x1 and y1 and z1 and x2 and y2) then
 		return nil
@@ -2061,12 +2048,9 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit, price, c
 	local node
 	if clear then
 		local gap
-		local cell = (gx % C) * C + gy % C
-		node, gap = surface(st, k, cell, -1, z1, st.cl[k])
+		node, gap = surface(st, k, (gx % C) * C + gy % C, -1, z1, st.cl[k])
 		clear = node ~= nil and gap <= ZTOL
-		if clear and physical then clear = rejoinFloor(st,k,cell,node,gap,x1,y1,z1) end
 	end
-	if clear and physical then clear = VAL[byte(st.cl[k].kind,node+1)] == 1 end
 	local hb = profile == "Horde" and Costs.HUB_ALLIANCE or profile == "Alliance" and Costs.HUB_HORDE or nil
 	local classed = st.classed
 	if clear and classed and visit then visit(k, node, CLS[byte(st.cl[k].kind, node + 1)]) end
@@ -2074,24 +2058,8 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit, price, c
 	local sx, sy = dx > 0 and 1 or -1, dy > 0 and 1 or -1
 	local nx, nyy = dx * sx, dy * sy
 	local x, y, ix, iy = gx, gy, 0, 0
-	-- For a replayable segment, walk the cells crossed by its actual world
-	-- coordinates. The ordinary sight test rasterizes between cell centres.
-	local rx, ry, vx, vy
-	if physical then
-		rx, ry = (x1-st.x0)/cs, (y1-st.y0)/cs
-		vx, vy = math.abs((x2-x1)/cs), math.abs((y2-y1)/cs)
-	end
-	local traversed, weighted = 0, 0
 	while clear and (ix < nx or iy < nyy) do
 		local d = (1 + 2 * ix) * nyy - (1 + 2 * iy) * nx
-		if physical then
-			local nextX = ix<nx and (sx>0 and x+1-rx or rx-x)/vx or huge
-			local nextY = iy<nyy and (sy>0 and y+1-ry or ry-y)/vy or huge
-			d = nextX-nextY
-			local boundary = math.min(1,nextX,nextY)
-			if price then weighted = weighted+(boundary-traversed)*price(st,k,node) end
-			traversed = boundary
-		end
 		local mx, my = 0, 0
 		if d == 0 then
 			mx, my = sx, sy
@@ -2121,65 +2089,20 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit, price, c
 				end
 			end
 		end
-		if clear and physical then
-			local lc = ((x+mx)%C)*C+(y+my)%C
-			clear = VAL[byte(st.cl[k].kind,node+1)] == 1 and surface(st,k,lc,-1,zOf(st.cl[k],node),st.cl[k]) == node
-		end
-		if clear and cells then
-			cells[#cells+1] = {x=st.x0+(x+mx+.5)*cs, y=st.y0+(y+my+.5)*cs, z=zOf(st.cl[k],node), map=map}
-		end
 		x, y = x + mx, y + my
 		ix, iy = ix + mx * sx, iy + my * sy
 	end
 	if clear and z2 then
 		-- A floor within the height tolerance can still be the storey below the requested one.
-		local cell = (tx % C)*C + ty % C
-		local target, gap = surface(st, k, cell, -1, z2, st.cl[k])
+		local target, gap = surface(st, k, (tx % C)*C + ty % C, -1, z2, st.cl[k])
 		clear = target == node and gap <= ZTOL
-		if clear and physical then clear = rejoinFloor(st,k,cell,node,gap,x2,y2,z2) end
 	end
 	if clear and st.D.solidSamples and solidChord(st, x1,y1,z1, x2,y2,z2 or zOf(st.cl[k],node)) then clear = false end
 	for i = 1, sightN do
 		st.used[sightK[i]] = sightU[i]
 	end
 	useClock = clock0
-	if clear and physical then
-		if price then
-			local yards = math.sqrt((x2-x1)^2+(y2-y1)^2)
-			return true, yards*(weighted+(1-traversed)*price(st,k,node))
-		end
-		return true, zOf(st.cl[k],node)
-	end
 	return clear
-end
-
--- Exact world-space trace used by the rejoined walk. With an open line the
--- second result is the reached floor; nil means a required tile is cold.
-function Path.WalkSegment(map,x,y,z,tx,ty,tz,profile)
-	return Path.Sight(map,x,y,z,tx,ty,tz,profile,true,nil,nil,nil,true)
-end
-
--- A height inferred by the arrow cannot identify the player among stacked
--- floors. Only an unambiguous resident cell can confirm that starting point.
-function Path.SingleDryFloor(map,x,y,z)
-	local st = states[map]
-	if not st or not z then return false end
-	local k, cell = locate(st,x,y)
-	local c = k and st.cl[k]
-	if not c then return false end
-	local first, count = floorsOf(c,cell)
-	local base = byte(c.kind,cell+1) >= KINDS
-	if count + (base and 1 or 0) ~= 1 then return false end
-	local node = base and cell or first
-	return VAL[byte(c.kind,node+1)] == 1 and abs(zOf(c,node)-z) <= 1
-end
-
-function Path.CellCenter(map,x,y)
-	local st = states[map]
-	if st then
-		local cs=st.cs
-		return st.x0+(floor((x-st.x0)/cs)+.5)*cs, st.y0+(floor((y-st.y0)/cs)+.5)*cs
-	end
 end
 
 -- Trace the requested coordinates as well as Sight's line between cell centres.
@@ -2438,8 +2361,15 @@ local function Rest(release, limit)
 		end
 	end
 	trimGraphs(math.min(Path.graphRestKB or Path.graphKB, Path.graphKB))
-	if limit == false then return false end
-	return trimRegions(Path.restRegions or 6, limit)
+	local more = false
+	if limit ~= false then
+		more = trimRegions(Path.restRegions or 6, limit) and true or false
+		local B = ns.Backend
+		if B and B.OnRest and B.OnRest(release, limit) then
+			more = true
+		end
+	end
+	return more
 end
 
 -- Rested Path.restSeconds with no search (PathJobs.lua): drop decoded grids (but the one Path.SurfacesAt reads: the
@@ -2461,7 +2391,12 @@ local function Idle(limit)
 	end
 	Rest(nil, false)
 	for i = 1, #regionState.clearers do regionState.clearers[i]() end
-	return trimRegions(0, limit)
+	local more = trimRegions(0, limit) and true or false
+	local B = ns.Backend
+	if B and B.OnIdle and B.OnIdle(limit) then
+		more = true
+	end
+	return more
 end
 
 local function Reset()
@@ -2478,6 +2413,10 @@ local function Reset()
 	decodedKB, decodedCount, graphKB, spare = 0, 0, 0, nil
 	trimRegions(0)
 	for i = 1, #regionState.clearers do regionState.clearers[i]() end
+	local B = ns.Backend
+	if B and B.OnReset then
+		B.OnReset()
+	end
 end
 
 ---@param map number
@@ -2496,12 +2435,26 @@ function Path.Resident(map)
 	if not D then
 		return false
 	end
-	return not D.part or D.partReady == true or (type(D.packed) == "table" and type(D.packed.grid) == "table" and next(D.packed.grid) ~= nil)
+	if not D.part or D.partReady == true then
+		return true
+	end
+	if type(D.packed) ~= "table" then
+		return false
+	end
+	local t = D.format == 6 and D.packed.chunks or D.packed.grid
+	return type(t) == "table" and next(t) ~= nil
 end
 
 ---@param map number
 ---@return boolean
 function Path.IsLoaded(map)
+	local B = ns.Backend
+	if B and B.IsNav3D(map) then
+		local nb = B.ForMap(map)
+		if nb and nb.IsLoaded then
+			return nb.IsLoaded(map)
+		end
+	end
 	local data = Data(map)
 	local state = states[map]
 	return (state ~= nil and (state.decoded > 0 or next(state.graphUsed) ~= nil))
@@ -2513,9 +2466,10 @@ ns.PathGrid = {
 	clock = clock,
 	tick = tick,
 	Deadline = Deadline,
-	remaining = function(now) return deadline-now end,
 	Expansions = Expansions,
 	State = State,
+	Whole = Whole,
+	EnsurePart = EnsurePart,
 	Classed = Classed,
 	surface = surface,
 	zOf = zOf,

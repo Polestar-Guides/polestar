@@ -366,6 +366,8 @@ mod nav_maps;
 mod nav_measure_pocket;
 #[path = "nav-memory.rs"]
 mod nav_memory;
+#[path = "nav-mesh3d.rs"]
+mod nav_mesh3d;
 #[path = "nav-pack.rs"]
 mod nav_pack;
 #[path = "nav-pins.rs"]
@@ -374,8 +376,6 @@ mod nav_pins;
 mod nav_pins_look;
 #[path = "nav-prompts.rs"]
 mod nav_prompts;
-#[path = "nav-rejoin.rs"]
-mod nav_rejoin;
 #[path = "nav-reported.rs"]
 mod nav_reported;
 #[path = "nav-route-lines.rs"]

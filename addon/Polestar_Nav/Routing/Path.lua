@@ -135,13 +135,15 @@ end
 -- hostile towns its drawn line enters are still reported for profile, and the walk's policy (Safe) is still
 -- profile's) }.
 -- -> waterWalking, profile (the one that prices), style, danger, report (the profile job.hubs is read for, and the
--- policy's), walkLevel
+-- policy's), walkLevel, priceTerrain, swimFactor
 local function options(opts)
 	if type(opts) == "table" then
+		local factor = opts.swimFactor
+		if opts.waterWalking or type(factor) ~= "number" or not (factor >= 1 and factor < huge) then factor = nil end
 		if opts.homeHub then
-			return opts.waterWalking, nil, opts.style, opts.danger, opts.profile, opts.walkLevel
+			return opts.waterWalking, nil, opts.style, opts.danger, opts.profile, opts.walkLevel, opts.priceTerrain, factor
 		end
-		return opts.waterWalking, opts.profile, opts.style, opts.danger, opts.profile, opts.walkLevel
+		return opts.waterWalking, opts.profile, opts.style, opts.danger, opts.profile, opts.walkLevel, opts.priceTerrain, factor
 	end
 	return opts, nil, nil, nil, nil
 end
@@ -393,8 +395,16 @@ local function Tree()
 end
 -- A tree given up (an endpoint tree st.endTrees no longer keeps, a spare scratch's) goes to the pool while it has room.
 local function Release(tree)
+	if type(tree) == "table" and tree._nav3d then
+		local B = ns.Backend
+		if B and B.OnRelease then B.OnRelease(tree) end
+		return
+	end
 	if tree and #pool < POOL then
 		pool[#pool + 1] = tree
+	elseif tree == nil then
+		local B = ns.Backend
+		if B and B.OnRelease then B.OnRelease(nil) end
 	end
 end
 -- Per kind byte (PathGrid's decoded clusters), a step's class multiplier (mult's; 1 without one) and its water factor
@@ -433,6 +443,8 @@ local function kindSwims(swim)
 		for b = 0, 255 do
 			t[b] = VAL[b] == 2 and swim or 1
 		end
+		if (swims.n or 0) >= 16 then swims = {} end
+		swims.n = (swims.n or 0) + 1
 		swims[swim] = t
 	end
 	return t
@@ -441,7 +453,7 @@ end
 -- One grid search loop; splitting moves its retained arrays to upvalues on the hot path
 -- limit: with goal, give up once the cheapest open node's cost plus its heuristic passes it (the goal costs more);
 -- without, stop the Dijkstra once the cheapest open node costs more (every node settled costs at most limit).
-local function search(st, k, swim, mult, source, tree, goal, targets, left, back, limit, walkOnly, localBudget)
+local function search(st, k, swim, mult, source, tree, goal, targets, left, back, limit, walkOnly)
 	-- Search only enters populated grids, through snapped endpoints or decoded entrances. A paused search keeps its
 	-- cluster's strings even if another job evicts the cluster.
 	local c = grid(st, k)
@@ -463,27 +475,6 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 	local open = 2 * tree.gen * SPAN -- pm at or above it: open in this search; at or above settled: settled
 	local settled = open + SPAN
 	tree.k = k
-	-- Only dry, adjacent native moves are eligible for a local connector.
-	-- Octile distance times the least terrain factor is a lower bound to
-	-- every candidate. Off-mesh arcs and player trails can be cheaper.
-	local localGoals, localBound
-	if localBudget then
-		localGoals = {}
-		for node in pairs(targets) do
-			local cell = cellOf(st, k, node)
-			localGoals[#localGoals+1] = {floor(cell / C), cell % C}
-		end
-		localBound = function(cell)
-			local x, y = floor(cell / C), cell % C
-			local best = huge
-			for _, point in ipairs(localGoals) do
-				local dx, dy = abs(x - point[1]), abs(y - point[2])
-				local bound = (math.max(dx,dy) + (SQRT2-1)*math.min(dx,dy)) * hs
-				if bound < best then best = bound end
-			end
-			return best
-		end
-	end
 	local gx, gy = 0, 0
 	if goal then
 		local cell = goal < N and goal or floorCell(c, goal)
@@ -522,10 +513,9 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 	local function relax(v, length)
 		local i = v + 1
 		local kb = byte(kind, i)
-		if localGoals and VAL[kb] ~= 1 then return end
 		local gv
 		local cell = v
-		if v >= N and (dz or goal or gate or localGoals) then
+		if v >= N and (dz or goal or gate) then
 			local a, b = byte(fl, 2 * (v - N) + 1, 2 * (v - N) + 2)
 			cell = a * 256 + b
 		end
@@ -550,7 +540,7 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 			if weighted then
 				page[j + 2 * PAGE + 1] = yu + length * cs
 			end
-			local h = localGoals and localBound(cell) or 0
+			local h = 0
 			if goal then
 				local ax, ay = floor(cell / C) - gx, cell % C - gy
 				if ax < 0 then
@@ -572,9 +562,6 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 		local page = tree[(u - j) / PAGE + 1]
 		local mk = page[j + 1]
 		if mk < settled then
-			if localBudget then
-				if not localBudget:take() or page[j+PAGE+1]+localBound(cellOf(st,k,u)) > limit then return false end
-			end
 			page[j + 1] = mk + SPAN
 			tick()
 			if u == goal then
@@ -981,7 +968,7 @@ local runStamp, pin = 0, nil
 -- after a previous try found no exit. Keep those results separate, including
 -- an unknown height. Filtered searches never move the endpoint.
 local function cachedEnd(st, swim, mult, k, node, back, want)
-	local shared = k .. ":" .. node .. ":" .. swim .. ":" .. (mult and mult.tag or "") .. (back and ":b" or "")
+	local shared = k .. ":" .. node .. ":" .. string.format("%.17g", swim) .. ":" .. (mult and mult.tag or "") .. (back and ":b" or "")
 	local entry = st.ends[shared]
 	if entry or (mult and mult.check) then return entry, shared end
 	local key = shared .. ":z" .. (want and string.format("%.17g", want) or "")
@@ -1330,7 +1317,7 @@ end
 -- Landing i's node and its costs (and yards) to its cluster's entrances for this search's water mode and weights;
 -- false when the landing stands on no walkable surface.
 local function landingEnds(st, swim, mult, lifts, i)
-	local key = i .. ":" .. swim .. ":" .. (mult and mult.tag or "")
+	local key = i .. ":" .. string.format("%.17g", swim) .. ":" .. (mult and mult.tag or "")
 	st.liftEnds = st.liftEnds or { n = 0 }
 	local entry = st.liftEnds[key]
 	if entry == nil then
@@ -2050,7 +2037,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	end
 	-- Walking on water is running, so the search weights water by 1 (and a format 1 map reads each edge's second
 	-- cost).
-	local swim = waterWalking and 1 or st.swim
+	local swim = waterWalking and 1 or (job and job.swimFactor) or st.swim
 	local ci, yi = edgeFields(st, waterWalking, profile)
 	local mult, hmin = Safe.weights(st, profile, style, danger, job, from, to)
 	local edged = edgeDanger(st, mult)
@@ -2150,7 +2137,7 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	local tries = 0
 	if not hops then
 		goals, target, targetVia, targetYards = connectPoint(st, swim, mult, gk, gc, to.z, to.floors, true, to.rescue)
-		key = table.concat({ sk, sc, gk, gc, swim, from.z and 1 or 0, to.z and 1 or 0, mult and mult.tag or "",
+		key = table.concat({ sk, sc, gk, gc, string.format("%.17g", swim), from.z and 1 or 0, to.z and 1 or 0, mult and mult.tag or "",
 			type(from.floors) == "table" and table.concat(from.floors, ",") or "", type(to.floors) == "table" and table.concat(to.floors, ",") or "" }, ":")
 		if from.rescue or to.rescue then
 			-- (a rescue's walk is never another ask's)
@@ -2852,7 +2839,7 @@ end
 
 -- Lazy terminal-node connections let nearby targets settle without first searching every faraway endpoint.
 -- One sliced Dijkstra owns the heap swap and frontier locals across endpoint searches
-local function runMany(map, from, targets, waterWalking, reverse, job, profile, style, danger)
+local function runMany(map, from, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
 	runStamp = runStamp + 1
 	pin = runStamp
 	local costs, yards = job and job.costs or {}, job and job.yards or {}
@@ -2887,7 +2874,7 @@ local function runMany(map, from, targets, waterWalking, reverse, job, profile, 
 			yield()
 		end
 	end
-	local swim = waterWalking and 1 or st.swim
+	local swim = waterWalking and 1 or swimFactor or st.swim
 	local ci, yi = edgeFields(st, waterWalking, profile)
 	local mult = weights(st, profile, style, danger)
 	local edged = edgeDanger(st, mult)
@@ -3135,8 +3122,8 @@ end
 ---@param style? string the new batch's opts.style
 ---@param danger? table<number, number> the new batch's opts.danger
 ---@return boolean
-function Path.ReuseMany(job, point, profile, style, danger, walkLevel)
-	if not job or job.walkLevel ~= walkLevel or job.walkLevel ~= nil or job.map ~= point.map or not job.sourceNode or Costs.Profile(job.profile) ~= Costs.Profile(profile)
+function Path.ReuseMany(job, point, profile, style, danger, walkLevel, swimFactor)
+	if not job or job.swimFactor ~= swimFactor or job.walkLevel ~= walkLevel or job.walkLevel ~= nil or job.map ~= point.map or not job.sourceNode or Costs.Profile(job.profile) ~= Costs.Profile(profile)
 		or Costs.Style(job.style) ~= Costs.Style(style) then
 		return false
 	end
@@ -3458,13 +3445,13 @@ function Path.SurfacesLoaded(map, x, y, out)
 	local kind, n = c.kind, 0
 	if byte(kind, lc + 1) >= KINDS then
 		n = 1
-		out[1] = zOf(c, lc)
+		out[1], out[-1] = zOf(c, lc), marks(c, lc)
 	end
 	local first, count = floorsOf(c, lc)
 	for node = first or 0, (first or 0) + count - 1 do
 		if byte(kind, node + 1) >= KINDS then
 			n = n + 1
-			out[n] = zOf(c, node)
+			out[n], out[-n] = zOf(c, node), marks(c, node)
 		end
 	end
 	return n
@@ -3475,7 +3462,7 @@ end
 ---@return number?
 function Path.AreaFormat(map)
 	local D = PolestarPathData and PolestarPathData[map]
-	return D and (D.area ~= nil or (D.packed ~= nil and D.packed.area ~= nil)) and 3 or nil
+	return D and (D.area ~= nil or (D.packed ~= nil and D.packed.area ~= nil) or (D.format == 6 and D.areaNames ~= nil)) and 3 or nil
 end
 
 -- The subzone name (English, as GetSubZoneText gives it) of a WMOAreaTable row id of map's areas; nil for none.
@@ -3744,8 +3731,8 @@ end
 
 -- runMany, and for a batch whose source has a height and a reach (above) that finds no walk at all, the batch again
 -- from the source's nearest surface on its level that finds one (job.reached: { x, y, z }).
-local function coarseManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger)
-	local costs, reason, yards = runMany(map, from, targets, waterWalking, reverse, job, profile, style, danger)
+local function coarseManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
+	local costs, reason, yards = runMany(map, from, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
 	if not (from.reach and from.z) then
 		return costs, reason, yards
 	end
@@ -3767,7 +3754,7 @@ local function coarseManyReach(map, from, targets, waterWalking, reverse, job, p
 				job.costs[i], job.yards[i] = nil, nil
 			end
 		end
-		local c2, r2, y2 = runMany(map, p, targets, waterWalking, reverse, job, profile, style, danger)
+		local c2, r2, y2 = runMany(map, p, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
 		if any(c2) then
 			return c2, r2, y2
 		end
@@ -3991,7 +3978,7 @@ local function runAny(job, graphOnly)
 	-- Only substitute a full walk with both sides of the ride checked.
 	if line and line == job.missedLine and not job.skipLift and job.check
 		and not job.reached and not job.endMiss and not job.localWalk then
-		local probe = { map = job.map, from = job.from, to = job.to, waterWalking = job.waterWalking,
+		local probe = { map = job.map, from = job.from, to = job.to, waterWalking = job.waterWalking, swimFactor = job.swimFactor,
 			profile = job.profile, report = job.report, style = job.style, danger = job.danger,
 			walkLevel = job.walkLevel, check = job.check, policy = job.policy, ceiling = job.ceiling,
 			filtered = job.filtered, vertices = job.vertices, skipLift = job.missedLift,
@@ -4083,7 +4070,7 @@ function Safe.closer(job, original, prefix)
 	local limit = math.min(Expansions() + 2 * Path.manyShareMin, (Path.jobBudget or Path.manyCap) - Path.manyShareMin)
 	local function try(p)
 		if Expansions() >= limit or abs(p.z - to.z) > ARRIVE then return end
-		local probe = { map = job.map, from = job.from, to = p, waterWalking = job.waterWalking,
+		local probe = { map = job.map, from = job.from, to = p, waterWalking = job.waterWalking, swimFactor = job.swimFactor,
 			profile = job.profile, report = job.report, style = job.style, danger = job.danger,
 			walkLevel = job.walkLevel, check = job.check, policy = job.policy, stopAt = limit, approachOnly = true }
 		local points, price = Safe.find(probe)
@@ -4138,7 +4125,7 @@ function Safe.inside(job)
 	end
 	if not clear(a, b) or not clear(b, a) then return end
 	local probe = { map = map, from = a, to = b, profile = job.profile, report = job.report, style = job.style,
-		waterWalking = job.waterWalking, walkLevel = job.walkLevel, danger = job.danger, check = job.check,
+		waterWalking = job.waterWalking, swimFactor = job.swimFactor, walkLevel = job.walkLevel, danger = job.danger, check = job.check,
 		policy = job.policy, skipReport = job.skipReport, stopAt = job.stopAt, filtered = true, inside = true }
 	local line, cost = run(map, a, b, job.waterWalking, false, job.profile, probe, job.style, job.danger)
 	if probe.stopHit then job.stopHit = true; return end
@@ -4164,10 +4151,11 @@ function Safe.find(job)
 	if why then job.blockedReason = why; return nil, Safe.refusal end
 	-- Cost work also needs the actual line. Leave the enqueued job's costOnly
 	-- untouched (the scheduler uses it for priority between coroutine slices).
-	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking,
+	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking, swimFactor = job.swimFactor,
 		profile = job.profile, report = job.report or job.profile, style = job.style, danger = job.danger,
 		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling,
 		stopAt = job.stopAt }
+	if solve.swimFactor and solve.ceiling and solve.swimFactor < State(job.map).swim then solve.ceiling = nil end
 	repeat
 		solve.replan, solve.displaced = nil, nil
 		solve.endMiss, solve.endFloor, solve.yards, solve.reached, solve.localWalk = nil, nil, nil, nil, nil
@@ -4322,6 +4310,7 @@ function Safe.many(job)
 	-- A style can favour a longer way round, and danger can put a local
 	-- walk over its cost limit. A refusal only applies to that pricing.
 	job.deadTag = Costs.Style(job.style) .. ":" .. select(2, dangerOf(job.danger))
+	if job.swimFactor then job.deadTag = job.deadTag .. ":" .. string.format("%.17g", job.swimFactor) end
 	why = why or Safe.segment(job, from.x, from.y, from.x, from.y)
 	if why then
 		job.blockedReason, job.radius = why, huge
@@ -4349,7 +4338,7 @@ function Safe.many(job)
 	local function search(target, source, ceiling, stopAt)
 		local child = { map = job.map, from = job.reverse and target or source, to = job.reverse and source or target,
 			profile = job.profile, report = job.report, walkLevel = job.walkLevel, style = job.style, danger = job.danger,
-			waterWalking = job.waterWalking, costOnly = true, check = job.check, policy = job.policy, ceiling = ceiling,
+			waterWalking = job.waterWalking, swimFactor = job.swimFactor, costOnly = true, priceTerrain = job.priceTerrain, check = job.check, policy = job.policy, ceiling = ceiling,
 			stopAt = stopAt }
 		local cost = Safe.find(child)
 		if cost and child.ceilingHit and not child.stopHit then return search(target, source, nil, stopAt) end
@@ -4480,8 +4469,8 @@ function Safe.many(job)
 	return job.costs, nil, job.yards
 end
 
-local function runManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger)
-	local costs, reason, yards = coarseManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger)
+local function runManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
+	local costs, reason, yards = coarseManyReach(map, from, targets, waterWalking, reverse, job, profile, style, danger, swimFactor)
 	if job and job.reached then return costs, reason, yards end
 	for i, target in ipairs(targets) do
 		if costs[i] and Grid.verticalGap(from, target) then
@@ -4507,228 +4496,6 @@ local function runManyReach(map, from, targets, waterWalking, reverse, job, prof
 	return costs, reason, yards
 end
 
--- A short forward search on one resident tile. Trial chords and discarded tree
--- expansions share the allowance. Declining a jump, lift or missing floor here
--- lets the ordinary search handle it with the original endpoints and options.
-local function rejoin(job, r)
-	local st, a, b = State(job.map), job.from, job.to
-	local policy = r.policy
-	if not a.z or not b.z or not st or not st.classed or not st.zoned
-		or policy.profile ~= (job.report or job.profile) or policy.style ~= job.style
-		or policy.walkLevel ~= job.walkLevel or policy.waterWalking ~= job.waterWalking
-		or (policy.homeHub or false) ~= (job.profile == nil)
-		or select(2, dangerOf(policy.danger)) ~= select(2, dangerOf(job.danger))
-		or Safe.setup(job) then return end
-	-- A surveyed doorway has its own way in and out.
-	if ns.doorWalk(job.map, a, b) then return end
-	local k, cell = locate(st, a.x, a.y)
-	local cluster = k and st.cl[k]
-	if not cluster then return end
-	local source, gap = surface(st, k, cell, -1, a.z, cluster)
-	if not source or gap > 1 or VAL[byte(cluster.kind, source+1)] ~= 1 then return end
-	local budget = { used = 0, frame = job.frames, at = Grid.clock(), limit = Path.rejoinBudget or 1700 }
-	function budget:take()
-		if self.used >= self.limit then return false end
-		self.used = self.used + 1
-		job.rejoinWork = self.used
-		local now = Grid.clock()
-		-- The grid search can yield at its own checkpoint between two
-		-- take() calls. Only charge work done since this resume.
-		if self.frame ~= job.frames then self.frame, self.at = job.frames, now end
-		if now-self.at >= .65 or Grid.remaining(now) < .16 then
-			yield("next-frame")
-			self.frame, self.at = job.frames, Grid.clock()
-		end
-		return true
-	end
-	local function distance(p, q) return sqrt((p.x-q.x)^2 + (p.y-q.y)^2) end
-	local mult = weights(st,job.profile,job.style,job.danger)
-	local function price(state,tile,node)
-		local class = CLS[byte(state.cl[tile].kind,node+1)]
-		local zone = mult.danger and zoneAt(state,tile,cellOf(state,tile,node))
-		return mult[class] * (zone and mult.danger[zone] or 1)
-	end
-	local function clear(p, q, physical, cells)
-		if not budget:take() or not p.z or not q.z or distance(p, q) > 128 then return end
-		if job.check(p.x, p.y, q.x, q.y) then return end
-		local ok, cost = Path.Sight(job.map, p.x, p.y, p.z, q.x, q.y, q.z, policy.profile, true, nil, physical and price or nil, cells, physical)
-		return ok and (cost or 0)
-	end
-
-	-- A ray between two grid cells is not necessarily the line between the
-	-- player's world coordinates. Compile each leg in the direction of travel.
-	-- Keep the straight line if both tests pass, otherwise follow the centres
-	-- visited by the native sight test. No jump or unobserved floor transition
-	-- can be substituted for an edge that failed.
-	local function compile(p, q)
-		local cells = {}
-		if not clear(p, q, false, cells) then return end
-		local direct = clear(p, q, true)
-		if direct then return {q}, direct, distance(p,q) end
-		cells[#cells+1] = q
-		local line, cost, length, prev = {}, 0, 0, p
-		local function append(t, value)
-			local d = distance(prev,t)
-			if d > .00001 then line[#line+1] = t end
-			cost, length, prev = cost+value, length+d, t
-		end
-		local i = 1
-		while i <= #cells do
-			local cell = cells[i]
-			local value = clear(prev,cell,true)
-			if value then
-				append(cell,value)
-				i = i+1
-			else
-				-- One cell may have two different surfaces at the same Z.
-				-- A player sample could snap to the other node mid-ray.
-				-- Try the two flanks and price only edges the engine accepts.
-				local after = cells[i+1]
-				if not after then return end
-				local flank, best
-				for _, offset in ipairs({{-1,0},{1,0},{0,-1},{0,1}}) do
-					local at, trial, total = prev, {}, 0
-					for _, anchor in ipairs({prev, cell, after}) do
-						local x, y = anchor.x+st.cs*offset[1], anchor.y+st.cs*offset[2]
-						local tile, lc = locate(st,x,y)
-						local c = tile and st.cl[tile]
-						local v = c and surface(st,tile,lc,-1,anchor.z,c)
-						local m = v and {map=job.map, x=x, y=y, z=zOf(c,v)}
-						local step = m and clear(at,m,true)
-						if not step then break end
-						trial[#trial+1], total, at = {m,step}, total+step, m
-					end
-					local last = #trial==3 and clear(at,after,true)
-					if last and (not best or total+last < best) then
-						trial[#trial+1] = {after,last}
-						flank, best = trial, total+last
-					end
-				end
-				if not flank then return end
-				for _, edge in ipairs(flank) do append(edge[1],edge[2]) end
-				i = i+2
-			end
-		end
-		-- The raster detour may double back at the edge of a cell. Remove
-		-- redundant turns only when the replacement passes both directed tests.
-		local simple, simpleCost, simpleLength, anchor = {}, 0, 0, p
-		i = 1
-		while i <= #line do
-			local to, value = i, nil
-			for j=math.min(i+5,#line),i,-1 do
-				local candidate = line[j]
-				if clear(anchor,candidate) then value=clear(anchor,candidate,true) end
-				if value then to=j; break end
-			end
-			if not value then return end
-			local t=line[to]
-			simple[#simple+1], simpleCost = t, simpleCost+value
-			simpleLength, anchor, i = simpleLength+distance(anchor,t), t, to+1
-		end
-		if simpleCost <= cost then return simple,simpleCost,simpleLength end
-		return line, cost, length
-	end
-
-	local suffix, choices = {}, {}
-	for i = r.last, r.first, -1 do
-		local cover = r.covered and r.covered[i]
-		local p = { x=r.x[i], y=r.y[i], z=r.z[i], map=job.map, covered=cover == true, terrainTurn=cover == "terrain" }
-		if not p.z then break end
-		if i == r.last and (p.x ~= b.x or p.y ~= b.y or p.z ~= b.z) then return end
-		local q = suffix[i+1]
-		if q then
-			local line, cost, length = compile(p,q)
-			-- The turns of a passage were placed clear of its walls. Keep that
-			-- piece exactly, or join the walk after it.
-			if not line or (p.covered and q.covered and #line > 1) then break end
-			p.line, p.remaining, p.left = line, q.remaining+cost, q.left+length
-			p.following = #line + q.following
-		else
-			p.remaining, p.left, p.following = 0, 0, 0
-		end
-		suffix[i] = p
-		p.offset = distance(a,p)
-		if p.offset <= 80 then choices[#choices+1] = i end
-	end
-	table.sort(choices, function(i,j)
-		if suffix[i].offset == suffix[j].offset then return i > j end
-		return suffix[i].offset < suffix[j].offset
-	end)
-	local best, bestCost, bestLength, bestIndex, winningTrialWork
-	local trialWork = 0
-	local function consider(prefix, length, cost, i, work)
-		if #prefix + suffix[i].following > 64 then return end
-		job.rejoinVerified = (job.rejoinVerified or 0) + 1
-		local score = cost + suffix[i].remaining
-		if not bestCost or score < bestCost then
-			best,bestCost,bestLength,bestIndex = prefix,score,length+suffix[i].left,i
-			winningTrialWork = work
-		end
-	end
-	job.rejoinCandidates = math.min(4,#choices)
-	local targets, nodes, n = {}, {}, 0
-	for j=1, job.rejoinCandidates do
-		local i, p = choices[j], suffix[choices[j]]
-		local before = budget.used
-		local direct = clear(a,p,true)
-		if direct and clear(a,p) then consider({a,p}, p.offset, direct, i, budget.used-before) end
-		trialWork = trialWork+budget.used-before
-		local tile, lc = locate(st,p.x,p.y)
-		if tile == k then
-			local node, dz = surface(st,k,lc,-1,p.z,cluster)
-			if node and dz <= 1 then
-				nodes[i] = node
-				if not targets[node] then targets[node], n = true, n+1 end
-			end
-		end
-	end
-	if not best and n > 0 then
-		local tree = trees.R
-		local limit = budget.limit
-		budget.limit = math.floor(limit * .8)
-		search(st,k,job.waterWalking and 1 or st.swim,mult,source,tree,nil,targets,n,false,140,true,budget)
-		budget.limit = limit
-		for j=1,job.rejoinCandidates do
-			local i = choices[j]
-			local node = nodes[i]
-			if node and reached(tree,node) then
-				local before = budget.used
-				local back = trace(tree,node,{})
-				local prefix, prev, length, cost, valid = {a}, a, 0, 0, true
-				for m=#back,0,-1 do
-					local p = suffix[i]
-					if m > 0 then
-						local v = back[m]
-						local x,y = Safe.xy(st,k,cellOf(st,k,v))
-						p = {map=job.map,x=x,y=y,z=zOf(cluster,v)}
-					end
-					local line, value, yards = compile(prev,p)
-					if not line then valid=false; break end
-					for _, t in ipairs(line) do
-						if distance(prefix[#prefix],t)>0 then prefix[#prefix+1]=t end
-					end
-					cost, length, prev = cost+value, length+yards, p
-				end
-				if valid then consider(prefix,length,cost,i,budget.used-before) end
-				trialWork = trialWork+budget.used-before
-			end
-		end
-	end
-	job.rejoinDiscardedTrials = trialWork-(winningTrialWork or 0)
-	if not best then return end
-	best.joinEnd = #best
-	for i=bestIndex,r.last-1 do
-		for _,p in ipairs(suffix[i].line) do best[#best+1] = p end
-	end
-	for index, p in ipairs(best) do
-		best[index] = {map=job.map, x=p.x, y=p.y, z=p.z, covered=p.covered, terrainTurn=p.terrainTurn}
-	end
-	job.walkChecked, job.yards, job.endFloor, job.rejoined = true, bestLength, b.z, true
-	best.rejoined = true
-	recordHubs(job, st.D.hubs, best, policy.profile)
-	return best, bestCost
-end
-
 local function start(job)
 	if job.prefetch then
 		Grid.prefetch(job.st, job.k)
@@ -4748,13 +4515,6 @@ local function start(job)
 	end
 	Expansions(0)
 	if job.walkLevel ~= nil then
-		if job.rejoin then
-			local points, price = rejoin(job, job.rejoin)
-			job.rejoin, job.rejoinExpansions = nil, Expansions()
-			if points then return points, price end
-			Expansions(0)
-			if job.rejoinWork then yield("next-frame") end
-		end
 		if job.targets then return Safe.many(job) end
 		-- A sketch across clusters (FindCoarse) is a drawn shape over the entrance graph (points.coarse), never a walk
 		-- the arrow follows or a leg is priced on: it is drawn at once, as before strict jobs, and the checked walk
@@ -4770,7 +4530,7 @@ local function start(job)
 		return Safe.find(job)
 	end
 	if job.targets then
-		return runManyReach(job.map, job.from, job.targets, job.waterWalking, job.reverse, job, job.profile, job.style, job.danger)
+		return runManyReach(job.map, job.from, job.targets, job.waterWalking, job.reverse, job, job.profile, job.style, job.danger, job.swimFactor)
 	end
 	if job.coarseOnly then
 		if job.whole then
@@ -4812,10 +4572,14 @@ end
 ---@param to SPFPoint
 ---@param opts? boolean|{ waterWalking: boolean?, profile: string?, style: string?, danger: table<number, number>? } waterWalking, or opts (options above)
 function Path.FindSync(map, from, to, opts)
+	local B = ns.Backend
+	if B and B.IsNav3D(map) then
+		return B.FindSync3D(map, from, to, opts)
+	end
 	Deadline(huge)
-	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
-	local job = { map = map, from = from, to = to, waterWalking = waterWalking, profile = profile, style = style, danger = danger,
-		report = report, walkLevel = walkLevel }
+	local waterWalking, profile, style, danger, report, walkLevel, priceTerrain, swimFactor = options(opts)
+	local job = { map = map, from = from, to = to, waterWalking = waterWalking, swimFactor = swimFactor, profile = profile, style = style, danger = danger,
+		report = report, walkLevel = walkLevel, priceTerrain = priceTerrain }
 	local co = coroutine.create(start)
 	local saved = scratch()
 	local ok, points, cost = coroutine.resume(co, job)
@@ -4841,16 +4605,16 @@ function Path.FindManySync(map, from, targets, opts, reverse)
 	Deadline(huge)
 	Expansions(0)
 	local saved = scratch()
-	local waterWalking, profile, style, danger, report, walkLevel = options(opts)
+	local waterWalking, profile, style, danger, report, walkLevel, priceTerrain, swimFactor = options(opts)
 	local costs, reason, yards, floors
 	if walkLevel ~= nil then
-		local job = { map = map, from = from, targets = targets, waterWalking = waterWalking,
-			profile = profile, report = report, style = style, danger = danger, reverse = reverse, walkLevel = walkLevel,
+		local job = { map = map, from = from, targets = targets, waterWalking = waterWalking, swimFactor = swimFactor,
+			profile = profile, report = report, style = style, danger = danger, reverse = reverse, walkLevel = walkLevel, priceTerrain = priceTerrain,
 			costs = {}, yards = {}, revision = 0 }
 		costs, reason, yards = Safe.many(job)
 		floors = job.floors
 	else
-		costs, reason, yards = runManyReach(map, from, targets, waterWalking, reverse, nil, profile, style, danger)
+		costs, reason, yards = runManyReach(map, from, targets, waterWalking, reverse, nil, profile, style, danger, swimFactor)
 	end
 	scratch(saved)
 	return costs, reason, Expansions(), yards, floors
@@ -4865,10 +4629,17 @@ ns.PathSearch = {
 	-- saved: a finished search's scratch, kept for the next; nil once the router is idle (the pool goes with it). A
 	-- spare another finished search's takes the place of gives its grid trees to the pool.
 	Spare = function(saved)
+		if type(saved) == "table" and saved._nav3d then
+			local B = ns.Backend
+			if B and B.OnSpare then B.OnSpare(saved) end
+			return
+		end
 		local old = spare
 		spare = saved
 		if not saved then
 			pool = {}
+			local B = ns.Backend
+			if B and B.OnSpare then B.OnSpare(nil) end
 		elseif old and old ~= saved then
 			local t = old[4]
 			Release(t.S)

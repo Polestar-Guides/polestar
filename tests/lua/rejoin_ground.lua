@@ -1,3 +1,2 @@
 local _, ns = ...
 stub.rejoinGround = ns.nativeGround
-stub.rejoinDoors = ns.doorways
