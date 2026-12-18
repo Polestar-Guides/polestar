@@ -79,6 +79,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "questing_freemode", src: include_str!("effects/questing-freemode.lua") },
 	Group { name: "questing_bindings", src: include_str!("effects/questing-bindings.lua") },
 	Group { name: "guide_window", src: include_str!("effects/guide-window.lua") },
+	Group { name: "install", src: include_str!("effects/install.lua") },
 	Group { name: "guide_hud", src: include_str!("effects/guide-hud.lua") },
 	Group { name: "guide_nav", src: include_str!("effects/guide-nav.lua") },
 	Group { name: "guide_whilehere", src: include_str!("effects/guide-whilehere.lua") },
@@ -428,6 +429,8 @@ fn env(name: &str) -> Env {
 		}
 		// The whole addon with EllesmereUI installed before it loads (theme.rs).
 		"eui" => Env { before: "stub.withEllesmere()\n", ..env("world") },
+		// Keep the character's Install state set by the probe before login.
+		"install" => Env { login: true, prelude: "stub.advance(1)\nassert(Polestar.UI.LoadOptions())\n".into(), ..env("world") },
 		// The whole addon with a guide that has a step for every dungeon in the route (Dungeons.ROUTE's, read from
 		// the settings' addon's list without it: the group's own list), registered before the settings window's
 		// addon loads, so Discovery > Dungeons has a row for each (Polestar_Options/Dungeons/Options.lua). Dungeons in
@@ -870,6 +873,11 @@ fn trackers_dungeon() {
 #[test]
 fn pins_world() {
 	check("pins_world");
+}
+
+#[test]
+fn install() {
+	check("install");
 }
 
 #[test]
