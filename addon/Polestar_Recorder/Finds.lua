@@ -3,9 +3,10 @@
 -- the XP they paid and the objective they ticked, the spawn each kill was
 -- (`spawn`: the creature GUID's spawn part), loot windows per source with
 -- the open item objectives (the drop-chance denominator), the world objects
--- gathered with a skill (`gather`: herbs, ore, fishing pools, locks),
--- instance entrances and encounters. In explorer mode (Explore.lua) also each
--- spawn seen (`unitx`) and an encounter's start (`engage`).
+-- gathered with a skill (`gather`: herbs, ore, fishing pools, locks), each
+-- fishing catch with its cast (`fish`), instance entrances and encounters.
+-- In explorer mode (Explore.lua) also each spawn seen (`unitx`) and an
+-- encounter's start (`engage`).
 --
 -- Kills: Forever's combat log is closed to addons (COMBAT_LOG_EVENT_* are
 -- callback events; C_CombatLog has no GetCurrentEventInfo), so deaths come
@@ -19,9 +20,11 @@
 -- APIs, verified against .ref/wow-ui-source-forever: UnitClassification,
 -- UnitIsTapDenied, UnitReaction (UnitDocumentation), NAME_PLATE_UNIT_ADDED,
 -- C_VignetteInfo and VIGNETTE_MINIMAP_UPDATED / VIGNETTES_UPDATED,
--- CanLootUnit, ENCOUNTER_START / ENCOUNTER_END, UNIT_SPELLCAST_SUCCEEDED,
--- PLAYER_LEAVING_WORLD, GetInstanceInfo (8th return: the instance map id),
--- the loot globals GetNumLootItems / GetLootSlotInfo / GetLootSlotLink /
+-- CanLootUnit, ENCOUNTER_START / ENCOUNTER_END, UNIT_SPELLCAST_SUCCEEDED and
+-- UNIT_SPELLCAST_CHANNEL_START (unit, castGUID, spellID), GetPlayerFacing
+-- (radians, nil where the client withholds it), the "softinteract" unit
+-- token, PLAYER_LEAVING_WORLD, GetInstanceInfo (8th return: the instance map
+-- id), the loot globals GetNumLootItems / GetLootSlotInfo / GetLootSlotLink /
 -- GetLootSourceInfo / IsFishingLoot (LootFrame.lua), C_SkillInfo
 -- .GetSkillLineInfoByID (the gathering skill's rank), and the XP lines'
 -- COMBATLOG_XPGAIN_* global strings. Unit identity is secret in combat and
@@ -44,6 +47,8 @@ local GATHER_WINDOW = 3 -- seconds between a gathering cast and its loot window
 local GATHER_AGAIN = 300 -- seconds before the same object (a fishing pool) is a `gather` again
 local GATHER_PER_MINUTE = 20 -- most `gather` records in any 60 seconds
 local BOBBER = 35591 -- the Fishing Bobber: a catch from open water, not from a pool
+local FISHING = 7620 -- Fishing, the skill's cast (UI.lua's skill spells); its name marks every rank's cast
+local FISH_WINDOW = 60 -- seconds from a Fishing cast to its catch; a catch later than that is not its
 
 -- Rares and rare elites only: a world boss (the faction leaders in the
 -- capitals) is a `unit` in the census, never a `rare` sighting (#2894).
@@ -600,6 +605,63 @@ local function pool()
 	return nil
 end
 
+---------------------------------------------------------------------------
+-- `fish`: a Fishing cast that ended in a catch, written right after the
+-- catch's `loot`: the seconds from the cast to the catch's loot window, the
+-- player's position and facing at the cast (the bobber lands ahead of the
+-- player, so the data build can match it against the pools' spawns), and
+-- the world object the client named as the soft-interact target at the
+-- cast when it is one and not the bobber (only what the client said: never
+-- taken as the pool by itself). The client names the bobber, not the pool,
+-- as a catch's loot source (#5599), so the pool is worked out from these.
+---------------------------------------------------------------------------
+
+local fishName -- "Fishing" in the client's language
+local fishSpells = {} -- spellId -> whether it is a Fishing cast, worked out once
+local fishCast -- { at, cast, p, facing, tk, tid } of the last Fishing cast
+
+local function isFishing(spell)
+	local v = fishSpells[spell]
+	if v == nil then
+		if fishName == nil then fishName = Str(ns.SpellName(FISHING)) or false end
+		v = spell == FISHING or (fishName and Str(ns.SpellName(spell)) == fishName) or false
+		fishSpells[spell] = v
+	end
+	return v
+end
+
+-- GetPlayerFacing (radians from north, counter-clockwise) in whole degrees.
+local function facing()
+	local f = call(GetPlayerFacing)
+	if type(f) ~= "number" then return nil end
+	return floor(f * 180 / math.pi + 0.5) % 360
+end
+
+-- A channelled cast may report both its start and its success: one cast,
+-- by its castGUID.
+local function fishingCast(_, unit, cast, spell)
+	if ns.Value(unit) ~= "player" or not ns.Recording() then return end
+	spell = Num(spell)
+	if not (spell and isFishing(spell)) then return end
+	cast = Str(cast)
+	if cast and fishCast and fishCast.cast == cast then return end
+	local tk, tid = ns.RefOfGUID(call(UnitGUID, "softinteract"))
+	if tk ~= "o" or tid == BOBBER then tk, tid = nil, nil end
+	fishCast = { at = GetTime(), cast = cast, p = ns.P(), facing = facing(), tk = tk, tid = tid }
+end
+ns.On("UNIT_SPELLCAST_SUCCEEDED", fishingCast)
+ns.On("UNIT_SPELLCAST_CHANNEL_START", fishingCast)
+
+-- The catch of the last Fishing cast: one cast, one catch.
+local function noteCatch()
+	local c = fishCast
+	fishCast = nil
+	if not c then return end
+	local s = GetTime() - c.at
+	if s < 0 or s > FISH_WINDOW then return end
+	ns.Rec("fish", floor(s + 0.5), c.p, c.facing, c.tk, c.tid)
+end
+
 -- { guid, count, guid, count, ... } for a slot; the dead target when the
 -- client does not say.
 local function sources(slot)
@@ -645,6 +707,7 @@ local function readLoot()
 		local guid, id = pool()
 		ns.Rec("loot", id and "o", id, p, "f", itemList(items), ns.Wanted())
 		if guid then noteGather(guid, id, "f", p) end
+		noteCatch()
 		return
 	end
 	local gather, picked = gathering()

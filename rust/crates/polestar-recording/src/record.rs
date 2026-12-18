@@ -144,6 +144,9 @@ kinds! {
 	Spawn "spawn" ["npcId": F::U, "spawnUid": F::Hex, "P": F::P],
 	Loot "loot" ["srcKind": NK, "srcId": F::OU, "P": F::P, "gather": F::Tok(&["h", "m", "s", "f", ""]), "items": ITEMS, "wanted": ITEMS],
 	Gather "gather" ["objectId": F::U, "P": F::P, "how": F::Tok(&["h", "m", "f", "l"]), "skillLineId": F::OU, "rank": F::OU],
+	// A Fishing cast that ended in a catch: cast to catch in seconds, the player's position and facing
+	// (whole degrees from north, counter-clockwise) at the cast, and the soft-interact object then.
+	Fish "fish" ["seconds": F::U, "P": F::P, "facing": F::OU, "targetKind": NK, "targetId": F::OU],
 	Unit "unit" ["npcId": F::U, "level": F::OI, "cls": CLS, "react": F::Tok(&["h", "n", "f", ""]), "P": F::P, "src": F::Tok(&["p", "t", "m", ""])],
 	// Explorer mode (`/psrec explore`): a creature's spawn seen, without a kill.
 	Unitx "unitx" ["npcId": F::U, "spawnUid": F::Hex, "P": F::P],
@@ -726,6 +729,23 @@ mod tests {
 	}
 
 	#[test]
+	fn decodes_a_fishing_catch() {
+		// `fish` (#5599), written after a catch's `loot`: a kind of its own, so an older reader skips it
+		// and keeps the chunk (more fields on `loot` would have it rejected whole).
+		let c = chunk(concat!("loot\t40\t\t\t1429\t3400\t4000\tf\t6291:1\t\n", "fish\t40\t12\t1429\t3400\t4000\t90\to\t180582\n", "fish\t70\t7\n",)).unwrap();
+		assert_eq!(c.skipped_unknown, 0);
+		let r = &c.records;
+		assert_eq!(r[1].kind, Kind::Fish);
+		assert_eq!(
+			(r[1].int("seconds"), r[1].pos(), r[1].int("facing"), r[1].get("targetKind"), r[1].int("targetId")),
+			(Some(12), Some(Pos { map: 1429, x: 3400, y: 4000 }), Some(90), "o", Some(180582))
+		);
+		assert_eq!((r[2].int("seconds"), r[2].pos(), r[2].int("facing"), r[2].get("targetKind")), (Some(7), None, None, ""));
+		assert!(chunk("fish\t0\t-1").is_err(), "seconds are never negative");
+		assert!(chunk("fish\t0\t5\t1429\t1\t1\t90\tx\t1").is_err());
+	}
+
+	#[test]
 	fn rejects_each_malformed_kind() {
 		// One malformed example per kind: the whole chunk is rejected.
 		let bad = [
@@ -764,6 +784,7 @@ mod tests {
 			"spawn\t0\t1501\t43f59f",
 			"loot\t0\tc\t1\t\t\t\tx",
 			"gather\t0\t1617\t\t\t\ts\t182\t57",
+			"fish\t0\t\t1420\t1\t1",
 			"unit\t0\t1\t2\tn\tz",
 			"rare\t0\t1\t2\tz",
 			"treasure\t0\tx",

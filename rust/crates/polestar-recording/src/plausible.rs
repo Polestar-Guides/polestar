@@ -130,6 +130,7 @@ pub fn check_chunk(chunk: &Chunk, ctx: &Context) -> Vec<Issue> {
 	let mut gathers = Vec::new();
 	let mut refuses = Vec::new();
 	let mut opens = Vec::new();
+	let mut catches = Vec::new();
 	// The last `pos`: (map, x, y in percent, t).
 	let mut last_pos: Option<(u32, f64, f64, f64)> = None;
 	// The jump of the last `pos` segment when it was one, and how many jumps the chunk holds so far:
@@ -184,6 +185,8 @@ pub fn check_chunk(chunk: &Chunk, ctx: &Context) -> Vec<Issue> {
 			Kind::Gather => gathers.push(r.t),
 			Kind::Refuse => refuses.push(r.t),
 			Kind::Open => opens.push(r.t),
+			// One per fishing catch, after its loot window: held to the loot windows' rate.
+			Kind::Fish => catches.push(r.t),
 			Kind::Group => {
 				if let Some(size) = r.int("size").filter(|s| *s > MAX_GROUP) {
 					issue("group", format!("group of {size}"));
@@ -228,6 +231,7 @@ pub fn check_chunk(chunk: &Chunk, ctx: &Context) -> Vec<Issue> {
 		("kill-rate", "kills", kills, MAX_KILLS_PER_MINUTE),
 		("kill-rate", "spawns", spawns, MAX_KILLS_PER_MINUTE),
 		("loot-rate", "loot windows", loots, MAX_LOOTS_PER_MINUTE),
+		("loot-rate", "fishing catches", catches, MAX_LOOTS_PER_MINUTE),
 		("gather-rate", "gathers", gathers, MAX_GATHERS_PER_MINUTE),
 		("refuse-rate", "refusals", refuses, MAX_REFUSES_PER_MINUTE),
 		("open-rate", "objects opened", opens, MAX_OPENS_PER_MINUTE),
@@ -362,6 +366,10 @@ mod tests {
 		let loots = |n: usize| (0..n).map(|i| format!("loot\t{i}\tc\t1501\t\t\t\t\t2589:1\t\n")).collect::<String>();
 		assert_eq!(rules(&chunk(&loots(MAX_LOOTS_PER_MINUTE)), &ctx()), [] as [&str; 0]);
 		assert_eq!(rules(&chunk(&loots(MAX_LOOTS_PER_MINUTE + 1)), &ctx()), ["loot-rate"]);
+		let catches = |n: usize| (0..n).map(|i| format!("fish\t{i}\t5\t1429\t3400\t4000\t90\t\t\n")).collect::<String>();
+		assert_eq!(rules(&chunk(&catches(MAX_LOOTS_PER_MINUTE)), &ctx()), [] as [&str; 0]);
+		assert_eq!(rules(&chunk(&catches(MAX_LOOTS_PER_MINUTE + 1)), &ctx()), ["loot-rate"]);
+		assert_eq!(rules(&chunk("fish\t5\t5\t\t\t\t\to\t1000000\n"), &ctx()), ["id"]);
 	}
 
 	#[test]

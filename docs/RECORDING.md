@@ -253,6 +253,7 @@ Fights and loot
 | `treasure` | objectId, P | a treasure vignette |
 | `enter` | instanceId, instanceType, difficulty, P | entering an instance (P = last outdoor position) |
 | `encounter` | encounterId, ok (1/0), difficulty, size | `ENCOUNTER_END` (its start is `engage`, in explorer mode) |
+| `fish` | seconds, P, facing, targetKind, targetId | a Fishing cast that ended in a catch, right after the catch's `loot` and `gather` (the client names the bobber, not the pool, as a catch's loot source, #5599): `seconds` from the cast to the catch's loot window (when the bobber was clicked, not the bite); `P` and `facing` (whole degrees from north, counter-clockwise; empty where the client withholds it) are the player's at the cast, so the bobber, cast ahead of the player, can be matched against the pools' spawns; the target is the world object the client named as the soft-interact target at the cast, when it named one other than the bobber (only `o`; never the pool by itself). A catch more than 60 s after its cast, or with no cast seen (after a reload), has none |
 
 Services
 

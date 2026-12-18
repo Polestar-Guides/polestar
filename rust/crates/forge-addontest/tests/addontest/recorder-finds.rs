@@ -445,3 +445,83 @@ fn at_most_20_gather_records_are_written_in_any_minute() {
 	));
 	assert_eq!(out, json!({ "loot": 25, "gather": 20, "bad": {} }));
 }
+
+// #5599: the client names the bobber, not the pool, as a catch's loot source, so each catch of a
+// Fishing cast gets a `fish` after its `loot`: the seconds from the cast, the player's position and
+// facing then (to match the bobber against the pools' spawns), and the soft-interact object then.
+const FISH: &str = r#"
+stub.world.spells[7620], stub.world.spells[18248], stub.world.spells[2366] = "Fishing", "Fishing", "Herb Gathering"
+local function loot(slots) stub.world.loot = slots; stub.fire("LOOT_OPENED", false, false); stub.fire("LOOT_CLOSED") end
+local function bobber() return (stub.gameObject(35591, "Fishing Bobber")) end
+local function catch() loot({ { name = "Raw Brilliant Smallfish", item = 6291, src = { bobber(), 1 } } }) end
+local function cast(spell, id, channel)
+	if channel then stub.fire("UNIT_SPELLCAST_CHANNEL_START", "player", id, spell) end
+	stub.fire("UNIT_SPELLCAST_SUCCEEDED", "player", id, spell)
+end
+stub.world.fishing = true
+stub.moveTo(34, 40)
+"#;
+
+#[test]
+fn a_fishing_catch_writes_fish_with_the_seconds_from_its_cast_and_the_position_and_facing_at_the_cast() {
+	let out = run(&format!(
+		"{FISH}{}",
+		r#"
+		stub.world.facing = math.pi / 2
+		cast(7620, "Cast-1", true) -- the channel's start and its success: one cast
+		stub.advance(12)
+		catch()
+		stub.world.facing = nil -- the client withholds it
+		cast(18248, "Cast-2") -- another rank, by its name
+		stub.moveTo(35, 40) -- moving ends the channel in the game; here: the position is the cast's
+		stub.advance(7.4)
+		catch()
+		catch() -- no cast since
+		cast(2366, "Cast-3") -- not Fishing
+		stub.advance(3)
+		catch()
+		cast(7620, "Cast-4")
+		stub.advance(61) -- too late to be that cast's
+		catch()
+		logout()
+		emit({ recs = recs("loot fish gather"), bad = malformed() })"#
+	));
+	assert_eq!(
+		out["recs"],
+		json!([
+			"loot|||1429|3400|4000|f|6291:1|",
+			"fish|12|1429|3400|4000|90||",
+			"loot|||1429|3500|4000|f|6291:1|",
+			"fish|7|1429|3400|4000|||",
+			"loot|||1429|3500|4000|f|6291:1|",
+			"loot|||1429|3500|4000|f|6291:1|",
+			"loot|||1429|3500|4000|f|6291:1|",
+		])
+	);
+	assert_eq!(out["bad"], json!({}));
+}
+
+#[test]
+fn a_fishing_cast_keeps_the_soft_interact_object_named_then_never_the_bobber_or_a_creature() {
+	let out = run(&format!(
+		"{FISH}{}",
+		r#"
+		stub.world.facing = 0
+		stub.setUnit("softinteract", (stub.gameObject(180662, "Floating Wreckage")))
+		cast(7620, "Cast-1")
+		stub.setUnit("softinteract", bobber()) -- what the client names once the bobber is out
+		stub.advance(5)
+		catch()
+		cast(7620, "Cast-2")
+		stub.advance(5)
+		catch()
+		stub.setUnit("softinteract", (stub.creature(3, "Gray Wolf")))
+		cast(7620, "Cast-3")
+		stub.advance(5)
+		catch()
+		logout()
+		emit({ recs = recs("fish"), bad = malformed() })"#
+	));
+	assert_eq!(out["recs"], json!(["fish|5|1429|3400|4000|0|o|180662", "fish|5|1429|3400|4000|0||", "fish|5|1429|3400|4000|0||"]));
+	assert_eq!(out["bad"], json!({}));
+}

@@ -291,6 +291,9 @@ fn events_of(r: &Record, t: f64, st: &mut State, known: &Known) -> Vec<Ev> {
 			};
 			e.int("object", r, "objectId").pos(r).set("how", how).int("skillLine", r, "skillLineId").int("rank", r, "rank").inst(st);
 		}
+		Kind::Fish => {
+			e.int("seconds", r, "seconds").pos(r).int("facing", r, "facing").who(r, "targetKind", "targetId", "target").inst(st);
+		}
 		Kind::Dropped => {
 			e.int("count", r, "count");
 		}
@@ -938,5 +941,27 @@ mod tests {
 				json!({ "e": "encounter", "enc": 3301, "ok": true, "difficulty": 1, "size": 5, "inst": 2943 }),
 			]
 		);
+	}
+
+	#[test]
+	fn a_fishing_catch_reaches_the_session_events() {
+		// #5599: the catch's `loot` names no pool (the client names the bobber); its `fish` carries the
+		// cast's seconds, position and facing, and the soft-interact object when there was one.
+		let session = "session\t0\tabcdefghij\tHuman\tWARRIOR\tAlliance\t2\t20\tenUS\t62345\t11508\t3\t\t2.0.0\t1.4.0\t\n";
+		let body = ["loot\t40\t\t\t1429\t3400\t4000\tf\t6291:1\t", "fish\t40\t12\t1429\t3400\t4000\t90\to\t180582", "fish\t70\t7"].join("\n");
+		let src = Source { contributor: "local".into(), install: "k3j9x0q2m7ab".into(), chunks: vec![chunk(1, 1700000000, &format!("{session}{body}\n"))], maps: BTreeMap::new() };
+		let out = sessions(&[src]);
+		let fish: Vec<Value> = out[0]["events"]
+			.as_array()
+			.unwrap()
+			.iter()
+			.filter(|e| e["e"] == "fish")
+			.map(|e| {
+				let mut e = e.clone();
+				e.as_object_mut().unwrap().remove("t");
+				e
+			})
+			.collect();
+		assert_eq!(fish, [json!({ "e": "fish", "seconds": 12, "map": 1429, "x": 34.0, "y": 40.0, "facing": 90, "targetObject": 180582 }), json!({ "e": "fish", "seconds": 7 }),]);
 	}
 }
