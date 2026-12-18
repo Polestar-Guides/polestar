@@ -286,14 +286,26 @@ fn for_your_level_sorts_by_closeness_to_best_at_and_marks_dungeons_4_levels_unde
 		emit({ at35 = at35, at42 = at42, chips = chips, tough = tough, sub = pg.Sub:GetText() })"#);
 	let out = &out[0];
 	let names = |v: &Value| v.as_array().unwrap().iter().map(|c| c[0].as_str().unwrap().to_string()).collect::<Vec<_>>();
-	assert_eq!(names(&out["at35"]), ["Scarlet Monastery", "Razorfen Downs", "Uldaman"], "at 35 the Monastery (best at 36) fits; Razorfen Downs (39) and Uldaman (43) are tough, nearest first");
-	assert_eq!(out["at35"][0][1], false, "no chip on a card that fits under For your level");
-	assert_eq!(out["at35"][1][1], "Tough at your level");
-	assert_eq!(out["at35"][2][1], "Tough at your level");
-	assert_eq!(out["at35"][2][2], "35\u{2013}47  \u{b7}  best at 43  \u{b7}  Badlands\nNo quests known", "the chip leaves less room: the facts break between two");
-	assert_eq!(names(&out["at42"]), ["Uldaman", "Scarlet Monastery"], "at 42 Uldaman (best at 43) comes first; Razorfen Downs (35-41) is behind you");
-	assert_eq!(out["at42"][0][1], false, "not tough at 42");
-	assert_eq!(out["at42"][1][1], false, "6 over best at is no reason to warn");
+	assert_eq!(
+		names(&out["at35"]),
+		["Scarlet Monastery: Graveyard", "Scarlet Monastery: Library", "Razorfen Downs", "Uldaman"],
+		"at 35 Graveyard (best at 34) and Library (37) fit; Razorfen Downs (39) and Uldaman (43) are tough, nearest first"
+	);
+	for i in [0, 1] {
+		assert_eq!(out["at35"][i][1], false, "no chip on a wing that fits under For your level");
+	}
+	for i in [2, 3] {
+		assert_eq!(out["at35"][i][1], "Tough at your level");
+	}
+	assert_eq!(out["at35"][3][2], "35\u{2013}47  \u{b7}  best at 43  \u{b7}  Badlands\nNo quests known", "the chip leaves less room: the facts break between two");
+	assert_eq!(
+		names(&out["at42"]),
+		["Scarlet Monastery: Cathedral", "Uldaman", "Scarlet Monastery: Armory"],
+		"at 42 Cathedral (best at 42), Uldaman (43) and Armory (40) fit in order; Razorfen Downs is out of range"
+	);
+	for i in [0, 1, 2] {
+		assert_eq!(out["at42"][i][1], false, "none of the three cards is tough at 42");
+	}
 	assert_eq!(out["chips"]["Uldaman"], "Your level", "under All at 42: the usual chip");
 	assert_eq!(out["tough"], json!([true, "Tough at your level"]), "under All at 35 the chip says it is tough");
 	assert!(out["sub"].as_str().unwrap().starts_with("Levels 35\u{2013}47  \u{b7}  best at 43  \u{b7}  Badlands"), "{}", out["sub"]);
