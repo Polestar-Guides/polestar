@@ -37,7 +37,10 @@ const specChoices = () => SPECS.flat().map(([s, n]) => `${s} (${n})`).join(', ')
 
 // A collect's sources are named only for an item that few creatures or
 // objects drop (at 2% or more, with spawns); past this it drops everywhere.
-const MAX_NAMED_SOURCES = 8;
+const MAX_NAMED_SOURCES = 6;
+// Exclusive NPC-only drops on a shared map still name their top two droppers
+// and count extras up to this cap (#6519).
+const MAX_EXCLUSIVE_SOURCES = 8;
 
 // An item only one or two located sources of one kind drop is named after
 // them when each drops it at this percentage or more (#1556); under it, or at
@@ -2117,20 +2120,28 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 			// where a rare tops the droppers (rareLeads), and the ones near the
 			// quest's level where others are far above it (levelSplit).
 			const widespread = candidates.filter((s) => s.chance >= 2).length > MAX_NAMED_SOURCES;
-			passRares = !widespread && rareLeads(data, candidates, ctx.sides);
+			const normalCands = candidates.filter((s) => normalSource(data, s, ctx.sides, true)).length;
+			passRares = (!widespread || normalCands <= MAX_EXCLUSIVE_SOURCES) && rareLeads(data, candidates, ctx.sides);
 			const q = g.quest !== undefined ? data.quest(g.quest) : null;
 			if (q && Number(q.level) > 0) dropLevel = Number(q.level);
 			const split = eliteSplit(data, candidates, ctx.sides, passRares);
 			const normal = split ? split.normal : candidates;
 			const level = levelSplit(data, normal, dropLevel);
 			const named = level ? level.near : normal;
+			const realSources = sources.filter((s) => data.spawns(s.kind, s.id).length > 0 || s.chance > 0);
+			const splitOnlyRares = !!(split && passRares && split.normal.length + split.elites.length === candidates.length
+				&& split.elites.every((e) => {
+					const rec = e.kind === 'npc' ? data.npc(e.id) : null;
+					return !!(rec && isRare(rec.rank, rec.faction, ctx.sides));
+				}));
+			const poolLen = splitOnlyRares ? normal.length : candidates.length;
 			const mapsOf = (s) => data.spawns('npc', s.id).map((sp) => sp.map);
-			const known = sources.filter((s) => s.chance > 0).length;
-			const only = sources.length > 0 && sources.length <= MAX_NAMED_SOURCES && candidates.length === sources.length && sources.every((s) => s.kind === 'npc') && !((it && it.vendors) || []).length
-				&& (known === 0 || known === sources.length) && mapsOf(sources[0]).some((m) => sources.every((s) => mapsOf(s).includes(m)));
-			const exclusive = only && named.length === candidates.length && named.every((c) => c.kind === named[0].kind);
+			const known = realSources.filter((s) => s.chance > 0).length;
+			const only = realSources.length > 0 && poolLen <= MAX_EXCLUSIVE_SOURCES && candidates.length === realSources.length && realSources.every((s) => s.kind === 'npc') && !((it && it.vendors) || []).length
+				&& (known === 0 || known === realSources.length) && mapsOf(realSources[0]).some((m) => realSources.every((s) => mapsOf(s).includes(m)));
+			const exclusive = only && (!split || splitOnlyRares) && named.length === poolLen && named.length > 0 && named.every((c) => c.kind === named[0].kind);
 			const few = candidates.length <= 2 && named.length === candidates.length && named.every((c) => c.kind === named[0].kind && c.chance >= FEW_SOURCES_BAR);
-			if (!widespread && named.length && (candidates.length === 1 || named[0].chance >= 50 || few || exclusive)) {
+			if (!(!exclusive && widespread) && named.length && (candidates.length === 1 || named[0].chance >= 50 || few || exclusive)) {
 				const top = named[0];
 				const rec = top.kind === 'npc' ? data.npc(top.id) : data.object(top.id);
 				if (rec && rec.name) {
