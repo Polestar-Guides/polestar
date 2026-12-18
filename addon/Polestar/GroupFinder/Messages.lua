@@ -12,8 +12,8 @@
 --   goodbye  said in the party just before leaving a group formed through
 --            the finder: the party box's Goodbye & leave, the panel's Leave
 --            button, the key binding
--- The defaults are in English for every client (the other players may read
--- any language); the player edits them freely. In a text:
+-- The defaults are localized through L (English when untranslated); the
+-- player edits them freely. In a text:
 --   {quests}   the quests concerned, as the client's quest links when they
 --              name the right quest, else their titles
 --   {progress} the same quests, each followed by what is left of it, as
@@ -43,14 +43,28 @@ Messages.KINDS = {
 }
 Messages.ORDER = { "announce", "invite", "ask", "hello", "goodbye" }
 
+local EN_DEFAULTS = {
+	announce = "LFG {quests}, whisper me!",
+	invite = "Hi! I'm on {quests} too, I've sent you an invite.",
+	ask = "Hi! I'm on {quests} too, could you invite me to your group?",
+	hello = "Hi all! I'm on {progress}.",
+	goodbye = "Thanks for the group, have fun!",
+}
+
 function Messages.Default(kind)
-	return ns.P.GetDefault(ns.SECTION .. "." .. Messages.KINDS[kind].text)
+	local d = ns.P.GetDefault(ns.SECTION .. "." .. Messages.KINDS[kind].text)
+	return type(d) == "string" and L[d] or d
 end
 
 -- The text to use: the player's own ("" when turned off), else the default.
 function Messages.Template(kind)
-	local m = ns.Get(Messages.KINDS[kind].text)
-	if type(m) == "string" then return m end
+	local k = Messages.KINDS[kind].text
+	local m = ns.Get(k)
+	if type(m) == "string" then
+		local def = ns.P.GetDefault(ns.SECTION .. "." .. k)
+		if m == def or m == EN_DEFAULTS[kind] then return L[m] end
+		return m
+	end
 	return Messages.Default(kind)
 end
 
@@ -113,8 +127,8 @@ end
 -- once nothing is left; "" when unknown.
 function Messages.Progress(id)
 	local q = ns.Quests.Log()[id]
-	if not q then return ns.Quests.PreAccept(id) and "(not accepted)" or "" end
-	if not ns.Quests.Pending(id) then return "(done)" end
+	if not q then return ns.Quests.PreAccept(id) and "(" .. L["not accepted"] .. ")" or "" end
+	if not ns.Quests.Pending(id) then return "(" .. L["done"] .. ")" end
 	local parts = {}
 	for _, o in ipairs(q.objectives or {}) do
 		if not o.done then parts[#parts + 1] = Messages.ObjectiveText(o) end

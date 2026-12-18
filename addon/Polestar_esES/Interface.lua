@@ -6888,8 +6888,12 @@ L["General (zone)"] = "General (zona)"
 L["Looking for group"] = "Buscar grupo"
 L["Say"] = "Decir"
 L["Yell"] = "Gritar"
-L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "El buscador de grupos: jugadores con tus mismas misiones que usan Polestar, encontrados y agrupados con un clic.\n\nActivado: puedes buscar y el buscador se une a su canal. El canal está oculto en tu chat, pero es público: cualquiera puede unirse y tus búsquedas (nombre, nivel, clase, zona y misiones) se pueden leer ahí.\nDesactivado: no envía nada ni responde a nadie.\n\nPredeterminado: activado.\n\nComandos: /polestar finder (el panel), search, stop, announce, test (comprueba el canal), debug."
+L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "El buscador de grupos: jugadores en tus misiones que usan Polestar, encontrados y agrupados con un clic.\n\nActivado: puedes buscar y el buscador se une a su canal. El canal está oculto en tu chat pero es público: cualquiera puede unirse y leer tus búsquedas (nombre, nivel, clase, zona y misiones).\nDesactivado: no envía nada ni responde a nadie.\n\nPredeterminado: activado.\n\nComandos: /polestar finder (el panel), search, stop, announce, test (comprueba el canal), debug."
 L["Same zone only"] = "Solo en la misma zona"
+L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "Tras tu búsqueda, con un jugador en tu zona a menos de 350 metros que comparte una misión contigo. Ambos debéis tenerlo activado.\n\nCon Agrupar automáticamente activado, tu posición se susurra al jugador con el que coincide para comprobar si está a menos de 350 metros.\n\nActivado: el buscador lo invita o acepta su invitación sin hacer clic.\nDesactivado: eliges en la lista (Susurrar, Invitar).\n\nPredeterminado: desactivado."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = "Solo muestra jugadores en tu zona actual (agrupar automáticamente siempre requiere estar en tu zona y a menos de 350 metros).\n\nActivado: los jugadores de otras zonas se ocultan de la lista.\nDesactivado: los jugadores de otras zonas siguen apareciendo en la lista para invitarlos manualmente.\n\nPredeterminado: activado."
+L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = "Cuando otro jugador busca una misión de tu paso actual.\n\nActivado: el buscador le responde con un susurro oculto (nombre, nivel, clase, idioma, tamaño del grupo y misiones compartidas con contadores de progreso, nunca tu posición), sin hacer clic, para que aparezcas en su lista.\nDesactivado: solo encuentras a los jugadores que buscan al mismo tiempo que tú.\n\nPredeterminado: activado."
+L["Starts the search for the quest on your current step."] = "Inicia la búsqueda para la misión de tu paso actual."
 -- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
 -- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
 -- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
@@ -6947,7 +6951,7 @@ L["%s: refused (%s)."] = "%s: rechazado (%s)."
 L["%s: not available (%s)."] = "%s: no disponible (%s)."
 L["Search channel in use: %s."] = "Canal de búsqueda en uso: %s."
 L["No channel answered. Only whisper replies will work."] = "Ningún canal ha respondido. Solo funcionarán las respuestas por susurro."
--- L["all 10 chat channels are full"] = ""
+L["all 10 chat channels are full"] = "los 10 canales de chat están llenos"
 -- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua
@@ -6971,6 +6975,11 @@ L["Group full: search stopped."] = "Grupo completo: búsqueda detenida."
 
 -- Messages.lua
 L["this quest"] = "esta misión"
+L["LFG {quests}, whisper me!"] = "Busco grupo para {quests}, ¡susúrrame!"
+L["Hi! I'm on {quests} too, I've sent you an invite."] = "¡Hola! También estoy con {quests}, te he enviado una invitación."
+L["Hi! I'm on {quests} too, could you invite me to your group?"] = "¡Hola! También estoy con {quests}, ¿me puedes invitar a tu grupo?"
+L["Hi all! I'm on {progress}."] = "¡Hola a todos! Voy por {progress}."
+L["Thanks for the group, have fun!"] = "¡Gracias por el grupo, pasadlo bien!"
 
 -- Leave.lua
 L["You left the group."] = "Has abandonado el grupo."
@@ -7055,7 +7064,7 @@ L["Routes, pathing, Dungeons and Attunements."] = "Rutas, guiado, Mazmorras y Ar
 L["Dynamic Questing, Dungeons and Attunements"] = "Misiones dinámicas, Mazmorras y Armonizaciones"
 
 -- GroupFinder/Door.lua
--- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = "El Buscador de grupos está desactivado en Modo ligero. Usa /polestar full para volver al Modo completo."
 
 -- Alts/Leveling.lua
 -- L["Time"] = ""
@@ -7076,16 +7085,16 @@ L["Dynamic Questing, Dungeons and Attunements"] = "Misiones dinámicas, Mazmorra
 -- L["%d kills · %d quests"] = ""
 
 -- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
+L["Searching is paused while on a flight path."] = "La búsqueda se pausa mientras estás en un vuelo."
+L["That quest is not open in your quest log."] = "Esa misión no está abierta en tu registro de misiones."
+L["No quest to group for on your current step."] = "No hay ninguna misión para buscar grupo en tu paso actual."
 
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
+L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = "Tras tu búsqueda, con un jugador de tu zona a menos de 350 yd que comparta una misión contigo; ambos debéis tenerlo activado. Con Agrupar automáticamente activado, se susurra tu posición al jugador coincidente para comprobar si está a menos de 350 yd."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = "Solo muestra jugadores en tu zona actual (agrupar automáticamente siempre requiere tu zona y menos de 350 yd)."
+L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = "Responde a las búsquedas de otros jugadores para la misión de tu paso actual con un susurro oculto (nombre, nivel, clase, idioma, tamaño del grupo y misiones compartidas, nunca tu posición)."
+L["Current step: %s"] = "Paso actual: %s"
+L["No one found yet. Players who search for your current quest later show up here."] = "Aún no se ha encontrado a nadie. Los jugadores que busquen tu misión actual más tarde aparecerán aquí."
 
 -- UI/GuideOptions.lua
 L["Keybinds & Gamepad"] = "Atajos y mando"
@@ -7782,6 +7791,10 @@ L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] =
 -- L["Starts the search for your quests."] = "Inicia la búsqueda para tus misiones."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "No hay misiones que buscar: no tienes en curso misiones de matar, de objetivo con nombre, de botín ni de grupo."
 -- L["No one found yet. Players who search for your quests later show up here."] = "Aún no se ha encontrado a nadie. Los jugadores que busquen tus misiones más tarde aparecerán aquí."
+
+
+-- GroupFinder/Messages.lua
+L["not accepted"] = "sin aceptar"
 -- L["These are %d quests; your quest log has room for %d."] = "Son %d misiones; tu registro de misiones tiene espacio para %d."
 -- L["Offer to buy back quest items"] = "Ofrecer recomprar objetos de misión"
 -- L["Rewards, buttons and tracker"] = "Recompensas, botones y rastreador"
