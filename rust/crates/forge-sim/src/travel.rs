@@ -6,7 +6,7 @@
 //! without its highest bit, so a route's times never depend on what was evaluated before.
 
 use crate::run::{Run, NEAR_CAND, NEAR_K};
-use crate::walks::Walks;
+use crate::walks::{Reputation, Walks};
 use forge_core::js_hypot;
 use rustc_hash::FxHashMap;
 use std::sync::Arc;
@@ -39,6 +39,10 @@ pub struct TravelBase {
 	pub near: Vec<i32>,
 	pub near_walk: Vec<f64>,
 	pub base: [Matrix; 2],
+	/// Keep separate transport networks before and after earning Unfriendly.
+	/// A flight is fine, but neither approach nor a transfer can cross a closed gate.
+	pub(crate) after_rep: Option<Arc<TravelBase>>,
+	pub(crate) unfriendly: bool,
 }
 
 fn detour_of(d: &[f64; 2], c: i64) -> f64 {
@@ -51,6 +55,15 @@ fn detour_of(d: &[f64; 2], c: i64) -> f64 {
 
 impl TravelBase {
 	pub fn new(run: &Run, p: &crate::params::Params, walks: &dyn Walks) -> TravelBase {
+		let mut base = Self::build(run, p, walks, false);
+		if !run.rep_gates.is_empty() {
+			base.after_rep = Some(Arc::new(Self::build(run, p, walks, true)));
+		}
+		base
+	}
+
+	fn build(run: &Run, p: &crate::params::Params, walks: &dyn Walks, unfriendly: bool) -> TravelBase {
+		let blocked = |a, b| run.rep_gates.required(a, b).is_some_and(|r| !unfriendly || !Reputation::modelled(r));
 		let n = run.n_nodes;
 		let np = run.pt_list.len();
 		let detour = [p.detour0, p.detour1];
@@ -68,7 +81,7 @@ impl TravelBase {
 		let mut node_walk = vec![f64::INFINITY; n * n];
 		for i in 0..n {
 			for j in 0..n {
-				if i == j || run.node_r[i] != run.node_r[j] {
+				if i == j || run.node_r[i] != run.node_r[j] || blocked(run.node_map[i], run.node_map[j]) {
 					continue;
 				}
 				node_walk[i * n + j] =
@@ -86,6 +99,9 @@ impl TravelBase {
 					break;
 				}
 				let nn = nn as usize;
+				if blocked(run.p_map[a], run.node_map[nn]) {
+					continue;
+				}
 				let r = routed(run.pt_list[a], run.node_w[nn]).unwrap_or_else(|| run.p_near_d[a * NEAR_CAND + k] * detour_of(&detour, run.p_c[a]));
 				cand.push((r, k, nn));
 			}
@@ -98,6 +114,8 @@ impl TravelBase {
 			}
 		}
 		let mut t = TravelBase {
+			after_rep: None,
+			unfriendly,
 			n,
 			np,
 			run_speed: p.run_speed,
@@ -435,7 +453,7 @@ impl Travel {
 		self.last_short = false;
 		self.last_far = false;
 		let (ai, bi) = (a as usize, b as usize);
-		if run.p_r[ai] != run.p_r[bi] {
+		if run.p_r[ai] != run.p_r[bi] || run.rep_gates.required(run.p_map[ai], run.p_map[bi]).is_some_and(|r| !self.base.unfriendly || !Reputation::modelled(r)) {
 			return f64::INFINITY;
 		}
 		let d = js_hypot(run.p_x[ai] - run.p_x[bi], run.p_y[ai] - run.p_y[bi]);

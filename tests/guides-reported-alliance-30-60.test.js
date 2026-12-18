@@ -1332,15 +1332,41 @@ test('forever/alliance/50-60/01-burning-steppes.guide: final review: Pebblebitty
 });
 
 
-// Final route review, Alliance 40-60: Salfa where Timbermaw Hold's tunnel comes out (on 03-winterspring's return
-// through Felpaw Village at 53.5+); Winterfall Activity (8464) is taken at the end of 03 for 06-silithus at 58+.
+// The generated guides take these records at the next build. The recording shows
+// Hostile at Nafien until the Deadwood hand-in, then Unfriendly through the tunnel.
+test('Alliance Felwood: earn Unfriendly before crossing Timbermaw Hold to Salfa and Donova', () => {
+	const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', file), 'utf8'));
+	const { deliberate } = read('route-fixes.json');
+	const alliance = (p) => !p.faction || p.faction === 'Alliance';
+	const pairs = deliberate.pairs.filter(alliance);
+	assert.ok(!pairs.some((p) => p.a[1] === 4906 && p.b[1] === 8461));
+	assert.ok(pairs.some((p) => p.a.join() === 'turnin,8465' && p.b.join() === 'turnin,3908'));
+	const fixes = read('guide-fixes.json').fixes.filter((r) => r.faction === 'Alliance' && r.at.quest === 8461 && r.at.goal === 'accept');
+	assert.ok(fixes.some((r) => /Unfriendly/.test(r.tip)));
+	assert.ok(fixes.some((r) => /before entering Timbermaw Hold/.test(r.goalNote)));
+	const together = deliberate.together.filter(alliance);
+	for (const [a, b] of [['accept,8461', 'task,8461,0'], ['task,8461,0', 'task,8461,1'], ['task,8461,1', 'task,8461,2'],
+		['task,8461', 'turnin,8461'], ['turnin,8461', 'accept,8465'], ['accept,8465', 'turnin,8465']]) {
+		assert.ok(together.some((p) => p.a.join() === a && p.b.join() === b), a + ' followed by ' + b);
+	}
+	const crossings = read('crossings.json').crossings;
+	for (const id of ['felwood--winterspring', 'felwood--moonglade', 'moonglade--winterspring']) {
+		assert.deepEqual(crossings.find((x) => x.id === 'carbonite-' + id).rep, { faction: 576, standing: 3 });
+	}
+});
+
 test('forever/alliance/50-60/03-winterspring.guide: final review: Salfa where the tunnel comes out, no along lists', { skip }, () => {
 	const fel = goals('forever/alliance/50-60/02-felwood.guide');
 	assert.ok(!fel.some(({ goal }) => goal.quest === 8464), 'no Winterfall Activity taken at 52');
 	const list = goals('forever/alliance/50-60/03-winterspring.guide');
 	assert.ok(!list.some(({ step }) => step.along) && !fel.some(({ step }) => step.along), 'no along lists');
-	const salfa = at(list, 'turnin 8465', is('turnin', 8465));
-	assert.ok(salfa < at(list, 'turnin 3783', is('turnin', 3783)), 'Salfa handed in on the way out of Timbermaw Hold before Everlook');
+	const both = [...fel, ...list];
+	const salfa = at(both, 'turnin 8465', is('turnin', 8465));
+	if (salfa < fel.length) {
+		assert.ok(at(fel, 'turnin 8461', is('turnin', 8461)) < salfa && salfa < at(fel, 'turnin 3908', is('turnin', 3908)));
+		assert.ok(!list.some(({ goal }) => goal.quest === 8461), 'no second Deadwood visit');
+	}
+	assert.ok(salfa < at(both, 'turnin 3783', is('turnin', 3783)), 'Salfa handed in on the way out of Timbermaw Hold before Everlook');
 	const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const kills = new Set(wpl.filter(({ goal }) => goal.t === 'kill' && goal.quest === 5082).map((e) => e.s));
 	assert.equal(kills.size, 1, 'the western camp in one step');
@@ -2179,11 +2205,11 @@ test('Alliance 58-60: the Jaedenar key chain runs 5202-5203 on 03 and defers Rak
 test('Alliance 53-60: the ritual totems and Meilosh\'s Runecloth come from the route\'s furbolg kills and are handed in at Timbermaw Hold', { skip }, () => {
 	const fw = goals('forever/alliance/50-60/02-felwood.guide');
 	assert.ok(!fw.some(({ goal }) => goal.t === 'accept' && goal.quest === 6031), '02: Runecloth is not offered before Friendly');
-	// Felpaw Village (8461/8470) and Meilosh (6031) run on 03-winterspring; Frostfire (5082/8471) runs on 04-western-plaguelands.
 	const ws = goals('forever/alliance/50-60/03-winterspring.guide');
-	const deadwood = at(ws, 'accept 8470', is('accept', 8470));
-	assert.ok(!ws[deadwood].goal.optional, '03: Deadwood Ritual Totem taken after Felpaw Village');
-	assert.ok(deadwood < at(ws, 'turnin 8470', is('turnin', 8470)), '03: Deadwood Ritual Totem handed to Kernda');
+	const both = [...fw, ...ws];
+	const deadwood = at(both, 'accept 8470', is('accept', 8470));
+	assert.ok(!both[deadwood].goal.optional, 'Deadwood Ritual Totem taken after Felpaw Village');
+	assert.ok(deadwood < fw.length + at(ws, 'turnin 8470', is('turnin', 8470)), '03: Deadwood Ritual Totem handed to Kernda');
 	assert.ok(at(ws, 'accept 6031', is('accept', 6031)) < at(ws, 'turnin 6031', is('turnin', 6031)), '03: Meilosh Runecloth handed in at Timbermaw Hold');
 	const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const camp = at(wpl, 'kill for 5082', (x) => x.t === 'kill' && x.quest === 5082);
@@ -4237,8 +4263,8 @@ describe('alliance-50-60 route rework', () => {
 
 	test('02-felwood: defers 52-55 Felwood camps to 03/06 and wires Feralas hand-offs', { skip }, () => {
 		const fw = goals('forever/alliance/50-60/02-felwood.guide');
-		for (const q of [4906, 939, 8465]) assert.ok(!fw.some(({ goal }) => goal.quest === q), `02 defers ${q}`);
-		for (const q of [4421, 8461]) assert.ok(!fw.some(({ goal }) => goal.quest === q && goal.t !== 'accept'), `02 defers work/turnin of ${q}`);
+		for (const q of [4906, 939]) assert.ok(!fw.some(({ goal }) => goal.quest === q), `02 defers ${q}`);
+		assert.ok(!fw.some(({ goal }) => goal.quest === 4421 && goal.t !== 'accept'), '02 defers work/turnin of 4421');
 		for (const q of [3022, 2944, 2943, 2879, 3764]) assert.ok(fw.some(({ goal }) => goal.quest === q), `02 carries ${q}`);
 		assert.ok(at(fw, 'turnin 2944', is('turnin', 2944)) < at(fw, 'turnin 2879', is('turnin', 2879)), 'Super Snapper FX -> Stave of Equinex in Feralas');
 		assert.ok(at(fw, 'turnin 3781', is('turnin', 3781)) < at(fw, 'accept 978', is('accept', 978)), 'Moontouched Wildkin (minLevel 52) taken after Darnassus hand-ins');

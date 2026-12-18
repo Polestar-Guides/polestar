@@ -2895,7 +2895,7 @@ fn a_walk_into_another_zone_goes_over_its_zone_crossing() {
         ] }),
 		route_travel: true,
 		crossings: Some(Crossings {
-			ways: vec![Crossing { id: "felwood--winterspring".into(), c: 1, a: (1448, -800.0, -10.0, 30.0), b: (1452, -800.0, 10.0, 30.0), one_way: false }],
+			ways: vec![Crossing { id: "felwood--winterspring".into(), c: 1, a: (1448, -800.0, -10.0, 30.0), b: (1452, -800.0, 10.0, 30.0), one_way: false, rep: None }],
 			open: Vec::new(),
 		}),
 		..Case::default()
@@ -3096,8 +3096,8 @@ fn a_walk_over_zone_crossings_a_known_flight_beats_is_flown() {
 		route_travel: true,
 		crossings: Some(Crossings {
 			ways: vec![
-				Crossing { id: "stormwind--redridge".into(), c: 0, a: (1453, -900.0, -310.0, 30.0), b: (1433, -900.0, -290.0, 30.0), one_way: false },
-				Crossing { id: "redridge--wetlands".into(), c: 0, a: (1433, 900.0, 290.0, 30.0), b: (1437, 900.0, 310.0, 30.0), one_way: false },
+				Crossing { id: "stormwind--redridge".into(), c: 0, a: (1453, -900.0, -310.0, 30.0), b: (1433, -900.0, -290.0, 30.0), one_way: false, rep: None },
+				Crossing { id: "redridge--wetlands".into(), c: 0, a: (1433, 900.0, 290.0, 30.0), b: (1437, 900.0, 310.0, 30.0), one_way: false, rep: None },
 			],
 			open: Vec::new(),
 		}),
@@ -3988,8 +3988,8 @@ fn a_class_way_prices_its_walks_over_the_zone_crossings() {
 		route_travel: true,
 		crossings: Some(Crossings {
 			ways: vec![
-				Crossing { id: "thousand-needles--the-barrens".into(), c: 1, a: (1441, 0.0, 2990.0, 30.0), b: (1413, 0.0, 3010.0, 30.0), one_way: false },
-				Crossing { id: "thousand-needles--ashenvale".into(), c: 1, a: (1441, 0.0, -2990.0, 30.0), b: (1440, 0.0, -3010.0, 30.0), one_way: false },
+				Crossing { id: "thousand-needles--the-barrens".into(), c: 1, a: (1441, 0.0, 2990.0, 30.0), b: (1413, 0.0, 3010.0, 30.0), one_way: false, rep: None },
+				Crossing { id: "thousand-needles--ashenvale".into(), c: 1, a: (1441, 0.0, -2990.0, 30.0), b: (1440, 0.0, -3010.0, 30.0), one_way: false, rep: None },
 			],
 			open: Vec::new(),
 		}),
@@ -9673,8 +9673,8 @@ fn a_class_step_in_a_zone_the_walk_crosses_is_done_at_the_crossing() {
 		route_travel: true,
 		crossings: Some(Crossings {
 			ways: vec![
-				Crossing { id: "felwood--winterspring".into(), c: 1, a: (1448, -800.0, -10.0, 30.0), b: (1452, -800.0, 10.0, 30.0), one_way: false },
-				Crossing { id: "winterspring--moonglade".into(), c: 1, a: (1452, -800.0, 990.0, 30.0), b: (1450, -800.0, 1010.0, 30.0), one_way: false },
+				Crossing { id: "felwood--winterspring".into(), c: 1, a: (1448, -800.0, -10.0, 30.0), b: (1452, -800.0, 10.0, 30.0), one_way: false, rep: None },
+				Crossing { id: "winterspring--moonglade".into(), c: 1, a: (1452, -800.0, 990.0, 30.0), b: (1450, -800.0, 1010.0, 30.0), one_way: false, rep: None },
 			],
 			open: Vec::new(),
 		}),

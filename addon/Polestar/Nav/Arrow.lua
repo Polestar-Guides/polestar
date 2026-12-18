@@ -1400,7 +1400,8 @@ local function setMode(m)
 		distText:SetText(L["Finding a walking route"])
 	elseif m == "unmapped" then
 		distText:SetTextColor(RGB("textDim"))
-		distText:SetText("")
+		local rep = Nav.travel and Nav.travel.repBlocked
+		distText:SetText(rep and L["Reach %s with %s"]:format(ns.StandingName(rep.standing) or rep.standing, ns.Names and ns.Names.Faction(rep.faction) or rep.faction) or "")
 		lastYards = nil
 	elseif m == "nopos" then
 		-- Nothing to point at or measure; the label (target or route leg) stays.

@@ -1979,6 +1979,29 @@ mod tests {
 	}
 
 	#[test]
+	fn felpaw_tips_and_the_neutral_only_totem_follow_deadwood_to_felwood() {
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let rows = all["fixes"].as_array().unwrap().iter().filter(|r| r["faction"] == "Alliance" && matches!(r["at"]["quest"].as_u64(), Some(8461 | 8470)));
+		let fixes = json!({ "fixes": rows.cloned().collect::<Vec<_>>() });
+		let records = Records { guide_fixes: Some(&fixes), ..Records::default() };
+		let mut tree = BTreeMap::from([
+			("02".to_string(), "guide forever/alliance/50-60/02-felwood\nstep Nafien\n  tip Next guide.\n  turnin 8462\n  accept 8461 -- Next guide.\nstep Felpaw\n  tip Go inside.\n  kill 7156 quest 8461.1\n  kill 7157 quest 8461.2\n  kill 7158 quest 8461.3\nstep Nafien\n  turnin 8461\n  accept 8465\nstep Salfa\n  turnin 8465\n".into()),
+			("03".to_string(), "guide forever/alliance/50-60/03-winterspring\nstep Totem\n  when rep \"Timbermaw Hold\" Neutral\n  collect 20741\n  accept 8470 item 20741\nstep Kernda\n  when onquest 8470\n  turnin 8470\n".into()),
+		]);
+		let files: Vec<_> = tree.keys().cloned().collect();
+		let quests = HashSet::from([8461, 8465, 8470]);
+		apply(&mut tree, &files, &quests, Some("Alliance"), records, None);
+		let fw = &tree["02"];
+		assert!(!fw.contains("Next guide.") && !fw.contains("Go inside.") && fw.contains("Unfriendly"), "{fw}");
+		assert!(fw.contains("when rep \"Timbermaw Hold\" Neutral\n  collect 20741"), "{fw}");
+		assert!(fw.find("kill 7158").unwrap() < fw.find("accept 8470").unwrap() && fw.find("accept 8470").unwrap() < fw.find("turnin 8461").unwrap());
+		assert!(!tree["03"].contains("accept 8470") && tree["03"].contains("turnin 8470"));
+		let before = tree.clone();
+		apply(&mut tree, &files, &quests, Some("Alliance"), records, None);
+		assert_eq!(tree, before);
+	}
+
+	#[test]
 	fn fyuries_krazek_report_1550_is_kept_by_the_checkout_records() {
 		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
 		let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 1550).cloned().collect::<Vec<_>>() });

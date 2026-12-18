@@ -61,15 +61,33 @@ pub fn play_order(ev: &mut Evaluator, steps: &[Step]) -> (f64, Vec<bool>) {
 pub fn seed_order(ev: &mut Evaluator, events: &[Event], train_stops: bool) -> Order {
 	let run = ev.run;
 	let (tagged, _) = compile_events(run, events, ev.t.p.feasible);
-	let steps: Vec<Step> = tagged.iter().map(|t| t.step).collect();
-	let (_, did) = play_order(ev, &steps);
+	// Apply the records for reputation quests before dropping unreachable steps. Otherwise
+	// the old Felwood seed loses Donova and her follow-ups before the normal repair pass.
+	let mut raw = Order { steps: tagged.iter().map(|t| t.step).collect(), origin: tagged.iter().map(|t| events[t.ev as usize].src).collect() };
+	if !run.rep_gates.is_empty() {
+		let earns = |q: u32| crate::walks::Reputation::earns(run.q_id[q as usize]);
+		let rules: Vec<_> = deliberate_together(run).into_iter().filter(|t| earns(t.qa) || earns(t.qb)).collect();
+		if !rules.is_empty() {
+			// A turn-in repeats all the quest's tasks. Keep each named site once, as play_order would.
+			let mut seen = rustc_hash::FxHashSet::default();
+			let mut first = Order { steps: Vec::new(), origin: Vec::new() };
+			for (s, src) in raw.steps.into_iter().zip(raw.origin) {
+				if s.kind != K_TASK || !earns(s.q) || seen.insert((s.q, s.task)) {
+					first.steps.push(s);
+					first.origin.push(src);
+				}
+			}
+			raw = keep_together(run, &first, &rules).0;
+		}
+	}
+	let (_, did) = play_order(ev, &raw.steps);
 	let mut o = Order { steps: Vec::new(), origin: Vec::new() };
-	for (k, t) in tagged.iter().enumerate() {
+	for (k, &step) in raw.steps.iter().enumerate() {
 		// A training right after a training is the same visit to the trainer.
-		let dup = t.step.kind == K_TRAIN && o.steps.last().is_some_and(|l| l.kind == K_TRAIN);
+		let dup = step.kind == K_TRAIN && o.steps.last().is_some_and(|l| l.kind == K_TRAIN);
 		if did[k] && !dup {
-			o.steps.push(t.step);
-			o.origin.push(events[t.ev as usize].src);
+			o.steps.push(step);
+			o.origin.push(raw.origin[k]);
 		}
 	}
 	if !train_stops || run.towns.is_empty() {
@@ -1563,6 +1581,7 @@ pub fn deliberate_together(run: &Run) -> Vec<Together> {
 		.as_array()
 		.into_iter()
 		.flatten()
+		.filter(|t| pair_for(run, t))
 		.filter_map(|t| {
 			let qa = t["a"][1].as_u64().and_then(|q| run.q(q as u32))?;
 			let qb = t["b"][1].as_u64().and_then(|q| run.q(q as u32))?;

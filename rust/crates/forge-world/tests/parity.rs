@@ -228,6 +228,20 @@ fn world_file_round_trips() {
 	}
 }
 
+#[test]
+fn crossing_reputation_round_trips() {
+	let mut w = slice_world(Faction::Alliance).0;
+	w.crossings.ways.push(forge_world::world::Crossing {
+		id: "felwood--winterspring".into(),
+		c: 1,
+		a: (1448, 6953.2, -2264.3, 30.0),
+		b: (1452, 6897.5, -2301.8, 30.0),
+		one_way: false,
+		rep: Some(forge_world::world::CrossingRep { faction: 576, standing: 3 }),
+	});
+	assert_eq!(World::from_json(w.to_json().as_bytes()).unwrap().crossings, w.crossings);
+}
+
 /// A floors cache missing places the world needs is an error, not a different world.
 #[test]
 fn partial_floors_cache_fails() {

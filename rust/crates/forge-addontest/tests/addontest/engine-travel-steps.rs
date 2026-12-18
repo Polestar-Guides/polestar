@@ -189,6 +189,8 @@ fn a_flight_to_a_landing_never_learned_reads_the_road_and_walking_there_ends_it_
 		&hyjal(""),
 		r#"
 		known(26, 27, 49)
+		-- The road from Nighthaven to Everlook goes through Timbermaw Hold.
+		stub.world.setRep(576, "Timbermaw Hold", 3, -2995, -3000, 0)
 		stub.world.accept(92008, {}, "Premiere Parts")
 		E.SetGuide("test/hyjal"); stub.advance(1)
 		local r = { lead = look() }

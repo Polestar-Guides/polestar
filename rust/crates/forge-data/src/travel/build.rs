@@ -263,6 +263,9 @@ fn xpt_v(p: &XPt) -> V {
 
 fn crossing_v(e: &Crossing) -> V {
 	let mut pairs = vec![("id", e.id.as_str().into()), ("a", xpt_v(&e.a)), ("b", xpt_v(&e.b)), ("ab", opt(e.ab.as_deref())), ("ba", opt(e.ba.as_deref())), ("oneWay", e.one_way.into())];
+	if let Some((faction, standing)) = e.rep {
+		pairs.push(("rep", obj(vec![("faction", (faction as f64).into()), ("standing", (standing as f64).into())])));
+	}
 	if let Some((steps, sessions)) = &e.recorded {
 		pairs.push(("steps", (*steps).into()));
 		pairs.push(("sessions", strs(sessions)));

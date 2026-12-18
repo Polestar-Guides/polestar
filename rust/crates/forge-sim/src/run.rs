@@ -112,6 +112,7 @@ pub struct Run {
 	pub cls: Option<String>,
 	/// World point count (walk keys are world point ids).
 	pub nw: usize,
+	pub rep_gates: crate::walks::RepGates,
 	pub start_pt: u32,
 	// ---- quests (sorted by id) ----
 	pub q_id: Vec<u32>,
@@ -215,6 +216,7 @@ pub struct Run {
 	// ---- transport nodes ----
 	pub n_nodes: usize,
 	pub node_w: Vec<u32>,
+	pub node_map: Vec<u32>,
 	pub node_r: Vec<i64>,
 	pub node_c: Vec<i64>,
 	pub node_x: Vec<f64>,
@@ -407,6 +409,7 @@ pub fn compile_run(world: &World, rules: &Rules, race: &str, cls: Option<&str>, 
 		race: race.to_string(),
 		cls: cls.map(str::to_string),
 		nw,
+		rep_gates: crate::walks::RepGates::new(&world.crossings),
 		start_pt: 0,
 		q_id: ids.clone(),
 		q_index: q_index.clone(),
@@ -476,6 +479,7 @@ pub fn compile_run(world: &World, rules: &Rules, race: &str, cls: Option<&str>, 
 		inn_pt: Vec::new(),
 		n_nodes: world.nodes.len(),
 		node_w: Vec::new(),
+		node_map: Vec::new(),
 		node_r: Vec::new(),
 		node_c: Vec::new(),
 		node_x: Vec::new(),
@@ -816,6 +820,7 @@ pub fn compile_run(world: &World, rules: &Rules, race: &str, cls: Option<&str>, 
 		r.danger.insert(g.region, DangerGrid { gx0: g.gx0, gy0: g.gy0, nx: g.nx, ny: g.ny, cell: g.cell, z: g.z.clone() });
 	}
 	r.node_w = world.nodes.iter().map(|nd| nd.pt).collect();
+	r.node_map = node_pt.iter().map(|p| p.map).collect();
 	r.node_r = node_pt.iter().map(|p| p.region).collect();
 	r.node_c = node_pt.iter().map(|p| p.c).collect();
 	r.node_x = node_pt.iter().map(|p| p.wx).collect();

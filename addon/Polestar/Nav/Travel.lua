@@ -249,7 +249,7 @@ local function clearData()
 	pathCount = 0
 	zoneInfo, wildZone, covered = {}, {}, {}
 	crossEnds, crossIds, openPair, chains, areasIn = {}, {}, {}, {}, {}
-	Travel.places = {}
+	Travel.places, Travel.repGates, Travel.repGateList = {}, {}, {}
 	pathZone, zoneVersion = {}, zoneVersion + 1
 	Travel.zoneOfPoint, Travel.dockChain = {}, {}
 	Travel.exploredTaxi = {}
@@ -354,7 +354,7 @@ end
 --   complete = true    the continents this set touches walk between zones only through crossing data
 --   zones = { [uiMap] = { name, c, top, bottom, left, right } }   (Era frame: places points whose map is no zone)
 --   wild = { uiMap, ... }   zones of those continents without crossing data (walked as before)
---   crossings = { { id, a = { map, c, wx, wy, z, r }, b = { ... }, ab = caption a->b, ba = caption b->a, oneWay }, ... }
+--   crossings = { { id, a = { map, c, wx, wy, z, r }, b = { ... }, ab = caption a->b, ba = caption b->a, oneWay, rep = { faction, standing } }, ... }
 --     (z: the height of the floor a walk to that end ends on, when given: the Undercity's entrance hall, not the city below)
 --   open = { zoneA, zoneB, oneWay (0/1), ... }   shared borders walkable anywhere
 --   chains = { { id, name, open = "mouth"|"both", nodes = { { map, c, wx, wy, z, r, caption, back, alone }, ... } }, ... } }
@@ -391,6 +391,7 @@ function Nav.RegisterCrossings(d)
 			end
 			a.partner, b.partner, a.caption, b.caption = b, a, e.ab, e.ba
 			a.id, b.id, a.side, b.side = e.id, e.id, "a", "b"
+			a.rep, b.rep = e.rep, e.rep
 			b.noCross = e.oneWay and true or nil
 			crossEnds[#crossEnds + 1] = a
 			crossEnds[#crossEnds + 1] = b
@@ -465,12 +466,90 @@ function Nav.RegisterCrossings(d)
 			list[#list + 1] = e
 		end
 	end
+	Travel.BuildRepGates()
 	if d.complete then
 		for c in pairs(touched) do covered[c] = true end
 	end
 	pathZone, zoneVersion = {}, zoneVersion + 1
 	Travel.zoneOfPoint, Travel.dockChain = {}, {}
 	Travel.version = Travel.version + 1
+end
+
+-- A measured path, even one learned from another player, proves the ground joins, not
+-- that the guards let this character through. Group the zones on each side of a gate
+-- (e.g. Mount Hyjal is on Winterspring's side). Recorded copies of a gated border
+-- cannot open it. The graph can stay cached: each search checks its walks below.
+Travel.repGates, Travel.repGateList = {}, {}
+function Travel.BuildRepGates()
+	local gates, keys = {}, {}
+	Travel.repGates, Travel.repGateList = gates, {}
+	for _, e in ipairs(crossEnds) do
+		if e.rep then
+			local key = e.rep.faction .. ":" .. e.rep.standing
+			local g = gates[key]
+			if not g then
+				g = { rep = e.rep, borders = {}, side = {} }
+				gates[key] = g
+				keys[#keys + 1] = key
+			end
+			g.borders[e.map] = g.borders[e.map] or {}
+			g.borders[e.map][e.partner.map] = true
+		end
+	end
+	table.sort(keys)
+	for i, key in ipairs(keys) do Travel.repGateList[i] = gates[key] end
+	for _, g in ipairs(Travel.repGateList) do
+		local side = g.side
+		local function join(a, b)
+			if g.borders[a] and g.borders[a][b] then return end
+			local x, y = side[a], side[b]
+			if x and y and x ~= y then
+				for m, s in pairs(side) do if s == y then side[m] = x end end
+			end
+			side[a], side[b] = x or y or a, x or y or a
+		end
+		for m in pairs(g.borders) do side[m] = m end
+		for _, e in ipairs(crossEnds) do join(e.map, e.partner.map) end
+		for a, to in pairs(openPair) do for b in pairs(to) do join(a, b) end end
+		local gated = {}
+		for m in pairs(g.borders) do gated[side[m]] = true end
+		for m, s in pairs(side) do if not gated[s] then side[m] = nil end end
+	end
+end
+
+function Travel.GateOpen(g)
+	local read = ns.Compat and ns.Compat.GetFactionStanding
+	return ((read and read(g.rep.faction)) or 0) >= g.rep.standing
+end
+
+function Travel.RepGateMask()
+	local mask, bit = 0, 1
+	for _, g in ipairs(Travel.repGateList) do
+		if Travel.GateOpen(g) then mask = mask + bit end
+		bit = bit * 2
+	end
+	return mask
+end
+
+function Travel.ClosedGates(live)
+	local closed
+	for _, g in ipairs(Travel.repGateList) do
+		local open = Travel.GateOpen(g)
+		if live then g.open = open end
+		if not open then
+			closed = closed or {}
+			closed[#closed + 1] = g
+		end
+	end
+	return closed
+end
+
+function Travel.BlockedByRep(closed, a, b)
+	if a == b or not closed then return end
+	for _, g in ipairs(closed) do
+		local x, y = g.side[a], g.side[b]
+		if (x and y and x ~= y) or (g.borders[a] and g.borders[a][b]) then return g.rep end
+	end
 end
 
 -- Continents walked through crossing data, and what is loaded: crossing ends, open pairs, chains.
@@ -1213,6 +1292,10 @@ local function planBody(p, S)
 	-- The target's zone is where the walking maps put its point (zoneOf's `target`, #1694), or with its height the
 	-- place only portals reach that holds it (the mage trainers under the Wizard's Sanctum, #1970).
 	local targetZone = covered[tg.c] and (Travel.ZoneOf(tg.map, tg.c, tg.wx, tg.wy, true, tg.z) or false) or nil
+	local closed = Travel.ClosedGates(p.live)
+	if p.ghost then closed = nil end
+	if Travel.BlockedByRep(closed, p.map, startZone) then startZone = p.map end
+	if Travel.BlockedByRep(closed, tg.map, targetZone) then targetZone = tg.map end
 	-- Capital cities of the other faction cannot be used as walk-through transit
 	-- (#6156), except when the route starts or ends inside that city itself.
 	local banCity
@@ -1463,7 +1546,7 @@ local function planBody(p, S)
 			if cross then
 				for _, e in ipairs(crossEnds) do
 					local f = e.partner
-					if cross[e] == "through" and crossV[f] and vzone[crossV[f]] ~= nil
+					if cross[e] == "through" and not Travel.BlockedByRep(closed, e.map, f.map) and crossV[f] and vzone[crossV[f]] ~= nil
 						and yards(p.c, p.wx, p.wy, f.c, f.wx, f.wy) < yards(e.c, e.wx, e.wy, f.c, f.wx, f.wy) then
 						vzone[1] = vzone[crossV[f]]
 					end
@@ -1838,7 +1921,7 @@ local function planBody(p, S)
 	local nearReach = p.nearWalk or (nearProbe and nearProbe.reach)
 	if zoned and not nw[1] and not sealed(1) and not sealed(2) and vc[1] == vc[2] and not zonesWalk(vzone[1], vzone[2])
 		and zoneInfo[vzone[1]] and zoneInfo[vzone[2]] and (type(nearReach) == "number" or startMeasured) then
-		local blocked = false
+		local blocked = Travel.BlockedByRep(closed, vzone[1], vzone[2])
 		for _, ch in ipairs(chains) do
 			local a, b, low = false, false, nil
 			for _, nd in ipairs(ch.nodes) do
@@ -2008,7 +2091,7 @@ local function planBody(p, S)
 		if p.work then p.work() end
 		if banCity and v ~= 2 and banCity[vzone[v]] then return end
 		if not hooks and (du + cost >= dist[curF >= 4 and (v + 2 * n) or (v + n)] or (curF >= 4 and du + cost >= dist[v])) then return end
-		if vc[u] ~= vc[v] then return end
+		if vc[u] ~= vc[v] or (closed and vzone[u] ~= vzone[v] and Travel.BlockedByRep(closed, vzone[u], vzone[v])) then return end
 		if hooks then
 			local f, t = hookWalk.from, hookWalk.to
 			f.c, f.wx, f.wy, t.c, t.wx, t.wy = vc[u], vx[u], vy[u], vc[v], vx[v], vy[v]
@@ -2399,7 +2482,7 @@ local function planBody(p, S)
 		end
 	end
 	if not chain then
-		if not goal then return nil, "unreachable" end
+		if not goal then return nil, Travel.BlockedByRep(closed, vzone[1], vzone[2]) or "unreachable" end
 		chain, cvia, ctm = {}, {}, {}
 		local v = goal
 		while v do
@@ -3674,7 +3757,7 @@ end
 
 -- A plan from where the player stands to the target, or nil; and where from.
 local function plan(target, held)
-	Travel.held = nil
+	Travel.held, Travel.repBlocked = nil, nil
 	if Travel.interior and Travel.interior.target ~= target then
 		if Travel.interior.job then Nav.walk.CancelProbe(Travel.interior.job) end
 		Travel.interior = nil
@@ -3779,7 +3862,7 @@ local function plan(target, held)
 		walkLeft = live or Travel.WalkedLeft(target, pc, px, py),
 		walked = Travel.Walked(target),
 		walkLegs = Travel.WalkedLegs(target, pc, px, py),
-		liveTaxi = true,
+		live = true, liveTaxi = true,
 		liftFloor = Travel.ObservedFloor,
 		faction = playerFaction,
 		known = knownNodes(),
@@ -3808,12 +3891,17 @@ local function plan(target, held)
 		noFlights = field or nil,
 		departure = departureFn(),
 		walkOnly = ghost or questTimed == "escort",
+		ghost = ghost or nil,
 		walkCost = walkCost,
 		walkHooks = walkHooks,
 		walkDanger = walkDanger(pc, px, py, tc, twx, twy),
 		places = places,
 	}
-	local route = Nav.PlanRoute(plan)
+	local route, blocked = Nav.PlanRoute(plan)
+	if not route and type(blocked) == "table" then
+		Travel.repBlocked = blocked
+		return nil, pc, px, py
+	end
 	if nearWalk.refused(route, 1, pc, px, py) then route = nil end
 	if not direct then route = Travel.InteriorWalk(plan, target, route, W) end
 	-- A target no measured walk reaches from anywhere (heightless, its batch priced no place: Walk.Dry, #5160): a way
@@ -3967,7 +4055,7 @@ function Travel.Replan(now)
 	local held = was and (was.kind == "hearth" and ns.Get("nav.hearth") or was.bind) and legsFor == target
 	local pc, px, py
 	legs, pc, px, py = plan(target, held)
-	if soft and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
+	if soft and not Travel.repBlocked and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove, board.tracked, board.offTrackAt = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince, oldTracked, oldOffTrack
@@ -4091,10 +4179,10 @@ function Travel.EstimateKey(from, to, noHearth)
 	local fz = from and from.z or nil
 	if from == nil and Nav.walk and Nav.walk.Floor then fz = Nav.walk.Floor(fc, fwx, fwy) end
 	local offer = from == nil and Travel.taxiOffer
-	local key = not offer and format("%d:%.17g:%.17g:%s>%d:%.17g:%.17g:%s:%d:%d:%d:%g:%d:%d", fc, fwx, fwy, fz and format("%.17g", fz) or "?",
+	local key = not offer and format("%d:%.17g:%.17g:%s>%d:%.17g:%.17g:%s:%d:%d:%d:%g:%d:%d:%d", fc, fwx, fwy, fz and format("%.17g", fz) or "?",
 		tc, twx, twy, to.z and format("%.17g", to.z) or "?", from ~= nil and 0 or ghost and 5 or timed == "escort" and 4 or timed and 3 or noHearth and 2 or 1,
 		D and D.Level() or 0, playerFaction, Travel.GroundSpeed(ghost or timed == "escort"),
-		ns.Get("nav.hearth") and 1 or 0, ns.Get("nav.teleports") and 1 or 0)
+		ns.Get("nav.hearth") and 1 or 0, ns.Get("nav.teleports") and 1 or 0, Travel.RepGateMask())
 	return key, fc, fwx, fwy, tc, twx, twy, timed, ghost, fz, offer
 end
 
@@ -4163,6 +4251,7 @@ function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 		items = Travel.PortalItems(),
 		departure = departureFn(),
 		walkOnly = ghost or timed == "escort",
+		ghost = ghost or nil,
 		-- The same way the plan takes (its walks through zones far above dearer).
 		walkDanger = walkDanger(fc, fwx, fwy, tc, twx, twy),
 	})
@@ -4696,7 +4785,8 @@ local function total(legs)
 	return legs[1].seconds + legs[1].rest
 end
 function Nav.PlanRoute(p)
-	local legs, _, discounted, noWalk = planRoute(p)
+	local legs, why, discounted, noWalk = planRoute(p)
+	if not legs and type(why) == "table" then return nil, why end
 	if discounted and legs and legs[1] and not p.walkOnly and walksOnly(legs) then
 		local q = {}
 		for k, v in pairs(p) do q[k] = v end
@@ -6291,6 +6381,15 @@ function Travel:Refresh()
 	-- A Hearthstone coming off cooldown mid-ride is no reason to plan from the deck.
 	if not riding() and (hearthWait() == 0) ~= lastHearth then dirty = true end
 	local ghost = isGhost()
+	-- The tunnel can open at a hand-in or close after a reputation loss, with the same target.
+	for _, g in ipairs(Travel.repGateList) do
+		local open = Travel.GateOpen(g)
+		if g.open ~= nil and g.open ~= open then
+			estimates, estimateOrder = {}, {}
+			dirty = true
+		end
+		g.open = open
+	end
 	if ghost ~= lastGhost then
 		lastGhost = ghost
 		dirty = true

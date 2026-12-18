@@ -51,6 +51,46 @@ fn walk(mut g: Vec<WalkGoal>) -> Vec<WalkGoal> {
 	g
 }
 
+#[test]
+fn the_timbermaw_tunnel_needs_unfriendly_before_walking_to_the_other_side() {
+	use forge_sim::walks::RepGates;
+	use forge_world::world::{Crossing, CrossingRep, Crossings};
+	let rep = Some(CrossingRep { faction: 576, standing: 3 });
+	let gates = RepGates::new(&Crossings {
+		ways: vec![
+			Crossing { id: "felwood--winterspring".into(), c: 1, a: (1448, 6953.2, -2264.3, 30.0), b: (1452, 6897.5, -2301.8, 30.0), one_way: false, rep },
+			Crossing { id: "felwood--moonglade".into(), c: 1, a: (1448, 7091.2, -2118.8, 30.0), b: (1450, 7380.1, -2206.9, 30.0), one_way: false, rep },
+			Crossing { id: "moonglade--winterspring".into(), c: 1, a: (1450, 7380.1, -2206.9, 30.0), b: (1452, 6897.5, -2301.8, 30.0), one_way: false, rep },
+		],
+		open: vec![],
+	});
+	let a = Some(pt(1.0, 1.0, 1448, 1));
+	let b = Some(pt(2.0, 2.0, 1452, 1));
+	let m = Some(pt(3.0, 3.0, 1450, 1));
+	let mut g = vec![goal("turnin", Some(8460), a), goal("turnin", Some(8462), a), goal("accept", Some(8461), a), goal("goto", None, b)];
+	let bad = crossing_reputation(&g, &gates, false);
+	assert_eq!(bad.len(), 1);
+	assert_eq!(bad[0].level, Level::Blocker);
+	assert_eq!(bad[0].rule, "crossing-reputation");
+	g.insert(3, goal("turnin", Some(8461), a));
+	assert!(crossing_reputation(&g, &gates, false).is_empty());
+	g[3].optional = true;
+	assert_eq!(crossing_reputation(&g, &gates, false).len(), 1);
+	g[3] = goal("fly", None, None);
+	g[3].land = b;
+	assert!(crossing_reputation(&g, &gates, false).is_empty());
+	g.push(goal("goto", None, a));
+	assert_eq!(crossing_reputation(&g, &gates, false).len(), 1, "the walk back after a flight still needs standing");
+
+	// Druids teleport straight to Moonglade (map 1450), while non-Druids would have to walk the tunnel;
+	// walking on from Moonglade into Winterspring while Hostile still blocks a Druid.
+	let to_moonglade = vec![goal("goto", None, a), goal("goto", None, m)];
+	assert_eq!(crossing_reputation(&to_moonglade, &gates, false).len(), 1);
+	assert!(crossing_reputation(&to_moonglade, &gates, true).is_empty());
+	let moonglade_to_ws = vec![goal("goto", None, a), goal("goto", None, m), goal("goto", None, b)];
+	assert_eq!(crossing_reputation(&moonglade_to_ws, &gates, true).len(), 1);
+}
+
 fn with_item(mut g: WalkGoal, item: u32) -> WalkGoal {
 	g.item = Some(item);
 	g

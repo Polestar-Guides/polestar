@@ -21,7 +21,7 @@ const OFF_MAP: [f64; 2] = [-50.0, 150.0];
 
 const KEYS_TOP: &[&str] = &["schema", "frame", "source", "build", "crossings", "open", "chains", "areas"];
 /// (`source`: where a crossing the top-level source does not cover comes from.)
-const KEYS_CROSSING: &[&str] = &["id", "a", "b", "ab", "ba", "oneWay", "source"];
+const KEYS_CROSSING: &[&str] = &["id", "a", "b", "ab", "ba", "oneWay", "rep", "source"];
 /// (`z`: the end's height, for ends on a ramp or a ledge: the crossings baked-legs measured.)
 const KEYS_END: &[&str] = &["map", "x", "y", "z", "radius", "offMap"];
 const KEYS_OPEN: &[&str] = &["a", "b", "oneWay", "source"];
@@ -60,6 +60,8 @@ pub struct Crossing {
 	pub ab: Option<String>,
 	pub ba: Option<String>,
 	pub one_way: bool,
+	/// Minimum reputation (faction id and standing, 1 Hated to 8 Exalted).
+	pub rep: Option<(u32, u8)>,
 	/// Recorded crossings: steps and sessions.
 	pub recorded: Option<(f64, Vec<String>)>,
 }
@@ -296,7 +298,26 @@ pub fn validate_crossings(doc: &V, frames: &Frames) -> (Vec<String>, Set) {
 			errors.push(format!("{at}: the ends are {} yd apart (more than {})", num_str(js_round(d)), num_str(PAIR_YARDS)));
 			continue;
 		}
-		out.crossings.push(Crossing { id: e.get("id").to_js_string(), a, b, ab, ba, one_way: matches!(ow, V::Bool(true)), recorded: None });
+
+		let rep = e.get("rep");
+		let rep = if rep.is_undef() {
+			None
+		} else if !is_obj(&rep) {
+			errors.push(format!("{at}: rep must be an object"));
+			None
+		} else {
+			unknown_keys(&rep, &["faction", "standing"], &format!("{at}.rep"), &mut errors);
+			let faction = is_integer(&rep.get("faction")).filter(|n| (1.0..=u32::MAX as f64).contains(n));
+			let standing = is_integer(&rep.get("standing")).filter(|n| (1.0..=8.0).contains(n));
+			if faction.is_none() {
+				errors.push(format!("{at}.rep: faction must be a positive id"));
+			}
+			if standing.is_none() {
+				errors.push(format!("{at}.rep: standing must be 1-8"));
+			}
+			faction.zip(standing).map(|(f, s)| (f as u32, s as u8))
+		};
+		out.crossings.push(Crossing { id: e.get("id").to_js_string(), a, b, ab, ba, rep, one_way: matches!(ow, V::Bool(true)), recorded: None });
 	}
 
 	let mut pairs: IndexSet<String> = IndexSet::new();
@@ -545,7 +566,7 @@ pub fn recorded_crossings(steps: &[ZoneStep], frames: &Frames) -> Vec<Crossing> 
 			};
 			let mut sessions: Vec<String> = g.sessions.iter().cloned().collect();
 			sessions.sort_by(|a, b| cmp_utf16(a, b));
-			Crossing { id: format!("{base}-{k}"), a: end(g.lo, g.a.0, g.a.1), b: end(g.hi, g.b.0, g.b.1), ab: None, ba: None, one_way: false, recorded: Some((g.n, sessions)) }
+			Crossing { id: format!("{base}-{k}"), a: end(g.lo, g.a.0, g.a.1), b: end(g.hi, g.b.0, g.b.1), ab: None, ba: None, one_way: false, rep: None, recorded: Some((g.n, sessions)) }
 		})
 		.collect()
 }
@@ -651,6 +672,9 @@ pub fn crossings_lua(set: &Set, frames: &Frames, complete: bool, live: &Live) ->
 		}
 		if e.one_way {
 			parts.push("oneWay = true".into());
+		}
+		if let Some((faction, standing)) = e.rep {
+			parts.push(format!("rep = {{ faction = {faction}, standing = {standing} }}"));
 		}
 		l.push(format!("\t\t{{ {} }},", parts.join(", ")));
 	}
@@ -777,6 +801,29 @@ mod tests {
 		let era = parse_json(r#"{ "1438": { "c": 1, "left": 3814.583, "right": -1277.083, "top": 11831.25, "bottom": 8437.5 } }"#).unwrap();
 		let zones = parse_json(r#"{ "1438": { "id": 1438, "name": "Teldrassil", "type": 3 } }"#).unwrap();
 		Frames::new(&era, &zones)
+	}
+
+	#[test]
+	fn crossing_standing_is_validated_and_sent_to_the_addon() {
+		let era = parse_json(
+			r#"{
+			"1448":{"c":1,"top":7133.333,"bottom":3300,"left":1641.667,"right":-4108.333},
+			"1452":{"c":1,"top":8533.333,"bottom":3800,"left":-316.667,"right":-7416.667}
+		}"#,
+		)
+		.unwrap();
+		let zones = parse_json(r#"{"1448":{"id":1448,"name":"Felwood","type":3},"1452":{"id":1452,"name":"Winterspring","type":3}}"#).unwrap();
+		let frames = Frames::new(&era, &zones);
+		let doc = r#"{"schema":1,"frame":"e","crossings":[{"id":"tunnel","a":{"map":1448,"x":67.93,"y":4.7,"radius":30},
+			"b":{"map":1452,"x":27.96,"y":34.56,"radius":30},"rep":{"faction":576,"standing":3}}]}"#;
+		let (errors, set) = validate_crossings(&parse_json(doc).unwrap(), &frames);
+		assert!(errors.is_empty(), "{errors:?}");
+		assert_eq!(set.crossings[0].rep, Some((576, 3)));
+		assert!(crossings_lua(&set, &frames, true, &Live::new()).join("\n").contains("rep = { faction = 576, standing = 3 }"));
+		for bad in [r#"{"faction":0,"standing":3}"#, r#"{"faction":576,"standing":9}"#, "null"] {
+			let bad = parse_json(&doc.replace(r#"{"faction":576,"standing":3}"#, bad)).unwrap();
+			assert!(!validate_crossings(&bad, &frames).0.is_empty());
+		}
 	}
 
 	// #1761: Rut'theran Village, at the foot of Teldrassil on the same map as the tree's top, which no walk joins

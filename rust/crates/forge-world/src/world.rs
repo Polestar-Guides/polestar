@@ -259,6 +259,25 @@ pub struct Graveyard {
 	pub maps: Vec<u32>,
 }
 
+/// Minimum faction standing for a crossing. Missing reputation data cannot prove safe passage.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct CrossingRep {
+	pub faction: u32,
+	pub standing: u8,
+}
+
+impl CrossingRep {
+	pub(crate) fn read(v: Option<&Value>) -> Result<Option<Self>, String> {
+		let Some(v) = v else { return Ok(None) };
+		let rep: Self = serde_json::from_value(v.clone()).map_err(|e| format!("crossing.rep: {e}"))?;
+		if rep.faction == 0 || !(1..=8).contains(&rep.standing) {
+			return Err("crossing.rep: expected positive faction id and standing 1-8".into());
+		}
+		Ok(Some(rep))
+	}
+}
+
 /// A known way on foot between two zones (World::crossings): the zone crossings of travel.json
 /// (data/crossings.json: Carbonite's zone connections), each end a zone map (UiMap id), its world
 /// place and radius in yards.
@@ -271,6 +290,7 @@ pub struct Crossing {
 	pub a: (u32, f64, f64, f64),
 	pub b: (u32, f64, f64, f64),
 	pub one_way: bool,
+	pub rep: Option<CrossingRep>,
 }
 
 /// The zone crossings a walk between zones must pass (forge-sim WalkTable::with_crossings): the
@@ -729,7 +749,13 @@ impl World {
 				&mut w,
 				"crossings",
 				json!({
-					"ways": self.crossings.ways.iter().map(|x| json!({ "id": x.id, "c": x.c, "a": end(&x.a), "b": end(&x.b), "oneWay": x.one_way })).collect::<Vec<_>>(),
+					"ways": self.crossings.ways.iter().map(|x| {
+						let mut way = json!({ "id": x.id, "c": x.c, "a": end(&x.a), "b": end(&x.b), "oneWay": x.one_way });
+						if let Some(rep) = x.rep {
+							way["rep"] = json!(rep);
+						}
+						way
+					}).collect::<Vec<_>>(),
 					"open": self.crossings.open.iter().map(|o| json!([o.0, o.1])).collect::<Vec<_>>(),
 				}),
 			);
