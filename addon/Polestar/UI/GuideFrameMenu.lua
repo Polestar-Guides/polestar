@@ -102,6 +102,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			windowBar(clear),
 			{ separator = true },
 		}
+		if E and E.GetSpecializationStep and E.GetSpecializationStep() and not inHeader("Specialization") then
+			items[#items + 1] = { text = L["Choose Blacksmithing specialization"], icon = "icon-skill", onClick = GF.OpenSpecialization }
+		end
 		if not inHeader("ChooseGuide") then
 			items[#items + 1] = { text = L["Choose guide"], icon = "search", onClick = function() UI.ShowPicker() end }
 		end

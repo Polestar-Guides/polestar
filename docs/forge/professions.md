@@ -94,6 +94,12 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   "Disenchant greens you have"`, a note: from quests and mobs), **Buy cheap greens at the Auction House (level
   5-15)** (a `task`), or the band's `skip` ("Skip: the bracer enchants next get you to 20", a `task`).
 - **Craft N <recipe> until <skill>**; **Craft N <part>** for parts, and for a tool the profession makes.
+- **Cheaper specialization crafts** (`cheaperCrafts` on a specialization choice): compare the expected material
+  cost of its recipes with the shared recipe for each point in a leveling band, using the recipe colors and
+  the profession planner's material estimates for both factions. A cheaper recipe the character already knows
+  takes that band's place before the guide asks for materials. The shared recipe stays available when none of
+  the cheaper recipes is known. Bands that teach a quest recipe or make parts for later keep their shared craft.
+  The estimates do not use realm auction prices or count proceeds from selling the gear.
 - **Buy <plans> at the Auction House** (`auction … either` beside a "none listed" task; plans two ways share
   are bought once), **Hand in <quest>**. A fork way holds while all its plans are known (or, learned later,
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots
@@ -101,10 +107,11 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
 - **Choose your specialisation** (`specs`, Blacksmithing, Engineering and Leatherworking): one step where the
   route's skill first reaches the choice's `at`, between the route's groups and never inside a fork way: a
   `spec` goal per option and side (its `gives` as the row's line, its first giver as `npc`), a `task` for not
-  choosing yet (`skip`), and the choice's `note` once (how lasting the pick is); it carries `when !knows` of
-  every option, so a character with a specialisation never sees it. A choice with `requires` (the weapon
+  choosing yet (`skip`), and the choice's `note` and `examples` under its rows. The choice carries `when !knows`
+  for each option. Use `shortcutLevel` on the main choice to offer it from the guide header and gate it on that
+  character level and the choice's `at` skill. A choice with `requires` (the weapon
   masters) comes only for that specialisation. Each option's `steps` come where the skill reaches their `at`
-  (the choice's by default), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
+  (the option's `at` when set, otherwise the choice's), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
   **Get N <item>** (`get`, its `ways` or the route's
   `materials`), **Learn**/**Use <plans>**/**Buy <plans>** and **Craft N <item>** (`make`, `learn` trainer, item
   or quest; `!has` the items, so a player who kept them passes), **Use <item>** for a quest's item (`use`),

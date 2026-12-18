@@ -888,6 +888,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local mini = GF.Minimal()
 		local navH = mini and 0 or NAV_H
 		nav:SetShown(not mini)
+		local e = GF.Engine()
+		local specialization = not mini and e and e.GetSpecializationStep and e.GetSpecializationStep() ~= nil or false
+		if nav.Specialization:IsShown() ~= specialization then
+			nav.Specialization:SetShown(specialization)
+			GF.AnchorHeader()
+		end
 		if mini then nav:SetHeight(0.01) elseif nav:GetHeight() < 1 then nav:SetHeight(NAV_H) end
 		local room = miniRoom(mini)
 		local showStrip = stripShown()

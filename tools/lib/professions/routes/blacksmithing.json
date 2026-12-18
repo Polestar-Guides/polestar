@@ -65,7 +65,8 @@
 				{ "from": 175, "to": 180, "recipe": 9920, "count": 8, "mats": { "7912": 32 }, "keep": "them for 210" },
 				{ "from": 180, "to": 185, "recipe": 9918, "count": 28, "mats": { "7912": 28 }, "note": "Green from 180: short of 185? A few more do it." },
 				{ "from": 185, "to": 195, "recipe": 7223, "count": 15, "mats": { "3859": 75, "3486": 30 }, "note": "The Alliance Armorsmithing quest asks for 6 of these." },
-				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 } }
+				{ "from": 195, "to": 200, "recipe": 9931, "count": 5, "mats": { "3860": 60 } },
+				{ "from": 200, "to": 210, "recipe": 9931, "count": 12, "mats": { "3860": 144 } }
 			]
 		},
 		{
@@ -152,13 +153,21 @@
 		{
 			"title": "Choose your specialisation",
 			"at": 200,
+			"shortcutLevel": 40,
+			"cheaperCrafts": true,
 			"skip": "Not now",
-			"note": "Final once you finish its quest. Unlearning Blacksmithing resets it.",
+			"note": "Either path is optional for 300. The quest locks your choice.",
+			"examples": [
+				"Armorsmith crafts Truesilver Breastplate and Lionheart Helm.",
+				"Weaponsmith crafts Phantom Blade and Truesilver Champion.",
+				"Buy the finished quest gear or craft it for skill-ups."
+			],
 			"options": [
 				{
-					"spell": 9788, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 5164, "Horde": 11177},
+					"spell": 9788, "at": 210, "gives": "For plate gear and tanking", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5283, "only": "Alliance"},
+						{"accept": 5283, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"turnin": 5283, "at": 200, "only": "Alliance", "when": ["complete 5283"]},
 						{"accept": 2758, "only": "Alliance"},
 						{"get": 3857, "count": 30, "ways": ["vendor"], "when": ["skill Mining 165"], "only": "Alliance", "unless": [6040, 6]},
 						{"get": 3859, "count": 30, "only": "Alliance", "unless": [6040, 6]},
@@ -168,15 +177,16 @@
 						{"turnin": 2758, "only": "Alliance"},
 						{"accept": 2759, "only": "Alliance"},
 						{"turnin": 2759, "only": "Alliance"},
-						{"accept": 5301, "only": "Horde"},
-						{"accept": 2756, "only": "Horde"},
-						{"get": 3857, "count": 120, "ways": ["vendor"], "when": ["skill Mining 165"], "only": "Horde"},
-						{"get": 3859, "count": 120, "only": "Horde"},
-						{"get": 2838, "count": 36, "only": "Horde"},
-						{"get": 7912, "count": 16, "only": "Horde"},
-						{"make": 3337, "count": 12, "only": "Horde"},
-						{"make": 9920, "count": 4, "only": "Horde"},
-						{"make": 9916, "count": 4, "only": "Horde"},
+						{"accept": 5301, "at": 200, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"turnin": 5301, "at": 200, "only": "Horde", "when": ["complete 5301"]},
+						{"accept": 2756, "at": 200, "only": "Horde"},
+						{"get": 3857, "count": 120, "ways": ["vendor"], "when": ["skill Mining 165"], "at": 200, "only": "Horde"},
+						{"get": 3859, "count": 120, "at": 200, "only": "Horde"},
+						{"get": 2838, "count": 36, "at": 200, "only": "Horde"},
+						{"get": 7912, "count": 16, "at": 200, "only": "Horde"},
+						{"make": 3337, "count": 12, "at": 200, "only": "Horde"},
+						{"make": 9920, "count": 4, "at": 200, "only": "Horde"},
+						{"make": 9916, "count": 4, "at": 200, "only": "Horde"},
 						{"make": 9935, "count": 4, "only": "Horde"},
 						{"turnin": 2756, "only": "Horde"},
 						{"accept": 2757, "only": "Horde"},
@@ -230,10 +240,12 @@
 					]
 				},
 				{
-					"spell": 9787, "gives": "Weapon recipes, then a master", "npc": {"Alliance": 11146, "Horde": 11178},
+					"spell": 9787, "gives": "For melee weapons and mastery", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5284, "only": "Alliance"},
-						{"accept": 5302, "only": "Horde"},
+						{"accept": 5284, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"turnin": 5284, "at": 200, "only": "Alliance", "when": ["complete 5284"]},
+						{"accept": 5302, "at": 200, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"turnin": 5302, "at": 200, "only": "Horde", "when": ["complete 5302"]},
 						{"get": 3857, "count": 32, "ways": ["vendor"], "when": ["skill Mining 165"]},
 						{"get": 3859, "count": 32},
 						{"get": 2838, "count": 48},
@@ -252,10 +264,10 @@
 						{"make": 9920, "count": 4},
 						{"make": 3496, "count": 4, "learn": "item"},
 						{"make": 3498, "count": 4, "learn": "item"},
-						{"make": 9993, "count": 2},
-						{"make": 10001, "count": 2},
-						{"turnin": 5284, "only": "Alliance"},
-						{"turnin": 5302, "only": "Horde"}
+						{"make": 9993, "at": 210, "count": 2},
+						{"make": 10001, "at": 210, "count": 2},
+						{"turnin": 5284, "at": 210, "only": "Alliance"},
+						{"turnin": 5302, "at": 210, "only": "Horde"}
 					]
 				}
 			]

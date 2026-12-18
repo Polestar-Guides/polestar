@@ -53,6 +53,14 @@ test('Gnomish Garbage counts five discards, not five Wastewander Rogue kills (#3
 	assert.deepEqual([step.action, step.item, step.count], ['use-item', 278194, goal.count]);
 });
 
+test('The State of the Mines counts Kobold Diggers first and Riverpaw Miners second', () => {
+	const objectives = corrections.quests[92745].set.objectives || [];
+	assert.deepEqual(objectives.map(({ type, id, count }) => [type, id, count]), [
+		['kill', 1236, 4],
+		['kill', 1426, 6],
+	]);
+});
+
 test('Imp Delivery sends the jar to the alchemy lab in Scholomance (#6110)', () => {
 	const { steps: [step], params: [summon] } = require('../data/mechanics-public.json').quests[7629];
 	assert.deepEqual(summon, { kind: 'summon-by-item', item: 18688, npc: 14500 });

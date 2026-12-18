@@ -1069,7 +1069,7 @@ end
 -- or per `way` goal, the guide's choice of ways ("Ways": { goalIndex, kind = "way", item: its icon, name: its label,
 -- note, state: "picked" | "other" | nil }),
 -- the step's `either` task, the way of not choosing yet ({ goalIndex, text, on: the player ticked it }), and the
--- step's `note` goal, said once under the options (how lasting the pick is). nil for any other step. A name that
+-- step's `note` goals under the options. nil for any other step. A name that
 -- ends in its profession's ("Dragonscale Leatherworking" under the Leatherworking line) is said without it
 -- ("Dragonscale"): the skill line names the profession once.
 M.choice = function(view, kind)
@@ -1085,7 +1085,7 @@ M.choice = function(view, kind)
 		local s = (name:gsub("%s+" .. prof:gsub("%p", "%%%0") .. "$", ""))
 		return s ~= "" and s or name
 	end
-	local options, covers, skip, note = {}, {}, nil, nil
+	local options, covers, notes, skip = {}, {}, {}, nil
 	for gi, goal in ipairs(step.goals or {}) do
 		local gv = view.goals and view.goals[gi]
 		if gv and gv.status ~= "na" then
@@ -1101,13 +1101,14 @@ M.choice = function(view, kind)
 				skip = { goalIndex = gi, text = goal.text, on = gv.ticked and true or false }
 				covers[#covers + 1] = gi
 			elseif goal.t == "note" then
-				note = note or goal.text
+				notes[#notes + 1] = goal.text
 				covers[#covers + 1] = gi
 			end
 		end
 	end
 	if #options == 0 then return nil end
-	return { title = view.title, step = view.index, options = options, skip = skip, note = note, covers = covers }
+	return { title = view.title, step = view.index, options = options, skip = skip, notes = notes, covers = covers,
+		shortcut = step.label == "specialisation-choice" }
 end
 
 -- A gathering step that levels the skill (Mining 1-50 in an area): its `skill` goal's row (the goal view, its

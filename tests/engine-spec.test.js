@@ -67,3 +67,100 @@ test('"Not now" passes the choice with no pick: no specialisation\'s steps apply
 	assert.equal(snap.steps[1].applies, false);
 	assert.equal(snap.steps[2].applies, false);
 });
+
+const READY_HAND_IN = [
+	...GUIDE.slice(0, 6),
+	'step Accept the specialization quest',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  accept 7',
+	'step Hand in the specialization quest',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  when complete 7',
+	'  turnin 7',
+	'step Prepare the quest items',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  task "Prepare items"',
+	'step Hand in after preparing the items',
+	'  when spec 9788',
+	'  when !knows 9788',
+	'  turnin 7',
+	...GUIDE.slice(-2),
+];
+
+test('a ready specialization quest goes straight to hand-in and a partial set goes to preparation', () => {
+	const [ready, learned] = playGuide(READY_HAND_IN, `E.ToggleGoal(1, 1)
+		w.accept(7, { 10 })
+		w.finish(7)
+		snap()
+		w.turnIn(7)
+		w.learnSpell(9788)
+		snap()`);
+	const [partial] = playGuide(READY_HAND_IN, `E.ToggleGoal(1, 1)
+		w.accept(7, { 10 })
+		w.progress(7, 1, 9)
+		snap()`);
+	assert.equal(ready.live, 3);
+	assert.equal(learned.live, 6);
+	assert.equal(partial.live, 4);
+});
+
+
+test('a smith with no specialization past its section opens at their skill\'s range; a picked one\'s quest work still waits', () => {
+	const [opened, selected] = playGuide(['section Blacksmithing 195-210', ...GUIDE,
+		'section Blacksmithing 210-225', 'step The next range', '  task "Next range"'], `snap()
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(opened.live, 5, 'not held at the choice: the range the skill is in');
+	assert.equal(opened.steps[0].status, 'done');
+	assert.equal(selected.live, 2, 'Armorsmith picked later: its quest work is next');
+});
+
+test('a specialization picked once the route passed its steps brings the guide back to them; a step skipped by hand stays skipped', () => {
+	const SECTIONED = ['section Blacksmithing 195-210', ...GUIDE, 'section Blacksmithing 210-225', 'step The next range', '  task "Next range"'];
+	const [passed, picked, worked] = playGuide(SECTIONED, `stub.fire("QUEST_LOG_UPDATE")
+		snap()
+		E.ToggleGoal(1, 1)
+		snap()
+		E.ToggleGoal(2, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(passed.live, 5);
+	assert.equal(passed.steps[1].status, 'skipped', 'passed by the route with no specialization');
+	assert.equal(picked.live, 2, 'Armorsmith picked late: back to its quest work');
+	assert.notEqual(picked.steps[1].status, 'skipped');
+	assert.equal(worked.live, 5, 'the weaponsmith\'s step stays passed');
+	const [kept] = playGuide(SECTIONED, `stub.fire("QUEST_LOG_UPDATE")
+		E.ToggleGoal(1, 1)
+		stub.advance(0.5)
+		E.Skip()
+		E.ToggleGoal(1, 1)
+		stub.advance(0.5)
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 210, 225)');
+	assert.equal(kept.live, 5, 'skipped by hand, the step is not brought back by picking again');
+	assert.equal(kept.steps[1].status, 'skipped');
+});
+
+test('a learned specialization does not hold the route at a later choice its section passed; a picked one\'s quest work still waits', () => {
+	const MASTERY = ['section Blacksmithing 245-270',
+		'step Choose your weapon mastery',
+		'  when !knows 17041',
+		'  when !knows 17040',
+		'  when spec 9787',
+		'  spec 17041 npc 197 either',
+		'  spec 17040 npc 197 either',
+		'  task "Not now" either',
+		'step The axe quest',
+		'  when spec 17041',
+		'  when !knows 17041',
+		'  when spec 9787',
+		'  task "Axe work"',
+		'section Blacksmithing 270-290', 'step The next range', '  task "Next range"'];
+	const [opened, picked] = playGuide(MASTERY, `snap()
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 280, 300); w.learnSpell(9787)');
+	assert.equal(opened.live, 3, 'a Weaponsmith past 270 with no mastery opens at the range the skill is in');
+	assert.equal(picked.live, 2, 'Axesmith picked later: its quest work is next');
+});

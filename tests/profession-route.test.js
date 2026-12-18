@@ -706,7 +706,7 @@ test('specialisations: one choice step where the route first reaches it, a row p
 				for (const side of SIDES) assert.ok(choice.lines.includes(`spec ${o.spell} npc ${o.npc[side]} only ${side} either -- ${o.gives}`), `${name}: ${o.spell}'s ${side} row`);
 			}
 			assert.ok(choice.lines.includes(`task "${b.skip}" either`), `${name}: the way of not choosing yet`);
-			assert.equal(choice.lines.filter((l) => /^note /.test(l)).length, 1, `${name}: the note once`);
+			assert.deepEqual(choice.lines.filter((l) => l.startsWith('note ')), [b.note, ...(b.examples || [])].filter(Boolean).map((text) => `note ${JSON.stringify(text)}`), `${name}: the note and examples once`);
 			if (b.requires) assert.ok(choice.when.includes(`spec ${b.requires}`), `${name}: "${b.title}" only for ${b.requires}`);
 			// Where the route first reaches the choice's skill: the last craft before it gets there, none before that.
 			const ups = steps.slice(0, i).flatMap((s) => s.lines.map((l) => /^craft \d+ until (\d+)/.exec(l)).filter(Boolean).map((m) => Number(m[1])));
@@ -742,6 +742,36 @@ test('specialisations: each option\'s quests are complete on both sides, behind 
 					assert.ok(own.some((s) => /^Accept /.test(s.title)) && own.some((s) => /^Hand in /.test(s.title)), `${name} ${side}: ${o.spell} has its quest steps`);
 				}
 			}
+		}
+	}
+});
+
+test('Blacksmithing offers a shortcut at level 40 and skill 200 with early quest crafts and ready hand-ins', () => {
+	const cases = [
+		['Alliance', 9788, 5283], ['Horde', 9788, 5301],
+		['Alliance', 9787, 5284], ['Horde', 9787, 5302],
+	];
+	for (const name of ['blacksmithing', 'mining-blacksmithing']) {
+		const steps = specSteps(read(name));
+		const choice = steps.findIndex((s) => s.title === 'Choose your specialisation');
+		const finishPants = steps.findIndex((s) => s.lines.includes('craft 9931 until 210'));
+		assert.ok(steps[choice - 1].lines.includes('craft 9931 until 200'));
+		assert.ok(steps[choice].when.includes('level>=40'));
+		assert.ok(steps[choice].when.includes('skill Blacksmithing 200'));
+		assert.ok(steps[choice].lines.includes('label specialisation-choice'));
+		assert.ok(steps[choice].lines.some((line) => line.includes('Truesilver Breastplate')));
+		assert.ok(steps[choice].lines.some((line) => line.includes('Phantom Blade')));
+		for (const spell of [9916, 3496, 3498]) {
+			assert.ok(steps.slice(choice + 1, finishPants).some((s) => s.lines.includes(`craft ${spell} x4`)));
+		}
+		for (const [side, spell, quest] of cases) {
+			const own = steps.filter((s) => (!s.only || s.only === side) && s.when.includes(`spec ${spell}`));
+			const accept = own.findIndex((s) => s.lines.includes(`accept ${quest}`));
+			assert.ok(accept >= 0, `${name}: ${side} accepts ${quest}`);
+			assert.ok(own[accept + 1].lines.includes(`turnin ${quest}`));
+			assert.ok(own[accept + 1].when.includes(`complete ${quest}`));
+			assert.ok(own.slice(accept + 2).some((s) => s.lines.some((l) => l.startsWith('craft '))));
+			assert.ok(own.slice(accept + 2).some((s) => s.lines.includes(`turnin ${quest}`) && !s.when.includes(`complete ${quest}`)));
 		}
 	}
 });
@@ -849,6 +879,46 @@ test('a repeat of a quest\'s recipe or a trainer\'s recipe buys nothing (#5299)'
 		['Learn Potion One', ['when !knows 1001', 'tip Taught at 1, earlier in the guide.', 'learn 1001 npc 10,11']],
 		['Craft 10 Potion Ones until 50', ['craft 1001 until 50']],
 	]);
+});
+
+test('Blacksmithing emits mutually exclusive cheaper recipes for both specializations', () => {
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const spawn = { 1455: { f: 'e', pts: [[50, 50]] } };
+	const vendors = { Alliance: [10], Horde: [11] };
+	const material = (name, buy) => ({ name, buy, vendors });
+	const recipe = (spell, name, item, requires, extra = {}) => ({ spell, name, item: spell + 10000, requires,
+		focus: 'Anvil', learnedAt: 200, yellow: 215, grey: 225, source: 'trainer', reagents: [{ item, count: 1 }], ...extra });
+	const professions = {
+		164: { id: 164, name: 'Blacksmithing', trainers: vendors, ranks: [{ name: 'Artisan', trainers: vendors }],
+			materials: { 4001: material('Shared Bar', 100), 4002: material('Armorsmith Bar', 40), 4003: material('Weaponsmith Bar', 50),
+				4004: material('Dear Bar', 120), 4005: { name: 'Unpriced Bar' } },
+			recipes: [recipe(1001, 'Shared Craft', 4001), recipe(1002, 'Armorsmith Craft', 4002, 9788),
+				recipe(1003, 'Weaponsmith Craft', 4003, 9787), recipe(1004, 'Expensive Craft', 4004, 9788),
+				recipe(1005, 'Unpriced Craft', 4005, 9787), recipe(1006, 'Grey Craft', 4002, 9788, { yellow: 206, grey: 207 }),
+				recipe(1007, 'Later Craft', 4002, 9788, { learnedAt: 207 }), recipe(1008, 'Equal Craft', 4001, 9787)],
+		},
+	};
+	const data = { professions, npcs: { 10: { name: 'Trainer A', faction: 'A', spawns: spawn }, 11: { name: 'Trainer H', faction: 'H', spawns: spawn } },
+		items: Object.fromEntries(Object.entries(professions[164].materials).map(([id, m]) => [id, { name: m.name, vendors: [10, 11] }])),
+		objects: { 1744: { name: 'Anvil', spawns: spawn } }, mapFrames: { era: { 1455: { c: 0, top: 100, bottom: 0, left: 100, right: 0 } } } };
+	const route = { materials: { 4001: ['vendor'], 4002: ['vendor'], 4003: ['vendor'], 4004: ['vendor'], 4005: ['auction'] },
+		specs: [{ at: 200, title: 'Choose a specialization', skip: 'Not now', cheaperCrafts: true, options: [
+			{ spell: 9788, gives: 'Armor', npc: { Alliance: 10, Horde: 11 }, steps: [] },
+			{ spell: 9787, gives: 'Weapons', npc: { Alliance: 10, Horde: 11 }, steps: [] },
+		] }],
+		sections: [{ rank: 'Artisan', from: 200, to: 210, level: 35, teachers: vendors, route: [
+			{ from: 200, to: 205, count: 5, recipe: 1001, mats: { 4001: 5 } },
+			{ from: 205, to: 210, count: 5, recipe: 1001, mats: { 4001: 5 } },
+		] }],
+	};
+	const steps = specSteps(routeGuide('Blacksmithing', data, { route }).text);
+	const craft = (spell) => steps.find((s) => s.lines.includes(`craft ${spell} until 210`));
+	assert.deepEqual(craft(1002)?.when, ['knows 1002']);
+	assert.deepEqual(craft(1003)?.when, ['!knows 1002', 'knows 1003']);
+	assert.deepEqual(craft(1001)?.when, ['!knows 1002', '!knows 1003']);
+	assert.deepEqual(steps.find((s) => s.lines.includes('buy 4001 x5 nearest') && s.when.includes('!knows 1002'))?.when,
+		['!knows 1002', '!knows 1003', '!has 4001 x5']);
+	for (const spell of [1004, 1005, 1006, 1007, 1008]) assert.equal(craft(spell), undefined);
 });
 
 test('Alchemy Artisan catch-up learn steps use Artisan trainers (#5858)', { skip }, () => {

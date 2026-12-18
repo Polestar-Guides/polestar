@@ -1574,6 +1574,15 @@ function Own.wayGated(step)
 	return false
 end
 
+-- Whether step's `when` asks for a specialisation not yet learned (Own.specState): a pick the player may make after
+-- the route passed it. A learned one is no pick to wait for, so a step behind it passes with its section.
+function Own.specGated(step)
+	for _, p in ipairs(step.when or NONE) do
+		if p.k == "spec" and not p.neg and Own.specState(p.spell, p.specs) ~= "known" then return true end
+	end
+	return false
+end
+
 function Own.predicateHolds(p)
 	local C, k, ok = Compat(), p.k, false
 	if k == "level" then
@@ -5504,7 +5513,12 @@ function Own.sectionPassed(s)
 	if not sec then return false end
 	local rank = skillRank(sec)
 	if not rank or rank < sec.to then return false end
-	for g, goal in ipairs(guide.steps[s].goals) do
+	local step = guide.steps[s]
+	-- A specialisation is earned from its quest: skill alone cannot finish a picked specialisation's work. The
+	-- choice itself passes with its section, so a smith with none opens at their skill's range (the header's
+	-- specialization button and the menu still reach it).
+	if Own.specGated(step) then return false end
+	for g, goal in ipairs(step.goals) do
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
 		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
 		if goal.t == "skill" and not (goal.skillLine and sec.skillLine and goal.skillLine == sec.skillLine or goal.skill == sec.skill) then
@@ -17723,6 +17737,12 @@ function Own.lookable(i)
 	return step ~= nil and stepApplies(step) and not Own.numbersOf(guide).hidden[i]
 end
 
+-- Available from any step of a guide that marks its main specialisation choice.
+function Engine.GetSpecializationStep()
+	local index = guide and Own.marksOf().labels["specialisation-choice"]
+	if index and not Own.whenFails(guide.steps[index]) and Own.lookable(index) then return index end
+end
+
 -- `when` predicate p in one line for the window (Own.stepWhy): what has to
 -- hold for the step to apply. A kind with no wording of its own, a negated
 -- level, an `onquest` of several quests: the generic line.
@@ -23590,6 +23610,16 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 		local pk = Own.specKey(goal.specs, goal.spell)
 		if picks[pk] == goal.spell then picks[pk] = nil else picks[pk] = goal.spell end
 		st.specPicks = next(picks) and picks or nil
+		-- Picked after the route passed its steps (a smith who opened at their skill's range): the route's skip of
+		-- each step that applies now goes, so the guide comes back to them. A step the player skipped stays skipped.
+		local sk = skippedFor(guide.id)
+		for s, other in ipairs(guide.steps) do
+			if sk and Own.passedBy(s) and Own.specGated(other) and Own.whenFails(other) == nil then
+				sk[s] = nil
+				Own.markPassed(guide.id, s, false)
+			end
+		end
+		if sk and not next(sk) then st.skipped[guide.id] = nil end
 		placing, Own.hereDirty = nil, true
 		evaluate()
 		return true
