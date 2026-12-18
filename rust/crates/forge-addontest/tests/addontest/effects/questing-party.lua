@@ -104,6 +104,18 @@ return {
 			stub.fire("LOOT_CLOSED")
 			return out
 		end },
+		-- A quest you accept that Ana lacks: shared with the party.
+		["party.autoShare"] = function()
+			n = n + 1
+			local q = 6000 + n
+			local before = #p.shared
+			w.accept(q, { { text = "Thing: 0/1", required = 1 } }, "Errand " .. n)
+			stub.advance(1)
+			local shared = #p.shared - before
+			w.abandon(q)
+			stub.advance(1)
+			return shared
+		end,
 		["party.chat"] = finish,
 		["party.chatOnlyNeeded"] = finish,
 		-- Looting an item that starts a quest (the database's word): said in party chat.

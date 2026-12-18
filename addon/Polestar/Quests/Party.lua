@@ -669,8 +669,10 @@ end
 -- you too; chatHideOthers: other players' Polestar lines hidden;
 -- chatOnlyNeeded: nothing said while every member runs Polestar
 -- (Quests/PartyChat.lua).
+-- autoShare: a quest you accept in a party is shared with the members who
+-- lack it (Party.AutoShare), off by default.
 ns.RegisterDefaults("party", { share = true, show = true, waitForGroup = true, lootNeeds = true, panel = true, panelPos = false, chat = true,
-	chatLoot = true, chatEcho = false, chatHideOthers = false, chatOnlyNeeded = false })
+	chatLoot = true, chatEcho = false, chatHideOthers = false, chatOnlyNeeded = false, autoShare = false })
 
 local DEBOUNCE = 2 -- seconds after a quest log change
 local JOIN_MIN, JOIN_SPREAD = 3, 3 -- snapshot 3-6 s after the roster gains someone
@@ -2100,6 +2102,46 @@ function Party.ShareFor(goal)
 	return #out > 0 and out or nil
 end
 
+-- Sharing what you accept (party.autoShare, off by default): a quest you
+-- take in a party goes to the party as the Share button sends it, once the
+-- log holds it, when a connected member lacks it with nothing known against
+-- taking it. Every member is counted, Polestar or not: the client's party
+-- check, else what their Polestar sent; a member it cannot answer for is
+-- asked, and the game's answer to the share says why one could not take it.
+-- Never in a raid, nor in Lite mode.
+local ACCEPT_DELAY = 0.5 -- seconds after QUEST_ACCEPTED, for the log to hold the quest
+
+local function someoneLacks(q)
+	local check = C_QuestLog and C_QuestLog.IsUnitOnQuest
+	local n = GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
+	for i = 1, n do
+		local unit = "party" .. i
+		if not (UnitIsConnected and not UnitIsConnected(unit)) then
+			local key, name = memberKey(unit)
+			local m = key and members[key]
+			local on = m and m.quests[q] ~= nil or false
+			if not on and check then on = check(unit, q) and true or false end
+			if not on then
+				local _, blocked = whyNot(unit, key, name, q)
+				if not blocked then return true end
+			end
+		end
+	end
+	return false
+end
+
+-- Share quest q as the setting would: true when it went out.
+function Party.AutoShare(q)
+	if type(q) ~= "number" or not ns.Get("party.autoShare") or (ns.LiteMode and ns.LiteMode()) then return false end
+	if not grouped() or not ns.Compat.IsOnQuest(q) or not someoneLacks(q) then return false end
+	return Party.Share(q)
+end
+
+local function onAccepted(_, q)
+	if type(q) ~= "number" or not grouped() then return end
+	ns.After(ACCEPT_DELAY, function() Party.AutoShare(q) end)
+end
+
 ---------------------------------------------------------------------------
 -- Settings
 ---------------------------------------------------------------------------
@@ -2191,6 +2233,8 @@ function Party.Apply()
 	local share, show = not lite and ns.Get("party.share") and true or false, not lite and ns.Get("party.show") and true or false
 	local wait = not lite and ns.Get("party.waitForGroup") and true or false
 	local any = share or show
+	-- Its own switch, with or without party sync: only the accept, checked in a party.
+	want("QUEST_ACCEPTED", not lite and ns.Get("party.autoShare") and true or false, onAccepted)
 	-- After a reload in a party, the others may still hold counts sent before it.
 	if wasShare == nil and share and grouped() then shared = true end
 	want("GROUP_ROSTER_UPDATE", any, onRoster)
