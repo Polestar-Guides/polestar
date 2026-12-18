@@ -1,0 +1,89 @@
+guide forever/events/love-is-in-the-air
+title Love is in the Air
+category Events
+folder Love is in the Air
+levels 1-60
+zone Azeroth
+keywords holiday, love token, dangerous love, perfume, cologne
+
+step Investigate Dangerous Love
+  accept 8903 only Alliance
+  accept 8904 only Horde
+
+step Buy a token and a fragrance
+  when onquest 8903,8904
+  buy 21815 npc 6740 only Alliance
+  buy 21815 npc 6741 only Horde
+  buy 21829 npc 6740 either only Alliance
+  buy 21833 npc 6740 either only Alliance
+  buy 21829 npc 6741 either only Horde
+  buy 21833 npc 6741 either only Horde
+
+step Get a card from a city guard
+  when onquest 8903,8904
+  task "Wear your fragrance, speak to an interested Stormwind City Guard or Undercity Guardian, and offer a Love Token" optional
+  complete 8903 only Alliance
+  complete 8904 only Horde
+
+step Show the guard card to the investigator
+  turnin 8903 only Alliance
+  turnin 8904 only Horde
+
+step Follow the investigator's lead
+  accept 9024 only Alliance
+  accept 8979 only Horde
+
+step Bring both fragrances
+  when onquest 9024,8979
+  buy 21829 npc 6740 only Alliance
+  buy 21833 npc 6740 only Alliance
+  buy 21829 npc 6741 only Horde
+  buy 21833 npc 6741 only Horde
+
+step Hand over the fragrances
+  turnin 9024 only Alliance
+  turnin 8979 only Horde
+  accept 9025 only Alliance
+  accept 8980 only Horde
+
+step Report the discovery
+  turnin 9025 only Alliance
+  turnin 8980 only Horde
+  accept 9026 only Alliance
+  accept 8982 only Horde
+
+step Ask the innkeeper
+  turnin 9026 only Alliance
+  turnin 8982 only Horde
+  accept 9027 only Alliance
+  accept 8983 only Horde
+
+step Find the courier
+  turnin 9027 only Alliance
+  turnin 8983 only Horde
+  accept 9028 only Alliance
+  accept 8984 only Horde
+
+step Find the apothecary
+  turnin 9028 only Alliance
+  turnin 8984 only Horde
+
+step Finish at the Fragrant Cauldron
+  only Alliance
+  when turnedin 9028
+  turnin 9029 direct
+
+step Finish at the Fragrant Cauldron
+  only Horde
+  when turnedin 8984
+  turnin 9029 direct
+
+step Deliver an assembled Alliance Gift Collection
+  only Alliance
+  when has 22262
+  turnin 8993 direct
+
+step Deliver an assembled Horde Gift Collection
+  only Horde
+  when has 22263
+  turnin 8981 direct

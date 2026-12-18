@@ -1,0 +1,137 @@
+guide forever/events/hallows-end
+title Hallow's End
+category Events
+folder Hallow's End
+levels 10-60
+zone Azeroth
+keywords holiday, trick or treat, candy, wickerman, jesper, spoops
+
+step Pick up the orphan's treat quest
+  accept 8311 only Alliance
+  accept 8312 only Horde
+
+step Flex for Stormwind Nougat
+  only Alliance
+  when onquest 8311
+  when !has 20492
+  accept 8356
+  task "Target the quest giver and type /flex" optional
+  turnin 8356
+  collect 20492 quest 8311.1 npc 6740
+
+step Cluck for Ironforge Mint
+  only Alliance
+  when onquest 8311
+  when !has 20490
+  accept 8353
+  task "Target the quest giver and type /chicken" optional
+  turnin 8353
+  collect 20490 quest 8311.3 npc 5111
+
+step Do a train impression for Gnomeregan Gumdrop
+  only Alliance
+  when onquest 8311
+  when !has 20494
+  accept 8355
+  task "Target the quest giver and type /train" optional
+  turnin 8355
+  collect 20494 quest 8311.2 npc 6826
+
+step Dance for Darnassus Marzipan
+  only Alliance
+  when onquest 8311
+  when !has 20496
+  accept 8357
+  task "Target the quest giver and type /dance" optional
+  turnin 8357
+  collect 20496 quest 8311.4 npc 6735
+
+step Flex for Orgrimmar Nougat
+  only Horde
+  when onquest 8312
+  when !has 20493
+  accept 8359
+  task "Target the quest giver and type /flex" optional
+  turnin 8359
+  collect 20493 quest 8312.1 npc 6929
+
+step Do a train impression for Darkspear Gumdrop
+  only Horde
+  when onquest 8312
+  when !has 20495
+  accept 8358
+  task "Target the quest giver and type /train" optional
+  turnin 8358
+  collect 20495 quest 8312.2 npc 11814
+
+step Dance for Thunder Bluff Marzipan
+  only Horde
+  when onquest 8312
+  when !has 20497
+  accept 8360
+  task "Target the quest giver and type /dance" optional
+  turnin 8360
+  collect 20497 quest 8312.4 npc 6746
+
+step Cluck for Undercity Mint
+  only Horde
+  when onquest 8312
+  when !has 20491
+  accept 8354
+  task "Target the quest giver and type /chicken" optional
+  turnin 8354
+  collect 20491 quest 8312.3 npc 6741
+
+step Deliver the candy
+  turnin 8311 only Alliance
+  turnin 8312 only Horde
+
+step Southshore and the Wickerman
+  when level>=25
+  accept 1658 only Alliance
+  accept 1657 only Horde
+  accept 8373 optional only Alliance
+
+step Pick up Rotten Eggs
+  only Horde
+  when level>=30
+  accept 8322
+
+step Scout the Wickerman festival
+  only Alliance
+  when onquest 1658
+  goto 55.48,69.85 "Wickerman Festival" map 1420
+  complete 1658
+
+step Clean up a stink bomb
+  only Alliance
+  when onquest 8373
+  tip A bomb has to be present in Southshore before you can clean it.
+  use 20604 quest 8373.1 @49.75,56.97 map 1424
+
+step Stink bombs in Southshore
+  only Horde
+  when onquest 1657
+  use 20387 quest 1657.1 @50.3,57.6 map 1424
+
+step Spoil the Southshore brew
+  only Horde
+  when level>=30
+  when onquest 8322
+  turnin 8322
+  accept 8409
+
+step Report back about the Wickerman
+  when onquest 1658,1657
+  turnin 1658 only Alliance
+  turnin 1657 only Horde
+
+step Report the cleanup
+  only Alliance
+  when onquest 8373
+  turnin 8373
+
+step Report the ruined keg
+  only Horde
+  when onquest 8409
+  turnin 8409

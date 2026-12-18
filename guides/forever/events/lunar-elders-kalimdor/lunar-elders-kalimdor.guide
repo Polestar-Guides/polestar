@@ -1,0 +1,110 @@
+guide forever/events/lunar-elders-kalimdor
+title Lunar Festival - Kalimdor Elders
+category Events
+folder Lunar Festival
+levels 1-60
+zone Kalimdor
+pitch Collect Coins of Ancestry from outdoor Elders in Kalimdor.
+keywords holiday, lunar festival, elder, coin of ancestry
+
+step Before you travel
+  note Visit the elders you can safely reach. High-level zones can be dangerous for a low-level character. City elders shown here are in your own faction's capitals.
+
+step Bladeswift the Elder
+  only Alliance
+  zone map 1457
+  turnin 8718 direct
+
+step Bladeleaf the Elder
+  zone map 1438
+  turnin 8715 direct
+
+step Starweave the Elder
+  zone map 1439
+  turnin 8721 direct
+
+step Riversong the Elder
+  zone map 1440
+  turnin 8725 direct
+
+step Nightwind the Elder
+  zone map 1448
+  turnin 8723 direct
+
+step Brightspear the Elder
+  zone map 1452
+  turnin 8726 direct
+
+step Stonespire the Elder
+  zone map 1452
+  turnin 8672 direct
+
+step Skygleam the Elder
+  zone map 1447
+  turnin 8720 direct
+
+step Darkhorn the Elder
+  only Horde
+  zone map 1454
+  turnin 8677 direct
+
+step Runetotem the Elder
+  zone map 1411
+  turnin 8670 direct
+
+step Moonwarden the Elder
+  zone map 1413
+  turnin 8717 direct
+
+step Windtotem the Elder
+  zone map 1413
+  turnin 8680 direct
+
+step Grimtotem the Elder
+  zone map 1444
+  turnin 8679 direct
+
+step Mistwalker the Elder
+  zone map 1444
+  turnin 8685 direct
+
+step Proudhorn the Elder
+  only Horde
+  zone map 1456
+  turnin 8678 direct
+
+step Bloodhoof the Elder
+  zone map 1412
+  turnin 8673 direct
+
+step High Mountain the Elder
+  zone map 1413
+  turnin 8686 direct
+
+step Skyseer the Elder
+  zone map 1441
+  turnin 8682 direct
+
+step Morningdew the Elder
+  zone map 1441
+  turnin 8724 direct
+
+step Dreamseer the Elder
+  zone map 1446
+  turnin 8684 direct
+
+step Ragetotem the Elder
+  zone map 1446
+  turnin 8671 direct
+
+step Thunderhorn the Elder
+  zone map 1449
+  turnin 8681 direct
+
+step Bladesing the Elder
+  zone map 1451
+  turnin 8719 direct
+
+step Primestone the Elder
+  zone map 1451
+  turnin 8654 direct
