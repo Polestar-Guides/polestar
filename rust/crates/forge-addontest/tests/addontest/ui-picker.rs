@@ -399,7 +399,9 @@ fn the_hub_fits_every_section_on_the_rail_above_the_foot_import_options_every_ca
 		-- Options): the docs/SUITE.md ones (Guides, Lookup, Dungeons, Rares)
 		-- and stand-ins for more.
 		local i = 0
-		while #P.RailItems() < 7 do
+		-- This fixture uses Rares as the section to navigate to, even if
+		-- the loaded modules already fill the rail.
+		while i == 0 or #P.RailItems() < 7 do
 			i = i + 1
 			local key = i == 1 and "Rares" or ("Extra" .. i)
 			UI.RegisterSection({ key = key, label = key, icon = "compact", order = 50 + i,
@@ -435,8 +437,8 @@ fn the_hub_fits_every_section_on_the_rail_above_the_foot_import_options_every_ca
 		emit({ keys = keys, all = all, railBottom = railBottom, options = options, navBottom = navBottom, statusTop = H - 2 - statusY - 14,
 			sectionNav = sectionNav, railOn = (function() for _, b in ipairs(PolestarPicker.railButtons) do if b:IsShown() and b.Bar:IsShown() then return b.psKey end end end)(),
 			details = P.details:IsShown(), list = PolestarPicker.Content:IsShown() })"#);
-	assert_eq!(out["all"].as_array().unwrap().len(), 7);
-	assert_eq!(out["keys"], out["all"], "seven sections fit the rail above its foot of two");
+	assert!(out["all"].as_array().unwrap().len() >= 7);
+	assert_eq!(out["keys"], out["all"], "all sections fit the rail above its foot");
 	assert!(out["railBottom"].as_f64().unwrap() <= out["options"].as_f64().unwrap(), "rail ends at {}, Options starts at {}", out["railBottom"], out["options"]);
 	assert!(out["navBottom"].as_f64().unwrap() <= out["statusTop"].as_f64().unwrap(), "categories end at {}, the status line starts at {}", out["navBottom"], out["statusTop"]);
 	assert_eq!(out["sectionNav"], json!(["a", "b"]), "a section's own index replaces the categories");

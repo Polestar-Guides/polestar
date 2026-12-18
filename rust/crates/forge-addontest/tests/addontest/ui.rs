@@ -1382,7 +1382,8 @@ fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_cl
 	);
 	assert_eq!(out["switched"], json!(["SelectTab", 3]));
 	let single = texts(&out["single"]);
-	assert_eq!(single[3], "Open in new tab", "one tab: New tab in the main menu's A to Z group");
+	let at = single.iter().position(|t| t == "Open in new tab").expect("one tab: New tab is in the main menu");
+	assert_eq!(&single[at - 1..=at + 1], ["Go to\u{2026}", "Open in new tab", "Plan My Session"], "New tab stays in its alphabetical group");
 	assert!(!single.iter().any(|t| t.starts_with("Open tabs")));
 }
 
@@ -2012,7 +2013,7 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["All steps", "Choose guide", "Go to\u{2026}", "Open in new tab", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
+		json!(["All steps", "Choose guide", "Class Coach", "Go to\u{2026}", "Open in new tab", "Plan My Session", "Resume From Here", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
 		"each group A to Z; Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Super compact", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
@@ -2049,10 +2050,15 @@ fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_leaves_it_out_when_t
 		Polestar.RoutePlan.Unneeded = function() return nil end
 		emit({ two = two, before = before, opened = opened, none = none, unsettled = items() })"#)
 	.remove(0);
+	let rows = out["two"].as_array().unwrap();
+	let at = rows.iter().position(|row| row == "Clean up quest log (2)").expect("two unneeded quests: show the cleanup row");
+	assert!(at > 0 && at + 1 < rows.len(), "cleanup is between the guide and settings groups: {rows:?}");
 	assert_eq!(
-		out["two"][4], "Clean up quest log (2)",
-		"the quest log's group, after the guide's (Go to\u{2026} and All steps among them, its header button not showing here); nothing to hand in, so no hand-in row"
+		rows[at - 1..=at + 1],
+		[json!("Resume From Here"), json!("Clean up quest log (2)"), json!("Quick settings")],
+		"the quest log's group comes after the guide actions and before settings; nothing to hand in, so no hand-in row"
 	);
+	assert!(!joined(&out["two"]).contains("Hand in"), "nothing to hand in: no hand-in row");
 	assert_eq!(out["before"], false);
 	assert_eq!(out["opened"], true, "the entry opens the cleanup window");
 	for key in ["none", "unsettled"] {
