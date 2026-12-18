@@ -29,7 +29,7 @@ local TURN_COS = 0.8660254 -- cos(30 deg) for terrainTurn flagging
 local Funnel = {}
 ns.Nav3DFunnel = Funnel
 
--- Cooperative yield every 64 portals.
+-- The funnel and height passes check the active search deadline.
 local function checkpoint()
 	local P = ns.Path
 	if P and P.Checkpoint then
@@ -320,7 +320,7 @@ local function runSSFA(points, map, a, pStart, pEnd, sx, sy, sz, gx, gy, gz, wat
 	local ops = 0
 	while i <= endIdx do
 		ops = ops + 1
-		if ops >= 16 then
+		if ops >= 8 then
 			ops = 0
 			checkpoint()
 		end
@@ -443,7 +443,7 @@ local function smoothWalkSubCorridor(points, st, a, segStart, segEnd, sx, sy, sz
 	local prevW = funnelPolyWeight(tbTile[segStart], tbPoly[segStart], opts)
 
 	for k = segStart, segEnd - 1 do
-		if ((k - segStart) % 16) == 15 then
+		if ((k - segStart) % 8) == 7 then
 			checkpoint()
 		end
 		local t1, p1 = tbTile[k], tbPoly[k]
@@ -885,7 +885,7 @@ function Funnel.Finalize(st, points, opts, job)
 		if not (allCity and (highZ - lowZ) <= 1.0) then
 			local prevPt = nil
 			for i = 1, n do
-				if (i % 16) == 0 then checkpoint() end
+				if (i % 8) == 0 then checkpoint() end
 				local p = points[i]
 				local under, bc = Spatial.UpperCoverInfo(st, p.x, p.y, p.z)
 				if under then
@@ -903,6 +903,9 @@ function Funnel.Finalize(st, points, opts, job)
 
 	markSpiralStairs(points)
 
+	-- A single clearance check can cross several tiles. Leave space for
+	-- the next one on a repeat, even when there are only a few turns.
+	local rayCadence = opts and opts.repeatGoal and 1 or 4
 	-- Collapse open-ground and open-city-street U-turns and seam doglegs via clearance-buffered 3D Sight
 	-- (1.6 yd clearance keeps inset corners away from walls while straightening open streets).
 	if Raycast and #points >= 3 then
@@ -934,7 +937,7 @@ function Funnel.Finalize(st, points, opts, job)
 							and a.z and cur.z and abs(cur.z - a.z) <= 6.0
 						then
 							ops = ops + 2
-							if ops >= 4 then ops = 0; checkpoint() end
+							if ops >= rayCadence then ops = 0; checkpoint() end
 							if Raycast.SightClear(map, a.x, a.y, a.z, cur.x, cur.y, cur.z, prof, true, 1.6) then
 								bestJ = j
 							end
@@ -987,14 +990,14 @@ function Funnel.Finalize(st, points, opts, job)
 				local cosA = (v1x * v2x + v1y * v2y) / (l1 * l2)
 				if cosA < 0.5 then
 					turnOps = turnOps + 1
-					if turnOps >= 4 then turnOps = 0; checkpoint() end
+					if turnOps >= rayCadence then turnOps = 0; checkpoint() end
 					local clear = Raycast and p0.z and p2.z and Raycast.Sight(map, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, nil, true)
 					if not clear then
 						p1.terrainTurn = true
 					end
 				elseif cosA < 0.99 and p0.z and p2.z and abs(p2.z - p0.z) >= 0.15 * (l1 + l2) then
 					turnOps = turnOps + 1
-					if turnOps >= 4 then turnOps = 0; checkpoint() end
+					if turnOps >= rayCadence then turnOps = 0; checkpoint() end
 					if Raycast and not Raycast.SightClear(map, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, nil, true, 1.0) then
 						p1.terrainTurn = true
 					end

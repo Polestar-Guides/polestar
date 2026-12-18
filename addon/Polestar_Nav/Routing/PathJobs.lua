@@ -396,10 +396,14 @@ local function trimStep(mine, keep, viaTimer)
 		end
 	end
 end
-local function rest()
+local function rest(deferTrim)
 	rests = rests + 1
 	local mine = rests
-	if Grid.Rest(Search.Release, Path.evictPerFrame or 2) then
+	-- Release the scratch now. Leave the first batch of tile evictions
+	-- to the existing incremental trim on a fresh frame after a re-ask.
+	local limit = Path.evictPerFrame or 2
+	if deferTrim then limit = false end
+	if Grid.Rest(Search.Release, limit) or deferTrim then
 		if Path.after then
 			Path.after(function()
 				trimStep(mine, Path.restRegions or 6, false)
@@ -437,6 +441,13 @@ end
 
 -- The job a pump took off the queue and has neither put back nor answered yet.
 local inHand
+
+-- Leave enough time for the last expansion or the final part of a reply.
+-- A cold tile needs most of a minimum slice to publish and link both sides.
+local function repeatReserve(available, cold)
+	if cold then return math.min(1.25, available * .85) end
+	return math.min(.6, available * .42)
+end
 
 -- A pump's work: true while it waits out combat (PLAYER_REGEN_ENABLED schedules the next)
 -- or a flight path (PLAYER_CONTROL_GAINED schedules the next).
@@ -477,7 +488,7 @@ local function slices()
 	if t < calmUntil and Path.calmBudget < bgCap then bgCap = Path.calmBudget end
 	local bgBudget = math.max(Path.sliceMin, math.min(budget, bgCap))
 	Path.lastSlice = fg and budget or bgBudget -- for harnesses and the perf probe
-	local fgFinish, bgFinish, ran = now + budget, now + bgBudget, false
+	local fgFinish, bgFinish, ran, delivered = now + budget, now + bgBudget, false, false
 	repeat
 		if #queue == 0 then
 			break
@@ -486,14 +497,24 @@ local function slices()
 		local isFg = foreground(queue[at])
 		local jobFinish = isFg and fgFinish or bgFinish
 		local jobBudget = isFg and budget or bgBudget
-		if ran and (clock() >= jobFinish or (queue[at].notify ~= nil and clock() - now >= Path.sliceMin)) then
+		local t0 = clock()
+		local repeatGoal = queue[at].repeatGoal or (queue[at].owner and queue[at].owner.repeatGoal)
+		-- A paused tile load or reply resumes *after* its checkpoint.
+		-- It needs a fresh slice, even if another job finished early.
+		if ran and (repeatGoal or t0 >= jobFinish or (queue[at].notify ~= nil and t0 - now >= Path.sliceMin)) then
 			break
 		end
 		ran = true
 		local job = table.remove(queue, at)
+		delivered = repeatGoal and job.notify ~= nil
 		inHand = job
-		local t0 = clock()
-		Deadline(math.min(jobFinish, t0 + (not job.notify and shared and jobBudget / 2 or jobBudget)))
+		local limit = math.min(jobFinish, t0 + (not job.notify and shared and jobBudget / 2 or jobBudget))
+		-- A cold tile or the end of a reply can take most of a minimum
+		-- slice. Warm expansions can use more of the frame.
+		local available = math.max(0, limit - t0)
+		local reserve = repeatGoal and repeatReserve(available) or 0
+		local tileReserve = repeatGoal and repeatReserve(available, true) or 0
+		Deadline(limit - reserve, limit - tileReserve)
 		Expansions(job.expansions or 0)
 		-- spare a finished search just left.
 		local saved
@@ -571,10 +592,12 @@ local function slices()
 				notify(job, job.progress, job.costs)
 			end
 		end
-	until clock() >= (fg and fgFinish or bgFinish)
+	-- A repeated search may stop early to make room for a tile load.
+	-- Wait for a fresh frame to resume it or deliver its answer.
+	until repeatGoal or clock() >= (fg and fgFinish or bgFinish)
 	if #queue == 0 then
 		lastAt = nil
-		rest()
+		rest(delivered)
 		local onSlice = Path.onSlice
 		if onSlice then
 			onSlice("Polestar_Nav/PathJobs", clock() - now)
@@ -703,6 +726,11 @@ end
 function Path.Find(map, from, to, callback, opts)
 	local waterWalking, profile, style, danger, report, walkLevel, priceTerrain, swimFactor = options(opts)
 	local tOpts = type(opts) == "table" and opts or nil
+	local owner = tOpts and type(tOpts.goalSearch) == "table" and tOpts.goalSearch
+	if owner and (owner.map ~= map or owner.x ~= to.x or owner.y ~= to.y or owner.z ~= to.z or owner.reach ~= to.reach) then
+		owner.map, owner.x, owner.y, owner.z, owner.reach = map, to.x, to.y, to.z, to.reach
+		owner.attachment, owner.box = nil, nil
+	end
 	return enqueue({
 		map = map,
 		from = from,
@@ -718,6 +746,8 @@ function Path.Find(map, from, to, callback, opts)
 		walkOnly = tOpts and tOpts.walkOnly or nil,
 		homeHub = tOpts and tOpts.homeHub or nil,
 		noCrowdDrop = tOpts and (tOpts.noCrowdDrop or tOpts.hardcore or tOpts.escort) or nil,
+		goalSearch = owner,
+		repeatGoal = owner and (owner.box ~= nil or owner.attachment ~= nil),
 		callback = callback,
 	})
 end

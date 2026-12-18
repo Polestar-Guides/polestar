@@ -88,6 +88,7 @@ function Macro.Get(st)
 	TileStore.EnsureMacroHazards(st)
 
 	local m = {
+		generation = {},
 		blob = blob,
 		nLandmarks = nLandmarks,
 		nStyles = nStyles,
@@ -1174,6 +1175,52 @@ local function refineMacroCorridor(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly
 	return points, totalExp, (fullRefine and refinedCost or nil)
 end
 
+-- Only a live walk supplies an owner. Keep one completed reverse Dijkstra
+-- attachment, never tiles, scratch state or the route selected from a start.
+-- Local.Find and the final corridor still check each walk independently.
+local function goalAttachment(st, m, gTile, gPoly, gx, gy, gz, goalPortals, attOpts)
+	local owner = not st.trail and attOpts.goalSearch
+	local key
+	if owner then
+		key = Local.GoalKey(st, attOpts)
+		local old = owner.attachment
+		if old and old.mesh == m.generation and old.tx == gTile.tx and old.ty == gTile.ty
+			and old.poly == gPoly and old.x == gx and old.y == gy and old.z == gz
+			and Local.SameGoalKey(old.key, key) then
+			return old.nodes, old.costs, old.yards, 0, true
+		end
+	end
+	local span = m.macroSpan
+	attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, 2)
+	local gcMap, gyMap, exp2 = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 6000, nil, nil, 1500)
+	local gNodes, gCosts, gYards = {}, {}, {}
+	for i = 1, #goalPortals do
+		local id = goalPortals[i].id
+		if gcMap[id] ~= nil then
+			local n = #gNodes + 1
+			gNodes[n], gCosts[n], gYards[n] = id, gcMap[id], gyMap[id]
+		end
+	end
+	if #gNodes == 0 then
+		goalPortals = collectCellPortals(st, m, gTile.tx, gTile.ty, true)
+		attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, span + 2)
+		local gc2, gy2, e2b = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 24000, nil, nil, 4000)
+		exp2 = exp2 + e2b
+		for i = 1, #goalPortals do
+			local id = goalPortals[i].id
+			if gc2[id] ~= nil then
+				local n = #gNodes + 1
+				gNodes[n], gCosts[n], gYards[n] = id, gc2[id], gy2[id]
+			end
+		end
+	end
+	if owner and not st.trail and #gNodes > 0 and #gNodes <= 256 then
+		owner.attachment = { mesh = m.generation, tx = gTile.tx, ty = gTile.ty, poly = gPoly,
+			x = gx, y = gy, z = gz, key = key, nodes = gNodes, costs = gCosts, yards = gYards }
+	end
+	return gNodes, gCosts, gYards, exp2
+end
+
 -- Full Tier-2 Macro Find (with local portal attachment + streaming or full refinement).
 function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts, costOnly, fullRefine, job)
 	local m = Macro.Get(st)
@@ -1190,8 +1237,8 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 	local attOpts = makeSubOpts(opts)
 	attOpts.corridorBox = macroCellBox(span, sTile.tx, sTile.ty, 2)
 	local scMap, syMap, exp1 = Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, startPortals, attOpts, false, nil, 6000, nil, nil, 1500)
-	attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, 2)
-	local gcMap, gyMap, exp2 = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 6000, nil, nil, 1500)
+	local gNodes, gCosts, gYards, exp2, hit = goalAttachment(st, m, gTile, gPoly, gx, gy, gz, goalPortals, attOpts)
+	if hit then opts.goalHit = true end
 	local totalExp = exp1 + exp2
 
 	local sNodes, sCosts, sYards = {}, {}, {}
@@ -1216,27 +1263,6 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 		end
 	end
 
-	local gNodes, gCosts, gYards = {}, {}, {}
-	for i = 1, #goalPortals do
-		local id = goalPortals[i].id
-		if gcMap[id] ~= nil then
-			local n = #gNodes + 1
-			gNodes[n], gCosts[n], gYards[n] = id, gcMap[id], gyMap[id]
-		end
-	end
-	if #gNodes == 0 then
-		goalPortals = collectCellPortals(st, m, gTile.tx, gTile.ty, true)
-		attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, span + 2)
-		local gc2, gy2, e2b = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 24000, nil, nil, 4000)
-		totalExp = totalExp + e2b
-		for i = 1, #goalPortals do
-			local id = goalPortals[i].id
-			if gc2[id] ~= nil then
-				local n = #gNodes + 1
-				gNodes[n], gCosts[n], gYards[n] = id, gc2[id], gy2[id]
-			end
-		end
-	end
 	if #sNodes == 0 or #gNodes == 0 then
 		return "unreachable", nil, nil, totalExp
 	end
