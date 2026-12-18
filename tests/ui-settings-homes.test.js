@@ -54,8 +54,9 @@ test('the new character Install setting is on Profiles, on by default', () => {
 	assert.equal(out.on, true);
 });
 
-// The guide window's own settings: what it shows, when it hides and where it sits.
-const WINDOW_KEYS = ['ui.shown', 'ui.compact', 'ui.wholeStep', 'ui.maxHeight', 'ui.showNotes', 'ui.notesOpen', 'ui.upcoming',
+// The guide window's own settings: what it shows, when it hides and where it sits. Its mode (ui.compact,
+// ui.minimal) is picked on the Layout tab's mode cards, a row with no key.
+const WINDOW_KEYS = ['ui.shown', 'ui.wholeStep', 'ui.maxHeight', 'ui.showNotes', 'ui.notesOpen', 'ui.upcoming',
 	'ui.upcomingOpen', 'ui.combat', 'ui.instance', 'ui.growUp', 'ui.barsBottom', 'ui.locked'];
 
 test('every guide-window setting has one home, on Look > Guide window', () => {
