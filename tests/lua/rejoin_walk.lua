@@ -2,6 +2,7 @@
 local M = {}
 local inn, stray = {-9462.7,16.2,57}, {-9434,22,58}
 local elwynn = {-9978,214,30.456078186035}
+local dughan, mine = {-9465.5,74,56.8}, {-9791.249,164.438,27.373}
 local frame = 1/60
 
 local function place(p)
@@ -61,13 +62,63 @@ function M.run(case)
 	local function at(p,t)
 		return p and math.abs(p.x-t[1])<.001 and math.abs(p.y-t[2])<.001 and math.abs(p.z-t[3])<.001
 	end
-	local goal=elwynn
+	-- Without a chokepoint the last walk is handled by Nav.Sample itself.
+	if case=="direct" then N.travel.SplitWalk=nil end
+	local goal=case=="open" and mine or elwynn
+	if case=="open" then place(dughan) end
 	target(goal)
 	untilFrame(lastAnswered)
 	local old=assert(jobs[1].points)
 	for _=1,180 do step() end
+	if case=="open" then
+		local x,y,z=-9530,76,58
+		place({x,y,z})
+		local state,_,_,dx,dy,measured=N.Sample()
+		assert(state=="travel" and measured and E.Sight(0,x,y,z,x+dx,y+dy,nil,nav.faction,true))
+		local along,off=N.walk.Progress(0,goal[1],goal[2])
+		assert(along and along>0 and off>4 and off<10, "distance off path: " .. tostring(off))
+		for _=1,180 do step() end
+		return {searches=#jobs}
+	end
+	if case=="retarget" then
+		E.budget,E.rushBudget,E.calmBudget,E.burstBudget,E.sliceMax=.5,.5,.5,.5,.5
+	end
 	if case=="policy" then Polestar.Set("nav.routeStyle","roads") end
 	place(stray)
+	if case=="retarget" then
+		untilFrame(function() return jobs[2] and jobs[2].job.frames>0 end)
+		local pending=jobs[2]
+		assert(pending.job.rejoinPolicy and not pending.job.done and not pending.answered, "expected a pending rejoin")
+		target(dughan)
+		untilFrame(function() return #jobs>2 and lastAnswered() end)
+		assert(pending.job.cancelled and not pending.answered, "a late answer replaced the new walk")
+		local newest=jobs[#jobs]
+		assert(not newest.job.rejoined and at(newest.to,dughan) and newest.points)
+		return {checked=newest.job.walkChecked}
+	end
+	if case=="clear" then
+		assert(N.Sample()=="routing" and jobs[2] and not jobs[2].answered)
+		place(inn)
+		local state,_,_,dx,dy,measured=N.Sample()
+		assert(state=="travel" and measured and E.Sight(0,inn[1],inn[2],inn[3],inn[1]+dx,inn[2]+dy,nil,nav.faction,true))
+		return {searches=#jobs}
+	end
+	if case=="pending" or case=="direct" then
+		local legs,index=N.GetRoute()
+		assert(legs and (index==#legs)==(case=="direct"), "wrong walk leg for this replay")
+		for i=0,120 do
+			local state,_,angle,dx,dy,measured=N.Sample()
+			if jobs[2] and jobs[2].answered then
+				assert(jobs[2].job.rejoined and state=="travel" and measured)
+				assert(E.Sight(0,stray[1],stray[2],stray[3],stray[1]+dx,stray[2]+dy,nil,nav.faction,true))
+				return {frames=i}
+			end
+			assert(state=="routing" and not angle and not dx and not dy and not measured and not N.walk.LastAim(),
+				"the old walk points through the inn while the rejoin is pending")
+			stub.advance(frame,frame)
+		end
+		error("missing rejoin bearing")
+	end
 	untilFrame(function() return #jobs>1 and lastAnswered() end)
 	local job,line=jobs[2].job,assert(jobs[2].points)
 	assert(job.walkChecked and at(line[#line],goal))
@@ -87,6 +138,12 @@ function M.run(case)
 	assert(line[#line-1]==old[#old-1], "the checked suffix was not reused")
 	assert(job.expansions < jobs[1].job.expansions)
 
+	local prefetch, redundant = E.Prefetch, 0
+	E.Prefetch=function(...)
+		local handle=prefetch(...)
+		if not handle then redundant=redundant+1 end
+		return handle
+	end
 	nav.speed=7
 	local last, maxTurn, arrived = nil,0,false
 	local frames=0
@@ -123,7 +180,7 @@ function M.run(case)
 			frames=frames+1
 		end
 	end
-	return {arrived=arrived,searches=#jobs,frames=frames,maxTurn=maxTurn*180/math.pi,work=job.expansions}
+	return {arrived=arrived,searches=#jobs,redundant=redundant,frames=frames,maxTurn=maxTurn*180/math.pi,work=job.expansions}
 end
 
 return M

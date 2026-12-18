@@ -172,7 +172,8 @@
 --     player can walk to straight, Path.Sight checking the line); and the
 --     yards left along the path from the
 --     player's place on it plus their way to it (through the point in sight
---     when the arrow aims at one); nil = straight at the goal.
+--     when the arrow aims at one); nil = straight at the goal. While routing,
+--     a sixth result of true withholds even the straight bearing (a wall).
 --     Allocation-free once the path is in. Strays more than STRAY yards off
 --     the path ask for a new one, unless the aim is such a point in sight.
 --   Walk.Progress(c, x, y, px?, py?) -> along, off, covered, pending | nil: at the last Aim for that goal,
@@ -337,7 +338,7 @@ end
 -- so it goes by the town's own streets and gate, not round its buildings at
 -- twenty times the cost or over its walls; the towns its line enters are
 -- still named ("Hostile town"), and the walk's policy is still the faction's.
-local function opts(water, map, sx, sy, tx, ty, hx, hy, crossing)
+local function opts(water, map, sx, sy, tx, ty, hx, hy, crossing, out)
 	local C = ns.Compat
 	local profile = C and C.GetPlayerFaction and C.GetPlayerFaction() or nil
 	local D = Nav.danger
@@ -350,11 +351,14 @@ local function opts(water, map, sx, sy, tx, ty, hx, hy, crossing)
 			or (crossing and sx and tx and P.HubAt(map, (sx + tx) * 0.5, (sy + ty) * 0.5, profile)) or nil
 	end
 	local nav3d = P and P.IsNav3D and P.IsNav3D(map) or nil
-	return { waterWalking = water and true or false, profile = profile, style = ns.Get("nav.routeStyle"), danger = danger, walkLevel = level or 0,
-		homeHub = home and true or nil, priceTerrain = nav3d or nil, swimFactor = nav3d and Walk.SwimFactor(water, map) or nil }
+	local o = out or {}
+	o.waterWalking, o.profile, o.style = water and true or false, profile, ns.Get("nav.routeStyle")
+	o.danger, o.walkLevel, o.homeHub = danger, level or 0, home and true or nil
+	o.priceTerrain, o.swimFactor = nav3d or nil, nav3d and Walk.SwimFactor(water, map) or nil
+	return o
 end
 
--- Two batches' opts alike (Walk's opts: the danger table compared by its entries).
+-- Compare the policy of two searches, including each zone price.
 local function sameOpts(a, b)
 	if not (a and b) or a.waterWalking ~= b.waterWalking or a.profile ~= b.profile or a.style ~= b.style or a.walkLevel ~= b.walkLevel
 		or a.swimFactor ~= b.swimFactor or a.homeHub ~= b.homeHub or a.priceTerrain ~= b.priceTerrain then return false end
@@ -573,7 +577,6 @@ end
 
 -- see: the line check (sight, below) to smooth the path with once (Nav/Follow.lua Follow.Smooth), or nil.
 local function took(points, see)
-	Walk.rejoin = nil
 	Walk.trail.retire()
 	Walk.trail.lostC = nil
 	local n = 0
@@ -2155,10 +2158,35 @@ function Walk.trail.rebind()
 	if to and to.c == gc and to.wx == gx and to.wy == gy then T.walk = leg end
 end
 
-function Walk.ClearBearing(P, profile, pc, px, py, x, y, z)
+-- The check runs on every sample. Only the comparison can use this scratch
+-- table. Both the queued search and the old walk keep their own options.
+local rejoinCheck = {}
+
+local function clearBearing(P, profile, pc, px, py, x, y, z)
 	return P.Sight(pc, px, py, sightZ, x, y, nil, profile, true)
 		and (not z or P.Sight(pc, px, py, sightZ, x, y, z, profile, true))
 		and not Nav.danger.Blocked(pc, px, py, x, y, profile)
+end
+
+-- Only ask for a missing tile when sight did not already settle the aim.
+-- A checked turn or a shorter clear stretch needs no second raycast.
+local function rejoinAim(P, pc, px, py, ax, ay)
+	if not sightZ then return end
+	local profile = ns.Compat.GetPlayerFaction()
+	if gz and (px-gx)^2+(py-gy)^2 <= 20^2 and P.FinalDrySight(pc,px,py,sightZ,gx,gy,gz)
+		and not Nav.danger.Blocked(pc,px,py,gx,gy,profile) then ax, ay = gx, gy end
+	local clear = clearBearing(P, profile, pc, px, py, ax, ay)
+	if clear then return ax, ay end
+	if clear == nil and P.Prefetch then P.Prefetch(pc, ax, ay) end
+	for i = math.min(count,idx+2), idx, -1 do
+		if clearBearing(P, profile, pc, px, py, ptsX[i], ptsY[i], ptsZ[i]) then
+			return ptsX[i], ptsY[i]
+		end
+	end
+	for j = 1, 5 do
+		local x, y = px+(ax-px)/2^j, py+(ay-py)/2^j
+		if clearBearing(P, profile, pc, px, py, x, y) then return x, y end
+	end
 end
 
 function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checkedOnly)
@@ -2180,7 +2208,8 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	end
 	local tz = (type(goalZ) == "number" and goalZ) or targetZ(goalC, goalX, goalY) or false
 	local policy = ptsX.rejoined or (job and job.rejoinPolicy)
-	local changedPolicy = policy and not sameOpts(policy, opts(Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost(), pc, px, py, goalX, goalY))
+	local changedPolicy = policy and not sameOpts(policy, opts(Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost(),
+		pc, px, py, goalX, goalY, nil, nil, nil, rejoinCheck))
 	if gc ~= goalC or gx == nil or tz ~= gzFor or Walk.checkedOnly ~= checkedOnly or changedPolicy
 		or ((checkedOnly or policy or Walk.rejoin) and (gx ~= goalX or gy ~= goalY))
 		or (goalX - gx) * (goalX - gx) + (goalY - gy) * (goalY - gy) > WK.GOAL_MOVED * WK.GOAL_MOVED then
@@ -2279,30 +2308,13 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	idx = fstate.idx
 	-- A forward look past the new bend may aim through a wall even when
 	-- both legs are clear. Keep the next visible turn in that case.
-	if ptsX.rejoined and ax and sightZ and not stop then
-		if P.Prefetch then P.Prefetch(pc, ax, ay) end
-		local profile = ns.Compat.GetPlayerFaction()
-		if gz and (px-gx)^2+(py-gy)^2 <= 20^2 and P.FinalDrySight(pc,px,py,sightZ,gx,gy,gz)
-			and not Nav.danger.Blocked(pc,px,py,gx,gy,profile) then ax, ay = gx, gy end
-		if not Walk.ClearBearing(P, profile, pc, px, py, ax, ay) then
-			for i = math.min(count,idx+2), idx, -1 do
-				if Walk.ClearBearing(P, profile, pc, px, py, ptsX[i], ptsY[i], ptsZ[i]) then
-					ax, ay = ptsX[i], ptsY[i]
-					break
-				end
-			end
-			if not Walk.ClearBearing(P, profile, pc, px, py, ax, ay) then
-				for j = 1, 5 do
-					local x, y = px+(ax-px)/2^j, py+(ay-py)/2^j
-					if Walk.ClearBearing(P, profile, pc, px, py, x, y) then ax, ay = x, y break end
-				end
-				if not Walk.ClearBearing(P, profile, pc, px, py, ax, ay) then
-					-- The player moved while we were searching. Request a fresh walk
-					-- instead of displaying an unchecked bearing.
-					if not token and not wanted then ask(P, pc, px, py) end
-					return nil, nil, nil, nil, "routing"
-				end
-			end
+	if ptsX.rejoined and ax and not stop then
+		ax, ay = rejoinAim(P, pc, px, py, ax, ay)
+		if not ax then
+			-- The player moved while we were searching. Request a fresh walk.
+			if not token and not wanted then ask(P, pc, px, py) end
+			aimC, aimX, aimY = nil, nil, nil
+			return nil, nil, nil, nil, "routing", true
 		end
 	end
 	aimC, aimX, aimY = ax and pc, ax, ay
@@ -2386,6 +2398,12 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		away.n = lastLeft >= left[1] and away.n + 1 or 0
 		away.stray = { 0 }
 		ask(P, pc, px, py, nil, nil, Walk.rejoin)
+	end
+	-- The old walk can point through the wall that caused the stray. While
+	-- the connector is pending, keep a visible bearing or wait for the turn.
+	if job and job.rejoinPolicy and (not sightZ or not clearBearing(P, ns.Compat.GetPlayerFaction(), pc, px, py, ax, ay)) then
+		aimC, aimX, aimY = nil, nil, nil
+		return nil, nil, nil, nil, "routing", true
 	end
 	Walk.trail.rebind()
 	return pc, ax, ay, lastLeft
