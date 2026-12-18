@@ -1383,6 +1383,7 @@ the gamepad interface is on.
 | `mount` | Look up the mount of your target (or mouseover) and how to get it |
 | `alts` | Open Characters: every character on the account |
 | `rares [test]` | Open Rares, or show a sample rare alert |
+| `watch [name\|list\|clear]` | Keep your target (or a name) in the target list, or take it off; print or empty the list |
 | `talents` | Open the Talents section (talent plans: coming soon) |
 | `questdb` | Quest database status |
 | `packs` | Open Options > Community guides |

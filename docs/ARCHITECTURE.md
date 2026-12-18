@@ -13114,11 +13114,30 @@ Polestar.Gamepad.HasWindow() -> bool                        -- a Polestar window
 
 `addon/Polestar/Rares/` (`Rares\Rares.xml`, loaded after `UI\UI.xml`):
 `Rares.lua` (settings `rares.*`, history, the decision), `Detect.lua` (client
-events), `Pins.lua` (map layers), `Toast.lua` (the alert), `Options.lua`
-(Discovery → Rares: When a rare shows up, How rares are noticed; Map
-→ Rares, travel & zones → Rares and treasures), `View.lua` (the hub section).
+events), `Watch.lua` (the watch list's ways in and its alert), `Pins.lua`
+(map layers), `Toast.lua` (the alert), `Options.lua` (Discovery → Rares: When
+a rare shows up, Watch list, How rares are noticed; Map → Rares, travel &
+zones → Rares and treasures), `View.lua` (the hub section: Rares, Treasures,
+Seen, Watch list).
 Everything is off with `rares.enabled`; a detection path that is off has no
 event registered.
+
+The watch list (`rares.watch`, `{ ["id:<npc>" | "name:<lower name>"] = name }`)
+holds creatures the player keeps in the target list: `Buttons.TargetNames`
+adds them as one kill goal after the step's (and alone with no step), and a
+detection path that sees one (`Decide` → "watch") puts it in
+`Rares.NearbyWatched`, which turns its row green; no card, no history. Newly in
+sight it says so once (`Rares.WatchAlert`: a line on the screen and in chat,
+the rare sound with `rares.watchSound`), then is quiet for `rares.cooldown`.
+Ways on: `/polestar watch [name|list|clear]`, the target's menu
+(`Menu.ModifyMenu("MENU_UNIT_TARGET")`, `rares.watchMenu`), Shift-right-click
+on a target list row (the row's `shift-type2` is a type no secure action has,
+so the click neither targets nor pings; `Buttons.WatchRow` in PostClick), the
+Watch list tab, and the offer: the player's target dying (no combat log on
+Forever; one tapped by others does not count) three times for one creature
+inside a minute asks, after the fight, unless the target list names it
+(`Rares.CountKill`, `rares.watchOffer`, "Never for this one" in
+`rares.watchNever`).
 
 ```lua
 Polestar.Rares.Decide(s, ctx) -> action, reason   -- pure; "alert" | "hold" | "record" | "skip"

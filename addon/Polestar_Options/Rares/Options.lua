@@ -78,6 +78,35 @@ register({
 	},
 })
 
+-- The watch list (Rares/Watch.lua): creatures the player keeps in the
+-- target list, and how they get there.
+local function watchAlertOff() return off() or not Rares.Get("watchAlert") end
+register({
+	section = L["Watch list"],
+	controls = {
+		{ kind = "toggle", key = "rares.watchAlert", label = L["Say when a watched creature is close"], disabled = off,
+			search = "watch, watch list, track, mob, creature, alert, close, nearby",
+			help = L["A line on the screen and in chat when one comes into sight; then quiet for the rare alert cooldown."],
+			children = {
+				{ kind = "toggle", key = "rares.watchSound", label = L["Play the rare sound"], disabled = watchAlertOff,
+					search = "watch, sound, alert sound" },
+			} },
+		{ kind = "toggle", key = "rares.watchOffer", label = L["Offer to watch a creature you keep killing"], disabled = off,
+			search = "watch, offer, ask, kill, grind, farm, target list",
+			help = string.format(L["After %d kills of the same creature in a minute, if the target list does not name it."], Rares.WATCH_KILLS or 3) },
+		{ kind = "toggle", key = "rares.watchMenu", label = L["\"Add to the target list\" in your target's menu"], disabled = off,
+			search = "watch, right-click, menu, portrait, target frame, add to target list" },
+		{ kind = "button", button = L["Open"], label = L["The watch list"], disabled = off,
+			search = "watch list, target list, tracked mobs",
+			help = L["Add your target or a name, or take one off. Also /polestar watch."],
+			onClick = function() ns.Fire("SHOW_RARES", "watch") end },
+		{ kind = "button", button = L["Reset"], label = L["Ask again about every creature"], disabled = off,
+			search = "watch, never, offer, reset",
+			help = L["Forgets every \"Never for this one\"."],
+			onClick = function() ns.Set("rares.watchNever", false) end },
+	},
+})
+
 -- How rares are noticed, and forgetting the rares met so far.
 register({
 	section = L["How rares are noticed"],

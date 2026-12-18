@@ -2547,6 +2547,25 @@ end
 -- none), all by index. info: the target list's own call (the refresh); only
 -- it sets what Buttons.TargetInfo has for each name, so the step key's and
 -- the interact stage's calls leave the rows' records be.
+-- The watch list's creatures (rares.watch, Rares.WatchList),
+-- always, as one kill goal after the rest, with room made for them:
+-- their rows show like the step's mobs and turn green when one is close.
+-- With no guide step they are the whole list.
+local function addWatchRows()
+	local R = ns.Rares
+	local near = R and R.WatchList and R.WatchList()
+	if not (near and #near > 0) then return end
+	local fresh = 0
+	for _, e in ipairs(near) do if not nameSeen[e.name] then fresh = fresh + 1 end end
+	if fresh == 0 then return end
+	TL.cap = math.min(TL.MAX, math.max(TL.cap, #names + fresh))
+	local first = goalCount + 1
+	newGoal("kill")
+	for _, e in ipairs(near) do addName(e.name, e.id) end
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf)
+end
+
+-- view false: no step to read (no guide, or its window hidden): the watch list alone.
 function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	TL.cap = math.max(1, math.min(TL.MAX, math.floor(tonumber(cap) or MAX_NAMES)))
 	TL.keep = info and true or false
@@ -2558,10 +2577,13 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	wipe(TL.nameSide)
 	if TL.keep then wipe(TL.info) end
 	goalCount = 0
-	if not view then view, raw = QoL.CurrentStep() end
+	if view == nil then view, raw = QoL.CurrentStep() end
 	if not view then
+		addWatchRows()
+		TL.extras(#names)
+		TL.groups(names, #names)
 		TL.keep = false
-		return names, nameVerb, nameNpc, nameSpecial, nil, TL.nameSide
+		return names, nameVerb, nameNpc, nameSpecial, TL.more, TL.nameSide
 	end
 	local qdb = loadedQuestDB()
 	local E = ns.Engine
@@ -2711,6 +2733,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		addHereGoals(qdb, aimed)
 		interleave(first, names, nameVerb, nameNpc, nameSpecial, TL.nameSide, nameSeen, TL.goalOf, arrowFirst(first))
 	end
+	addWatchRows()
 	TL.extras(#names)
 	-- The Along the way and While you're here mobs after the step's NPCs,
 	-- or before them while the player is beyond the radius of all of them.
@@ -3110,6 +3133,12 @@ end
 -- group: by index, the word a row stands for its goal's other names by
 -- (TL.group), or false.
 local target = { list = {}, verbs = {}, ids = {}, marks = {}, sides = {}, sig = nil, namesSig = "", cycle = 1, info = {}, foldFirst = nil, more = {}, rowFirst = {}, group = {} }
+
+-- Whether the target list names it now (the watch list's offer, Rares/Watch.lua).
+function Buttons.InTargetList(name)
+	for _, n in ipairs(target.list) do if n == name then return true end end
+	return false
+end
 
 -- The mark the target button's name i (default: the one the next
 -- click tries first) takes: "npc" for an NPC goal's name, else "mob"; and
@@ -4199,6 +4228,11 @@ do
 			tip:AddLine(L["Folded: targets the first of %d names that is close. Left-click the Polestar mark to show them all."]:format(#r.all), 1, 1, 1, true)
 		end
 		if Buttons.PingLine() then tip:AddLine(L["Right-click: target and ping for your group."], 1, 1, 1, true) end
+		local R = ns.Rares
+		if r.applied and not r.group and R and R.Watched then
+			tip:AddLine(R.Watched(r.npc, r.applied) and L["Shift-right-click: take it off the watch list."]
+				or L["Shift-right-click: put it on the watch list, always in this list."], 1, 1, 1, true)
+		end
 		tip:AddLine(TL.DK.hint("target"), 0.6, 0.6, 0.6)
 	end
 
@@ -4403,12 +4437,32 @@ do
 		skinHook(r)
 	end
 
+	-- A row's creature on the watch list or off it (shift-right-click). Not a
+	-- group row: it stands for several kinds.
+	function Buttons.WatchRow(r)
+		local R = ns.Rares
+		if not (r.applied and not r.group and R and R.ToggleWatch) then return nil end
+		local on, shown = R.ToggleWatch(r.npc or (r.info and r.info.npc), r.applied)
+		R.SayWatch(on, shown)
+		if GameTooltip and GameTooltip:GetOwner() == r then
+			GameTooltip:ClearLines()
+			rowTooltip(r, GameTooltip)
+			if ns.Theme then ns.Theme.TipDots(GameTooltip) end
+			GameTooltip:Show()
+		end
+		return on
+	end
+
 	newRow = function(i)
 		local r = CreateFrame("Button", "PolestarTargetRow" .. i, UIParent, "SecureActionButtonTemplate")
 		r.psLive = true
 		r:SetFrameStrata("MEDIUM")
 		r:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown")
 		r:RegisterForDrag("LeftButton")
+		-- Shift-right-click puts the row's creature on the watch list or takes
+		-- it off (PostClick): a type no secure action has, so the click
+		-- neither targets nor pings.
+		r:SetAttribute("shift-type2", "polestarwatch")
 		-- Made in a secure run (applyRows), which shows it once it has a name.
 		r:Hide()
 		buildRow(r)
@@ -4421,7 +4475,11 @@ do
 		local T = Theme()
 		if T and T.OnChanged then T.OnChanged(function() if not (T.LiveHidden and T.LiveHidden(r)) then paintLook(r) end end) end
 		wire(r, rowTooltip)
-		r:HookScript("PostClick", ns.Hook("click Buttons r PostClick", function(self, _, down)
+		r:HookScript("PostClick", ns.Hook("click Buttons r PostClick", function(self, button, down)
+			if button == "RightButton" and IsShiftKeyDown and IsShiftKeyDown() then
+				if not down then Buttons.WatchRow(self) end
+				return
+			end
 			if down or self.dragging then return end
 			-- A macro of both kinds: the mark of the kind it targeted. A press
 			-- that moved on from the target (Buttons.WireCycle) ran its own macro.
@@ -4558,7 +4616,7 @@ do
 	applyTarget = function(b)
 		-- The Polestar mark is not secure: hidden with Polestar (or the guide) at
 		-- once, in a fight too; the rows follow once it ends.
-		if TL.anchor and not Buttons.Shown() then TL.anchor:Hide() end
+		if TL.anchor and not Buttons.Shown() and not target.watchOnly then TL.anchor:Hide() end
 		QoL.Secure("target", function()
 			local list = target.list
 			-- The list keeps its order: only the single button cycles. A name that
@@ -5362,7 +5420,16 @@ local function refresh()
 	-- and the interact stage keep MAX_NAMES.
 	local cap = not simple() and ns.Get("qol.targetRows") or MAX_NAMES
 	local list, verbs, ids, marks, more, sides
-	if QoL.On("targetButton") and guideShown and view then list, verbs, ids, marks, more, sides = Buttons.TargetNames(view, raw, true, true, cap, true) else list = TL.EMPTY end
+	-- With no step to show (no guide, or Polestar's window hidden) the watch list still has its rows.
+	target.watchOnly = false
+	if QoL.On("targetButton") and guideShown and view then
+		list, verbs, ids, marks, more, sides = Buttons.TargetNames(view, raw, true, true, cap, true)
+	elseif QoL.On("targetButton") and not ns.Hidden() then
+		list, verbs, ids, marks, more, sides = Buttons.TargetNames(false, nil, true, true, cap, true)
+		target.watchOnly = #list > 0
+	else
+		list = TL.EMPTY
+	end
 	-- The mark settings and who may mark (Buttons.MarkRight) are part of both
 	-- signatures, so changing one re-applies; so is the left click's ping
 	-- (Buttons.QuestPingLine), on or off.

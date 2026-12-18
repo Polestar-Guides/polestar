@@ -68,6 +68,14 @@ ns.RegisterDefaults("rares", {
 	combatAlerts = false,
 	toastPoint = false, -- { point, x, y } once dragged
 	ignored = false, -- { [key] = true }
+	-- The watch list (Rares.Watch, Watch.lua): the player's own creatures,
+	-- always in the target list. { [watch key] = name }.
+	watch = false,
+	watchAlert = true, -- say when one comes into sight
+	watchSound = true, -- with the rare alert's sound
+	watchOffer = true, -- offer one killed again and again
+	watchMenu = true, -- "Add to the target list" in the target's menu
+	watchNever = false, -- { [watch key] = true }: never offered again
 	-- Pins (Pins.lua).
 	worldRares = false,
 	worldTreasures = false,
@@ -146,16 +154,24 @@ function Rares.Decide(s, ctx)
 	if s.player then return "skip", "player" end
 	local kind = s.kind == "treasure" and "treasure" or "rare"
 	if kind == "rare" then
-		if s.id and NOT_RARE[s.id] then return "skip", "notRare" end
+		-- A creature on the player's watch list (rares.watch), friendly or
+		-- not: the player asked for it by name. Unless it is a rare anyway,
+		-- it only joins the rare button's names ("watch"): no card, no sound,
+		-- no history. The ping and the mark are the button's press (secure:
+		-- the game refuses them from addon code).
+		local watched = ctx.watched and ctx.watched(s.id, s.name) or false
+		if s.id and NOT_RARE[s.id] and not watched then return "skip", "notRare" end
 		-- A vignette on a creature is a rare by the client's own word; a unit
 		-- must say so itself or be one the Codex knows.
 		local known = s.id and ctx.known and ctx.known("rare", s.id)
-		if source ~= "vignette" and not CLASS_RARE[s.classification or ""] and not known then return "skip", "notRare" end
+		if source ~= "vignette" and not CLASS_RARE[s.classification or ""] and not known and not watched then return "skip", "notRare" end
+		local watchOnly = watched and source ~= "vignette" and not CLASS_RARE[s.classification or ""] and not known
 		-- Only a rare the player can fight alerts: a unit says so itself (a
 		-- death is still recorded, as before); a vignette has no unit to ask,
 		-- so the Codex's side decides.
-		if s.attackable == false and not s.dead then return "skip", "friendly" end
+		if s.attackable == false and not s.dead and not watched then return "skip", "friendly" end
 		if source == "vignette" and s.id and ctx.friendly and ctx.friendly(s.id) then return "skip", "friendly" end
+		if watchOnly then return "watch", s.dead and "dead" or "watched" end
 	end
 	local key = Rares.Key(kind, s.id, s.name)
 	if not key then return "skip", "unknown" end
@@ -301,6 +317,57 @@ function Rares.IsIgnored(key)
 end
 
 ---------------------------------------------------------------------------
+-- The watch list (rares.watch): creatures the player keeps in the target
+-- list (QoL/Buttons.lua, TargetNames). One seen on a nameplate, as the
+-- target or the mouseover turns its row green (Rares.NearbyWatched) and,
+-- with rares.watchAlert, says so (Watch.lua); no rare card, no history.
+-- They show no vignette, so nothing finds them farther away. Keys:
+-- "id:<npc id>", or "name:<lower-case name>" for one added by name alone;
+-- the value is the name to show. Ways onto it: Watch.lua.
+---------------------------------------------------------------------------
+
+function Rares.WatchKey(id, name)
+	if tonumber(id) then return "id:" .. tostring(tonumber(id)) end
+	if type(name) == "string" and name ~= "" then return "name:" .. name:lower() end
+	return nil
+end
+
+-- name: the name to keep; false or nil takes the key off the list.
+function Rares.Watch(key, name)
+	if not key then return end
+	local cur = get("watch")
+	local t = {}
+	if type(cur) == "table" then for k, v in pairs(cur) do t[k] = v end end
+	t[key] = (type(name) == "string" and name ~= "") and name or (name and key) or nil
+	ns.Set("rares.watch", next(t) and t or false)
+	ns.Fire("RARES_HISTORY", key)
+end
+
+-- The key on the list for this creature (by id, then by name), or nil.
+function Rares.WatchedKey(id, name)
+	local t = get("watch")
+	if type(t) ~= "table" then return nil end
+	local k = Rares.WatchKey(id)
+	if k and t[k] then return k end
+	k = type(name) == "string" and name ~= "" and Rares.WatchKey(nil, name)
+	if k and t[k] then return k end
+	return nil
+end
+
+function Rares.Watched(id, name)
+	return Rares.WatchedKey(id, name) ~= nil
+end
+
+-- The list, by name: { { key, name, id (nil for a name alone) }, ... }.
+function Rares.WatchList()
+	local t, out = get("watch"), {}
+	if type(t) ~= "table" then return out end
+	for k, v in pairs(t) do out[#out + 1] = { key = k, name = type(v) == "string" and v or k, id = tonumber(k:match("^id:(%d+)$")) } end
+	table.sort(out, function(a, b) return a.name:lower() < b.name:lower() end)
+	return out
+end
+
+---------------------------------------------------------------------------
 -- The Codex
 ---------------------------------------------------------------------------
 
@@ -433,6 +500,7 @@ local function context()
 	return {
 		get = get, now = serverTime(), history = Rares.History(),
 		inCombat = ns.Compat.InCombat(), inInstance = ns.Compat.IsInInstance(), known = known, friendly = friendly,
+		watched = Rares.Watched,
 	}
 end
 Rares.Context = context
@@ -548,7 +616,7 @@ function Rares.Nearby()
 		if now - e.at >= NEAR_FOR then
 			if stillShown(e) then e.at = now else nearby[key] = nil end
 		end
-		if nearby[key] then list[#list + 1] = e end
+		if nearby[key] and not e.watch then list[#list + 1] = e end
 	end
 	table.sort(list, function(a, b) return a.at > b.at end)
 	wipe(nearbyList)
@@ -563,7 +631,31 @@ function Rares.Nearby()
 	return nearbyList
 end
 
-local function track(s)
+-- The watch list's creatures in range now, newest first: { { name, id }, ... }
+-- for the target list (QoL/Buttons.lua, TargetNames).
+function Rares.NearbyWatched()
+	local now, out = clock(), {}
+	for key, e in pairs(nearby) do
+		if e.watch then
+			if now - e.at >= NEAR_FOR then
+				if stillShown(e) then e.at = now else nearby[key] = nil end
+			end
+			if nearby[key] then out[#out + 1] = e end
+		end
+	end
+	table.sort(out, function(a, b) return a.at > b.at end)
+	if #out > 0 and not nearbyTimer and C_Timer and C_Timer.After then
+		nearbyTimer = true
+		ns.After(NEAR_FOR, function()
+			nearbyTimer = false
+			ns.Fire("RARE_NEARBY")
+		end)
+	end
+	return out
+end
+
+-- -> true when it was not in range before (newly in sight).
+local function track(s, watch)
 	if s.kind == "treasure" or type(s.name) ~= "string" or s.name == "" then return end
 	local key = Rares.Key("rare", s.id, s.name)
 	if not key then return end
@@ -575,13 +667,15 @@ local function track(s)
 		return
 	end
 	local e = nearby[key]
+	local new = e == nil
 	if not e then
 		e = {}
 		nearby[key] = e
 	end
-	e.name, e.guid, e.at = s.name, s.guid, clock()
+	e.name, e.guid, e.at, e.id, e.watch = s.name, s.guid, clock(), s.id, watch or nil
 	e.vignette = s.vignette or e.vignette
 	ns.Fire("RARE_NEARBY")
+	return new
 end
 
 -- where = { map, x, y } (0-100, live frame): the thing's own position (a
@@ -590,6 +684,12 @@ function Rares.Sighting(s, where)
 	local ctx = context()
 	local action, reason = Rares.Decide(s, ctx)
 	if action == "skip" then return action, reason end
+	-- A watch-list creature: its target list row (Rares.NearbyWatched), and
+	-- its alert when it is newly in sight (Watch.lua).
+	if action == "watch" then
+		if track(s, true) and Rares.WatchAlert then Rares.WatchAlert(s) end
+		return action, reason
+	end
 	-- An NPC id can name several creatures. Without a GUID, a death cannot
 	-- safely be tied to the held sighting; the history's death is not proof.
 	if s.dead and held and s.guid and s.guid == held.s.guid then held = nil end
@@ -814,3 +914,34 @@ ns.RegisterCommand("rares", function(arg)
 	end
 	Rares.Show()
 end, L["rares [test]: open Rares, or show a sample alert"])
+
+-- /polestar watch: put the target on the watch list, or take it off;
+-- "watch <name>" does it by name; "watch list" prints it; "watch clear"
+-- empties it. The list in a window: Rares > Watch list.
+ns.RegisterCommand("watch", function(arg)
+	arg = arg or ""
+	local word = arg:lower()
+	if word == "list" then
+		local list = Rares.WatchList()
+		if #list == 0 then
+			ns.Print(L["The watch list is empty. Target a creature and type /polestar watch."])
+			return
+		end
+		ns.Print(L["Watch list:"])
+		for _, e in ipairs(list) do DEFAULT_CHAT_FRAME:AddMessage("  " .. e.name) end
+		return
+	end
+	if word == "clear" then
+		ns.Set("rares.watch", false)
+		ns.Fire("RARES_HISTORY")
+		ns.Print(L["The watch list is empty now."])
+		return
+	end
+	if arg ~= "" then
+		Rares.SayWatch(Rares.ToggleWatch(nil, arg))
+		return
+	end
+	if Rares.WatchUnit("target") == nil then
+		ns.Print(L["Target a creature first, or type its name: /polestar watch <name>."])
+	end
+end, L["watch [name|list|clear]: keep this creature (your target) in the target list"])
