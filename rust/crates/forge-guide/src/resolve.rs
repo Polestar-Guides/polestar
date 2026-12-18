@@ -3717,7 +3717,8 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 						&& vendors_of(&it).is_empty()
 						&& (known == 0 || known == real_srcs.len())
 						&& maps_of(&real_srcs[0]).iter().any(|m| real_srcs.iter().all(|s| maps_of(s).iter().any(|n| n.strict_eq(m))));
-					let exclusive = only && (split.is_none() || split_only_rares) && named.len() == pool_len && !named.is_empty() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")));
+					let exclusive =
+						only && (split.is_none() || split_only_rares) && named.len() == pool_len && !named.is_empty() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")));
 					let few = cands.len() <= 2 && named.len() == cands.len() && named.iter().all(|c| c.get("kind").strict_eq(&named[0].get("kind")) && num(c, "chance") >= FEW_SOURCES_BAR);
 					if (!exclusive && widespread) || named.is_empty() || !(cands.len() == 1 || num(&named[0], "chance") >= 50.0 || few || exclusive) {
 						return None;

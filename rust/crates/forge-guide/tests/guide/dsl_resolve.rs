@@ -318,7 +318,10 @@ fn more_exclusive_npc_sources_under_50_percent_name_top_two_and_count_6519() {
 	let key = last_goal(&data, &["  collect 95140"]);
 	assert_eq!(json!([key["from"], key["fromId"], key["fromAlso"], key["fromAlsoId"], key["fromMore"]]), json!(["Slitherblade Tidehunter", 95080, "Slitherblade Sea Witch", 95081, 6]));
 	let key_rare = last_goal(&data, &["  collect 95143"]);
-	assert_eq!(json!([key_rare["from"], key_rare["fromId"], key_rare["fromAlso"], key_rare["fromAlsoId"], key_rare["fromMore"]]), json!(["Slitherblade Tidehunter", 95080, "Slitherblade Sea Witch", 95081, 6]));
+	assert_eq!(
+		json!([key_rare["from"], key_rare["fromId"], key_rare["fromAlso"], key_rare["fromAlsoId"], key_rare["fromMore"]]),
+		json!(["Slitherblade Tidehunter", 95080, "Slitherblade Sea Witch", 95081, 6])
+	);
 	assert!(last_goal(&data, &["  collect 95141"]).get("from").is_none(), "more than MAX_EXCLUSIVE_SOURCES remains widespread");
 	assert!(last_goal(&data, &["  collect 95144"]).get("from").is_none(), "non-exclusive item above MAX_NAMED_SOURCES remains widespread");
 }
