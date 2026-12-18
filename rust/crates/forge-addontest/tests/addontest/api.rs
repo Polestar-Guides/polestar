@@ -332,3 +332,171 @@ fn replace_steps_refuses_an_unknown_guide_polestar_s_own_guides_bad_steps_and_ca
 	assert_eq!(out["heard"], json!({}), "nothing fired");
 	assert_eq!(out["views"], json!(["Take A: done", "Talk to Bob: done", "Take B: skipped", "Take C: current", "Take D: upcoming", "Turn in A: upcoming"]), "nothing changed");
 }
+
+fn run_menus(script: &str) -> Value {
+	emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua", "stub_gamepad.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml", "Maps/Maps.xml", "UI/UI.xml"])],
+		script: format!("uistub.install()\nstub.login()\n{script}"),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+#[test]
+fn register_menu_item_adds_rows_to_both_menus_enforces_cap_honours_shown_and_reports_errors_once() {
+	let out = run_menus(
+		r#"
+		local P = Polestar
+		local GF = P.UI.GuideFrame
+		local errors = {}
+		geterrorhandler = function() return function(e) errors[#errors + 1] = tostring(e) end end
+
+		local r = {}
+		r.badSpec = { P.RegisterMenuItem("nope") }
+		r.badText = { P.RegisterMenuItem({ text = "", onClick = function() end }) }
+		r.badClick = { P.RegisterMenuItem({ text = "No click" }) }
+		r.badIcon = { P.RegisterMenuItem({ text = "Bad icon", icon = "", onClick = function() end }) }
+		r.badShown = { P.RegisterMenuItem({ text = "Bad shown", onClick = function() end, shown = true }) }
+
+		local showSecond = false
+		local clicks = 0
+		r.first = { P.RegisterMenuItem({
+			text = "My First",
+			icon = "Interface\\AddOns\\MyAddon\\Media\\icon",
+			onClick = function() clicks = clicks + 1 end,
+		}) }
+		r.second = { P.RegisterMenuItem({
+			text = "My Second",
+			icon = "Interface\\AddOns\\MyAddon\\Media\\icon2",
+			onClick = function() clicks = clicks + 10 end,
+			shown = function() return showSecond end,
+		}) }
+		r.thirdCapped = { P.RegisterMenuItem({
+			text = "My Third",
+			icon = "Interface\\AddOns\\MyAddon\\Media\\icon3",
+			onClick = function() end,
+		}) }
+		r.otherFirst = { P.RegisterMenuItem({
+			addon = "OtherAddon",
+			text = "Broken Click",
+			onClick = function() error("boom click") end,
+		}) }
+		r.otherSecond = { P.RegisterMenuItem({
+			addon = "OtherAddon",
+			text = "Broken Shown",
+			onClick = function() end,
+			shown = function() error("boom shown") end,
+		}) }
+		r.otherThirdCapped = { P.RegisterMenuItem({
+			addon = "OtherAddon",
+			text = "Other Third",
+			onClick = function() end,
+		}) }
+
+		local function snapshot(openFn)
+			openFn()
+			local items, rows, iconTex = PolestarMenu.psItems, {}, nil
+			for _, row in ipairs(PolestarMenu.rows) do
+				if row:IsShown() then
+					local t = row.Text:GetText()
+					rows[#rows + 1] = t
+					if t == "My First" and row.Icon:IsShown() then iconTex = row.Icon:GetTexture() end
+				end
+			end
+			local tail = {}
+			for i = math.max(1, #items - 3), #items do
+				tail[#tail + 1] = items[i].separator and "---" or items[i].text
+			end
+			P.Widgets.HideMenu()
+			return { rows = rows, tail = tail, icon = iconTex }
+		end
+
+		local function clickRow(openFn, text)
+			openFn()
+			for _, row in ipairs(PolestarMenu.rows) do
+				if row:IsShown() and row.Text:GetText() == text then
+					row:GetScript("OnClick")(row)
+					return true
+				end
+			end
+			return false
+		end
+
+		local openMinimap = function() P.Maps.ShowMenu(PolestarMinimapButton) end
+		local openGuide = function() GF.OpenMenu(GF.menuButton) end
+
+		r.minimapHidden = snapshot(openMinimap)
+		r.guideHidden = snapshot(openGuide)
+		r.shownErrorsAfterTwoOpens = #errors
+
+		showSecond = true
+		r.minimapShown = snapshot(openMinimap)
+		r.guideShown = snapshot(openGuide)
+
+		r.clickedGood = clickRow(openMinimap, "My First")
+		r.clickedSecond = clickRow(openGuide, "My Second")
+		r.clicks = clicks
+
+		r.clickedBroken1 = clickRow(openMinimap, "Broken Click")
+		r.clickedBroken2 = clickRow(openGuide, "Broken Click")
+		r.totalErrors = #errors
+		local after = snapshot(openMinimap)
+		r.menuStillWorks = after.rows[#after.rows]
+		emit(r)
+	"#,
+	);
+	assert_eq!(out["badSpec"], json!([false, "spec must be a table"]));
+	assert_eq!(out["badText"], json!([false, "missing text"]));
+	assert_eq!(out["badClick"], json!([false, "missing onClick"]));
+	assert_eq!(out["badIcon"], json!([false, "icon must be a string"]));
+	assert_eq!(out["badShown"], json!([false, "shown must be a function"]));
+	assert_eq!(out["first"], json!([true]));
+	assert_eq!(out["second"], json!([true]));
+	assert_eq!(out["thirdCapped"], json!([false, "at most 2 menu items per addon"]));
+	assert_eq!(out["otherFirst"], json!([true]));
+	assert_eq!(out["otherSecond"], json!([true]));
+	assert_eq!(out["otherThirdCapped"], json!([false, "at most 2 menu items per addon"]));
+	assert_eq!(out["minimapHidden"]["tail"], json!(["Report a problem", "---", "My First", "Broken Click"]));
+	assert_eq!(out["guideHidden"]["tail"], json!(["Reset everything", "---", "My First", "Broken Click"]));
+	assert_eq!(out["minimapHidden"]["icon"], "Interface\\AddOns\\MyAddon\\Media\\icon");
+	assert_eq!(out["guideHidden"]["icon"], "Interface\\AddOns\\MyAddon\\Media\\icon");
+	assert_eq!(out["shownErrorsAfterTwoOpens"], 1, "shown() error is reported once across menu opens");
+	assert_eq!(out["minimapShown"]["tail"], json!(["---", "My First", "My Second", "Broken Click"]));
+	assert_eq!(out["guideShown"]["tail"], json!(["---", "My First", "My Second", "Broken Click"]));
+	assert_eq!(out["clickedGood"], true);
+	assert_eq!(out["clickedSecond"], true);
+	assert_eq!(out["clicks"], 11);
+	assert_eq!(out["clickedBroken1"], true);
+	assert_eq!(out["clickedBroken2"], true);
+	assert_eq!(out["totalErrors"], 2, "each broken callback (shown, onClick) is reported once");
+	assert_eq!(out["menuStillWorks"], "Broken Click");
+}
+
+#[test]
+fn register_menu_item_rows_are_reachable_with_the_gamepad() {
+	let out = run_menus(
+		r#"
+		local P = Polestar
+		local G, GF = P.Gamepad, P.UI.GuideFrame
+		P.Set("gamepad.withMouse", true)
+		local clicked = 0
+		P.RegisterMenuItem({ addon = "PadAddon", text = "Pad Action", onClick = function() clicked = clicked + 1 end })
+
+		GF.OpenMenu(GF.menuButton)
+		local reached = false
+		for _ = 1, 40 do
+			local w = G.Focused(PolestarMenu)
+			local label = w and rawget(w, "Text") and w.Text:GetText()
+			if label == "Pad Action" then
+				reached = true
+				break
+			end
+			stub.press("PADDDOWN")
+		end
+		if reached then stub.press("PAD1") end
+		emit({ reached = reached, clicked = clicked, closed = not PolestarMenu:IsShown() })
+	"#,
+	);
+	assert_eq!(out, json!({ "reached": true, "clicked": 1, "closed": true }));
+}

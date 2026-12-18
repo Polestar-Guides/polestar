@@ -235,6 +235,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			add({ text = reset.text, icon = "reset", color = "danger", confirm = true, disabled = not hasGuide, tip = reset.tip,
 				onClick = function() if E and E.ResetProgress then E.ResetProgress(reset.everything) end end })
 		end
+		-- Rows registered by other addons (Polestar.RegisterMenuItem, #4271):
+		-- always in their own section at the bottom, under a divider.
+		local extra = ns.MenuItems and ns.MenuItems()
+		if extra and #extra > 0 then
+			group()
+			for _, it in ipairs(extra) do add(it) end
+		end
 		-- A skin's own entries (Skin API 2, hooks.guideMenu(items, button)): it
 		-- may add, remove or reorder them; the list is made anew at each opening.
 		GF.Hook("guideMenu", items, button)

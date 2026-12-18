@@ -43,6 +43,7 @@ Polestar.Compat.IsQuestCompleted(questID) -> boolean
 Polestar.Compat.IsQuestReadyForTurnIn(questID) -> boolean
 Polestar.API.IsItemNeeded(itemID) -> boolean
 Polestar.API.PaintBagButton(button, bag, slot, link)
+Polestar.RegisterMenuItem(spec) -> true | false, reason
 Polestar.On(message, handler) -> handle
 Polestar.Off(handle)
 ```
@@ -166,6 +167,46 @@ fires nothing.
 A bag addon with an extension point of its own needs none of this: Polestar
 registers itself with Baganator's and BagSmith's corner widgets and with
 EllesmereUI Bags' overlay icons, and hooks the game's own bag frames.
+
+### A row in Polestar's menus
+
+`Polestar.RegisterMenuItem(spec)` adds a row from another addon to both the
+minimap button's menu and the guide window's `…` menu. It is a
+backward-compatible addition to `Polestar.API.version` 1.
+
+```lua
+Polestar.RegisterMenuItem({
+	text = "My Addon",
+	icon = "Interface\\AddOns\\MyAddon\\Media\\icon",
+	onClick = function() MyAddon.Open() end,
+	shown = function() return true end,
+})
+```
+
+`spec` fields:
+
+- `text` (required): non-empty string shown on the row.
+- `onClick` (required): function run when the row is clicked.
+- `icon` (optional): path to a 16×16 single-colour texture, drawn in the menu's
+  text colour like Polestar's glyphs.
+- `shown` (optional): function called each time a menu opens; the row is listed
+  only while it returns a truthy value.
+- `addon` (optional): your addon's name (when omitted, Polestar reads it from
+  `icon` or the call stack).
+
+Rules:
+
+- Registered rows sit in their own section at the bottom of each menu, under a
+  divider, never between Polestar's own rows.
+- At most 2 rows per addon.
+- `onClick` and `shown` run under `pcall`: an error is reported once and never
+  breaks the menu.
+- Rows are reachable with the gamepad like Polestar's own (`UI/Gamepad.lua`).
+  With the game's gamepad interface on, a row must not run slash commands
+  (see [ARCHITECTURE.md](ARCHITECTURE.md), gamepad section).
+
+Returns `true`, or `false, reason` ("spec must be a table", "missing text",
+"missing onClick", "at most 2 menu items per addon", ...). Fires nothing.
 
 ### Messages
 
