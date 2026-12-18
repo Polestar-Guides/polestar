@@ -1425,6 +1425,10 @@ function ns.SetGuideAwayInside(away)
 	ns.Fire("GUIDE_SHOWN", ns.GuideShown())
 end
 
+function ns.GuideAwayInside()
+	return awayInside
+end
+
 ---------------------------------------------------------------------------
 -- Out of sight. Some UI addons follow the guide's steps in their own quest
 -- tracker and route, and keep one arrow on screen by turning Polestar's
