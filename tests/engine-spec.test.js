@@ -142,3 +142,25 @@ test('a specialization picked once the route passed its steps brings the guide b
 	assert.equal(kept.live, 5, 'skipped by hand, the step is not brought back by picking again');
 	assert.equal(kept.steps[1].status, 'skipped');
 });
+
+test('a learned specialization does not hold the route at a later choice its section passed; a picked one\'s quest work still waits', () => {
+	const MASTERY = ['section Blacksmithing 245-270',
+		'step Choose your weapon mastery',
+		'  when !knows 17041',
+		'  when !knows 17040',
+		'  when spec 9787',
+		'  spec 17041 npc 197 either',
+		'  spec 17040 npc 197 either',
+		'  task "Not now" either',
+		'step The axe quest',
+		'  when spec 17041',
+		'  when !knows 17041',
+		'  when spec 9787',
+		'  task "Axe work"',
+		'section Blacksmithing 270-290', 'step The next range', '  task "Next range"'];
+	const [opened, picked] = playGuide(MASTERY, `snap()
+		E.ToggleGoal(1, 1)
+		snap()`, 'w.learnSkill(164, "Blacksmithing", 280, 300); w.learnSpell(9787)');
+	assert.equal(opened.live, 3, 'a Weaponsmith past 270 with no mastery opens at the range the skill is in');
+	assert.equal(picked.live, 2, 'Axesmith picked later: its quest work is next');
+});

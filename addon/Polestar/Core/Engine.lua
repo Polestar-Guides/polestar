@@ -1574,10 +1574,11 @@ function Own.wayGated(step)
 	return false
 end
 
--- Whether step's `when` asks for a specialisation (Own.specHolds): a pick the player may make after the route passed it.
+-- Whether step's `when` asks for a specialisation not yet learned (Own.specState): a pick the player may make after
+-- the route passed it. A learned one is no pick to wait for, so a step behind it passes with its section.
 function Own.specGated(step)
 	for _, p in ipairs(step.when or NONE) do
-		if p.k == "spec" and not p.neg then return true end
+		if p.k == "spec" and not p.neg and Own.specState(p.spell, p.specs) ~= "known" then return true end
 	end
 	return false
 end
