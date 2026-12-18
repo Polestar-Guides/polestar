@@ -2012,7 +2012,7 @@ fn the_header_menu_picker_new_tab_compact_transparent_lock_destructive_items_ask
 	.remove(0);
 	assert_eq!(
 		out["items"],
-		json!(["All steps", "Choose guide", "Go to\u{2026}", "Open in new tab", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
+		json!(["All steps", "Choose guide", "Go to\u{2026}", "Open in new tab", "Quest Blocker", "Quick settings", "Settings", "Reset guide progress", "Reset everything"]),
 		"each group A to Z; Skip, the bug and Lookup are in the header, so not in the menu; Go to\u{2026} and All steps, its header button not showing here, are; nothing to hand in, nothing to clean and the default size leave out their rows"
 	);
 	assert_eq!(out["bar"], json!(["Compact mode", "Super compact", "Transparent", "Lock window", "Pause"]), "the window's toggles are the bar on top");
@@ -2049,8 +2049,9 @@ fn the_menu_offers_the_quest_log_cleanup_with_its_count_and_leaves_it_out_when_t
 		Polestar.RoutePlan.Unneeded = function() return nil end
 		emit({ two = two, before = before, opened = opened, none = none, unsettled = items() })"#)
 	.remove(0);
+	assert_eq!(out["two"][4], "Quest Blocker", "the guide group ends with the blocker");
 	assert_eq!(
-		out["two"][4], "Clean up quest log (2)",
+		out["two"][5], "Clean up quest log (2)",
 		"the quest log's group, after the guide's (Go to\u{2026} and All steps among them, its header button not showing here); nothing to hand in, so no hand-in row"
 	);
 	assert_eq!(out["before"], false);

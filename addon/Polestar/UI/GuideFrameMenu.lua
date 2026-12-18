@@ -153,6 +153,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not lite and UI.ShowGoTo then
 			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
 		end
+		if not lite and hasGuide and UI.QuestBlocker then
+			add({ text = L["Quest Blocker"], icon = "search", onClick = UI.QuestBlocker.Show })
+		end
 		if hasGuide and UI.StepList and not inHeader("AllSteps") then
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
 		end

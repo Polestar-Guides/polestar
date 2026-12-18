@@ -58,6 +58,7 @@
 	<Script file="CommandBox.lua"/>
 	<Script file="QuestRoom.lua"/>
 	<Script file="Upgrades.lua"/>
+	<Script file="QuestBlocker.lua"/>
 	<Script file="Report.lua"/>
 	<Script file="Packs.lua"/>
 	<Script file="Import.lua"/>
