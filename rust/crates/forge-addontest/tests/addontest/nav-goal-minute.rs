@@ -69,25 +69,45 @@ fn walking_away_from_one_elwynn_goal_for_a_minute_reuses_work() {
 	let ordinary = control["asks"].as_array().unwrap();
 	let warm = kept["asks"].as_array().unwrap();
 	assert!(ordinary.len() >= 2 && warm.len() >= 2);
-	assert!(warm.iter().all(|a| a["skipped"].as_u64().unwrap() > 0));
+	// A local rejoin (#6495) never projects the distant goal.
+	let full = |a: &&Value| a["rejoined"] == false;
+	assert!(warm.iter().filter(full).count() >= 2);
+	assert!(warm.iter().filter(full).all(|a| a["skipped"].as_u64().unwrap() > 0));
 	let work = |asks: &[Value]| -> u64 { asks.iter().map(|a| a["expansions"].as_u64().unwrap()).sum() };
 	let profiling = std::env::var("POLESTAR_GOAL_PROFILE").as_deref() == Ok("1");
-	if profiling {
-		eprintln!("longest repeated goal resume: {:.3} ms", kept["longest"].as_f64().unwrap());
-		eprintln!("resumes over the active slice: {} of {}", kept["late"], kept["resumes"]);
-	} else {
+	if !profiling {
 		assert_eq!(ordinary.len(), warm.len());
-		assert_eq!(work(warm), work(ordinary));
+		for (i, (a, b)) in ordinary.iter().zip(warm).enumerate() {
+			for key in ["rejoined", "expansions", "cost", "line", "wait", "bearing"] {
+				assert!(!a[key].is_null(), "missing {key} on request {}", i + 1);
+				assert_eq!(a[key], b[key], "{key} on request {}", i + 1);
+			}
+		}
 		let skipped: u64 = warm.iter().map(|a| a["skipped"].as_u64().unwrap()).sum();
 		eprintln!("skipped {skipped} goal projections");
 		assert!(skipped > work(warm) / 2, "{skipped} fewer goal projections");
 	}
 	for (mode, run, asks) in [("control", &control, ordinary), ("reuse", &kept, warm)] {
-		eprintln!("walk-away minute, native inflater, {mode}: {} full re-asks, {} total expansions, worst simulated frame {:.2} ms CPU", asks.len(), work(asks), run["worstFrameMs"].as_f64().unwrap());
+		let searches = asks.iter().filter(full).count();
+		eprintln!(
+			"walk-away minute, native inflater, {mode}: {searches} full re-asks, {} rejoins, {} total expansions, worst simulated frame {:.2} ms CPU",
+			asks.len() - searches,
+			work(asks),
+			run["worstFrameMs"].as_f64().unwrap()
+		);
+		if profiling {
+			for (label, key) in [("search or delivery", "repeats"), ("other work", "other")] {
+				let stats = &run[key];
+				eprintln!("  {label} pumps over the active slice: {} of {}, longest {:.3} ms", stats["late"], stats["frames"], stats["longest"].as_f64().unwrap());
+			}
+		}
+		assert!(run["repeats"]["frames"].as_u64().unwrap() >= asks.len() as u64);
 		for (i, a) in asks.iter().enumerate() {
 			let cpu = a["cpuMs"].as_f64().unwrap();
-			assert!(cpu > 0.0);
-			eprintln!("  ask {}: {} expansions, {cpu:.2} ms CPU, {} slices", i + 1, a["expansions"], a["slices"]);
+			let delivery = a["deliveryMs"].as_f64().unwrap();
+			assert!(cpu > 0.0 && delivery > 0.0);
+			assert!(a["wait"].as_u64().unwrap() > 0);
+			eprintln!("  ask {}: {} expansions, {cpu:.2} ms CPU, {delivery:.2} ms delivery, {} resumes, {} frames to answer", i + 1, a["expansions"], a["resumes"], a["wait"]);
 		}
 	}
 }

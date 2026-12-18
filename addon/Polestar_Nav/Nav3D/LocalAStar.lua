@@ -128,6 +128,7 @@ local function prepareCtx(a, st, opts, sx, sy, gx, gy, hasGoal, policyCheck)
 	ctx.bestGoalYards = 0
 	ctx.hasGoal = hasGoal and true or false
 	ctx.policyCheck = policyCheck
+	ctx.repeatGoal = tOpts and tOpts.goalSearch and tOpts.repeatGoal
 	ctx.corridorBox = tOpts and tOpts.corridorBox or nil
 	ctx.readOnly = tOpts and (tOpts.readOnly and true or false) or false
 	return ctx
@@ -724,8 +725,18 @@ local function expandTrailLinks(a, ctx)
 	end
 end
 
+-- An internal step costs at least its planar length times the minimum
+-- terrain price. By the triangle inequality, a new g+h cannot beat uF.
+-- Only skip when the recorded score already meets that lower bound.
+local function settled(a, ctx, slot, uF)
+	if a.stamp[slot] ~= a.gen + 1 then return false end
+	if not ctx.hasGoal then return a.gScore[slot] <= uF end
+	local dx, dy = ctx.gx - a.ex[slot], ctx.gy - a.ey[slot]
+	return a.gScore[slot] + sqrt(dx * dx + dy * dy) * ctx.multMin <= uF
+end
+
 -- Expand all internal, cross-tile, off-mesh, and SetTrail neighbors of (uTile, uPoly).
-local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
+local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse, uF)
 	local ux, uy, uz = a.ex[uSlot], a.ey[uSlot], a.ez[uSlot]
 	local uW, uWater, uArea = polyWeight(ctx, uTile, uPoly, ux, uy, uz)
 	ctx.uId, ctx.uG, ctx.uY = uId, a.gScore[uSlot], a.yScore[uSlot]
@@ -739,11 +750,12 @@ local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
 	local coff = floor(pv / 32)
 	local c = uTile.c
 
+	local prune = ctx.repeatGoal and not ctx.policyCheck and uW >= ctx.multMin
 	-- 1. Internal polygon edges.
 	for e = 0, nv - 1 do
 		local ck = c[coff + e + 1]
 		local nbrPoly = floor(ck / 65536)
-		if nbrPoly > 0 then
+		if nbrPoly > 0 and not (prune and settled(a, ctx, uSlot - uPoly + nbrPoly, uF)) then
 			local vA = ck % 65536
 			local vB = c[coff + ((e + 1) % nv) + 1] % 65536
 			local ax, ay, az = Spatial.VertXYZ(uTile, vA)
@@ -760,14 +772,20 @@ local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
 			local ntx = uTile.tx + SIDE_DTX[side]
 			local nty = uTile.ty + SIDE_DTY[side]
 			if tileInBox(ctx, ntx, nty) then
-				local nbrTile
-				if ctx.readOnly then
-					nbrTile = TileStore.GetLoaded(ctx.st, ntx, nty)
+				local nbrTile, xl
+				local linked = ctx.repeatGoal and uTile.xNbr[side]
+				if linked and ctx.st.tiles[linked.key] == linked then
+					nbrTile, xl = linked, uTile.xLinks[side]
+					if not ctx.readOnly then TileStore.Touch(ctx.st, linked) end
 				else
-					nbrTile = TileStore.GetTile(ctx.st, ntx, nty)
+					if ctx.readOnly then
+						nbrTile = TileStore.GetLoaded(ctx.st, ntx, nty)
+					else
+						nbrTile = TileStore.GetTile(ctx.st, ntx, nty)
+					end
+					if nbrTile then xl = TileStore.LinkSide(uTile, side, nbrTile) end
 				end
 				if nbrTile then
-					local xl = TileStore.LinkSide(uTile, side, nbrTile)
 					local pl = xl and xl[uPoly]
 					if pl then
 						local sideBase = 8 + (side * 4) -- 8, 16, 24, 32
@@ -946,7 +964,7 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 						end
 					end
 				end
-				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, false)
+				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, false, uF)
 			end
 		end
 	end
@@ -1202,7 +1220,7 @@ function Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, targets, opts, reve
 			end
 
 			if remaining > 0 then
-				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
+				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse, uG)
 			end
 		end
 	end

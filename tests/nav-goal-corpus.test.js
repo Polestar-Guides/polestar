@@ -80,3 +80,97 @@ emit(true)`,
 	});
 	assert.deepEqual(emitted, [true]);
 });
+
+for (const [cap, elapsed] of [[0.5, 0.12], [3, 2]]) {
+	test(`a repeat leaves a cold load for the next frame after ${elapsed} ms of ${cap} ms`, () => {
+		const files = navFiles(path.join(ROOT, 'addon/Polestar_Nav'));
+		const { emitted } = runAddon({
+			stubs: ['stub_encoding.lua'],
+			addons: [{ name: 'Polestar_Nav', files }],
+			script: `
+local P = Polestar_NavEngine
+local queue, owner = {}, {}
+P.after = function(f) queue[#queue+1]=f end
+local cap = ${cap}
+P.sliceMin, P.sliceMax, P.budget = cap, cap, cap
+local now = 0
+P.clock = function() return now end
+local function step()
+	now = now + 16
+	assert(table.remove(queue,1), "missing pump")()
+end
+local goal = {x=-9978,y=214,z=30.456078186035,reach=10}
+local answered
+local function ask(x)
+	answered = false
+	return P.Find(0,{x=x,y=22,z=58},goal,function(line,cost)
+		assert(line,tostring(cost))
+		answered = true
+	end,{goalSearch=owner,profile="Alliance",walkLevel=60})
+end
+ask(-9434)
+while #queue>0 do step() end
+assert(answered and owner.box)
+P.ClearCaches()
+local checkpoint, paused, loaded = P.Checkpoint
+P.Checkpoint = function(cold)
+	if cold == true and not paused then
+		paused = true
+		assert(P.lastSlice==cap, "unexpected clock budget")
+		now = now + ${elapsed}
+		checkpoint(cold)
+		loaded = true
+	else
+		checkpoint(cold)
+	end
+end
+local job = ask(-9435)
+assert(job.repeatGoal)
+while not paused do step() end
+assert(not loaded and not answered, "the load spent the reserved time in the same frame")
+while #queue>0 do step() end
+assert(loaded and answered)
+emit(true)`,
+		});
+		assert.deepEqual(emitted, [true]);
+	});
+}
+
+test('tile eviction respects access order, search pins and the floor reader after a repeat', () => {
+	const files = navFiles(path.join(ROOT, 'addon/Polestar_Nav'));
+	const { emitted } = runAddon({
+		stubs: ['stub_encoding.lua'],
+		addons: [{ name: 'Polestar_Nav', files }],
+		script: `
+-- Use an isolated cache with the shipped map and a limit chosen to evict one tile.
+local ns = {Path={}}
+assert(loadfile("addon/Polestar_Nav/Nav3D/TileStore.lua"))("Polestar_Nav",ns)
+local T = ns.Nav3DTileStore
+local st = assert(T.State(0))
+local x,y = T.WorldToTile(st,-9434,22)
+local function at(i) return T.GetLoaded(st,x+i,y) end
+for _=1,2 do
+	local a = assert(T.GetTile(st,x,y))
+	local b = assert(T.GetTile(st,x+1,y))
+	local c = assert(T.GetTile(st,x+2,y))
+	local d = assert(T.GetTile(st,x+3,y))
+	a.pin = 1
+	T.KeepReader(st,b)
+	assert(T.GetTile(st,x+2,y)==c)
+	ns.Path.restTileKB = T.CacheStats()-.01
+	T.Rest()
+	assert(at(0)==a and at(1)==b and at(2)==c and not at(3))
+	assert(not c.xNbr[0])
+	local fresh = assert(T.GetTile(st,x+3,y))
+	assert(fresh~=d and c.xNbr[0]==fresh)
+	a.pin = 0
+	T.DropReader()
+	T.Rest()
+	assert(not at(0) and at(1)==b and at(2)==c and at(3)==fresh)
+	T.ClearCaches()
+	assert(T.CacheStats()==0 and not at(1))
+end
+emit(true)`,
+	});
+	assert.deepEqual(emitted, [true]);
+});

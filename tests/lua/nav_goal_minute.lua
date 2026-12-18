@@ -36,44 +36,66 @@ assert(#trace==3600)
 yards=#trace*7*frame
 P.ClearCaches()
 
--- Attribute actual CPU only while each full search coroutine runs. The scheduler
--- reads a separate deterministic clock, so host load cannot move the player.
-local elapsed, resume = {}, coroutine.resume
-local longest, resumes, late = 0, 0, 0
+-- Count the entire scheduler slice on a frame that runs a re-ask or its
+-- callback. It includes setup and any other jobs in that pump. A coroutine
+-- can resume more than once in a frame. Measure the wait through delivery.
+local asks, tracked, initial = {}, {}, nil
+local moving, active, delivered = false, false, nil
+local function counters() return {longest=0,frames=0,late=0} end
+local repeats, other = counters(), counters()
+local onSlice = P.onSlice
+P.onSlice = function(name, spent)
+	if onSlice then onSlice(name, spent) end
+	if name ~= "Polestar_Nav/PathJobs" then return end
+	if moving or active then
+		local c = active and repeats or other
+		c.longest = math.max(c.longest,spent)
+		c.frames = c.frames+1
+		if spent > P.lastSlice then c.late = c.late+1 end
+	end
+	active = false
+end
+
+local resume = coroutine.resume
 coroutine.resume = function(thread, job, ...)
-	if type(job) ~= "table" or elapsed[job] == nil then return resume(thread, job, ...) end
+	local r = type(job)=="table" and tracked[job.owner or job]
+	if not r then return resume(thread, job, ...) end
+	active = true
 	local began = os.clock()
 	local ok, points, cost = resume(thread, job, ...)
 	local spent = (os.clock() - began) * 1000
-	if job.repeatGoal then
-		longest = math.max(longest, spent)
-		resumes = resumes + 1
-		if spent > P.lastSlice then late = late + 1 end
-	end
-	elapsed[job] = elapsed[job] + spent
+	if job.notify then r.deliveryMs = r.deliveryMs+spent else r.cpuMs = r.cpuMs+spent end
 	return ok, points, cost
 end
 
-local asks,initial = {},nil
-local moving = false
 local find = P.Find
 P.Find = function(map,from,to,callback,opts)
 	local o = {}
 	for k,v in pairs(opts) do o[k]=v end
 	if not reuse then o.goalSearch=nil end
-	local r = {}
-	if moving then asks[#asks+1]=r end
+	local started = stub.now
+	local r = {cpuMs=0, deliveryMs=0}
 	local handle = find(map,from,to,function(line,cost,job)
 		assert(line,tostring(cost))
 		if not initial then initial=line end
-		r.expansions,r.skipped = job.expansions,job.goalSkips or 0
-		r.cpuMs,r.slices = elapsed[job],job.frames
+		r.expansions,r.skipped,r.resumes = job.expansions,job.goalSkips or 0,job.frames
+		r.rejoined = job.rejoined == true
+		if not profiling and tracked[job] then
+			r.cost, r.line = cost, {}
+			for i,p in ipairs(line) do r.line[i] = {x=p.x,y=p.y,z=p.z} end
+		end
 		callback(line,cost,job)
+		r.wait = math.floor((stub.now-started)/frame+.5)
+		-- The callback can yield while preparing the line. Sample its bearing
+		-- only on the frame where it actually replaces the old walk.
+		if r.line then delivered = r end
 	end,o)
 	-- Hold scheduling fixed in the deterministic replay so each pair starts
 	-- at the same XYZ. The timed profile runs the unmodified control.
-	if moving and not reuse and not profiling then handle.repeatGoal=true end
-	elapsed[handle] = 0
+	if moving then
+		if not reuse and not profiling then handle.repeatGoal=true end
+		asks[#asks+1], tracked[handle] = r, r
+	end
 	return handle
 end
 place(start)
@@ -83,7 +105,11 @@ local worstFrame = 0
 local function sample()
 	local began = os.clock()
 	stub.advance(frame,frame)
-	N.Sample()
+	local state, _, _, north, west, measured = N.Sample()
+	if delivered then
+		delivered.bearing = {state=state,north=north,west=west,measured=not not measured}
+		delivered = nil
+	end
 	if moving then worstFrame=math.max(worstFrame,(os.clock()-began)*1000) end
 end
 for i=1,1200 do
@@ -95,6 +121,10 @@ moving=true
 nav.speed=7
 for _,p in ipairs(trace) do place(p);sample() end
 moving=false
-for i=1,300 do sample() end
-for _,r in ipairs(asks) do assert(r.expansions and r.expansions>0,"unfinished re-ask") end
-emit({longest=longest, resumes=resumes, late=late, frames=#trace,yards=yards,asks=asks,worstFrameMs=worstFrame,startDistance=distance(start),endDistance=distance(trace[#trace])})
+-- A slow machine can still be delivering the last request when movement stops.
+for i=1,1200 do
+	if not asks[#asks] or asks[#asks].wait then break end
+	sample()
+end
+for _,r in ipairs(asks) do assert(r.expansions and r.expansions>0 and r.wait,"unfinished re-ask") end
+emit({repeats=repeats,other=other,frames=#trace,yards=yards,asks=asks,worstFrameMs=worstFrame,startDistance=distance(start),endDistance=distance(trace[#trace])})

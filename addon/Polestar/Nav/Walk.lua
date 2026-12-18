@@ -241,6 +241,7 @@ ns.RegisterDefaults("nav", { navRouting = true, routeStyle = "balanced" })
 
 local STRAY = 25            -- yards off the path: ask again
 local WK = {
+	STOP_RADIUS = 15, -- default radius in yards of a mapped chokepoint
 	PACK = "Polestar_Nav",
 	JOIN = 50,              -- yards from a path's start: its first turn there, outdoors, is joining a road (Nav/Follow.lua)
 	ASK_EVERY = 2,          -- seconds between asks for the same goal
@@ -555,17 +556,46 @@ function Walk.Clear()
 	end
 end
 
--- see: the line check (sight, below) to smooth the path with once (Nav/Follow.lua Follow.Smooth), or nil.
-local function took(points, see)
-	Walk.trail.retire()
-	Walk.trail.lostC = nil
+local function walkBounds(xs, ys, n)
+	local minX, maxX, minY, maxY = huge, -huge, huge, -huge
+	for i = 1, n do
+		local x, y = xs[i], ys[i]
+		if x < minX then minX = x end
+		if x > maxX then maxX = x end
+		if y < minY then minY = y end
+		if y > maxY then maxY = y end
+	end
+	return minX, maxX, minY, maxY
+end
+
+-- Limit the final, uninterrupted split to chokepoints near the walk.
+-- Smoothing only removes vertices, so the raw bounds cover every result.
+local function nearbyStops(xs, ys, n, pause)
+	local packed = type(_G.PolestarNavChokepoints) == "table" and _G.PolestarNavChokepoints[gc]
+	if type(packed) ~= "table" then return end
+	local near = { source = packed }
+	local minX, maxX, minY, maxY = walkBounds(xs, ys, n)
+	for i, e in ipairs(packed) do
+		if i % 64 == 0 then pause() end
+		if type(e) == "table" and e.wx and e.wy and e.kind then
+			local r = tonumber(e.r) or WK.STOP_RADIUS
+			if e.wx + r >= minX and e.wx - r <= maxX and e.wy + r >= minY and e.wy - r <= maxY then
+				near[#near+1] = e
+			end
+		end
+	end
+	return near
+end
+
+local function prepareWalk(points, see, xs, ys, zs, ready, pause)
+	local goalX, goalY = gx, gy
 	local n = 0
 	local detail, boarding, covered
 	for i = 1, #points do
 		local p = points[i]
 		if type(p) == "table" and p.x and p.y then
 			n = n + 1
-			ptsX[n], ptsY[n], ptsZ[n] = p.x, p.y, type(p.z) == "number" and p.z or false
+			xs[n], ys[n], zs[n] = p.x, p.y, type(p.z) == "number" and p.z or false
 			if p.boarding and p.rideFrom == points[i-1] then
 				boarding = boarding or {}
 				boarding[n] = p.boarding
@@ -574,7 +604,7 @@ local function took(points, see)
 				-- under the deck with no way to board.
 				covered = covered or {}
 				for j = n - 1, 1, -1 do
-					if boarding[j] or (ptsX[j] - ptsX[n-1])^2 + (ptsY[j] - ptsY[n-1])^2 > 25^2 then break end
+					if boarding[j] or (xs[j] - xs[n-1])^2 + (ys[j] - ys[n-1])^2 > 25^2 then break end
 					covered[j] = "ramp"
 				end
 			end
@@ -588,36 +618,62 @@ local function took(points, see)
 			end
 		end
 	end
-	ptsX.covered = covered
-	ptsX.detail, ptsX.absoluteDry, ptsX.boarding = detail, points.absoluteDry, boarding
-	if see and not points.absoluteDry then n = Nav.follow.Smooth(ptsX, ptsY, ptsZ, n, see, not (IsIndoors and IsIndoors())) end
+	local near = pause and nearbyStops(xs, ys, n, pause)
+	xs.covered = covered
+	xs.detail, xs.absoluteDry, xs.boarding = detail, points.absoluteDry, boarding
+	if see and not points.absoluteDry then n = Nav.follow.Smooth(xs, ys, zs, n, see, not (IsIndoors and IsIndoors()), nil, nil, pause) end
 	-- On the way to a lift two ramps can run back past one another.
 	-- Cutting across the short landing between them leaves the player
 	-- below the platform. Keep both turns, without crossing the ride.
 	if boarding then
 		for i = 2, n - 2 do
-			local a, b = ptsZ[i-1], ptsZ[i+2]
-			if a and b and abs(b-a) > 10 and (ptsX[i+1]-ptsX[i])^2 + (ptsY[i+1]-ptsY[i])^2 < 20^2
+			local a, b = zs[i-1], zs[i+2]
+			if a and b and abs(b-a) > 10 and (xs[i+1]-xs[i])^2 + (ys[i+1]-ys[i])^2 < 20^2
 				and not (boarding[i] or boarding[i+1] or boarding[i+2]) then
-				local dot = (ptsX[i]-ptsX[i-1])*(ptsX[i+2]-ptsX[i+1]) + (ptsY[i]-ptsY[i-1])*(ptsY[i+2]-ptsY[i+1])
+				local dot = (xs[i]-xs[i-1])*(xs[i+2]-xs[i+1]) + (ys[i]-ys[i-1])*(ys[i+2]-ys[i+1])
 				if dot < 0 then covered[i], covered[i+1] = true, true end
 			end
 		end
 	end
-	for i = n + 1, count do ptsX[i], ptsY[i], ptsZ[i] = nil, nil, nil end
-	count = n
-	left[n + 1] = nil
+	-- Marking a long path can test thousands of segments. Use the same
+	-- private buffers as smoothing until the entire reply is ready.
+	local distances = ready and ready.left or left
+	distances[n + 1] = nil
 	if n > 0 then
-		local dx, dy = gx - ptsX[n], gy - ptsY[n]
-		left[n] = sqrt(dx * dx + dy * dy)
+		local dx, dy = goalX - xs[n], goalY - ys[n]
+		distances[n] = sqrt(dx * dx + dy * dy)
 		for i = n - 1, 1, -1 do
-			dx, dy = ptsX[i + 1] - ptsX[i], ptsY[i + 1] - ptsY[i]
-			left[i] = left[i + 1] + sqrt(dx * dx + dy * dy)
+			dx, dy = xs[i + 1] - xs[i], ys[i + 1] - ys[i]
+			distances[i] = distances[i + 1] + sqrt(dx * dx + dy * dy)
 		end
 	end
-	idx, shape = 1, nil
+	Nav.follow.Mark(xs, ys, zs, distances, n, ready or fstate, pause)
+	return n, near
+end
+
+-- A reply owns its buffers until the last checkpoint. Pass them to took
+-- only after checking that the live arrow still expects this reply.
+local staged
+
+-- see: the line check (sight, below) to smooth the path with once (Nav/Follow.lua Follow.Smooth), or nil.
+local function took(points, see)
+	Walk.trail.retire()
+	Walk.trail.lostC = nil
 	Nav.follow.Reset(fstate)
-	Nav.follow.Mark(ptsX, ptsY, ptsZ, left, n, fstate)
+	local n
+	if staged then
+		n, left = staged.n, staged.left
+		fstate.dbl, fstate.marked = staged.dbl, staged.marked
+		for i = 1, n do ptsX[i], ptsY[i], ptsZ[i] = staged.x[i], staged.y[i], staged.z[i] end
+		ptsX.covered, ptsX.detail = staged.x.covered, staged.x.detail
+		ptsX.absoluteDry, ptsX.boarding = staged.x.absoluteDry, staged.x.boarding
+	else
+		n = prepareWalk(points, see, ptsX, ptsY, ptsZ)
+	end
+	staged = nil
+	for i = n + 1, count do ptsX[i], ptsY[i], ptsZ[i] = nil, nil, nil end
+	count = n
+	idx, shape = 1, nil
 	landX, landY = nil, nil
 end
 
@@ -1529,12 +1585,29 @@ end
 -- taken (Follow.Smooth; sightC set to the path's continent first).
 local sightC, sightZ
 local aimC, aimX, aimY -- the arrow's aim at the last Aim, a point on the path (Walk.LastAim; Walk.SightAim while by sight)
-local function sight(x1, y1, x2, y2, z2, z1)
+local function sightAt(c, z, x1, y1, x2, y2, z2, z1)
 	local P = Nav.Path
 	local C = ns.Compat
 	local profile = C and C.GetPlayerFaction and C.GetPlayerFaction() or nil
-	local ok, clear = pcall(P.Sight, sightC, x1, y1, z1 or sightZ, x2, y2, z2 or nil, profile)
+	local ok, clear = pcall(P.Sight, c, x1, y1, z1 or z, x2, y2, z2 or nil, profile)
 	return ok and clear == true
+end
+local function sight(...)
+	return sightAt(sightC, sightZ, ...)
+end
+
+local function stageWalk(P, pc, points, rejoined)
+	local ready = { x = {}, y = {}, z = {}, left = {} }
+	-- Keep the starting floor across yields. A rejoin keeps its checked
+	-- turns, but can still pause while preparing its stops and marks.
+	local z = sightZ
+	local function check(...) return sightAt(pc, z, ...) end
+	local see = not rejoined and check or nil
+	local n, near = prepareWalk(points, see, ready.x, ready.y, ready.z, ready, P.Checkpoint)
+	ready.n = n
+	-- Allow room to install the new trail and split it at crossings.
+	P.Checkpoint(true)
+	return ready, near
 end
 
 -- The follower's reach check (Nav/Follow.lua `reach`): sight's line over indoor and city ground too (Path.Sight's
@@ -1709,6 +1782,12 @@ local function ask(P, pc, px, py, flat, terminal)
 	local to = { x = gx, y = gy, z = z, reach = z ~= nil and city.GOAL or nil }
 	local ok, handle = pcall(P.Find, pc, { x = px, y = py, z = sz, floors = floors }, to, function(points, reason, answer)
 		if token ~= mine then return end
+		local prepared, near
+		if type(answer) == "table" and answer.repeatGoal and type(points) == "table" and #points > 0
+			and P.Sight and P.Checkpoint and not points.absoluteDry then
+			prepared, near = stageWalk(P, pc, points, answer.rejoined)
+			if token ~= mine then return end
+		end
 		token, job = nil, nil
 		dropSketch()
 		-- A stray ask's router time, its retries' too, is the cost of its walk (Walk.Aim); a goal's first search is not, nor
@@ -1830,6 +1909,7 @@ local function ask(P, pc, px, py, flat, terminal)
 			if acc and away.stray == acc then away.cost, away.stray = acc[1] > 0 and acc[1] or nil, nil end
 			if P.Rush then P.Rush(false) end
 			Walk.blockedReason = nil
+			staged = prepared
 			sightC = gc
 			ptsX.checkedPolicy = Walk.checkedOnly and o or nil
 			aimC, aimX, aimY, lastLeft = nil, nil, nil, nil
@@ -1844,7 +1924,7 @@ local function ask(P, pc, px, py, flat, terminal)
 			end
 			landX, landY = px, py -- searched from here: the player may be well on by now (Walk.Aim catches up)
 			hubs = hubsOf(answer)
-			if Walk.Split then Walk.Split() end
+			if Walk.Split then Walk.Split(near) end
 		else
 			failed, failAt, failX, failY = true, GetTime(), px, py
 			-- A stray that found no walk sets no cost, and the last one no longer stands: the walk is asked again as a new one.
@@ -3580,9 +3660,9 @@ end
 
 -- The stops along the current path from where the player is, in order.
 -- -> stops, total (yards along the path from the player to the goal)
-function Walk.Stops(pc, px, py)
+function Walk.Stops(pc, px, py, near)
 	if count < 2 or not gc then return nil end
-	local SNAP = 15       -- yards: default distance from a chokepoint to the path
+	local SNAP = WK.STOP_RADIUS
 	local MIN_STEP = 20   -- yards: closer stops, or this close to either end, are dropped
 	local LOOK = 25       -- yards past a passage that tell which side is ahead
 	-- A chokepoint passed on this goal's walk (Walk.dropped) is a stop again AGAIN yards ahead along the path. (Local
@@ -3590,14 +3670,7 @@ function Walk.Stops(pc, px, py)
 	local dropped, AGAIN = Walk.dropped, 100
 	local _, _, _, _, here = project(px, py)
 	local total = left[1] - here
-	local minX, maxX, minY, maxY = huge, -huge, huge, -huge
-	for i = 1, count do
-		local x, y = ptsX[i], ptsY[i]
-		if x < minX then minX = x end
-		if x > maxX then maxX = x end
-		if y < minY then minY = y end
-		if y > maxY then maxY = y end
-	end
+	local minX, maxX, minY, maxY = walkBounds(ptsX, ptsY, count)
 	local found = {}
 	local function consider(e, kind)
 		local r = tonumber(e.r) or SNAP
@@ -3694,7 +3767,7 @@ function Walk.Stops(pc, px, py)
 				end
 			end
 		end
-		for _, e in ipairs(packed) do
+		for _, e in ipairs(near and near.source == packed and near or packed) do
 			if type(e) == "table" and e.wx and e.wy and e.kind and not (selected and selected[e]) then consider(e, e.kind) end
 		end
 	else
@@ -3757,7 +3830,7 @@ end
 
 -- Split the walk the arrow is on at its chokepoints (Travel.SplitWalk), once
 -- per path and once per plan.
-function Walk.Split()
+function Walk.Split(near)
 	local T = Nav.travel
 	if not (T and T.SplitWalk and gc) or count < 2 then return end
 	local C = ns.Compat
@@ -3774,7 +3847,7 @@ function Walk.Split()
 			if l.entry then Walk.dropped[l.entry] = true end
 		end
 	end
-	local stops, total = Walk.Stops(pc, px, py)
+	local stops, total = Walk.Stops(pc, px, py, near)
 	if stops then
 		local factor = ptsX.swimShare and Walk.SwimFactor(T.IsGhost and T.IsGhost(), gc)
 		local pace = factor and 1 + ptsX.swimShare * (factor - 1) or nil

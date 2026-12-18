@@ -104,8 +104,8 @@ function Backend.Spare(keep)
 	Scratch.Spare(keep)
 end
 
-function Backend.Scratch(saved)
-	return Scratch.Swap(saved)
+function Backend.Scratch(saved, lazy)
+	return Scratch.Swap(saved, lazy)
 end
 
 function Backend.Release()
