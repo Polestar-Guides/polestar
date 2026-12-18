@@ -132,6 +132,10 @@ local function dress(p, sandbox)
 	p.Sync.psTip = L["Sync to my guide"]
 	p.Sync.psTipLines = { L["Asks your party to move to your step. Each of them gets a prompt; nothing changes for anyone who declines."] }
 	p.Sync:SetPoint("RIGHT", p.Close, "LEFT", -4, 0)
+	p.CatchUpAction = W.Button(p, "", sandbox and noop or function()
+		if ns.PartyCatchUp then ns.PartyCatchUp.PanelClick() end
+	end, {ghost=true,height=18})
+	p.CatchUpAction:Hide()
 	p.rows = {}
 	local TR = trackers()
 	if TR then
@@ -200,12 +204,162 @@ function PP.RowText(e)
 end
 
 -- Panel p's rows for roster `list` (Party.Roster's entries).
+-- Catch-up is a tab-like view of the current Party panel, not a new window.
+local CATCH_PAGE = 3
+local function catchUpView(p)
+	if rawget(p,"CatchUpView") then return p.CatchUpView end
+	local v=CreateFrame("Frame",nil,p)
+	p.CatchUpView=v
+	v.Back=W.Button(v,L["Back"],function() ns.PartyCatchUp.ClosePreview() end,{ghost=true,height=18})
+	v.Back.psTight=true
+	W.SetButtonText(v.Back,L["Back"])
+	v.Back:SetPoint("RIGHT",p.Close,"LEFT",-4,0)
+	v.Target=W.Text(v,"label","text")
+	v.Target:SetPoint("TOPLEFT",v,"TOPLEFT",0,0)
+	v.Target:SetPoint("RIGHT",v,"RIGHT",0,0)
+	v.Target:SetWordWrap(true)
+	v.Status=W.Text(v,"small","textDim")
+	v.Status:SetPoint("TOPLEFT",v.Target,"BOTTOMLEFT",0,-6)
+	v.Status:SetPoint("RIGHT",v,"RIGHT",0,0)
+	v.Status:SetWordWrap(true)
+	v.Summary=W.Text(v,"small","textDim")
+	v.Summary:SetPoint("TOPLEFT",v.Status,"BOTTOMLEFT",0,-4)
+	v.Rows={}
+	for i=1,CATCH_PAGE do
+		local r=CreateFrame("Frame",nil,v)
+		v.Rows[i]=r
+		r.Title=W.Text(r,"label","text")
+		r.Title:SetPoint("TOPLEFT",r,"TOPLEFT",0,0)
+		r.Title:SetPoint("RIGHT",r,"RIGHT",0,0)
+		r.Title:SetWordWrap(true)
+		r.Detail=W.Text(r,"small","textDim")
+		r.Detail:SetPoint("TOPLEFT",r.Title,"BOTTOMLEFT",0,-2)
+		r.Detail:SetPoint("RIGHT",r,"RIGHT",0,0)
+		r.Detail:SetWordWrap(true)
+	end
+	local function move(n)
+		v.page=v.page+n
+		PP.Refresh()
+	end
+	v.Prev=W.Button(v,L["Prev"],function() move(-1) end,{ghost=true,height=20})
+	v.Next=W.Button(v,L["Next"],function() move(1) end,{ghost=true,height=20})
+	v.Page=W.Text(v,"small","textDim")
+	v.Details=W.Button(v,L["Quest details"],function()
+		v.details=not v.details
+		PP.Refresh()
+	end,{ghost=true,height=18})
+	v.Details.psTight=true
+	v.Accept=W.Button(v,L["Start catch-up"],function() ns.PartyCatchUp.Command("accept") end,{ghost=true,height=18})
+	v.Accept.psTight=true
+	v.Accept.psTip=L["Open a temporary guide tab"]
+	v.Accept.psTipLines={L["Both players open temporary tabs. The leader follows your quest progress."],L["Your main guide stays unchanged."]}
+	v:Hide()
+	local G=ns.Gamepad
+	if G and G.Register then
+		G.Register(v, {
+			rows=function()
+				local controls={v.Back,v.Details}
+				if v.Prev:IsEnabled() then controls[#controls+1]=v.Prev end
+				if v.Next:IsEnabled() then controls[#controls+1]=v.Next end
+				if v.Accept:IsEnabled() then controls[#controls+1]=v.Accept end
+				return controls
+			end,
+			back=function() ns.PartyCatchUp.ClosePreview() end,
+			backLabel=L["Back to party"],
+		})
+	end
+	local TR=trackers()
+	if TR then
+		TR.AddText(p,{v.Target},{v.Status,v.Summary,v.Page})
+		for _,r in ipairs(v.Rows) do TR.AddText(p,{r.Title},{r.Detail}) end
+	end
+	return v
+end
+
+local function fillCatchUp(p, model, pad, y, w)
+	local v=catchUpView(p)
+	if v.model~=model then v.model,v.page,v.details=model,1,false end
+	local pages=math.max(1,math.ceil(#model.rows/CATCH_PAGE))
+	v.page=math.max(1,math.min(v.page,pages))
+	v:ClearAllPoints()
+	v:SetPoint("TOPLEFT",p,"TOPLEFT",pad,-y)
+	v:SetPoint("RIGHT",p,"RIGHT",-pad,0)
+	v.Target:SetText(model.label)
+	local summary=model.summary or L["%d quests / %d blocked"]:format(model.count,model.blocks)
+	local status,body=summary:match("^([^\n]+)\n(.*)$")
+	v.Status:SetText(status or "")
+	W.Color(v.Status,model.blocks>0 and "warning" or "text")
+	summary=body or summary
+	v.Summary:SetText(model.byHint and (summary.."\n"..L["Matched by quest in your copy."]) or summary)
+	v.Summary:SetWidth(w-pad*2)
+	v.Summary:SetWordWrap(true)
+	local prev, gap=v.Summary,9
+	local h=24+v.Target:GetStringHeight()+v.Status:GetStringHeight()+v.Summary:GetStringHeight()
+	for i,r in ipairs(v.Rows) do
+		local data=v.details and model.rows[(v.page-1)*CATCH_PAGE+i]
+		if data then
+			r:SetWidth(w-pad*2)
+			r:ClearAllPoints()
+			r:SetPoint("TOPLEFT",prev,"BOTTOMLEFT",0,-gap)
+			r.Title:SetText(data.title)
+			W.Color(r.Title,data.blocked and "warning" or "text")
+			r.Detail:SetText(data.detail..(data.location and (" / "..data.location) or ""))
+			local rh=r.Title:GetStringHeight()+r.Detail:GetStringHeight()+3
+			r:SetHeight(rh)
+			r:Show()
+			h=h+rh+gap
+			prev,gap=r,7
+		else r:Hide() end
+	end
+	v.Details:SetPoint("TOPLEFT",prev,"BOTTOMLEFT",-8,-8)
+	W.SetButtonText(v.Details,v.details and L["Hide quest details"] or L["Quest details"])
+	v.Page:SetText(("%d / %d"):format(v.page,pages))
+	v.Prev:SetPoint("TOPLEFT",v.Details,"BOTTOMLEFT",0,-4)
+	v.Page:SetPoint("LEFT",v.Prev,"RIGHT",5,0)
+	v.Next:SetPoint("LEFT",v.Page,"RIGHT",5,0)
+	local paginate=v.details and pages>1
+	v.Prev:SetShown(paginate)
+	v.Next:SetShown(paginate)
+	v.Page:SetShown(paginate)
+	v.Prev:SetEnabled(paginate and v.page>1)
+	v.Next:SetEnabled(paginate and v.page<pages)
+	v.Accept:SetPoint("TOPLEFT",paginate and v.Prev or v.Details,"BOTTOMLEFT",0,-6)
+	W.SetButtonText(v.Accept,model.actionLabel or L["Start catch-up"])
+	v.Accept:SetEnabled(model.count>0)
+	if paginate then h=h+24 end
+	v:SetHeight(h+48)
+	p:SetHeight(y+v:GetHeight()+pad)
+	v:Show()
+end
+
 function PP.FillRows(F, list)
 	if F.psSandbox then F.psList = list end
 	local w = width(F)
 	local pad = Theme.House("sidePad") or PAD
 	local y = Theme.House("sideHead") or HEAD_H
 	F.Title:SetPoint("TOPLEFT", F, "TOPLEFT", pad, -8)
+	local model=not F.psSandbox and ns.PartyCatchUp and ns.PartyCatchUp.CurrentPreview()
+	F.Sync:SetShown(not model)
+	if model then
+		F.Title:SetText(L["Catch Up"])
+		if rawget(F,"Route") then F.Route:Hide() end
+		if rawget(F,"RouteAction") then F.RouteAction:Hide() end
+		F.CatchUpAction:Hide()
+		for _,r in ipairs(F.rows) do r:Hide() end
+		fillCatchUp(F,model,pad,y,w)
+		return
+	end
+	F.Title:SetText(L["Party"])
+	if rawget(F,"CatchUpView") then F.CatchUpView:Hide() end
+	if F.CatchUpAction then
+		local label = not F.psSandbox and ns.PartyCatchUp and ns.PartyCatchUp.PanelLabel()
+		F.CatchUpAction:SetShown(label and true or false)
+		if label then
+			W.SetButtonText(F.CatchUpAction,label)
+			F.CatchUpAction:SetPoint("TOPLEFT",F,"TOPLEFT",pad,-y)
+			y=y+22
+		end
+	end
 	for i, e in ipairs(list) do
 		local r = row(F, i)
 		local name, level, step, needs = PP.RowText(e)
@@ -293,6 +447,9 @@ function PP.Toggle(arg)
 		return
 	end
 	if type(arg) == "string" and arg:lower() == "sync" then return ns.Party.RequestSync() end
+	if type(arg)=="string" and arg:lower():match("^catchup") and ns.PartyCatchUp then
+		return ns.PartyCatchUp.Command(arg:lower():match("^catchup%s+(%a+)%s*$"))
+	end
 	if F and F:IsShown() then return ns.Set("party.panel", false) end
 	ns.Set("party.panel", true)
 	if not (F and F:IsShown()) then
@@ -328,6 +485,7 @@ end
 ns.On("PARTY_LIVE", onLive)
 -- A member who speaks Polestar (or leaves) shows or hides the panel; a
 -- member's XP alone comes as PARTY_PANEL (Party.lua panelChanged).
+ns.On("PARTY_CATCHUP_INVITE", PP.Sync)
 ns.On("PARTY_PROGRESS", PP.Sync)
 ns.On("PARTY_PANEL", PP.Sync)
 ns.On("STEP_CHANGED", PP.Refresh)

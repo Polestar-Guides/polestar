@@ -6503,6 +6503,11 @@ function Own.ticked(s, g)
 end
 
 function Own.goalDoneLive(s, g, goal)
+	-- A catch-up helper follows the recipient, not their own quest history.
+	local catchup = guide and guide.lookup and guide.lookup.catchUpRun
+	if catchup and ns.PartyCatchUp and ns.PartyCatchUp.HelperDone then
+		return ns.PartyCatchUp.HelperDone(catchup,s)
+	end
 	local t = goal.t
 	local C = Compat()
 	-- One of a set (`either`): done once any other goal of the set is.
@@ -12338,6 +12343,22 @@ function Engine.TabLiveSteps()
 	sync()
 	local out = {}
 	for i = 1, #tabs do out[i] = { guide = tabs[i].guide, live = tabs[i].computed } end
+	return out
+end
+
+-- A snapshot of an open tab's completed steps without selecting it or
+-- broadcasting a view change. Uses the same per-tab context as GetTabs.
+function Engine.TabStepDone(id)
+	local index=tabIndexOf(id)
+	if not index then return nil end
+	if not player then refreshPlayer() end
+	local was,memo=loaded,Own.doneMemo
+	use(tabs[index])
+	Own.doneMemo=nil
+	local out={}
+	for i=1,#guide.steps do out[i]=stepDone(i) and true or false end
+	use(was or tabs[activeIndex])
+	Own.doneMemo=memo
 	return out
 end
 
