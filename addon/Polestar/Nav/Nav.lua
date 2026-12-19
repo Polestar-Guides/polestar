@@ -876,6 +876,7 @@ local function sample(ux, uy, uc, pf)
 	end
 
 	local T = Nav.travel
+	if T and T.repBlocked then return "unmapped" end
 	if T and T.CheckingBorder and T.CheckingBorder() then return "routing" end
 	if T and T.Active and T.Active() then
 		local mode, ac, ax, ay, left = T.Aim(pc, px, py)

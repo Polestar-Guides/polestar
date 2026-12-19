@@ -25362,6 +25362,38 @@
 			"note": "#6475: the guide opens by hearthing to Ironforge, flying to Thelsamar and riding through the Badlands to the Grimesilt Dig Site. yesdog96 already had Thorium Point's flight path and was still sent overland. Ironforge flies straight to Thorium Point, and the dig site is a short ride from there. The opening travel steps are for a character without that flight path only; one who has it goes to the Wooden Outhouse the way the travel planner finds.",
 			"source": { "kind": "in-game-check", "ref": "#6475: yesdog96's /polestar report, 15 flight paths known on the continent, the last one cut off after Thelsamar" },
 			"issue": 6475
+		},
+		{
+			"id": "felwood-nafien-before-the-tunnel",
+			"faction": "Alliance",
+			"at": { "quest": 8461, "goal": "accept", "guide": "forever/alliance/50-60/02-felwood" },
+			"tip": "Nafien stands outside Timbermaw Hold. Clear Felpaw Village just west of him and return here before entering the tunnel. If the Timbermaw are still Hostile after the hand-in, kill more Deadwood furbolgs until you reach Unfriendly.",
+			"note": "The seed tip defers Felpaw Village to the next guide. The guards attacked after Speak to Nafien and let the player through after Deadwood of the North.",
+			"source": { "kind": "recording", "ref": "Forever 0.5.0.3, Alliance Felwood at 52: Timbermaw Hold standing 2 before the 8461 hand-in, 3 after it." }
+		},
+		{
+			"id": "felwood-felpaw-before-the-tunnel",
+			"faction": "Alliance",
+			"at": { "quest": 8461, "goal": "objective", "objective": 1 },
+			"tip": "Kill the Deadwood furbolgs at Felpaw Village and return to Nafien outside the tunnel. Pull carefully. Den Watchers are level 53-54 and Avengers 54-55. They call nearby allies below half health and flee when nearly dead.",
+			"note": "The old Felpaw tip sent the player into the tunnel to Gorn One Eye for Timbermaw Reinforcements, which the route only takes later. Keep the warning about fighting these furbolgs at 52.",
+			"source": { "kind": "recording", "ref": "Forever 0.5.0.3, Alliance Felwood at 52. The Timbermaw were Hostile during Deadwood of the North and Unfriendly after turning it in." }
+		},
+		{
+			"id": "felwood-deadwood-totem-with-felpaw",
+			"faction": "Alliance",
+			"at": { "quest": 8470, "goal": "accept" },
+			"step": { "after": { "quest": 8461, "goal": "objective", "objective": 1 }, "guide": "forever/alliance/50-60/02-felwood" },
+			"note": "Keep the Neutral-only Deadwood Ritual Totem step with its Felpaw Village kills when Deadwood of the North moves to the first Felwood visit. Kernda still takes it on the return through the tunnel.",
+			"source": { "kind": "in-game-check", "ref": "Deadwood of the North at Felpaw Village in Forever 0.5.0.3. Kernda requires Neutral for Deadwood Ritual Totem as checked in #5435." }
+		},
+		{
+			"id": "felwood-deadwood-of-the-north-note",
+			"faction": "Alliance",
+			"at": { "quest": 8461, "goal": "accept", "guide": "forever/alliance/50-60/02-felwood" },
+			"goalNote": "Finish this before entering Timbermaw Hold.",
+			"note": "The old tip and accept note both sent the player back next guide. The guards attacked at Hostile after Speak to Nafien and let the player through at Unfriendly after Deadwood of the North.",
+			"source": { "kind": "recording", "ref": "Forever 0.5.0.3, Alliance Felwood at 52: Timbermaw Hold standing 2 before the 8461 hand-in, 3 after it. Nafien warns about Hostile and Hated in 8465." }
 		}
 	]
 }

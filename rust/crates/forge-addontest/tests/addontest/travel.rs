@@ -1831,11 +1831,17 @@ fn into_mount_hyjal_known_flights_win_and_a_walk_goes_in_from_winterspring_4694(
 			end
 			return table.concat(out, ",")
 		end
+		local standing = 2
+		function nav.Compat.GetFactionStanding() return standing end
+		local blocked = trip(1439, 6346.1, 557.5, fox, 1, { [26] = true })
+		standing = 3
 		local walkIn
 		for _, leg in ipairs(N.PlanRoute({ c = 1, map = 1439, wx = 6346.1, wy = 557.5, target = fox, faction = 1, known = { [26] = true } }) or {}) do
 			if leg.kind == "walk" and leg.to and math.abs(leg.to.wx - 4604.1) < 1 and math.abs(leg.to.wy + 3879.1) < 1 then walkIn = true end
 		end
+		standing = 2
 		emit({
+			blocked = blocked,
 			auberdine = trip(1439, 6346.1, 557.5, fox, 1, { [26] = true, [49] = true, [52] = true, [559] = true, [3242] = true }),
 			valormok = trip(1447, 3645.6, -4460.1, maerion, 2, { [44] = true, [53] = true, [69] = true, [559] = true, [3242] = true }, 11.2),
 			walkIn = walkIn or false })"#,
@@ -1844,7 +1850,8 @@ fn into_mount_hyjal_known_flights_win_and_a_walk_goes_in_from_winterspring_4694(
 		let route = out[k].as_str().unwrap_or("");
 		assert!(route.contains("fly>559@2482") || route.contains("fly>3242@2482"), "{k}: flown into Mount Hyjal: {out}");
 	}
-	assert_eq!(out["walkIn"], true, "with no Hyjal flight known, the walk goes in through Winterspring: {out}");
+	assert_eq!(out["blocked"], "", "no walk from Auberdine through Timbermaw Hold while Hostile: {out}");
+	assert_eq!(out["walkIn"], true, "at Unfriendly with no Hyjal flight known, the walk goes in through Winterspring: {out}");
 }
 
 // #4034, #5189, #4888: Shen'dralas had no crossing data, so the planner walked into it straight from anywhere: from

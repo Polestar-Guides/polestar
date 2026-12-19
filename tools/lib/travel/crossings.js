@@ -45,7 +45,7 @@ const LIMITS = {
 const KEYS = {
 	top: ['schema', 'frame', 'source', 'build', 'crossings', 'open', 'chains', 'areas'],
 	// (`source`: where a crossing the top-level source does not cover comes from.)
-	crossing: ['id', 'a', 'b', 'ab', 'ba', 'oneWay', 'source'],
+	crossing: ['id', 'a', 'b', 'ab', 'ba', 'oneWay', 'rep', 'source'],
 	end: ['map', 'x', 'y', 'z', 'radius', 'offMap'],
 	open: ['a', 'b', 'oneWay', 'source'],
 	chain: ['id', 'name', 'open', 'nodes', 'note'],
@@ -175,7 +175,17 @@ function validateCrossings(doc, frames) {
 			errors.push(`${where}: the ends are ${Math.round(d)} yd apart (more than ${LIMITS.pairYards})`);
 			return;
 		}
-		out.crossings.push({ id: e.id, a, b, ab, ba, oneWay: e.oneWay === true });
+
+		if (e.rep !== undefined) {
+			const rep = e.rep;
+			if (!isObj(rep)) errors.push(`${where}: rep must be an object`);
+			else {
+				unknownKeys(rep, ['faction', 'standing'], `${where}.rep`, errors);
+				if (!Number.isInteger(rep.faction) || rep.faction < 1 || rep.faction > 0xffffffff) errors.push(`${where}.rep: faction must be a positive id`);
+				if (!Number.isInteger(rep.standing) || rep.standing < 1 || rep.standing > 8) errors.push(`${where}.rep: standing must be 1-8`);
+			}
+		}
+		out.crossings.push({ id: e.id, a, b, ab, ba, oneWay: e.oneWay === true, ...(e.rep ? { rep: e.rep } : {}) });
 	});
 
 	const pairs = new Set();
@@ -538,6 +548,7 @@ function crossingsLua(set, frames, { complete, live }) {
 		if (e.ab) parts.push(`ab = ${luaStr(e.ab)}`);
 		if (e.ba) parts.push(`ba = ${luaStr(e.ba)}`);
 		if (e.oneWay) parts.push('oneWay = true');
+		if (e.rep) parts.push(`rep = { faction = ${e.rep.faction}, standing = ${e.rep.standing} }`);
 		L.push(`\t\t{ ${parts.join(', ')} },`);
 	}
 	L.push('\t},');

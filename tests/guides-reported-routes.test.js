@@ -2358,8 +2358,10 @@ test('#1415: no quest- or group-gated step in the Alliance 1-30 guides is made o
 // `when rep "Timbermaw Hold" Neutral` that step comes right after the Felpaw kills instead of being part of it; the
 // quest-volume fix holds for the players who can take it.
 test('Felwood, both sides: the Deadwood Ritual Totem is worked in the Felpaw Village step and handed in to Kernda on the later pass', { skip }, () => {
+	// The next build moves Felpaw Village and its Neutral-only totem from 03 to 02.
+	const fw = 'forever/alliance/50-60/02-felwood.guide', ws = 'forever/alliance/50-60/03-winterspring.guide';
 	for (const [felwood, later] of [
-		['forever/alliance/50-60/03-winterspring.guide', 'forever/alliance/50-60/03-winterspring.guide'], // Felpaw Village deferred to 03 at 53-54+
+		[goals(fw).some(({ goal }) => is('turnin', 8461)(goal)) ? fw : ws, ws],
 		['forever/horde/50-60/02-felwood.guide', 'forever/horde/50-60/07-felwood.guide'], // Deadwood of the North (8461/8470/8465) folded into 02-felwood entry
 	]) {
 		const list = goals(felwood);

@@ -17,7 +17,7 @@ fn pt(map: u32, wx: f64, wy: f64) -> Point {
 }
 
 fn way(id: &str, a: (u32, f64, f64), b: (u32, f64, f64)) -> Crossing {
-	Crossing { id: id.into(), c: 1, a: (a.0, a.1, a.2, 30.0), b: (b.0, b.1, b.2, 30.0), one_way: false }
+	Crossing { id: id.into(), c: 1, a: (a.0, a.1, a.2, 30.0), b: (b.0, b.1, b.2, 30.0), one_way: false, rep: None }
 }
 
 /// c14's data/crossings.json ways out of Mulgore and into Desolace (the Barrens to Stonetalon left

@@ -5791,16 +5791,10 @@
 				"why": "Felwood end at the tunnel (Alliance 50-60/02, 0.4.0 audit): the Emerald Sanctuary's last hand-ins (Verifying the Corruption, Flute of Xavaric, Further Corruption, Collection of the Corrupt Water, Cleansing Felwood) come before the Timbermaw block (Nafien, Felpaw Village, Kernda), so the guide ends at Timbermaw Hold, where 50-60/03 starts through the tunnel. The old order rode north to Nafien, back down to the Sanctuary and up again to the tunnel at the start of 03: about 1.7k yd of riding saved. Nothing in the Timbermaw block feeds the south: Nafien's first quest comes from Grazle's first visit, and Speak to Salfa goes to the tunnel's Winterspring end."
 			},
 			{
-				"a": [
-					"turnin",
-					4906
-				],
-				"b": [
-					"task",
-					8461
-				],
+				"a": ["turnin", 8465],
+				"b": ["turnin", 3908],
 				"faction": "Alliance",
-				"why": "Felwood end at the tunnel (Alliance 50-60/02, 0.4.0 audit): Jadefire Run (Further Corruption) is worked from Irontree Woods on the way to the Sanctuary's last visit, before Felpaw Village; see the pair above."
+				"why": "Alliance Felwood: in a Forever recording the tunnel guards still attacked after Speak to Nafien. Hand in Deadwood of the North to reach Unfriendly, then speak to Salfa at the Winterspring exit before Donova and Everlook."
 			},
 			{
 				"a": [
@@ -7148,6 +7142,42 @@
 			}
 		],
 		"together": [
+			{
+				"a": ["accept", 8461],
+				"b": ["task", 8461, 0],
+				"faction": "Alliance",
+				"why": "Alliance Felwood: start Felpaw Village on the first visit to Nafien. A Forever recording shows the Timbermaw are still Hostile after Speak to Nafien."
+			},
+			{
+				"a": ["task", 8461, 0],
+				"b": ["task", 8461, 1],
+				"faction": "Alliance",
+				"why": "Finish the Deadwood Avengers on the same Felpaw Village visit as the Den Watchers."
+			},
+			{
+				"a": ["task", 8461, 1],
+				"b": ["task", 8461, 2],
+				"faction": "Alliance",
+				"why": "Finish the Deadwood Shamans with the Avengers before returning to Nafien."
+			},
+			{
+				"a": ["task", 8461],
+				"b": ["turnin", 8461],
+				"faction": "Alliance",
+				"why": "Return straight to Nafien. In the recording the last 150 reputation from his hand-in took the player from Hostile to Unfriendly."
+			},
+			{
+				"a": ["turnin", 8461],
+				"b": ["accept", 8465],
+				"faction": "Alliance",
+				"why": "Nafien offers Speak to Salfa at the hand-in. Its warning says the Timbermaw in the tunnel attack at Hostile or Hated."
+			},
+			{
+				"a": ["accept", 8465],
+				"b": ["turnin", 8465],
+				"faction": "Alliance",
+				"why": "Speak to Salfa at the Winterspring exit on this first crossing before riding south to Donova Snowden."
+			},
 			{
 				"a": [
 					"task",
@@ -19830,7 +19860,7 @@
 			{
 				"q": 8465,
 				"guide": "forever/alliance/50-60/03-winterspring",
-				"reason": "Alliance 50-60 rework (2026-12-11): Speak to Salfa (8465) follows Deadwood of the North (8461), which is accepted at Nafien on 02-felwood and worked at Felpaw Village on 03-winterspring at 53.5+ so the 53-55 furbolgs are at level; a fresh character starting at 03 without 8461 skips it cleanly.",
+				"reason": "A fresh start in the published Winterspring guide may lack Deadwood of the North. Skip Speak to Salfa in that case. The next build moves both hand-ins to Felwood before Donova, so this second-visit exception can then be removed.",
 				"issue": "-"
 			},
 			{

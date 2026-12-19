@@ -68,7 +68,7 @@ mod tests {
 	fn cr() -> Crossings {
 		// Three zones in a row (1, 2, 3; 3 also borders 4 with no crossing): crossings at x = 1000 and
 		// x = 2000, the ends 20 yd apart.
-		let w = |id: &str, a: u32, b: u32, x: f64| Crossing { id: id.into(), c: 1, a: (a, x - 10.0, 500.0, 30.0), b: (b, x + 10.0, 500.0, 30.0), one_way: false };
+		let w = |id: &str, a: u32, b: u32, x: f64| Crossing { id: id.into(), c: 1, a: (a, x - 10.0, 500.0, 30.0), b: (b, x + 10.0, 500.0, 30.0), one_way: false, rep: None };
 		Crossings { ways: vec![w("one-two", 1, 2, 1000.0), w("two-three", 2, 3, 2000.0)], open: Vec::new() }
 	}
 

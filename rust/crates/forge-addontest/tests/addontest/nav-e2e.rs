@@ -6158,6 +6158,33 @@ fn t_4035_from_the_badlands_the_route_to_the_uldaman_dig_s_magenta_caps_goes_in_
 	}
 }
 
+/// A guide waypoint beyond a closed gate must not fall back to a straight arrow through it.
+#[test]
+fn timbermaw_guards_block_the_arrow_until_unfriendly() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(52)
+		place(1448, 6821.9, -2082.5, 623.3)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		stub.advance(1)
+		N.SetTarget(1452, 28.00, 34.60, "Into Winterspring", "e")
+		local function blocked()
+			stub.advance(1)
+			return N.Sample() == "unmapped" and N.travel.repBlocked and N.travel.repBlocked.faction == 576 or false
+		end
+		local r = { unknown = blocked() }
+		w.setRep(576, "Timbermaw Hold", 2, -3225, -6000, -3000)
+		r.hostile = blocked()
+		w.setRep(576, "Timbermaw Hold", 3, -2985, -3000, 0)
+		r.unfriendly = blocked()
+		emit(r)"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!({ "unknown": true, "hostile": true, "unfriendly": false }));
+}
+
 /// #4186 (Meta, Scourge Paladin 55, 0.4.2.2): bound for Winterspring through Timbermaw Hold, the arrow and the minimap
 /// line pointed back to the tunnel's Felwood mouth the whole way through, until the player stood by the Winterspring
 /// exit. The crossing joined Felwood to Winterspring at the mouth, so a player past it, inside the tunnel (still
@@ -6171,6 +6198,7 @@ fn t_4186_walking_timbermaw_hold_s_tunnel_to_winterspring_the_route_never_leads_
 		w.faction = "Horde"
 		w.race, w.raceName = "Scourge", "Undead"
 		w.setLevel(55)
+		w.setRep(576, "Timbermaw Hold", 3, -2995, -3000, 0)
 		local MOUTH = { 6812.9, -2094.1 } -- the tunnel's Felwood mouth, Felwood 64.97, 8.36
 		local _, a = C_Map.GetWorldPosFromMapPos(1448, CreateVector2D(0.6300, 0.0900))
 		local _, b = C_Map.GetWorldPosFromMapPos(1448, CreateVector2D(0.6813, 0.0539))

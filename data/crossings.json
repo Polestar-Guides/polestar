@@ -110,6 +110,7 @@
 		},
 		{
 			"id": "carbonite-felwood--moonglade",
+			"rep": { "faction": 576, "standing": 3 },
 			"a": {
 				"map": 1448,
 				"x": 65.4,
@@ -123,10 +124,11 @@
 				"y": 72.2,
 				"radius": 30
 			},
-			"source": "The Felwood end stands inside Timbermaw Hold's tunnel on its way north to Moonglade (the walking maps' tunnel floor, height 581), past where it leaves the way to Winterspring, not at the tunnel's Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186)"
+			"source": "The Felwood end stands inside Timbermaw Hold's tunnel on its way north to Moonglade (the walking maps' tunnel floor, height 581), past where it leaves the way to Winterspring, not at the tunnel's Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186). Speak to Salfa (8465) warns that the Timbermaw inside attack at Hostile or Hated. An in-game check on Forever 0.5.0.3 confirmed safe passage at Unfriendly."
 		},
 		{
 			"id": "carbonite-felwood--winterspring",
+			"rep": { "faction": 576, "standing": 3 },
 			"a": {
 				"map": 1448,
 				"x": 67.93,
@@ -140,7 +142,7 @@
 				"y": 34.56,
 				"radius": 30
 			},
-			"source": "The Felwood end stands inside Timbermaw Hold's tunnel by its Winterspring exit (the walking maps' tunnel floor, height 590), not at its Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186). The walk from Felwood to this end goes through the tunnel"
+			"source": "The Felwood end stands inside Timbermaw Hold's tunnel by its Winterspring exit (the walking maps' tunnel floor, height 590), not at its Felwood mouth (64.97, 8.36): the tunnel is the crossing's way, and a player past the mouth was sent back to it (#4186). The walk from Felwood to this end goes through the tunnel. Speak to Salfa (8465) warns that the Timbermaw inside attack at Hostile or Hated. An in-game check on Forever 0.5.0.3 confirmed safe passage at Unfriendly."
 		},
 		{
 			"id": "carbonite-durotar--orgrimmar",
@@ -717,6 +719,8 @@
 		},
 		{
 			"id": "carbonite-moonglade--winterspring",
+			"source": "Speak to Salfa (8465) warns that the Timbermaw inside attack at Hostile or Hated. An in-game check on Forever 0.5.0.3 confirmed safe passage at Unfriendly.",
+			"rep": { "faction": 576, "standing": 3 },
 			"a": {
 				"map": 1450,
 				"x": 35.77,

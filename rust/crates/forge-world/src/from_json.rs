@@ -480,6 +480,7 @@ impl World {
 								a: end(get(y, "a"))?,
 								b: end(get(y, "b"))?,
 								one_way: get(y, "oneWay").as_bool().unwrap_or(false),
+								rep: CrossingRep::read(y.get("rep"))?,
 							})
 						})
 						.collect::<R<_>>()?,
