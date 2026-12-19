@@ -336,6 +336,7 @@ function P.Build(parent, shell)
 	parts.Balanced = segment(L["Balanced"], "balanced")
 	parts.Near = segment(L["Nearest first"], "near")
 	parts.XP = segment(L["Most XP a minute first"], "xp")
+	parts.ZoneFirst = segment(L["This zone first"], "zone")
 	parts.Rule = oneLine(W.Text(body, "small", "textDim"))
 
 	-- The hand-in card, an action tile (the Skin API's `tile`): the finished
@@ -573,7 +574,7 @@ local function layOrder(x, y, pick)
 	W.SetButtonText(parts.XP, Free.PickLabel("xp"))
 	parts.XP.psTip, parts.XP.psTipLines = Free.PickLabel("xp"), { Free.PickRule("xp") }
 	parts.Balanced.psTipLines = { Free.PickRule("balanced") }
-	for _, b in ipairs({ parts.Balanced, parts.Near, parts.XP }) do
+	for _, b in ipairs({ parts.Balanced, parts.Near, parts.XP, parts.ZoneFirst }) do
 		paintSegment(b, b.psKey == pick)
 		at(b, sx, y)
 		sx = sx + b:GetWidth() + 4

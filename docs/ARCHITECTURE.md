@@ -10228,7 +10228,7 @@ Polestar.Free.ReturnTitle() -> title | nil      -- the guide Stop hands back to
 Polestar.Free.State() -> CharState().free ; Polestar.Free.IsBackTarget(guideId) -> bool
 Polestar.Free.Pin(questID, on) ; Polestar.Free.Pinned() -> questID | nil
 Polestar.Free.LeaveOut(questID, on) ; Polestar.Free.LeftOut() -> { questID, ... }
-Polestar.Free.SetPick("balanced" | "near" | "xp") -- setting free.pick
+Polestar.Free.SetPick("balanced" | "near" | "xp" | "zone") -- setting free.pick
 Polestar.Free.Pick() -> rule ; Polestar.Free.NextPick(rule?) -> rule ; Polestar.Free.PickLabel(rule) -> text ; Polestar.Free.PickRule(rule) -> text  -- at the level cap (Free.Maxed() -> bool) the "xp" order is Best rewards first
 Polestar.Free.Why() -> text | nil              -- "Why <quest> first: <reasons>", the last plan's
 Polestar.Free.Reasons(rows, i) -> text | nil   -- why rows[i] comes where it does ("ready to hand in · most XP for the trip")
@@ -10236,11 +10236,11 @@ Polestar.Free.Route() -> rows, info            -- the quests in Free mode's orde
 Polestar.Free.HandinTrip() -> seconds, stops | nil  -- the finished quests' trip, the page's hand-in card
 Polestar.Free.Quests() -> rows ; Polestar.Free.Zones()      -- the quests page's rows (quest, title, level, zone, zoneName, ready, group, out, pinned); the zones of those in the loop
 Polestar.Free.LeaveOutZone(map) ; Polestar.Free.LeaveOutGroup() ; Polestar.Free.BringBack()  -- the quick actions
-Polestar.Free.Steps(from?) -> steps, info       -- a plan as it stands (info.rows in order, info.hint, info.first, info.why)
+Polestar.Free.Steps(from?, peek?) -> steps, info -- a plan as it stands (info.rows in order, info.hint, info.first, info.why, info.below); peek: the preview, which keeps no lock
 Polestar.Free.Plan(force?)                      -- plan again when what it reads moved
 Polestar.Free.MenuItems() ; Polestar.Free.RowItems(questID) -- the guide window's menu rows; a quest line's right-click rows
-Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .Effort(lines, ready, level) -- Order.lua, pure
-/polestar free [on | off | back | balanced | nearest | xp | rewards]
+Polestar.FreeOrder.Sort(rows, rule, pin, last, dist, lock) ; .Why(rows, rule, pin) ; .Effort(lines, ready, level) -- Order.lua, pure
+/polestar free [on | off | back | balanced | nearest | xp | rewards | zone]
 ```
 
 - **Steps.** One per held quest (the log as listed, plus quests under a folded
@@ -10318,6 +10318,26 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   (`CharState().free.out`) are not listed. Both go when the quest leaves the
   log. The straight lines a plan measures read each place's world position
   once a plan.
+- **This zone first** (`free.pick` "zone", the fourth order; `free.zoneBelow`,
+  "Lowest quest level", 0-10, default 5: `Levels.Share` pays a quest in full
+  up to 5 levels below the player). It plans the log's quests and the quests
+  the player could pick up from a giver in the zone they stand in (the zone
+  hint's takeable test: prerequisites done, the giver spawned; not a
+  repeatable, event or PvP quest, nor one that waits for a group). A pickup is
+  one stop at its giver (`pickup` row, "Pick up"); accepted, it is a log quest.
+  Quests from the player's level less `free.zoneBelow` up to 4 above are
+  guided, a quest 3 or 4 above no harder than the rest (no `HARD_ABOVE`); the
+  log's quests outside that are listed last as skipped steps and never the
+  arrow, back by themselves as the level moves (not saved as skips), and
+  pickups outside it are not offered. The stops in the player's zone (`here`)
+  come before the others, each part in Balanced's order, the continent and
+  group tiers within them. The first stop is locked (`CharState().free.lock`:
+  quest, state, zone, level, the next stop and the quest it moved from): no
+  plan moves it until its quest's objectives are done (a pickup: accepted), it
+  is handed in, abandoned, skipped or left out, the player's map changes or the
+  player levels up. A skip or leave-out moves the lock to the next stop, and
+  its undo or bring-back moves it back. A pinned quest goes first over the
+  lock. Other orders keep no lock.
 - **Why** (`Order.Why`, `Free.Why`, `Free.Reasons`). The 1-3 strongest reasons
   a quest comes where it does, against the quests after it: pinned; N
   hand-ins at one stop; ready to hand in; N of your quests here; hand-in on
@@ -10406,8 +10426,8 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   window's header keeps the Polestar emblem for every guide. A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
   Questing > Quests > Free mode (Open, which shows the section's Main page;
-  `free.pick`, `free.hints`, `free.details`) and Questing > Group > Group
-  (`free.group`; the Quests tab holds 22 settings at most). Free mode is turned on and off on
+  `free.pick`, `free.zoneBelow`, `free.hints`, `free.details`) and Questing > Group > Group
+  (`free.group`; the Quests tab holds 23 settings at most). Free mode is turned on and off on
   the Main page, from the guide window's menu and with `/polestar free`.
 - **The section** (`Polestar_FreeMode/Page.lua`, door `UI/FreeMode.lua`, a hub
   section under Guides with the glyph `icon-freemode`; `Free.Page.Build(parent,

@@ -67,6 +67,27 @@ return {
 		end },
 		-- The hand-ins' XP and the Gnoll Ears' low drop rate.
 		["free.details"] = { prepare = on, probe = steps },
+		-- Lowest quest level, under "This zone first": at level 27 the quests a level 20 to 21 log holds are 6 or more
+		-- levels below, so 5 (the default) leaves them out of the steps the arrow leads to and 10 takes them in.
+		["free.zoneBelow"] = { prepare = function()
+			Polestar.Set("free.pick", "zone")
+			w.setLevel(27)
+			on()
+		end, cleanup = function()
+			Polestar.Set("free.pick", "balanced")
+			w.setLevel(20)
+			free().Plan(true)
+			stub.advance(1)
+		end, probe = function()
+			free().Plan(true)
+			stub.advance(1)
+			local led = {}
+			for i = 1, E.GetStepCount() do
+				local v = E.GetStepView(i)
+				if not v.skipped then led[#led + 1] = v.title end
+			end
+			return table.concat(led, " / ")
+		end },
 		-- Turned on and off again: the quest log's open and close sounds, told from the others the stub's kits all
 		-- answer 1 for by kits of their own (free-mode.rs).
 		["free.sound"] = function()

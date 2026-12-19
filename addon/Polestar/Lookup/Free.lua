@@ -10,7 +10,7 @@
 --   Free.IsGuide(id) -> bool ; Free.IsOn() -> bool   -- its guide; its tab open
 --   Free.Load() -> true | nil, reason                -- Data.Pack(Free.ADDON)
 --   Free.Start() / Free.Toggle()                      -- load, then the mode's own
---   Free.SetPick("balanced" | "near" | "xp")         -- setting free.pick
+--   Free.SetPick("balanced" | "near" | "xp" | "zone") -- setting free.pick
 --   Free.Pick() -> rule ; Free.NextPick(rule?) -> rule ; Free.PickLabel(rule) -> text
 --   Free.PickRule(rule) -> text                       -- one line on what an order does
 --   Free.Why() -> text | nil                         -- why Free mode's first quest is first
@@ -33,8 +33,12 @@ ns.Free = Free
 
 ns.RegisterDefaults("free", {
 	-- "balanced": the XP for the trip, quests started and stops shared (Polestar_FreeMode/Order.lua);
-	-- "near": the nearest quest first; "xp": the most XP a minute first
+	-- "near": the nearest quest first; "xp": the most XP a minute first; "zone": the stops in your zone first,
+	-- the first one held steady (Polestar_FreeMode/Free.lua)
 	pick = "balanced",
+	-- "zone" leads to quests from this many levels below you (the most that still pay in full: a quest
+	-- gives its whole reward up to 5 levels below you, Levels.Share) up to 4 above
+	zoneBelow = 5,
 	hints = true, -- with no quest in the log to lead to, the zone with the most quests for your level first
 	details = true, -- the XP of each hand-in and a collect's low drop rate on its line
 	sound = true, -- the quest log's open and close sounds as the mode turns on and off (Polestar_FreeMode/Free.lua)
@@ -44,8 +48,8 @@ ns.RegisterDefaults("free", {
 })
 
 -- The orders, in the order the window's switch steps through them.
-Free.ORDERS = { "balanced", "near", "xp" }
-local ORDER_AT = { balanced = 1, near = 2, xp = 3 }
+Free.ORDERS = { "balanced", "near", "xp", "zone" }
+local ORDER_AT = { balanced = 1, near = 2, xp = 3, zone = 4 }
 
 Free.ADDON = "Polestar_FreeMode"
 Free.GUIDE = Lookup.GuideId("free", "log")
@@ -133,7 +137,7 @@ function Free.Pick()
 	return ns.GetBaseDefault("free.pick")
 end
 
--- The order after `rule` (the one in use): balanced, nearest, most XP, round again.
+-- The order after `rule` (the one in use): balanced, nearest, most XP, this zone, round again.
 function Free.NextPick(rule)
 	local i = ORDER_AT[rule or Free.Pick()] or 1
 	return Free.ORDERS[i % #Free.ORDERS + 1]
@@ -150,6 +154,7 @@ end
 
 function Free.PickLabel(rule)
 	if rule == "xp" then return Free.Maxed() and L["Best rewards first"] or L["Most XP a minute first"] end
+	if rule == "zone" then return L["This zone first"] end
 	return (rule == "balanced" and L["Balanced"]) or L["Nearest first"]
 end
 
@@ -163,6 +168,9 @@ function Free.PickRule(rule)
 	if rule == "xp" then
 		return maxed and L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."]
 			or L["The most XP for each minute of walking and work first."]
+	end
+	if rule == "zone" then
+		return L["The stops in your zone first, the best trip among them, and the arrow stays on the first until you finish it, leave the zone or level up."]
 	end
 	return L["The quest you reach soonest first, its neighbours after it."]
 end
