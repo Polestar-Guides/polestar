@@ -186,6 +186,21 @@ function Wear.Dismiss()
 	announce()
 end
 
+function Wear.CanReview()
+	return on() and ns.Gear.CanScore and ns.Gear.CanScore() and not QoL.HasQueued("wearOffer")
+end
+
+-- Only an explicit menu click treats the current contents as newly looted.
+-- Scan rebuilds the baseline, preserves existing offers and applies the
+-- usual exclusions, including this character's declines (#6851).
+function Wear.Review()
+	if not Wear.CanReview() then return end
+	counts, links = {}, {}
+	wipe(worn)
+	Wear.Scan()
+	if not Wear.Offer() then ns.Notice(L["No gear upgrades to offer from your bags."]) end
+end
+
 local function onEquipment()
 	local p = putting
 	if p and Client.WornID(p.slot) == p.id then
