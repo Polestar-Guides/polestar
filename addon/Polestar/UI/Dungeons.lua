@@ -7,8 +7,8 @@
 --
 -- Home: the dungeons as cards in level order (the zone painting centred on
 -- the entrance, name, levels, where, quests for the faction filter, a
--- Forever chip), two per line. The sidebar holds the level bands (For your
--- level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
+-- Forever chip and a completion badge for your own quests), two per line.
+-- The sidebar holds the level bands (For your level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
 -- filter sits at the right of the tab row. Only the cards in view get their
 -- painting; the rest are painted as they scroll in. Each card has a checkbox
 -- in its painting's corner: the dungeons chosen (kept per character, in
@@ -1160,6 +1160,36 @@ local function paintDungeon(art, d, index, banner)
 	return nil
 end
 
+-- Only the player's own side gets a badge. Keep one boolean per dungeon,
+-- including incomplete journals, across redraws and recycled cards.
+DS.Completion = { results = {} }
+function DS.Completion.clear()
+	wipe(DS.Completion.results)
+end
+-- Use the same personal list as the Quests tab, including class restrictions
+-- and equivalent offers. A ready hand-in still needs a trip to the giver.
+function DS.Completion.check(key, side)
+	local quests = D().JournalQuests(key, side)
+	for _, q in ipairs(quests) do
+		if not ns.Compat.IsQuestCompleted(q.id) then return false end
+	end
+	return #quests > 0
+end
+function DS.Completion.paint(c)
+	local side = rawget(c, "psCheckSide")
+	if not side then return end
+	c.psCheckSide = nil
+	local results, key = DS.Completion.results, c.psKey
+	if results[key] == nil then results[key] = DS.Completion.check(key, side) end
+	if not results[key] then return end
+	if not rawget(c, "psComplete") then
+		c.psComplete = W.Chip(c.Art.Over)
+		c.psComplete:SetPoint("TOPLEFT", c.Art, "TOPLEFT", 10, -10)
+		textShadow(c.psComplete.Text)
+	end
+	W.SetChip(c.psComplete, L["All quests completed"], "success")
+end
+
 -- Paint the cards in view (and one line past it); the rest wait.
 function DS.PaintVisible()
 	if not (home and home:IsShown()) then return end
@@ -1168,10 +1198,14 @@ function DS.PaintVisible()
 	for i = 1, (home.psCount or 0) do
 		local c = cards[i]
 		local key = c.psKey
-		if c.psPainted ~= key and c.psY < top + view + CARD_H and c.psY + CARD_H > top - CARD_H then
-			c.psArt = paintDungeon(c.Art, c.psEntry, i, true)
-			c.psPainted = key
-			shown.painted = (shown.painted or 0) + 1
+		if c.psY < top + view + CARD_H and c.psY + CARD_H > top - CARD_H then
+			if c.psPainted ~= key then
+				c.psArt = paintDungeon(c.Art, c.psEntry, i, true)
+				c.psPainted = key
+				shown.painted = (shown.painted or 0) + 1
+			end
+			-- Only decode a journal when its card comes into view (#6203).
+			DS.Completion.paint(c)
 		end
 	end
 end
@@ -1233,7 +1267,7 @@ local function enemyWarning(d, f)
 	return text and ("|c" .. Theme.Hex("warning") .. text .. "|r") or nil
 end
 
-local function paintCard(c, d, f, plevel, key)
+local function paintCard(c, d, f, plevel, key, personalSide)
 	c.psKey, c.psEntry = d.key, d
 	c.Name:SetText(d.name)
 	c.Pick:SetChecked(DS.Choice.has(d.key))
@@ -1245,6 +1279,8 @@ local function paintCard(c, d, f, plevel, key)
 	local zn = d.zoneName or (d.zone and mapName(d.zone))
 	if zn then facts[#facts + 1] = zn end
 	local n, a, h = questCount(d, f)
+	if rawget(c, "psComplete") then c.psComplete:Hide() end
+	c.psCheckSide = n > 0 and personalSide or nil
 	if f == "All" and a ~= h and a > 0 and h > 0 then
 		facts[#facts + 1] = format(L["%d Alliance, %d Horde quests"], a, h)
 	elseif f == "All" and a ~= h then
@@ -1299,6 +1335,7 @@ local function renderHome(plevel)
 	local f = factionKey()
 	local key = (filter ~= "" and searchBand) or defaultBand(plevel)
 	local rows = entries(key, plevel, f)
+	local personalSide = f == UI.PlayerFaction() and SIDE[f] or nil
 	-- The header: where you are and what the grid holds.
 	local title, sub
 	if filter ~= "" then
@@ -1343,7 +1380,7 @@ local function renderHome(plevel)
 			end
 		end
 		local c = card(i)
-		paintCard(c, d, f, plevel, filter ~= "" and "search" or key)
+		paintCard(c, d, f, plevel, filter ~= "" and "search" or key, personalSide)
 		c.psY = y
 		c:ClearAllPoints()
 		c:SetPoint("TOPLEFT", home.Body, "TOPLEFT", CARD_X + col * (cw + CARD_GAP), -y)
@@ -2820,6 +2857,7 @@ function DS.Frames() return root, home, pg, segs end
 ns.On("SHOW_DUNGEON", function(key) DS.Show(key) end)
 -- The dungeon list carries names: a late names pack sorts and names it anew.
 local function listChanged()
+	DS.Completion.clear()
 	listCache = nil
 	forget()
 	if root and root:IsVisible() then DS.Render() end
@@ -2829,14 +2867,30 @@ ns.On("NAMES_LOADED", listChanged)
 Theme.OnChanged(function() if root and root:IsVisible() then DS.Render() end end)
 -- Another font measures the quests' lines anew.
 W.OnFontChanged(forget)
-local function questsChanged()
+-- A hand-in can fire several events. Refresh the overview once, after the
+-- quest log settles. Learning a profession can also change the personal list.
+function DS.Completion.refreshHome()
+	DS.Completion.pending = nil
+	if root and root:IsVisible() and not page then DS.Render() end
+end
+function DS.Completion.journalChanged()
+	DS.Completion.clear()
 	forget()
+	if not DS.Completion.pending and root and root:IsVisible() and not page then
+		DS.Completion.pending = true
+		ns.After(0, DS.Completion.refreshHome)
+	end
+end
+function DS.Completion.questsChanged()
+	DS.Completion.journalChanged()
 	if root and root:IsVisible() and page then DS.Render() end
 end
-ns.On("QUESTDB_LOADED", forget)
-ns.RegisterEvent("SKILL_LINES_CHANGED", forget)
+ns.On("QUESTDB_LOADED", DS.Completion.journalChanged)
+ns.RegisterEvent("SKILL_LINES_CHANGED", DS.Completion.journalChanged)
+ns.RegisterEvent("SPELLS_CHANGED", DS.Completion.journalChanged)
+ns.RegisterEvent("QUEST_LOG_UPDATE", DS.Completion.clear)
 for _, ev in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
-	ns.RegisterEvent(ev, questsChanged)
+	ns.RegisterEvent(ev, DS.Completion.questsChanged)
 end
 -- An objective done (a quest ready to hand in) or XP gained changes the
 -- plans; the page shows them with its next render.
