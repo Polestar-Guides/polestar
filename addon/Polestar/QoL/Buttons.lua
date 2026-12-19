@@ -1462,21 +1462,31 @@ local function paintGlow(b)
 	end
 end
 
+-- SecureTemplates.lua's item action equips unworn gear before it tries to use
+-- it (#3079). For a wearable quest starter, /use by ID skips that branch
+-- and keeps pointing at the same item if the bags move during combat.
+function Buttons.StarterMacro(id)
+	if type(id) ~= "number" or id <= 0 or id % 1 ~= 0 then return nil end
+	local _, _, slot = ns.Compat.ItemKind(id)
+	if slot and slot ~= "" then return "/use item:" .. id end
+end
+
 -- Apply the wanted item, or spell (the Hearthstone slot's route teleport,
 -- Buttons.RouteCast), or a disenchant (`de`: a bag entry, QoL/DisenchantBag.lua,
 -- cast by a macro), secure, and repaint. glowID: the item glows while the button
 -- holds it (a quest starter from the bags).
-local function applyItem(b, itemID, glowID, spellID, de)
+local function applyItem(b, itemID, glowID, spellID, de, starterMacro)
 	b.wantID = itemID
+	b.wantStarterMacro = starterMacro
 	b.wantSpell = not itemID and spellID or nil
 	b.wantDE = not itemID and not spellID and de or nil
 	b.glowID = glowID
 	QoL.Secure("item:" .. b:GetName(), function()
 		local id, spell, want = b.wantID, b.wantSpell, b.wantDE
 		local P = spell and ns.Nav and ns.Nav.prompts
-		local text = want and QoL.DisenchantBag.Macro(want) or nil
-		b:SetAttribute("type", id and "item" or spell and "spell" or text and "macro" or nil)
-		b:SetAttribute("item", id and ("item:" .. id) or nil)
+		local text = want and QoL.DisenchantBag.Macro(want) or b.wantStarterMacro
+		b:SetAttribute("type", text and "macro" or id and "item" or spell and "spell" or nil)
+		b:SetAttribute("item", id and not text and ("item:" .. id) or nil)
 		b:SetAttribute("spell", spell and (P and P.SpellName and P.SpellName(spell) or spell) or nil)
 		b:SetAttribute("macrotext", text)
 		b.itemID, b.spellID, b.psDisenchant = id, spell, want
@@ -1547,7 +1557,7 @@ local function bagQuestItem()
 	return nil
 end
 
--- Item for the quest item button, or nil. view, raw: QoL.CurrentStep()'s,
+-- Item ID and optional wearable starter macro, or nil. view, raw: QoL.CurrentStep()'s,
 -- when the caller has them. When the step has none: the "While you're here"
 -- line's (Engine.GetWhileHere), its use goal's item or its quest's log item.
 function Buttons.ChooseQuestItem(view, raw)
@@ -1565,7 +1575,7 @@ function Buttons.ChooseQuestItem(view, raw)
 			end
 		end
 	end
-	if starter then return starter end
+	if starter then return starter, Buttons.StarterMacro(starter) end
 	openCount = 0
 	for g = 1, #goals do
 		local gv = goals[g]
@@ -4909,7 +4919,7 @@ Buttons.stepVerbs, Buttons.stepSides = {}, {}
 -- caller has them. -> "item", itemID | "spell", spellID | "target", names
 -- (reused list), the one NPC's name among them or nil, the names' verbs and
 -- sides | "npc", name | "disenchant", the bag entry (QoL/DisenchantBag.lua)
--- | nil. The route's own goals come first, in guide order, then the optional
+-- | "starter", macro | nil. The route's own goals come first, in guide order, then the optional
 -- ones, so an optional accept never takes the key.
 function Buttons.StepAction(view, raw)
 	-- The open flight map's marked node first: the press flies there.
@@ -4929,7 +4939,8 @@ function Buttons.StepAction(view, raw)
 	if not view then return kind, value end
 	if not kind then kind, value, verbs, sides = stepGoal(view, raw, goals, true) end
 	if not kind and not onTaxi() then
-		local item = Buttons.ChooseQuestItem(view, raw)
+		local item, starterMacro = Buttons.ChooseQuestItem(view, raw)
+		if starterMacro then return "starter", starterMacro end
 		if item then kind, value = "item", item end
 	end
 	-- An Enchanting guide's disenchanting step: the first green item in the bags.
@@ -5012,6 +5023,8 @@ local function applyStep(b)
 			text = Buttons.TargetMacro(npcList, 1, npcMark, qping)
 			pingText = (ping and ping ~= qping) and Buttons.TargetMacro(npcList, 1, npcMark, ping) or text
 			Buttons.SetPress(b, npcList, "npc", text, pingText)
+		elseif step.kind == "starter" then
+			text = step.value
 		elseif step.kind == "item" then
 			item = "item:" .. step.value
 		elseif step.kind == "spell" then
@@ -5338,12 +5351,14 @@ local function refresh()
 	-- Never on a taxi: the client refuses item spells there (#1583).
 	-- With no item, an Enchanting guide's disenchant (DisenchantBag.Offer); then a quest starter from the bags.
 	local itemOn = QoL.On("itemButton") and (guideShown or runItem ~= nil) and not onTaxi()
-	local item = itemOn and (guideShown and view and Buttons.ChooseQuestItem(view, raw) or runItem) or nil
+	local item, starterMacro
+	if itemOn and guideShown and view then item, starterMacro = Buttons.ChooseQuestItem(view, raw) end
+	if itemOn and not item then item = runItem end
 	local DB = QoL.DisenchantBag
 	local de = itemOn and guideShown and not item and DB and DB.Offer(view) or nil
 	local QL = QoL.QuestLoot
 	local loot = itemOn and not item and not de and QL and QL.Current() or nil
-	applyItem(itemButton, item or loot, loot, nil, de)
+	applyItem(itemButton, item or loot, loot, nil, de, starterMacro or (loot and Buttons.StarterMacro(loot)))
 	-- The Hearthstone's slot: a guide hearth goal first, else the route's current cast (Buttons.RouteCast).
 	local hearthOn = QoL.On("hearthButton") and guideShown
 	local wantsHearth = hearthOn and view and Buttons.WantsHearth(view) or false
