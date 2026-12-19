@@ -199,6 +199,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Gear upgrades ahead on the route (UI/Upgrades.lua, #5076), while there are any.
 		local up = not lite and UI.Upgrades and UI.Upgrades.MenuItem()
 		if up then add(up) end
+		local wear = not lite and ns.QoL and ns.QoL.Wear
+		if wear and wear.CanReview and wear.CanReview() then
+			add({ text = L["Review bag upgrades"], icon = "qol-upgrade", onClick = wear.Review })
+		end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then
