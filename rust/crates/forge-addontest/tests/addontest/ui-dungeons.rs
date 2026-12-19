@@ -1209,6 +1209,8 @@ fn speed_pages_reuse_pooled_frames_only_cards_in_view_are_painted_open_and_tab_s
 		local firstReads = reads
 		DS.PaintVisible()
 		assert(reads == firstReads, "do not recheck the same cards on every scroll tick")
+		DS.Render()
+		assert(reads == firstReads, "redrawing unchanged cards reuses completion results (#6203)")
 		Polestar.Dungeons.JournalQuests = journal
 		t0 = clock()
 		DS.Open("wailing-caverns")
@@ -2844,6 +2846,15 @@ fn dungeon_card_marks_only_a_nonempty_completed_personal_journal_6203() {
 		out.opposite = badge()
 		DS.SetFaction("Horde")
 		out.back = badge()
+		local journal = D.JournalQuests
+		D.JournalQuests = function() return {} end
+		stub.fire("SKILL_LINES_CHANGED")
+		stub.advance(0.5)
+		assert(not badge(), "a profession change can remove the last eligible quest")
+		D.JournalQuests = journal
+		stub.fire("SPELLS_CHANGED")
+		stub.advance(0.5)
+		assert(badge(), "spell requirements can change the personal list")
 		D.JournalQuests = function() return {} end
 		stub.fire("QUEST_REMOVED", 914)
 		stub.advance(0.5)

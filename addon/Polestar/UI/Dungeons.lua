@@ -1160,18 +1160,28 @@ local function paintDungeon(art, d, index, banner)
 	return nil
 end
 
-DS.Completion = {}
+-- Only the player's own side gets a badge. Keep one boolean per dungeon,
+-- including incomplete journals, across redraws and recycled cards.
+DS.Completion = { results = {} }
+function DS.Completion.clear()
+	wipe(DS.Completion.results)
+end
 -- Use the same personal list as the Quests tab, including class restrictions
 -- and equivalent offers. A ready hand-in still needs a trip to the giver.
+function DS.Completion.check(key, side)
+	local quests = D().JournalQuests(key, side)
+	for _, q in ipairs(quests) do
+		if not ns.Compat.IsQuestCompleted(q.id) then return false end
+	end
+	return #quests > 0
+end
 function DS.Completion.paint(c)
 	local side = rawget(c, "psCheckSide")
 	if not side then return end
 	c.psCheckSide = nil
-	local quests = D().JournalQuests(c.psKey, side)
-	if #quests == 0 then return end
-	for _, q in ipairs(quests) do
-		if not ns.Compat.IsQuestCompleted(q.id) then return end
-	end
+	local results, key = DS.Completion.results, c.psKey
+	if results[key] == nil then results[key] = DS.Completion.check(key, side) end
+	if not results[key] then return end
 	if not rawget(c, "psComplete") then
 		c.psComplete = W.Chip(c.Art.Over)
 		c.psComplete:SetPoint("TOPLEFT", c.Art, "TOPLEFT", 10, -10)
@@ -2847,6 +2857,7 @@ function DS.Frames() return root, home, pg, segs end
 ns.On("SHOW_DUNGEON", function(key) DS.Show(key) end)
 -- The dungeon list carries names: a late names pack sorts and names it anew.
 local function listChanged()
+	DS.Completion.clear()
 	listCache = nil
 	forget()
 	if root and root:IsVisible() then DS.Render() end
@@ -2863,6 +2874,7 @@ function DS.Completion.refreshHome()
 	if root and root:IsVisible() and not page then DS.Render() end
 end
 function DS.Completion.journalChanged()
+	DS.Completion.clear()
 	forget()
 	if not DS.Completion.pending and root and root:IsVisible() and not page then
 		DS.Completion.pending = true
@@ -2875,6 +2887,8 @@ function DS.Completion.questsChanged()
 end
 ns.On("QUESTDB_LOADED", DS.Completion.journalChanged)
 ns.RegisterEvent("SKILL_LINES_CHANGED", DS.Completion.journalChanged)
+ns.RegisterEvent("SPELLS_CHANGED", DS.Completion.journalChanged)
+ns.RegisterEvent("QUEST_LOG_UPDATE", DS.Completion.clear)
 for _, ev in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(ev, DS.Completion.questsChanged)
 end
