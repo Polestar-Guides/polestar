@@ -1268,5 +1268,32 @@
 			}
 		],
 		"note": "The merged object data had only 3 Floating Debris (180655) spawns on The Barrens coast (63.0,52.4-63.1,53.2), missing the 18 spawns off Ratchet and The Merchant Coast shared with Oily Blackmouth School (180582) in the Forever world database (report by badwater37)."
+	},
+	"619030": {
+		"set": {
+			"name": "Scorched Dwarf"
+		},
+		"addSpawns": {
+			"1428": {
+				"f": "l",
+				"pts": [
+					[
+						84.37,
+						26.83
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "questie",
+				"ref": "QuestieDB Forever 1.1.15, object 619030, field 4 (Burning Steppes, 84.37, 26.83)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "Miralaluna handed in writ 94345 to the dwarf at 84.4, 26.8, in Burning Steppes"
+			}
+		],
+		"note": "The Volcanic Breastplate writ ends at a quest object; its location was missing."
 	}
 }

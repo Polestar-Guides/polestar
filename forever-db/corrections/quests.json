@@ -25134,5 +25134,90 @@
 			{ "kind": "in-game-check", "ref": "Naani reports handing the statuette to Thera Duskwhisper in Winterspring. Ms Misery confirms quest 97267. The existing NPC and spawn are in forever-db/data/npc.jsonl and spawn.jsonl (268606)." }
 		],
 		"note": "The finished quest had no destination because the quest was missing. The statuette starts the quest. Thera at the Watchers camp receives it."
+	},
+	"94321": {
+		"set": { "end": { "npc": [14348], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94321, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Earthcaller Franzahl (14348). The published quest record omitted its recipient."
+	},
+	"94325": {
+		"set": { "end": { "npc": [11705], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94325, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Rayan Dawnrisen (11705). The published quest record omitted its recipient."
+	},
+	"94327": {
+		"set": { "end": { "npc": [257673], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94327, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Ugkragg (257673). The published quest record omitted its recipient."
+	},
+	"94329": {
+		"set": { "end": { "npc": [261992], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94329, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Injured Soldier (261992). The published quest record omitted its recipient."
+	},
+	"94330": {
+		"set": { "end": { "npc": [14348], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94330, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Earthcaller Franzahl (14348). The published quest record omitted its recipient."
+	},
+	"94331": {
+		"set": { "end": { "npc": [261998], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94331, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Cenarion Hold Berserker (261998). The published quest record omitted its recipient."
+	},
+	"94332": {
+		"set": { "end": { "npc": [262033], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94332, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Suspicious Adventurer (262033). The published quest record omitted its recipient."
+	},
+	"94338": {
+		"set": { "end": { "npc": [11038], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94338, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Caretaker Alen (11038). The published quest record omitted its recipient."
+	},
+	"94339": {
+		"set": { "end": { "npc": [249235], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94339, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Kaylaena Springwhisper (249235). The published quest record omitted its recipient."
+	},
+	"94342": {
+		"set": { "end": { "npc": [10305], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94342, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Umi Rumplesnicker (10305). The published quest record omitted its recipient."
+	},
+	"94343": {
+		"set": { "end": { "npc": [257425], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94343, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Ziv'al (257425). The published quest record omitted its recipient."
+	},
+	"94344": {
+		"set": { "end": { "npc": [7363], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94344, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Kum'isha the Collector (7363). The published quest record omitted its recipient."
+	},
+	"94345": {
+		"set": { "end": { "npc": [], "object": [619030] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94345, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Scorched Dwarf (object 619030). The published quest record omitted its recipient."
+	},
+	"94349": {
+		"set": { "end": { "npc": [12956], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94349, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Zannok Hidepiercer (12956). The published quest record omitted its recipient."
+	},
+	"94352": {
+		"set": { "end": { "npc": [11707], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94352, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Joy Ar'nareth (11707). The published quest record omitted its recipient."
+	},
+	"94356": {
+		"set": { "end": { "npc": [11140], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94356, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Egan (11140). The published quest record omitted its recipient."
+	},
+	"94357": {
+		"set": { "end": { "npc": [258908], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94357, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Noruu (258908). The published quest record omitted its recipient."
 	}
 }
