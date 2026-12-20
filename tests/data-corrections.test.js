@@ -1641,3 +1641,8 @@ test('Winter Frontier Fishery (91610 Horde, 89228 Alliance) requires Fishing (35
 		assert.equal(built.skillLevel, 1);
 	}
 });
+
+test("#5233: Evie's old Alchemy recipe is removed without dropping Pexmit's First Aid manual", () => {
+	assert.deepEqual(corrections.items[13480]?.removeVendors, [11188]);
+	assert.ok(!corrections.items[255729]?.removeVendors?.includes(266901));
+});

@@ -873,9 +873,6 @@ function mergeCodex(inputs) {
 		for (const [obj, chance] of Object.entries((it.drops && it.drops.object) || {})) add(id, { type: 'object', object: Number(obj), chance: Number(chance) || null, from });
 		// Vendors nobody can find (no spawns, e.g. Forever's GM "World Mount Vendor") are left out.
 		for (const npc of it.vendors || []) {
-			// #5233: with Forever's First Aid manual, the Era-only Alchemy recipe
-			// isn't evidence of Evie's stock.
-			if (id === '13480' && Number(npc) === 11188 && cl?.items[id]?.era && cl.items[255729] && !cl.items[255729].era) continue;
 			if (npcs[npc] && npcs[npc].spawns.length) add(id, { type: 'vendor', npc: Number(npc), cost: (cl && cl.items[id] && cl.items[id].buyPrice) || null, from });
 		}
 		for (const c of it.containers || []) add(id, { type: 'container', item: Number(c), from });

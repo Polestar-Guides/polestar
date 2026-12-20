@@ -306,18 +306,3 @@ test('compareCodex: per-kind match against the internal build, missing and diffe
 	assert.deepEqual(v.kinds['items: rep'].missing.map((x) => x.id), [3]);
 	assert.deepEqual(v.needsRecording, [], 'nothing to record for what Forever does not have');
 });
-
-test("#5233: the Era Alchemy recipe does not send players to Evie for the First Aid manual", () => {
-	const inputs = releaseInputs();
-	for (const [id, name, vendor] of [[13480, 'Recipe: Major Healing Potion', 11188], [255729, 'Manual: Major Healing Potion', 266901]]) {
-		inputs.forever.npcs[vendor] = { ...inputs.forever.npcs[4730], id: vendor };
-		inputs.forever.items[id] = { id, name, vendors: [vendor] };
-		inputs.client.items[id] = { classId: 9, era: id === 13480 };
-	}
-	const { items } = mergeCodex(inputs);
-	assert.equal(items[13480].status, 'nosource');
-	assert.deepEqual(items[13480].sources, []);
-	assert.equal(items[255729].sources[0].npc, 266901);
-	inputs.client.items[13480].era = false;
-	assert.equal(mergeCodex(inputs).items[13480].sources[0].npc, 11188);
-});

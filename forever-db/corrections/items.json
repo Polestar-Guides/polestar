@@ -151,6 +151,11 @@
 		],
 		"note": "Innkeeper Thulbek at Grom'gol sells food, drink and fish only. Only pfQuest lists him as a vendor of Hunter's Boomstick, so Nearby services' \"Bows & guns\" sent hunters to him (#1820); Uthok, also at Grom'gol, sells the arrows and bullets."
 	},
+	"13480": {
+		"removeVendors": [11188],
+		"source": { "kind": "recording", "ref": "#5233, PR #6957: fitzforge verified Evie Whirlbrew's stock against Forever data and player recordings." },
+		"note": "Evie no longer sells Recipe: Major Healing Potion. Pexmit sells the separate First Aid manual (255729)."
+	},
 	"2102": {
 		"removeVendors": [6028],
 		"source": { "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },

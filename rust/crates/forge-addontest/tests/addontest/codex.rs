@@ -1444,32 +1444,3 @@ emit({ count = r and #r.spawns or -1, x = r and r.spawns[1] and r.spawns[1].x, y
 	assert_eq!(out[0]["x"], 52.0);
 	assert_eq!(out[0]["y"], 64.0);
 }
-
-#[test]
-fn mergecodex_major_healing_potion_keeps_the_forever_manual_and_checks_evies_stock_5233() {
-	let build = |era: bool, manual: bool, recorded: bool| {
-		let mut s = synthetic();
-		for (id, name, vendor) in [(13480, "Recipe: Major Healing Potion", 11188), (255729, "Manual: Major Healing Potion", 266901)] {
-			if id == 255729 && !manual {
-				continue;
-			}
-			let mut npc = s.forever["npcs"]["4730"].clone();
-			npc["id"] = json!(vendor);
-			s.forever["npcs"][vendor.to_string()] = npc;
-			s.forever["items"][id.to_string()] = json!({ "id": id, "name": name, "vendors": [vendor] });
-			s.client.items.insert(id, ClientItem { class_id: Some(9.0), era: id == 13480 && era, ..Default::default() });
-		}
-		if recorded {
-			s.recorded["vendors"]["11188"]["13480"] = json!({ "voters": 3, "trusted": true });
-		}
-		merged(s)
-	};
-	let codex = build(true, true, false);
-	let items = &codex["items"];
-	assert_eq!(items["13480"]["sources"], json!([]));
-	assert_eq!(items["13480"]["status"], "nosource");
-	assert_eq!(items["255729"]["sources"][0]["npc"], 266901);
-	for (era, manual, recorded) in [(false, true, false), (true, false, false), (true, true, true)] {
-		assert_eq!(build(era, manual, recorded)["items"]["13480"]["sources"][0]["npc"], 11188);
-	}
-}
