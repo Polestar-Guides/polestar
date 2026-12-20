@@ -9,8 +9,8 @@
 				"goal": "accept",
 				"guide": "forever/horde/40-50/05-the-hinterlands"
 			},
-			"tip": "Continue south into Booty Bay. Oglethorpe Obnoticus has his workshop on the upper ring of the bay; Whiskey Slim and Crank Fizzlebub sit in the inn. If your Hearthstone is ready, consider setting your home here to save the swim back after killing the three captains.",
-			"note": "The pickup shares a stop with Whiskey Slim at the inn. Leave the bind optional because using the Hearthstone here can put it on cooldown for Camp Mojache.",
+			"tip": "Continue south into Booty Bay. Oglethorpe Obnoticus has his workshop on the upper ring of the bay; Whiskey Slim and Crank Fizzlebub sit in the inn. You can set your home with Innkeeper Skindle at the bar on the main floor. If your Hearthstone is ready after the three captains, use it to skip the swim back.",
+			"note": "The pickup shares a stop with Whiskey Slim at the inn. Skindle stands beside Crank Fizzlebub (booty-bay-innkeeper-floor). The shortcut is optional and depends on the cooldown after the fights.",
 			"source": [
 				{
 					"kind": "in-game-check",

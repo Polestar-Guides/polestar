@@ -291,3 +291,16 @@ fn searing_gorge_opening_walk_is_only_for_a_character_without_thorium_point_6475
 	let gated: Vec<&str> = tree[GUIDE].split("\nstep ").filter(|s| s.lines().any(|l| l.trim() == "when !taxi \"Thorium Point\"")).map(|s| s.lines().next().unwrap()).collect();
 	assert_eq!(gated, ["To Ironforge", "Fly to Thelsamar", "Into Searing Gorge", "Searing Gorge"]);
 }
+
+#[test]
+fn booty_bay_hearth_is_advice_at_the_captains_pickup_4456() {
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 4456).collect::<Vec<_>>() });
+	let file = "forever/horde/40-50/05-the-hinterlands.guide";
+	let seed = include_str!("../../../../forge/seed/guides/forever/horde/40-50/05-the-hinterlands.guide");
+	let mut tree = BTreeMap::from([(file.to_string(), seed.to_string())]);
+	apply(&mut tree, &[file.into()], &HashSet::from([608]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let step = tree[file].split("\nstep ").find(|s| s.contains("accept 608")).unwrap();
+	assert!(step.contains("Innkeeper Skindle") && step.contains("Hearthstone"), "{step}");
+	assert_eq!(without_tips(&tree[file]), without_tips(seed));
+}
