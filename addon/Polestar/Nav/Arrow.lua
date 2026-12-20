@@ -66,12 +66,12 @@ local SAMPLE_INTERVAL = 0.05 -- seconds between world samples
 local MAX_TURN = 3.5         -- radians a second the bearing may swing (about 200°)
 -- How the arrow on screen eases toward the bearing (nav.arrowTurn), never
 -- where it points: a critically damped spring of natural frequency TURN
--- (1/s, higher is quicker), solved exactly over each frame, so it moves the
--- same at any frame rate (turnStep). Its speed carries over: when the aim
--- moves (20 times a second while walking) the arrow gathers speed into the
--- new direction and slows into it, never past it from rest. Calmed rates
--- glide serenely (~0.40 s for default Smooth) and absorb brief aim jolts,
--- while player facing is subtracted every frame so camera turns stay instant.
+-- (1/s, higher is quicker), solved exactly over each frame (turnStep).
+-- Smooth uses its base rate for small corrections and toward the end of a
+-- turn, with a higher rate while further from the aim. Speed carries over
+-- as the aim moves (20 times a second while walking), and the arrow slows
+-- into the new direction. Player facing is still subtracted every frame so
+-- camera turns stay instant.
 local TURN = { snappy = 24, smooth = 9, gentle = 5 }
 local CLOSE_RANGE = 250      -- yards over which the colour shifts toward success (nav.arrowNearRange)
 local DIAL = 64
@@ -950,7 +950,13 @@ local byBearing = false -- goalAngle and curBearing are map bearings (the facing
 -- -> cur, vel (scalars only: nothing is allocated)
 local function turnStep(cur, vel, goal, dt, rate)
 	local diff = wrap(goal - cur)
-	if abs(diff) <= 1e-4 and abs(vel) <= 1e-3 then return cur, 0 end
+	local gap = abs(diff)
+	if gap <= 1e-4 and abs(vel) <= 1e-3 then return cur, 0 end
+	-- In Smooth, ease from rate 9 to 12 between about 6 and 26 degrees from the aim.
+	-- Keep the smaller corrections calm and the same speed limit in every mode.
+	if rate == TURN.smooth and gap > 0.1 then
+		rate = rate + 3 * min(1, (gap - 0.1) / 0.35)
+	end
 	local decay = exp(-rate * dt)
 	local c = (vel - rate * diff) * dt
 	local step = (c - diff) * decay + diff
