@@ -1,4 +1,62 @@
 {
+	"8746": {
+		"set": {
+			"objectives": [
+				{
+					"type": "talk",
+					"id": 15664,
+					"count": 1,
+					"text": "Metzen the Reindeer"
+				},
+				{
+					"type": "item",
+					"id": 21211,
+					"count": 1,
+					"text": "Pouch of Reindeer Dust"
+				}
+			]
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#6575"
+			},
+			{
+				"kind": "questie",
+				"ref": "Forever quests 8746 and 8762, and items 21211 and 21315"
+			}
+		],
+		"note": "Metzen is a friendly NPC. Speak to him while carrying the Pouch of Reindeer Dust, then return the pouch. The game stores the conversation as creature credit in objective line 1."
+	},
+	"8762": {
+		"set": {
+			"objectives": [
+				{
+					"type": "talk",
+					"id": 15664,
+					"count": 1,
+					"text": "Metzen the Reindeer"
+				},
+				{
+					"type": "item",
+					"id": 21211,
+					"count": 1,
+					"text": "Pouch of Reindeer Dust"
+				}
+			]
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#6575"
+			},
+			{
+				"kind": "questie",
+				"ref": "Forever quests 8746 and 8762, and items 21211 and 21315"
+			}
+		],
+		"note": "Metzen is a friendly NPC. Speak to him while carrying the Pouch of Reindeer Dust, then return the pouch. The game stores the conversation as creature credit in objective line 1."
+	},
 	"26": {
 		"set": {
 			"races": 4294967304
@@ -12299,6 +12357,7 @@
 	},
 	"98240": {
 		"set": {
+			"breadcrumbFor": 98245,
 			"pre": [
 				98072
 			],
@@ -12318,9 +12377,13 @@
 			{
 				"kind": "in-game-check",
 				"ref": "#1134"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#3782, #3783, #3786"
 			}
 		],
-		"note": "James Halloran offers Crimson Crate Delivery only after his Crocs of the Sky (98072), the last of his three favours (484, 471, 98072). Our data had no prerequisite, so the route took it on the first Menethil stop."
+		"note": "James Halloran offers Crimson Crate Delivery only after his Crocs of the Sky (98072), the last of his three favours (484, 471, 98072). Our data had no prerequisite, so the route took it on the first Menethil stop. The delivery leads to Razormaw Needling (98245) at Howin Kindfeather. Three players who had finished Needling found Halloran no longer offered the delivery."
 	},
 	"515": {
 		"set": {
@@ -15388,20 +15451,29 @@
 				{
 					"type": "event",
 					"id": null,
-					"count": null,
-					"text": "First Ship Charge planted"
+					"count": 1,
+					"text": "First Ship Charge planted",
+					"map": 2548,
+					"x": 88.4,
+					"y": 25.8
 				},
 				{
 					"type": "event",
 					"id": null,
-					"count": null,
-					"text": "Second Ship Charge planted"
+					"count": 1,
+					"text": "Second Ship Charge planted",
+					"map": 2548,
+					"x": 90.6,
+					"y": 29.5
 				},
 				{
 					"type": "event",
 					"id": null,
-					"count": null,
-					"text": "Third Ship Charge planted"
+					"count": 1,
+					"text": "Third Ship Charge planted",
+					"map": 2548,
+					"x": 90.9,
+					"y": 39.5
 				}
 			],
 			"objectiveText": "Plant a remote explosive charge on each of the Eastsea's three boats.",
@@ -15428,10 +15500,10 @@
 			},
 			{
 				"kind": "recording",
-				"ref": "players' recordings to 2026-11-11: 7 people accepted it, 4 handed it in"
+				"ref": "players' recordings to 2026-11-11: 7 people accepted it, 4 handed it in. The three charge casts also have trusted positions in data/recorded/quests.json"
 			}
 		],
-		"note": "Forever's Riverglades quest 95165, missing from the merged data: created from the game's quest record, the quest log as players recorded it and the NPCs they took it from and handed it to."
+		"note": "Forever's Riverglades quest 95165, missing from the merged data: created from the game's quest record, the quest log as players recorded it and the NPCs they took it from and handed it to. #5772: each line is placed at its own ship from the trusted cast positions in data/recorded/quests.json, which the build cannot match to these lines on its own (the game lists the lines as objects, our data as events)."
 	},
 	"94963": {
 		"set": {
@@ -24661,7 +24733,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 92094 lists 249549 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Rocket Gnomes. Restore the documented npc recipient."
+		"note": "The quest record for Rocket Gnomes lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"93162": {
 		"set": {
@@ -24676,7 +24748,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93162 lists 441909 (object). The recipient and spawn are in forever-db/data/object.jsonl and spawn.jsonl. Players Ms Misery and Manko confirmed the turn-in at the Head of the Obliterator in Searing Gorge."
 		},
-		"note": "The Codex has no turn-in recipient for Head of the Obliterator. Restore the documented object recipient."
+		"note": "Head of the Obliterator is handed in at an object. Restore the missing object link."
 	},
 	"93686": {
 		"set": {
@@ -24691,7 +24763,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93686 lists 7363 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Kum'isha's Endeavors. Restore the documented npc recipient."
+		"note": "The quest record for Kum'isha's Endeavors lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"94778": {
 		"set": {
@@ -24706,7 +24778,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94778 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Divine Grace. Restore the documented npc recipient."
+		"note": "The quest record for Divine Grace lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"94779": {
 		"set": {
@@ -24721,7 +24793,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94779 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Divine Grace. Restore the documented npc recipient."
+		"note": "The quest record for Divine Grace lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"94823": {
 		"set": {
@@ -24736,7 +24808,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94823 lists 258785 (npc). Same recipient in guides/forever/class/priest/confounding-flash-and-contingency-plan.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Confounding Flash. Restore the documented npc recipient."
+		"note": "The quest record for Confounding Flash lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"95817": {
 		"set": {
@@ -24751,7 +24823,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 95817 lists 10276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Rotgath Stonebeard. Restore the documented npc recipient."
+		"note": "The quest record for Rotgath Stonebeard lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98166": {
 		"set": {
@@ -24766,7 +24838,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98166 lists 4885 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Your First Horse. Restore the documented npc recipient."
+		"note": "The quest record for Your First Horse lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98529": {
 		"set": {
@@ -24781,7 +24853,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98529 lists 6707 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Junkboxes Needed. Restore the documented npc recipient."
+		"note": "The quest record for Junkboxes Needed lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98910": {
 		"set": {
@@ -24796,7 +24868,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98910 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Darkspear's Basic Care Package. Restore the documented npc recipient."
+		"note": "The quest record for Darkspear's Basic Care Package lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98911": {
 		"set": {
@@ -24811,7 +24883,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98911 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Darkspear's Standard Care Package. Restore the documented npc recipient."
+		"note": "The quest record for Darkspear's Standard Care Package lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98912": {
 		"set": {
@@ -24826,7 +24898,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98912 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Darkspear's Advanced Care Package. Restore the documented npc recipient."
+		"note": "The quest record for Darkspear's Advanced Care Package lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"98919": {
 		"set": {
@@ -24841,7 +24913,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98919 lists 275276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Conquering the Island. Restore the documented npc recipient."
+		"note": "The quest record for Conquering the Island lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99201": {
 		"set": {
@@ -24856,7 +24928,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99201 lists 7952 (npc). Same recipient in guides/forever/collectibles/mounts/horde/swift-raptor.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99206": {
 		"set": {
@@ -24871,7 +24943,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99206 lists 384 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-horse.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99207": {
 		"set": {
@@ -24886,7 +24958,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99207 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
 		},
-		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99212": {
 		"set": {
@@ -24901,7 +24973,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99212 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
 		},
-		"note": "The Codex has no turn-in recipient for An Epic Ride. Restore the documented npc recipient."
+		"note": "The quest record for An Epic Ride lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99326": {
 		"set": {
@@ -24916,7 +24988,7 @@
 			"kind": "questie",
 			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99326 lists 2357 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
 		},
-		"note": "The Codex has no turn-in recipient for Your First Horse. Restore the documented npc recipient."
+		"note": "The quest record for Your First Horse lacked a turn-in NPC. Restore the documented recipient."
 	},
 	"99209": { "set": {"start": {"npc": [4772], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one Dwarf (established) who ran Swift as the Wind took it from Ultham Ironhorn and handed it in at Veron Amberstill, then took An Epic Ride (99210) there"},
