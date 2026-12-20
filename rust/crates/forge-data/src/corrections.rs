@@ -2106,7 +2106,7 @@ fn check_background(ck: &mut Ck, at: &str, b: &V) {
 	line(ck, "tip", &b.get("tip"), false);
 	line(ck, "mention", &b.get("mention"), false);
 	let mobs = b.get("mobs");
-	if !mobs.is_arr() || mobs.items().is_empty() {
+	if (!mobs.is_undef() || !b.get("mention").is_undef()) && (!mobs.is_arr() || mobs.items().is_empty()) {
 		ck.err(format!("{at}.background.mobs"), "a list of the NPCs that drop the item");
 	}
 	for (j, n) in mobs.items().iter().enumerate() {
@@ -2707,6 +2707,11 @@ mod tests {
 			r#"{{ "fixes": [ {{ "id": "1-t", "at": {{ "quest": 10, "goal": "accept" }}, "tip": "A tip.", {src} }}, {{ "id": "1-l", "at": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "level": 14, {src} }}, {{ "id": "1-w", "at": {{ "quest": 11, "goal": "turnin" }}, "when": "level>=23", {src} }}, {{ "id": "1-k", "at": {{ "quest": 11, "goal": "accept" }}, "when": "!knows 1229517", {src} }}, {{ "id": "1-c", "at": {{ "quest": 11, "goal": "objective", "objective": 1 }}, "when": "complete 11", {src} }}, {{ "id": "1-d", "at": {{ "quest": 10, "goal": "turnin" }}, "when": "!turnedin 11", {src} }}, {{ "id": "1-b", "at": {{ "quest": 10, "goal": "objective", "objective": 1 }}, "background": {{ "title": "Beaks as you go", "mobs": [20], "mention": "They count here.", "finish": {{ "title": "Finish the beaks", "map": 1413, "x": 50.5, "y": 25 }} }}, {src} }}, {{ "id": "1-f", "at": {{ "guide": "forever/horde/04-the-barrens", "goal": "fly", "fly": "Ratchet" }}, "when": "onquest 10,11", {src} }} ] }}"#
 		);
 		assert_eq!(record_findings(Some(&p), Some(&g)), Vec::<String>::new());
+		// A collection from objects (#5338) needs no NPCs unless it adds nearby tips.
+		let no_mobs = g.replace(r#""mobs": [20], "#, "");
+		assert!(record_findings(None, Some(&no_mobs)).iter().any(|f| f.contains("background.mobs")));
+		let no_mention = no_mobs.replace(r#""mention": "They count here.", "#, "");
+		assert_eq!(record_findings(None, Some(&no_mention)), Vec::<String>::new());
 		let bad_p = r#"{ "places": [
 			{ "id": "x", "quest": 77, "objective": "middle", "at": { "map": 9999, "x": 140, "y": 1, "frame": "classic" } },
 			{ "id": "x", "quest": 10, "objective": 1, "write": true, "source": { "kind": "in-game-check", "ref": "r" }, "note": "n" },

@@ -291,3 +291,29 @@ fn searing_gorge_opening_walk_is_only_for_a_character_without_thorium_point_6475
 	let gated: Vec<&str> = tree[GUIDE].split("\nstep ").filter(|s| s.lines().any(|l| l.trim() == "when !taxi \"Thorium Point\"")).map(|s| s.lines().next().unwrap()).collect();
 	assert_eq!(gated, ["To Ironforge", "Fly to Thelsamar", "Into Searing Gorge", "Searing Gorge"]);
 }
+
+#[test]
+fn horde_gahzridian_ornaments_on_the_way_5338() {
+	let file = "forever/horde/40-50/04-tanaris.guide".to_string();
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap();
+	let mut tree = BTreeMap::from([(file.clone(), seed)]);
+	let of = |doc: &str, key: &str| {
+		let all = document(doc);
+		json!({ key: all[key].as_array().unwrap().iter().filter(|r| r["issue"] == 5338).collect::<Vec<_>>() })
+	};
+	let (places, fixes) = (of("data/places.json", "places"), of("data/guide-fixes.json", "fixes"));
+	let quest = serde_json::from_value(json!({"objectives":[{"type":"item","id":8443,"count":30}]})).unwrap();
+	let data = forge_writer::Data { quests: BTreeMap::from([(3161, quest)]), ..Default::default() };
+	apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([3161, 97534]), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, Some(&data));
+	let guide = &tree[&file];
+	let (before, after) = guide.split_once("  along until q3161\n  background").expect("ornaments start in the background");
+	assert!(before.contains("accept 3161"));
+	let (route, finish) = after.split_once("  when !has 8443 x30").expect("only finish if short");
+	assert!(route.contains("collect 8443 quest 3161.1\n"));
+	assert!(route.contains("step Desert Debris") && route.contains("collect 278191 quest 97534.1 @50.71,46.7"));
+	assert!(route.contains("collect 278186 quest 97530"));
+	assert!(finish.contains("collect 8443 quest 3161.1 @52.3,45.3 map 1446 era"));
+	assert!(finish.contains("label q3161\n  turnin 3161"));
+	assert_eq!(guide.matches("collect 8443 quest 3161.1").count(), 2);
+}
