@@ -25120,5 +25120,19 @@
 			{ "kind": "in-game-check", "ref": "#6589: a Warlock who already had the Felsteed was still sent to pick up the breadcrumb quest" }
 		],
 		"note": "Kaal Soulreaper's Summon Felsteed (4489) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
+	},
+	"97267": {
+		"set": {
+			"title": "Unsullied Owl Statuette",
+			"level": 60,
+			"start": { "npc": [], "object": [], "item": [275985] },
+			"end": { "npc": [268606], "object": [] },
+			"objectives": [{ "type": "item", "id": 275985, "count": 1, "text": "Unsullied Owl Statuette" }]
+		},
+		"source": [
+			{ "kind": "client", "ref": "Forever frFR questcache.wdb record 97267, item 275985, and the level 60 completed quest in the log" },
+			{ "kind": "in-game-check", "ref": "Naani reports handing the statuette to Thera Duskwhisper in Winterspring. Ms Misery confirms quest 97267. The existing NPC and spawn are in forever-db/data/npc.jsonl and spawn.jsonl (268606)." }
+		],
+		"note": "The finished quest had no destination because the quest was missing. The statuette starts the quest. Thera at the Watchers camp receives it."
 	}
 }
