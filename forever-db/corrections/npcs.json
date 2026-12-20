@@ -500,6 +500,86 @@
 		},
 		"note": "Lady Sylvanas Windrunner stands only in the Undercity's Royal Quarter. The Silverpine Forest point 74.6,13.4 (map 1421) is the same spot read in Silverpine's map frame (the city lies under that corner of the map), so the written guide titled her step Lordamere Lake and called it underwater (Skyborne's Exploring the Horde, c15 writer-only, c15 review)."
 	},
+	"773": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Krazek (773), faction template 120. forever-db/data/quest_start.jsonl or quest_end.jsonl: Krazek is linked to quest 95789."
+		},
+		"note": "Krazek serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"10305": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Umi Rumplesnicker (10305), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Umi Rumplesnicker is linked to quest 977. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Umi Rumplesnicker serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"10468": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Felnok Steelspring (10468), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Felnok Steelspring is linked to quest 4808. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Felnok Steelspring serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"11191": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Lilith the Lithe (11191), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Lilith the Lithe is linked to quest 5305. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Lilith the Lithe serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"11192": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Kilram (11192), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Kilram is linked to quest 5306. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Kilram serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"11193": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Seril Scourgebane (11193), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Seril Scourgebane is linked to quest 5307. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Seril Scourgebane serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"11754": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Meggi Peppinrocker (11754), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Meggi Peppinrocker is linked to quest 6603. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Meggi Peppinrocker serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
+	"11755": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Harlo Wigglesworth (11755), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Harlo Wigglesworth is linked to quest 6604. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Harlo Wigglesworth serves both player factions. A manual NPC Lookup guide added a kill objective because the Codex had no side or service role for this NPC."
+	},
 	"10307": {
 		"set": {
 			"faction": "AH"
