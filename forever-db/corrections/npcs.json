@@ -6379,5 +6379,13 @@
 			{ "kind": "in-game-check", "ref": "#6267 (Ceaser, Horde Mage 57 in Western Plaguelands): While you're here offered 'Sell at Chromie · 1 yd', and Chromie only opens a merchant window after completing her opening quests" }
 		],
 		"note": "Chromie (npc 10667) upstairs in Andorhal's ruined inn only trades after her opening quests are completed; pfQuest and QuestieDB listed her as an unconditional vendor, so While you're here offered sell stops to characters who cannot trade with her yet (#6267)."
+	},
+	"268606": {
+		"set": { "faction": "AH" },
+		"source": {
+			"kind": "in-game-check",
+			"ref": "Forever quest 97267, Unsullied Owl Statuette (Ms Misery, ForeverScout): both sides turn in to Thera Duskwhisper. Naani reports the turn-in by the quartermaster."
+		},
+		"note": "Thera is the Watchers quest recipient for both sides. With no side or service role, looking her up by name added a kill goal."
 	}
 }
