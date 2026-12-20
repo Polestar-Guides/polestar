@@ -25357,5 +25357,27 @@
 		},
 		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 100361, startedBy and finishedBy"}, {"kind": "recording", "ref": "data/recorded/seen.json: quest 100361 offered to 14 counted players."}, {"kind": "client", "ref": "Forever frFR questcache.wdb 100361: three crate deliveries at Dokimi, not a kill."}],
 		"note": "The hand-in guide lacked You're Hired! (100361). The existing recipient is NPC 256386."
+	},
+	"92067": {
+		"set": {
+			"start": {
+				"npc": [
+					249717
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					249717
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 quest 92067 startedBy and finishedBy both list 249717. The public quest table gives area 16554."
+		},
+		"note": "Feeding Time! uses the Flesh-Eating Lasher inside Blackmaw Hold."
 	}
 }
