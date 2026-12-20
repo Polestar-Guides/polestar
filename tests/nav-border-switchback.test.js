@@ -764,9 +764,68 @@ test('the map and following addons wait for the same border choice as the walker
 	assert.deepEqual(result, [[false, false, false, false], [true, true, true, true]]);
 });
 
+test('Timbermaw Hold needs Unfriendly in both directions, even on a short measured path or a reused graph', () => {
+	const [result] = replay(`
+		local standing
+		function nav.Compat.GetFactionStanding(id) assert(id == 576); return standing end
+		local a = { map=1448, c=1, wx=6953.2, wy=-2264.3 }
+		local b = { map=1452, c=1, wx=6897.5, wy=-2301.8 }
+		local m = { map=1450, c=1, wx=7380.1, wy=-2206.9 }
+		local function canWalk(from, to)
+			local legs = N.PlanRoute({ map=from.map, c=1, wx=from.wx, wy=from.wy, target=to, walkOnly=true,
+				nearWalk=700, walkCost=function() return 100, 100 end })
+			return legs ~= nil
+		end
+		local r = { canWalk(a,b) }
+		for _, s in ipairs({1,2,3,8,2}) do
+			standing = s
+			r[#r+1] = {canWalk(a,b),canWalk(b,a),canWalk(a,m),canWalk(m,a),canWalk(m,b),canWalk(b,m)}
+		end
+		emit(r)
+	`);
+	const closed = Array(6).fill(false), open = Array(6).fill(true);
+	assert.deepEqual(result, [false, closed, closed, open, open, closed]);
+});
+
+test('a Hostile player can fly past Timbermaw Hold, or see why the walk is blocked until the hand-in', () => {
+	const [result] = replay(`
+		local standing = 2
+		function nav.Compat.GetFactionStanding() return standing end
+		nav.faction, nav.level = "Alliance", 52
+		nav.player = {c=1, map=1448, wx=6821.9, wy=-2082.5, z=623.3}
+		target = {c=1, map=1452, wx=6897.5, wy=-2301.8, label="Into Winterspring"}
+		T.Replan()
+		local r = { count(), T.repBlocked and T.repBlocked.standing or false }
+		local legs = N.PlanRoute({map=1448, c=1, wx=6205.9, wy=-1949.6, faction=1,
+			target=target, known={[65]=true,[52]=true}, noHearth=true})
+		for _, l in ipairs(legs or {}) do
+			assert(not l.crossing)
+			if l.kind == "fly" then r[#r+1] = true end
+		end
+		standing = 3
+		T:Refresh()
+		r[#r+1] = not T.repBlocked and count() > 0
+		standing = 2
+		T:Refresh()
+		r[#r+1] = T.repBlocked ~= nil and count() == 0
+		-- A Hostile ghost walking back to its corpse is not attacked by tunnel guards.
+		local ghostLegs = N.PlanRoute({map=1448, c=1, wx=6821.9, wy=-2082.5, target=target, walkOnly=true, ghost=true})
+		r[#r+1] = ghostLegs ~= nil and #ghostLegs > 0
+		-- Travel estimates re-key across standing flips without returning a stale Hostile result.
+		local from = {map=1448, c=1, wx=6821.9, wy=-2082.5}
+		local estHostile = N.EstimateTravel(from, target)
+		standing = 3
+		local estUnfriendly = N.EstimateTravel(from, target)
+		r[#r+1] = estHostile == nil and type(estUnfriendly) == "number" and estUnfriendly > 0
+		emit(r)
+	`);
+	assert.deepEqual(result, [0, 3, true, true, true, true, true]);
+});
+
 test('the nearby Timbermaw entrance stays available on the way from Winterspring to Felwood', () => {
 	const [result] = replay(`
 		nav.faction, nav.level = "Alliance", 50
+		function nav.Compat.GetFactionStanding() return 3 end
 		local x, y = 6792.166363, -2236.583
 		nav.player = {c=1, map=1452, wx=x, wy=y, z=662}
 		target = {c=1, map=1448, wx=x, wy=y+250, z=563.4, label="Goal"}

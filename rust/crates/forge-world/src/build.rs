@@ -92,9 +92,9 @@ fn region_of(c: i64, map: u32, wx: f64, wy: f64, faction: Faction) -> i64 {
 
 /// The zone crossings (World::crossings) from travel.json `crossings`: the shipped crossings and
 /// open borders, and the recorded crossings.
-fn crossings_of(doc: Option<&Value>) -> Crossings {
+fn crossings_of(doc: Option<&Value>) -> Result<Crossings, String> {
 	let mut out = Crossings::default();
-	let Some(doc) = doc else { return out };
+	let Some(doc) = doc else { return Ok(out) };
 	let shipped = doc.get("shipped");
 	let ways = shipped.and_then(|s| s.get("crossings")).and_then(Value::as_array).into_iter().flatten().chain(doc.get("recorded").and_then(Value::as_array).into_iter().flatten());
 	for x in ways {
@@ -107,14 +107,14 @@ fn crossings_of(doc: Option<&Value>) -> Crossings {
 		if !c.is_finite() || c != num(x.get("b").and_then(|b| b.get("c"))) {
 			continue;
 		}
-		out.ways.push(Crossing { id: js_str(x.get("id")), c: c as i64, a, b, one_way: truthy(x.get("oneWay")) });
+		out.ways.push(Crossing { id: js_str(x.get("id")), c: c as i64, a, b, one_way: truthy(x.get("oneWay")), rep: CrossingRep::read(x.get("rep"))? });
 	}
 	for o in shipped.and_then(|s| s.get("open")).and_then(Value::as_array).into_iter().flatten() {
 		if let (Some(a), Some(b)) = (o.get("a").and_then(Value::as_u64), o.get("b").and_then(Value::as_u64)) {
 			out.open.push((a as u32, b as u32));
 		}
 	}
-	out
+	Ok(out)
 }
 
 /// Where an exit lands: world coordinates (c, wx, wy, map), or a map's Era-frame percent.
@@ -3062,7 +3062,7 @@ pub fn build_world(d: &GameData, opts: &BuildOptions, floors: &dyn Floors) -> Re
 		zone_min,
 		danger,
 		graveyards,
-		crossings: crossings_of(travel.get("crossings")),
+		crossings: crossings_of(travel.get("crossings"))?,
 		starts,
 		zones,
 		warnings,
@@ -3266,10 +3266,17 @@ mod zone_crossings {
 				"open": [{ "a": 1429, "b": 1431, "c": 0, "oneWay": false }]
 			}
 		});
-		let c = crossings_of(Some(&doc));
+		let c = crossings_of(Some(&doc)).unwrap();
 		assert_eq!(c.ways.len(), 1);
 		assert_eq!((c.ways[0].c, c.ways[0].a, c.ways[0].b.0), (1, (1413, -2348.0, -1619.9, 30.0), 1412));
 		assert_eq!(c.open, [(1429, 1431)]);
-		assert!(crossings_of(None).ways.is_empty());
+		assert!(crossings_of(None).unwrap().ways.is_empty());
+		assert_eq!(c.ways[0].rep, None);
+		let mut gated = doc;
+		gated["shipped"]["crossings"][0]["rep"] = json!({"faction": 576, "standing": 3});
+		let c = crossings_of(Some(&gated)).unwrap();
+		assert_eq!(c.ways[0].rep, Some(crate::world::CrossingRep { faction: 576, standing: 3 }));
+		gated["shipped"]["crossings"][0]["rep"]["standing"] = json!(9);
+		assert!(crossings_of(Some(&gated)).is_err());
 	}
 }

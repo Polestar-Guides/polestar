@@ -631,6 +631,51 @@ pub fn rare_required(goals: &[WalkGoal], facts: &Facts) -> Vec<Violation> {
 	out
 }
 
+/// Check the written walk independently of the planner, including the writer's
+/// crossing waypoints. A flight changes where the next walk starts. It never
+/// earns reputation, and a hand-in counts only after walking to the ender.
+/// Druids reach Moonglade (map 1450) via Teleport: Moonglade without walking
+/// through Timbermaw Hold, though walking on from Moonglade still checks it.
+pub fn crossing_reputation(goals: &[WalkGoal], gates: &forge_sim::walks::RepGates, druid: bool) -> Vec<Violation> {
+	let mut out = Vec::new();
+	if gates.is_empty() {
+		return out;
+	}
+	let mut rep = forge_sim::walks::Reputation::default();
+	let (mut here, mut home) = (None, None);
+	for g in goals.iter().filter(|g| !g.optional && g.along.is_none()) {
+		match g.t.as_str() {
+			"fly" => here = g.land.map(|w| w.map),
+			"hearth" => here = home,
+			"die" | "enter" => here = None,
+			"note" | "level" => {}
+			_ => {
+				if let Some(to) = g.w.map(|w| w.map).or(g.map) {
+					if let Some(from) = here.filter(|_| !(druid && to == 1450)) {
+						if let Some(need) = gates.required(from, to).filter(|&need| !rep.allows(need)) {
+							let mut msg = format!("walk from map {from} to {to} requires faction {} standing {}", need.faction, need.standing);
+							if need.faction == 576 && need.standing == 3 {
+								msg.push_str(&format!(" (Unfriendly with Timbermaw Hold, need -3000, earned {})", rep.timbermaw()));
+							}
+							out.push(Violation::at(g, "crossing-reputation", Level::Blocker, msg));
+						}
+					}
+					here = Some(to);
+				}
+				if g.t == "sethome" {
+					home = here;
+				}
+				if g.t == "turnin" {
+					if let Some(q) = g.q.and_then(|q| u32::try_from(q).ok()) {
+						rep.turn_in(q);
+					}
+				}
+			}
+		}
+	}
+	out
+}
+
 /// Rule 4: a hearth used less than `cooldown` seconds after the last one, on the walk's modelled time.
 pub fn hearth_cooldown(goals: &[WalkGoal], cooldown: f64) -> Vec<Violation> {
 	let mut out = Vec::new();
@@ -1908,7 +1953,8 @@ mod native {
 						let stream = if stream_file.is_file() { Some(crate::report::stream_goals(&read_json(&stream_file)?)) } else { None };
 						let title = |q: i64| facts.quests.get(&q).map_or_else(String::new, |x| x.title.clone());
 						let mut chain: FxHashSet<String> = FxHashSet::default();
-						let mut per: [Vec<(String, Vec<Violation>)>; 18] = Default::default();
+						let gates = forge_sim::walks::RepGates::new(&world.crossings);
+						let mut per: [Vec<(String, Vec<Violation>)>; 19] = Default::default();
 						for cls in &classes {
 							let ctx = Ctx::new(&faction, &race, Some(cls))?;
 							let mut walk = walk_chain(&guides, &|_| String::new(), Chain::Routes, &ctx, &proj, &lv, 61.0)?;
@@ -1936,6 +1982,7 @@ mod native {
 							per[14].push((cls.clone(), walked_past(g, &facts)));
 							per[15].push((cls.clone(), left_ready(g, &facts)));
 							per[17].push((cls.clone(), finished_near(g, &facts)));
+							per[18].push((cls.clone(), crossing_reputation(g, &gates, cls == "Druid")));
 							// The walk as written (along goals at their own steps): how the steps play.
 							let (raw, _) = crate::walk::chain_goals(&guides, &|_| String::new(), &walk.chain, &ctx, &proj, true)?;
 							per[10].push((cls.clone(), merges(&raw, &loops)));

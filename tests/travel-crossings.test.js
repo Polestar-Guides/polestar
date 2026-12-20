@@ -92,6 +92,28 @@ test('validation names every malformed entry', () => {
 	assert.deepEqual(validateCrossings({ crossings: {} }, frames).errors, ['crossings file: schema undefined (expected 1)', 'crossings file: crossings must be an array']);
 });
 
+test('a crossing reputation requirement survives validation and both travel outputs', async () => {
+	const rep = { faction: 576, standing: 3 };
+	const crossing = { id: 'gate', a: { map: 1429, x: 32, y: 50, radius: 15 }, b: { map: 1453, x: 69, y: 85, radius: 15 } };
+	const check = (rep) => validateCrossings({ schema: 1, crossings: [{ ...crossing, rep }] }, frames);
+	const set = check(rep);
+	assert.deepEqual(set.errors, []);
+	assert.deepEqual(set.crossings[0].rep, rep);
+	const dir = tmpdir('polestar-crossings-');
+	try {
+		const shippedFile = path.join(dir, 'crossings.json');
+		fs.writeFileSync(shippedFile, JSON.stringify({ schema: 1, crossings: [{ ...crossing, rep }] }));
+		const { travel, lua } = await buildTravel(opts({ shippedFile }));
+		assert.deepEqual(travel.crossings.shipped.crossings[0].rep, rep);
+		assert.match(lua, /rep = \{ faction = 576, standing = 3 \}/);
+	} finally {
+		fs.rmSync(dir, { recursive: true, force: true });
+	}
+	for (const bad of [null, false, [], {}, { ...rep, faction: 0 }, { ...rep, faction: '576' }, { ...rep, standing: 2.5 }, { ...rep, standing: 0 }, { ...rep, standing: 9 }, { ...rep, other: 1 }]) {
+		assert.match(check(bad).errors.join('\n'), /gate.*rep/);
+	}
+});
+
 test('a crossing end may give the height of the floor the walk to it ends on (z); TravelData.lua carries it', () => {
 	const end = (map, x, y, more = {}) => ({ map, x, y, radius: 15, ...more });
 	const doc = {

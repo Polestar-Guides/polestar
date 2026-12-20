@@ -108,6 +108,117 @@ fn group_root(p: &FxHashMap<u32, u32>, x: u32) -> u32 {
 	r
 }
 
+/// Reputation guaranteed by a leveling route. Count each hand-in once, only after reaching
+/// its ender. Include the required kills, never a perk, a random drop or extra grinding.
+/// Forever recording (Alliance 52): 8460 paid 150, below the public reward table's 350.
+/// The Timbermaw reputation guide also gives 150 for Winterfall Activity (24 kills).
+#[derive(Clone, Copy, Default)]
+pub struct Reputation {
+	credited: u8,
+}
+
+impl Reputation {
+	fn bit(q: u32) -> u8 {
+		match q {
+			8460 => 1,
+			8462 => 2,
+			8461 => 4,
+			8464 => 8,
+			_ => 0,
+		}
+	}
+
+	pub fn earns(q: u32) -> bool {
+		Self::bit(q) != 0
+	}
+
+	pub fn turn_in(&mut self, q: u32) {
+		self.credited |= Self::bit(q);
+	}
+
+	pub fn timbermaw(self) -> i32 {
+		let mut points = -3500;
+		for (bit, gain) in [(1, 18 * 5 + 150), (2, 25), (4, 18 * 5 + 150), (8, 24 * 5 + 150)] {
+			if self.credited & bit != 0 {
+				points += gain;
+			}
+		}
+		points
+	}
+
+	pub fn unfriendly(self) -> bool {
+		self.timbermaw() >= -3000
+	}
+
+	pub fn allows(self, rep: forge_world::world::CrossingRep) -> bool {
+		self.unfriendly() && Self::modelled(rep)
+	}
+
+	pub(crate) fn modelled(rep: forge_world::world::CrossingRep) -> bool {
+		// Only the Hostile -> Unfriendly transition is established. Don't assume an
+		// unmodelled faction or a higher standing has been earned.
+		rep.faction == 576 && rep.standing == 3
+	}
+}
+
+/// Which walks must use a reputation gate, including a walk that starts or ends
+/// several zones away. Remove gated borders (also their recorded copies) and
+/// group the remaining connected zones. Only groups joined by a gate are affected.
+#[derive(Default)]
+pub struct RepGates {
+	between: FxHashMap<(u32, u32), forge_world::world::CrossingRep>,
+}
+
+impl RepGates {
+	pub fn new(cr: &forge_world::world::Crossings) -> Self {
+		let mut gates = Self::default();
+		let mut parent = FxHashMap::default();
+		for w in &cr.ways {
+			if let Some(rep) = w.rep {
+				gates.between.insert((w.a.0, w.b.0), rep);
+				gates.between.insert((w.b.0, w.a.0), rep);
+			}
+		}
+		if gates.between.is_empty() {
+			return gates;
+		}
+		for (a, b) in cr.open.iter().copied().chain(cr.ways.iter().map(|w| (w.a.0, w.b.0))) {
+			parent.entry(a).or_insert(a);
+			parent.entry(b).or_insert(b);
+			if !gates.between.contains_key(&(a, b)) {
+				let (x, y) = (group_root(&parent, a), group_root(&parent, b));
+				parent.insert(x.max(y), x.min(y));
+			}
+		}
+		for w in &cr.ways {
+			let Some(rep) = w.rep else { continue };
+			let (x, y) = (group_root(&parent, w.a.0), group_root(&parent, w.b.0));
+			if x == y {
+				continue;
+			}
+			for &a in parent.keys().filter(|&&m| group_root(&parent, m) == x) {
+				for &b in parent.keys().filter(|&&m| group_root(&parent, m) == y) {
+					gates.between.insert((a, b), rep);
+					gates.between.insert((b, a), rep);
+				}
+			}
+		}
+		gates
+	}
+
+	pub fn required(&self, a: u32, b: u32) -> Option<forge_world::world::CrossingRep> {
+		if a == b {
+			None
+		} else {
+			self.between.get(&(a, b)).copied()
+		}
+	}
+
+	pub fn is_empty(&self) -> bool {
+		self.between.is_empty()
+	}
+}
+
 impl ZoneCrossings {
 	pub fn new(world: &forge_world::World) -> ZoneCrossings {
 		ZoneCrossings::of(&world.points, &world.crossings)

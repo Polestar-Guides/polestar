@@ -120,6 +120,7 @@ pub struct Scalars {
 	pub xp: f64,
 	pub pos: u32,
 	pub mask: u64,
+	pub rep: crate::walks::Reputation,
 	pub mounted: bool,
 	/// Riding learned (a K_RIDE step played at or above the mount level).
 	pub rode: bool,
@@ -209,6 +210,7 @@ pub struct Evaluator<'a> {
 	pub t: &'a Tables,
 	pub walks: &'a dyn Walks,
 	pub travel: Travel,
+	other_travel: Option<Box<Travel>>,
 	pub done: Vec<u8>,
 	pub active: Vec<u8>,
 	pub task_done: Vec<u8>,
@@ -288,6 +290,7 @@ fn start_scalars(run: &Run, d: Matrix) -> Scalars {
 		xp: 0.0,
 		pos: run.start_pt,
 		mask: 0,
+		rep: crate::walks::Reputation::default(),
 		mounted: false,
 		rode: false,
 		pending_fp: 0,
@@ -344,6 +347,7 @@ impl<'a> Evaluator<'a> {
 			run,
 			t,
 			walks,
+			other_travel: base.after_rep.clone().map(|b| Box::new(Travel::new(b))),
 			travel: Travel::new(base),
 			done: vec![0; run.n_quests()],
 			active: vec![0; run.n_quests()],
@@ -377,6 +381,16 @@ impl<'a> Evaluator<'a> {
 		e
 	}
 
+	// The flight matrices and their cached paths depend on which walks are legal.
+	// Switch both back when a search rolls back past a hand-in.
+	fn sync_travel(&mut self) {
+		let Some(other) = self.other_travel.as_mut() else { return };
+		if self.s.rep.unfriendly() != self.travel.base.unfriendly {
+			std::mem::swap(&mut self.travel, other);
+			self.s.d = self.travel.matrix_for(self.s.mask, self.s.mounted);
+		}
+	}
+
 	// ---- state ----
 	pub fn reset(&mut self) {
 		self.journal.clear();
@@ -400,6 +414,7 @@ impl<'a> Evaluator<'a> {
 		let r = self.run;
 		self.zone_seen[r.p_zone[r.start_pt as usize] as usize] = 1;
 		self.s = start_scalars(r, self.travel.base.base[0].clone());
+		self.sync_travel();
 		self.plan_pending = (false, None, Vec::new());
 	}
 
@@ -446,6 +461,7 @@ impl<'a> Evaluator<'a> {
 		self.act_lv = n.act_lv;
 		self.level_times = n.level_times;
 		self.s = n.s.clone();
+		self.sync_travel();
 		self.plan_pending = (false, None, Vec::new());
 	}
 
@@ -517,6 +533,7 @@ impl<'a> Evaluator<'a> {
 			self.level_times[l] = 0.0;
 		}
 		self.s = m.s.clone();
+		self.sync_travel();
 	}
 
 	/// The clock the hearthstone's cooldown runs on. Route profiles: time less grinding
@@ -1767,6 +1784,8 @@ impl<'a> Evaluator<'a> {
 				}
 				self.s.open -= 1;
 				self.set(Arr::Done, q, 1.0);
+				self.s.rep.turn_in(r.q_id[q]);
+				self.sync_travel();
 				self.s.quests_done += 1;
 				self.s.group_units += r.q_group_units.get(q).copied().unwrap_or(0.0);
 				self.s.xp_quest += xp;
