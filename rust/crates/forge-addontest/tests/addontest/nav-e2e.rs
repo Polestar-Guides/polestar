@@ -2342,13 +2342,14 @@ fn the_undercity_courtyard_does_not_send_the_arrow_back_to_a_missed_chain_point(
 		w.setZone("Tirisfal Glades", "Ruins of Lordaeron")
 		N.SetTarget(1421, 44, 40.9, "The Sepulcher", "e")
 		for _ = 1, 100 do aim(); stub.advance(0.05) end
-		local before
+		local before, early
 		for i = 1, 483 do
 			local x = 1925 - i * 0.35
 			place(x < 1877 and 1458 or 1420, x, 238, 0)
 			if i == 138 then w.setZone("Undercity", "Ruins of Lordaeron") end
 			local a = aim()
-			if i == 405 then before = r1(a.x) end
+			if i == 339 then before = r1(a.x) end
+			if i == 405 then early = r1(a.x) end
 			stub.advance(0.05)
 		end
 		local a = aim()
@@ -2359,11 +2360,12 @@ fn the_undercity_courtyard_does_not_send_the_arrow_back_to_a_missed_chain_point(
 		local l, n = legs[ci], legs[ci + 1]
 		place(1458, n.to.wx, n.to.wy, n.to.z - 100)
 		local otherFloor = travel.ChainAdvanced and travel.ChainAdvanced(l, n, legs[ci + 2], 0, n.to.wx, n.to.wy)
-		emit({ before = before, ahead = r1(a.x), distance = r1(a.dist), lift = lift and lift.to.z,
+		emit({ before = before, early = early, ahead = r1(a.x), distance = r1(a.dist), lift = lift and lift.to.z,
 			otherFloor = otherFloor, errors = #Polestar.Errors() })"#,
 		true,
 	);
 	assert_eq!(out["before"], 1807.5, "a shortcut alone does not count as reaching a node");
+	assert_eq!(out["early"], 1765.9, "advance on a clear path before reaching the next point");
 	assert_eq!(out["ahead"], 1733.2, "the next courtyard point proves forward progress");
 	assert_eq!(out["distance"], 27.8);
 	assert_eq!(out["lift"], -41.4, "the route still needs to take the lift down");

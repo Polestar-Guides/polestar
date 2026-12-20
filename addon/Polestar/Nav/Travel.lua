@@ -5680,9 +5680,24 @@ function Travel.ChainAdvanced(leg, nextLeg, afterNext, pc, px, py)
 	local step = nextTo.idx - to.idx
 	if math.abs(step) ~= 1 or (from.chain and (from.chain ~= to.chain or to.idx - from.idx ~= step)) then return false end
 	local d = yards(pc, px, py, nextTo.c, nextTo.wx, nextTo.wy)
-	if d > math.min(nextLeg.radius or REACH, FLAT_ARRIVE) then return false end
 	local z = Travel.ObservedFloor(pc)
-	return not z or math.abs(z - nextTo.z) <= TK.DECK_DZ
+	if z and math.abs(z - nextTo.z) > TK.DECK_DZ then return false end
+	if d <= math.min(nextLeg.radius or REACH, FLAT_ARRIVE) then return true end
+
+	-- Inside the missed point's own radius, allow a clear way forward
+	-- once we are at least five yards along the outgoing link. With no
+	-- client height require a single mapped floor, not a guessed one.
+	local path = Nav.Path
+	if not (path and path.Sight and leg.radius) or yards(pc, px, py, pc, to.wx, to.wy) > leg.radius then return false end
+	if d + FLAT_ARRIVE > yards(pc, to.wx, to.wy, pc, nextTo.wx, nextTo.wy) then return false end
+	if not z then
+		local floors = {}
+		if not path.SurfacesAt or path.SurfacesAt(pc, px, py, floors) ~= 1 then return false end
+		z = floors[1]
+	end
+	if not z or math.abs(z - to.z) > TK.DECK_DZ or math.abs(z - nextTo.z) > TK.DECK_DZ then return false end
+	local ok, clear = pcall(path.Sight, pc, px, py, z, nextTo.wx, nextTo.wy, nextTo.z, ns.Compat.GetPlayerFaction(), true)
+	return ok and clear == true
 end
 
 function Travel.Aim(pc, px, py)
