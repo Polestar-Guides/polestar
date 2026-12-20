@@ -823,8 +823,8 @@ function Materials.Summary(guideId)
 	return { items = items, total = #items, toGet = toGetN, buy = buyN, gather = gatherN, cost = cost, priced = priced }
 end
 
--- Searching. Materials.Search opens the game's own buy view of an item at the open Auction House (as a click on it
--- in the game's browse list does) and fills in the count to buy once its listings are there; buying stays the
+-- Prefer Auctionator's shopping API when available. Native searches open the game's own
+-- buy view of an item (as a click in the game's browse list does) and fill in the count to buy once its listings are there; buying stays the
 -- game's Buy Now, the player's own click. What a search shows is kept as the item's prices (Materials.NoteSearch):
 -- the searches Polestar opened and those the player makes for a tracked material.
 -- In gamepad mode (ns.GamepadUI) the game's gamepad managers take taint from an addon that drives the Auction House
@@ -840,6 +840,7 @@ end
 -- sends anything: nothing here queries on its own.
 Materials.SEARCH_TIMEOUT = 5
 
+local shoppingClick -- short double-click guard, independent of native search events
 local searching = {} -- item -> the count to fill in when its listings come
 local keyWait -- an item whose auction key the client is still loading
 local pending -- the search out: { item, count, resent, browse (gamepad), wire (went out), token }
@@ -866,7 +867,7 @@ end
 local function auctionatorSearch()
 	if ns.GamepadUI() then return nil end
 	local api = Auctionator and Auctionator.API and Auctionator.API.v1
-	return api and api.MultiSearchAdvanced
+	return api and type(api.MultiSearchAdvanced) == "function" and api.MultiSearchAdvanced
 end
 
 function Materials.CanSearch()
@@ -879,7 +880,7 @@ local function ready()
 end
 
 function Materials.SearchWait()
-	return nativeSearch() and (pending ~= nil or waiting ~= nil or not ready()) or false
+	return shoppingClick ~= nil or nativeSearch() and (pending ~= nil or waiting ~= nil or not ready()) or false
 end
 
 function Materials.SearchFailed(item)
@@ -951,6 +952,24 @@ end
 function Materials.Search(item, count)
 	if type(item) ~= "number" or not Materials.AuctionFrame() then return false end
 	count = max(1, count or 1)
+	if shoppingClick then return false end
+	local search = auctionatorSearch()
+	if search then
+		-- Auctionator owns the request and has no completion callback. Never issue a
+		-- second, native search on an error: the first may already have started.
+		local name = Compat.GetItemName(item)
+		if not name or name == "" or Materials.SearchWait() then return false end
+		local click = {}
+		shoppingClick = click
+		ns.After(0.5, function()
+			if shoppingClick ~= click then return end
+			shoppingClick = nil
+			changed()
+		end)
+		local ok, result = pcall(search, CALLER, { { searchString = name, isExact = true, quantity = count } })
+		changed()
+		return ok and result ~= false
+	end
 	if nativeSearch() then
 		if pending or not ready() then
 			waiting = { item = item, count = count }
@@ -960,9 +979,7 @@ function Materials.Search(item, count)
 		end
 		return true
 	end
-	local search, name = auctionatorSearch(), Compat.GetItemName(item)
-	if not (search and name) then return false end
-	return (pcall(search, CALLER, { { searchString = name, isExact = true, quantity = count } }))
+	return false
 end
 
 -- The listings of our search's item came.
@@ -1050,6 +1067,7 @@ end)
 
 ns.RegisterEvent("AUCTION_HOUSE_CLOSED", function()
 	token = token + 1
+	shoppingClick = nil
 	searching, keyWait, pending, waiting, failed = {}, nil, nil, nil, {}
 	changed()
 end)

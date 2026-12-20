@@ -188,6 +188,10 @@ test('complete and turn-in goals surface item requirements in the guide and lega
 			stub.advance(0.5)
 			local _, modernDock = f:GetPoint()
 			emit({ docked = modernDock == AuctionHouseFrame, search = f.rows[1].Search:IsVisible() })
+			Auctionator = { API = { v1 = { MultiSearchAdvanced = function(_, terms) emit(terms[1]) end } } }
+			f.rows[1].Search:Click()
+			stub.advance(1)
+			Auctionator = nil
 			f.rows[1].Search:Click()
 			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 3712)
 			stub.advance(0.5)
@@ -211,6 +215,7 @@ test('complete and turn-in goals surface item requirements in the guide and lega
 		{ shown: true, search: false },
 		false,
 		{ docked: true, search: true },
+		{ searchString: 'Turtle Meat', isExact: true, quantity: 7 },
 		{ native: 3712 },
 		{ event: 'quantity', count: 7 },
 		{ rows: {}, hint: 'The auction house is unavailable to Self-Found characters.' },
@@ -433,4 +438,50 @@ test('a queued search for the same commodity fills its own quantity on its own r
 		`,
 	});
 	assert.deepEqual(emitted, ['second result', 30]);
+});
+
+test('Auctionator owns a modern Search click even on failure or silence (#6993)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local M = Polestar.Materials
+			Polestar.Compat.GetItemName = function(id) if id == 1179 then return "Leite Gelado" end end
+			AuctionHouseFrame = CreateFrame("Frame", "AuctionHouseFrame", UIParent)
+			local native, calls = 0, 0
+			function AuctionHouseFrame:SelectBrowseResult() native = native + 1 end
+			C_AuctionHouse = {
+				MakeItemKey = function(id) return { itemID = id } end,
+				GetItemKeyInfo = function() return {} end,
+			}
+			local api = {}
+			Auctionator = { API = { v1 = api } }
+			function api.MultiSearchAdvanced(caller, terms)
+				calls = calls + 1
+				if calls == 1 then emit(terms[1]) elseif calls == 2 then error("unavailable") else return false end
+			end
+			emit({ M.Search(1179, 3), M.SearchWait(), M.Search(1179, 3) })
+			stub.advance(6)
+			emit({ calls, native, M.SearchWait(), M.Search(1179) })
+			stub.advance(6)
+			emit({ M.Search(1179), calls, native })
+			stub.fire("AUCTION_HOUSE_CLOSED")
+			emit({ M.SearchWait(), M.Search(999), native })
+			-- A manual result cannot cause a retry. Gamepad keeps its own browse path.
+			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 1179)
+			Polestar.GamepadUI = function() return true end
+			local browsed = 0
+			C_AuctionHouse.SendBrowseQuery = function() browsed = browsed + 1 end
+			emit({ M.Search(1179), browsed, calls, native })
+			stub.fire("AUCTION_HOUSE_CLOSED")
+			Polestar.GamepadUI = function() return false end
+			api.MultiSearchAdvanced = nil
+			emit({ M.Search(1179), native })
+		`,
+	});
+	assert.deepEqual(emitted, [
+		{ searchString: 'Leite Gelado', quantity: 3, isExact: true },
+		[true, true, false], [1, 0, false, false], [false, 3, 0], [false, false, 0], [true, 1, 3, 0], [true, 1],
+	]);
 });
