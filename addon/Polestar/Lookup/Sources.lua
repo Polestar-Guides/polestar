@@ -744,6 +744,11 @@ local function disputedShop(r)
 	return true
 end
 
+-- These shops move with Desolace's caravan and despawn between stops (#5213).
+function Lookup.IsCaravanVendor(id)
+	return id == 12245 or id == 12246
+end
+
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
@@ -1049,6 +1054,13 @@ builders.world = function(src, p)
 end
 
 local function rank(list)
+	local stationaryVendor = false
+	for _, r in ipairs(list) do
+		if r.type == "vendor" and r.available and r.guideable and not Lookup.IsCaravanVendor(r.src.npc) then
+			stationaryVendor = true
+			break
+		end
+	end
 	local pricedVendor = false
 	for _, r in ipairs(list) do
 		if r.type == "vendor" and r.available and r.guideable and r.travel then pricedVendor = true end
@@ -1056,6 +1068,11 @@ local function rank(list)
 	end
 	table.sort(list, function(a, b)
 		if a.available ~= b.available then return a.available end
+		if stationaryVendor and a.available then
+			local aCaravan = a.type == "vendor" and Lookup.IsCaravanVendor(a.src.npc)
+			local bCaravan = b.type == "vendor" and Lookup.IsCaravanVendor(b.src.npc)
+			if aCaravan ~= bCaravan then return bCaravan end
+		end
 		-- A missing map conversion is not a zero-second trip. Keep unpriced
 		-- shops as fallbacks when another usable shop has a travel estimate.
 		if pricedVendor and a.available then

@@ -399,7 +399,7 @@ local function vendorFor(itemId, from, direct)
 			if s then
 				local cand = { id = src.npc, name = npc.name or npcName(src.npc), spawn = s, t = t }
 				-- Desolace's Gizelton Caravan vendors (12245, 12246) despawn on the road (#5213): only fall back to them.
-				if src.npc == 12245 or src.npc == 12246 then
+				if Lookup.IsCaravanVendor(src.npc) then
 					if not fallback or (t and (not fallback.t or t < fallback.t)) then fallback = cand end
 				elseif not best or (t and (not best.t or t < best.t)) then
 					best = cand
