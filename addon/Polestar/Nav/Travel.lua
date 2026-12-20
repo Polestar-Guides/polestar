@@ -2954,7 +2954,9 @@ local function discoveredState(state)
 	local reachable = S and S.Reachable or 1
 	return state == current or state == reachable
 end
-local DISCOVERED_TYPE = { CURRENT = true, REACHABLE = true, UNREACHABLE = true }
+-- The legacy list runs after the node-ID pass. An UNREACHABLE row
+-- must not add back a destination that pass just ruled out.
+local DISCOVERED_TYPE = { CURRENT = true, REACHABLE = true }
 
 -- A known taxi node is not proof that a player above or below it can board.
 -- Require a currently open flight offer, the player's own observed position
