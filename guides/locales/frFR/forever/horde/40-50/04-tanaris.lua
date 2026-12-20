@@ -107,13 +107,17 @@ return {
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:9978} Gahz'ridian Detector · {area:983} Dunemaul Compound
 	["West along the road south; {npc:7771} camps by the ruins at the {area:1938}. Put on his {item:9978}: it shows the buried ornaments, here and around the {area:983}."] = "À l'ouest, le long de la route du sud ; {npc:7771} campe près des ruines : {area:1938}. Équipez son {item:9978} : il montre les ornements enterrés, ici et autour de {area:983}.",
 
-	-- Step 26: Gahz'ridian ornaments
-	-- {quest:3161} Gahz'ridian
-	["{quest:3161} ornaments"] = "Ornements de {quest:3161}",
-	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
-	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "",
+	-- Step 26: Gahz'ridian Ornaments as you go
+	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
+	["Gahz'ridian Ornaments as you go"] = "",
+	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {area:983} Dunemaul Compound
+	["{npc:7771}'s detector reveals buried mounds around the {area:1938} and north of the {area:983}. When one mound is dug, the next appears nearby."] = "",
 
-	-- Step 27: Dunemaul Dues
+	-- Step 27: Desert Debris
+	-- {npc:11756} Quinn · {item:278191} Desert Debris · {area:1938} Broken Pillar
+	["{npc:11756}'s {item:278191} lies on the desert floor west of the {area:1938}."] = "",
+
+	-- Step 28: Dunemaul Dues
 	-- {area:983} Dunemaul Compound · {item:278186} Brilliantly Polished Bangle · {npc:12046} Gor'marok the Ravager · {quest:5863} The Dunemaul Compound
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "",
@@ -121,7 +125,7 @@ return {
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["{item:278186}, from Dunemaul Enforcers"] = "",
 
-	-- Step 28: Thistleshrub Valley: kill these as you meet them
+	-- Step 29: Thistleshrub Valley: kill these as you meet them
 	-- {area:980} Thistleshrub Valley
 	-- was: ["{quest:3362}: kill these as you meet them"] = "{quest:3362} : tuez-les au passage"
 	["{area:980}: kill these as you meet them"] = "",
@@ -132,18 +136,18 @@ return {
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}, butin rare",
 
-	-- Step 29: Tooga
+	-- Step 30: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "{npc:5955}, une petite tortue, erre au bord ouest de {quest:3362} entre plusieurs points : la flèche va de l'un à l'autre jusqu'à ce que vous la trouviez. Laissez les Chardonniers (48-50) tranquilles."
 	["{npc:5955}, a little turtle, wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "",
 
-	-- Step 30: Tooga's escort
+	-- Step 31: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "Escorte de {npc:5955}",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port · {npc:8579} Yeh'kinya
 	["Walk {npc:5955} all the way to his wife {npc:6015} in {area:977}, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. {npc:8579} stands in the port too."] = "Menez {npc:5955} jusqu'à sa femme {npc:6015} à {area:977}, au nord-est à travers le désert : restez près de lui, ralentissez pour lui et repoussez ce qui l'attaque. Ne montez pas et n'utilisez pas votre pierre de foyer hors de sa portée. {npc:8579} se tient aussi au port.",
 
-	-- Step 31: Steamwheedle Port
+	-- Step 32: Steamwheedle Port
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}, à côté d'elle : Oasis",
 	-- {npc:7882} Security Chief Bilgewhizzle · {npc:7883} Andre Firebeard
@@ -151,35 +155,41 @@ return {
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}, à l'intérieur",
 
-	-- Step 32: Slake That Thirst
+	-- Step 33: Slake That Thirst
 	-- {spell:686} Shadow Bolt
 	["Careful: Shadow Mages (level 42-43) call a Voidwalker while out of combat and attack with Immolate and {spell:686}. Thieves can Disarm you, Rogues move around in Sneak, and Assassins use Execute once you are at 20% health or less."] = "Attention : les Mages des ombres (niveau 42-43) invoquent un Marcheur du Vide hors combat et attaquent avec Immolation et {spell:686}. Les Malandrins peuvent vous désarmer, les Voleurs se déplacent camouflés, et les Assassins utilisent Exécution une fois que vous êtes à 20 % de vie ou moins.",
 
-	-- Step 33: Gadgetzan
+	-- Step 34: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
 	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "Gardez la Source d'énergie modèle 4711-FTZ que Bilgewhizzle vous a donnée : elle lance {quest:654}, avec un délai de deux heures, alors utilisez-la en revenant vers le nord depuis la ruche de Scrimshank.",
 
-	-- Step 34: Andi Lynn
+	-- Step 35: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758} stands a few steps from Bilgewhizzle: the {area:983}."] = "",
 
-	-- Step 35: Gadgetzan
+	-- Step 36: Gadgetzan
 	-- {quest:2864} Tran'rek · {area:980} Thistleshrub Valley · {area:1938} Broken Pillar
 	["Keep {quest:2864}'s {area:980}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["the {item:8526} grows in the {zone:1425}, around level 48"] = "la {item:8526} pousse dans {zone:1425}, vers le niveau 48",
 
-	-- Step 37: Scrimshank's gear
+	-- Step 37: Finish the Gahz'ridian Ornaments
+	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
+	["Finish the Gahz'ridian Ornaments"] = "",
+	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar
+	["Still short of 30? More mounds lie near {npc:7771} at the {area:1938}. When one mound is dug, the next appears nearby."] = "",
+
+	-- Step 39: Scrimshank's gear
 	["Scrimshank's gear"] = "Équipement d'analyse de Scrimshank",
 	["Further south, Junior Surveyor Scrimshank's gear lies at the mouth of a Centipaar hive.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "Plus au sud, l'équipement du géomètre débutant Scrimshank se trouve à l'entrée d'une ruche Centipaar.\nAttention : un insecte garde l'équipement. De nombreux insectes patrouillent dans les tunnels, certains de niveau 50, les combats attirent donc souvent des monstres en plus.",
 	["Below ground"] = "Sous terre",
 
-	-- Step 38: OOX-17/TN
+	-- Step 40: OOX-17/TN
 	["OOX-17/TN"] = "OOX-17/TN",
 	-- {area:977} Steamwheedle Port · {area:35} Booty Bay
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "Seulement avec la balise de détresse : OOX-17/TN se trouve au sud-est de la ruche de Scrimshank. Escortez-le vers le nord jusqu'à {area:977} ; sa récompense vous attend auprès d'Oglethorpe, à {area:35}.\nAttention : l'escorte comporte deux embuscades. Trois scorpides de niveau 47 attaquent près du départ. Vers la fin, près de la plage, trois humains Bat-le-désert attaquent : un mage et deux assassins, autour du niveau 44.",
 
-	-- Step 39: Tanaris Field Sampling
+	-- Step 41: Tanaris Field Sampling
 	["A sample can fail, so it can take several tries to get eight of each."] = "",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
 	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
@@ -190,11 +200,11 @@ return {
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
 	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
 
-	-- Step 40: Chief Engineer Bilgewhizzle
+	-- Step 42: Chief Engineer Bilgewhizzle
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity
 	["for {npc:5204} in the {zone:1458}, around level 52"] = "pour {npc:5204} à {zone:1458}, vers le niveau 52",
 
-	-- Step 41: Gadgetzan
+	-- Step 43: Gadgetzan
 	-- {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
 	["for {npc:7010} in {zone:1454}, around level 50"] = "pour {npc:7010} à {zone:1454}, vers le niveau 50",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
@@ -285,6 +295,7 @@ return {
 	-- ["{npc:7876}, beside the wind rider master"] = "{npc:7876}, à côté du maître des coursiers du vent",
 	-- ["{npc:8479} stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "{npc:8479} se tient seul au sud de {area:1446}, au bord du Chaudron. Écoutez son histoire.",
 	-- ["{object:147516} Lookouts"] = "Guetteurs {object:147516}",
+	-- ["{quest:3161} ornaments"] = "Ornements de {quest:3161}",
 	-- ["{quest:3362}: kill these as you meet them"] = "{quest:3362} : tuez-les au passage",
 	-- ["{zone:1427}: kill these as you meet them"] = "{zone:1427} : tuez-les au passage",
 }
