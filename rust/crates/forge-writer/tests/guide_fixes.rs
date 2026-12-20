@@ -303,9 +303,7 @@ fn horde_chapter_tips_point_players_to_the_correct_later_stops() {
 		("forever/horde/40-50/02-feralas.guide", "Tanaris chapter after Shen'dralas and Dustwallow Marsh", 2),
 	];
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
-	let original: BTreeMap<String, String> = cases.iter().map(|(file, _, _)| {
-		(file.to_string(), std::fs::read_to_string(root.join("guides").join(file)).unwrap().replace("\r\n", "\n"))
-	}).collect();
+	let original: BTreeMap<String, String> = cases.iter().map(|(file, _, _)| (file.to_string(), std::fs::read_to_string(root.join("guides").join(file)).unwrap().replace("\r\n", "\n"))).collect();
 	let all = document("data/guide-fixes.json");
 	let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
 		let id = r["id"].as_str().unwrap();
