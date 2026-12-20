@@ -7,6 +7,9 @@
 		"6312": { "tests": [
 			{ "node": "tests/group-finder.test.js", "test": "after a chat slot opens, Test and Find a group can join the finder channel again (#6312)" }
 		] },
+		"6913": { "tests": [
+			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "Rethban Ore leads through the recorded cave mouth before the underground collection (#6913)" }
+		] },
 		"4164": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-sides.rs", "test": "every_class_at_58_and_60_sees_each_dungeon_pick_up_quest_once_and_only_its_own_class_copy" }
 		] },

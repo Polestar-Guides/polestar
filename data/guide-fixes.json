@@ -25248,6 +25248,22 @@
 			"issue": 6589
 		},
 		{
+			"id": "6913-rethban-ore-cave-mouth",
+			"faction": "Alliance",
+			"at": { "guide": "forever/alliance/04-redridge-mountains", "quest": 347, "goal": "collect", "item": 2798 },
+			"rows": {
+				"before": [
+					"goto 15.0,27.3 map 1433 live \"The Rethban Caverns\""
+				]
+			},
+			"note": "The ore target is underground. Lead players through the entrance used by The Rethban Gauntlet before directing them to the gnolls.",
+			"source": [
+				{ "kind": "recording", "ref": "#2311: guides/forever/class/warrior/fire-hardened-armor.guide records the walk into the caverns at 15.0,27.3 live, before the first fork at 14.2,25.3." },
+				{ "kind": "in-game-check", "ref": "#6913: Hatu33 reports a detour via Burning Steppes and marks the approach at 15.35,28.00 live on map 1433." }
+			],
+			"issue": 6913
+		},
+		{
 			"id": "6557-desolace-dor-danil-barrow-mouth",
 			"faction": "Alliance",
 			"at": {
