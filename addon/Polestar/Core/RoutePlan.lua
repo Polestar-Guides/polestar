@@ -1099,21 +1099,31 @@ function Plan.LeftBehind(toId)
 	return out
 end
 
--- An NPC ender who stands only inside a dungeon (Daewyn Songblade, in the
--- Excavation Site: Wetlands, for Songblade Search, #2582): the dungeon's
--- entrance, named by the dungeon, `inside` set, with the door's floor `z`
--- (#5452: the Excavation Site's door over Thelgen Rock, the arrow walking
--- into the cave below without it); nil when none is known.
-local function insideEnder(ends)
+-- Indoor NPCs and objects use the accessible door of their wing, including
+-- its floor. A journal may know only that a hand-in happens inside (#5670).
+local function insideEnder(q, ends)
 	local X, D = ns.Codex, ns.Dungeons
-	if type(ends) ~= "table" or not (X and X.Npc and D and D.Get) then return nil end
-	for _, id in ipairs(ends.npc or {}) do
-		local npc = X.Npc(id)
-		local inst = npc and npc.instance and D.Get(npc.instance)
-		local e = inst and inst.entrance
-		if e and e.map and e.x and e.y then
-			return { npc = id, name = npc.name, map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, zone = inst.name, inside = true }
+	if type(ends) ~= "table" or not (X and D and D.Get) then return nil end
+	for _, kind in ipairs({ "npc", "object" }) do
+		local get = kind == "npc" and X.Npc or X.Object
+		for _, id in ipairs(ends[kind] or {}) do
+			local rec = get and get(id)
+			local inst = rec and rec.instance and D.Get(rec.instance)
+			local wing = inst and rec.wing and D.EntranceFor and D.EntranceFor(rec.instance, rec.wing, true)
+			local e = wing or (inst and inst.entrance)
+			if e and e.map and e.x and e.y then
+				return { [kind] = id, name = rec.name, map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, zone = inst.name, inside = true }
+			end
 		end
+	end
+	-- Only the quest itself, never a breadcrumb or a prerequisite marked
+	-- for another quest. Do not invent a recipient for a recorded window.
+	local mark = D.QuestMark and D.QuestMark(q)
+	local row = mark and not mark.quest and not mark.breadcrumb and D.Quest and D.Quest(mark.key, q)
+	local inst = row and row.finish and row.finish.inside and D.Get(mark.key)
+	local e = inst and inst.entrance
+	if e and e.map and e.x and e.y then
+		return { instance = mark.key, name = inst.name, map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, inside = true }
 	end
 	return nil
 end
@@ -1139,7 +1149,7 @@ function Plan.Ender(q)
 	local e = rec and Lk.QuestEnd(rec["end"], ns.PlayerPoint(), nil, true)
 	if e and e.hostile then return nil end
 	local s = e and e.spawn
-	if not (s and s.map and s.x and s.y) then return rec and insideEnder(rec["end"]) or nil end
+	if not (s and s.map and s.x and s.y) then return rec and insideEnder(q, rec["end"]) or nil end
 	-- Guide goals use "e" for Era and no f for live coordinates; the Codex's
 	-- explicit "l" is the same live frame, but is not a valid guide-goal value.
 	return { npc = e.npc, object = e.object, name = e.name, map = s.map, x = s.x, y = s.y,
