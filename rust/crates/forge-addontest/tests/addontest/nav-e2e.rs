@@ -2326,6 +2326,51 @@ fn t_234_floor_off_the_undercitys_south_lift_indoors_the_walk_to_the_plundering_
 	assert!(f(&out["walked"]["top"]) < -20.0, "the drawn line's first 60 yd stay down there (highest {})", out["walked"]["top"]);
 }
 
+// A player crossing the Ruins courtyard can miss one chain point while
+// walking through the next. Forever may omit the player's height entirely.
+#[test]
+fn the_undercity_courtyard_does_not_send_the_arrow_back_to_a_missed_chain_point() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.setLevel(13)
+		w.faction = "Horde"
+		local known = N.GetKnownTaxiNodes()
+		known[10], known[11] = true, true
+		N.GetTaxiSeen()[0] = true
+		place(1420, 1925, 238, 0)
+		w.setZone("Tirisfal Glades", "Ruins of Lordaeron")
+		N.SetTarget(1421, 44, 40.9, "The Sepulcher", "e")
+		for _ = 1, 100 do aim(); stub.advance(0.05) end
+		local before
+		for i = 1, 483 do
+			local x = 1925 - i * 0.35
+			place(x < 1877 and 1458 or 1420, x, 238, 0)
+			if i == 138 then w.setZone("Undercity", "Ruins of Lordaeron") end
+			local a = aim()
+			if i == 405 then before = r1(a.x) end
+			stub.advance(0.05)
+		end
+		local a = aim()
+		local legs, ci = N.GetRoute()
+		local lift
+		for i = ci, #legs do if legs[i].kind == "lift" then lift = legs[i]; break end end
+		local travel = N.travel
+		local l, n = legs[ci], legs[ci + 1]
+		place(1458, n.to.wx, n.to.wy, n.to.z - 100)
+		local otherFloor = travel.ChainAdvanced and travel.ChainAdvanced(l, n, legs[ci + 2], 0, n.to.wx, n.to.wy)
+		emit({ before = before, ahead = r1(a.x), distance = r1(a.dist), lift = lift and lift.to.z,
+			otherFloor = otherFloor, errors = #Polestar.Errors() })"#,
+		true,
+	);
+	assert_eq!(out["before"], 1807.5, "a shortcut alone does not count as reaching a node");
+	assert_eq!(out["ahead"], 1733.2, "the next courtyard point proves forward progress");
+	assert_eq!(out["distance"], 27.8);
+	assert_eq!(out["lift"], -41.4, "the route still needs to take the lift down");
+	assert_eq!(out["otherFloor"], false);
+	assert_eq!(out["errors"], 0);
+}
+
 // Lifts (Fitz, 2026-10-23): the walking grid has no link between a lift's landings, so from the Undercity's lower
 // floor to Brill the walk went out through the sewers. The router joins the landings of Polestar_Nav's lift
 // chokepoints; the way in and out is one fixed chain (crossings.json, undercity-south-lift: Fitz's own walk), from the

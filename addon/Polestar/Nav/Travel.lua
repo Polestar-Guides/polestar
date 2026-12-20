@@ -2439,7 +2439,10 @@ local function planBody(p, S)
 			local p = point(nil, vc[w], vx[w], vy[w], vref[w].map)
 			local nd = vref[w]
 			p.z = nd.z
-			if nd.chain then p.chain, p.idx = nd.chain.id or tostring(nd.chain), nd.idx end
+			if nd.chain then
+				p.chain, p.idx = nd.chain.id or tostring(nd.chain), nd.idx
+				p.chainInside = nd.idx > 1 and nd.idx < #nd.chain.nodes
+			end
 			return p
 		end
 		return point(nil, vc[w], vx[w], vy[w])
@@ -5664,6 +5667,24 @@ function board.check(leg, d, pc)
 	end
 end
 
+-- If we reached the next node of the same approach chain, missing an
+-- intermediate point by a few yards need not send us back. Keep the
+-- exact arrival checks for the next node, chain mouths and lift landings.
+function Travel.ChainAdvanced(leg, nextLeg, afterNext, pc, px, py)
+	if leg.step ~= "chain" or not nextLeg or nextLeg.step ~= "chain"
+		or (afterNext and afterNext.kind == "lift") then return false end
+	local from, to, nextTo = leg.from, leg.to, nextLeg.to
+	if not to.chainInside or not nextTo.chainInside or nextTo.chain ~= to.chain
+		or to.c ~= pc or nextTo.c ~= pc or not (to.z and nextTo.z)
+		or math.abs(to.z - nextTo.z) > TK.DECK_DZ then return false end
+	local step = nextTo.idx - to.idx
+	if math.abs(step) ~= 1 or (from.chain and (from.chain ~= to.chain or to.idx - from.idx ~= step)) then return false end
+	local d = yards(pc, px, py, nextTo.c, nextTo.wx, nextTo.wy)
+	if d > math.min(nextLeg.radius or REACH, FLAT_ARRIVE) then return false end
+	local z = Travel.ObservedFloor(pc)
+	return not z or math.abs(z - nextTo.z) <= TK.DECK_DZ
+end
+
 function Travel.Aim(pc, px, py)
 	if not Travel.Active() then return nil end
 	-- Into or out of a place only portals reach other than by the route's own ride there: plan again from where it put them.
@@ -5721,6 +5742,8 @@ function Travel.Aim(pc, px, py)
 			end
 			local tower = ride ~= nil and (ride.kind == "zeppelin" or ride.kind == "airship")
 			local wrongDeck = ride and ride.kind == "lift" and to.z and not near
+			local chainAdvanced = not passed and d > FLAT_ARRIVE and Travel.ChainAdvanced(leg, ride, legs[ci + 2], pc, px, py)
+			passed = passed or chainAdvanced
 			if wrongDeck or (not passed and (d > reach or offFloor(to, pc, px, py, d, dock, reach, tower))) then
 				-- Along the walking engine's path when it has one (Nav/Walk.lua).
 				local whole = P and P.leg or leg
@@ -5774,7 +5797,7 @@ function Travel.Aim(pc, px, py)
 				if nx and nx.crossing then dirty = dirty or "entrance" else dirty = true end
 			end
 			-- A chain's node reached with no height from the client: its floor is the player's (Walk.AtNode, #3449).
-			if to.chain and to.z and W and W.AtNode and Travel.ObservedFloor(pc) == nil then W.AtNode(pc, to.wx, to.wy, to.z) end
+			if not chainAdvanced and to.chain and to.z and W and W.AtNode and Travel.ObservedFloor(pc) == nil then W.AtNode(pc, to.wx, to.wy, to.z) end
 			if leg.passes then
 				passCrossing(leg.passes, leg.passSide, true)
 			elseif leg.waypoint and nx and nx.crossing then
