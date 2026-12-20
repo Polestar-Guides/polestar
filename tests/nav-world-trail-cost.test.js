@@ -43,6 +43,62 @@ emit({ bytes=(k1-k0)*1024/300, used=Polestar.WorldTrail.Render.GroundFrame().use
 }
 
 const PIN = `W.marker=true; W.pin={uiMapID=1,position={x=.5,y=1}}`;
+
+test('walking ribbon updates geometry and scrolling without resetting the tint or visibility of live quads', () => {
+	const [r] = runAddon({
+		stubs: ['stub_world_trail.lua'],
+		addons: [{ name: 'Polestar', files }],
+		script: `
+local W = stub.worldTrail; W.install(); stub.login()
+W.engine(function(c,x,y,out) out[1],out[-1]=0,0; return 1 end)
+W.speed, W.yaw, W.pitch, W.facing = 7, 0, 0.42, 0
+Polestar.Set("nav.worldTrail", true)
+local dt = 1/60
+local function step()
+	W.px = W.px + W.speed * dt
+	stub.advance(dt, dt)
+end
+local NS = Polestar.WorldTrail
+NS.ApplyPreset("ribbon")
+for _ = 1, 150 do step() end
+local frame = NS.Render.GroundFrame()
+local bed, flow = frame.ribbonBed[1], frame.ribbonFlow[1]
+local function haloShown()
+	for i = 1, frame.used do
+		if frame.halos[i]:IsShown() then return true end
+	end
+end
+assert(bed:IsShown() and flow:IsShown(), "both layers in view")
+assert(haloShown(), "halos in view")
+local M, writes = stub.Methods, {}
+for _, key in ipairs({ "ClearAllPoints", "SetPoint", "SetSize", "SetVertexOffset", "SetTexCoord", "SetVertexColor", "SetAlpha", "Show" }) do
+	local original = M[key]
+	M[key] = function(self, ...)
+		if self == bed or self == flow then writes[key] = (writes[key] or 0) + 1 end
+		return original(self, ...)
+	end
+end
+for _ = 1, 60 do step() end
+local steady = writes
+writes = {}
+NS.ApplyPreset("breadcrumbs")
+step()
+assert(not bed:IsShown() and not flow:IsShown() and frame.chevUsed > 0, "chevrons replace ribbon")
+NS.ApplyPreset("ribbon")
+Polestar.Set("nav.worldTrailColor", "rose")
+step()
+assert(bed:IsShown() and flow:IsShown() and haloShown(), "ribbon and halos return")
+emit({ steady=steady, afterChange=writes, errors=#Polestar.Errors() })`,
+	}).emitted;
+	assert.equal(r.errors, 0);
+	assert.equal(r.steady.SetVertexOffset, 480, 'both layers retain four corners on each paint');
+	assert.equal(r.steady.SetTexCoord, 60, 'flow texture still scrolls');
+	assert.equal(r.steady.SetVertexColor ?? 0, 0, 'live quads keep their tint');
+	assert.equal(r.steady.Show ?? 0, 0, 'live quads remain shown');
+	assert.equal(r.afterChange.Show, 2, 'both quads return after changing the look');
+	assert.equal(r.afterChange.SetVertexColor, 2, 'both quads update their tint when the look changes');
+});
+
 for (const [name, setup] of [
 	['the default look, no marker read', ''],
 	['the default look, the waypoint\'s marker in view', PIN],

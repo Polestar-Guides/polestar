@@ -38,6 +38,53 @@ emit(true)`,
 	assert.equal(result[0], true);
 }
 
+test('reduce motion holds ground sparkles still and animation resumes when turned off', () => {
+	run(`
+W.engine(function(c,x,y,out) out[1],out[-1]=0,0; return 1 end)
+W.speed, W.yaw, W.pitch, W.facing = 0, 0, 0.42, 0
+Polestar.Set("ui.reduceMotion", true)
+Polestar.Set("nav.worldTrail", true)
+stub.advance(2.5, 1/60)
+
+local function snapshot()
+	local _, rec = R.Fades()
+	local frame = R.GroundFrame()
+	ok(rec and rec.n > 0 and frame.used > 0, "sparkles in view")
+	local points = {}
+	for i = 1, rec.n do
+		local q, star = rec[i], frame.stars[i]
+		points[q.id] = { q.x, q.y, star:GetWidth(), star:GetAlpha() }
+	end
+	return points
+end
+local function still()
+	local a = snapshot()
+	stub.advance(0.5, 1/60)
+	local matched = 0
+	for id, q in pairs(snapshot()) do
+		local p = a[id]
+		if p then
+			matched = matched + 1
+			for i = 1, #p do near(q[i], p[i], "stationary sparkle " .. id, 1e-6) end
+		end
+	end
+	ok(matched > 3, "the same sparkles are still visible")
+end
+still()
+Polestar.Set("ui.reduceMotion", false)
+local a = snapshot()
+stub.advance(0.5, 1/60)
+local moving = false
+for id, p in pairs(snapshot()) do
+	if a[id] and math.abs(p[1] - a[id][1]) > 0.1 then moving = true end
+end
+ok(moving, "ground sparkles flow again")
+Polestar.Set("ui.reduceMotion", true)
+stub.advance(0.1, 1/60)
+still()
+`);
+});
+
 test('ground trail hugs low along the road, respects manual Height lift, and foreshortens halos by camera pitch', () => {
 	run(`
 local projZ = {}

@@ -9,6 +9,7 @@ local Render = {}
 NS.Render = Render
 local NEAR_PATH, SCAN_LIMIT = 80, 4000
 local paths, groundPhase, clock = {}, 0, 0
+local motionClock = 0
 local style, rgb
 local rotates = true
 local gr, drawGround
@@ -1850,8 +1851,7 @@ function rib.chev(owner, i)
 	return c
 end
 
-function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, alpha, vTop, vBot)
-	if not tex.SetVertexOffset then return false end
+function rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
 	local minX = ulx
 	if llx < minX then minX = llx end
 	if urx < minX then minX = urx end
@@ -1868,8 +1868,11 @@ function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g,
 	if lly > maxY then maxY = lly end
 	if ury > maxY then maxY = ury end
 	if lry > maxY then maxY = lry end
-	local bw, bh = maxX - minX, maxY - minY
-	if bw < 0.5 or bh < 0.5 then return false end
+	return minX, minY, maxX - minX, maxY - minY
+end
+
+function rib.placeQuad(tex, owner, minX, minY, bw, bh, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, alpha, show, vTop, vBot)
+	if not tex.SetVertexOffset or bw < 0.5 or bh < 0.5 then return false end
 	tex:ClearAllPoints()
 	tex:SetPoint("BOTTOMLEFT", owner, "BOTTOMLEFT", minX, minY)
 	tex:SetSize(bw, bh)
@@ -1878,9 +1881,13 @@ function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g,
 	tex:SetVertexOffset(3, urx - (minX + bw), ury - (minY + bh))
 	tex:SetVertexOffset(4, lrx - (minX + bw), lry - minY)
 	if vTop then tex:SetTexCoord(0, 1, vTop, vBot) end
-	tex:SetVertexColor(r, g, b)
+	-- The look's palette is shared and each texture always plays the same role.
+	if tex.trailTint ~= rgb then
+		tex:SetVertexColor(r, g, b)
+		tex.trailTint = rgb
+	end
 	tex:SetAlpha(alpha > 1 and 1 or alpha)
-	tex:Show()
+	if show then tex:Show() end
 	return true
 end
 
@@ -1965,7 +1972,8 @@ function rib.draw(owner, cam, path, along, start, stop, length, loose, offX, off
 					local alpha = baseAlpha * 0.92 * fade * pulse * (0.55 + 0.45 * dim)
 					if alpha > 0.01 then
 						local tex = rib.chev(owner, chevUsed + 1)
-						if rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, fr, fg, fb, alpha) then
+						local x, y, w, h = rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
+						if rib.placeQuad(tex, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, fr, fg, fb, alpha, chevUsed >= owner.chevUsed) then
 							chevUsed = chevUsed + 1
 						end
 					end
@@ -2220,9 +2228,11 @@ function rib.draw(owner, cam, path, along, start, stop, length, loose, offX, off
 					local rawTop = -(a1 / tileYd) + flowScroll
 					local vTop = rawTop - math.floor(rawTop)
 					local vBot = vTop + (a1 - a0) / tileYd
-					local placed = rib.placeQuad(bed, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, bedA)
+					local x, y, w, h = rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
+					local show = ribUsed >= owner.ribbonUsed
+					local placed = rib.placeQuad(bed, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, bedA, show)
 					if placed then
-						rib.placeQuad(flow, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, fr2, fg2, fb2, flowA, vTop, vBot)
+						rib.placeQuad(flow, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, fr2, fg2, fb2, flowA, show, vTop, vBot)
 						ribUsed = ribUsed + 1
 					end
 				end
@@ -2250,7 +2260,7 @@ local function drawFades(cam, px, py, feet, up, lift, width, height, zoom, used)
 			local hz
 			if q.z then hz = base and q.z - base else hz = q.rel - up end
 			if hz then
-				local alpha, scale, rotation = rib.sparkle(q.id, clock, style, q.fade * out)
+				local alpha, scale, rotation = rib.sparkle(q.id, motionClock, style, q.fade * out)
 				if alpha > 0.01 then
 					local sx, sy, depth = Trail.Project(cam, q.x - px, q.y - py, hz + lift + (q.floatZ or 0))
 					if sx and sx >= 0 and sy >= 0 and sx <= width and sy <= height then
@@ -2333,7 +2343,7 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 		local slotFade = j == 0 and 1 or math.min(1, extraFloat - (j - 1))
 		if slotFade > 0.02 then
 			local id = j == 0 and k or k * 16 + j + 100000
-			local alpha, scale, rotation, side = rib.sparkle(id, clock, style, fade * slotFade)
+			local alpha, scale, rotation, side = rib.sparkle(id, motionClock, style, fade * slotFade)
 			if alpha > 0.01 then
 				local h5 = Trail.Hash(id, 5)
 				local h6 = Trail.Hash(id, 6)
@@ -2357,7 +2367,7 @@ local function emitOne(wx, wy, k, nx, ny, fade)
 					crest = scale > 0.95 and (scale - 0.95) / 0.25 or 0
 					if crest > 1 then crest = 1 end
 					mote = h9 < 0.65
-					local life = animated and ((clock * (0.14 + 0.16 * h7) + h5) % 1) or h5
+					local life = animated and ((motionClock * (0.14 + 0.16 * h7) + h5) % 1) or h5
 					local lifeFade = animated and (0.68 + 0.32 * math.sin(life * math.pi)) or 1
 					alpha = alpha * lifeFade
 					lat = (h5 * 2 - 1) * width2 * 0.85
@@ -2731,7 +2741,7 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 		if cam.z < 0.8 then b = b * math.max(0, (cam.z - 0.35) / 0.45) end
 		camState.buoyancy = b
 		camState.maxFloat = math.max(0, cam.z - 0.05 - lift)
-		camState.animated = (style.flow or 0) > 0 and not (P and P.Get and call(P.Get, "ui.reduceMotion") == true)
+		camState.animated = (style.flow or 0) > 0 and not camState.reduceMotion
 		camState.playful = math.max(0, (0.35 - (db.subtlety or 0.35)) / 0.35)
 	end
 	-- Paint the continuous 3D ground-hugging ribbon (or perspective ground chevrons for Breadcrumbs)
@@ -3052,7 +3062,12 @@ local function tick(_, elapsed)
 	trackMouse(elapsed)
 	trackAir(elapsed)
 	if recording then recordSample() end
-	groundPhase = groundPhase + elapsed * (style and style.flow or 0)
+	-- Camera tracking and route fades still need real time when decoration is paused.
+	camState.reduceMotion = P and P.Get and call(P.Get, "ui.reduceMotion") == true
+	if not camState.reduceMotion then
+		motionClock = motionClock + elapsed
+		groundPhase = groundPhase + elapsed * (style and style.flow or 0)
+	end
 	drawElapsed = drawElapsed + elapsed
 	local zoom = GetCameraZoom and GetCameraZoom()
 	local zoomMoved = zoom ~= nil and camState.zoom ~= nil and zoom ~= camState.zoom
