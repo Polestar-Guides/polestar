@@ -749,9 +749,36 @@ function Lookup.IsCaravanVendor(id)
 	return id == 12245 or id == 12246
 end
 
+-- An AH vendor may have a shop in only one side's capital. Keep neutral
+-- towns and accessible copies of the same vendor eligible.
+local CAPITAL_SIDE = { [1453] = "A", [1455] = "A", [1457] = "A", [1454] = "H", [1456] = "H", [1458] = "H" }
+local function vendorSpawn(id, p, from, direct)
+	local npc = Codex().Npc(id)
+	if not npc then return nil end
+	local spawns = npc.spawns
+	local wrongSide, allowed
+	if npc.faction == "AH" and p.code then
+		for i, s in ipairs(spawns or {}) do
+			local side = CAPITAL_SIDE[s.map]
+			if side and side ~= p.code then
+				wrongSide = side
+				if not allowed then
+					allowed = {}
+					for j = 1, i - 1 do allowed[j] = spawns[j] end
+				end
+			elseif allowed then
+				allowed[#allowed + 1] = s
+			end
+		end
+	end
+	if allowed and #allowed > 0 then spawns, wrongSide = allowed, nil end
+	local s, t = nearest(spawns, from, direct)
+	return npc, s, t, wrongSide
+end
+
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
-	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local npc, s, t, wrongSide = vendorSpawn(src.npc, p, from, direct)
 	local inst
 	if npc and not s and npc.instance then
 		inst, s, t = instanceEntrance(npc, from, direct)
@@ -764,7 +791,8 @@ builders.vendor = function(src, p, from, direct)
 	r.price = src.cost
 	if src.limited then r.effort = LIMITED_RESTOCK end
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
-	r.guideable = npc ~= nil and located(r)
+	if wrongSide then block(r, "faction", sideText(wrongSide)) end
+	r.guideable = npc ~= nil and not wrongSide and located(r)
 	-- Match Codex.WithRole and the quest item planner: this shop is closed until hand-in.
 	if npc and npc.vendorAfter and not ns.Compat.IsQuestCompleted(npc.vendorAfter) then
 		local q = Codex().Quest(npc.vendorAfter)
@@ -1151,8 +1179,8 @@ local function routedVendors(sources, p, from, direct)
 	local near = {}
 	for _, src in ipairs(sources) do
 		if src.type == "vendor" then
-			local npc, _, t = npcSpawn(src.npc, from, true)
-			if npc and t and sideOK(npc.faction, p) then near[#near + 1] = { src = src, t = t } end
+			local npc, _, t, wrongSide = vendorSpawn(src.npc, p, from, true)
+			if npc and t and not wrongSide and sideOK(npc.faction, p) then near[#near + 1] = { src = src, t = t } end
 		end
 	end
 	if #near <= ROUTED_VENDORS then return nil end
