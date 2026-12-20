@@ -1047,14 +1047,15 @@ end
 
 builders.pvp = function(src, p, from, direct)
 	local r = newRow(src, "pvp")
-	local npc, s, t
-	if src.npc then npc, s, t = npcSpawn(src.npc, from, direct) end
+	local npc, s, t, wrongSide
+	if src.npc then npc, s, t, wrongSide = vendorSpawn(src.npc, p, from, direct) end
 	r.label = npc and npc.name or L["PvP"]
 	place(r, s, t)
 	r.detail = detail(src.rank and (L["PvP rank"] .. " " .. src.rank) or L["PvP"], r.zone)
 	r.effort = PVP_EFFORT
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
-	r.guideable = npc ~= nil and located(r)
+	if wrongSide then block(r, "faction", sideText(wrongSide)) end
+	r.guideable = npc ~= nil and not wrongSide and located(r)
 	return r
 end
 

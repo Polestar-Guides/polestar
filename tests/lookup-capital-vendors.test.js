@@ -35,13 +35,18 @@ local function setup(...)
 	L.ResetSources()
 	return L.Sources("item", item.id)
 end
+local rows = setup(12777)
+item.sources[#item.sources + 1] = { type = "pvp", npc = 12777, rank = 7 }
+L.ResetSources()
+rows = L.Sources("item", item.id)
+for _, row in ipairs(rows) do emit({ row.type, row.why or "-", row.guideable }) end
 local function start(i)
 	local id, reason = L.Guide("item", item.id, i)
 	if not id then emit(reason); return end
 	local g = P.Engine.GetGuide().steps[1].goals[2]
 	emit({ g.npc, g.map })
 end
-local rows = setup(12777, 12792)
+rows = setup(12777, 12792)
 start()
 for i, row in ipairs(rows) do
 	if row.src.npc == 12777 then
@@ -59,5 +64,9 @@ start()
 emit(#P.Errors())
 `,
 	});
-	assert.deepEqual(emitted, [[12792, 1454], [1453, 'faction', false], 'noguide', 'noguide', [7, 1446], [12777, 1453], 0]);
+	assert.deepEqual(emitted, [
+		['vendor', 'faction', false], ['pvp', 'faction', false],
+		[12792, 1454], [1453, 'faction', false], 'noguide', 'noguide',
+		[7, 1446], [12777, 1453], 0,
+	]);
 });
