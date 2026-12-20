@@ -392,6 +392,9 @@ local function snapshot()
 		attuneWay = attune and entrancePt(attune) or false,
 		insideNpc = pt(D.InsideEntrance("npc", 10435)),
 		explicitWing = { D.Entrance("stratholme", "undead") },
+		manualDoor = pt(D.EntranceFor("stratholme/undead")),
+		safeWingDoor = pt(D.EntranceFor("stratholme/undead", nil, true)),
+		keyOwned = Polestar.Compat.GetItemCount(12382, true) > 0,
 		lookupDrop = dropPt,
 	}
 end
@@ -415,13 +418,19 @@ emit(snapshot())
 	assert.deepEqual(withoutKey.insideNpc, mainGate, 'without Key to the City, InsideEntrance for Barthilas routes to Main Gate');
 	assert.deepEqual(withoutKey.lookupDrop, mainGate, 'without Key to the City, Lookup drop source for Key to the City routes to Main Gate');
 	assert.deepEqual(withoutKey.explicitWing, serviceGate, 'explicit wing query still returns the undead door');
+	assert.deepEqual(withoutKey.manualDoor, serviceGate, 'the manually selected door stays available without the key');
+	assert.deepEqual(withoutKey.safeWingDoor, mainGate, 'automatic undead route still avoids the locked door');
 
 	assert.equal(withKey.pickupKey, false, 'with Key to the City held, pickup omits the key step');
 	assert.deepEqual(withKey.pickupWay, serviceGate, 'with Key to the City held, undead-wing pickup uses Service Entrance');
+	assert.deepEqual(withKey.safeWingDoor, serviceGate);
 	assert.deepEqual(withKey.insideNpc, serviceGate, 'with Key to the City held, InsideEntrance for Barthilas uses Service Entrance');
 	assert.deepEqual(withKey.lookupDrop, serviceGate, 'with Key to the City held, Lookup drop source uses Service Entrance');
 
 	// A key left in the bank cannot open the Service Entrance: the doors go back to the Main Gate.
 	assert.deepEqual(inBank.pickupWay, mainGate, 'with Key to the City in the bank, pickup entrance routes to Main Gate');
 	assert.deepEqual(inBank.insideNpc, mainGate, 'with Key to the City in the bank, InsideEntrance for Barthilas routes to Main Gate');
+	assert.deepEqual(inBank.safeWingDoor, mainGate);
+	assert.deepEqual(inBank.manualDoor, serviceGate);
+	assert.equal(inBank.keyOwned, true, 'banked key still counts for ownership');
 });
