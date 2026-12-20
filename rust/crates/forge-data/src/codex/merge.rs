@@ -1602,6 +1602,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			add(idn, src("object", &[("object", V::Num(str_to_num(&obj))), ("chance", if ch != 0.0 && !ch.is_nan() { V::Num(ch) } else { V::Null })], &from));
 		}
 		for npc in it.get("vendors").items() {
+			// #5233: Major Healing Potion moved to First Aid. When only Era supplies
+			// the Alchemy recipe, don't infer Evie's stock from the old vendor list.
+			// A recorded sale still counts independently below.
+			if idn == 13480.0 && npc.num() == 11188.0 && cl_item(&id).is_some_and(|c| c.era) && cl_item("255729").is_some_and(|c| !c.era) {
+				continue;
+			}
 			let n = npcs.get(&kstr(&npc));
 			if n.truthy() && !n.get("spawns").items().is_empty() {
 				let cost = cl_item(&id).and_then(|c| c.buy_price);
