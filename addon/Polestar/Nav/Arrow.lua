@@ -67,8 +67,8 @@ local MAX_TURN = 3.5         -- radians a second the bearing may swing (about 20
 -- How the arrow on screen eases toward the bearing (nav.arrowTurn), never
 -- where it points: a critically damped spring of natural frequency TURN
 -- (1/s, higher is quicker), solved exactly over each frame (turnStep).
--- Smooth uses its base rate for small corrections and toward the end of a
--- turn, with a higher rate while further from the aim. Speed carries over
+-- Smooth selects a higher rate for a large change of bearing, once per
+-- new aim so the same turn stays consistent across frame rates. Speed carries over
 -- as the aim moves (20 times a second while walking), and the arrow slows
 -- into the new direction. Player facing is still subtracted every frame so
 -- camera turns stay instant.
@@ -950,13 +950,7 @@ local byBearing = false -- goalAngle and curBearing are map bearings (the facing
 -- -> cur, vel (scalars only: nothing is allocated)
 local function turnStep(cur, vel, goal, dt, rate)
 	local diff = wrap(goal - cur)
-	local gap = abs(diff)
-	if gap <= 1e-4 and abs(vel) <= 1e-3 then return cur, 0 end
-	-- In Smooth, ease from rate 9 to 12 between about 6 and 26 degrees from the aim.
-	-- Keep the smaller corrections calm and the same speed limit in every mode.
-	if rate == TURN.smooth and gap > 0.1 then
-		rate = rate + 3 * min(1, (gap - 0.1) / 0.35)
-	end
+	if abs(diff) <= 1e-4 and abs(vel) <= 1e-3 then return cur, 0 end
 	local decay = exp(-rate * dt)
 	local c = (vel - rate * diff) * dt
 	local step = (c - diff) * decay + diff
@@ -1689,10 +1683,13 @@ local function sample(elapsed, fromStill)
 			curBearing, hasAngle, turnVel = bearing, true, 0
 			curAngle = angle
 			goalAngle = bearing
+			still.turnBoost = 0
 			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 			setRotation(curAngle)
 		elseif still.goalFresh or curVer ~= still.goalVer or curLeg ~= still.goalLeg
 			or abs(wrap(bearing - goalAngle)) >= 0.035 then
+			-- Leave small corrections alone. Ramp up from 20 to 30 degrees.
+			still.turnBoost = 3 * min(1, max(0, (abs(wrap(bearing - goalAngle)) - 0.35) / 0.17))
 			goalAngle = bearing
 			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 		end
@@ -1866,7 +1863,9 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 			local shown = f and wrap(curBearing - f) or curBearing
 			if abs(wrap(shown - curAngle)) <= 1e-4 then return end
 		end
-		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, look.turnRate)
+		local rate = look.turnRate
+		if rate == TURN.smooth then rate = rate + still.turnBoost end
+		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, rate)
 		local shown = f and wrap(curBearing - f) or curBearing
 		-- ~0.14 deg deadband while moving; tightens to 5e-4 rad as the bearing settles at rest.
 		local eps = (abs(wrap(goalAngle - curBearing)) < 5e-4 and abs(turnVel) < 0.05) and 5e-4 or 0.0025
