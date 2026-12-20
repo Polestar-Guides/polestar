@@ -2,7 +2,7 @@
 -- them, and why the first is first. Pure: rows in, rows out, no client calls,
 -- so Free.lua plans with it and the same code can be replayed outside the game.
 --
---   Order.Sort(rows, rule, pin, last, dist) -> rows   -- rule "balanced" | "near" | "xp"
+--   Order.Sort(rows, rule, pin, last, dist, lock) -> rows   -- rule "balanced" | "near" | "xp" | "zone"
 --   Order.Why(rows, rule) -> { { key, n? }, ... }      -- the 1-3 strongest reasons for rows[1]
 --   Order.Stops(rows, dist) -> rows, stops             -- quests done at one place, one stop (#5078)
 --   Order.Effort(lines, ready) -> seconds              -- the work left in a quest
@@ -26,6 +26,9 @@ local floor, min, max, sort, remove, insert = math.floor, math.min, math.max, ta
 local RUN = 7 -- yards a second, as Guides' travel estimate runs
 Order.RUN = RUN
 local CROSS = ns.TRAVEL_CROSS_CONTINENT or 3600
+-- This zone first: the tiers (0-3) of the stops away from the player's zone
+-- come after those of the stops in it.
+local ZONE_PART = 4
 
 -- Seconds of work (DESIGN: AreChen's prototype, #4104, gave the shape: tiers,
 -- the work left, the hold): 15 s to start, then each count left of an open
@@ -279,13 +282,17 @@ end
 -- last one's place. Most XP a minute: XP over the walk and the work left.
 -- Balanced: Order.BALANCED's score; after the first, each next one scored
 -- from the last one's place. A pinned quest first; the first of the last plan
--- stays first unless another beats it clearly (`last`).
-function Order.Sort(rows, rule, pin, last, dist)
+-- stays first unless another beats it clearly (`last`). This zone first
+-- (rule "zone"): Balanced's score within two parts, the stops in the player's
+-- zone (`here`) before all the others, each part with the tiers above; the
+-- quest `lock` names stays first whatever the score, under a pinned quest.
+function Order.Sort(rows, rule, pin, last, dist, lock)
 	local N = Order.NEAR
-	if rule == "balanced" then balanced(rows, dist) end
+	local zone = rule == "zone"
+	if rule == "balanced" or zone then balanced(rows, dist) end
 	local minTravel = {}
 	for _, r in ipairs(rows) do
-		r.tier = tierOf(r)
+		r.tier = tierOf(r) + ((zone and not r.here) and ZONE_PART or 0)
 		local near = 0
 		for _, o in ipairs(rows) do
 			if o ~= r and r.place and o.place then
@@ -298,7 +305,7 @@ function Order.Sort(rows, rule, pin, last, dist)
 		if rule == "xp" then
 			-- Higher rate first: a score as low as the rate is high.
 			r.score = -r.rate
-		elseif rule == "balanced" then
+		elseif rule == "balanced" or zone then
 			r.bal.rate = rateOf(r, t, true)
 			r.score = -r.bal.rate
 		else
@@ -306,14 +313,26 @@ function Order.Sort(rows, rule, pin, last, dist)
 		end
 		if not minTravel[r.tier] or t < minTravel[r.tier] then minTravel[r.tier] = t end
 	end
-	if rule == "balanced" then lookahead(rows, dist) end
+	if rule == "balanced" or zone then lookahead(rows, dist) end
 	sort(rows, before)
 	local best = rows[1]
 	if best then
 		best.held = nil
 		best.nearest = (best.travel or CROSS) <= minTravel[best.tier] + 5
 	end
-	if best and last and best.quest ~= last then
+	if best and lock then
+		for i, r in ipairs(rows) do
+			if r.quest == lock then
+				if i > 1 then
+					remove(rows, i)
+					insert(rows, 1, r)
+					r.held = true
+					r.nearest = (r.travel or CROSS) <= minTravel[r.tier] + 5
+				end
+				break
+			end
+		end
+	elseif best and last and best.quest ~= last then
 		for i, r in ipairs(rows) do
 			if r.quest == last and r.tier == best.tier then
 				local holds
@@ -342,7 +361,7 @@ function Order.Sort(rows, rule, pin, last, dist)
 			for i, r in ipairs(left) do
 				local d = (prev.place and r.place) and dist(prev.place, r.place) or CROSS
 				local v = d
-				if rule == "balanced" then v = -rateOf(r, d) end
+				if rule == "balanced" or zone then v = -rateOf(r, d) end
 				local b = left[bi]
 				if not bi or r.tier < b.tier or (r.tier == b.tier and (v < bv or (v == bv and r.quest < b.quest))) then
 					bi, bv = i, v
@@ -417,7 +436,7 @@ function Order.Why(rows, rule, pin)
 	if r.party then add("party", 2) end
 	if r.later then add("later", 2) end
 	local B = Order.BALANCED
-	local b = rule == "balanced" and r.bal or nil
+	local b = (rule == "balanced" or rule == "zone") and r.bal or nil
 	if b then
 		if b.stop >= 2 then add("stop", B.share * b.stop, b.stop) elseif r.ready then add("ready", 0.3) end
 		if b.share > 0 then add("shared", B.share * b.share, b.share + 1) end

@@ -28,6 +28,13 @@ local function platesWhy()
 end
 local function tooltipsOff() return not ns.Get("qol.questDB") or not ns.Get("qol.questTooltips") end
 
+-- "Your level", "-5": Free mode's This zone first, the levels below you it still leads to.
+local function levelsBelow(v)
+	v = math.floor((tonumber(v) or 0) + 0.5)
+	if v == 0 then return L["Your level"] end
+	return "-" .. v
+end
+
 -- "Your level", "+5", "Any level" at the top of the slider.
 local function levelWindow(v)
 	v = math.floor((tonumber(v) or 0) + 0.5)
@@ -75,7 +82,7 @@ if Q then
 					help = L["Enlarge and light up the markers of the quests in your guide's current step."] },
 				{ kind = "toggle", key = "qol.guideDim", label = L["Dim other quests"], disabled = guideOff, child = true,
 					help = L["While a guide runs, fade every quest marker that is not part of its current step."] },
-				-- Questing > Quests > Nameplate icons' cog links here (that tab holds 22 settings at most).
+				-- Questing > Quests > Nameplate icons' cog links here (that tab holds 23 settings at most).
 				{ kind = "dropdown", key = "qol.nameplateShow", label = L["Nameplate shows"], disabled = platesOff, offWhy = platesWhy,
 					search = "nameplates, counter, progress, quest icon, sword, bag, hide icon, hide count",
 					help = L["The task's icon (a sword to kill, a bag to loot) and your progress, or only one of them."],
@@ -108,7 +115,7 @@ if Q then
 							search = "nameplates, move icon, overlap, quest icon, counter",
 							help = L["Where the quest icon and your progress sit on a nameplate: left or right of the health bar, or above the name. Move them if another addon's icon covers them."],
 							choices = { { value = "left", label = L["Left"] }, { value = "right", label = L["Right"] }, { value = "above", label = L["Above"] } } },
-						-- At home under Map > Guide & quests > Quest markers (this tab holds 22 settings at most).
+						-- At home under Map > Guide & quests > Quest markers (this tab holds 23 settings at most).
 						Ref("dropdown", "qol.nameplateShow", { label = L["Show"], disabled = platesOff }),
 					} },
 			},
@@ -163,6 +170,9 @@ if ns.Free then
 					return out
 				end,
 				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] },
+			{ kind = "slider", key = "free.zoneBelow", label = L["Lowest quest level"], child = true, min = 0, max = 10, step = 1, format = levelsBelow,
+				disabled = function() return ns.Free.Pick() ~= "zone" end, search = SEARCH .. ", this zone first, quest level, low level, grey",
+				help = L["This zone first leads to quests from this many levels below you up to 4 above. Quests outside that wait at the bottom of the list until your level brings them in. 5 is the most that still pay their full XP."] },
 			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest, travel steps, go to",
 				help = L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] },
 			{ kind = "toggle", key = "free.details", label = L["XP and drop rates"], search = SEARCH .. ", drop chance",
