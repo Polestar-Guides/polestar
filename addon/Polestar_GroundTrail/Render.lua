@@ -1851,8 +1851,7 @@ function rib.chev(owner, i)
 	return c
 end
 
-function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, alpha, vTop, vBot)
-	if not tex.SetVertexOffset then return false end
+function rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
 	local minX = ulx
 	if llx < minX then minX = llx end
 	if urx < minX then minX = urx end
@@ -1869,8 +1868,11 @@ function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g,
 	if lly > maxY then maxY = lly end
 	if ury > maxY then maxY = ury end
 	if lry > maxY then maxY = lry end
-	local bw, bh = maxX - minX, maxY - minY
-	if bw < 0.5 or bh < 0.5 then return false end
+	return minX, minY, maxX - minX, maxY - minY
+end
+
+function rib.placeQuad(tex, owner, minX, minY, bw, bh, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, alpha, show, vTop, vBot)
+	if not tex.SetVertexOffset or bw < 0.5 or bh < 0.5 then return false end
 	tex:ClearAllPoints()
 	tex:SetPoint("BOTTOMLEFT", owner, "BOTTOMLEFT", minX, minY)
 	tex:SetSize(bw, bh)
@@ -1879,9 +1881,13 @@ function rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g,
 	tex:SetVertexOffset(3, urx - (minX + bw), ury - (minY + bh))
 	tex:SetVertexOffset(4, lrx - (minX + bw), lry - minY)
 	if vTop then tex:SetTexCoord(0, 1, vTop, vBot) end
-	tex:SetVertexColor(r, g, b)
+	-- The look's palette is shared and each texture always plays the same role.
+	if tex.trailTint ~= rgb then
+		tex:SetVertexColor(r, g, b)
+		tex.trailTint = rgb
+	end
 	tex:SetAlpha(alpha > 1 and 1 or alpha)
-	tex:Show()
+	if show then tex:Show() end
 	return true
 end
 
@@ -1966,7 +1972,8 @@ function rib.draw(owner, cam, path, along, start, stop, length, loose, offX, off
 					local alpha = baseAlpha * 0.92 * fade * pulse * (0.55 + 0.45 * dim)
 					if alpha > 0.01 then
 						local tex = rib.chev(owner, chevUsed + 1)
-						if rib.placeQuad(tex, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, fr, fg, fb, alpha) then
+						local x, y, w, h = rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
+						if rib.placeQuad(tex, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, fr, fg, fb, alpha, chevUsed >= owner.chevUsed) then
 							chevUsed = chevUsed + 1
 						end
 					end
@@ -2221,9 +2228,11 @@ function rib.draw(owner, cam, path, along, start, stop, length, loose, offX, off
 					local rawTop = -(a1 / tileYd) + flowScroll
 					local vTop = rawTop - math.floor(rawTop)
 					local vBot = vTop + (a1 - a0) / tileYd
-					local placed = rib.placeQuad(bed, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, bedA)
+					local x, y, w, h = rib.quadBounds(ulx, uly, llx, lly, urx, ury, lrx, lry)
+					local show = ribUsed >= owner.ribbonUsed
+					local placed = rib.placeQuad(bed, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, r, g, b, bedA, show)
 					if placed then
-						rib.placeQuad(flow, owner, ulx, uly, llx, lly, urx, ury, lrx, lry, fr2, fg2, fb2, flowA, vTop, vBot)
+						rib.placeQuad(flow, owner, x, y, w, h, ulx, uly, llx, lly, urx, ury, lrx, lry, fr2, fg2, fb2, flowA, show, vTop, vBot)
 						ribUsed = ribUsed + 1
 					end
 				end
