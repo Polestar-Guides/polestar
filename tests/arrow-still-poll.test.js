@@ -31,9 +31,15 @@ UnitPosition = function(...)
 	end
 	return unitPosition(...)
 end
-local sample = N.Sample
+local sample, onSample = N.Sample
 N.Sample = function(...)
-	if debug.getinfo(2, "S").source:find("Arrow.lua", 1, true) then samples = samples + 1 end
+	if debug.getinfo(2, "S").source:find("Arrow.lua", 1, true) then
+		samples = samples + 1
+		if onSample then
+			local name, elapsed = debug.getlocal(2, 1)
+			if name == "elapsed" and elapsed > 0 then onSample(elapsed) end
+		end
+	end
 	return sample(...)
 end
 N.SetTarget(1429, 60, 60, "Goal A")
@@ -41,6 +47,44 @@ stub.advance(3) -- settled, and still for more than a second
 ${script}`,
 	}).emitted[0];
 }
+
+test('moving keeps the 20 Hz sample cadence and gives each sample its real elapsed time', () => {
+	const out = run(`
+local pos, last, worst, timed = 48, nil, 0, 0
+onSample = function(elapsed)
+	local now = GetTime()
+	if last then worst = math.max(worst, math.abs((now - last) - elapsed)) end
+	last = now
+	timed = timed + 1
+end
+local function walk(dt)
+	pos = pos + 0.1 * dt
+	w.moveTo(1429, pos, 42, 12)
+	stub.advance(dt, dt)
+end
+local counts = {}
+for _, fps in ipairs({ 20, 30, 60, 120, 144 }) do
+	for i = 1, fps do walk(1/fps) end
+	local s0 = samples
+	for i = 1, 3 * fps do walk(1/fps) end
+	counts[#counts+1] = samples - s0
+end
+local s0 = samples
+for i = 1, 90 do walk(1/48) walk(1/80) end -- irregular frame durations, exactly three seconds
+local irregular = samples - s0
+s0 = samples
+walk(0.728) -- a stalled frame may sample once, with its elapsed time intact
+local stalled = samples - s0
+s0 = samples
+walk(1/144)
+emit({ counts = counts, irregular = irregular, stalled = stalled, following = samples - s0, worst = worst, timed = timed })`);
+	assert.deepEqual(out.counts, [60, 60, 60, 60, 60]);
+	assert.equal(out.irregular, 60);
+	assert.equal(out.stalled, 1);
+	assert.equal(out.following, 0);
+	assert.ok(out.timed >= 360, `${out.timed} timed samples observed`);
+	assert.ok(out.worst < 1e-9, `${out.worst} seconds of error in the actual elapsed time`);
+});
 
 test('standing still, the check slows to 4 Hz after a second', () => {
 	const out = run(`
