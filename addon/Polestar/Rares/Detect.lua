@@ -104,7 +104,8 @@ function D.Unit(unit, source)
 	if not fresh(guid, dead) then return nil end
 	if readable(UnitIsPlayer(unit)) or readable(UnitPlayerControlled and UnitPlayerControlled(unit)) then return nil end
 	local class = readable(UnitClassification and UnitClassification(unit))
-	if not CLASS_RARE[class or ""] and not Rares.Known("rare", id) then return nil end
+	local name = nameOf(UnitName(unit))
+	if not CLASS_RARE[class or ""] and not Rares.Known("rare", id) and not Rares.Watched(id, name) then return nil end
 	local level = readable(UnitLevel(unit))
 	-- UnitCanAttack (bool): false = on the player's side, a friendly NPC
 	-- classed rare (#2929, #2942). Left nil when the client can't say.
@@ -113,7 +114,7 @@ function D.Unit(unit, source)
 	if UnitCanAttack and not ns.Compat.IsSecret(can) then attackable = can and true or false end
 	return Rares.Sighting({
 		source = source, kind = "rare", id = id, guid = guid,
-		name = nameOf(UnitName(unit)), classification = class,
+		name = name, classification = class,
 		level = type(level) == "number" and level or nil,
 		dead = dead and true or false,
 		attackable = attackable,

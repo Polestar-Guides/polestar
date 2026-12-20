@@ -4,7 +4,8 @@
 -- drop from Codex.Loot, places from Lookup (Lookup.Sources for the rare's
 -- spawns, Lookup.Guide on Alt-click).
 --
--- Tabs: Rares, Treasures, Seen. Under the tab row two panes on the guide
+-- Tabs: Rares, Treasures, Seen, Watch list (the creatures kept in the
+-- target list, rares.watch: add the target or a name, take one off). Under the tab row two panes on the guide
 -- menu's grid, as the Journal: the list (left, a filter on top, rows on the
 -- 32 edge under zone headings, the player's zone first; Seen lists newest
 -- first) and the selection (right, on the panel ground): a band (the zone art
@@ -48,6 +49,7 @@ local TABS = {
 	{ key = "rare", label = L["Rares"] },
 	{ key = "treasure", label = L["Treasures"] },
 	{ key = "seen", label = L["Seen"] },
+	{ key = "watch", label = L["Watch list"] },
 }
 RV.TABS = TABS
 
@@ -318,6 +320,12 @@ local function buildDetail()
 	d.Look = W.Button(d.Foot, L["Look up"], function() RV.LookUp() end, { height = 28, icon = "search" })
 	d.Look.psTip = L["Open it in Lookup: where it is, ranked for this character."]
 	d.Mute = W.Button(d.Foot, L["Mute alerts"], function() RV.ToggleMute() end, { height = 28 })
+	-- The watch list's: take the selection off, add the target, add the search's name.
+	d.Unwatch = W.Button(d.Foot, L["Take off"], function() RV.Unwatch() end, { height = 28 })
+	d.Unwatch.psTip = L["Off the watch list: it leaves the target list unless a step names it."]
+	d.AddTarget = W.Button(d.Foot, L["Add your target"], function() RV.AddTarget() end, { height = 28, icon = "qol-target" })
+	d.AddTarget.psTip = L["Your target goes on the watch list. Also: right-click its portrait, or Shift-right-click its row in the target list."]
+	d.AddName = W.Button(d.Foot, L["Add the name"], function() RV.AddName() end, { height = 28 })
 
 	d.Scroll = W.Scroll(d)
 	d.Scroll:SetPoint("TOPLEFT", d.Art, "BOTTOMLEFT", 0, -1)
@@ -366,6 +374,16 @@ end
 local function entries(kind)
 	kind = kind or tab
 	local out, total = {}, 0
+	if kind == "watch" then
+		local near = {}
+		for _, e in ipairs(Rares.NearbyWatched and Rares.NearbyWatched() or {}) do near[e.name:lower()] = true end
+		for _, e in ipairs(Rares.WatchList()) do
+			if matches(e.name) then
+				out[#out + 1] = { key = "watch:" .. e.key, title = e.name, sub = near[e.name:lower()] and L["close"] or nil, kind = "watch" }
+			end
+		end
+		return out, #out
+	end
 	if kind == "seen" then
 		local h = Rares.History()
 		local rows = {}
@@ -478,6 +496,8 @@ local function renderList(rows)
 		list.Empty:SetText(L["Nothing matches the filter."])
 	elseif tab == "seen" then
 		list.Empty:SetText(L["Nothing seen yet. Rares and treasures you meet are kept here, newest first."])
+	elseif tab == "watch" then
+		list.Empty:SetText(L["Nothing watched yet."])
 	else
 		list.Empty:SetText(L["Nothing here yet."])
 	end
@@ -513,15 +533,20 @@ local function band(title, sub, map, x, y, nowhere)
 	d.Title:SetPoint("BOTTOMLEFT", d.Art, "BOTTOMLEFT", DPAD, 16 + 11 + 8)
 end
 
-local function actions(go, look, mute)
+-- watch: on the watch list's tab { unwatch, addTarget, addName } (each shown or not).
+local function actions(go, look, mute, watch)
 	local d = detail
 	d.Go:SetShown(go)
 	d.Look:SetShown(look)
 	d.Mute:SetShown(mute ~= nil)
+	d.Unwatch:SetShown(watch and watch.unwatch or false)
+	d.AddTarget:SetShown(watch and watch.addTarget or false)
+	d.AddName:SetShown(watch and watch.addName and true or false)
+	if watch and watch.addName then W.SetButtonText(d.AddName, format(L["Add \"%s\""], watch.addName)) end
 	if mute ~= nil then W.SetButtonText(d.Mute, mute and L["Unmute alerts"] or L["Mute alerts"]) end
 	d.Mute.psTip = mute and L["Alerts for it are off. Click to turn them back on."] or L["No more alerts for this one; it stays on the map."]
 	local prev
-	for _, b in ipairs({ d.Go, d.Look, d.Mute }) do
+	for _, b in ipairs({ d.AddTarget, d.Go, d.Look, d.Mute, d.Unwatch, d.AddName }) do
 		if b:IsShown() then
 			b:ClearAllPoints()
 			if prev then b:SetPoint("RIGHT", prev, "LEFT", -8, 0) else b:SetPoint("BOTTOMRIGHT", d.Foot, "BOTTOMRIGHT", -FOOT_PAD, FOOT_PAD) end
@@ -725,7 +750,55 @@ local function renderSeen(entry, w, now)
 	if entry.dead and entry.dead >= entry.t then w.note(L["It was dead when last seen."]) end
 end
 
+-- The watch list's tab: the selected creature (its spawns from the Codex, when
+-- it has an id there), or how the list works.
+local function renderWatch(key, w)
+	local wkey = type(key) == "string" and key:match("^watch:(.+)$")
+	local entry
+	for _, e in ipairs(Rares.WatchList()) do if e.key == wkey then entry = e end end
+	local tid, tname = Rares.UnitCreature and Rares.UnitCreature("target")
+	local watch = {
+		unwatch = entry ~= nil,
+		addTarget = tname ~= nil and not Rares.Watched(tid, tname),
+		addName = nil,
+	}
+	-- The search names a creature the list does not hold: add it by name.
+	if filter ~= "" and not Rares.Watched(nil, filter) then
+		local typed = UI.Picker and UI.Picker.Query and UI.Picker.Query() or filter
+		watch.addName = typed ~= "" and typed or filter
+	end
+	detail.psWatch, detail.psSpawn, detail.psKey = entry, nil, nil
+	if not entry then
+		band(L["Watch list"], nil, nil)
+		actions(false, false, nil, watch)
+		w.y = w.y - empty(L["Creatures you keep in the target list"], L["A creature on the watch list always has a row in the target list, after the step's mobs, and its row turns green when one is close. Add your target here, right-click its portrait, Shift-right-click its row in the target list, or type /polestar watch. Kill the same creature a few times in a minute and Polestar asks."], w.y)
+		shown.name = nil
+		return
+	end
+	local X = ns.Codex
+	local npc = entry.id and X and X.Npc and X.Npc(entry.id)
+	local spawn = npc and npc.spawns and Rares.Nearest(npc.spawns, ns.PlayerPoint())
+	local facts = {}
+	local lv = npc and Rares.LevelText(npc.level, npc.levelMax)
+	if lv then facts[#facts + 1] = format(L["Level %s"], lv) end
+	local zone = spawn and mapName(spawn.map)
+	if zone then facts[#facts + 1] = zone end
+	local near = false
+	for _, e in ipairs(Rares.NearbyWatched()) do if e.name:lower() == entry.name:lower() then near = true end end
+	if near then facts[#facts + 1] = L["close now"] end
+	band(entry.name, concat(facts, DOT), spawn and spawn.map, spawn and spawn.x, spawn and spawn.y, spawn == nil)
+	detail.psSpawn, detail.psName = spawn, entry.name
+	if entry.id then detail.psKey = "npc:" .. entry.id end
+	actions(spawn ~= nil and ns.Nav ~= nil, entry.id ~= nil and ns.Lookup ~= nil, nil, watch)
+	shown.name, shown.facts = entry.name, concat(facts, DOT)
+	w.head(L["Watch list"])
+	w.note(entry.id and L["Kept in the target list by its NPC id: any of its kind counts."]
+		or L["Kept in the target list by its name: any creature of that name counts."])
+	if spawn then renderWhere({ kind = "npc", id = entry.id, spawns = npc.spawns, instance = npc.instance }, w) end
+end
+
 local function renderEntity(key, w)
+	if tab == "watch" then return renderWatch(key, w) end
 	local kind, id = splitKey(key)
 	local now = serverTime()
 	local entry = key and Rares.History()[key]
@@ -766,6 +839,10 @@ local function subtitle()
 		local n = 0
 		for _ in pairs(Rares.History()) do n = n + 1 end
 		return n == 1 and L["1 met on this realm"] or format(L["%d met on this realm"], n)
+	end
+	if tab == "watch" then
+		local n = #Rares.WatchList()
+		return n == 1 and L["1 creature kept in the target list"] or format(L["%d creatures kept in the target list"], n)
 	end
 	local r, t = Rares.ListOf("rare"), Rares.ListOf("treasure")
 	local zones = {}
@@ -813,7 +890,7 @@ function RV.Render()
 			end
 		end
 	end
-	if reason == "off" or (not C and tab ~= "seen") then
+	if reason == "off" or (not C and tab ~= "seen" and tab ~= "watch") then
 		if shellRef then W.ShellTitle(shellRef, L["Rares"], L["Rare NPCs and treasures, what they drop and where they spawn"]) end
 		renderList({})
 		list.Empty:SetText(reason == "off" and L["Rares is turned off."] or L["Nothing to list without the Codex."])
@@ -881,6 +958,7 @@ function RV.Nav()
 		{ key = "rare", label = L["Rares"], icon = "qol-target", count = r },
 		{ key = "treasure", label = L["Treasures"], icon = "icon-treasure", count = t },
 		{ key = "seen", label = L["Seen"], icon = "icon-explore", count = seen },
+		{ key = "watch", label = L["Watch list"], icon = "qol-target", count = filter ~= "" and select(2, entries("watch")) or #Rares.WatchList() },
 	}, tab
 end
 
@@ -917,6 +995,7 @@ end
 
 function RV.LookUp()
 	local kind, id = splitKey(detail and detail.psKey)
+	if kind == "npc" then id = tonumber(id) end
 	local Lookup = ns.Lookup
 	if id and Lookup and Lookup.Show then Lookup.Show(nil, kind, id) end
 end
@@ -928,11 +1007,37 @@ function RV.ToggleMute()
 	RV.Render()
 end
 
+function RV.Unwatch()
+	local e = detail and detail.psWatch
+	if not e then return end
+	Rares.Watch(e.key, nil)
+	ns.Print(format(L["%s is off the watch list."], e.name))
+end
+
+function RV.AddTarget()
+	if Rares.WatchUnit and Rares.WatchUnit("target") then
+		local id, name = Rares.UnitCreature("target")
+		local key = Rares.WatchedKey(id, name)
+		if key then selected.watch = "watch:" .. key end
+	end
+	RV.Render()
+end
+
+function RV.AddName()
+	local typed = UI.Picker and UI.Picker.Query and UI.Picker.Query() or filter
+	if not typed or typed == "" then return end
+	local on, shown = Rares.ToggleWatch(nil, typed)
+	Rares.SayWatch(on, shown)
+	if on then selected.watch = "watch:" .. Rares.WatchKey(nil, typed) end
+	RV.Render()
+end
+
 function RV.Tab() return tab end
 function RV.Shown() return shown end
 
--- kind: "rare" | "treasure" | nil (just open)
+-- kind: "rare" | "treasure" | "watch" | nil (just open)
 function RV.Show(kind, id)
+	if kind == "watch" then tab = "watch" end
 	if kind == "rare" or kind == "treasure" then
 		tab = kind
 		if id then selected[tab] = Rares.Key(kind, id) end
@@ -953,7 +1058,9 @@ local function repaint()
 	if P and P.Render then P.Render() else RV.Render() end
 end
 ns.On("CODEX_LOADED", repaint)
-ns.On("RARES_HISTORY", function() if tab == "seen" then repaint() end end)
+ns.On("RARES_HISTORY", function() if tab == "seen" or tab == "watch" then repaint() end end)
+ns.On("RARE_NEARBY", function() if tab == "watch" then repaint() end end)
+ns.RegisterEvent("PLAYER_TARGET_CHANGED", function() if tab == "watch" then repaint() end end)
 
 if UI.RegisterSection then
 	UI.RegisterSection({
