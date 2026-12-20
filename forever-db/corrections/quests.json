@@ -25219,5 +25219,143 @@
 		"set": { "end": { "npc": [258908], "object": [] } },
 		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94357, finishedBy field 3" },
 		"note": "This Artisan writ is handed in at Noruu (258908). The published quest record omitted its recipient."
+	},
+	"96265": {
+		"set": {
+			"title": "Secret of the Barrow Deeps",
+			"level": 60,
+			"start": {"npc": [], "object": [], "item": [277154]},
+			"end": {"npc": [268606], "object": []},
+			"objectives": [{"type": "item", "id": 277154, "count": 1, "text": "Corrupted Gemstone"}]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96265: starting item and objective 277154, log directs delivery to Thera Duskwhisper in Winterspring."},
+		"note": "The hand-in guide lacked Secret of the Barrow Deeps (96265). The existing recipient is NPC 268606."
+	},
+	"96266": {
+		"set": {
+			"title": "Secret of the Barrow Deeps",
+			"level": 60,
+			"start": {"npc": [268606], "object": [], "item": []},
+			"end": {"npc": [268606], "object": []},
+			"objectives": [{"type": "item", "id": 12360, "count": 2, "text": "Arcanite Bar"}, {"type": "item", "id": 16203, "count": 1, "text": "Greater Eternal Essence"}, {"type": "item", "id": 277153, "count": 1, "text": "Intricate Filigree"}],
+			"pre": [96265]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96266: follow-up delivery to Thera Duskwhisper, items 12360 x2, 16203 and 277153."},
+		"note": "The hand-in guide lacked Secret of the Barrow Deeps (96266). The existing recipient is NPC 268606."
+	},
+	"96351": {
+		"set": {
+			"title": "Skill Issue",
+			"level": 60,
+			"start": {"npc": [255151], "object": [], "item": []},
+			"end": {"npc": [264797], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Reach 300 Blacksmithing, Leatherworking or Tailoring"}]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96351: the objective directs the player to Aisarra Nightmeadow on Mount Hyjal after reaching profession rank 300."},
+		"note": "The hand-in guide lacked Skill Issue (96351). The existing recipient is NPC 264797."
+	},
+	"96601": {
+		"set": {
+			"title": "CLUCK! CLUCK!",
+			"level": 54,
+			"start": {"npc": [265796], "object": [], "item": []},
+			"end": {"npc": [265796], "object": []},
+			"objectives": [{"type": "item", "id": 274958, "count": 1, "text": "Especially Delicious Berries"}]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96601, startedBy and finishedBy"}, {"kind": "client", "ref": "Forever frFR questcache.wdb 96601: objective 274958, one item for the chicken."}],
+		"note": "The hand-in guide lacked CLUCK! CLUCK! (96601). The existing recipient is NPC 265796."
+	},
+	"96915": {
+		"set": {
+			"title": "Field of Honor: Week 4",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Complete three Arathi Basin battles"}],
+			"kind": "pvp",
+			"pre": [96914],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96915, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 4 (96915). The existing recipient is NPC 267525."
+	},
+	"96916": {
+		"set": {
+			"title": "Field of Honor: Week 5",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Defeat 25 enemy players in Arathi Basin"}],
+			"kind": "pvp",
+			"pre": [96915],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96916, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 5 (96916). The existing recipient is NPC 267525."
+	},
+	"96917": {
+		"set": {
+			"title": "Field of Honor: Week 6",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Complete three Darkspear Islands battles"}],
+			"kind": "pvp",
+			"pre": [96916],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96917, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 6 (96917). The existing recipient is NPC 267525."
+	},
+	"96918": {
+		"set": {
+			"title": "Field of Honor: Week 7",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Defeat 25 enemy players on the Darkspear Islands"}],
+			"kind": "pvp",
+			"pre": [96917],
+			"minLevel": 60
+		},
+		"source": [{"kind": "client", "ref": "Forever frFR questcache.wdb 96918: week 7 objective on the Darkspear Islands."}, {"kind": "tdb", "ref": "forever-db/data/quest_end.jsonl: Wizzik Dustfizz (267525) handles the same Field of Honor chain, 96912 through 96914."}],
+		"note": "The hand-in guide lacked Field of Honor: Week 7 (96918). The existing recipient is NPC 267525."
+	},
+	"97235": {
+		"set": {
+			"title": "A Ring of Gems",
+			"level": 60,
+			"start": {"npc": [266861], "object": [], "item": []},
+			"end": {"npc": [266861], "object": []},
+			"objectives": [{"type": "item", "id": 12655, "count": 8, "text": "Enchanted Thorium Bar"}]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 97235, startedBy and finishedBy"}, {"kind": "client", "ref": "Forever frFR questcache.wdb 97235: deliver eight bars to Nelanna Keeneye."}],
+		"note": "The hand-in guide lacked A Ring of Gems (97235). The existing recipient is NPC 266861."
+	},
+	"100360": {
+		"set": {
+			"title": "You're Hired!",
+			"level": 60,
+			"start": {"npc": [256390], "object": [], "item": []},
+			"end": {"npc": [256390], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 3, "text": "Stocked crates delivered"}],
+			"races": 4294967373,
+			"pre": [98247]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 100360, startedBy and finishedBy"}, {"kind": "recording", "ref": "data/recorded/seen.json: quest 100360 offered to 12 counted players."}],
+		"note": "The hand-in guide lacked You're Hired! (100360). The existing recipient is NPC 256390."
+	},
+	"100361": {
+		"set": {
+			"title": "You're Hired!",
+			"level": 60,
+			"start": {"npc": [256386], "object": [], "item": []},
+			"end": {"npc": [256386], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 3, "text": "Stocked crates delivered"}],
+			"races": 8589934770,
+			"pre": [98248]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 100361, startedBy and finishedBy"}, {"kind": "recording", "ref": "data/recorded/seen.json: quest 100361 offered to 14 counted players."}, {"kind": "client", "ref": "Forever frFR questcache.wdb 100361: three crate deliveries at Dokimi, not a kill."}],
+		"note": "The hand-in guide lacked You're Hired! (100361). The existing recipient is NPC 256386."
 	}
 }
