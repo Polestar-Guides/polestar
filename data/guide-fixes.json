@@ -9,7 +9,7 @@
 			"note": "The mane is the quest objective. The carcass is consumed when calling Frostmaw, so the guide only needs to explain the bait.",
 			"source": [
 				{ "kind": "in-game-check", "ref": "#6917, Thomas's frFR report on quest 1136, item 5811" },
-				{ "kind": "client", "ref": "forever-db/data/item_source.jsonl: item 5810 from mountain lions 2384, 2385, 2406 and 2407. https://www.wowhead.com/forever/item=5810/fresh-carcass gives the use at the Flame of Uzel." }
+				{ "kind": "client", "ref": "Forever's quest data: item 5810 drops from mountain lions 2384, 2385, 2406 and 2407. The Fresh Carcass is used at the Flame of Uzel." }
 			],
 			"issue": 6917
 		},
