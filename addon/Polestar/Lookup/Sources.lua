@@ -731,6 +731,19 @@ end
 
 local builders = {}
 
+-- #6925 and the merchant lookup at Light's Hope: the imported innkeeper
+-- has not been seen there on Forever. Keep the row selectable and let
+-- direct evidence for this item supersede the report.
+local function disputedShop(r)
+	if r.src.npc ~= 16256 or r.map ~= 1423 or not GetBuildInfo or GetBuildInfo() ~= "1.60.1" then return false end
+	local origins = r.src.from
+	if not origins or #origins == 0 then return false end
+	for _, origin in ipairs(origins) do
+		if origin ~= "questie" and origin ~= "pfquest" then return false end
+	end
+	return true
+end
+
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
@@ -747,6 +760,12 @@ builders.vendor = function(src, p, from, direct)
 	if src.limited then r.effort = LIMITED_RESTOCK end
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
 	r.guideable = npc ~= nil and located(r)
+	-- Match Codex.WithRole and the quest item planner: this shop is closed until hand-in.
+	if npc and npc.vendorAfter and not ns.Compat.IsQuestCompleted(npc.vendorAfter) then
+		local q = Codex().Quest(npc.vendorAfter)
+		block(r, "quest", L["Requires"] .. " " .. (q and q.title or L["Quest"]))
+		r.guideable = false
+	end
 	return r
 end
 
@@ -1030,11 +1049,19 @@ builders.world = function(src, p)
 end
 
 local function rank(list)
+	local pricedVendor = false
 	for _, r in ipairs(list) do
+		if r.type == "vendor" and r.available and r.guideable and r.travel then pricedVendor = true end
 		r.cost = (r.travel or 0) + (r.effort or 0)
 	end
 	table.sort(list, function(a, b)
 		if a.available ~= b.available then return a.available end
+		-- A missing map conversion is not a zero-second trip. Keep unpriced
+		-- shops as fallbacks when another usable shop has a travel estimate.
+		if pricedVendor and a.available then
+			local ua, ub = a.type == "vendor" and not a.travel, b.type == "vendor" and not b.travel
+			if ua ~= ub then return ub end
+		end
 		if a.cost ~= b.cost then return a.cost < b.cost end
 		local la, lb = a.label or "", b.label or ""
 		if la ~= lb then return la < lb end
@@ -1161,6 +1188,7 @@ local function itemSources(id, p, from, direct)
 			block(r, "level", levelText(item.reqLevel))
 		end
 		if PURCHASE[r.type] or r.type == "gift" then purchaseGates(item, r) end
+		if r.type == "vendor" and disputedShop(r) then block(r, "unseen", L["Not seen on Forever yet"]) end
 		-- Retired stock (item.status, from codex build): listed by the Era
 		-- databases, no longer handed out. Shown for the record, never guided.
 		if item.status == "retired" then
