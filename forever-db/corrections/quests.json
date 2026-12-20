@@ -24700,26 +24700,296 @@
 	"99217": { "set": {"objectives": [{"type": "talk", "id": 276877, "count": 1, "text": "Great Gray Kodo"}, {"type": "talk", "id": 276876, "count": 1, "text": "Great Brown Kodo"}, {"type": "talk", "id": 276879, "count": 1, "text": "Great White Kodo"}]},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Tauren, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
 		"note": "Harb Clawhoof's An Epic Ride (the Tauren's free great kodo): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99211": { "set": {"objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99211": { "set": {"end": {"npc": [4731], "object": []}, "objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99211 lists 4731 (npc). Same recipient in guides/forever/collectibles/mounts/horde/skeletal-warhorse.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99211: the same three mounts, by id, as its objectives"}],
 		"note": "Zachariah Post's An Epic Ride (Undead): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99213": { "set": {"objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99213": { "set": {"end": {"npc": [384], "object": []}, "objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99213 lists 384 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-horse.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99213: the same three mounts, by id, as its objectives"}],
 		"note": "Katie Hunter's An Epic Ride (Humans): each armored mount is inspected through its window, a talk; the data counted them as kills." },
 	"99214": { "set": {"objectives": [{"type": "talk", "id": 276730, "count": 1, "text": "Swift Stormsaber"}, {"type": "talk", "id": 276731, "count": 1, "text": "Swift Mistsaber"}, {"type": "talk", "id": 276732, "count": 1, "text": "Swift Frostsaber"}]},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99214: the same three mounts, by id, as its objectives"}],
 		"note": "Lelanai's An Epic Ride (Night Elves): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99216": { "set": {"objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99216": { "set": {"end": {"npc": [265756], "object": []}, "objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99216 lists 265756 (npc). Same recipient in guides/forever/collectibles/mounts/neutral/swift-galestrider.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99216: the same three mounts, by id, as its objectives"}],
 		"note": "Genn Fairweather's An Epic Ride (Skyborne): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99218": { "set": {"objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99218": { "set": {"end": {"npc": [7952], "object": []}, "objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99218 lists 7952 (npc). Same recipient in guides/forever/collectibles/mounts/horde/swift-raptor.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99218: the same three mounts, by id, as its objectives"}],
 		"note": "Zjolnir's An Epic Ride (Trolls): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"92094": {
+		"set": {
+			"end": {
+				"npc": [
+					249549
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 92094 lists 249549 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Rocket Gnomes lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"93162": {
+		"set": {
+			"end": {
+				"npc": [],
+				"object": [
+					441909
+				]
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93162 lists 441909 (object). The recipient and spawn are in forever-db/data/object.jsonl and spawn.jsonl. Players Ms Misery and Manko confirmed the turn-in at the Head of the Obliterator in Searing Gorge."
+		},
+		"note": "Head of the Obliterator is handed in at an object. Restore the missing object link."
+	},
+	"93686": {
+		"set": {
+			"end": {
+				"npc": [
+					7363
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93686 lists 7363 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Kum'isha's Endeavors lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"94778": {
+		"set": {
+			"end": {
+				"npc": [
+					376
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94778 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
+		},
+		"note": "The quest record for Divine Grace lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"94779": {
+		"set": {
+			"end": {
+				"npc": [
+					376
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94779 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
+		},
+		"note": "The quest record for Divine Grace lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"94823": {
+		"set": {
+			"end": {
+				"npc": [
+					258785
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94823 lists 258785 (npc). Same recipient in guides/forever/class/priest/confounding-flash-and-contingency-plan.guide."
+		},
+		"note": "The quest record for Confounding Flash lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"95817": {
+		"set": {
+			"end": {
+				"npc": [
+					10276
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 95817 lists 10276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Rotgath Stonebeard lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98166": {
+		"set": {
+			"end": {
+				"npc": [
+					4885
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98166 lists 4885 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Your First Horse lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98529": {
+		"set": {
+			"end": {
+				"npc": [
+					6707
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98529 lists 6707 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Junkboxes Needed lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98910": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98910 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Darkspear's Basic Care Package lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98911": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98911 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Darkspear's Standard Care Package lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98912": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98912 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Darkspear's Advanced Care Package lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"98919": {
+		"set": {
+			"end": {
+				"npc": [
+					275276
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98919 lists 275276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Conquering the Island lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"99201": {
+		"set": {
+			"end": {
+				"npc": [
+					7952
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99201 lists 7952 (npc). Same recipient in guides/forever/collectibles/mounts/horde/swift-raptor.guide."
+		},
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"99206": {
+		"set": {
+			"end": {
+				"npc": [
+					384
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99206 lists 384 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-horse.guide."
+		},
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"99207": {
+		"set": {
+			"end": {
+				"npc": [
+					7955
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99207 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
+		},
+		"note": "The quest record for Swift as the Wind lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"99212": {
+		"set": {
+			"end": {
+				"npc": [
+					7955
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99212 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
+		},
+		"note": "The quest record for An Epic Ride lacked a turn-in NPC. Restore the documented recipient."
+	},
+	"99326": {
+		"set": {
+			"end": {
+				"npc": [
+					2357
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99326 lists 2357 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The quest record for Your First Horse lacked a turn-in NPC. Restore the documented recipient."
+	},
 	"99209": { "set": {"start": {"npc": [4772], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one Dwarf (established) who ran Swift as the Wind took it from Ultham Ironhorn and handed it in at Veron Amberstill, then took An Epic Ride (99210) there"},
 			{"kind": "recording", "ref": "the quest text the same player saw at Ultham Ironhorn: \"Learn the Journeyman Riding skill from Ultham Ironhorn.\""}],
@@ -24922,5 +25192,264 @@
 			{ "kind": "in-game-check", "ref": "#6589: a Warlock who already had the Felsteed was still sent to pick up the breadcrumb quest" }
 		],
 		"note": "Kaal Soulreaper's Summon Felsteed (4489) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
+	},
+	"97267": {
+		"set": {
+			"title": "Unsullied Owl Statuette",
+			"level": 60,
+			"start": { "npc": [], "object": [], "item": [275985] },
+			"end": { "npc": [268606], "object": [] },
+			"objectives": [{ "type": "item", "id": 275985, "count": 1, "text": "Unsullied Owl Statuette" }]
+		},
+		"source": [
+			{ "kind": "client", "ref": "Forever frFR questcache.wdb record 97267, item 275985, and the level 60 completed quest in the log" },
+			{ "kind": "in-game-check", "ref": "Naani reports handing the statuette to Thera Duskwhisper in Winterspring. Ms Misery confirms quest 97267. The existing NPC and spawn are in forever-db/data/npc.jsonl and spawn.jsonl (268606)." }
+		],
+		"note": "The finished quest had no destination because the quest was missing. The statuette starts the quest. Thera at the Watchers camp receives it."
+	},
+	"94321": {
+		"set": { "end": { "npc": [14348], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94321, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Earthcaller Franzahl (14348). The published quest record omitted its recipient."
+	},
+	"94325": {
+		"set": { "end": { "npc": [11705], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94325, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Rayan Dawnrisen (11705). The published quest record omitted its recipient."
+	},
+	"94327": {
+		"set": { "end": { "npc": [257673], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94327, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Ugkragg (257673). The published quest record omitted its recipient."
+	},
+	"94329": {
+		"set": { "end": { "npc": [261992], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94329, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Injured Soldier (261992). The published quest record omitted its recipient."
+	},
+	"94330": {
+		"set": { "end": { "npc": [14348], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94330, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Earthcaller Franzahl (14348). The published quest record omitted its recipient."
+	},
+	"94331": {
+		"set": { "end": { "npc": [261998], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94331, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Cenarion Hold Berserker (261998). The published quest record omitted its recipient."
+	},
+	"94332": {
+		"set": { "end": { "npc": [262033], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94332, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Suspicious Adventurer (262033). The published quest record omitted its recipient."
+	},
+	"94338": {
+		"set": { "end": { "npc": [11038], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94338, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Caretaker Alen (11038). The published quest record omitted its recipient."
+	},
+	"94339": {
+		"set": { "end": { "npc": [249235], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94339, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Kaylaena Springwhisper (249235). The published quest record omitted its recipient."
+	},
+	"94342": {
+		"set": { "end": { "npc": [10305], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94342, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Umi Rumplesnicker (10305). The published quest record omitted its recipient."
+	},
+	"94343": {
+		"set": { "end": { "npc": [257425], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94343, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Ziv'al (257425). The published quest record omitted its recipient."
+	},
+	"94344": {
+		"set": { "end": { "npc": [7363], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94344, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Kum'isha the Collector (7363). The published quest record omitted its recipient."
+	},
+	"94345": {
+		"set": { "end": { "npc": [], "object": [619030] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94345, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Scorched Dwarf (object 619030). The published quest record omitted its recipient."
+	},
+	"94349": {
+		"set": { "end": { "npc": [12956], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94349, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Zannok Hidepiercer (12956). The published quest record omitted its recipient."
+	},
+	"94352": {
+		"set": { "end": { "npc": [11707], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94352, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Joy Ar'nareth (11707). The published quest record omitted its recipient."
+	},
+	"94356": {
+		"set": { "end": { "npc": [11140], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94356, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Egan (11140). The published quest record omitted its recipient."
+	},
+	"94357": {
+		"set": { "end": { "npc": [258908], "object": [] } },
+		"source": { "kind": "questie", "ref": "QuestieDB Forever 1.1.15, quest 94357, finishedBy field 3" },
+		"note": "This Artisan writ is handed in at Noruu (258908). The published quest record omitted its recipient."
+	},
+	"96265": {
+		"set": {
+			"title": "Secret of the Barrow Deeps",
+			"level": 60,
+			"start": {"npc": [], "object": [], "item": [277154]},
+			"end": {"npc": [268606], "object": []},
+			"objectives": [{"type": "item", "id": 277154, "count": 1, "text": "Corrupted Gemstone"}]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96265: starting item and objective 277154, log directs delivery to Thera Duskwhisper in Winterspring."},
+		"note": "The hand-in guide lacked Secret of the Barrow Deeps (96265). The existing recipient is NPC 268606."
+	},
+	"96266": {
+		"set": {
+			"title": "Secret of the Barrow Deeps",
+			"level": 60,
+			"start": {"npc": [268606], "object": [], "item": []},
+			"end": {"npc": [268606], "object": []},
+			"objectives": [{"type": "item", "id": 12360, "count": 2, "text": "Arcanite Bar"}, {"type": "item", "id": 16203, "count": 1, "text": "Greater Eternal Essence"}, {"type": "item", "id": 277153, "count": 1, "text": "Intricate Filigree"}],
+			"pre": [96265]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96266: follow-up delivery to Thera Duskwhisper, items 12360 x2, 16203 and 277153."},
+		"note": "The hand-in guide lacked Secret of the Barrow Deeps (96266). The existing recipient is NPC 268606."
+	},
+	"96351": {
+		"set": {
+			"title": "Skill Issue",
+			"level": 60,
+			"start": {"npc": [255151], "object": [], "item": []},
+			"end": {"npc": [264797], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Reach 300 Blacksmithing, Leatherworking or Tailoring"}]
+		},
+		"source": {"kind": "client", "ref": "Forever frFR questcache.wdb 96351: the objective directs the player to Aisarra Nightmeadow on Mount Hyjal after reaching profession rank 300."},
+		"note": "The hand-in guide lacked Skill Issue (96351). The existing recipient is NPC 264797."
+	},
+	"96601": {
+		"set": {
+			"title": "CLUCK! CLUCK!",
+			"level": 54,
+			"start": {"npc": [265796], "object": [], "item": []},
+			"end": {"npc": [265796], "object": []},
+			"objectives": [{"type": "item", "id": 274958, "count": 1, "text": "Especially Delicious Berries"}]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96601, startedBy and finishedBy"}, {"kind": "client", "ref": "Forever frFR questcache.wdb 96601: objective 274958, one item for the chicken."}],
+		"note": "The hand-in guide lacked CLUCK! CLUCK! (96601). The existing recipient is NPC 265796."
+	},
+	"96915": {
+		"set": {
+			"title": "Field of Honor: Week 4",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Complete three Arathi Basin battles"}],
+			"kind": "pvp",
+			"pre": [96914],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96915, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 4 (96915). The existing recipient is NPC 267525."
+	},
+	"96916": {
+		"set": {
+			"title": "Field of Honor: Week 5",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Defeat 25 enemy players in Arathi Basin"}],
+			"kind": "pvp",
+			"pre": [96915],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96916, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 5 (96916). The existing recipient is NPC 267525."
+	},
+	"96917": {
+		"set": {
+			"title": "Field of Honor: Week 6",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Complete three Darkspear Islands battles"}],
+			"kind": "pvp",
+			"pre": [96916],
+			"minLevel": 60
+		},
+		"source": {"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 96917, startedBy and finishedBy"},
+		"note": "The hand-in guide lacked Field of Honor: Week 6 (96917). The existing recipient is NPC 267525."
+	},
+	"96918": {
+		"set": {
+			"title": "Field of Honor: Week 7",
+			"level": 60,
+			"start": {"npc": [267525], "object": [], "item": []},
+			"end": {"npc": [267525], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 1, "text": "Defeat 25 enemy players on the Darkspear Islands"}],
+			"kind": "pvp",
+			"pre": [96917],
+			"minLevel": 60
+		},
+		"source": [{"kind": "client", "ref": "Forever frFR questcache.wdb 96918: week 7 objective on the Darkspear Islands."}, {"kind": "tdb", "ref": "forever-db/data/quest_end.jsonl: Wizzik Dustfizz (267525) handles the same Field of Honor chain, 96912 through 96914."}],
+		"note": "The hand-in guide lacked Field of Honor: Week 7 (96918). The existing recipient is NPC 267525."
+	},
+	"97235": {
+		"set": {
+			"title": "A Ring of Gems",
+			"level": 60,
+			"start": {"npc": [266861], "object": [], "item": []},
+			"end": {"npc": [266861], "object": []},
+			"objectives": [{"type": "item", "id": 12655, "count": 8, "text": "Enchanted Thorium Bar"}]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 97235, startedBy and finishedBy"}, {"kind": "client", "ref": "Forever frFR questcache.wdb 97235: deliver eight bars to Nelanna Keeneye."}],
+		"note": "The hand-in guide lacked A Ring of Gems (97235). The existing recipient is NPC 266861."
+	},
+	"100360": {
+		"set": {
+			"title": "You're Hired!",
+			"level": 60,
+			"start": {"npc": [256390], "object": [], "item": []},
+			"end": {"npc": [256390], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 3, "text": "Stocked crates delivered"}],
+			"races": 4294967373,
+			"pre": [98247]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 100360, startedBy and finishedBy"}, {"kind": "recording", "ref": "data/recorded/seen.json: quest 100360 offered to 12 counted players."}],
+		"note": "The hand-in guide lacked You're Hired! (100360). The existing recipient is NPC 256390."
+	},
+	"100361": {
+		"set": {
+			"title": "You're Hired!",
+			"level": 60,
+			"start": {"npc": [256386], "object": [], "item": []},
+			"end": {"npc": [256386], "object": []},
+			"objectives": [{"type": "event", "id": null, "count": 3, "text": "Stocked crates delivered"}],
+			"races": 8589934770,
+			"pre": [98248]
+		},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 quest 100361, startedBy and finishedBy"}, {"kind": "recording", "ref": "data/recorded/seen.json: quest 100361 offered to 14 counted players."}, {"kind": "client", "ref": "Forever frFR questcache.wdb 100361: three crate deliveries at Dokimi, not a kill."}],
+		"note": "The hand-in guide lacked You're Hired! (100361). The existing recipient is NPC 256386."
+	},
+	"92067": {
+		"set": {
+			"start": {
+				"npc": [
+					249717
+				],
+				"object": [],
+				"item": []
+			},
+			"end": {
+				"npc": [
+					249717
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 quest 92067 startedBy and finishedBy both list 249717. The public quest table gives area 16554."
+		},
+		"note": "Feeding Time! uses the Flesh-Eating Lasher inside Blackmaw Hold."
 	}
 }

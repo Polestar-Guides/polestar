@@ -1411,6 +1411,66 @@
 		],
 		"note": "Alliance shaman Call of Water: drinking the Water Sapta at the Forgotten Shrine by Stendel's Pond in Westfall calls the Corrupt Minor Manifestation of Water (npc 5894) there, as well as at its Silverpine spot (kept). The merged data had only Silverpine."
 	},
+	"15549": {
+		"set": {
+			"instances": [
+				230
+			]
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15: quest 8619 finishedBy, NPC 15549 spawns in area 1585. Forever Zones dungeons.lua and instanceIdToAreaId.lua give map 230."
+		},
+		"note": "Quest 8619 is handed in inside Blackrock Depths. The interior marker is not an outdoor spawn."
+	},
+	"15560": {
+		"set": {
+			"instances": [
+				229
+			]
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15: quest 8644 finishedBy, NPC 15560 spawns in area 1583. Forever Zones dungeons.lua and instanceIdToAreaId.lua give map 229."
+		},
+		"note": "Quest 8644 is handed in inside Blackrock Spire. The interior marker is not an outdoor spawn."
+	},
+	"15593": {
+		"set": {
+			"instances": [
+				109
+			]
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15: quest 8713 finishedBy, NPC 15593 spawns in area 1477. Forever Zones dungeons.lua and instanceIdToAreaId.lua give map 109."
+		},
+		"note": "Quest 8713 is handed in inside the Sunken Temple. The interior marker is not an outdoor spawn."
+	},
+	"16073": {
+		"set": {
+			"instances": [
+				229
+			]
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15: quest 8995 finishedBy, NPC 16073 spawns in area 1583. Forever Zones dungeons.lua and instanceIdToAreaId.lua give map 229."
+		},
+		"note": "Quest 8995 is handed in inside Blackrock Spire. The interior marker is not an outdoor spawn."
+	},
+	"249717": {
+		"set": {
+			"instances": [
+				2974
+			]
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15: quest 92067 finishedBy, NPC 249717 spawns in area 16554. Forever Zones dungeons.lua and instanceIdToAreaId.lua give map 2974."
+		},
+		"note": "Quest 92067 is handed in inside Blackmaw Hold. The interior marker is not an outdoor spawn."
+	},
 	"9020": {
 		"set": {
 			"instances": [

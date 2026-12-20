@@ -1,0 +1,287 @@
+{
+	"92094": {
+		"name": "Rocket Gnomes",
+		"type": "npc",
+		"id": 249549,
+		"recipient": "Fenwick Togglespring",
+		"faction": "A",
+		"spawn": {
+			"map": 2482,
+			"x": 25.2,
+			"y": 76.2
+		}
+	},
+	"93162": {
+		"name": "Head of the Obliterator",
+		"type": "object",
+		"id": 441909,
+		"recipient": "Head of the Obliterator",
+		"faction": "-",
+		"spawn": {
+			"map": 1427,
+			"x": 66.06,
+			"y": 45.45,
+			"f": "e"
+		}
+	},
+	"93686": {
+		"name": "Kum'isha's Endeavors",
+		"type": "npc",
+		"id": 7363,
+		"recipient": "Kum'isha le collecteur",
+		"faction": "AH",
+		"spawn": {
+			"map": 1419,
+			"x": 51.9,
+			"y": 35.6,
+			"z": 0.8
+		}
+	},
+	"94778": {
+		"name": "Divine Grace",
+		"type": "npc",
+		"id": 376,
+		"recipient": "Grande prêtresse Laurena",
+		"faction": "A",
+		"spawn": {
+			"map": 1453,
+			"x": 49.38,
+			"y": 44.69,
+			"z": 109.9
+		}
+	},
+	"94779": {
+		"name": "Divine Grace",
+		"type": "npc",
+		"id": 376,
+		"recipient": "Grande prêtresse Laurena",
+		"faction": "A",
+		"spawn": {
+			"map": 1453,
+			"x": 49.38,
+			"y": 44.69,
+			"z": 109.9
+		}
+	},
+	"94823": {
+		"name": "Confounding Flash",
+		"type": "npc",
+		"id": 258785,
+		"recipient": "Grande prêtresse Mims",
+		"faction": "A",
+		"spawn": {
+			"map": 1455,
+			"x": 24.59,
+			"y": 10.23
+		}
+	},
+	"95817": {
+		"name": "Rotgath Stonebeard",
+		"type": "npc",
+		"id": 10276,
+		"recipient": "Rotgath Stonebeard",
+		"faction": "A",
+		"spawn": {
+			"map": 1455,
+			"x": 51.76,
+			"y": 42.33,
+			"z": 498.9
+		}
+	},
+	"98166": {
+		"name": "Your First Horse",
+		"type": "npc",
+		"id": 4885,
+		"recipient": "Gregor MacVince",
+		"faction": "A",
+		"spawn": {
+			"f": "e",
+			"map": 1445,
+			"x": 65.19,
+			"y": 51.5,
+			"z": 11
+		}
+	},
+	"98529": {
+		"name": "Junkboxes Needed",
+		"type": "npc",
+		"id": 6707,
+		"recipient": "Fahrad",
+		"faction": "AH",
+		"spawn": {
+			"map": 1416,
+			"x": 84.49,
+			"y": 80.3,
+			"z": 203.9
+		}
+	},
+	"98910": {
+		"name": "Darkspear's Basic Care Package",
+		"type": "npc",
+		"id": 263570,
+		"recipient": "Creeg Bocrac",
+		"faction": "H",
+		"spawn": {
+			"map": 1413,
+			"x": 65.01,
+			"y": 34.61,
+			"z": 23.5
+		}
+	},
+	"98911": {
+		"name": "Darkspear's Standard Care Package",
+		"type": "npc",
+		"id": 263570,
+		"recipient": "Creeg Bocrac",
+		"faction": "H",
+		"spawn": {
+			"map": 1413,
+			"x": 65.01,
+			"y": 34.61,
+			"z": 23.5
+		}
+	},
+	"98912": {
+		"name": "Darkspear's Advanced Care Package",
+		"type": "npc",
+		"id": 263570,
+		"recipient": "Creeg Bocrac",
+		"faction": "H",
+		"spawn": {
+			"map": 1413,
+			"x": 65.01,
+			"y": 34.61,
+			"z": 23.5
+		}
+	},
+	"98919": {
+		"name": "Conquering the Island",
+		"type": "npc",
+		"id": 275276,
+		"recipient": "Nizook Giclette",
+		"faction": "H",
+		"spawn": {
+			"f": "e",
+			"map": 1413,
+			"x": 65,
+			"y": 34.9
+		}
+	},
+	"99201": {
+		"name": "Swift as the Wind",
+		"type": "npc",
+		"id": 7952,
+		"recipient": "Zjolnir",
+		"faction": "H",
+		"spawn": {
+			"map": 1411,
+			"x": 55.17,
+			"y": 75.55,
+			"z": 22.1
+		}
+	},
+	"99206": {
+		"name": "Swift as the Wind",
+		"type": "npc",
+		"id": 384,
+		"recipient": "Katie Hunter",
+		"faction": "A",
+		"spawn": {
+			"map": 1429,
+			"x": 84.06,
+			"y": 65.48,
+			"z": 47.2
+		}
+	},
+	"99207": {
+		"name": "Swift as the Wind",
+		"type": "npc",
+		"id": 7955,
+		"recipient": "Milli Featherwhistle",
+		"faction": "A",
+		"spawn": {
+			"map": 1426,
+			"x": 49.09,
+			"y": 48,
+			"z": 394.5
+		}
+	},
+	"99211": {
+		"name": "An Epic Ride",
+		"type": "npc",
+		"id": 4731,
+		"recipient": "Zachariah Post",
+		"faction": "H",
+		"spawn": {
+			"map": 1420,
+			"x": 59.85,
+			"y": 52.65,
+			"z": 35.3
+		}
+	},
+	"99212": {
+		"name": "An Epic Ride",
+		"type": "npc",
+		"id": 7955,
+		"recipient": "Milli Featherwhistle",
+		"faction": "A",
+		"spawn": {
+			"map": 1426,
+			"x": 49.09,
+			"y": 48,
+			"z": 394.5
+		}
+	},
+	"99213": {
+		"name": "An Epic Ride",
+		"type": "npc",
+		"id": 384,
+		"recipient": "Katie Hunter",
+		"faction": "A",
+		"spawn": {
+			"map": 1429,
+			"x": 84.06,
+			"y": 65.48,
+			"z": 47.2
+		}
+	},
+	"99216": {
+		"name": "An Epic Ride",
+		"type": "npc",
+		"id": 265756,
+		"recipient": "Genn Beautemps",
+		"faction": "AH",
+		"spawn": {
+			"map": 2521,
+			"x": 53.75,
+			"y": 81.29,
+			"z": 624.8
+		}
+	},
+	"99218": {
+		"name": "An Epic Ride",
+		"type": "npc",
+		"id": 7952,
+		"recipient": "Zjolnir",
+		"faction": "H",
+		"spawn": {
+			"map": 1411,
+			"x": 55.17,
+			"y": 75.55,
+			"z": 22.1
+		}
+	},
+	"99326": {
+		"name": "Your First Horse",
+		"type": "npc",
+		"id": 2357,
+		"recipient": "Merideth Carlson",
+		"faction": "A",
+		"spawn": {
+			"map": 1424,
+			"x": 52.09,
+			"y": 55.62,
+			"z": 15.2
+		}
+	}
+}
