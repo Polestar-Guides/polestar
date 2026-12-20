@@ -245,6 +245,32 @@ fn supplies_and_studies_is_done_in_the_dustbowl_6517() {
 }
 
 #[test]
+fn horde_gahzridian_ornaments_on_the_way_5338() {
+	let file = "forever/horde/40-50/04-tanaris.guide".to_string();
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap();
+	let mut tree = BTreeMap::from([(file.clone(), seed)]);
+	let of = |doc: &str, key: &str| {
+		let all = document(doc);
+		json!({ key: all[key].as_array().unwrap().iter().filter(|r| r["issue"] == 5338).collect::<Vec<_>>() })
+	};
+	let (places, fixes) = (of("data/places.json", "places"), of("data/guide-fixes.json", "fixes"));
+	let quest = serde_json::from_value(json!({"objectives":[{"type":"item","id":8443,"count":30}]})).unwrap();
+	let data = forge_writer::Data { quests: BTreeMap::from([(3161, quest)]), ..Default::default() };
+	apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([3161, 97534]), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, Some(&data));
+	let guide = &tree[&file];
+	let (before, after) = guide.split_once("  along until q3161\n  background").expect("ornaments start in the background");
+	assert!(before.contains("accept 3161"));
+	let (route, finish) = after.split_once("  when !has 8443 x30").expect("only finish if short");
+	assert!(route.contains("collect 8443 quest 3161.1\n"));
+	assert!(route.contains("step Desert Debris") && route.contains("collect 278191 quest 97534.1 @50.71,46.7"));
+	assert!(route.contains("collect 278186 quest 97530"));
+	assert!(finish.contains("collect 8443 quest 3161.1 @52.3,45.3 map 1446 era"));
+	assert!(finish.contains("label q3161\n  turnin 3161"));
+	assert_eq!(guide.matches("collect 8443 quest 3161.1").count(), 2);
+}
+
+#[test]
 fn desolace_insane_druids_routes_through_the_barrow_den_entrance_first() {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
 	let all = document("data/guide-fixes.json");
@@ -292,28 +318,36 @@ fn searing_gorge_opening_walk_is_only_for_a_character_without_thorium_point_6475
 	assert_eq!(gated, ["To Ironforge", "Fly to Thelsamar", "Into Searing Gorge", "Searing Gorge"]);
 }
 
+// jvlar (#6748): The Black Shield's venom-sac step (1322.1) looped over one spot, the Darkfang Spider (4413) by
+// Brackenwall (twice: 42.72,13.85 and 42.9,14.2), which has two spawns in Dustwallow Marsh, and the player found nothing there. Every Darkfang kind drops
+// the sacs; the place record adds the two nearest Darkfang Lurker camps in the same woods to the loop, where players
+// looted them (data/recorded/quests.json: 40.9,18.71 and 43.67,22.46).
 #[test]
-fn horde_gahzridian_ornaments_on_the_way_5338() {
-	let file = "forever/horde/40-50/04-tanaris.guide".to_string();
+fn black_shield_venom_sacs_loop_over_the_lurker_camps_6748() {
+	let file = "forever/horde/30-40/04-dustwallow-marsh.guide";
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
-	let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap();
-	let mut tree = BTreeMap::from([(file.clone(), seed)]);
-	let of = |doc: &str, key: &str| {
-		let all = document(doc);
-		json!({ key: all[key].as_array().unwrap().iter().filter(|r| r["issue"] == 5338).collect::<Vec<_>>() })
-	};
-	let (places, fixes) = (of("data/places.json", "places"), of("data/guide-fixes.json", "fixes"));
-	let quest = serde_json::from_value(json!({"objectives":[{"type":"item","id":8443,"count":30}]})).unwrap();
-	let data = forge_writer::Data { quests: BTreeMap::from([(3161, quest)]), ..Default::default() };
-	apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([3161, 97534]), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, Some(&data));
-	let guide = &tree[&file];
-	let (before, after) = guide.split_once("  along until q3161\n  background").expect("ornaments start in the background");
-	assert!(before.contains("accept 3161"));
-	let (route, finish) = after.split_once("  when !has 8443 x30").expect("only finish if short");
-	assert!(route.contains("collect 8443 quest 3161.1\n"));
-	assert!(route.contains("step Desert Debris") && route.contains("collect 278191 quest 97534.1 @50.71,46.7"));
-	assert!(route.contains("collect 278186 quest 97530"));
-	assert!(finish.contains("collect 8443 quest 3161.1 @52.3,45.3 map 1446 era"));
-	assert!(finish.contains("label q3161\n  turnin 3161"));
-	assert_eq!(guide.matches("collect 8443 quest 3161.1").count(), 2);
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+	let all = document("data/places.json");
+	let places = json!({ "places": all["places"].as_array().unwrap().iter().filter(|r| r["issue"] == 6748).collect::<Vec<_>>() });
+	let step_of = |text: &str| text.split("\nstep ").find(|s| s.lines().any(|l| l.trim_start().starts_with("collect 5959 quest 1322.1"))).unwrap().to_string();
+	let gotos = |step: &str| step.lines().filter(|l| l.trim_start().starts_with("goto ")).map(|l| l.trim().to_string()).collect::<Vec<_>>();
+	assert_eq!(gotos(&step_of(&before)), ["goto 42.72,13.85 map 1445 r 30", "goto 42.9,14.2 map 1445 r 30"], "the seed loops over the one Darkfang Spider spawn");
+	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([1322]), Some("Horde"), Records { places: Some(&places), guide_fixes: None }, None);
+	let rows = write(&mut tree);
+	assert!(rows.len() == 1 && rows[0].state == "applied", "{rows:?}");
+	let after = tree[file].clone();
+	let step = step_of(&after);
+	assert_eq!(gotos(&step), ["goto 42.72,13.85 map 1445 era", "goto 40.9,18.71 map 1445 era", "goto 43.67,22.46 map 1445 era"], "{step}");
+	assert!(step.contains("  loop\n  goto 42.72,13.85"), "{step}");
+	// Outside the step nothing moves, and a second write changes nothing.
+	let rest = |text: &str| text.split("\nstep ").filter(|s| !s.contains("collect 5959 quest 1322.1")).map(str::to_string).collect::<Vec<_>>();
+	assert_eq!(rest(&before), rest(&after));
+	let again = write(&mut tree);
+	assert_eq!(tree[file], after);
+	assert!(again.iter().all(|r| r.state == "redundant"), "{again:?}");
+	// The Alliance routes do not take the record.
+	let mut alliance = BTreeMap::from([(file.to_string(), before.clone())]);
+	apply(&mut alliance, &[file.into()], &HashSet::from([1322]), Some("Alliance"), Records { places: Some(&places), guide_fixes: None }, None);
+	assert_eq!(alliance[file], before);
 }
