@@ -565,6 +565,86 @@
 		],
 		"note": "Kibler, who gives Kibler's Exotic Pets (4729) and En-Ay-Es-Tee-Why (4862), stands beside Yuka Screwspigot at Flame Crest in Burning Steppes (65.89,21.92). His one world point also lies inside Badlands' map frame (4.7,94.6), and that copy came first, so the Blackrock Spire pick-up guide named Badlands for him (#6843 sweep). His one point is Burning Steppes'."
 	},
+	"773": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Krazek (773), faction template 120. forever-db/data/quest_start.jsonl or quest_end.jsonl: Krazek is linked to quest 95789."
+		},
+		"note": "Krazek serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"10305": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Umi Rumplesnicker (10305), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Umi Rumplesnicker is linked to quest 977. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Umi Rumplesnicker serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"10468": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Felnok Steelspring (10468), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Felnok Steelspring is linked to quest 4808. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Felnok Steelspring serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"11191": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Lilith the Lithe (11191), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Lilith the Lithe is linked to quest 5305. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Lilith the Lithe serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"11192": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Kilram (11192), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Kilram is linked to quest 5306. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Kilram serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"11193": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Seril Scourgebane (11193), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Seril Scourgebane is linked to quest 5307. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Seril Scourgebane serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"11754": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Meggi Peppinrocker (11754), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Meggi Peppinrocker is linked to quest 6603. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Meggi Peppinrocker serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
+	"11755": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Harlo Wigglesworth (11755), faction template 855. forever-db/data/quest_start.jsonl or quest_end.jsonl: Harlo Wigglesworth is linked to quest 6604. The same Everlook template is documented for Witch Doctor Mau'ari (10307)."
+		},
+		"note": "Harlo Wigglesworth serves both player factions. Without a faction or service role, a direct lookup incorrectly tells players to kill this NPC."
+	},
 	"10307": {
 		"set": {
 			"faction": "AH"
@@ -664,6 +744,236 @@
 			}
 		],
 		"note": "Lady Dena Kennedy (npc 15991), ender of the Alliance's Crest of Lordaeron (95189, started by the crest that drops in the Ruins of Lordaeron), stands in Stormwind City between 68.15,29.0 and 70.18,29.86 on the city's map as the game shows it (live frame, with the harbour), by the Deeprun Tram's building, where players hand it in. The merged data placed her nowhere (#1326 sweep); that record gave her spots in the older map's frame, which puts them about 100 yd south, toward the Trade District, so the arrow led away from her (#1870)."
+	},
+	"16226": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Guard Didier (16226), faction template 35. quest_start.jsonl or quest_end.jsonl links this NPC to quest 9165, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"16281": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Keeper of the Rolls (16281), faction template 35. quest_start.jsonl or quest_end.jsonl links this NPC to quest 9247, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"10431": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Gregor Greystone (10431), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 6030, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11034": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Lord Maxwell Tyrosus (11034), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5264, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11035": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Betina Bigglezink (11035), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5212, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11036": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Leonid Barthalomew the Revered (11036), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5243, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11039": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Duke Nicholas Zverenhoff (11039), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5263, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11063": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Carlin Redpath (11063), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5168, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11629": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Jessica Redpath (11629), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 5601, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11863": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Azore Aldamort (11863), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 6027, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"16284": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Argent Medic (16284), faction template 794. quest_start.jsonl or quest_end.jsonl links this NPC to quest 97986, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11795": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Mylentha Riverbend (11795), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 94309, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11802": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Dendrite Starblaze (11802), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 92612, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11805": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Jarund Stoutstrider (11805), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 94322, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"11939": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Umber (11939), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 6844, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"13220": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Layo Starstrike (13220), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 1124, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15181": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Commander Mar'alith (15181), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8287, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15182": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Vish Kozus (15182), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8283, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15183": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Geologist Larksbane (15183), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8284, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15191": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Windcaller Proudhorn (15191), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8280, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15270": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Huum Wildmane (15270), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8320, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15282": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Aurel Goldleaf (15282), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 8331, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
+	},
+	"15540": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "forever-db/data/npc.jsonl: Windcaller Kaldon (15540), faction template 994. quest_start.jsonl or quest_end.jsonl links this NPC to quest 9338, with no side, race, or class restriction in quest.jsonl."
+		},
+		"note": "This quest contact serves both factions. A missing faction flag caused direct lookup to add a kill objective."
 	},
 	"16788": {
 		"set": {
@@ -6158,5 +6468,13 @@
 			{ "kind": "in-game-check", "ref": "#6267 (Ceaser, Horde Mage 57 in Western Plaguelands): While you're here offered 'Sell at Chromie · 1 yd', and Chromie only opens a merchant window after completing her opening quests" }
 		],
 		"note": "Chromie (npc 10667) upstairs in Andorhal's ruined inn only trades after her opening quests are completed; pfQuest and QuestieDB listed her as an unconditional vendor, so While you're here offered sell stops to characters who cannot trade with her yet (#6267)."
+	},
+	"268606": {
+		"set": { "faction": "AH" },
+		"source": {
+			"kind": "in-game-check",
+			"ref": "Forever quest 97267, Unsullied Owl Statuette (Ms Misery, ForeverScout): both sides turn in to Thera Duskwhisper. Naani reports the turn-in by the quartermaster."
+		},
+		"note": "Thera is the Watchers quest recipient for both sides. With no side or service role, looking her up by name added a kill goal."
 	}
 }
