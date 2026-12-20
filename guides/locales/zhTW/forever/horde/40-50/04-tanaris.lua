@@ -106,17 +106,13 @@ return {
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:9978} Gahz'ridian Detector · {area:983} Dunemaul Compound
 	["West along the road south; {npc:7771} camps by the ruins at the {area:1938}. Put on his {item:9978}: it shows the buried ornaments, here and around the {area:983}."] = "沿著往南的道路向西走；{npc:7771}在{area:1938}的廢墟旁紮營。戴上他的{item:9978}：它會顯示埋在地下的飾品，在這裡和{area:983}周圍都有。",
 
-	-- Step 26: Gahz'ridian Ornaments as you go
-	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
-	["Gahz'ridian Ornaments as you go"] = "",
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {area:983} Dunemaul Compound
-	["{npc:7771}'s detector reveals buried mounds around the {area:1938} and north of the {area:983}. When one mound is dug, the next appears nearby."] = "",
+	-- Step 26: Gahz'ridian ornaments
+	-- {quest:3161} Gahz'ridian
+	["{quest:3161} ornaments"] = "{quest:3161}飾品",
+	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
+	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "",
 
-	-- Step 27: Desert Debris
-	-- {npc:11756} Quinn · {item:278191} Desert Debris · {area:1938} Broken Pillar
-	["{npc:11756}'s {item:278191} lies on the desert floor west of the {area:1938}."] = "",
-
-	-- Step 28: Dunemaul Dues
+	-- Step 27: Dunemaul Dues
 	-- {area:983} Dunemaul Compound · {item:278186} Brilliantly Polished Bangle · {npc:12046} Gor'marok the Ravager · {quest:5863} The Dunemaul Compound
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "",
@@ -124,7 +120,7 @@ return {
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["{item:278186}, from Dunemaul Enforcers"] = "",
 
-	-- Step 29: Thistleshrub Valley: kill these as you meet them
+	-- Step 28: Thistleshrub Valley: kill these as you meet them
 	-- {area:980} Thistleshrub Valley
 	-- was: ["{quest:3362}: kill these as you meet them"] = "{quest:3362}：遇到就殺"
 	["{area:980}: kill these as you meet them"] = "",
@@ -135,18 +131,18 @@ return {
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}，稀有掉落",
 
-	-- Step 30: Tooga
+	-- Step 29: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "小海龜{npc:5955}在{quest:3362}西緣的幾個地點之間遊蕩：箭頭會從一個點帶到下一個點，直到你找到他。別去招惹薊草（48-50）。"
 	["{npc:5955}, a little turtle, wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "",
 
-	-- Step 31: Tooga's escort
+	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "護送{npc:5955}",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port · {npc:8579} Yeh'kinya
 	["Walk {npc:5955} all the way to his wife {npc:6015} in {area:977}, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. {npc:8579} stands in the port too."] = "帶{npc:5955}一路走到{area:977}他的妻子{npc:6015}那裡，向東北穿過沙漠：跟緊，放慢速度等他，打退攻擊他的東西。不要在他夠不到的地方上坐騎或使用爐石。{npc:8579}也站在港口。",
 
-	-- Step 32: Steamwheedle Port
+	-- Step 31: Steamwheedle Port
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}，在她旁邊：綠洲",
 	-- {npc:7882} Security Chief Bilgewhizzle · {npc:7883} Andre Firebeard
@@ -154,41 +150,35 @@ return {
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "",
 
-	-- Step 33: Slake That Thirst
+	-- Step 32: Slake That Thirst
 	-- {spell:686} Shadow Bolt
 	["Careful: Shadow Mages (level 42-43) call a Voidwalker while out of combat and attack with Immolate and {spell:686}. Thieves can Disarm you, Rogues move around in Sneak, and Assassins use Execute once you are at 20% health or less."] = "注意：暗影法師（42-43級）在脫戰時召喚虛空行者，並用獻祭和{spell:686}攻擊。竊賊能繳械你，盜賊會潛行移動，刺客在你血量20%或以下時使用斬殺。",
 
-	-- Step 34: Gadgetzan
+	-- Step 33: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
 	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "保留比格維茲給你的4711-FTZ型能量源：它會開始{quest:654}，限時兩小時，所以在從謝申克的蟲巢往北回去的路上再使用。",
 
-	-- Step 35: Andi Lynn
+	-- Step 34: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758} stands a few steps from Bilgewhizzle: the {area:983}."] = "",
 
-	-- Step 36: Gadgetzan
+	-- Step 35: Gadgetzan
 	-- {quest:2864} Tran'rek · {area:980} Thistleshrub Valley · {area:1938} Broken Pillar
 	["Keep {quest:2864}'s {area:980}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["the {item:8526} grows in the {zone:1425}, around level 48"] = "{item:8526}生長在{zone:1425}，大約48級",
 
-	-- Step 37: Finish the Gahz'ridian Ornaments
-	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
-	["Finish the Gahz'ridian Ornaments"] = "",
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar
-	["Still short of 30? More mounds lie near {npc:7771} at the {area:1938}. When one mound is dug, the next appears nearby."] = "",
-
-	-- Step 39: Scrimshank's gear
+	-- Step 37: Scrimshank's gear
 	["Scrimshank's gear"] = "謝申克的設備",
 	["Further south, Junior Surveyor Scrimshank's gear lies at the mouth of a Centipaar hive.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "再往南，初級勘測員斯克林克的裝備躺在森提帕巢穴的入口。\n注意：一隻蟲子守著裝備。隧道裡有很多蟲子巡邏，有些是50級，所以戰鬥常會拉到額外的增援。",
 	["Below ground"] = "地下",
 
-	-- Step 40: OOX-17/TN
+	-- Step 38: OOX-17/TN
 	["OOX-17/TN"] = "OOX-17/TN",
 	-- {area:977} Steamwheedle Port · {area:35} Booty Bay
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "僅限持有定位器時：OOX-17/TN在謝申克蟲巢的東南方。護送它向北前往{area:977}；獎勵在{area:35}的奧格索普那裡等著。\n小心：護送途中有兩次伏擊。剛開始不久會有三隻47級的蠍子攻擊。接近終點的海灘旁，會有三名廢土人類攻擊：一名法師和兩名刺客，約44級。",
 
-	-- Step 41: Tanaris Field Sampling
+	-- Step 39: Tanaris Field Sampling
 	["A sample can fail, so it can take several tries to get eight of each."] = "",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
 	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
@@ -199,11 +189,11 @@ return {
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
 	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
 
-	-- Step 42: Chief Engineer Bilgewhizzle
+	-- Step 40: Chief Engineer Bilgewhizzle
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity
 	["for {npc:5204} in the {zone:1458}, around level 52"] = "給{zone:1458}的{npc:5204}，大約52級",
 
-	-- Step 43: Gadgetzan
+	-- Step 41: Gadgetzan
 	-- {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
 	["for {npc:7010} in {zone:1454}, around level 50"] = "交給{zone:1454}的{npc:7010}，大約50級",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
@@ -273,7 +263,6 @@ return {
 	-- ["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "小海龜{npc:5955}在{quest:3362}西緣的幾個地點之間遊蕩：箭頭會從一個點帶到下一個點，直到你找到他。別去招惹薊草（48-50）。",
 	-- ["{npc:7876}, beside the wind rider master"] = "{npc:7876}，在雙足飛龍管理員旁邊",
 	-- ["{npc:8479} stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "{npc:8479}獨自站在{area:1446}南邊，大熔爐的邊緣。聽他說他的故事。",
-	-- ["{quest:3161} ornaments"] = "{quest:3161}飾品",
 	-- ["{quest:3362}: kill these as you meet them"] = "{quest:3362}：遇到就殺",
 	-- ["{zone:1427}: kill these as you meet them"] = "{zone:1427}：沿途擊殺以下目標",
 }

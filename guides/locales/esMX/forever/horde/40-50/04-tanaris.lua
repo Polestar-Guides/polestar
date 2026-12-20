@@ -106,17 +106,13 @@ return {
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:9978} Gahz'ridian Detector · {area:983} Dunemaul Compound
 	["West along the road south; {npc:7771} camps by the ruins at the {area:1938}. Put on his {item:9978}: it shows the buried ornaments, here and around the {area:983}."] = "Al oeste por el camino del sur; {npc:7771} acampa junto a las ruinas de {area:1938}. Ponte su {item:9978}: muestra los ornamentos enterrados, aquí y alrededor de {area:983}.",
 
-	-- Step 26: Gahz'ridian Ornaments as you go
-	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
-	["Gahz'ridian Ornaments as you go"] = "",
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {area:983} Dunemaul Compound
-	["{npc:7771}'s detector reveals buried mounds around the {area:1938} and north of the {area:983}. When one mound is dug, the next appears nearby."] = "",
+	-- Step 26: Gahz'ridian ornaments
+	-- {quest:3161} Gahz'ridian
+	["{quest:3161} ornaments"] = "Ornamentos de {quest:3161}",
+	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
+	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "",
 
-	-- Step 27: Desert Debris
-	-- {npc:11756} Quinn · {item:278191} Desert Debris · {area:1938} Broken Pillar
-	["{npc:11756}'s {item:278191} lies on the desert floor west of the {area:1938}."] = "",
-
-	-- Step 28: Dunemaul Dues
+	-- Step 27: Dunemaul Dues
 	-- {area:983} Dunemaul Compound · {item:278186} Brilliantly Polished Bangle · {npc:12046} Gor'marok the Ravager · {quest:5863} The Dunemaul Compound
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "",
@@ -124,7 +120,7 @@ return {
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
 	["{item:278186}, from Dunemaul Enforcers"] = "",
 
-	-- Step 29: Thistleshrub Valley: kill these as you meet them
+	-- Step 28: Thistleshrub Valley: kill these as you meet them
 	-- {area:980} Thistleshrub Valley
 	-- was: ["{quest:3362}: kill these as you meet them"] = "{quest:3362}: mata a estos según te los encuentres"
 	["{area:980}: kill these as you meet them"] = "",
@@ -135,18 +131,18 @@ return {
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}, botín raro",
 
-	-- Step 30: Tooga
+	-- Step 29: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "{npc:5955}, una tortuguita, deambula por el borde oeste de {quest:3362} entre varios puntos: la flecha va de uno a otro hasta que la encuentres. Deja en paz a los Cardos (48-50)."
 	["{npc:5955}, a little turtle, wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "",
 
-	-- Step 31: Tooga's escort
+	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "Escolta de {npc:5955}",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port · {npc:8579} Yeh'kinya
 	["Walk {npc:5955} all the way to his wife {npc:6015} in {area:977}, north-east across the desert: stay close, slow down for him and fight off what attacks him. Do not mount or hearth out of his reach. {npc:8579} stands in the port too."] = "Acompaña a {npc:5955} todo el camino hasta su esposa {npc:6015} en {area:977}, al noreste cruzando el desierto: quédate cerca, ve despacio por él y rechaza lo que le ataque. No montes ni uses la piedra de hogar fuera de su alcance. {npc:8579} también está en el puerto.",
 
-	-- Step 32: Steamwheedle Port
+	-- Step 31: Steamwheedle Port
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}, a su lado: Oasis",
 	-- {npc:7882} Security Chief Bilgewhizzle · {npc:7883} Andre Firebeard
@@ -154,42 +150,36 @@ return {
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}, adentro",
 
-	-- Step 33: Slake That Thirst
+	-- Step 32: Slake That Thirst
 	-- {spell:686} Shadow Bolt
 	["Careful: Shadow Mages (level 42-43) call a Voidwalker while out of combat and attack with Immolate and {spell:686}. Thieves can Disarm you, Rogues move around in Sneak, and Assassins use Execute once you are at 20% health or less."] = "Cuidado: Los magos de las sombras (nivel 42-43) invocan un abisario fuera de combate y atacan con Inmolar y {spell:686}. Los ladrones pueden desarmarte, los pícaros se mueven con Acechar y los asesinos usan Ejecutar cuando tienes 20 % de salud o menos.",
 
-	-- Step 34: Gadgetzan
+	-- Step 33: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
 	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "Guarda la Fuente de alimentación modelo 4711-FTZ que te dio Bilgewhizzle: inicia {quest:654}, con un temporizador de dos horas, así que úsala de regreso al norte desde la colmena de Patagolpe.",
 
-	-- Step 35: Andi Lynn
+	-- Step 34: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758} stands a few steps from Bilgewhizzle: the {area:983}."] = "{npc:11758} está a unos pasos de Bilgewhizzle: {area:983}.",
 
-	-- Step 36: Gadgetzan
+	-- Step 35: Gadgetzan
 	-- {quest:2864} Tran'rek · {area:980} Thistleshrub Valley · {area:1938} Broken Pillar
 	-- was: ["Keep {quest:2864}'s {quest:3362}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "Conserva {quest:3362} de {quest:2864}: sus enraizadores (49-50) van en {area:1938}, camino a Un'Goro hacia el nivel 51."
 	["Keep {quest:2864}'s {area:980}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["the {item:8526} grows in the {zone:1425}, around level 48"] = "{item:8526} crece en {zone:1425}, alrededor del nivel 48",
 
-	-- Step 37: Finish the Gahz'ridian Ornaments
-	-- plural, as words: Gahz'ridian Ornaments = {item:8443} Gahz'ridian Ornament
-	["Finish the Gahz'ridian Ornaments"] = "",
-	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar
-	["Still short of 30? More mounds lie near {npc:7771} at the {area:1938}. When one mound is dug, the next appears nearby."] = "",
-
-	-- Step 39: Scrimshank's gear
+	-- Step 37: Scrimshank's gear
 	["Scrimshank's gear"] = "Equipo de Patagolpe",
 	["Further south, Junior Surveyor Scrimshank's gear lies at the mouth of a Centipaar hive.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "Más al sur, el equipo del topógrafo novato Scrimshank está en la entrada de una colmena Centipaar.\nCuidado: Un bicho custodia el equipo. Muchos bichos patrullan los túneles, algunos de nivel 50, así que las peleas suelen atraer refuerzos.",
 	["Below ground"] = "Bajo tierra",
 
-	-- Step 40: OOX-17/TN
+	-- Step 38: OOX-17/TN
 	["OOX-17/TN"] = "OOX-17/TN",
 	-- {area:977} Steamwheedle Port · {area:35} Booty Bay
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "Solo con la baliza de socorro: OOX-17/TN está al sureste de la colmena de Scrimshank. Escóltalo al norte hasta {area:977}; su recompensa espera con Oglethorpe en {area:35}.\nCuidado: La escolta tiene dos emboscadas. Tres escórpidos de nivel 47 atacan cerca del inicio. Cerca del final, junto a la playa, atacan tres humanos Erramundos: un mago y dos asesinos, alrededor del nivel 44.",
 
-	-- Step 41: Tanaris Field Sampling
+	-- Step 39: Tanaris Field Sampling
 	["A sample can fail, so it can take several tries to get eight of each."] = "Una muestra puede fallar, así que puede llevar varios intentos conseguir ocho de cada una.",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
 	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "Solo sin fuente de energía ({quest:654} abandonada, o se acabaron sus dos horas): {npc:7407}",
@@ -200,11 +190,11 @@ return {
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
 	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "Usa el {item:8524}: inicia la misión y su temporizador de dos horas. ¿Sin fuente de energía, o se acabó el tiempo? {quest:841} de {npc:7407} cambia uno nuevo por diez faltriqueras de agua de Vagayermos, de los campamentos Vagayermos al este de {area:976}, una vez que {quest:654} ya no está en tu registro.",
 
-	-- Step 42: Chief Engineer Bilgewhizzle
+	-- Step 40: Chief Engineer Bilgewhizzle
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity
 	["for {npc:5204} in the {zone:1458}, around level 52"] = "para {npc:5204} en {zone:1458}, alrededor del nivel 52",
 
-	-- Step 43: Gadgetzan
+	-- Step 41: Gadgetzan
 	-- {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
 	["for {npc:7010} in {zone:1454}, around level 50"] = "para {npc:7010} en {zone:1454}, alrededor del nivel 50",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
@@ -293,7 +283,6 @@ return {
 	-- ["{npc:7876}, beside the wind rider master"] = "{npc:7876}, junto al maestro de jinetes del viento",
 	-- ["{npc:8479} stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "{npc:8479} está solo al sur de {area:1446}, al borde de La Caldera. Escucha su historia.",
 	-- ["{npc:8479}: {quest:3452}, for the next guide's crossing of the gorge at about 52 (its Twilight cultists, elites 47-50, are at your level now)"] = "{npc:8479}: {quest:3452}, para el cruce de la garganta de la siguiente guía hacia el nivel 52 (sus cultistas Crepusculares, élites de 47-50, son de tu nivel ahora)",
-	-- ["{quest:3161} ornaments"] = "Ornamentos de {quest:3161}",
 	-- ["{quest:3362}: kill these as you meet them"] = "{quest:3362}: mata a estos según te los encuentres",
 	-- ["{zone:1427}: kill these as you meet them"] = "{zone:1427}: mata a estos según te los encuentres",
 }
