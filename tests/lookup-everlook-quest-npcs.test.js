@@ -14,10 +14,33 @@ const questNpcs = {
 	11193: 'Seril Scourgebane',
 	11754: 'Meggi Peppinrocker',
 	11755: 'Harlo Wigglesworth',
+	16226: "Guard Didier",
+	16281: "Keeper of the Rolls",
+	10431: "Gregor Greystone",
+	11034: "Lord Maxwell Tyrosus",
+	11035: "Betina Bigglezink",
+	11036: "Leonid Barthalomew the Revered",
+	11039: "Duke Nicholas Zverenhoff",
+	11063: "Carlin Redpath",
+	11629: "Jessica Redpath",
+	11863: "Azore Aldamort",
+	16284: "Argent Medic",
+	11795: "Mylentha Riverbend",
+	11802: "Dendrite Starblaze",
+	11805: "Jarund Stoutstrider",
+	11939: "Umber",
+	13220: "Layo Starstrike",
+	15181: "Commander Mar'alith",
+	15182: "Vish Kozus",
+	15183: "Geologist Larksbane",
+	15191: "Windcaller Proudhorn",
+	15270: "Huum Wildmane",
+	15282: "Aurel Goldleaf",
+	15540: "Windcaller Kaldon",
 };
 
 for (const faction of ['Alliance', 'Horde']) {
-	test('Lookup finds the Everlook quest givers and Krazek for ' + faction, () => {
+	test('Lookup finds shared quest contacts for ' + faction, () => {
 		const codex = structuredClone(require('./fixtures/codex/lookup.json'));
 		for (const [id, name] of Object.entries(questNpcs)) {
 			codex.npcs[id] = {
@@ -26,7 +49,12 @@ for (const faction of ['Alliance', 'Horde']) {
 				...corrections[id]?.set,
 			};
 		}
-		codex.npcs[5099] = { id: 5099, name: 'Test enemy', roles: [], spawns: [{ map: 9001, x: 52, y: 50, f: 'e' }] };
+		for (const [id, name] of [[5676, 'Summoned Voidwalker'], [266849, 'Ridgeshade Lurker']]) {
+			codex.npcs[id] = {
+				id, name, roles: [], spawns: [{ map: 9001, x: 52, y: 50, f: 'e' }],
+				...corrections[id]?.set,
+			};
+		}
 		const pack = writeCodexPack(codex);
 		try {
 			const { emitted } = runAddon({
@@ -49,14 +77,17 @@ for (const faction of ['Alliance', 'Horde']) {
 					'assert(P.Lookup.Guide("npc", 773))',
 					'local goals = P.Engine.GetGuide().steps[1].goals',
 					'emit({ goals[1].t, goals[2] and goals[2].t or false })',
-					'local enemy = assert(P.Lookup.BuildGuide("npc", 5099)).steps[1].goals',
-					'emit(enemy[2].t)',
+					'for _, id in ipairs({ 5676, 266849 }) do',
+					'	local enemy = assert(P.Lookup.BuildGuide("npc", id)).steps[1].goals',
+					'	emit({ id, enemy[2] and enemy[2].t or false })',
+					'end',
 				].join('\n'),
 			});
 			assert.deepEqual(emitted, [
 				...Object.keys(questNpcs).map(id => [+id, 'goto', false]),
 				['goto', false],
-				'kill',
+				[5676, 'kill'],
+				[266849, 'kill'],
 			]);
 		} finally { pack.cleanup(); }
 	});
