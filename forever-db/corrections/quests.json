@@ -24628,26 +24628,296 @@
 	"99217": { "set": {"objectives": [{"type": "talk", "id": 276877, "count": 1, "text": "Great Gray Kodo"}, {"type": "talk", "id": 276876, "count": 1, "text": "Great Brown Kodo"}, {"type": "talk", "id": 276879, "count": 1, "text": "Great White Kodo"}]},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one person who ran it (Tauren, established) ticked each line as that mount's window opened, never on a kill; the same on the other two An Epic Ride quests recorded (99210, 99215, 99217: 3 people)"}],
 		"note": "Harb Clawhoof's An Epic Ride (the Tauren's free great kodo): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99211": { "set": {"objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99211": { "set": {"end": {"npc": [4731], "object": []}, "objectives": [{"type": "talk", "id": 276793, "count": 1, "text": "Ochre Skeletal Warhorse"}, {"type": "talk", "id": 276797, "count": 1, "text": "Purple Skeletal Warhorse"}, {"type": "talk", "id": 276796, "count": 1, "text": "Green Skeletal Warhorse"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99211 lists 4731 (npc). Same recipient in guides/forever/collectibles/mounts/horde/skeletal-warhorse.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99211: the same three mounts, by id, as its objectives"}],
 		"note": "Zachariah Post's An Epic Ride (Undead): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99213": { "set": {"objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99213": { "set": {"end": {"npc": [384], "object": []}, "objectives": [{"type": "talk", "id": 276785, "count": 1, "text": "Swift Brown Steed"}, {"type": "talk", "id": 276786, "count": 1, "text": "Swift Palomino"}, {"type": "talk", "id": 276787, "count": 1, "text": "Swift White Steed"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99213 lists 384 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-horse.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99213: the same three mounts, by id, as its objectives"}],
 		"note": "Katie Hunter's An Epic Ride (Humans): each armored mount is inspected through its window, a talk; the data counted them as kills." },
 	"99214": { "set": {"objectives": [{"type": "talk", "id": 276730, "count": 1, "text": "Swift Stormsaber"}, {"type": "talk", "id": 276731, "count": 1, "text": "Swift Mistsaber"}, {"type": "talk", "id": 276732, "count": 1, "text": "Swift Frostsaber"}]},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99214: the same three mounts, by id, as its objectives"}],
 		"note": "Lelanai's An Epic Ride (Night Elves): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99216": { "set": {"objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99216": { "set": {"end": {"npc": [265756], "object": []}, "objectives": [{"type": "talk", "id": 265762, "count": 1, "text": "Swift Empyrean Galestrider"}, {"type": "talk", "id": 265761, "count": 1, "text": "Swift Stormy Galestrider"}, {"type": "talk", "id": 265760, "count": 1, "text": "Swift Umber Galestrider"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99216 lists 265756 (npc). Same recipient in guides/forever/collectibles/mounts/neutral/swift-galestrider.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99216: the same three mounts, by id, as its objectives"}],
 		"note": "Genn Fairweather's An Epic Ride (Skyborne): each armored mount is inspected through its window, a talk; the data counted them as kills." },
-	"99218": { "set": {"objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
-		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
+	"99218": { "set": {"end": {"npc": [7952], "object": []}, "objectives": [{"type": "talk", "id": 276803, "count": 1, "text": "Swift Blue Raptor"}, {"type": "talk", "id": 276800, "count": 1, "text": "Swift Olive Raptor"}, {"type": "talk", "id": 276801, "count": 1, "text": "Swift Orange Raptor"}]},
+		"source": [{"kind": "questie", "ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99218 lists 7952 (npc). Same recipient in guides/forever/collectibles/mounts/horde/swift-raptor.guide."}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the three An Epic Ride quests recorded (99210, 99215, 99217: 3 people) tick each line as that mount's window opens, never on a kill, as all nine races' first-mount quests do (96982-97046: 129 people)"},
 			{"kind": "questie", "ref": "quest 99218: the same three mounts, by id, as its objectives"}],
 		"note": "Zjolnir's An Epic Ride (Trolls): each armored mount is inspected through its window, a talk; the data counted them as kills." },
+	"92094": {
+		"set": {
+			"end": {
+				"npc": [
+					249549
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 92094 lists 249549 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Rocket Gnomes. Restore the documented npc recipient."
+	},
+	"93162": {
+		"set": {
+			"end": {
+				"npc": [],
+				"object": [
+					441909
+				]
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93162 lists 441909 (object). The recipient and spawn are in forever-db/data/object.jsonl and spawn.jsonl. Players Ms Misery and Manko confirmed the turn-in at the Head of the Obliterator in Searing Gorge."
+		},
+		"note": "The Codex has no turn-in recipient for Head of the Obliterator. Restore the documented object recipient."
+	},
+	"93686": {
+		"set": {
+			"end": {
+				"npc": [
+					7363
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 93686 lists 7363 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Kum'isha's Endeavors. Restore the documented npc recipient."
+	},
+	"94778": {
+		"set": {
+			"end": {
+				"npc": [
+					376
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94778 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Divine Grace. Restore the documented npc recipient."
+	},
+	"94779": {
+		"set": {
+			"end": {
+				"npc": [
+					376
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94779 lists 376 (npc). Same recipient in guides/forever/class/priest/divine-grace-and-feedback.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Divine Grace. Restore the documented npc recipient."
+	},
+	"94823": {
+		"set": {
+			"end": {
+				"npc": [
+					258785
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 94823 lists 258785 (npc). Same recipient in guides/forever/class/priest/confounding-flash-and-contingency-plan.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Confounding Flash. Restore the documented npc recipient."
+	},
+	"95817": {
+		"set": {
+			"end": {
+				"npc": [
+					10276
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 95817 lists 10276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Rotgath Stonebeard. Restore the documented npc recipient."
+	},
+	"98166": {
+		"set": {
+			"end": {
+				"npc": [
+					4885
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98166 lists 4885 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Your First Horse. Restore the documented npc recipient."
+	},
+	"98529": {
+		"set": {
+			"end": {
+				"npc": [
+					6707
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98529 lists 6707 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Junkboxes Needed. Restore the documented npc recipient."
+	},
+	"98910": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98910 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Darkspear's Basic Care Package. Restore the documented npc recipient."
+	},
+	"98911": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98911 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Darkspear's Standard Care Package. Restore the documented npc recipient."
+	},
+	"98912": {
+		"set": {
+			"end": {
+				"npc": [
+					263570
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98912 lists 263570 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Darkspear's Advanced Care Package. Restore the documented npc recipient."
+	},
+	"98919": {
+		"set": {
+			"end": {
+				"npc": [
+					275276
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 98919 lists 275276 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Conquering the Island. Restore the documented npc recipient."
+	},
+	"99201": {
+		"set": {
+			"end": {
+				"npc": [
+					7952
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99201 lists 7952 (npc). Same recipient in guides/forever/collectibles/mounts/horde/swift-raptor.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+	},
+	"99206": {
+		"set": {
+			"end": {
+				"npc": [
+					384
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99206 lists 384 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-horse.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+	},
+	"99207": {
+		"set": {
+			"end": {
+				"npc": [
+					7955
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99207 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
+		},
+		"note": "The Codex has no turn-in recipient for Swift as the Wind. Restore the documented npc recipient."
+	},
+	"99212": {
+		"set": {
+			"end": {
+				"npc": [
+					7955
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99212 lists 7955 (npc). Same recipient in guides/forever/collectibles/mounts/alliance/swift-mechanostrider.guide."
+		},
+		"note": "The Codex has no turn-in recipient for An Epic Ride. Restore the documented npc recipient."
+	},
+	"99326": {
+		"set": {
+			"end": {
+				"npc": [
+					2357
+				],
+				"object": []
+			}
+		},
+		"source": {
+			"kind": "questie",
+			"ref": "QuestieDB Forever 1.1.15 finishedBy for quest 99326 lists 2357 (npc). The recipient and spawn are in forever-db/data/npc.jsonl and spawn.jsonl."
+		},
+		"note": "The Codex has no turn-in recipient for Your First Horse. Restore the documented npc recipient."
+	},
 	"99209": { "set": {"start": {"npc": [4772], "object": [], "item": []}, "end": {"npc": [1261], "object": []}},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): the one Dwarf (established) who ran Swift as the Wind took it from Ultham Ironhorn and handed it in at Veron Amberstill, then took An Epic Ride (99210) there"},
 			{"kind": "recording", "ref": "the quest text the same player saw at Ultham Ironhorn: \"Learn the Journeyman Riding skill from Ultham Ironhorn.\""}],
