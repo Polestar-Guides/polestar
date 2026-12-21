@@ -258,7 +258,7 @@ pub type ZoneAt<'a> = &'a dyn Fn(f64, f64, f64) -> Option<i64>;
 /// One copy per spawn on a continent's map: a spawn listed on a continent's map and on a zone's or a
 /// city's stays off the continent's. With `zone_at`, one spot listed on two zones' maps keeps only the
 /// copy on the map of the zone the point stands in (#2875: the Ancient Egg lies in The Hinterlands, and
-/// Arathi Highlands' rectangle reaches over the border); where the ground names neither map, or without
+/// Arathi Highlands' rectangle reaches over the border); where the two points disagree on the zone, or without
 /// `zone_at`, both stay. A city's map and its zone's keep theirs (the ground's chunk is the terrain's, the
 /// Ruins of Lordaeron over the Undercity: which holds the point is the sources' to say, and merge.rs keeps
 /// QuestieDB's beside a city's). A map left without `pts` takes its `more`, or goes.
@@ -316,7 +316,7 @@ pub fn drop_map_copies(spawns: &V, frame_of: &dyn Fn(i64, &str) -> Option<Frame>
 				grid.get(&(c, x, y)).is_some_and(|l| {
 					l.iter().map(|&o| &placed[o]).any(|b| {
 						(a.wx - b.wx).hypot(a.wy - b.wy) <= SAME_SPAWN_YARDS
-							&& (outer[a.map][b.map] || (side[a.map][b.map] && *here.get_or_insert_with(|| ground(a)) == Some(ids[b.map]) && ids[a.map] != ids[b.map]))
+							&& (outer[a.map][b.map] || (side[a.map][b.map] && ids[a.map] != ids[b.map] && *here.get_or_insert_with(|| ground(a)) == Some(ids[b.map]) && ground(b) == Some(ids[b.map])))
 					})
 				})
 			})

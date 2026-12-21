@@ -262,6 +262,10 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	assert_eq!(ground(&two, &|_, _, _| Some(1443)), Some((json!({ "1443": { "f": "e", "pts": [[95, 25]] } }), 1)), "the ground is map 1443's zone");
 	assert_eq!(ground(&two, &|_, _, _| Some(1417)), None, "the ground names neither map");
 	assert_eq!(ground(&two, &|_, _, _| None), None, "no ground there");
+	// Two points four yards apart straddle a chunk boundary. Each falls on the other's map,
+	// so deciding from just one end of the pair would remove both.
+	let across = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95.1, 25]] } });
+	assert_eq!(ground(&across, &|_, _, y| Some(if y > 1198.0 { 1443 } else { 1412 })), None, "keep both when the ground disagrees");
 	// All visible pins on the neighbour are copies. Check the reserves too, then promote
 	// only as many distinct survivors as the map originally displayed.
 	let reserves = json!({

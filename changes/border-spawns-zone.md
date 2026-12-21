@@ -1,5 +1,5 @@
 ---
 section: players
 ---
-- Quest givers, targets and objects near a zone border show only on the map of
-  the zone they stand in, not also on the neighbouring zone's map (#2875).
+- Quest givers, targets and objects near a border now show on one zone map
+  when the walking grid places both pins in that zone (#2875, thanks athompson-hoho) (#5028).
