@@ -1681,3 +1681,8 @@ test('Great Goretusk (547) is level 16-17 so Skinning 1-75 does not send players
 	assert.equal(corrections.npcs[547]?.set?.level, 16);
 	assert.equal(corrections.npcs[547]?.set?.levelMax, 17);
 });
+
+test("#5233: Evie's old Alchemy recipe is removed without dropping Pexmit's First Aid manual", () => {
+	assert.deepEqual(corrections.items[13480]?.removeVendors, [11188]);
+	assert.ok(!corrections.items[255729]?.removeVendors?.includes(266901));
+});
