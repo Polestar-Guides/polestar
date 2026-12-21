@@ -159,7 +159,7 @@ fn percent(c: f64) -> f64 {
 	crate::jsv::math_round(c * 10000.0) / 100.0
 }
 
-/// The cached EG Link output (None when a file is not cached, or when no product has data).
+/// The cached EG Link output (None when no product has a complete cached dataset).
 pub fn load_eg(sources: &Path, quest_xp: Option<&QuestXp>, log: &dyn Fn(&str)) -> Result<Option<Eg>, String> {
 	let dir = sources.join("eg-link").join(&EG_COMMIT[..12]);
 	let Some(index) = read(&dir.join("index.json"))? else {
@@ -172,6 +172,15 @@ pub fn load_eg(sources: &Path, quest_xp: Option<&QuestXp>, log: &dyn Fn(&str)) -
 	let mut builds: Vec<(usize, &str, &str, &J)> = Vec::new();
 	for (order, &product) in EG_PRODUCTS.iter().enumerate() {
 		let Some(prod) = index.get("products").and_then(|p| p.get(product)).and_then(J::as_object) else { continue };
+		// Older caches have only objective positions for the live game. Keep complete products
+		// usable offline, without combining them with a partially fetched product.
+		let missing = prod
+			.iter()
+			.find_map(|(build, sets)| DATASETS.into_iter().filter(|d| sets.get(*d).is_some_and(truthy)).map(|d| dir.join(product).join(build).join(format!("{d}.json"))).find(|file| !file.is_file()));
+		if let Some(file) = missing {
+			log(&format!("eg-link: --offline, skipping {product} because {} is not cached", file.display()));
+			continue;
+		}
 		for (b, sets) in prod {
 			if DATASETS.iter().any(|d| sets.get(*d).is_some_and(truthy)) {
 				builds.push((order, product, b.as_str(), sets));
@@ -604,6 +613,13 @@ mod tests {
 		assert!(q(3).instance && !q(2).instance, "a dungeon quest (QuestInfo 81) is marked");
 		assert_eq!(q(2).start, vec![("npc".to_string(), 100.0), ("npc".to_string(), 200.0)]);
 		assert_eq!(q(2).end, vec![("npc".to_string(), 200.0)]);
+		// An older cache holds the full beta and live objectives, but no complete live quest data.
+		std::fs::remove_file(root.join("eg-link").join(&EG_COMMIT[..12]).join("wowf/1.60.1.70300/turn_ins.json")).unwrap();
+		let beta = load_eg(&root, None, &|_| {}).unwrap().expect("retain the complete beta");
+		assert_eq!(beta.quests.get(&2).and_then(|q| q.level), Some(10.0));
+		assert!(!beta.quests.contains_key(&3), "do not mix partial live records into the beta");
+		std::fs::remove_file(root.join("eg-link").join(&EG_COMMIT[..12]).join("wow_classic_beta/1.60.1.70200/npcs.json")).unwrap();
+		assert!(load_eg(&root, None, &|_| {}).unwrap().is_none(), "neither product complete");
 		let _ = std::fs::remove_dir_all(&root);
 
 		let root =
