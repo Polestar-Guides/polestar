@@ -9,7 +9,9 @@ const { runAddon } = require('./helpers/lua');
 
 // Map 1429 is 3000 yd wide: 1 of x is 30 yd. The other tab's step is at
 // 50, 50; the active one's far off.
-const SCRIPT = `
+const MAIN = '{ t = "goto", map = 1429, x = 10, y = 90, r = 5 }';
+const SIDE = '{ t = "goto", map = 1429, x = 50, y = 50, r = 5 }';
+const script = (main = MAIN, side = SIDE) => `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 local function at(yd) w.moveTo(1429, 50 + yd / 30, 50) end
@@ -17,9 +19,9 @@ at(400)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.Set("behavior.suggestFrom", "test")
 Polestar.RegisterGuide({ id = "test/main", pack = "test", title = "Main", minLevel = 1, maxLevel = 20,
-	steps = { { goals = { { t = "goto", map = 1429, x = 10, y = 90, r = 5 } } } } })
+	steps = { { goals = { ${main} } } } })
 Polestar.RegisterGuide({ id = "test/side", pack = "test", title = "Side Trip", minLevel = 1, maxLevel = 20,
-	steps = { { goals = { { t = "goto", map = 1429, x = 50, y = 50, r = 5 } } } } })
+	steps = { { goals = { ${side} } } } })
 stub.login()
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
 Polestar.Set("ui.shown", true)
@@ -35,7 +37,8 @@ end
 draw()
 `;
 
-const run = (script, addons = ['Polestar']) => runAddon({ stubs: ['stub_world.lua'], addons, script: `${SCRIPT}\n${script}` }).emitted[0];
+const SCRIPT = script();
+const run = (script, addons = ['Polestar'], setup = SCRIPT) => runAddon({ stubs: ['stub_world.lua'], addons, script: `${setup}\n${script}` }).emitted[0];
 
 test('shown within 30 yd, kept to 300 yd, hidden past it', () => {
 	const out = run(`
@@ -202,4 +205,21 @@ emit(r)`, ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua'
 	assert.ok(out.h > 30, 'heading and a wrapped row: ' + out.h);
 	assert.deepEqual(out.back, { shown: true, inCard: true, wash: true, stripe: true }, 'Polestar\'s own layout: in the window, its own look');
 	assert.equal(out.closed, false, 'its × puts it away');
+});
+
+// The quest the guide on screen is already on is not another tab's news: with
+// Free mode (or a second guide) open beside a leveling guide, both live steps
+// are that quest at that spot, and the card offered a switch to the step the
+// player was already doing. Other work of that tab's step there still shows.
+test('not for a quest the active tab\'s step is already on; shown for that step\'s other quest', () => {
+	const wolves = '{ t = "complete", quest = 501, title = "Wolves", map = 1429, x = 50, y = 50 }';
+	const boars = '{ t = "complete", quest = 502, title = "Boars", map = 1429, x = 50, y = 50 }';
+	const near = `
+w.accept(501, { { text = "Wolves slain: 0/5", required = 5 } }, "Wolves")
+w.accept(502, { { text = "Boars slain: 0/5", required = 5 } }, "Boars")
+stub.fire("QUEST_LOG_UPDATE") stub.advance(0.6)
+at(25) draw() emit({ active = active(), shown = shown() })`;
+	assert.deepEqual(run(near, ['Polestar'], script(wolves, wolves)), { active: 'test/main', shown: false });
+	assert.deepEqual(run(near, ['Polestar'], script(wolves, `${wolves}, ${boars}`)), { active: 'test/main', shown: true });
+	assert.deepEqual(run(near, ['Polestar'], script(boars, wolves)), { active: 'test/main', shown: true });
 });
