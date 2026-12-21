@@ -383,6 +383,21 @@ test('forever/class/rogue/the-horn-of-xelthos.guide: Veenix only while the horn 
 });
 
 
+// #7054 (BytesByBytes, 0.5.0.3): The Horn of Xelthos (78261) is available from level 20 (and the guide's own
+// Shadowfang Keep tip mentions level 20 Rogues), so step 1 and the guide range start at 20 instead of gating on 23.
+test('forever/class/rogue/the-horn-of-xelthos.guide: starts at level 20 instead of gating on 23 (#7054)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/class/rogue/the-horn-of-xelthos.guide');
+	const src = fs.readFileSync(file, 'utf8');
+	const diag = new Diagnostics();
+	const parsed = parseGuide(src, file, diag);
+	assert.deepEqual(diag.errors, [], 'guide parses cleanly');
+	assert.equal(parsed.header.levels.min, 20, 'guide minLevel is 20');
+	const levelGoal = parsed.steps[0].goals.find((g) => g.verb === 'level');
+	assert.ok(levelGoal, 'step 1 has a level goal');
+	assert.equal(levelGoal.level, 20, 'step 1 level gate is 20');
+});
+
+
 // #978: Alfina Nightgaze (270459), beside the Skyborne Portal west of Dalaran, does not give Lessons
 // Anew (6121): players' recordings show her window at level 14 listing Child of Nature and never
 // Lessons Anew for Alliance Skyborne Druids, and the game's quest starter data lists only Mathrengyl
