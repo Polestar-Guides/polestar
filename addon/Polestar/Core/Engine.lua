@@ -12465,12 +12465,22 @@ end
 -- Where each other open tab's live step goes next: its first open goal with
 -- a place, { index, guideId, title, category, dungeon, step, stepNumber, map,
 -- x, y, f }, in tab order; a complete tab or a step with no place is left
--- out (the other-tab card, UI/OtherTab.lua).
+-- out (the other-tab card, UI/OtherTab.lua). So is a goal for a quest the
+-- active tab's live step is on: the player is already doing it.
 function Engine.OtherTabPlaces()
 	local was = loaded
 	sync()
 	local out = {}
 	local ok, err = pcall(function()
+		local mine = {}
+		local active = tabs[activeIndex]
+		if active and active.computed then
+			use(active)
+			local step = guide.steps[computed]
+			for g, goal in ipairs(step and step.goals or {}) do
+				if goal.quest and goalStatus(computed, g, goal, true) == "active" then mine[goal.quest] = true end
+			end
+		end
 		for i = 1, #tabs do
 			local t = tabs[i]
 			if i ~= activeIndex and t.computed then
@@ -12479,7 +12489,7 @@ function Engine.OtherTabPlaces()
 				local step = guide.steps[s]
 				for g, goal in ipairs(step and step.goals or {}) do
 					local map, x, y, f = posOf(goal)
-					if map and x and y and goalStatus(s, g, goal, true) == "active" then
+					if map and x and y and not (goal.quest and mine[goal.quest]) and goalStatus(s, g, goal, true) == "active" then
 						out[#out + 1] = { index = i, guideId = guide.id, title = guide.title, category = guide.category or "Leveling",
 							dungeon = guide.dungeon, step = s, stepNumber = (Engine.StepNumberOf(guide, s)), map = map, x = x, y = y, f = f }
 						break
