@@ -117,8 +117,8 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.ApplyLock()
 		if not F then return end
-		-- Super compact has no corner to spare for it.
-		grip:SetShown(not ns.Get("ui.locked") and not GF.Minimal())
+		-- Super compact and minimized have no corner to spare for it.
+		grip:SetShown(not ns.Get("ui.locked") and not GF.Minimal() and not (GF.Minimized and GF.Minimized()))
 	end
 
 	function GF.ApplyWidth()

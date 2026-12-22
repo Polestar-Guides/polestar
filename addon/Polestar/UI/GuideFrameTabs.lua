@@ -46,6 +46,9 @@ ns.UI.GuideFrame.Part(function(GF)
 				if E.SelectTab and not self.psActive then E.SelectTab(i) end
 				UI.ShowPicker()
 			end },
+			{ text = (GF.Minimized and GF.Minimized()) and L["Restore window"] or L["Minimize window"],
+				icon = (GF.Minimized and GF.Minimized()) and "chevron-down" or "chevron-up",
+				onClick = function() if GF.SetMinimized then GF.SetMinimized(not GF.Minimized()) end end },
 			{ text = L["Close tab"], icon = "close", onClick = function() E.CloseTab(i) end },
 			{ text = vertical and L["Move up"] or L["Move left"], icon = vertical and "chevron-up" or "chevron-left", disabled = i <= 1, onClick = function() E.MoveTab(i, i - 1) end },
 			{ text = vertical and L["Move down"] or L["Move right"], icon = vertical and "chevron-down" or "chevron-right", disabled = i >= #tabs, onClick = function() E.MoveTab(i, i + 1) end },
@@ -62,7 +65,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not E then return end
 		if button == "RightButton" then return tabMenu(self) end
 		if button == "MiddleButton" and E.CloseTab then return E.CloseTab(self.psIndex) end
-		if E.SelectTab and not self.psActive then E.SelectTab(self.psIndex) end
+		if E.SelectTab and not self.psActive then
+			if GF.Minimized and GF.Minimized() then GF.SetMinimized(false) end
+			E.SelectTab(self.psIndex)
+		elseif self.psActive and GF.SetMinimized then
+			GF.SetMinimized(not GF.Minimized())
+		end
 	end
 
 	-- The tab strip's tooltips (a tab's, its close, New tab) open above their

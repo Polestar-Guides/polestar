@@ -810,6 +810,19 @@ ns.UI.GuideFrame.Part(function(GF)
 		limitLine.Text:SetText(string.format(ns.L["%d px"], floor(cap * Theme.PixelsPerUnit(F) + 0.5)))
 	end
 
+	GF.minimized = false
+	function GF.Minimized()
+		return GF.live and GF.minimized == true
+	end
+	function GF.SetMinimized(on)
+		if not GF.live then return end
+		local want = on and true or false
+		if GF.minimized == want then return end
+		GF.minimized = want
+		if GF.ApplyLock then GF.ApplyLock() end
+		if F then GF.Layout() end
+	end
+
 	-- How far a layout's frames reach below the window's bottom edge (Atlas's
 	-- folded Journey): the layout sets F.psBelow in its guideLayout hook. A
 	-- host showing a copy (the settings preview) leaves that room too. -> height
@@ -955,6 +968,27 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		end
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
+		-- Minimized (clicked the active tab, #6942): keep the tab strip and
+		-- step bar on screen and collapse the body and progress foot away.
+		if GF.Minimized and GF.Minimized() and not mini then
+			local stripH = showStrip and SH or 0
+			GF.bodyView:Hide()
+			foot:Hide()
+			F:SetHeight(floor(stripH + navH + 0.5))
+			placeBars(false, 0)
+			GF.PlaceGrip()
+			band:SetHeight(stripH + NAV_H)
+			local x0, x1, y0, y1 = Theme.BandCoords(width - 2, stripH + NAV_H, 30)
+			if barsBottom() then y0, y1 = y1, y0 end
+			band:SetTexCoord(x0, x1, y0, y1)
+			GF.RenderTabStyle()
+			GF.PaintProgress(false)
+			GF.PaintShades()
+			if GF.live and UI.ClassToast and UI.ClassToast.Refit then UI.ClassToast.Refit() end
+			GF.DockFollow()
+			return
+		end
+		if GF.bodyView and not GF.bodyView:IsShown() then GF.bodyView:Show() end
 		-- The body is its area's scroll child: it takes the window's width itself.
 		body:SetWidth(width)
 		card:SetWidth(width - room)
