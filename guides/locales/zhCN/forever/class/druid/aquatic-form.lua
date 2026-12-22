@@ -60,7 +60,7 @@ return {
 
 	-- Step 11: Half Pendant of Aquatic Agility
 	-- {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar · {zone:1413} Barrens · {area:382} Sludge Fen · {object:177794} Strange Lockbox
-	["From {zone:1450}, you can take {npc:11798}'s flight to {zone:1456} and fly on to {zone:1454}. If you are already in the {zone:1413}, go straight to the {area:382}. The {object:177794} lies underwater in the pond in front of a wooden wall. Approach from the west to avoid most of the Venture Co."] = "",
+	["From {zone:1450}, you can take {npc:11798}'s flight to {zone:1456} and fly on to {zone:1454}. If you are already in the {zone:1413}, go straight to the {area:382}. The {object:177794} lies underwater in the pond in front of a wooden wall. Approach from the west to avoid most of the Venture Co."] = "在{zone:1450}可以找{npc:11798}飞往{zone:1456}，再转飞{zone:1454}。如果已经在{zone:1413}，就直接去{area:382}。{object:177794}在木墙前的池塘水下。从西边靠近，可以避开大部分风险投资公司的人员。",
 	-- {item:15883} Half Pendant of Aquatic Agility · {object:177794} Strange Lockbox
 	["{item:15883}, from the {object:177794}"] = "{item:15883}，来自{object:177794}",
 
@@ -69,7 +69,7 @@ return {
 	["Zeppelin to {zone:1458}"] = "乘飞艇前往{zone:1458}",
 	-- {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
 	-- was: ["Back through {area:1637} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "穿过{area:1637}返回主城门外的飞艇塔：前往{zone:1458}的飞艇会降落在{zone:1420}，{zone:1421}位于{zone:1458}南面。"
-	["Back through {zone:1454} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "",
+	["Back through {zone:1454} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "穿过{zone:1454}，回到正门外的飞艇塔。开往{zone:1458}的飞艇会在{zone:1420}降落，{zone:1421}就在{zone:1458}南边。",
 
 	-- Step 13: Half Pendant of Aquatic Endurance
 	-- {object:177844} Strange Lockbox · {area:228} Sepulcher · {spell:18960} Teleport: Moonglade

@@ -425,7 +425,7 @@ return {
 	-- Step 91: Hyjal Silphium
 	-- {npc:244512} Ortak Lomgok · {area:16868} Mourning's Rest · {npc:264089} Eluneth
 	-- plural, as words: Death Wailers = {npc:249226} Death Wailer
-	["Gather {npc:244512}'s silphium in the meadows up the slope north-east of {area:16868}, then ride south-west to {npc:264089}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "",
+	["Gather {npc:244512}'s silphium in the meadows up the slope north-east of {area:16868}, then ride south-west to {npc:264089}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "到{area:16868}东北面的山坡草地上，为{npc:244512}采集海加尔罗盘草，然后骑上坐骑往西南去找{npc:264089}。\n小心，死亡哀嚎者（61级稀有精英）会在这片山坡上游荡，注意避开。",
 
 	-- Step 92: Eluneth and the veteran
 	-- {npc:264089} Eluneth
@@ -590,8 +590,8 @@ return {
 	-- Step 130: Deadwood Den
 	["Deadwood Den"] = "死木兽穴",
 	-- {npc:244425} Barkskin Matriarch · {area:17145} Cradle of Tranquility · {area:17144} Malorne's Retreat · {quest:91698} Barkskin Breakout · {npc:259874} Deadwood Warden · {npc:265026} Murkborn Elemental
-	["The caged {npc:244425} is inside Deadwood Den, deep under the {area:17145}: go in at its mouth at the north end of {area:17144} and follow the tunnel north-east to her. Take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "",
-	["the mouth of Deadwood Den"] = "",
+	["The caged {npc:244425} is inside Deadwood Den, deep under the {area:17145}: go in at its mouth at the north end of {area:17144} and follow the tunnel north-east to her. Take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "{npc:244425}被关在死木兽穴的笼子里，位置在{area:17145}地底深处。从{area:17144}北端的洞口进去，沿隧道往东北走就能找到她。接取“{quest:91698}”，击杀附近一名58级的{npc:259874}拿到钥匙，救出她并护送她离开兽穴。\n小心，沿洞底水潭北侧的上层通道走，避开在水潭一带巡逻的59级精英{npc:265026}。",
+	["the mouth of Deadwood Den"] = "死木兽穴入口",
 	-- {item:272936} Deadwood Key · {npc:259874} Deadwood Warden
 	["{item:272936}, from {npc:259874}"] = "击杀{npc:259874}，拾取{item:272936}",
 	-- {npc:244425} Barkskin Matriarch
