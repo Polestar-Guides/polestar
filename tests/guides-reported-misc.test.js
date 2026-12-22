@@ -731,6 +731,17 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: #1994: Horde bind at Tarren
 	assert.deepEqual(when, ['!bound Tarren Mill', '!zone Loch Modan', '!zone Wetlands']);
 });
 
+test('forever/miscellaneous/cozy-sleeping-bag.guide: Tarren Mill river step applies only to Horde (#6734)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/miscellaneous/cozy-sleeping-bag.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const tarrenStep = ast.steps.find((step) => step.title === 'Out of the river'
+		&& (step.when || []).some((w) => w.k === 'bound' && !w.neg && w.name === 'Tarren Mill'));
+	assert.ok(tarrenStep, 'Tarren Mill bound Out of the river step is present');
+	assert.deepEqual(tarrenStep.only.factions, ['Horde']);
+});
+
 
 // Centaur reputation, Magram (Discord, 2026-11-10: "Magram rep missing from the guide"): the guide went to the Magram
 // half only with Brutal Politics or Magram Alliance in the log, so a player who took only Buying Friendship: Magram,
@@ -774,6 +785,15 @@ test('Centaur reputation: a Gelkis player at the end of the Gelkis half goes to 
 	const to = (q) => router.skipto.some((k) => k.to === 'recipes' && [].concat(k.when.q).includes(q));
 	for (const q of [1382, 93227, 1368, 94873]) assert.ok(to(q), `${q} handed in or carried: the recipes`);
 	assert.ok(list.findIndex(({ step }) => step === router) < list.findIndex(({ step }) => step.label === 'magram'), 'before the Magram half');
+});
+
+test('Centaur reputation: opens with an explicit Gelkis/Magram choice and notes grey-kill rep values (#6921)', () => {
+	const src = fs.readFileSync(path.join(__dirname, '..', 'guides', CENTAURS), 'utf8');
+	assert.match(src, /^  way gelkis /m, 'offers Gelkis way choice');
+	assert.match(src, /^  way magram /m, 'offers Magram way choice');
+	assert.match(src, /^step Magram: opening quests$/m, 'has Magram opening quests step');
+	assert.match(src, /^step Buying Friendship: Magram$/m, 'has Buying Friendship: Magram step');
+	assert.match(src, /4 once (?:the mob is )?grey/i, 'notes reduced grey-mob kill rep');
 });
 
 
@@ -986,6 +1006,28 @@ test('Ursolan and Ekkal Neutral-gated Timbermaw accepts show only from Neutral (
 	assert.deepEqual(bare, []);
 });
 
+test('Dor\'Danil Barrow Den step in Desolace leads to the barrow mouth first (#6557)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const guide = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/30-40/02-desolace.guide'), 'utf8');
+	const step = guide.split(/\n(?=step )/).find((s) => /^\s+kill 3940\b/m.test(s));
+	assert.ok(step, '02-desolace has kill 3940 (Insane Druids)');
+	const lines = step.split('\n');
+	const killIdx = lines.findIndex((l) => /^\s+kill 3940\b/.test(l));
+	const inGuide = lines.slice(0, killIdx).some((l) => /^\s+goto\s+75\.\d+,75\.\d+\s+(?:map 1440\s+)?live\b/.test(l));
+	const inFixes = fixes.some(
+		(r) =>
+			r.at &&
+			r.at.quest === 1012 &&
+			r.at.goal === 'objective' &&
+			r.at.objective === 1 &&
+			r.at.guide === 'forever/alliance/30-40/02-desolace' &&
+			r.rows &&
+			Array.isArray(r.rows.before) &&
+			r.rows.before.some((l) => /^goto\s+75\.\d+,75\.\d+\s+map 1440\s+live\b/.test(l)),
+	);
+	assert.ok(inGuide || inFixes, '02-desolace routes via the barrow mouth before kill 3940');
+});
+
 
 test('#5434: Timbermaw Hold reputation: the grind to Neutral comes before the level-58 Winterfall Village', { skip }, () => {
 	const list = goals('forever/reputation/timbermaw-hold.guide');
@@ -1101,4 +1143,16 @@ test('no guide sends anyone to Mortis or Maclear for a one-mark quest; Arathi Ba
 	for (const guide of allGuides()) {
 		assert.doesNotMatch(fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8'), never, guide);
 	}
+});
+
+test('Undercity Reputation collects Samuel\'s Remains before sending the player to Marla\'s Grave (#6757)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/reputation/undercity.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const gather = ast.steps.findIndex((step) => step.goals.some((goal) => goal.verb === 'collect' && goal.item === 16333));
+	const grave = ast.steps.findIndex((step) => step.goals.some((goal) => goal.verb === 'interact' && goal.object === 178090 && goal.quest === 6395));
+	assert.ok(gather >= 0, 'collect 16333 (Samuel\'s Remains) is present');
+	assert.ok(grave > gather, 'Marla\'s Grave comes in a later step after collecting Samuel\'s Remains');
+	assert.ok(ast.steps[grave].goals.some((goal) => goal.verb === 'use' && goal.item === 16333 && goal.quest === 6395));
 });

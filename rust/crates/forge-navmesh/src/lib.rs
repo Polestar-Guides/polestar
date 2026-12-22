@@ -12,8 +12,10 @@
 //! 8. `codec` + `emit` + `check`: `VXL2+` `5x5` zlib-9 chunks, deterministic `BTreeMap` Lua addon + `.pmsh` + verifier
 
 pub mod check;
+pub mod clearance;
 pub mod codec;
 pub mod cost;
+pub mod cuts;
 pub mod emit;
 pub mod macro_graph;
 pub mod merge;
@@ -58,6 +60,7 @@ pub struct PackMeshOpts<'a> {
 	pub tier: PruneTier,
 	pub merge: bool,
 	pub synthesize_drops: bool,
+	pub clearance: Option<&'a offmesh::LinkFilter<'a>>,
 	pub date: &'a str,
 	pub log: &'a (dyn Fn(&str) + Sync),
 }
@@ -86,6 +89,7 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 	));
 
 	// Stage 2: Prune area==11 and unreachable components (bridged by lifts & curated overrides).
+	offmesh::preserve_steps(&mut mesh, opts.root, opts.overrides_path, opts.grid_dir)?;
 	let bridges = collect_prune_bridges(opts.root, opts.grid_dir, area_table_path, opts.overrides_path, map_id);
 	let seeds = collect_seeds(opts.root, map_id, &bridges, tel)?;
 	let prune_stats = prune_continent(&mut mesh, &seeds, &bridges, opts.tier);
@@ -151,7 +155,7 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 	let chokes = build_continent_chokepoints(opts.root, opts.grid_dir, area_table_path, map_id);
 
 	// Stage 5: Synthesize 100% Polestar-owned 42-byte off-mesh links.
-	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel, opts.synthesize_drops)?;
+	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel, opts.synthesize_drops, opts.clearance)?;
 	log(&format!(
 		"map {map_id}: off-mesh {} total (lifts={}, overrides={}, dryDrops={}, waterDrops={}, telStitches={}, telDrops={}) [{:.1}s]",
 		offmesh_stats.total,
@@ -307,7 +311,7 @@ pub fn pack_mesh(opts: &PackMeshOpts) -> Result<EmitSummary, String> {
 		PruneTier::V4 => "v4",
 		PruneTier::V5 => "v5",
 	};
-	let summary = emit_addon_pack(&compiled, opts.out_dir, opts.date, "forge nav pack-mesh", tier_label, opts.merge)?;
+	let summary = emit_addon_pack(&compiled, opts, tier_label)?;
 
 	// Stage 8: Immediate self-verification via format-6 check_pack.
 	let problems = check::check_pack(opts.out_dir);
@@ -581,6 +585,7 @@ mod tests {
 			tier: PruneTier::V5,
 			merge: false,
 			synthesize_drops: true,
+			clearance: None,
 			date: "2026-12-17",
 			log: &log,
 		};

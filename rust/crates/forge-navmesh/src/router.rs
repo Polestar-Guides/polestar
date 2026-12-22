@@ -288,6 +288,7 @@ impl RuntimeTile {
 
 /// Loaded continent inside `MeshRouter`.
 pub struct LoadedContinent {
+	cuts: Vec<forge_nav::pack::cuts::Cut>,
 	pub map_id: u32,
 	pub orig_wx: f64,
 	pub orig_wy: f64,
@@ -455,6 +456,7 @@ impl MeshRouter {
 		let macro_hazards = decode_macro_hazards(&pmsh.macro_hazards_raw);
 		let floor_priors = decode_floor_priors(&pmsh.floor_priors_raw);
 		Ok(LoadedContinent {
+			cuts: crate::cuts::for_map(pmsh.map_id),
 			map_id: pmsh.map_id,
 			orig_wx: pmsh.orig_wx,
 			orig_wy: pmsh.orig_wy,
@@ -1136,6 +1138,17 @@ impl LoadedContinent {
 				out.push((PolyRef { tile_key: ntk, poly1: ex.dst_poly }, wa, wb, false, false, None));
 			}
 		}
+
+		// All three sources of surface edges obey the same reviewed boundaries.
+		let a = rt.poly_centroids[pi];
+		out.retain(|(v, ..)| {
+			let b = self.tiles[&v.tile_key].poly_centroids[v.poly1 as usize - 1];
+			if reverse {
+				!crate::cuts::blocked(&self.cuts, b, a)
+			} else {
+				!crate::cuts::blocked(&self.cuts, a, b)
+			}
+		});
 
 		// 4. Off-mesh links (forward from `u`, or reverse arriving at `u`, matching `LocalAStar.lua`).
 		let om_map = if reverse { &self.offmesh_to } else { &self.offmesh_from };
@@ -2385,6 +2398,19 @@ impl LoadedContinent {
 
 	/// Full 3D route search combining Tier-1 LocalAStar, Tier-2 MacroGraph portal attachment + anchor refinement, and SSFA Funnel.
 	pub fn find_path(&self, from: [f64; 3], to: [f64; 3], opts: &SearchOpts) -> Option<RouteResult> {
+		let route = self.search_path(from, to, opts)?;
+		// A straightened chord can cross a boundary even when every portal
+		// in the corridor is legal. Check the final walk as the addon does.
+		for pair in route.points.windows(2) {
+			let (a, b) = (&pair[0], &pair[1]);
+			if crate::cuts::blocked(&self.cuts, [a.x, a.y, a.z], [b.x, b.y, b.z]) {
+				return None;
+			}
+		}
+		Some(route)
+	}
+
+	fn search_path(&self, from: [f64; 3], to: [f64; 3], opts: &SearchOpts) -> Option<RouteResult> {
 		let (start_pr, start_pt) = self.snap_poly(from[0], from[1], Some(from[2]))?;
 		let (goal_pr, goal_pt) = self.snap_poly(to[0], to[1], Some(to[2]))?;
 		if start_pr == goal_pr {
@@ -2506,6 +2532,7 @@ mod tests {
 		let mut tiles = FxHashMap::default();
 		tiles.insert(tk, rt);
 		let cont = LoadedContinent {
+			cuts: Vec::new(),
 			map_id: 1,
 			orig_wx: 0.0,
 			orig_wy: 0.0,
@@ -2540,6 +2567,35 @@ mod tests {
 		let mut r = MeshRouter::new();
 		r.continents.insert(1, cont);
 		r
+	}
+
+	#[test]
+	fn a_wall_inside_one_polygon_still_blocks_the_final_segment() {
+		let tile = RawTile {
+			tx: 0,
+			ty: 0,
+			detour_tile_idx: 0,
+			z_base: 0.0,
+			walkable_climb: 1.0,
+			has_offmesh: false,
+			verts: [(20, 20), (20, 100), (100, 100), (100, 20)].into_iter().map(|(gx, gz)| VoxelVert { gx, gz, gy: 0 }).collect(),
+			polys: vec![RawPoly { raw_idx: 0, verts: vec![0, 1, 2, 3], area: 63, attr: attr::NORMAL, wmo_area: 0, ext_links: Vec::new() }],
+		};
+		let mut router = router_from_tile(tile);
+		let a = [40.0 * VOXEL, 60.0 * VOXEL, 0.0];
+		let b = [80.0 * VOXEL, 60.0 * VOXEL, 0.0];
+		let opts = SearchOpts::default();
+		assert!(router.find_path(1, a, b, &opts).is_some());
+		router.continents.get_mut(&1).unwrap().cuts.push(forge_nav::pack::cuts::Cut {
+			id: "wall".into(),
+			map: 1,
+			a: (60.0 * VOXEL, 0.0),
+			b: (60.0 * VOXEL, 100.0 * VOXEL),
+			z: (-1.0, 1.0),
+			wall: true,
+		});
+		assert!(router.find_path(1, a, b, &opts).is_none());
+		assert!(router.find_path(1, b, a, &opts).is_none());
 	}
 
 	#[test]

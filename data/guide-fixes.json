@@ -2,6 +2,24 @@
 	"about": "Step content that is neither data nor route, anchored on a quest's goal: a step's tip (tip), a goal's inline note (goalNote), a goal that never holds the route (optional: true), a level gate before the goal (level), the goal's step shown only from a level (when: \"level>=N\"), a take on the way (early: { after: { quest, goal }, title, when?, tip? }, an along step right after the step of `after` listing the accept and its objectives until the quest's own step), a slow, zone-wide collection worked over the stay (background: { title, tip?, mobs, mention?, finish: { title, tip?, map, x, y } }, on an objective: an `along until … background` step from the accept to the hand-in, a finish step before the hand-in, the mention in the steps between that pass the mobs), or who a goal is for by race (races: \"all\" or a race list, the race part of the anchored lines' own `only`; at.goal \"quest\" anchors it on every goal line of the quest). Three kinds move what a step holds, after the others: follows: { quest, goal, objective? } (the goal line right after that goal's line), split: { title, tip? } (the goal and the lines after it in its step become a step of their own) and step: { after: { quest, goal, objective? }, guide?, copy?: true, way?: true, tip? } (the goal's whole step, or a copy, right after after's step in the guide `guide` names; way: its walk goes with it). way: { at?: { map, x, y, frame? }, label?, title?, when?, keep?: { kind, reason } } sets where the walk right before the goal's step ends (off a town of the other faction, at a camp's edge) and, with when (a condition or a list of them), holds every step of that walk for the players it names, after those; with keep (kind door, instance, boarding, phasing or safety, and the reason in one line) the step of places only right before the goal's step stays a step of its own (`keep <kind> <reason>`), where the compiler would make it a hidden via (#4467). levels: { top } on at: { goal: \"levels\", guide } raises the guide's header top level to where players leave it. rows: { before?: [line], after?: [line] } (alone on its record) puts goal lines (use, interact, talk, equip, collect, kill, accept, turnin, cast, buff, task, note or goto, no indent) right before and right after the anchored goal line in its step, each once: an action a tip used to describe, as a goal of its own (Tanaris Field Sampling's untested samples, looted and used before each count). at: { quest, goal: accept | turnin | complete | objective | quest | collect, objective?, item?, guide? } (guide: that guide only). A collect anchor names quest and item and carries a goalNote or rows; it anchors on the item's `collect … quest Q` lines, or, in a guide that hands the quest in straight from the bags (`turnin Q direct`) and has no such line, on the item's collect lines that name no quest (the Scourgestones, #3917). A sethome anchor names an inn (at: { goal: \"sethome\", sethome, guide? }) and carries a goalNote. forge-writer applies each record to the guides it writes, every build; forge data check-corrections checks this file. A record with faction (Alliance or Horde) holds for that side's routes only. Each record has a note, its source ({ kind, ref }) and its issue or pr.",
 	"fixes": [
 		{
+			"id": "4456-booty-bay-hearth",
+			"faction": "Horde",
+			"at": {
+				"quest": 608,
+				"goal": "accept",
+				"guide": "forever/horde/40-50/05-the-hinterlands"
+			},
+			"tip": "Continue south into Booty Bay. Oglethorpe Obnoticus has his workshop on the upper ring of the bay; Whiskey Slim and Crank Fizzlebub sit in the inn. If your Hearthstone is ready, consider setting your home here to save the swim back after killing the three captains.",
+			"note": "The pickup shares a stop with Whiskey Slim at the inn. Leave the bind optional because using the Hearthstone here can put it on cooldown for Camp Mojache.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#4456: gidi_ reported the long swim back to Booty Bay after the three captains on the Wild Shore."
+				}
+			],
+			"issue": 4456
+		},
+		{
 			"id": "booty-bay-innkeeper-floor",
 			"at": {
 				"goal": "sethome",
@@ -25246,6 +25264,144 @@
 				}
 			],
 			"issue": 6589
+		},
+		{
+			"id": "6557-desolace-dor-danil-barrow-mouth",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1012,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/30-40/02-desolace"
+			},
+			"rows": {
+				"before": [
+					"goto 75.87,75.36 map 1440 live \"The Dor'Danil Barrow Den\""
+				]
+			},
+			"note": "#6557: Insane Druids (1012) in 30-40/02-desolace targets the three corrupted druids deep inside The Dor'Danil Barrow Den (map 1440) with no barrow-mouth goto before Taneel Darkwood (kill 3940), so the arrow routed over the steep hill above the den; match 06-wetlands' entrance lead-in (#1336) with a live goto at the mouth (75.87,75.36).",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6557 (Stefaarn, 0.5.0.2 Beta): Dor'Danil Barrow Den entrance at map 1440 @75.87,75.36 live (close to #1336's 75.95,75.45)"
+				},
+				{
+					"kind": "client",
+					"ref": "guides/forever/alliance/30-40/02-desolace.guide: kill 3940 (77.2,74.0), 3941 (78.0,72.7), 3942 (75.1,74.2) on map 1440 inside the barrow"
+				}
+			],
+			"issue": 6557
+		},
+		{
+			"id": "6558-weathered-etching-firewatch-cave",
+			"at": {
+				"quest": 81900,
+				"goal": "accept"
+			},
+			"tip": "The Weathered Etching is inside the cave at Firewatch Ridge. Watch for elite Twilight Fire Guards and Geomancers (levels 48-50). Highlord Mastrogonde, a level 51 rare elite, can also appear near the etching. Bring a group of 4 or skip this step if you're alone. Take the note to Bloodmage Lynnore in the Blasted Lands.",
+			"note": "#6558 (lordp): the tips placed the Weathered Etching on the open western slope (Alliance) and the western ridge past the Twilight camp (Horde), with the Twilight elites north-east of it. Its spawn is inside the Firewatch Ridge cave, beside the camp's elites; the quest is asked as a group quest (route-fixes deliberate.group 81900), and this tip replaces both steps' tips.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6558 (lordp, 5.0.1 Beta): at Firewatch Ridge the step led into a cave with level 47-48 elites; the travel line read \"Ride to the cave mouth\""
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl and npc.jsonl: object 441061 at -6641.5,-647.5; npc 5862 (rank 1, 49-50) at -6649,-649 and npc 8282 (rank 2, 51) at -6653.5,-647.5, both at height 242; the Firewatch Ridge cave chokepoint at -6633,-792.9"
+				}
+			],
+			"issue": 6558
+		},
+		{
+			"id": "6633-velarok-away-3442",
+			"at": {
+				"quest": 3442,
+				"goal": "turnin"
+			},
+			"tip": "If Velarok isn't here, wait a few minutes. He disappears when another player turns in Set Them Ablaze! to Squire Maltrake, then returns to this spot.",
+			"note": "#6633: Velarok Windblade (8479) is removed when any player hands Set Them Ablaze! (3463) in to Squire Maltrake beside him, and Velarok the Deceiver stands in his place meanwhile; a player arriving with The Flawless Flame (3442) then finds no one to hand it to. The step that brings the player back to him says he returns.",
+			"source": [
+				{
+					"kind": "tdb",
+					"ref": "Set Them Ablaze! (3463), Squire Maltrake's quest reward event and Velarok Windblade's return"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6633 (bron, 5.0.2 Beta): an Orc Hunter at 48 on the hand-in of Forging the Shaft (3443), 10 yd from Velarok's spot, found him gone and waited for him to come back"
+				}
+			],
+			"issue": 6633
+		},
+		{
+			"id": "6633-velarok-away-3443",
+			"at": {
+				"quest": 3443,
+				"goal": "turnin"
+			},
+			"tip": "If Velarok isn't here, wait a few minutes. He disappears when another player turns in Set Them Ablaze! to Squire Maltrake, then returns to this spot.",
+			"note": "#6633: Velarok Windblade (8479) is removed when any player hands Set Them Ablaze! (3463) in to Squire Maltrake beside him, and Velarok the Deceiver stands in his place meanwhile; a player arriving with Forging the Shaft (3443) then finds no one to hand it to. The step that brings the player back to him says he returns.",
+			"source": [
+				{
+					"kind": "tdb",
+					"ref": "Set Them Ablaze! (3463), Squire Maltrake's quest reward event and Velarok Windblade's return"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6633 (bron, 5.0.2 Beta): an Orc Hunter at 48 on the hand-in of Forging the Shaft (3443), 10 yd from Velarok's spot, found him gone and waited for him to come back"
+				}
+			],
+			"issue": 6633
+		},
+		{
+			"id": "6633-velarok-away-3452",
+			"at": {
+				"quest": 3452,
+				"goal": "turnin"
+			},
+			"tip": "If Velarok isn't here, wait a few minutes. He disappears when another player turns in Set Them Ablaze! to Squire Maltrake, then returns to this spot.",
+			"note": "#6633: Velarok Windblade (8479) is removed when any player hands Set Them Ablaze! (3463) in to Squire Maltrake beside him, and Velarok the Deceiver stands in his place meanwhile; a player arriving with The Flame's Casing (3452) then finds no one to hand it to. The step that brings the player back to him says he returns.",
+			"source": [
+				{
+					"kind": "tdb",
+					"ref": "Set Them Ablaze! (3463), Squire Maltrake's quest reward event and Velarok Windblade's return"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6633 (bron, 5.0.2 Beta): an Orc Hunter at 48 on the hand-in of Forging the Shaft (3443), 10 yd from Velarok's spot, found him gone and waited for him to come back"
+				}
+			],
+			"issue": 6633
+		},
+		{
+			"id": "6475-sg-thelsamar-way-only-without-thorium-point",
+			"faction": "Alliance",
+			"at": { "quest": 4449, "goal": "accept", "guide": "forever/alliance/40-50/06-searing-gorge" },
+			"way": { "when": "!taxi \"Thorium Point\"" },
+			"note": "#6475: the guide opens by hearthing to Ironforge, flying to Thelsamar and riding through the Badlands to the Grimesilt Dig Site. yesdog96 already had Thorium Point's flight path and was still sent overland. Ironforge flies straight to Thorium Point, and the dig site is a short ride from there. The opening travel steps are for a character without that flight path only; one who has it goes to the Wooden Outhouse the way the travel planner finds.",
+			"source": { "kind": "in-game-check", "ref": "#6475: yesdog96's /polestar report, 15 flight paths known on the continent, the last one cut off after Thelsamar" },
+			"issue": 6475
+		},
+		{
+			"id": "6748-black-shield-venom-sacs-tip",
+			"faction": "Horde",
+			"at": {
+				"quest": 1322,
+				"goal": "objective",
+				"objective": 1
+			},
+			"tip": "Head west across the marsh to the northern woods by Brackenwall Village and loop the camps there: the Darkfang Spiders (35-36) and Darkfang Lurkers (36-37) both drop the sacs, clear of the higher Darkfang Creepers and Giant Darkfang Spiders further south.",
+			"note": "#6748: the tip sent players to one spot (42.7,13.9 to 42.9,14.2) for the Darkfang Spiders alone, which have two spawns in the zone; the step's loop now also passes the two nearest Darkfang Lurker camps (data/places.json, 6748-black-shield-venom-sacs).",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "data/recorded/quests.json, quest 1322 objective 1: sacs looted around 40.9,18.71 and 43.67,22.46 on map 1445 (6 players each); players' recordings also ticked the objective after Darkfang Lurker (4411) kills (#1985)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6748 (jvlar, Tauren Druid 34): no spiders at the step's one spot, 42.90,14.20"
+				}
+			],
+			"issue": 6748
 		}
 	]
 }
