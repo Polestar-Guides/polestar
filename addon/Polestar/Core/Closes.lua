@@ -227,7 +227,10 @@ function Closes.For(q, title)
 	local function add(id, name, goal)
 		if seen[id] then return end
 		seen[id] = true
-		if name and name == title then return end
+		-- The window may show a translated title. Compare variants in the
+		-- same source language too, keeping the window title for the warning.
+		local sourceTitle = goal and goal.preTitles and goal.preTitles[q] or (r and r[Q.F.TITLE])
+		if name and (name == title or name == sourceTitle) then return end
 		if taken(C, id) then return end
 		out[#out + 1] = { id = id, title = name or ("#" .. id), goal = goal, db = not goal or nil }
 	end
