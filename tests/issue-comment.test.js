@@ -15,6 +15,8 @@ const ROOT = path.join(__dirname, '..');
 const SCRIPT = path.join(ROOT, 'tools', 'issue-comment.js');
 const COMMENT_RULE = loadRules().rules.find((r) => r.scope === 'comment');
 const SEEN = '2026-12-01T10:00:00Z';
+// The stand-in gh below is a shell script (a shebang line and node): Windows starts no such file.
+const NO_SHEBANG = process.platform === 'win32' && 'the stand-in gh is a shell script, which Windows cannot start';
 
 // A folder with a stand-in gh: `api user` answers "maint", `issue view` the comments given, every call is logged.
 function stage(comments = []) {
@@ -56,7 +58,7 @@ test('a comment that breaks a comment rule is refused before gh is asked anythin
 	fs.rmSync(file);
 });
 
-test('a person\'s comment after the one read stops the post; the account\'s own and a bot\'s do not, a relayed player reply does', () => {
+test('a person\'s comment after the one read stops the post; the account\'s own and a bot\'s do not, a relayed player reply does', { skip: NO_SHEBANG }, () => {
 	const old = [at('player', '2026-12-01T09:00:00Z')];
 	const quiet = stage([...old, at('maint', '2026-12-01T11:00:00Z'), at('github-actions', '2026-12-01T11:00:00Z'), at('renovate[bot]', '2026-12-01T12:00:00Z')]);
 	assert.equal(quiet.run('Fixed on next.').status, 0);
@@ -72,7 +74,7 @@ test('a person\'s comment after the one read stops the post; the account\'s own 
 	}
 });
 
-test('the comment, labels, milestone and close go out in that order; a comment already there is not posted again', () => {
+test('the comment, labels, milestone and close go out in that order; a comment already there is not posted again', { skip: NO_SHEBANG }, () => {
 	const s = stage();
 	assert.equal(s.run('Same cause as #7.', '--label', 'duplicate', '--rm-label', 'confirmed', '--milestone', '0.4.6', '--close', 'dup:7').status, 0);
 	assert.deepEqual(s.calls().filter((c) => c[1] !== 'view' && c[0] !== 'api'), [
