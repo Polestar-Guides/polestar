@@ -140,6 +140,11 @@ function Maps.ShowMenu(anchor)
 	-- Pause (Core/Init.lua), apart from hiding: the guide steps aside and resumes once you are back out of a dungeon alive.
 	items[#items + 1] = { text = L["Pause"], icon = "pause", checked = ns.Paused() ~= nil,
 		onClick = function() ns.TogglePaused() end }
+	-- When auto-pick quest rewards is on, offer a one-click off switch right in the icon menu (#7108).
+	if not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.rewardAutoPick") then
+		items[#items + 1] = { text = L["Auto-pick quest rewards"], checked = true,
+			onClick = function() ns.Set("qol.rewardAutoPick", false) end }
+	end
 	items[#items + 1] = { separator = true }
 	items[#items + 1] = { text = L["Guides"], icon = "guides", onClick = open("SHOW_PICKER") }
 	if not (ns.LiteMode and ns.LiteMode()) then
