@@ -1045,7 +1045,7 @@ L["%s drops it"] = "%s 掉落"
 L["Your %s guide asks for it: what you loot counts there."] = "你的%s指南需要它：拾取的数量会计入那里。"
 L["Back into"] = "返回"
 L["%s, %s or %d more"] = "%s、%s或另外%d个"
--- L["Handed in at one talk, never in your quest log: you carry what it asks for."] = ""
+L["Handed in at one talk, never in your quest log: you carry what it asks for."] = "你已带齐所需物品，交谈一次即可交任务。这个任务不会出现在任务日志中。"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "选择一个奖励以完成交还。"
@@ -1707,7 +1707,7 @@ L["With ForeverLevelingBiS installed, show on item tooltips how much better or w
 L["With ForeverLevelingBiS installed, show a green arrow on each item in your bags that is an upgrade, in the game's bags and in Baganator."] = "安装 ForeverLevelingBiS 后，在游戏自带背包和 Baganator 中，用绿色箭头标出比当前装备更好的物品。"
 L["Under a turn-in step, name the reward to take: an upgrade from ForeverLevelingBiS when installed, else the one that sells for the most. The marks on the game's reward panel are under Quest rewards."] = "在交还任务的步骤下方推荐奖励。已安装 ForeverLevelingBiS 时优先推荐比当前装备更好的奖励，否则推荐卖价最高的奖励。游戏奖励面板上的标记可在“任务奖励”中设置。"
 L["With ForeverLevelingBiS installed, say on a quest reward's tooltip whether it is the upgrade to take."] = "安装 ForeverLevelingBiS 后，在任务奖励的物品提示中标明是否推荐换上这件装备。"
--- L["ForeverLevelingBiS is detected. Full gear comparisons are unavailable. Quest rewards can still be ranked by sell price."] = ""
+L["ForeverLevelingBiS is detected. Full gear comparisons are unavailable. Quest rewards can still be ranked by sell price."] = "已检测到 ForeverLevelingBiS，无法进行完整的装备比较。仍可按出售给商人的价格为任务奖励排序。"
 
 -- Maps/Maps.lua
 L["Dungeons and travel"] = "地下城与旅行"
@@ -2491,11 +2491,11 @@ L["Expected from our route model: start around %s, finish around %s."] = "按我
 L["Gathering"] = "采集"
 L["Crafting"] = "制造"
 L["Paired guides"] = "配对指南"
--- L["Imported guide"] = ""
--- L["Imported guide — not an official Polestar route."] = ""
--- L["Community"] = ""
--- L["Community pack: %s"] = ""
--- L["Community guide pack — not an official Polestar route. Report guide issues to its author."] = ""
+L["Imported guide"] = "已导入的指南"
+L["Imported guide — not an official Polestar route."] = "已导入的指南，不属于 Polestar 官方路线。"
+L["Community"] = "社区"
+L["Community pack: %s"] = "社区指南包：%s"
+L["Community guide pack — not an official Polestar route. Report guide issues to its author."] = "社区指南包，不属于 Polestar 官方路线。指南有问题请向作者反馈。"
 
 -- UI/GuideFrame.lua
 L["You skipped %s, and the steps after it wait on that choice. Undo the skip to pick a way."] = "你跳过了“%s”这一步。请撤销跳过并选择一种方式，才能继续后面的步骤。"
@@ -2783,8 +2783,8 @@ L["Unskip all %d steps?"] = "要取消跳过全部 %d 个步骤吗？"
 L["Each step comes back where it still applies."] = "仍符合条件的步骤会恢复。"
 L["Every step you skipped in this guide comes back, where it still applies."] = "恢复本指南中仍符合条件的已跳过步骤。"
 L["Hides this line until another finished quest is off your route."] = "隐藏此行，直到又有已完成的任务不在当前路线中。"
--- L["Find a group for %s"] = ""
--- L["Find a group in WoW"] = ""
+L["Find a group for %s"] = "为“%s”寻找小队"
+L["Find a group in WoW"] = "在游戏中寻找小队"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -2929,7 +2929,7 @@ L["%d to gather"] = "还需采集 %d 种"
 L["about %s"] = "约 %s"
 L["about %s (%d of %d priced)"] = "约 %s（已查到 %d/%d 种材料的价格）"
 L["Materials"] = "材料"
--- L["Events"] = ""
+L["Events"] = "活动"
 
 -- UI/Lookup.lua
 L["Companion"] = "宠物"
@@ -3387,9 +3387,9 @@ L["Travel: %s"] = "旅行：%s"
 L["The report lists the settings you changed and your profile's name: no character names, chat, account or realm."] = "报告会列出你更改过的设置和配置名称：不含角色名、聊天、账号或服务器。"
 L["Left out here: %d more"] = "此处略过：还有 %d 个"
 L["Left out here: %s"] = "此处略过：%s"
--- L["This guide is from community pack \"%s\" by %s (not an official Polestar guide). Report guide or step issues to its author — only report Polestar addon bugs here."] = ""
--- L["This guide is from community pack \"%s\" (not an official Polestar guide). Report guide or step issues to its author — only report Polestar addon bugs here."] = ""
--- L["This is an imported guide, not an official Polestar guide. Only report Polestar addon bugs here."] = ""
+L["This guide is from community pack \"%s\" by %s (not an official Polestar guide). Report guide or step issues to its author — only report Polestar addon bugs here."] = "这份指南来自社区指南包“%s”（作者：%s），并非 Polestar 官方指南。指南或步骤有问题请向作者反馈。此处仅受理 Polestar 插件本身的问题。"
+L["This guide is from community pack \"%s\" (not an official Polestar guide). Report guide or step issues to its author — only report Polestar addon bugs here."] = "这份指南来自社区指南包“%s”，并非 Polestar 官方指南。指南或步骤有问题请向作者反馈。此处仅受理 Polestar 插件本身的问题。"
+L["This is an imported guide, not an official Polestar guide. Only report Polestar addon bugs here."] = "这是一份导入的指南，并非 Polestar 官方指南。此处仅受理 Polestar 插件本身的问题。"
 
 -- UI/Packs.lua
 L["turned off in the AddOns list"] = "已在插件列表中关闭"
@@ -6237,8 +6237,8 @@ L["Resume earlier steps"] = "继续之前的步骤"
 L["Next in your route · your level %d"] = "路线中的下一个 · 你的等级 %d"
 L["Next in your route"] = "路线中的下一个"
 L["A later guide"] = "后续指南"
--- L["Play next · Imported"] = ""
--- L["Play next · %s"] = ""
+L["Play next · Imported"] = "接下来 · 已导入"
+L["Play next · %s"] = "接下来 · %s"
 
 -- UI/GuideFrameWindow.lua
 L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = "指南窗口在地下城和战场中隐藏。%s 可在 设置 > 指南窗口 中更改。"
@@ -7109,11 +7109,11 @@ L["Keybinds & Gamepad"] = "快捷键与手柄"
 L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = "Polestar 的键盘快捷键、动作按键绑定和手柄控制。"
 
 -- GroupFinder/UI/PartyBox.lua
--- L["not accepted"] = ""
+L["not accepted"] = "未接取"
 
 -- GroupFinder/Channels.lua
--- L["The game does not allow the group finder's channel %s for this character, so searches can't go out. Polestar can't lift this; whisper replies still work."] = ""
--- L["the game does not allow it"] = ""
+L["The game does not allow the group finder's channel %s for this character, so searches can't go out. Polestar can't lift this; whisper replies still work."] = "游戏不允许当前角色使用队伍查找器的 %s 频道，无法发出搜索请求。Polestar 无法解除这一限制，仍可通过密语回复。"
+L["the game does not allow it"] = "游戏不允许此操作"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
