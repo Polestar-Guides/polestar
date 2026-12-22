@@ -106,6 +106,21 @@ local function kindList()
 end
 Nodes.Kinds = kindList
 
+-- The best remaining skill-up colour among the veins in one area (#7199).
+-- As in gathering/tables.js, green starts at requirement + 50 and grey at + 100.
+-- Leave unknown nodes alone: their area may still give points.
+function Nodes.MiningColor(names, rank)
+	local all = kindList()
+	local best
+	for name in names:gmatch("[^,]+") do
+		local k = all[byName[name]]
+		if not k or k.line ~= 186 or not k.skill then return nil end
+		if rank >= k.skill and (not best or k.skill > best) then best = k.skill end
+	end
+	if not best or rank < best + 50 then return nil end
+	return rank < best + 100 and "green" or "grey"
+end
+
 -- A kind's name in the player's language (its object's, Names), else the data's. A beast (a negative key: its
 -- creature id) its creature's name.
 function Nodes.KindName(i)

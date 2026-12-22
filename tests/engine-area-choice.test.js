@@ -898,3 +898,21 @@ local wp = E.GetWaypoint()
 emit({ before = #before.list, during = #during.list, above = during.list[1] and during.list[1].aboveLevel or nil, arrow = wp and wp.areaCand ~= nil or false })`);
 	assert.deepEqual(out, { before: 0, during: 1, above: true, arrow: true });
 });
+
+test('#7199: prefer Tin for Mining points as Copper turns green, and drop grey Copper', () => {
+	const vein = (area, nodes) => area.replace('yield = 10', `gain = 2, nodes = "${nodes}"`);
+	const out = engine([BARRENS], { level: 21, at: [1413, 50, 35] }, `
+local rank = 85
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return rank, 150 end end
+Polestar.RegisterGuide({ id = "test/tin", pack = "test", title = "Mining", category = "Professions", minLevel = 1, maxLevel = 60,
+	steps = { { title = "Mine", goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 125, candidates = {
+		${vein(BARRENS, 'Copper Vein')}, ${vein(SKULL, 'Tin Vein')}
+	} } } } } })
+E.SetGuide("test/tin"); stub.advance(0.6)
+local green = choices()
+rank = 101
+emit({ green = green, grey = choices() })`);
+	assert.equal(out.green.names[out.green.best - 1], 'Skull Rock');
+	assert.equal(out.green.names.length, 2);
+	assert.deepEqual(out.grey.names, ['Skull Rock']);
+});

@@ -3683,6 +3683,8 @@ Own.anglerFish = { [16967] = true, [16968] = true, [16969] = true, [16970] = tru
 local function pickFor(goal)
 	local areaGoal = Own.isAreaGoal(goal)
 	local rank = areaGoal and Own.gatherRank(goal) or 0
+	local mining = areaGoal and goal.t == "skill" and rank < (goal.level or 0)
+		and Own.gatherLine(goal) == 186 and not Own.areaMates(goal)
 	local angler = areaGoal and goal.t == "collect" and Own.anglerFish[goal.item] and Own.gatherLine(goal) == 356 and Compat().IsOnQuest(6607)
 	local p = picks[goal]
 	-- A tab behind the one shown (Own.inBackground: evaluate's pass over the other tabs, the other-tab card, the map
@@ -3705,6 +3707,10 @@ local function pickFor(goal)
 	local level, safeFrom, safeMap, skillFrom = player.level or 1, nil, nil, nil
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
+		-- A band's estimated gain includes its early ranks. Copper stops giving points
+		-- partway through the 65-125 band. Material purchases and collects still need it.
+		local color = mining and usable and c.nodes and ns.Nodes and ns.Nodes.MiningColor(c.nodes, rank)
+		if color == "grey" then usable = false end
 		-- Another race's starting area is never theirs (a level 3 Tauren must never be offered the Valley of Trials).
 		if usable and areaGoal and not Own.starterHome(c, here, hc, hx, hy) then usable = false end
 		if usable and areaGoal and not angler and Own.loopLevel(c) > level then
@@ -3746,7 +3752,7 @@ local function pickFor(goal)
 			else
 				same = line ~= nil
 			end
-			tier[c] = same and 0 or 1
+			tier[c] = (same and 0 or 1) + (color == "green" and 0.5 or 0)
 			-- A zone whose mobs start more than 10 levels above the character
 			-- (Mount Hyjal's vendors seen from Darkshore at 18) comes after
 			-- every other choice, other continents included.
@@ -3957,7 +3963,9 @@ local function pickFor(goal)
 			if list[k] == on then
 				local best = list[1]
 				local tb = cost[best] + extra[best]
-				if areaGoal and why == "here" and Own.gatherLine(goal) ~= 356 then
+				if mining and why == "here" and tier[on] > tier[best] then
+					lead = false
+				elseif areaGoal and why == "here" and Own.gatherLine(goal) ~= 356 then
 					local margin = Own.areaLead[goal] == on and Own.AREA_HERE_KEEP or Own.AREA_HERE_LEAD
 					lead = extra[on] <= tb * (1 + margin)
 					if extra[on] <= tb * (1 + Own.AREA_HERE_LEAD) then best1 = on end
