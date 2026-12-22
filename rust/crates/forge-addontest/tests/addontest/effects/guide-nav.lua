@@ -72,6 +72,27 @@ local function dock()
 	stub.advance(0.2)
 	return out
 end
+-- Three merchants, each with a stronger tier. The second is within the
+-- balanced detour, the third is not. Read the actual destination's product.
+local function supply(key)
+	local nearby, codex = N.nearby, Polestar.Codex
+	local ammo, food, item = nearby.AmmoChoices, nearby.PetFoodChoices, codex.Item
+	local places = { { id = 1 }, { id = 2 }, { id = 3 } }
+	local times = { 5, 15, 50 }
+	nearby.AmmoChoices = function(alterac)
+		return { [2519] = { benefit = 1 }, [11284] = { benefit = 2 }, [19317] = alterac and { benefit = 3 } or nil }
+	end
+	nearby.PetFoodChoices = function()
+		return { [3771] = { benefit = 1 }, [4599] = { benefit = 2 }, [8952] = { benefit = 3 } }
+	end
+	local sellers = { [2519] = 1, [11284] = 2, [19317] = 3, [3771] = 1, [4599] = 2, [8952] = 3 }
+	codex.Item = function(id) return { sources = { { type = "vendor", npc = sellers[id] } } } end
+	local offers = nearby.SupplyPlaces(key, places)
+	nearby.AmmoChoices, nearby.PetFoodChoices, codex.Item = ammo, food, item
+	local pick = nearby.Rank(offers, nil, function(p) return times[p.id] end)
+	return pick.product.id
+end
+
 return {
 	setup = function()
 		m, N, w, T = stub.maps, Polestar.Nav, stub.world, Polestar.Transit
@@ -201,6 +222,9 @@ return {
 			target()
 			return t and t.map == 9000 and t.x == 30 and t.y == 70 or false
 		end },
+		["nav.ammoNearest"] = function() return supply("ammo") end,
+		["nav.ammoAlterac"] = function() return supply("ammo") end,
+		["nav.petFoodMode"] = function() return supply("petfood") end,
 		-- The game's tracking menu opened: Polestar's Nearby services in it.
 		["nav.nearbyMenu"] = function()
 			local made = 0
