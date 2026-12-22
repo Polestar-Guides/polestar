@@ -519,3 +519,35 @@ test('quest items with a binding or a missing bind type stay off the shopping li
 		`,
 	});
 });
+
+test('Dungeon Set 2: offer the missing Dark Runes before Dire Maul even below the farm cutoff (#6468)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'], addons: ['Polestar'], login: true,
+		script: `
+			local w, E, Q, AB = stub.world, Polestar.Engine, Polestar.QuestDB, Polestar.AuctionBuys
+			local goal = { t = "collect", quest = 8950, item = 20520, count = 4, status = "pending" }
+			local guide = { steps = { { goals = {} }, { goals = { goal } } } }
+			E.GetGuide = function() return guide end
+			E.GetLiveStep = function() return 1 end
+			E.Applies = function() return true end
+			Q.IsLoaded = function() return true end
+			Q.ItemRecord = function() return { "Dark Rune", 1, 10477, 39.4, 0 } end
+			Q.GetQuestTitle = function() return "The Instigator's Enchantment" end
+			Q.HandsOver = function() return false end
+			w.itemInfo[20520] = { name = "Dark Rune", classID = 7, bind = 0 }
+			AB.Changed()
+			local function check()
+				local list = AB.List("guide")
+				emit({ list[1] and list[1].need or 0, Polestar.UI.AuctionBuys.CanBuyGoal(goal) })
+			end
+			check()
+			w.addItem(20520, 1)
+			check()
+			w.addItem(20520, 3)
+			check()
+			assert(AB.Judge(20520, 4, nil) == false)
+			assert(AB.Judge(20520, 4, goal, { [20520] = true }) == false)
+		`,
+	});
+	assert.deepEqual(emitted, [[4, true], [3, true], [0, false]]);
+});
