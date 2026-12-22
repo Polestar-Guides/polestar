@@ -426,10 +426,10 @@ GF.Part(function(GF)
 	end
 
 	-- The transparent style's outline (guideWindow.outline): true (thin),
-	-- "thick", or false (the drop shadow alone).
+	-- "thick", "slug", "thickSlug", or false (the drop shadow alone).
 	function GF.Outline()
 		local o = ns.Get("guideWindow.outline")
-		if o == "thick" then return "thick" end
+		if o == "thick" or o == "slug" or o == "thickSlug" then return o end
 		return o ~= "shadow"
 	end
 

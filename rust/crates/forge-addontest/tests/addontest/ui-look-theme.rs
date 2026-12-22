@@ -70,6 +70,13 @@ fn outline_shadow_heading_face_and_size_nudges_reach_every_w_text_live_and_reset
 		out.outline = font(body)
 		Polestar.Set("ui.fontOutline", "thick")
 		out.thick, out.thickOnWorld = font(body), font(onWorld)
+		Polestar.Set("ui.fontOutline", "slug")
+		out.slug, out.slugOnWorld = font(body), font(onWorld)
+		local flatLabel = W.Text(UIParent, "body", "text")
+		T.SetShadow(flatLabel, false)
+		out.flatSlug = font(flatLabel)
+		Polestar.Set("ui.fontOutline", "thickSlug")
+		out.thickSlug, out.thickSlugOnWorld = font(body), font(onWorld)
 		Polestar.Set("ui.textShadow", "none")
 		out.noShadow = shadow(body)
 		Polestar.Set("ui.textShadow", "hard")
@@ -93,6 +100,11 @@ fn outline_shadow_heading_face_and_size_nudges_reach_every_w_text_live_and_reset
 	assert_eq!(out["outline"][2], "OUTLINE", "ui.fontOutline = outline re-fonts every string at once");
 	assert_eq!(out["thick"][2], "THICKOUTLINE");
 	assert_eq!(out["thickOnWorld"][2], "THICKOUTLINE", "text outlined for the world takes the thick outline too");
+	assert_eq!(out["slug"][2], "OUTLINE, SLUG");
+	assert_eq!(out["slugOnWorld"][2], "OUTLINE, SLUG", "text outlined for the world keeps the SLUG flag");
+	assert_eq!(out["flatSlug"][2], "SLUG", "flat accent labels strip OUTLINE while keeping SLUG");
+	assert_eq!(out["thickSlug"][2], "THICKOUTLINE, SLUG");
+	assert_eq!(out["thickSlugOnWorld"][2], "THICKOUTLINE, SLUG");
 	assert_eq!(out["noShadow"], 0, "ui.textShadow = none drops the shadow");
 	assert_eq!(out["hard"], 1, "the game's hard shadow, at full black");
 	assert_eq!(out["headingFace"], json!([INTER_SEMIBOLD, 13, "THICKOUTLINE"]), "headings take their own face");
