@@ -891,6 +891,41 @@ local function bareEnd(ends)
 	return nil
 end
 
+-- The numeric codes come from Forge's timer_span. Only minutes and hours can be singular.
+local function timerFormat(unit, n)
+	if unit == 1 and n == 1 then return L["%s leaves your bags %d minute after you get it."], "%s leaves your bags %d minute after you get it." end
+	if unit == 1 then return L["%s leaves your bags %d minutes after you get it."], "%s leaves your bags %d minutes after you get it." end
+	if unit == 2 and n == 1 then return L["%s leaves your bags %d hour after you get it."], "%s leaves your bags %d hour after you get it." end
+	if unit == 2 then return L["%s leaves your bags %d hours after you get it."], "%s leaves your bags %d hours after you get it." end
+	if unit == 3 then return L["%s leaves your bags %d days after you get it."], "%s leaves your bags %d days after you get it." end
+	if unit == 4 then return L["%s leaves your bags about %d hours after you get it."], "%s leaves your bags about %d hours after you get it." end
+	if unit == 5 then return L["%s leaves your bags about %d days after you get it."], "%s leaves your bags about %d days after you get it." end
+end
+
+local function questHow(q)
+	local raw, timers = q.how, q.itemTimers
+	if type(raw) ~= "string" or raw == "" then return nil end
+	local fallback = L[raw]
+	if not timers or fallback ~= raw or #timers < 4 or #timers % 3 ~= 1 then return fallback end
+	local size = timers[1]
+	if size >= #raw or (size > 0 and raw:sub(size + 1, size + 1) ~= " ") then return fallback end
+	local lines = {}
+	if size > 0 then
+		local base = raw:sub(1, size)
+		if L[base] == base then return fallback end
+		lines[1] = L[base]
+	end
+	for i = 2, #timers, 3 do
+		local id, n, unit = timers[i], timers[i + 1], timers[i + 2]
+		local pattern, english = timerFormat(unit, n)
+		if not pattern or pattern == english or id < 1 or n < 1 then return fallback end
+		local name = ns.Names and ns.Names.Cached("item", id)
+		if not name or name == "" then return fallback end
+		lines[#lines + 1] = format(pattern, name, n)
+	end
+	return concat(lines, " ")
+end
+
 -- One step per quest: accept, objectives, turn-in. -> step | nil, reason
 -- opts.inside(kind, id) -> point { map, x, y, f, name } | nil: where an NPC
 -- or object without a known spawn is (Dungeons' attunement guides: the
@@ -1170,7 +1205,7 @@ local function questStep(q, from, isTarget, opts)
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.
-	local how = type(q.how) == "string" and q.how ~= "" and L[q.how] or nil
+	local how = questHow(q)
 	if how or #order > 0 or #talks > 0 or #made > 0 or #summons > 0 then
 		local lines = {}
 		if how then lines[1] = how end
