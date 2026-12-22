@@ -18,38 +18,38 @@ return {
 	-- Step 1: Pick your clan
 	["Pick your clan"] = "选择氏族",
 	-- {zone:1443} Desolace
-	["The Gelkis (south-west {zone:1443}) and the Magram (south-east) are at war: every on-level kill of one clan gives the other 20 reputation (4 once the mob is grey to you) and still costs the killed clan 100, and every quest of one clan costs the other five times what it pays (Buying Friendship: 3,000 for yours, 15,000 off the other), so you can only climb with one. Both start Neutral. Forever's quests pay in full at any level and are worth far more than kills. Pick which clan you want to side with below."] = "",
+	["The Gelkis (south-west {zone:1443}) and the Magram (south-east) are at war: every on-level kill of one clan gives the other 20 reputation (4 once the mob is grey to you) and still costs the killed clan 100, and every quest of one clan costs the other five times what it pays (Buying Friendship: 3,000 for yours, 15,000 off the other), so you can only climb with one. Both start Neutral. Forever's quests pay in full at any level and are worth far more than kills. Pick which clan you want to side with below."] = "{zone:1443}西南部的吉尔吉斯部族和东南部的玛格拉姆部族正在交战。双方对你的初始声望都是中立。每击杀一名与你等级相近的半人马，另一方的声望提高20点（目标等级变灰后只提高4点），被击杀者所属部族的声望一律降低100点。完成一方的任务会让另一方的声望降低，降幅是所得声望的5倍。例如，完成“收买友谊”会让己方声望提高3000点，另一方声望降低15000点。因此只能选一方提升声望。无限服的任务在任何等级都能给足声望，收益远高于杀怪。请在下方选择要帮助的部族。",
 	-- {area:606} Gelkis Village · {zone:1443} Desolace
-	["{area:606} in south-west {zone:1443}"] = "",
-	["Side with the Gelkis Clan"] = "",
+	["{area:606} in south-west {zone:1443}"] = "{zone:1443}西南部的{area:606}",
+	["Side with the Gelkis Clan"] = "帮助吉尔吉斯部族",
 	-- {area:604} Magram Village · {zone:1443} Desolace
-	["{area:604} in south-east {zone:1443}"] = "",
-	["Side with the Magram Clan"] = "",
+	["{area:604} in south-east {zone:1443}"] = "{zone:1443}东南部的{area:604}",
+	["Side with the Magram Clan"] = "帮助玛格拉姆部族",
 
 	-- Step 2: Gelkis: opening quests
-	["Gelkis: opening quests"] = "",
+	["Gelkis: opening quests"] = "吉尔吉斯部族的起始任务",
 	-- {npc:5396} Captain Pentigast · {area:608} Nijel's Point · {quest:1382} Strange Alliance · {quest:93224} Carved Centaur Totems · {npc:5412} Gurda Wildmane · {area:2408} Shadowprey Village · {quest:1368} Gelkis Alliance · {quest:93227} Buying Friendship: Gelkis
 	["Alliance: {npc:5396} at {area:608} offers {quest:1382} (Gelkis) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1368} and {quest:93224}. {quest:93227} (3,000) unlocks once you bring the totems back."] = "",
 	-- {quest:1382} Strange Alliance
 	["{quest:1382}: Gelkis"] = "{quest:1382}：吉尔吉斯",
 
 	-- Step 3: Magram: opening quests
-	["Magram: opening quests"] = "",
+	["Magram: opening quests"] = "玛格拉姆部族的起始任务",
 	-- {npc:5396} Captain Pentigast · {area:608} Nijel's Point · {quest:1385} Brutal Politics · {quest:93224} Carved Centaur Totems · {npc:5412} Gurda Wildmane · {area:2408} Shadowprey Village · {quest:1367} Magram Alliance · {quest:93226} Buying Friendship: Magram
 	["Alliance: {npc:5396} at {area:608} offers {quest:1385} (Magram) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1367} and {quest:93224}. {quest:93226} (3,000) unlocks once you bring the totems back."] = "",
 	-- {quest:1385} Brutal Politics
-	["{quest:1385}: Magram"] = "",
+	["{quest:1385}: Magram"] = "{quest:1385}（玛格拉姆）",
 
 	-- Step 4: Carved Centaur Totems
 	-- {area:608} Nijel's Point
 	-- was: ["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back, then take your clan's Buying Friendship (Gelkis below; the Magram's instead for the Magram)."] = "{area:608}以南、东边道路沿线营地里的科卡尔半人马（30-33级）会掉落图腾，玛格拉姆和玛洛迪半人马也会掉。带回五个，然后接你所选部族的“收买友谊”（下面是吉尔吉斯的；玛格拉姆则接玛格拉姆的）。"
-	["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back to unlock your clan's Buying Friendship quest."] = "",
+	["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back to unlock your clan's Buying Friendship quest."] = "从{area:608}往南，东侧道路沿线营地里的科卡尔半人马（30–33级）会掉落图腾，玛格拉姆和玛洛迪半人马也会掉落。交回5个图腾后，即可接取所选部族的“收买友谊”任务。",
 	-- {item:254432} Carved Centaur Totem
 	["{item:254432}: Kolkar centaurs"] = "{item:254432}：科卡尔半人马",
 
 	-- Step 7: Gelkis or Magram
 	["Gelkis or Magram"] = "吉尔吉斯或玛格拉姆",
-	["No clan's quests in your log: the guide goes on with the Gelkis. For the Magram, pick the Magram option in Step 1 or take their quests."] = "",
+	["No clan's quests in your log: the guide goes on with the Gelkis. For the Magram, pick the Magram option in Step 1 or take their quests."] = "任务日志里没有这两个部族的任务，指南将继续走吉尔吉斯路线。想走玛格拉姆路线，请在第1步选择玛格拉姆，或接取该部族的任务。",
 
 	-- Step 8: Gelkis: the choice quest
 	["Gelkis: the choice quest"] = "吉尔吉斯：选择任务",
@@ -73,7 +73,7 @@ return {
 	-- {area:604} Magram Village
 	["Gelkis: {area:604}"] = "吉尔吉斯：{area:604}",
 	-- {area:604} Magram Village
-	["The Sacks of Meat lie about {area:604}, in the south-east. Every on-level Magram you kill on the way pays the Gelkis 20 (4 once grey, still costing Magram 100)."] = "",
+	["The Sacks of Meat lie about {area:604}, in the south-east. Every on-level Magram you kill on the way pays the Gelkis 20 (4 once grey, still costing Magram 100)."] = "在东南部的{area:604}各处都能找到“一袋肉”。沿途每击杀一名与你等级相近的玛格拉姆半人马，吉尔吉斯声望提高20点（目标等级变灰后只提高4点），玛格拉姆声望一律降低100点。",
 	-- {item:6069} Crudely Dried Meat
 	["{item:6069}: Sacks of Meat"] = "{item:6069}：一袋肉",
 	-- {npc:4640} Magram Wrangler
@@ -211,7 +211,7 @@ return {
 	["Magram: {quest:1369}"] = "玛格拉姆：{quest:1369}",
 	-- {area:606} Gelkis Village
 	-- was: ["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every Gelkis you kill on the way pays the Magram 20."] = "瑟莱德丝之泪是西南部 {area:606} 后方洞穴中的水晶。沿途每击杀一名吉尔吉斯半人马，可获得 20 点玛格拉姆声望。"
-	["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every on-level Gelkis you kill on the way pays the Magram 20 (4 once grey, still costing Gelkis 100)."] = "",
+	["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every on-level Gelkis you kill on the way pays the Magram 20 (4 once grey, still costing Gelkis 100)."] = "瑟莱德丝之泪是洞里的水晶，洞穴就在西南部的{area:606}后方。沿途每击杀一名与你等级相近的吉尔吉斯半人马，玛格拉姆声望提高20点（目标等级变灰后只提高4点），吉尔吉斯声望一律降低100点。",
 	-- {quest:1369} Broken Tears · {object:22246} Tear of Theradras
 	["{quest:1369}: the {object:22246} crystals"] = "{quest:1369}：{object:22246}水晶",
 	-- {npc:4648} Gelkis Stamper

@@ -394,8 +394,8 @@ return {
 	["Rotflesh Mushrooms"] = "腐肉蘑菇",
 	-- {area:17847} Twilight Hollow
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
-	["West from the pirates' camp, up the ridge: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "",
-	["cave mouth"] = "",
+	["West from the pirates' camp, up the ridge: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "从海盗营地往西上山脊，从东侧洞口进入{area:17847}。腐肉蘑菇长在那里的岩石之间。山脊上的成年苍牙野猪也会掉落内脏。",
+	["cave mouth"] = "洞口",
 
 	-- Step 83: Finish the Beast Entrails
 	-- {item:268632} Beast Entrails

@@ -206,7 +206,7 @@ return {
 
 	-- Step 41: Sunnyglade
 	-- {area:16724} Farholde Keep · {area:16729} Terral's Watch · {area:16723} Sunnyglade · {area:16743} Rog'mar · {npc:258697} Farmer Elbrim · {npc:256831} Apprentice Claire · {npc:259158} Fuzzle
-	["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. Stop at {npc:258697}'s farm on the north-eastern edge first, then drop into {npc:256831}'s cave at the town's eastern edge (the entrance is at 50.0,46.0), and grab {npc:259158} from his cage on the way into the cultists."] = "",
+	["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. Stop at {npc:258697}'s farm on the north-eastern edge first, then drop into {npc:256831}'s cave at the town's eastern edge (the entrance is at 50.0,46.0), and grab {npc:259158} from his cage on the way into the cultists."] = "从{area:16724}向北，经过{area:16729}，渡河到达暮光教徒控制的农镇{area:16723}。避开镇东的部落堡垒{area:16743}。先去镇子东北角{npc:258697}的农场，再进入镇子东边{npc:256831}的洞穴（入口在50.0，46.0）。往教徒所在处走时，顺路把{npc:259158}从笼子里救出来。",
 	["the way in: she is below the town"] = "入口：她在镇子下方",
 	["Claire's cave"] = "克莱尔的洞穴",
 	-- {npc:259158} Fuzzle · {quest:94961} Biting the Hand
@@ -408,8 +408,8 @@ return {
 	["Rotflesh Mushrooms"] = "腐肉蘑菇",
 	-- {area:17847} Twilight Hollow
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
-	["North-west up the ridge from the port: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "",
-	["cave mouth"] = "",
+	["North-west up the ridge from the port: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "从港口往西北上山脊，从东侧洞口进入{area:17847}。腐肉蘑菇长在那里的岩石之间。山脊上的成年苍牙野猪也会掉落内脏。",
+	["cave mouth"] = "洞口",
 
 	-- Step 74: Bolder'ok
 	-- {area:16726} Bolder'ok · {npc:259057} Dunston Willis
