@@ -12466,20 +12466,44 @@ end
 -- a place, { index, guideId, title, category, dungeon, step, stepNumber, map,
 -- x, y, f }, in tab order; a complete tab or a step with no place is left
 -- out (the other-tab card, UI/OtherTab.lua). So is a goal for a quest the
--- active tab's live step is on: the player is already doing it.
+-- active tab's live step is on at that place (within Own.SAME_PLACE yards and
+-- the goals' spawn areas, or with no place of its own): the player is already
+-- doing it, and the rest of that quest's goals in the other tab's step are
+-- not its place instead. With the active step's goal for the quest elsewhere,
+-- the other tab's stays.
+Own.SAME_PLACE = 300 -- yards: the card's own reach once shown (UI/OtherTab.lua HIDE)
 function Engine.OtherTabPlaces()
 	local was = loaded
 	sync()
 	local out = {}
 	local ok, err = pcall(function()
-		local mine = {}
+		local C = Compat()
+		local mine = {} -- quest -> the active step's open goals for it: { c, x, y, r } each, or true for one with no place
 		local active = tabs[activeIndex]
 		if active and active.computed then
 			use(active)
 			local step = guide.steps[computed]
 			for g, goal in ipairs(step and step.goals or {}) do
-				if goal.quest and goalStatus(computed, g, goal, true) == "active" then mine[goal.quest] = true end
+				if goal.quest and goalStatus(computed, g, goal, true) == "active" then
+					local list = mine[goal.quest] or {}
+					mine[goal.quest] = list
+					local map, x, y, f, area = posOf(goal)
+					local c, wx, wy
+					if map and x and y then c, wx, wy = C.MapToWorld(map, x, y, f) end
+					list[#list + 1] = c and { c = c, x = wx, y = wy, r = area or 0 } or true
+				end
 			end
+		end
+		local function onIt(goal, map, x, y, f, area)
+			local list = goal.quest and mine[goal.quest]
+			if not list then return false end
+			local c, wx, wy = C.MapToWorld(map, x, y, f)
+			for _, at in ipairs(list) do
+				if at == true then return true end
+				local reach = Own.SAME_PLACE + at.r + (area or 0)
+				if at.c == c and (at.x - wx) ^ 2 + (at.y - wy) ^ 2 <= reach * reach then return true end
+			end
+			return false
 		end
 		for i = 1, #tabs do
 			local t = tabs[i]
@@ -12487,12 +12511,17 @@ function Engine.OtherTabPlaces()
 				use(t)
 				local s = computed
 				local step = guide.steps[s]
+				local shared = {} -- quests of this step the player is on: the rest of their goals here are not its place either
 				for g, goal in ipairs(step and step.goals or {}) do
-					local map, x, y, f = posOf(goal)
-					if map and x and y and not (goal.quest and mine[goal.quest]) and goalStatus(s, g, goal, true) == "active" then
-						out[#out + 1] = { index = i, guideId = guide.id, title = guide.title, category = guide.category or "Leveling",
-							dungeon = guide.dungeon, step = s, stepNumber = (Engine.StepNumberOf(guide, s)), map = map, x = x, y = y, f = f }
-						break
+					local map, x, y, f, area = posOf(goal)
+					if map and x and y and not shared[goal.quest or 0] and goalStatus(s, g, goal, true) == "active" then
+						if onIt(goal, map, x, y, f, area) then
+							shared[goal.quest] = true
+						else
+							out[#out + 1] = { index = i, guideId = guide.id, title = guide.title, category = guide.category or "Leveling",
+								dungeon = guide.dungeon, step = s, stepNumber = (Engine.StepNumberOf(guide, s)), map = map, x = x, y = y, f = f }
+							break
+						end
 					end
 				end
 			end

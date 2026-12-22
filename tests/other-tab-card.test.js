@@ -223,3 +223,26 @@ at(25) draw() emit({ active = active(), shown = shown() })`;
 	assert.deepEqual(run(near, ['Polestar'], script(wolves, `${wolves}, ${boars}`)), { active: 'test/main', shown: true });
 	assert.deepEqual(run(near, ['Polestar'], script(boars, wolves)), { active: 'test/main', shown: true });
 });
+
+// Only where the two tabs' goals for the quest are at one place: with the
+// guide on screen leading far off for the quest, work the other tab has for it
+// right here is still that tab's news.
+test('shown for the active step\'s quest when that step\'s own goal for it is elsewhere', () => {
+	const here = '{ t = "complete", quest = 501, title = "Wolves", map = 1429, x = 50, y = 50 }';
+	const far = '{ t = "complete", quest = 501, title = "Wolves", map = 1429, x = 10, y = 90 }';
+	const close = '{ t = "complete", quest = 501, title = "Wolves", map = 1429, x = 56, y = 50 }';
+	const near = `
+w.accept(501, { { text = "Wolves slain: 0/5", required = 5 } }, "Wolves")
+stub.fire("QUEST_LOG_UPDATE") stub.advance(0.6)
+at(25) draw() emit({ active = active(), shown = shown() })`;
+	assert.deepEqual(run(near, ['Polestar'], script(far, here)), { active: 'test/main', shown: true }, 'the active goal 1,200 yd off');
+	assert.deepEqual(run(near, ['Polestar'], script(close, here)), { active: 'test/main', shown: false }, 'the active goal 180 yd off: one place');
+	// The rest of that quest in the other tab's step (its hand-in across the zone, as Free mode's step has it) is not
+	// that tab's place instead.
+	const handin = '{ t = "turnin", quest = 501, title = "Wolves", npc = 9, npcName = "Marshal", map = 1429, x = 10, y = 90 }';
+	const places = `
+w.accept(501, { { text = "Wolves slain: 0/5", required = 5 } }, "Wolves")
+stub.fire("QUEST_LOG_UPDATE") stub.advance(0.6)
+at(25) draw() emit({ places = #E.OtherTabPlaces() })`;
+	assert.deepEqual(run(places, ['Polestar'], script(here, `${here}, ${handin}`)), { places: 0 });
+});
