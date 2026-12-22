@@ -1294,7 +1294,7 @@ function TileStore.GuardCrossing(guards, prof, x, y, X, Y, pad, from, to)
 	return false
 end
 
--- Segment intersection in world yards. A face blocks the climb only.
+-- Segment intersection in world yards. A face blocks the climb only. Return the crossed cut on a hit.
 function TileStore.CutBlocked(cuts, x, y, z, X, Y, Z)
 	if not cuts then return false end
 	for i = 1, #cuts do
@@ -1305,7 +1305,7 @@ function TileStore.CutBlocked(cuts, x, y, z, X, Y, Z)
 			local t = (bx-ax)*(Y-ay) - (by-ay)*(X-ax)
 			if s*t <= 0 and (s ~= 0 or t ~= 0)
 				and ((X-x)*(ay-y) - (Y-y)*(ax-x))*((X-x)*(by-y) - (Y-y)*(bx-x)) <= 0 then
-				return true
+				return true, c
 			end
 		end
 	end
