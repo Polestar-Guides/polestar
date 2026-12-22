@@ -6915,6 +6915,7 @@ L["Lively rose sparkles that dance toward the goal."] = "De vives étincelles ro
 L["Fel"] = "Gangrène"
 L["Green sparkles with a short, fading trail."] = "Des étincelles vertes avec une courte traînée qui s'estompe."
 L["The ground trail can't start: its folder Polestar_GroundTrail is missing or turned off."] = "La traînée au sol ne peut pas démarrer : son dossier Polestar_GroundTrail est absent ou désactivé."
+-- L["trail record: turn the ground trail on and have a route first."] = ""
 L["Usage: /polestar trail [on|off|status|intro|probe]"] = "Utilisation : /polestar trail [on|off|status|intro|probe]"
 L["World trail: %s"] = "Traînée au sol : %s"
 L["Open world-trail settings, or turn the trail on or off"] = "Ouvre les réglages de la traînée au sol, ou l'active ou la désactive"
@@ -6965,6 +6966,16 @@ L["Reset only ground-trail settings and the saved custom look. Turns the ground 
 -- L["Trail style"] = ""
 -- L["Choose classic sparkles, a continuous 3D ground ribbon, or flat perspective ground chevrons. Works with any colour and slider setting below."] = ""
 -- L["Chevrons"] = ""
+
+-- Render.lua
+-- L["trail record 1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still."] = ""
+-- L["trail record 2 of 4 (12 s): slowly tilt the view down until it stops, and hold it there. Do not turn."] = ""
+-- L["trail record 3 of 4 (12 s): slowly tilt back up, on past level, until it stops looking up, and hold it. Do not turn."] = ""
+-- L["trail record 4 of 4 (10 s): back to a normal view, then turn one slow full circle."] = ""
+-- L["trail record: done, %d samples, the marker inside the picture in %d of them. Type /reload now so the game saves them."] = ""
+-- L["trail record: stopped, nothing kept."] = ""
+-- L["trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again."] = ""
+-- L["trail record: %d seconds in four steps. Follow the lines as they come."] = ""
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "Des étincelles facultatives au sol devant vous, le long de votre itinéraire."

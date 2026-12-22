@@ -2993,10 +2993,10 @@ end
 -- it cannot show, and when it saves the view's tilt. It only watches:
 -- nothing is set, moved or steered, and nothing reads the recording back.
 local RECORD_STEPS = {
-	{ 10, "1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still." },
-	{ 12, "2 of 4 (12 s): slowly tilt the view down until it stops, and hold it there. Do not turn." },
-	{ 12, "3 of 4 (12 s): slowly tilt back up, on past level, until it stops looking up, and hold it. Do not turn." },
-	{ 10, "4 of 4 (10 s): back to a normal view, then turn one slow full circle." },
+	{ 10, function() return ns.L["trail record 1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still."] end },
+	{ 12, function() return ns.L["trail record 2 of 4 (12 s): slowly tilt the view down until it stops, and hold it there. Do not turn."] end },
+	{ 12, function() return ns.L["trail record 3 of 4 (12 s): slowly tilt back up, on past level, until it stops looking up, and hold it. Do not turn."] end },
+	{ 10, function() return ns.L["trail record 4 of 4 (10 s): back to a normal view, then turn one slow full circle."] end },
 }
 local RECORD_FIELDS = "t,step,facing,markerX,markerY,clamped,valid,shown,distance,isPin,savedPitch,savedDistance,zoom,mouselook,leftButton,playerX,playerY,pinX,pinY,trailPitch,measured"
 local recording
@@ -3026,12 +3026,12 @@ local function recordSample()
 			local q = r.out.samples[i]
 			if q[4] and q[6] == 0 then inView = inView + 1 end
 		end
-		ns.Print(("trail record: done, %d samples, the marker inside the picture in %d of them. Type /reload now so the game saves them."):format(#r.out.samples, inView))
+		ns.Print((ns.L["trail record: done, %d samples, the marker inside the picture in %d of them. Type /reload now so the game saves them."]):format(#r.out.samples, inView))
 		return
 	end
 	if step ~= r.step then
 		r.step = step
-		ns.Print("trail record " .. RECORD_STEPS[step][2])
+		ns.Print(RECORD_STEPS[step][2]())
 	end
 	if t - r.last < 0.04 then return end
 	r.last = t
@@ -3064,17 +3064,17 @@ end
 function Render.Record()
 	if recording then
 		recording = nil
-		ns.Print("trail record: stopped, nothing kept.")
+		ns.Print(ns.L["trail record: stopped, nothing kept."])
 		return false
 	end
 	if not (gr and gr:GetScript("OnUpdate")) then
-		ns.Print("trail record: turn the ground trail on and have a route first.")
+		ns.Print(ns.L["trail record: turn the ground trail on and have a route first."])
 		return false
 	end
 	-- Nothing to watch: the game shows a marker only for what it tracks (a map pin, a quest).
 	local N = C_Navigation
 	if not (N and markerRead(N.GetFrame)) then
-		ns.Print("trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again.")
+		ns.Print(ns.L["trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again."])
 		return false
 	end
 	local total = 0
@@ -3085,7 +3085,7 @@ function Render.Record()
 		fov = fov(), build = GetBuildInfo and select(1, GetBuildInfo()) or false,
 		smartPivot = cvar("cameraPivot") or false, follow = cvar("cameraSmoothStyle") or false,
 	} }
-	ns.Print(("trail record: %d seconds in four steps. Follow the lines as they come."):format(total))
+	ns.Print((ns.L["trail record: %d seconds in four steps. Follow the lines as they come."]):format(total))
 	return true
 end
 
