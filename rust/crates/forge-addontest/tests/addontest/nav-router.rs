@@ -1648,9 +1648,7 @@ fn format_2_fastest_prices_graph_edges_by_yards_and_uses_its_own_floor_4954() {
 		q("fastMany", "many", r#"{ profile = "Horde", style = "fastest" }"#),
 	];
 	let (f, t) = border();
-	let tail = format!(
-		"out.lb = {{ bal = Path.LowerBound({MAP}, A, B, \"balanced\"), fast = Path.LowerBound({MAP}, A, B, \"fastest\") }}"
-	);
+	let tail = format!("out.lb = {{ bal = Path.LowerBound({MAP}, A, B, \"balanced\"), fast = Path.LowerBound({MAP}, A, B, \"fastest\") }}");
 	let got = route_with(ours(), &border_files([a, h, n], y, None), &qs, f, t, &tail);
 	close(&got["balNone"], local + 80.0, "Balanced keeps the baked road discount");
 	for id in ["fastNone", "fastAlly", "fastCost"] {
@@ -1663,14 +1661,7 @@ fn format_2_fastest_prices_graph_edges_by_yards_and_uses_its_own_floor_4954() {
 	let lb_fast = got["lb"]["fast"].as_f64().unwrap();
 	assert!(lb_bal > 0.0 && (lb_fast / lb_bal - 1.25).abs() < 1e-9, "LowerBound ratio fast/bal = {}", lb_fast / lb_bal);
 
-	let swim = route_with(
-		ours(),
-		&border_files([500, 500, 500], 100, None),
-		&[q("fastSwim", "find", r#"{ style = "fastest" }"#), q("balSwim", "find", r#"{ style = "balanced" }"#)],
-		f,
-		t,
-		"",
-	);
+	let swim = route_with(ours(), &border_files([500, 500, 500], 100, None), &[q("fastSwim", "find", r#"{ style = "fastest" }"#), q("balSwim", "find", r#"{ style = "balanced" }"#)], f, t, "");
 	close(&swim["fastSwim"], local + 500.0, "Fastest keeps swim costs above walked yards");
 	assert_eq!(swim["fastSwim"], swim["balSwim"]);
 }
