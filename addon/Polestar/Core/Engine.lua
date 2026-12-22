@@ -5067,15 +5067,19 @@ function Spots.repick(goal, c, px, py, moveOn)
 		if s == cur then at = i end
 	end
 	local best, bestKey, old, oldT
+	local here = not manual and curD and curD <= reach
 	for i, s in ipairs(spots) do
 		if not (moveOn and s == cur) and (manual or not s.alt) and not (cap and (s.lvl or lvl or 0) > cap) then
-			if fresh(s) then
-				local d = c and Spots.edge(goal, s, c, px, py)
-				local key = d or (1e9 + (i - at - 1) % #spots)
-				if not bestKey or key < bestKey then best, bestKey = s, key end
-			else
-				local t = Spots.seen[s] or (not exact and Own.workedNear(goal, s, now)) or 0
-				if not oldT or t < oldT then old, oldT = s, t end
+			local d = c and Spots.edge(goal, s, c, px, py)
+			-- Standing in cur, do not bounce to another overlapping spot the player is already inside (#7175).
+			if not (here and s ~= cur and d and d <= reach) then
+				if fresh(s) then
+					local key = d or (1e9 + (i - at - 1) % #spots)
+					if not bestKey or key < bestKey then best, bestKey = s, key end
+				else
+					local t = Spots.seen[s] or (not exact and Own.workedNear(goal, s, now)) or 0
+					if not oldT or t < oldT then old, oldT = s, t end
+				end
 			end
 		end
 	end
@@ -10398,6 +10402,14 @@ function Own.dwelt(s, g, goal, c, px, py)
 	if Own.workedNear(goal, place, now) then return false end
 	if now - st.since < Spots.DWELL then return false end
 	Spots.left[place], Spots.seen[place] = now, now
+	if goal.spots then
+		for _, s in ipairs(goal.spots) do
+			if s ~= place and not s.alt then
+				local sd = Spots.edge(goal, s, c, px, py)
+				if sd and sd <= reach then Spots.left[s], Spots.seen[s] = now, now end
+			end
+		end
+	end
 	Spots.rev = Spots.rev + 1
 	Spots.stay[goal] = nil
 	return true
