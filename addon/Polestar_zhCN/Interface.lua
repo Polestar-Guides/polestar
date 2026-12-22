@@ -2269,11 +2269,11 @@ L["The Symbol of Lost Honor is not dropped by anything: it lies on the floor of 
 L["Click the loose dirt mound in the Undercroft to call up Mercutio Filthgorger (57). Four non-elite adds come with him and walk to the grave instead of appearing on the spot: clear the ghouls nearby first and come ready for a real fight."] = "点击墓室里松动的土堆，召出米库提奥·污血（57级）。还有4个非精英帮手会跟着他走到墓前，不会直接出现在原地。先清掉附近的食尸鬼，做好打硬仗的准备。"
 L["Feed the Rog'mar Trainees at the training grounds with Gorg's Hearty Stew: use it on each trainee, don't kill them."] = "在训练场用戈尔格的丰盛炖肉喂洛格玛受训者。对每个受训者使用炖肉，别杀他们。"
 -- L["Kill the Blisterpaw hyenas, Glasshide basilisks and scorpids on the dunes south of Gadgetzan: each kind drops its own Untested Sample. Use each Untested Hyena Sample: it becomes an Acceptable Hyena Sample (objective 2) or is lost. Use each Untested Basilisk Sample: it becomes an Acceptable Basilisk Sample (objective 1) or is lost. Use each Untested Scorpid Sample: it becomes an Acceptable Scorpid Sample (objective 3) or is lost."] = ""
--- L["Talk to Myranda the Hag and choose the gossip option to apply the Scarlet Illusion before entering Hearthglen. Scarlet NPCs stay hostile without the disguise (avoid mounting or dropping the buff; return to Myranda to reapply it if it breaks)."] = ""
--- L["Escort quest that starts immediately on accept: fight through Hearthglen elites on the way out to the tower. Bring a group or be ready for heavy elite pulls; if Taelan dies and the quest fails, abandon it and re-accept from him."] = ""
--- L["Open the Smokywood Satchel from your bags to get the Pouch of Reindeer Dust. Keep the pouch in your bags and talk to Metzen to free him."] = ""
--- L["Capture a level 1 critter with the cage before heading to Gharrik in the Badlands; the Badlands has no suitable level 1 critters nearby."] = ""
--- L["Board each of the three Eastsea ships and plant a Remote Explosive Charge at its marked spot."] = ""
+L["Talk to Myranda the Hag and choose the gossip option to apply the Scarlet Illusion before entering Hearthglen. Scarlet NPCs stay hostile without the disguise (avoid mounting or dropping the buff; return to Myranda to reapply it if it breaks)."] = "进入壁炉谷前，先和巫女麦兰达交谈，选择对话选项获得“血色幻象”。没有伪装，血色十字军仍会攻击你。别上坐骑，也别取消这个效果。伪装失效后，回去找麦兰达重新施加。"
+L["Escort quest that starts immediately on accept: fight through Hearthglen elites on the way out to the tower. Bring a group or be ready for heavy elite pulls; if Taelan dies and the quest fails, abandon it and re-accept from him."] = "接取任务后护送立即开始。一路杀出壁炉谷，穿过精英怪群前往哨塔。建议组队，独自前往要做好同时应付多名精英的准备。如果泰兰·弗丁死亡导致任务失败，放弃任务后再找他接取。"
+L["Open the Smokywood Satchel from your bags to get the Pouch of Reindeer Dust. Keep the pouch in your bags and talk to Metzen to free him."] = "打开背包中的“烟林背包”，取出“一包驯鹿之尘”。将驯鹿之尘留在背包里，与驯鹿梅森交谈即可将它救出。"
+L["Capture a level 1 critter with the cage before heading to Gharrik in the Badlands; the Badlands has no suitable level 1 critters nearby."] = "去荒芜之地找嘎里克之前，先用笼子抓一只1级小动物。荒芜之地那一带没有合适的1级小动物。"
+L["Board each of the three Eastsea ships and plant a Remote Explosive Charge at its marked spot."] = "分别登上东海海盗的三艘船，在每艘船的标记处安放一个遥控爆炸品。"
 
 -- Lookup/Spotter.lua
 L["From"] = "来源"
