@@ -20,6 +20,18 @@
 			"issue": 4456
 		},
 		{
+			"id": "6917-frostmaw-bait",
+			"faction": "Horde",
+			"at": { "quest": 1136, "goal": "collect", "item": 5811 },
+			"goalNote": "Loot a Fresh Carcass from a mountain lion. Use it at the Flame of Uzel inside Growless Cave to summon Frostmaw.",
+			"note": "The mane is the quest objective. The carcass is consumed when calling Frostmaw, so the guide only needs to explain the bait.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#6917, Thomas's frFR report on quest 1136, item 5811" },
+				{ "kind": "client", "ref": "Forever's quest data: item 5810 drops from mountain lions 2384, 2385, 2406 and 2407. The Fresh Carcass is used at the Flame of Uzel." }
+			],
+			"issue": 6917
+		},
+		{
 			"id": "booty-bay-innkeeper-floor",
 			"at": {
 				"goal": "sethome",

@@ -2010,6 +2010,19 @@ mod tests {
 	}
 
 	#[test]
+	fn frostmaw_explains_the_bait_on_the_mane_goal() {
+		let seed = include_str!("../../../../forge/seed/guides/forever/horde/30-40/05-arathi-highlands.guide");
+		let records: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let fixes = json!({ "fixes": records["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 6917).collect::<Vec<_>>() });
+		let file = "forever/horde/30-40/05-arathi-highlands.guide".to_string();
+		let mut tree = BTreeMap::from([(file.clone(), seed.to_string())]);
+		let rec = Records { guide_fixes: Some(&fixes), ..Records::default() };
+		apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([1136]), Some("Horde"), rec, None);
+		let goal = tree[&file].lines().find(|line| line.contains("collect 5811 quest 1136.1")).unwrap();
+		assert!(goal.contains("Fresh Carcass") && goal.contains("mountain lion") && goal.contains("Flame of Uzel"), "{goal}");
+	}
+
+	#[test]
 	fn xabraxxis_collection_note_survives_rebuilds_without_changing_the_use() {
 		let seed = "step Camp\n  use 12347 quest 4763.1 @52.5,33.4\n  collect 12355 quest 4763 -- old note\n  collect 12355 quest 999\n";
 		let records: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();

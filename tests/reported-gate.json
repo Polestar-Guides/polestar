@@ -4,6 +4,9 @@
 		"5340": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-alt-start.rs", "test": "a_shared_stormwind_quest_does_not_send_a_gnome_to_zephras_isle_5340" }
 		] },
+		"6917": { "tests": [
+			{ "cargo": "forge-writer", "target": "lib", "file": "rust/crates/forge-writer/src/fixes.rs", "test": "frostmaw_explains_the_bait_on_the_mane_goal" }
+		] },
 		"5655": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "an_upgrade_keeps_a_carried_hand_in_when_one_step_splits_into_faction_alternatives" }
 		] },
