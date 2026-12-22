@@ -1648,7 +1648,9 @@ fn format_2_fastest_prices_graph_edges_by_yards_and_uses_its_own_floor_4954() {
 		q("fastMany", "many", r#"{ profile = "Horde", style = "fastest" }"#),
 	];
 	let (f, t) = border();
-	let tail = format!("out.lb = {{ bal = Path.LowerBound({MAP}, A, B, \"balanced\"), fast = Path.LowerBound({MAP}, A, B, \"fastest\") }}");
+	let lb_a = lua(at(0.0, Y0 as f64));
+	let lb_b = lua(at(100.0, Y0 as f64));
+	let tail = format!("out.lb = {{ bal = Path.LowerBound({MAP}, {lb_a}, {lb_b}, \"balanced\"), fast = Path.LowerBound({MAP}, {lb_a}, {lb_b}, \"fastest\") }}");
 	let got = route_with(ours(), &border_files([a, h, n], y, None), &qs, f, t, &tail);
 	close(&got["balNone"], local + 80.0, "Balanced keeps the baked road discount");
 	for id in ["fastNone", "fastAlly", "fastCost"] {
