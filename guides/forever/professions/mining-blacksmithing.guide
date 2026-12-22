@@ -492,10 +492,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -539,10 +545,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -612,10 +626,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -763,10 +785,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -840,10 +868,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -891,10 +927,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -970,10 +1012,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -1032,10 +1082,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -1078,10 +1134,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -1183,10 +1247,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -1261,10 +1331,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -1307,10 +1385,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -1348,10 +1432,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2180,10 +2272,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2253,10 +2353,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2438,10 +2546,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2490,10 +2606,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2585,10 +2709,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -2636,10 +2766,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2727,10 +2865,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -2778,10 +2922,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2830,10 +2982,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -2928,10 +3086,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -2981,10 +3147,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -3031,10 +3203,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3109,10 +3289,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -3170,10 +3356,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3258,10 +3452,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -3323,10 +3523,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3452,10 +3660,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3504,10 +3720,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3556,10 +3780,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3608,10 +3840,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3660,10 +3900,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3712,10 +3960,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3858,10 +4114,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -3951,10 +4215,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4005,10 +4275,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4153,10 +4431,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4195,10 +4479,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4253,10 +4545,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4302,10 +4600,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4364,10 +4670,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4408,10 +4720,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4470,10 +4790,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4529,10 +4855,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4587,10 +4921,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4636,10 +4976,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4693,10 +5041,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4742,10 +5096,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4810,10 +5172,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4869,10 +5237,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
@@ -4931,10 +5307,16 @@ step Go to a forge
   goto 38.3,41 "Forge" map 1439 nearest only Alliance
   goto 51.4,28.8 "Forge" map 1446 nearest
   goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 62.8,37.3 "Forge" map 1453 live nearest only Alliance
+  goto 63.6,37.1 "Forge" map 1453 live nearest only Alliance
+  goto 63.9,36.7 "Forge" map 1453 live nearest only Alliance
   goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 80.7,24.1 "Forge" map 1454 nearest only Horde
   goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 52.7,45.2 "Forge" map 1455 nearest only Alliance
   goto 39.5,56.1 "Forge" map 1456 nearest only Horde
   goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+  goto 62.2,30.2 "Forge" map 1458 nearest only Horde
   goto 44.8,44.5 "Forge" map 2521 live nearest
   goto 65.5,80.1 "Forge" map 2521 live nearest
 
@@ -4990,10 +5372,18 @@ step Go to an anvil
   goto 51.3,38.8 "Anvil" map 1451 nearest
   goto 60.9,38.8 "Anvil" map 1452 nearest
   goto 59.8,33.9 "Anvil" map 1453 live nearest only Alliance
+  goto 63.7,36.7 "Anvil" map 1453 live nearest only Alliance
+  goto 63.8,37.1 "Anvil" map 1453 live nearest only Alliance
   goto 79.7,23.1 "Anvil" map 1454 nearest only Horde
+  goto 80.3,23.6 "Anvil" map 1454 nearest only Horde
+  goto 82.1,18.1 "Anvil" map 1454 nearest only Horde
+  goto 82.3,18.6 "Anvil" map 1454 nearest only Horde
+  goto 82.4,23.2 "Anvil" map 1454 nearest only Horde
   goto 49.8,43.6 "Anvil" map 1455 nearest only Alliance
+  goto 52.4,42.3 "Anvil" map 1455 nearest only Alliance
   goto 38.8,56.1 "Anvil" map 1456 nearest only Horde
   goto 61.1,30.6 "Anvil" map 1458 nearest only Horde
+  goto 61.6,28.8 "Anvil" map 1458 nearest only Horde
   goto 76.4,75.4 "Anvil" map 1458 nearest only Horde
   goto 43.4,15.6 "Anvil" map 1459 nearest only Alliance
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
