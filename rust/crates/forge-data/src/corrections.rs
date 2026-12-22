@@ -1793,8 +1793,9 @@ fn check_guide_fixes(ck: &mut Ck, d: &V) {
 				if !has_text(&a.get("sethome")) {
 					ck.err(format!("{at}.at.sethome"), "a hearthstone bind anchor names the inn");
 				}
-				if ["quest", "objective", "fly"].iter().any(|k| !a.get(k).is_undef()) || r.get("goalNote").is_undef() {
-					ck.err(format!("{at}.at"), "a hearthstone bind anchor carries a goalNote and names only its inn and optional guide");
+				let scoped_move = !r.get("follows").is_undef() && has_text(&a.get("guide"));
+				if ["quest", "objective", "fly"].iter().any(|k| !a.get(k).is_undef()) || (r.get("goalNote").is_undef() && !scoped_move) {
+					ck.err(format!("{at}.at"), "a hearthstone bind needs a goalNote or a follows record scoped to its guide, and names only its inn and optional guide");
 				}
 			}
 			Some("levels") => {
@@ -2629,6 +2630,13 @@ mod tests {
 		assert_eq!(record_findings(None, Some(good)), Vec::<String>::new());
 		assert!(!record_findings(None, Some(&good.replace("\"item\": 40", "\"item\": 999999"))).is_empty());
 		assert!(!record_findings(None, Some(&good.replace("\"goalNote\":", "\"tip\":"))).is_empty());
+	}
+
+	#[test]
+	fn auberdine_bind_follows_a_quest_in_one_guide_7206() {
+		let good = r##"{ "fixes": [{ "id": "bind", "at": { "goal": "sethome", "sethome": "Auberdine", "guide": "forever/alliance/03-darkshore" }, "follows": { "goal": "accept", "quest": 10 }, "source": { "kind": "in-game-check", "ref": "#7206" }, "note": "checked" }] }"##;
+		assert_eq!(record_findings(None, Some(good)), Vec::<String>::new());
+		assert!(!record_findings(None, Some(&good.replace(r#", "guide": "forever/alliance/03-darkshore""#, ""))).is_empty());
 	}
 
 	#[test]

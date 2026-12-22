@@ -2069,6 +2069,21 @@ mod tests {
 	}
 
 	#[test]
+	fn auberdine_binds_on_the_first_inn_visit_7206() {
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["issue"] == 7206).unwrap();
+		let fixes = json!({ "fixes": [record] });
+		let seed = include_str!("../../../../forge/seed/guides/forever/alliance/03-darkshore.guide");
+		let (out, _) = run(seed, json!({}), fixes.clone(), &[98025, 983]);
+		let bind = "  sethome \"Auberdine\"";
+		assert_eq!(out.matches(bind).count(), 1);
+		let mut lines = out.lines().skip_while(|l| !l.starts_with("  accept 98025")).skip(1);
+		assert_eq!(lines.next(), Some(bind));
+		assert!(lines.next().unwrap().starts_with("  accept 983 "));
+		assert_eq!(run(&out, json!({}), fixes, &[98025, 983]).0, out);
+	}
+
+	#[test]
 	fn booty_bay_bind_goals_point_downstairs() {
 		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
 		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "booty-bay-innkeeper-floor").unwrap();
