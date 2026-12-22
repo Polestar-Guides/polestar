@@ -40,6 +40,7 @@ local function check(key)
 	local p = assert(N.Find(key))
 	emit({ p.id, p.product.id })
 end
+C.GetItemName = function(id) return "Item " .. id end
 local shown
 P.Widgets.ShowMenu = function(_, rows) shown = rows end
 P.Widgets.MenuShown = function() return false end
@@ -55,9 +56,15 @@ P.Nav.SayGuideHidden = function() end
 N.ShowMenu({})
 click("Vendor")
 click("Ammunition")
-emit({ shown[3].text, shown[4].text, shown[5].text })
+emit({ shown[3].text, shown[4].text, shown[5].text, shown[6].text })
 click("Recommended")
+click("Nearest")
 weapon = 3
+N.ShowMenu({})
+click("Vendor")
+click("Ammunition")
+emit({ shown[3].text, shown[4].text, shown[5].text })
+
 check("ammo")
 weapon = 2
 P.Set("nav.ammoNearest", true)
@@ -75,7 +82,8 @@ check("petfood")
 emit(#P.Errors())`,
 	});
 	assert.deepEqual(emitted, [
-		['Recommended', 'Arrows', 'Bullets'], [52, 2], [3, 11284], [1, 2512],
+		['Recommended - Item 11285  0:31', 'Nearest - Item 2512  0:10', 'Arrows', 'Bullets'],
+		[52, 2], [51, 1], ['Recommended - Item 11284  0:05', 'Arrows', 'Bullets'], [3, 11284], [1, 2512],
 		[1, 3771], [2, 8952], [1, 3771], [2, 8952], [3, 8932], 0,
 	]);
 });

@@ -333,10 +333,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			{ text = L["Back"], icon = "chevron-left", onClick = function() if parent then openPage(button, parent) else openNearby(button) end end },
 			{ separator = true },
 		}
-		for _, p in ipairs(entry.page) do
+		for _, p in ipairs(Nearby.PageRows(entry, fight)) do
 			local key, child = p.key, p
 			items[#items + 1] = { text = p.page and (p.label .. "  \226\128\186") or p.label, disabled = fight,
-				onClick = function() if child.page then openPage(button, child, entry) else Nearby.Go(key) end end }
+				onClick = function() if child.page then openPage(button, child, entry) else Nearby.Go(key, child.line) end end }
 		end
 		if not parent then sortGroups(items, 1, #items) end
 		W.ShowMenu(button, items)

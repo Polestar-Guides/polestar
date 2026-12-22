@@ -246,8 +246,10 @@ function Nearby.Page(key)
 	for _, k in ipairs(KINDS) do
 		if k.under == key and Nearby.Fits(k) then
 			if hunter and k.key == "arrows" then
+				local nearest = ns.Get("nav.ammoNearest")
 				out[#out + 1] = { key = "ammo", label = BY_KEY.ammo.label, page = {
-					{ key = "ammo", label = L["Recommended"] },
+					{ key = "ammo", label = L["Recommended"], line = nearest and "nearest" or "best" },
+					{ key = "ammo", label = nearest and L["Best"] or L["Nearest"], line = nearest and "best" or "nearest" },
 					{ key = "arrows", label = k.label },
 					{ key = "bullets", label = BY_KEY.bullets.label },
 				} }
@@ -561,7 +563,7 @@ local function candidates(kind, line)
 		end
 		list = out
 	end
-	if kind.key == "ammo" or kind.key == "petfood" then return Nearby.SupplyPlaces(kind.key, list) end
+	if kind.key == "ammo" or kind.key == "petfood" then return Nearby.SupplyPlaces(kind.key, list, line) end
 	if not kind.only then return list end
 	local QoL = ns.QoL
 	local keep = QoL and QoL.data and QoL.data[kind.only] or {}
@@ -727,6 +729,34 @@ local function kindLabel(key, line, rank)
 	return BY_KEY[key].label
 end
 
+local function productName(product)
+	return ns.Compat.GetItemName(product.id) or product.name or ("#" .. product.id)
+end
+
+-- Resolve only when opening the ammunition picker. Building the game's
+-- general context menu must not load the Codex or run route estimates.
+function Nearby.PageRows(entry, fight)
+	if entry.key ~= "ammo" or fight then return entry.page end
+	local rows = {}
+	local first
+	for i, row in ipairs(entry.page) do
+		if row.key == "ammo" then
+			local p, seconds = Nearby.Find(row.key, row.line)
+			if i == 1 then first = p end
+			if p and (i == 1 or not first or first.id ~= p.id or first.product.id ~= p.product.id) then
+				local t = math.floor(seconds + 0.5)
+				local label = format("%s - %s  %d:%02d", row.label, productName(p.product), math.floor(t / 60), t % 60)
+				rows[#rows + 1] = { key = row.key, line = row.line, label = label }
+			elseif i == 1 then
+				return entry.page
+			end
+		else
+			rows[#rows + 1] = row
+		end
+	end
+	return rows
+end
+
 function Nearby.Go(key, line)
 	key = ALIAS[key] or key
 	local place, seconds, rank = Nearby.Find(key, line)
@@ -760,7 +790,7 @@ function Nearby.Go(key, line)
 		return false
 	end
 	local name = place.name
-	if place.product then name = format("%s - %s", name, ns.Compat.GetItemName(place.product.id) or place.product.name or ("#" .. place.product.id)) end
+	if place.product then name = format("%s - %s", name, productName(place.product)) end
 	if BY_KEY[key].titled and place.sub and place.sub ~= "" then name = format("%s (%s)", name, place.sub) end
 	-- A trip (Nav.StartTrip): it ends at the service, or on "Back to the guide".
 	local target = Nav.SetTarget(place.map, place.x, place.y, name, place.f, BY_KEY[key].stop, place.z)
@@ -861,8 +891,8 @@ local function addMenu(_, root)
 				if v.page then
 					local subpage = page:CreateButton(v.label)
 					for _, row in ipairs(v.page) do
-						local child = row.key
-						subpage:CreateButton(row.label, function() Nearby.Go(child) end)
+						local child, line = row.key, row.line
+						subpage:CreateButton(row.label, function() Nearby.Go(child, line) end)
 					end
 				else
 					page:CreateButton(v.label, function() Nearby.Go(key) end)
@@ -952,10 +982,10 @@ local function openPage(anchor, entry, opts, parent)
 		{ text = L["Back"], icon = "chevron-left", onClick = function() if parent then openPage(anchor, parent, opts) else Nearby.ShowMenu(anchor, opts) end end },
 		{ separator = true },
 	}
-	for _, p in ipairs(entry.page) do
+	for _, p in ipairs(Nearby.PageRows(entry, fight)) do
 		local key, child = p.key, p
 		items[#items + 1] = { text = p.page and (p.label .. "  \226\128\186") or p.label, disabled = fight,
-			onClick = function() if child.page then openPage(anchor, child, opts, entry) else Nearby.Go(key) end end }
+			onClick = function() if child.page then openPage(anchor, child, opts, entry) else Nearby.Go(key, child.line) end end }
 	end
 	W.ShowMenu(anchor, items, opts and opts.menuOpts)
 end

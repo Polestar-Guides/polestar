@@ -11,13 +11,13 @@ local function better(a, b)
 	return a.id < b.id
 end
 
-function N.SupplyPlaces(key, places)
+function N.SupplyPlaces(key, places, preference)
 	local choices, why, pending, mode
 	if key == "petfood" then
 		mode = ns.Get("nav.petFoodMode")
 		choices, why, pending = N.PetFoodChoices()
 	else
-		mode = ns.Get("nav.ammoNearest") and "nearest" or "best"
+		mode = preference or (ns.Get("nav.ammoNearest") and "nearest" or "best")
 		choices, why = N.AmmoChoices(ns.Get("nav.ammoAlterac"))
 	end
 	if not choices then return nil, pending and "loading" or why end
