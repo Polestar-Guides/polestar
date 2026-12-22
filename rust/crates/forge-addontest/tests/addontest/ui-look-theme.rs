@@ -77,6 +77,7 @@ fn outline_shadow_heading_face_and_size_nudges_reach_every_w_text_live_and_reset
 		out.flatSlug = font(flatLabel)
 		Polestar.Set("ui.fontOutline", "thickSlug")
 		out.thickSlug, out.thickSlugOnWorld = font(body), font(onWorld)
+		Polestar.Set("ui.fontOutline", "thick")
 		Polestar.Set("ui.textShadow", "none")
 		out.noShadow = shadow(body)
 		Polestar.Set("ui.textShadow", "hard")
