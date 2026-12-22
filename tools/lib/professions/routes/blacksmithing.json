@@ -166,7 +166,7 @@
 				{
 					"spell": 9788, "at": 210, "gives": "For plate gear and tanking", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5283, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"accept": 5283, "at": 200, "only": "Alliance", "tip": "Unlocked by Myolor Sunderfury, given by Grumnus."},
 						{"turnin": 5283, "at": 200, "only": "Alliance", "when": ["complete 5283"]},
 						{"accept": 2758, "only": "Alliance"},
 						{"get": 3857, "count": 30, "ways": ["vendor"], "when": ["skill Mining 165"], "only": "Alliance", "unless": [6040, 6]},
@@ -177,7 +177,7 @@
 						{"turnin": 2758, "only": "Alliance"},
 						{"accept": 2759, "only": "Alliance"},
 						{"turnin": 2759, "only": "Alliance"},
-						{"accept": 5301, "at": 200, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"accept": 5301, "at": 200, "only": "Horde", "tip": "Unlocked by Krathok Moltenfist, given by Okothos."},
 						{"turnin": 5301, "at": 200, "only": "Horde", "when": ["complete 5301"]},
 						{"accept": 2756, "at": 200, "only": "Horde"},
 						{"get": 3857, "count": 120, "ways": ["vendor"], "when": ["skill Mining 165"], "at": 200, "only": "Horde"},
@@ -242,9 +242,9 @@
 				{
 					"spell": 9787, "gives": "For melee weapons and mastery", "npc": {"Alliance": 11145, "Horde": 11176},
 					"steps": [
-						{"accept": 5284, "at": 200, "only": "Alliance", "tip": "Myolor Sunderfury opens this quest."},
+						{"accept": 5284, "at": 200, "only": "Alliance", "tip": "Unlocked by Myolor Sunderfury, given by Ironus."},
 						{"turnin": 5284, "at": 200, "only": "Alliance", "when": ["complete 5284"]},
-						{"accept": 5302, "at": 200, "only": "Horde", "tip": "Krathok Moltenfist opens this quest."},
+						{"accept": 5302, "at": 200, "only": "Horde", "tip": "Unlocked by Krathok Moltenfist, given by Borgosh."},
 						{"turnin": 5302, "at": 200, "only": "Horde", "when": ["complete 5302"]},
 						{"get": 3857, "count": 32, "ways": ["vendor"], "when": ["skill Mining 165"]},
 						{"get": 3859, "count": 32},

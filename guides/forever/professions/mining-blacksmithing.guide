@@ -1387,7 +1387,7 @@ step Accept The Art of the Armorsmith
   when spec 9788
   when !knows 9788
   only Alliance
-  tip Myolor Sunderfury opens this quest.
+  tip Unlocked by Myolor Sunderfury, given by Grumnus.
   accept 5283
 
 step Hand in The Art of the Armorsmith
@@ -1401,7 +1401,7 @@ step Accept The Art of the Armorsmith
   when spec 9788
   when !knows 9788
   only Horde
-  tip Krathok Moltenfist opens this quest.
+  tip Unlocked by Krathok Moltenfist, given by Okothos.
   accept 5301
 
 step Hand in The Art of the Armorsmith
@@ -1579,7 +1579,7 @@ step Accept The Way of the Weaponsmith
   when spec 9787
   when !knows 9787
   only Alliance
-  tip Myolor Sunderfury opens this quest.
+  tip Unlocked by Myolor Sunderfury, given by Ironus.
   accept 5284
 
 step Hand in The Way of the Weaponsmith
@@ -1593,7 +1593,7 @@ step Accept The Way of the Weaponsmith
   when spec 9787
   when !knows 9787
   only Horde
-  tip Krathok Moltenfist opens this quest.
+  tip Unlocked by Krathok Moltenfist, given by Borgosh.
   accept 5302
 
 step Hand in The Way of the Weaponsmith
