@@ -66,19 +66,19 @@ return {
 
 	-- Step 11: Into Shadow Hold
 	-- {area:1770} Shadow Hold
-	["Into {area:1770}"] = "",
+	["Into {area:1770}"] = "进入{area:1770}",
 	-- {area:1770} Shadow Hold · {area:1763} Jaedenar
-	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "",
+	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "{area:1763}有两个洞穴，靠北、位置较高的那个就是{area:1770}。任务目标在洞穴深处。",
 
 	-- Step 12: Ulathek the Traitor
 	-- {npc:14523} Ulathek · {area:1770} Shadow Hold · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
 	-- was: ["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523}在一座桥上方的小侧室里，你下行时经过了那座桥。与他交谈后，他和四名守卫会攻击你（全部57级，均非精英）：让虚空行者抗住守卫，集中火力击杀{npc:14523}，必要时牺牲虚空行者。也可以点掉{spell:23179}光环来开战，杀死{npc:14523}，然后再喝一瓶药水：守卫会立刻停手。在药水生效时，将他的心脏带回{npc:9516}处。"
-	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "",
+	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523}在{area:1770}内。沿下坡时经过的那座桥往上走，他就在旁边的小房间里。和他交谈后，他和四名守卫会一起攻击你（都是57级，非精英）。让虚空行者扛住守卫，集中火力击杀{npc:14523}，必要时牺牲虚空行者。也可以先点掉{spell:23179}光环开战，击杀{npc:14523}后再喝一瓶药水，守卫就会立刻停手。趁药水仍生效，把他的心脏交给{npc:9516}。",
 
 	-- Step 14: Xorothian Stardust
 	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {area:1770} Shadow Hold · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
 	-- was: ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{quest:7623} 身旁的 {npc:14522} 以150金币出售 {item:18687}。只有在 {item:18802} 生效期间，他才会与你交易。"
-	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "",
+	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "在{area:1770}深处，{quest:7623}身旁的{npc:14522}以150金币出售{item:18687}。只有在{item:18802}生效期间，他才会与你交易。",
 	-- {item:18687} Xorothian Stardust · {npc:14522} Ur'dan
 	["{item:18687}, from {npc:14522}"] = "{item:18687}，来自{npc:14522}",
 
