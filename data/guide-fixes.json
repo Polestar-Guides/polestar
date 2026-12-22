@@ -26414,7 +26414,8 @@
 					"kind": "in-game-check",
 					"ref": "A player's visit to Auberdine: Elissa is upstairs from Terenthis, on the balcony that faces west."
 				}
-			]
+			],
+			"pr": 7211
 		},
 		{
 			"id": "nightelf-darkshore-elissa-upstairs",
@@ -26431,7 +26432,8 @@
 					"kind": "in-game-check",
 					"ref": "A player's visit to Auberdine: Elissa is upstairs from Terenthis, on the balcony that faces west."
 				}
-			]
+			],
+			"pr": 7211
 		}
 	]
 }
