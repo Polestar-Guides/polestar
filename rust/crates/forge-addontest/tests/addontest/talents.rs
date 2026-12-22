@@ -189,7 +189,7 @@ local function copy(b, edit)
 	edit(c.picks)
 	return c
 end
--- Vengeance needs Sanctified Judgement (an arrow): drop that pick's ranks.
+-- Vengeance needs Seal of Command. Drop that pick.
 local arrow
 for _, e in ipairs(data.edges) do if data.nodes[e[2]].name == "Vengeance" then arrow = e end end
 local fromNode = arrow[1]
@@ -229,8 +229,8 @@ emit(at(0, 5))
 emit(at(10, 20))
 emit(at(11, 20))
 emit(at(21, 31))
-local holy = plan("holy").picks[1].node
-emit(at(11, 20, nil, { [holy] = 5 }))
+local redoubt = plan("protection").picks[1].node -- Retribution also takes Holy's opener, Divine Strength.
+emit(at(11, 20, nil, { [redoubt] = 5 }))
 emit(at(51, 60))
 emit(at(0, 5, 1))
 emit(at(10, 15, 20))
@@ -384,12 +384,12 @@ T.Refresh()
 stub.runTimers()
 emit(view())
 -- A point outside the plan.
-local holy = plan("holy").picks[1].node
-TS.ranks[holy] = 1
+local redoubt = plan("protection").picks[1].node -- Retribution also takes Holy's opener, Divine Strength.
+TS.ranks[redoubt] = 1
 stub.fire("TRAIT_CONFIG_UPDATED", 7)
 stub.runTimers()
 stub.runTimers()
-local m = markOf(holy)
+local m = markOf(redoubt)
 emit({ flag = m and m:IsShown() and m.Flag:IsShown() or false })"#,
 	);
 	assert_eq!(outs[0]["ring"], true);
