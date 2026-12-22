@@ -25402,6 +25402,101 @@
 				}
 			],
 			"issue": 6748
+		},
+		{
+			"id": "horde-route-tip-1498-tauren",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/tauren/01-mulgore"
+			},
+			"tip": "Thunder Lizards and Lightning Hides on Thunder Ridge drop Singed Scales. Uzzek takes them at Far Watch Post in The Barrens, after Silverpine Forest. Watch for Halikor, a level 12 elite roaming among the lizards.",
+			"note": "The starting guide goes to Silverpine Forest first. Silverpine Forest leads to The Barrens, which has the hand-in at Far Watch Post. Keep the existing warning about Halikor.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar Horde start guide links through 03-silverpine-forest; turnin 1498 in 02-the-barrens at Far Watch Post"
+			}
+		},
+		{
+			"id": "horde-route-tip-1498-orc",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/orc/01-durotar"
+			},
+			"tip": "Thunder Lizards and Lightning Hides on Thunder Ridge drop Singed Scales. Uzzek takes them at Far Watch Post in The Barrens, after Silverpine Forest. Watch for Halikor, a level 12 elite roaming among the lizards.",
+			"note": "The starting guide goes to Silverpine Forest first. Silverpine Forest leads to The Barrens, which has the hand-in at Far Watch Post. Keep the existing warning about Halikor.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar Horde start guide links through 03-silverpine-forest; turnin 1498 in 02-the-barrens at Far Watch Post"
+			}
+		},
+		{
+			"id": "horde-route-tip-1498-troll",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/troll/01-durotar"
+			},
+			"tip": "Thunder Lizards and Lightning Hides on Thunder Ridge drop Singed Scales. Uzzek takes them at Far Watch Post in The Barrens, after Silverpine Forest. Watch for Halikor, a level 12 elite roaming among the lizards.",
+			"note": "The starting guide goes to Silverpine Forest first. Silverpine Forest leads to The Barrens, which has the hand-in at Far Watch Post. Keep the existing warning about Halikor.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar Horde start guide links through 03-silverpine-forest; turnin 1498 in 02-the-barrens at Far Watch Post"
+			}
+		},
+		{
+			"id": "horde-route-tip-1525-tauren",
+			"faction": "Horde",
+			"at": {
+				"quest": 1525,
+				"goal": "objective",
+				"objective": 2,
+				"guide": "forever/horde/tauren/01-mulgore"
+			},
+			"tip": "Savages and Storm Witches nest in Drygulch Ravine, east of Rezlak. A Storm Witch drops the Dull Storm Orb, which starts A Simmering Storm. Shamans can get the Reagent Pouch from Burning Blade Cultists near Dustwind Cave at the south end of the ravine. After Silverpine Forest, get the Fire Tar from the Razormane in The Barrens.",
+			"note": "The route passes through Silverpine Forest before the Fire Tar objective at the Razormane Camp in The Barrens.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar Mulgore next link to 03-silverpine-forest; 02-the-barrens has objective 1525.1 at Razormane camp"
+			}
+		},
+		{
+			"id": "horde-route-tip-98070-07-ashenvale",
+			"faction": "Horde",
+			"at": {
+				"quest": 98070,
+				"goal": "objective",
+				"objective": 2,
+				"guide": "forever/horde/07-ashenvale"
+			},
+			"tip": "The harpies (28–29) stand in packs and the Windcallers cast from range. Pull at the edge. Leave Grenka Bloodscreech (31) for Dorn's Test of Endurance when the guide returns to Roguefeather Den in Thousand Needles after Hillsbrad Foothills.",
+			"note": "The next chapter is Hillsbrad Foothills. The Thousand Needles chapter guides players to collect Grenka's Claw for quest 1150.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar 07-ashenvale next link to Hillsbrad Foothills; 30-40/02-thousand-needles has collect 5843 for 1150"
+			}
+		},
+		{
+			"id": "horde-route-tip-2865-gadgetzan",
+			"faction": "Horde",
+			"at": {
+				"quest": 2865,
+				"goal": "accept",
+				"guide": "forever/horde/40-50/02-feralas"
+			},
+			"tip": "Pick up both quests for the later Zul'Farrak run in the Tanaris chapter after Shen'dralas and Dustwallow Marsh. Tran'rek wants scarab shells. Trenton Lighthammer, a short walk from the flight master, wants Troll Temper from the Sandfury trolls.",
+			"note": "After this chapter, the Horde route visits Shen'dralas and Dustwallow Marsh before its Tanaris chapter shows the dungeon entrance and objectives.",
+			"source": {
+				"kind": "client",
+				"ref": "Polestar Horde 40-50/02-feralas next links via Shen'dralas and Dustwallow Marsh; 40-50/04-tanaris has enter Zul'Farrak and complete 2865 and 3042"
+			}
 		}
 	]
 }

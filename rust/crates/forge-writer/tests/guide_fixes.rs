@@ -325,3 +325,33 @@ fn black_shield_venom_sacs_loop_over_the_lurker_camps_6748() {
 	apply(&mut alliance, &[file.into()], &HashSet::from([1322]), Some("Alliance"), Records { places: Some(&places), guide_fixes: None }, None);
 	assert_eq!(alliance[file], before);
 }
+
+#[test]
+fn horde_chapter_tips_point_players_to_the_correct_later_stops() {
+	let cases = [
+		("forever/horde/orc/01-durotar.guide", "in The Barrens, after Silverpine Forest", 1),
+		("forever/horde/troll/01-durotar.guide", "in The Barrens, after Silverpine Forest", 1),
+		("forever/horde/tauren/01-mulgore.guide", "in The Barrens, after Silverpine Forest", 1),
+		("forever/horde/tauren/01-mulgore.guide", "get the Fire Tar from the Razormane in The Barrens", 1),
+		("forever/horde/07-ashenvale.guide", "Roguefeather Den in Thousand Needles after Hillsbrad Foothills", 1),
+		("forever/horde/40-50/02-feralas.guide", "Tanaris chapter after Shen'dralas and Dustwallow Marsh", 2),
+	];
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let original: BTreeMap<String, String> = cases.iter().map(|(file, _, _)| (file.to_string(), std::fs::read_to_string(root.join("guides").join(file)).unwrap().replace("\r\n", "\n"))).collect();
+	let all = document("data/guide-fixes.json");
+	let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+		let id = r["id"].as_str().unwrap();
+		id.starts_with("horde-route-tip-") || id == "1575-durotar-halikor-singed-scale"
+	}).collect::<Vec<_>>() });
+	let mut tree = original.clone();
+	let files: Vec<String> = tree.keys().cloned().collect();
+	let rows = apply(&mut tree, &files, &HashSet::new(), Some("Horde"), Records { guide_fixes: Some(&fixes), ..Default::default() }, None);
+	for (file, hint, count) in cases {
+		assert_eq!(tree[file].matches(hint).count(), count, "{file}: {hint}; records: {rows:?}");
+		assert_eq!(without_tips(&tree[file]), without_tips(&original[file]), "{file}: goal lines changed");
+	}
+	for race in ["orc/01-durotar", "troll/01-durotar", "tauren/01-mulgore"] {
+		let guide = &tree[&format!("forever/horde/{race}.guide")];
+		assert!(guide.lines().any(|line| line.contains("after Silverpine Forest") && line.contains("Halikor")));
+	}
+}
