@@ -4024,3 +4024,14 @@ test('Dun Morogh (#6683): Frostmane Hold complete 287 carries explicit cave-inte
 	);
 	assert.match(seedText, /complete 287 @21\.3,54\.2/, 'seed 01-dun-morogh.guide should pin complete 287 to @21.3,54.2');
 });
+
+test('Rethban Ore leads through the recorded cave mouth before the underground collection (#6913)', () => {
+	const guide = 'forever/alliance/04-redridge-mountains';
+	const seed = fs.readFileSync(path.join(__dirname, '..', 'forge', 'seed', 'guides', guide + '.guide'), 'utf8');
+	const step = seed.split(/\n(?=step )/).find((s) => /^\s+collect 2798 quest 347\b/m.test(s));
+	assert.ok(step && step.includes('when onquest 347'), 'the ore step is gated by Rethban Ore');
+	const { fixes } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8'));
+	const fix = fixes.find(({ at }) => at.guide === guide && at.goal === 'collect' && at.quest === 347 && at.item === 2798);
+	// The same live entrance as the warrior's Rethban Gauntlet (#2311).
+	assert.ok(fix?.rows?.before?.some((row) => /^goto 15(?:\.0)?,27\.3 map 1433 live\b/.test(row)));
+});
