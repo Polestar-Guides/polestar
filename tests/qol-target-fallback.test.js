@@ -824,3 +824,30 @@ test('Broodling Essence targets the creature before the turn-in, without treatin
 	`);
 	assert.deepEqual(rows, [['Broodling (localized)'], ['Black Broodling'], ['Tinkee Steamboil'], ['Tinkee Steamboil']]);
 });
+
+test('a quest dropper retries and clears a friendly namesake without changing direct NPC collects (#6168)', () => {
+	const rows = run(`
+		set("targetSimple", false)
+		local name = "Ornery Galestrider"
+		q.step({ { t = "collect", quest = 92684, item = 253597, itemName = "Lowlands Galestrider Tenderloin",
+			fromKind = "npc", fromId = 251707, from = name, fromNpcs = { { npc = 251707, npcName = name } } } })
+		for _, button in ipairs({ B.rows[1], PolestarTargetButton, PolestarStepButton }) do
+			local pet = unit(name)
+			world(pet, unit(name, true))
+			local miss = click(button)
+			world(unit(name, true))
+			emit({ miss, pet.mark, click(button) })
+		end
+		q.step({ { t = "collect", item = 950, itemName = "Candle", npc = 300, npcName = "Supplier" } })
+		world(unit("Supplier"))
+		emit(click(B.rows[1]))
+	`);
+	assert.equal(rows.pop().name, 'Supplier');
+	assert.equal(rows.length, 3);
+	for (const [miss, mark, hit] of rows) {
+		assert.deepEqual(outcome(miss), [false, 0, 0]);
+		assert.match(miss.macro, /targetexact \[noharm\] Ornery Galestrider/);
+		assert.equal(mark, 0);
+		assert.equal(hit.name, 'Ornery Galestrider');
+	}
+});

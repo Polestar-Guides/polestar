@@ -1715,7 +1715,7 @@ local function newGoal(verb, s, g)
 end
 
 -- side: a kill goal's own NPC's `npcFaction` ("A", "H" or "AH": friendly to
--- that side; Buttons.KillVerb), else nil.
+-- that side), "drop" for a collect's named loot source, else nil (Buttons.KillVerb).
 local function addName(n, id, special, chance, side)
 	if not Buttons.MacroSafeName(n) then return end
 	local list = goalNames[goalCount]
@@ -1856,7 +1856,11 @@ end
 local function addSource(e, rg)
 	if type(e) ~= "table" then return end
 	local N = ns.Names
-	addName((N and N.Npc(e.npc)) or e.npcName, e.npc, rankedSource(rg, e.npc))
+	-- Only the compiled quest dropper gets the kill retry (#6168). A direct
+	-- NPC, a use target or an unverified fallback may need to stay friendly.
+	local drop = goalVerb[goalCount] == "collect" and rg.quest and rg.fromKind == "npc"
+		and e.npc and e.npc == rg.fromId and not rg.npc and not rg.npcFaction and not e.npcFaction
+	addName((N and N.Npc(e.npc)) or e.npcName, e.npc, rankedSource(rg, e.npc), nil, drop and "drop")
 end
 
 -- The places in `fromNpcs` of the mobs at the spot the arrow takes for raw
@@ -2403,6 +2407,8 @@ function TL.adaptiveMacro(order, exactText, exactCount, exactKills, origKills, k
 	end
 	return bestText
 end
+-- Only the row's own name is the verified dropper, not its overflow names.
+TL.rowDropFirst = function(k) return "mob", k == 1 and "kill" or nil end
 TL.rowFriendlyFirst = function(k) return "mob", k == 1 and nil or "kill" end
 function TL.extras(n)
 	local more, marks, of = TL.more, TL.moreMark, TL.goalOf
@@ -3075,6 +3081,7 @@ end
 -- (a hostile NPC, or a guide compiled without NPC data) or the other side's
 -- keeps verb.
 function Buttons.KillVerb(verb, side)
+	if verb == "collect" and side == "drop" then return "kill" end
 	if verb ~= "kill" or not side then return verb end
 	if side == "AH" then return nil end
 	local own = ns.Compat.GetPlayerFaction()
@@ -4149,7 +4156,9 @@ do
 				-- names share its verb; only its own name has a side (TL.more). A
 				-- group row's macro holds one name: its goal's verb by its own NPC's side.
 				local verb = target.verbs[i]
-				if verb == "kill" then
+				if verb == "collect" and target.sides[i] == "drop" and first == 1 then
+					rowGoal = TL.rowDropFirst
+				elseif verb == "kill" then
 					local kv = Buttons.KillVerb(verb, target.sides[i])
 					if group or kv == "kill" or #tries == 1 then
 						rowGoal = kv
