@@ -1376,3 +1376,31 @@ fn smart_pivot_banner_appears_when_stuck_offers_alternatives_and_clears_on_progr
 	assert_eq!(out[5], json!({ "aimed": 1, "after": false }), "picking a While you're here alternative aims it and dismisses");
 	assert_eq!(out[6], false, "stays dismissed for this step");
 }
+
+#[test]
+fn qol_client_slot_quest_and_restock_plan_ignore_secret_values() {
+	let out = run(&[
+		GOODS,
+		r#"
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		local baseIsSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+
+		function UnitLevel() return SECRET end
+		C_Container.GetContainerItemQuestInfo = function() return { isQuestItem = SECRET, questID = SECRET } end
+		local slotQuest = QoL.Client.SlotQuest(0, 1)
+
+		local R = QoL.Restock
+		R.Set("drink", 20)
+		q.money = 100000
+		q.openMerchant()
+		stub.advance(1)
+		local buy = R.Plan()
+		emit({ slotQuest = slotQuest, count = #buy, item = buy[1] and buy[1].id or false, errors = #Polestar.Errors() })
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], json!({ "slotQuest": false, "count": 1, "item": 30, "errors": 0 }));
+}
