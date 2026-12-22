@@ -103,6 +103,36 @@ function SETUPS.cleanup()
 	if SETUPS.wide then LC.Remove(SETUPS.wide) end
 	SETUPS.rows, SETUPS.now, SETUPS.wide, SETUPS.value = nil, nil, nil, nil
 end
+-- Another tab's step `yards` off, the arrow's waypoint far from it: does its card show? `at` gives the zones the
+-- player, the step and the waypoint are in (1 when not given), the planner's seconds (direct: to the waypoint,
+-- there: to the step, on: from it to the waypoint) and the straight line's detour on foot. Everything given is put
+-- back after the look. `id`: a guide of the check's own, the card keeping a step's estimates for some seconds.
+local function otherTab(id, yards, at)
+	local E, C, OT = Polestar.Engine, Polestar.Compat, Polestar.UI.OtherTabCard
+	local hadNav = Polestar.Nav
+	Polestar.Nav = hadNav or {}
+	local N, STEP, WAY = Polestar.Nav, 1, 2
+	local fakes = {
+		{ E, "OtherTabPlaces", function() return { { index = 2, guideId = "Effects/" .. id, title = "Other", step = 1, stepNumber = 1, map = STEP, x = yards, y = 0 } } end },
+		{ E, "GetWaypoint", function() return { map = WAY, x = 5000, y = 0 } end },
+		{ E, "DetourSeconds", function() return at.foot end },
+		{ C, "GetPlayerWorldPosition", function() return 1, 0, 0 end },
+		{ C, "MapToWorld", function(_, x, y) return 1, x, y end },
+		{ C, "GetUnitZone", function() return 1 end },
+		{ C, "GetMapZone", function(map) return map == STEP and (at.stepZone or 1) or 2 end },
+		{ N, "EstimateTravel", function(from, to)
+			if from then return at.on end
+			return to.map == WAY and at.direct or at.there
+		end },
+	}
+	for _, f in ipairs(fakes) do f.was = rawget(f[1], f[2]); f[1][f[2]] = f[3] end
+	OT.Check()
+	local shown = OT.Shown() ~= nil
+	for _, f in ipairs(fakes) do f[1][f[2]] = f.was end
+	Polestar.Nav = hadNav
+	OT.Check()
+	return shown
+end
 return {
 	setup = function()
 		GF, F, Anim = Polestar.UI.GuideFrame, PolestarGuideFrame, Polestar.Anim
@@ -267,6 +297,17 @@ return {
 			OT.Check()
 			return shown
 		end,
+		-- 100 yd off: past the default 30, within a wider range.
+		["guideWindow.otherTabRange"] = function() return otherTab("range", 100, { direct = 60, there = 15, on = 60, foot = 90, stepZone = 3 }) end,
+		-- 500 yd off and 8 s more on the way to the arrow's waypoint.
+		["guideWindow.otherTabDetour"] = function() return otherTab("detour", 500, { direct = 60, there = 30, on = 38, foot = 8, stepZone = 3 }) end,
+		-- The same 8 s along the planned route, but 90 s in a straight line on foot.
+		["guideWindow.otherTabWayRoute"] = { with = { ["guideWindow.otherTabDetour"] = 20 },
+			probe = function() return otherTab("way", 500, { direct = 60, there = 30, on = 38, foot = 90, stepZone = 3 }) end },
+		-- 900 yd off in the zone the player stands in.
+		["guideWindow.otherTabSameZone"] = function() return otherTab("zone", 900, { direct = 60, there = 60, on = 90, foot = 200 }) end,
+		-- A 300 s trip to the waypoint, 30 s longer with a stop at the step.
+		["guideWindow.otherTabTrip"] = function() return otherTab("trip", 900, { direct = 300, there = 100, on = 230, foot = 200, stepZone = 3 }) end,
 		["guideWindow.barTextSize"] = one("count"),
 		["guideWindow.stepCount"] = one("steps"),
 		["guideWindow.guideTitle"] = { with = { ["guideWindow.stepCount"] = false }, probe = one("title") },
