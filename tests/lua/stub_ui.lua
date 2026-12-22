@@ -801,6 +801,7 @@ Nav.nearby = {
 			} },
 			{ separator = true }, { key = "bank", label = "Bank" } }
 	end,
+	PageRows = function(entry) return entry.page end,
 	Go = function(key, line) record("NearbyGo", key, line); return true end,
 }
 
