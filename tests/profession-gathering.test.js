@@ -950,3 +950,27 @@ test('Fishing + Cooking Expert ranks emit vendor Buy steps before labelled Read 
 		['Read Expert Fishing - The Bass and You', ['tip Old Man Heming sells it; it needs level 20.', 'label read-expert-fishing', 'level 20', 'train Fishing Expert "Read Expert Fishing - The Bass and You (Expert Fishing)"']],
 	]);
 });
+
+test('Herbalism keeps a newly unlocked herb that contributes substantial skill gain across sparse areas (#6365)', (t) => {
+	const B = require('../tools/lib/professions/gathering/build');
+	const { renderRoute } = require('../tools/lib/professions/gathering/steps');
+	const prof = { file: 'herbalism', skill: 'Herbalism', bands: [] };
+	const ctx = { data: { professionNamed: () => ({}) } };
+	const route = { sections: [{ from: 70, to: 100, steps: [{ gather: 100 }] }] };
+	// Starter areas dilute Briarthorn below 5% of the step's nodes. At 70 it
+	// still gives far more skill per gather than the starter herbs.
+	const herb = (name, up) => ({ name, req: T.HERB_NODES[name], up });
+	const area = (...on) => ({ area: { on }, factions: ['Horde'] });
+	const pools = area(herb('Mageroyal', 10), herb('Briarthorn', 4), herb('Earthroot', 0.1));
+	const starter = area(herb('Peacebloom', 86));
+	t.mock.method(B, 'plan', () => [{ kind: 'band', from: 70, to: 100, areas: [starter, pools] }]);
+	t.mock.method(B, 'areaRecord', (_, __, l, per, gain, want) => ({
+		map: 1413, name: l.area === pools.area ? 'Pools' : 'Starter',
+		nodes: l.area.on.filter((p) => want.kinds.includes(p.name)).map((p) => p.name),
+	}));
+	t.mock.method(B, 'areaLine', (_, rec) => rec.name + ': ' + rec.nodes.join(','));
+	const render = () => renderRoute(ctx, prof, route).text;
+	assert.match(render(), /Gather Peacebloom, Mageroyal and Briarthorn until 100\nStarter: Peacebloom\nPools: Mageroyal,Briarthorn\n/);
+	pools.area.on[1].up = 0.01;
+	assert.doesNotMatch(render(), /Briarthorn/);
+});
