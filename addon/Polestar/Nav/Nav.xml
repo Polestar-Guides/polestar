@@ -24,6 +24,9 @@
 	<Script file="TravelData.lua"/>
 	<Script file="Journey.lua"/>
 	<Script file="Nearby.lua"/>
+	<Script file="Ammo.lua"/>
+	<Script file="PetFood.lua"/>
+	<Script file="Supplies.lua"/>
 	<Script file="GoTo.lua"/>
 	<Script file="RuneStop.lua"/>
 	<Script file="LiminalScroll.lua"/>

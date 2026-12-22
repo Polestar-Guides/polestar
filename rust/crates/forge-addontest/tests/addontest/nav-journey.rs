@@ -1692,7 +1692,7 @@ fn nearby_the_vendor_page_food_and_drink_arrows_bullets_bows_and_guns_by_class_t
 	]
 	.concat());
 	let out = &out[0];
-	assert_eq!(out["hunter"], json!(["vendor", "food", "general", "arrows", "bullets", "ranged"]), "Nearest first, then what a hunter can use");
+	assert_eq!(out["hunter"], json!(["vendor", "food", "petfood", "general", "ammo", "ranged"]), "Nearest first, then what a hunter can use");
 	assert_eq!(out["mage"], json!(["vendor", "food", "general"]), "a mage uses no bow, gun or crossbow");
 	assert_eq!(out["vendor"], "Near Smith (Blacksmith)", "Fanorran is nearer, but a trainer");
 	assert_eq!(out["arrows"], json!(["Keina (Bowyer)", true]));

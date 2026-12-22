@@ -73,6 +73,13 @@ register({
 if Nav.nearby then
 	local function controls()
 		return {
+			{ kind = "toggle", key = "nav.ammoNearest", label = L["Prefer the nearest ammunition vendor"],
+				help = L["Recommended ammunition normally picks the best usable tier for your equipped bow, crossbow or gun. Turn this on to prefer the shortest trip."] },
+			{ kind = "toggle", key = "nav.ammoAlterac", label = L["Include Alterac Valley ammunition"],
+				help = L["Include Ice Threaded arrows and bullets at level 51 with Honored reputation. The supply officer may be far away."] },
+			{ kind = "dropdown", key = "nav.petFoodMode", label = L["Pet food"],
+				help = L["Balanced allows up to 20 extra seconds for stronger food. Compare travel time before price for equally useful food."],
+				choices = { { value = "balanced", label = L["Balanced"] }, { value = "nearest", label = L["Nearest"] }, { value = "best", label = L["Best"] } } },
 			{ kind = "toggle", key = "nav.nearbyMenu", label = L["Nearby services in map menus"],
 				search = "nearest vendor, repair, trainer, mailbox, bank, inn, find npc, tracking",
 				help = L["The world map's and minimap's tracking menus find the nearest trainer, vendor, inn, bank and more (/polestar near)."] },

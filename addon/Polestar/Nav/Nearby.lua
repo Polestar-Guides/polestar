@@ -127,10 +127,12 @@ local KINDS = {
 }
 local BY_KEY = {}
 for _, k in ipairs(KINDS) do BY_KEY[k.key] = k end
+BY_KEY.ammo = { key = "ammo", role = "vendor", without = "trainer", label = L["Ammunition"] }
+BY_KEY.petfood = { key = "petfood", role = "vendor", without = "trainer", label = L["Pet food"] }
 local ALIAS = {
 	inn = "innkeeper", banker = "bank", ah = "auction", auctioneer = "auction", fp = "flight",
 	flightmaster = "flight", stablemaster = "stable", reagent = "reagents", trainers = "trainer",
-	drink = "food", water = "food", arrow = "arrows", bullet = "bullets", ammo = "arrows",
+	drink = "food", water = "food", arrow = "arrows", bullet = "bullets",
 	bow = "ranged", bows = "ranged", gun = "ranged", guns = "ranged", crossbow = "ranged",
 	mail = "mailbox", post = "mailbox", goods = "general", supplies = "general",
 	bg = "battlemaster", battleground = "battlemaster", battlemasters = "battlemaster",
@@ -239,8 +241,21 @@ end
 -- character fits.
 function Nearby.Page(key)
 	local out = { { key = key, label = key == "auction" and L["Any"] or L["Nearest"] } }
+	local player = key == "vendor" and ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo()
+	local hunter = player and player.class == "HUNTER"
 	for _, k in ipairs(KINDS) do
-		if k.under == key and Nearby.Fits(k) then out[#out + 1] = { key = k.key, label = k.page or k.label } end
+		if k.under == key and Nearby.Fits(k) then
+			if hunter and k.key == "arrows" then
+				out[#out + 1] = { key = "ammo", label = BY_KEY.ammo.label, page = {
+					{ key = "ammo", label = L["Recommended"] },
+					{ key = "arrows", label = k.label },
+					{ key = "bullets", label = BY_KEY.bullets.label },
+				} }
+			elseif not hunter or k.key ~= "bullets" then
+				out[#out + 1] = { key = k.key, label = k.page or k.label }
+			end
+			if hunter and k.key == "food" then out[#out + 1] = { key = "petfood", label = BY_KEY.petfood.label } end
+		end
 	end
 	return out
 end
@@ -546,6 +561,7 @@ local function candidates(kind, line)
 		end
 		list = out
 	end
+	if kind.key == "ammo" or kind.key == "petfood" then return Nearby.SupplyPlaces(kind.key, list) end
 	if not kind.only then return list end
 	local QoL = ns.QoL
 	local keep = QoL and QoL.data and QoL.data[kind.only] or {}
@@ -596,12 +612,15 @@ function Nearby.Rank(places, here, estimate)
 		return a.id < b.id
 	end)
 	local best, bestS
+	local times = list[1].balanced and {}
 	for i = 1, math.min(RANKED, #list) do
 		local p = list[i]
 		local s = estimate(p)
 		if not s and here and tier[p] == 0 then s = sqrt(dist[p]) / RUN_SPEED end
+		if times and s then times[p] = s end
 		if s and (not bestS or s < bestS) then best, bestS = p, s end
 	end
+	if times and best then return Nearby.BalancedFood(times, best, bestS) end
 	return best or list[1], bestS
 end
 
@@ -645,7 +664,7 @@ function Nearby.Find(key, line)
 	else
 		place, seconds = Nearby.Rank(places, here, estimate)
 	end
-	if not place then return nil, rank and "rank" or "none", rank end
+	if not place or (place.product and not seconds) then return nil, rank and "rank" or "none", rank end
 	return place, seconds, rank
 end
 
@@ -714,7 +733,7 @@ function Nearby.Go(key, line)
 	if not place then
 		local why = seconds
 		if why == "kind" then
-			ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil")
+			ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil | ammo | petfood")
 		elseif why == "combat" then
 			ns.Print(L["Nearby services can be looked up after combat."])
 		elseif why == "missing" then
@@ -723,6 +742,14 @@ function Nearby.Go(key, line)
 			ns.Print(L["Nearby services need the Polestar Codex addon: turn it on in the AddOns list."])
 		elseif why == "empty" then
 			ns.Print(L["Nearby services could not read the Polestar Codex: reinstall Polestar."])
+		elseif why == "weapon" then
+			ns.Print(L["Equip a bow, crossbow or gun first."])
+		elseif why == "pet" then
+			ns.Print(L["Call your pet first."])
+		elseif why == "diet" then
+			ns.Print(L["Could not read your pet's diet."])
+		elseif why == "loading" then
+			ns.Print(L["Food information is loading. Try again shortly."])
 		elseif why == "rank" then
 			ns.Print(format(L["No %s for your side."], lower(kindLabel(key, line, rank))))
 		elseif why == "none" then
@@ -733,6 +760,7 @@ function Nearby.Go(key, line)
 		return false
 	end
 	local name = place.name
+	if place.product then name = format("%s - %s", name, ns.Compat.GetItemName(place.product.id) or place.product.name or ("#" .. place.product.id)) end
 	if BY_KEY[key].titled and place.sub and place.sub ~= "" then name = format("%s (%s)", name, place.sub) end
 	-- A trip (Nav.StartTrip): it ends at the service, or on "Back to the guide".
 	local target = Nav.SetTarget(place.map, place.x, place.y, name, place.f, BY_KEY[key].stop, place.z)
@@ -742,7 +770,9 @@ function Nearby.Go(key, line)
 	local zone = ns.Compat.GetMapName(place.map) or "?"
 	local Q = ns.QoL
 	local time = seconds and Q and Q.Duration and Q.Duration(seconds)
-	if time then
+	if place.product then
+		ns.Print(name .. " (" .. zone .. ")" .. (time and " - " .. time or ""))
+	elseif time then
 		ns.Print(format(L["Nearest %s: %s, %s, about %s away."], lower(kindLabel(key, line, rank)), name, zone, time))
 	else
 		ns.Print(format(L["Nearest %s: %s, %s."], lower(kindLabel(key, line, rank)), name, zone))
@@ -778,7 +808,7 @@ function Nearby.Command(rest)
 	local text = lower((rest or ""):match("^%s*(.-)%s*$"))
 	local word, more = text:match("^(%S+)%s*(.-)$")
 	if not word then
-		ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil")
+		ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil | ammo | petfood")
 		return
 	end
 	local key = ALIAS[word] or word
@@ -828,7 +858,15 @@ local function addMenu(_, root)
 			local page = sub:CreateButton(k.label)
 			for _, v in ipairs(Nearby.Page(k.key)) do
 				local key = v.key
-				page:CreateButton(v.label, function() Nearby.Go(key) end)
+				if v.page then
+					local subpage = page:CreateButton(v.label)
+					for _, row in ipairs(v.page) do
+						local child = row.key
+						subpage:CreateButton(row.label, function() Nearby.Go(child) end)
+					end
+				else
+					page:CreateButton(v.label, function() Nearby.Go(key) end)
+				end
 			end
 		elseif k.under then
 			-- On its page (the vendor's, the auction house's).
@@ -906,17 +944,18 @@ local function openWeaponPage(anchor, entry, opts)
 	W.ShowMenu(anchor, items, opts and opts.menuOpts)
 end
 
-local function openPage(anchor, entry, opts)
+local function openPage(anchor, entry, opts, parent)
 	local W = ns.Widgets
 	if not (W and W.ShowMenu) then return end
 	local fight = InCombatLockdown and InCombatLockdown()
 	local items = {
-		{ text = L["Back"], icon = "chevron-left", onClick = function() Nearby.ShowMenu(anchor, opts) end },
+		{ text = L["Back"], icon = "chevron-left", onClick = function() if parent then openPage(anchor, parent, opts) else Nearby.ShowMenu(anchor, opts) end end },
 		{ separator = true },
 	}
 	for _, p in ipairs(entry.page) do
-		local key = p.key
-		items[#items + 1] = { text = p.label, disabled = fight, onClick = function() Nearby.Go(key) end }
+		local key, child = p.key, p
+		items[#items + 1] = { text = p.page and (p.label .. "  \226\128\186") or p.label, disabled = fight,
+			onClick = function() if child.page then openPage(anchor, child, opts, entry) else Nearby.Go(key) end end }
 	end
 	W.ShowMenu(anchor, items, opts and opts.menuOpts)
 end
