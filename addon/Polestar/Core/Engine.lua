@@ -501,10 +501,11 @@ local function chainNeeds(g, level)
 	local set = c[level]
 	if set then return set end
 	if Own.readingProgress then error(Own.progressUnreadable, 0) end
-	-- The accepts that are not grey, needed as they are.
+	-- The required accepts that are not grey, needed as they are (an optional
+	-- accept never pins a grey prerequisite into the route, #7257).
 	local open = {}
 	for _, goal in ipairs(chain.accepts) do
-		if not Own.greyOut(goal.qlvl, level) then open[#open + 1] = goal end
+		if not goal.optional and not Own.greyOut(goal.qlvl, level) then open[#open + 1] = goal end
 	end
 	set = Own.needsFrom(chain.pres, open)
 	c[level] = set
