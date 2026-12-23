@@ -188,9 +188,10 @@ test('forever/40-50/shendralas.guide: the western pylon is repaired from its qui
 	assert.match(tips, /Necrokhan/, 'names the Necrokhans');
 	const journalStep = steps.find((s) => s.goals.some(is('accept', 93644)));
 	const collect = journalStep.goals.find((g) => g.t === 'collect' && g.item === 260347);
-	assert.deepEqual(collect.spots.filter((s) => !s.alt).map(({ x, y }) => [x, y]), [[27.30, 23.95], [26.59, 27.52]]);
 	assert.equal(collect.npc, 11559, 'target Outcasts, not Magram');
 	assert.match(journalStep.note, /Take it from the Outcast Necromancers and leave the Magram alone/, 'the journal keeps the Magram neutral');
+	assert.match(journalStep.note, /drop the journal when you kill them/, 'the journal is a mob drop, not a ground spawn (#7262)');
+	assert.ok(!journalStep.goals.some((g) => g.t === 'goto'), 'no patrol gotos that look like ground spawn pins (#7262)');
 	const village = steps.find((s) => s.goals.some((g) => g.t === 'collect' && g.item === 255656)).note || '';
 	assert.match(village, /pick the fragment up without a fight/, 'so does the fragment');
 });
