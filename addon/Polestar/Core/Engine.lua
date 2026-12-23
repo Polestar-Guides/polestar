@@ -921,20 +921,47 @@ function Own.collectFor(goal)
 end
 
 -- A `buy` (no quest) of an item a quest this guide accepts asks for (an
--- objective, the quest database: the Holy Candles for Keeping the Light On)
--- -> those accepts, so the purchase goes with its quests (#3458): left out
--- (Skip grey quests, the catch-up) or not this character's, it is no longer
--- bought, counted or kept. Nil without the quest database (read live,
--- remembered per goal once it has answered), for a buy no quest here asks
--- for, or outside the loaded guide.
+-- objective, the quest database: the Holy Candles for Keeping the Light On;
+-- or an item in a step's buy block immediately followed by a `use <item>
+-- quest <q>` that consumes one of those bought items, e.g. Traditions of the
+-- Bluff's four incense parts, #7231) -> those accepts, so the purchase goes
+-- with its quests (#3458): left out (Skip grey quests, the catch-up) or not
+-- this character's, it is no longer bought, counted or kept. Nil without the
+-- quest database (when no step-local `use` ties it), for a buy no quest here
+-- asks for, or outside the loaded guide.
 Own.buyFor = setmetatable({}, { __mode = "k" })
 function Own.boughtFor(goal)
 	if goal.t ~= "buy" or goal.quest or not goal.item or not guide then return nil end
 	local hit = Own.buyFor[goal]
 	if hit ~= nil then return hit or nil end
 	local Q, l = ns.QuestDB, layoutOf(guide)
-	if not (l.stepOf[goal] and Q and Q.IsLoaded() and Q.Asks) then return nil end
+	local s = l.stepOf[goal]
+	if not s then return nil end
 	if Own.readingProgress then error(Own.progressUnreadable, 0) end
+	local goals = guide.steps[s] and guide.steps[s].goals
+	if goals then
+		local gi
+		for i = 1, #goals do
+			if goals[i] == goal then gi = i; break end
+		end
+		if gi then
+			local lo, hi = gi, gi
+			while lo > 1 and goals[lo - 1].t == "buy" do lo = lo - 1 end
+			while hi < #goals and goals[hi + 1].t == "buy" do hi = hi + 1 end
+			local u = goals[hi + 1]
+			if u and u.t == "use" and u.quest and u.item and l.accepts[u.quest] then
+				for i = lo, hi do
+					if goals[i].item == u.item then
+						hit = {}
+						for _, a in ipairs(l.accepts[u.quest]) do hit[#hit + 1] = a.goal end
+						Own.buyFor[goal] = hit
+						return hit
+					end
+				end
+			end
+		end
+	end
+	if not (Q and Q.IsLoaded() and Q.Asks) then return nil end
 	hit = false
 	for q, list in pairs(l.accepts) do
 		if Q.Asks(q, goal.item) then
