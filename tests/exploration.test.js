@@ -141,6 +141,12 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
 });
 
+test('#7277: Eastern Plaguelands Zul\'Mashar exploration uses the recorded discovery point', () => {
+	const text = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-45-60.guide'), 'utf8');
+	assert.match(text, /explore 56\.3,16\.8 "Zul'Mashar" live/);
+	assert.doesNotMatch(text, /explore 73\.1,14\.6 "Zul'Mashar"/);
+});
+
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {
 	const o = (names, level = 10) => ({ areas: names.map((name, i) => ({ id: i + 1, name, level })) });
 	assert.deepEqual(P.goalNotes(o(['Razor Hill']), 'Horde', 30), []);
