@@ -13,126 +13,126 @@ return {
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Buy a {item:6256}"] = "",
-	["Equipped like a weapon while you fish."] = "",
+	["Buy a {item:6256}"] = "Купите предмет «{item:6256}»",
+	["Equipped like a weapon while you fish."] = "На время рыбалки экипируйте удочку как оружие.",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 2 Shiny Baubles"] = "",
+	["Buy 2 Shiny Baubles"] = "Купите 2 блестящие побрякушки",
 	-- {skill:356} Fishing
-	["A lure: +25 {skill:356} for ten minutes."] = "",
+	["A lure: +25 {skill:356} for ten minutes."] = "Наживка: +25 к навыку «{skill:356}» на 10 минут.",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Equip the {item:6256}"] = "",
+	["Equip the {item:6256}"] = "Возьмите в руки предмет «{item:6256}»",
 	-- {skill:356} Fishing
-	["{skill:356} needs the pole in your hands."] = "",
+	["{skill:356} needs the pole in your hands."] = "Для навыка «{skill:356}» нужна удочка в руках.",
 
 	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "",
-	["Every catch gives a point below 75."] = "",
-	["Cast, then right-click the bobber when it splashes."] = "",
+	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "Ловите рыбу в озёрах и у побережья до навыка 75 · {skill:356}: вкладка «Профессии» (по умолчанию K)",
+	["Every catch gives a point below 75."] = "Пока навык ниже 75, каждый улов даёт одно очко навыка.",
+	["Cast, then right-click the bobber when it splashes."] = "Забросьте удочку, затем щёлкните по поплавку правой кнопкой мыши, когда он начнёт плескаться.",
 
 	-- Step 6: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Достигните 10-го уровня",
 	-- {skill:356} Fishing
-	["Journeyman {skill:356} needs level 10."] = "",
+	["Journeyman {skill:356} needs level 10."] = "Для ранга «Подмастерье» в профессии «{skill:356}» нужен 10-й уровень.",
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
-	["Train Journeyman {skill:356}"] = "",
+	["Train Journeyman {skill:356}"] = "Освойте ранг подмастерья в профессии «{skill:356}»",
 	-- {skill:356} Fishing
-	["Needs {skill:356} skill 50 and level 10."] = "",
+	["Needs {skill:356} skill 50 and level 10."] = "Требования: навык «{skill:356}» — 50, уровень персонажа — 10.",
 
 	-- Step 8: Buy 5 Nightcrawlers
 	-- {item:6530} Nightcrawlers
-	["Buy 5 {item:6530}"] = "",
+	["Buy 5 {item:6530}"] = "Купите наживку: {item:6530} — 5 шт.",
 	-- {skill:356} Fishing
-	["A lure: +50 {skill:356} for ten minutes."] = "",
+	["A lure: +50 {skill:356} for ten minutes."] = "Наживка: +50 к навыку «{skill:356}» на 10 минут.",
 
 	-- Step 9: Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "",
-	["With the lure on, these waters lose no fish."] = "",
+	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "Ловите рыбу в озёрах и у побережья до навыка 150 · {skill:356}: вкладка «Профессии» (по умолчанию K)",
+	["With the lure on, these waters lose no fish."] = "С этой наживкой рыба здесь не срывается.",
 
 	-- Step 10: Reach level 20
-	["Reach level 20"] = "",
+	["Reach level 20"] = "Достигните 20-го уровня",
 	-- {skill:356} Fishing
-	["Expert {skill:356} needs level 20."] = "",
+	["Expert {skill:356} needs level 20."] = "Для ранга «Умелец» в профессии «{skill:356}» нужен 20-й уровень.",
 
 	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
-	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
-	["Sold there only, or at the Auction House."] = "",
+	["Buy {item:16083} · {npc:2626}, {area:35}"] = "Купите книгу: {item:16083} · Торговец: {npc:2626}, {area:35}",
+	["Sold there only, or at the Auction House."] = "Книгу можно купить только там или на аукционе.",
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "Купите и прочитайте: {item:16083} ({skill:356}, «Умелец»)"
-	["Read {item:16083}"] = "",
+	["Read {item:16083}"] = "Прочитайте книгу «{item:16083}»",
 	-- {skill:356} Fishing
-	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "Книга обучает рангу «Умелец» в профессии «{skill:356}». Требования: навык 125 и 20-й уровень.",
 
 	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 11 {item:6532}"] = "",
+	["Buy 11 {item:6532}"] = "Купите наживку: {item:6532} — 11 шт.",
 	-- {skill:356} Fishing
-	["A lure: +75 {skill:356} for ten minutes."] = "",
+	["A lure: +75 {skill:356} for ten minutes."] = "Наживка: +75 к навыку «{skill:356}» на 10 минут.",
 
 	-- Step 14: Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "Ловите рыбу в озёрах и у побережья до навыка 225 · {skill:356}: вкладка «Профессии» (по умолчанию K)",
 
 	-- Step 15: Reach level 35
 	["Reach level 35"] = "Достигните 35-го уровня",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919}'s quest needs level 35."] = "",
+	["{npc:12919}'s quest needs level 35."] = "{npc:12919} даёт задание с 35-го уровня.",
 
 	-- Step 16: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
-	["His island lies off the coast south of Theramore."] = "",
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "Примите задание «{quest:6607}» · {npc:12919}, {zone:1445}",
+	["His island lies off the coast south of Theramore."] = "Его остров находится у побережья к югу от Терамора.",
 
 	-- Step 17: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
-	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
-	["It bites only here, about one catch in five."] = "",
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "Поймайте рыбу «{item:16968}» · {zone:1443} · {skill:356}: вкладка «Профессии» (по умолчанию K)",
+	["It bites only here, about one catch in five."] = "Эта рыба клюёт только здесь и попадается примерно раз на пять уловов.",
 
 	-- Step 18: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 2 {item:6532}"] = "",
+	["Buy 2 {item:6532}"] = "Купите: {item:6532} (2 шт.)",
 	-- {zone:1444} Feralas
-	["Fish get away in {zone:1444} below 300."] = "",
+	["Fish get away in {zone:1444} below 300."] = "{zone:1444}: если навык ниже 300, рыба срывается с крючка.",
 
 	-- Step 19: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
-	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "Поймайте рыбу «{item:16967}» · {zone:1444} · {skill:356}: вкладка «Профессии» (по умолчанию K)",
 
 	-- Step 20: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
-	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "Поймайте рыбу «{item:16969}» · {zone:1434} · {skill:356}: вкладка «Профессии» (по умолчанию K)",
 
 	-- Step 21: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
-	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "Поймайте рыбу «{item:16970}» · {zone:1435} · {skill:356}: вкладка «Профессии» (по умолчанию K)",
 
 	-- Step 22: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "Сдайте задание «{quest:6607}» · {npc:12919}, {zone:1445}",
 
 	-- Step 23: Train Artisan Fishing
 	-- {skill:356} Fishing
-	["Train Artisan {skill:356}"] = "",
+	["Train Artisan {skill:356}"] = "Станьте искусником в профессии «{skill:356}»",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919} teaches it after his quest."] = "",
+	["{npc:12919} teaches it after his quest."] = "{npc:12919} обучит вас после того, как вы выполните его задание.",
 
 	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 16 {item:6532}"] = "",
+	["Buy 16 {item:6532}"] = "Купите наживку: {item:6532} — 16 шт.",
 
 	-- Step 25: Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "Ловите рыбу в озёрах и у побережья до навыка 300 · {skill:356}: вкладка «Профессии» (по умолчанию K)",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:356} trainer of your faction teaches Apprentice {skill:356} (character level 5); the arrow picks the nearest. Buy a {item:6256} from a trade goods or fishing vendor and equip it."] = "Любой учитель вашей фракции ({skill:356}) обучает навыку {skill:356}, ранг «Ученик» (уровень персонажа 5); стрелка ведет к ближайшему. Купите у торговца товарами или рыболовными принадлежностями: {item:6256} – и наденьте ее.",
