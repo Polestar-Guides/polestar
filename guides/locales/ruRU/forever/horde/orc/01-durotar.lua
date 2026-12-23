@@ -55,9 +55,9 @@ return {
 	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 7: Paladin trainer
-	["Paladin trainer"] = "",
+	["Paladin trainer"] = "Учитель паладинов",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {area:363} Valley of Trials
-	["{npc:246344} in {zone:1456}; {area:363} has no paladin trainer"] = "",
+	["{npc:246344} in {zone:1456}; {area:363} has no paladin trainer"] = "{npc:246344} — в городе {zone:1456}. В локации {area:363} нет учителя паладинов",
 
 	-- Step 8: Druid trainer
 	["Druid trainer"] = "Учитель друидов",
@@ -67,7 +67,7 @@ return {
 	-- Step 9: Back to the Den
 	["Back to the Den"] = "Назад к Логову",
 	-- {npc:11378} Foreman Thazz'ril
-	["{npc:11378}, at the lumber pile east of the Den"] = "",
+	["{npc:11378}, at the lumber pile east of the Den"] = "{npc:11378}, у штабеля брёвен к востоку от Логова",
 
 	-- Step 10: Lazy Peons
 	-- {quest:5441} Lazy Peons · {item:16114} Foreman's Blackjack
@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
-	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "Только {item:6635} позволит увидеть {npc:5891} в локации {area:639}.",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}, ориентир: {area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
@@ -118,7 +118,7 @@ return {
 	-- plural, as words: Hexed Pendants = {item:275724} Hexed Pendant
 	["{npc:266881}: enchanters only, the residue is disenchanted from Hexed Pendants"] = "{npc:266881}: только для зачарователей – остаток получают, распыляя проклятые подвески",
 	-- {npc:5880} Un'Thuwa
-	["{npc:5880}, the mage trainer in Sen'jin"] = "",
+	["{npc:5880}, the mage trainer in Sen'jin"] = "{npc:5880}, учитель магов в деревне Сен'джин",
 
 	-- Step 22: Brakk's campfire
 	-- {npc:265809} Brakk
@@ -172,11 +172,11 @@ return {
 
 	-- Step 32: Razor Hill
 	-- {npc:266940} Turroc
-	["{npc:266940}, on the east side of town; inside"] = "",
+	["{npc:266940}, on the east side of town; inside"] = "{npc:266940}, внутри здания в восточной части города",
 
 	-- Step 33: Razor Hill
 	-- {npc:3191} Cook Torka
-	["{npc:3191}: Camping 101 asks you to learn it"] = "",
+	["{npc:3191}: Camping 101 asks you to learn it"] = "{npc:3191}: освойте навык для задания «Основы походного дела»",
 	-- {npc:6928} Innkeeper Grosk
 	["{npc:6928}, inside"] = "{npc:6928}, внутри",
 	-- {npc:3147} Furl Scornbrow
@@ -256,50 +256,50 @@ return {
 
 	-- Step 50: Deathskip to Sen'jin Village
 	-- {area:367} Sen'jin Village
-	["Deathskip to {area:367}"] = "",
+	["Deathskip to {area:367}"] = "Короткий путь через смерть: {area:367}",
 	-- {npc:3206} Voodoo Troll · {npc:6491} Spirit Healer
-	["Die to the mobs at 66.9,87.2 ({npc:3206}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "",
+	["Die to the mobs at 66.9,87.2 ({npc:3206}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "Дайте противникам в точке 66.9,87.2 убить вас ({npc:3206}): если погибнете там, попадёте на нужное кладбище. Освободите дух и согласитесь на воскрешение, которое предложит {npc:6491}.",
 
 	-- Step 56: Level 10
-	["Level 10"] = "",
+	["Level 10"] = "Уровень 10",
 	-- {area:362} Razor Hill · {quest:96825} This Fruit Could Bite Back
 	-- was: ["Top up here to level 10: {quest:840}, at {area:362}, needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "Добейте здесь 10-й уровень: для задания {quest:840} ({area:362}) нужен 10-й уровень.\nКолючие груши для задания {quest:96825} растут у этих хижин: собирайте их, пока убиваете монстров."
-	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "",
+	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "Доберите здесь опыт до 10-го уровня: классовое задание в поселении {area:362} доступно с 10-го уровня.\nУ этих хижин растут плоды кактуса для задания «{quest:96825}». Собирайте их, пока набираете опыт.",
 	-- {npc:3111} Razormane Quilboar
 	["grind on {npc:3111}"] = "убивайте: {npc:3111}",
 
 	-- Step 57: Razor Hill
 	-- {npc:3336} Takrin Pathseeker · {npc:3337} Kargal Battlescar · {npc:5907} Kranal Fiss
-	["{npc:3336}: {npc:3337} is on the way to {npc:5907}"] = "",
+	["{npc:3336}: {npc:3337} is on the way to {npc:5907}"] = "{npc:3336}: по пути вам встретится {npc:3337}, а дальше вас ждёт {npc:5907}",
 
 	-- Step 58: Far Watch Post
 	-- {area:814} Southfury River · {npc:3337} Kargal Battlescar · {area:379} Far Watch Post · {npc:5907} Kranal Fiss
-	["West over the {area:814} bridge: {npc:3337} stands at {area:379} above it, on your way to {npc:5907}."] = "",
+	["West over the {area:814} bridge: {npc:3337} stands at {area:379} above it, on your way to {npc:5907}."] = "Перейдите по мосту на запад ({area:814}). Над мостом находится {area:379}, там стоит {npc:3337}. Это по пути к месту, где вас ждёт {npc:5907}.",
 
 	-- Step 63: Kranal Fiss
 	-- {area:814} Southfury River · {area:379} Far Watch Post · {npc:5907} Kranal Fiss
-	["West over the {area:814} bridge, past {area:379} and on along the ridge: {npc:5907} stands alone above the Razormane camp."] = "",
+	["West over the {area:814} bridge, past {area:379} and on along the ridge: {npc:5907} stands alone above the Razormane camp."] = "Перейдите по мосту на запад ({area:814}). По пути вам встретится {area:379}: минуйте заставу и идите дальше вдоль гребня. Над лагерем Иглогривых в одиночестве стоит {npc:5907}.",
 
 	-- Step 64: Telf Joolam
 	-- {zone:1411} Durotar · {npc:5900} Telf Joolam
-	["Back over the bridge and south along the {zone:1411} bank of the river to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "",
+	["Back over the bridge and south along the {zone:1411} bank of the river to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "Вернитесь через мост в зону {zone:1411} и идите на юг по берегу реки до узкой тропы, ведущей в гору. На вершине {npc:5900} присматривает за святилищем. На подъёме держитесь подальше от края, а обратно спускайтесь той же тропой.",
 
 	-- Step 65: Razormane Grounds
 	["Quilboars and scouts hold the huts west of town, where the prickly pears grow; dustrunners and battleguards hold the camps farther west."] = "Свинобразы и разведчики занимают хижины к западу от городка, где растут колючие груши; пылебеги и боевые стражи – лагеря дальше к западу.",
 
 	-- Step 66: Rezlak
 	-- {zone:1454} Orgrimmar · {npc:3293} Rezlak
-	["Head north-east to the road toward {zone:1454}. {npc:3293} camps beside it; the stolen sacks lie along the road south of him."] = "",
+	["Head north-east to the road toward {zone:1454}. {npc:3293} camps beside it; the stolen sacks lie along the road south of him."] = "Идите на северо-восток к дороге в город {zone:1454}. У дороги разбил лагерь {npc:3293}. Украденные мешки лежат вдоль дороги к югу от него.",
 
 	-- Step 67: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {area:371} Dustwind Cave · {item:6652} Reagent Pouch
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "",
+	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}. Shamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}."] = "Дикарки и ведьмы бури обитают в локации {area:370}, к востоку от места, где стоит {npc:3293}. С ведьмы бури падает {item:277661}. Шаманам: на южном конце лощины, возле локации {area:371}, с сектантов Пылающего Клинка падает {item:6652}.",
 
 	-- Step 68: Deathskip to Northern Durotar
-	["Deathskip to Northern Durotar"] = "",
+	["Deathskip to Northern Durotar"] = "На север Дуротара через кладбище",
 	-- {npc:3118} Dustwind Storm Witch · {npc:6491} Spirit Healer
-	["Die to the mobs at 52.0,21.4 ({npc:3118}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "",
+	["Die to the mobs at 52.0,21.4 ({npc:3118}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "Дайте противникам в точке 52.0,21.4 ({npc:3118}) убить вас: если умрёте там, попадёте на это кладбище. Высвободите дух и согласитесь на воскрешение, которое предложит {npc:6491}.",
 
 	-- Step 71: Thunder Ridge: kill these as you meet them
 	-- {area:369} Thunder Ridge
@@ -332,7 +332,7 @@ return {
 
 	-- Step 78: Paladin trainer
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {area:362} Razor Hill
-	["{npc:246344} in {zone:1456}; {area:362} has no paladin trainer"] = "",
+	["{npc:246344} in {zone:1456}; {area:362} has no paladin trainer"] = "{zone:1456}: здесь вас обучит {npc:246344}. В поселении {area:362} учителя паладинов нет.",
 
 	-- Step 79: Druid trainer
 	-- {npc:3034} Sheal Runetotem · {zone:1412} Mulgore · {area:362} Razor Hill
@@ -340,13 +340,13 @@ return {
 
 	-- Step 80: Razor Hill
 	-- {area:362} Razor Hill · {npc:3139} Gar'Thok · {npc:3142} Orgnil Soulscar
-	["Back to {area:362}: {npc:3139}, then {npc:3142}."] = "",
+	["Back to {area:362}: {npc:3139}, then {npc:3142}."] = "Вернитесь в поселение {area:362}. Сначала вас ждёт {npc:3139}, затем {npc:3142}.",
 	-- {npc:3169} Tarshaw Jaggedscar · {npc:5810} Uzzek · {area:379} Far Watch Post
-	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "",
+	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "Внутри вас ждёт {npc:3169} с заданием. Его принимает {npc:5810} по пути из поселения, в точке {area:379}.",
 	-- {npc:3294} Ophek · {npc:5875} Gan'rul Bloodeye · {zone:1454} Orgrimmar
-	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "",
+	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "У таверны вас ждёт {npc:3294} с заданием. Его принимает {npc:5875} в городе {zone:1454}.",
 	-- {npc:3336} Takrin Pathseeker · {npc:3337} Kargal Battlescar · {area:379} Far Watch Post · {zone:1413} The Barrens
-	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "",
+	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "{npc:3336} даёт задание. Его принимает {npc:3337} в точке {area:379}, по маршруту гайда «{zone:1413}».",
 
 	-- Step 81: Spitelash naga
 	["Spitelash naga"] = "Наги Бича Злобы",
@@ -368,11 +368,11 @@ return {
 
 	-- Step 86: Valley of Strength
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:268701} Thatog · {object:172982} Valley of Strength · {object:173016} Borstan's Firepit
-	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "",
+	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "Главные ворота города {zone:1454} чуть западнее места {area:817}. Район {object:172982}: у банка стоит {npc:268701}, а в нескольких шагах к северу находится {object:173016}.",
 
 	-- Step 87: The Drag
 	-- {npc:3348} Kor'geld · {npc:3347} Yelmak · {npc:11046} Whuut
-	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "",
+	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "Идите дальше по Волоку. {npc:3348} и {npc:3347} держат алхимическую лавку, а по соседству вас ждёт {npc:11046}.",
 
 	-- Step 88: Valley of Honor
 	-- {object:172958} Valley of Honor
@@ -380,14 +380,14 @@ return {
 
 	-- Step 90: Thrall
 	-- {object:172957} Valley of Wisdom · {npc:4949} Thrall · {npc:3230} Nazgrel
-	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "",
+	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "В конце Волока начинается {object:172957}. Здесь находится крепость Громмаш: на троне сидит {npc:4949}, а у двери стоит {npc:3230}.",
 	-- {npc:3230} Nazgrel · {quest:831} The Admiral's Orders
-	["{npc:3230}, in Grommash Hold: {quest:831}"] = "",
+	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230} в крепости Громмаш: {quest:831}.",
 
 	-- Step 91: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi
 	-- plural, as words: Smooth Boulders = {item:277952} Smooth Boulder
-	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "",
+	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "{npc:268684} и {npc:268682} сидят за крепостью Громмаш. Вокруг них лежат гладкие валуны.",
 
 	-- Step 92: Back to Durotar
 	-- {zone:1411} Durotar
@@ -401,7 +401,7 @@ return {
 	-- {quest:827} Skull Rock · {item:4871} Searing Collar · {npc:3204} Gazz'uz · {item:4903} Eye of Burning Shadow
 	["Burning Blade cultists hold the caves of {quest:827}; any of them drops a {item:4871}. {npc:3204}, a level 14 warlock, stands deep inside and drops the {item:4903}.\nCareful: voidwalkers fight beside the Burning Blade cultists in {quest:827} and {npc:3204} (14) waits at the back with his own: pull one cultist at a time near the entrance for the collars. The {item:4903} is optional: leave {npc:3204} unless you are 13 or have a friend."] = "Культисты (Пылающий Клинок) занимают пещеры ({quest:827}); {item:4871} падает с любого. {npc:3204}, чернокнижник 14-го уровня, стоит в глубине, с него падает {item:4903}.\nОсторожно: в пещерах ({quest:827}) рядом с культистами Пылающего Клинка сражаются демоны Бездны, а {npc:3204} (14) ждет в глубине со своим: выманивайте культистов по одному у входа ради ошейников. {item:4903} – по желанию: не трогайте NPC {npc:3204}, если вы ниже 13-го уровня и без друга.",
 	-- {item:14544} Lieutenant's Insignia
-	["{item:14544}, from the same cultists; below ground"] = "",
+	["{item:14544}, from the same cultists; below ground"] = "{item:14544} выпадает из тех же сектантов под землёй.",
 
 	-- Step 95: Tablet of Verga
 	-- {object:58595} Burning Blade Stash · {area:817} Skull Rock
@@ -409,17 +409,17 @@ return {
 
 	-- Step 97: Razor Hill
 	-- {area:362} Razor Hill · {npc:3171} Thotar · {npc:5810} Uzzek · {area:379} Far Watch Post · {quest:99051} Threat from Below · {npc:3142} Orgnil Soulscar · {zone:1413} The Barrens
-	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "",
+	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "Вернитесь в поселение {area:362}. Здесь {npc:3171} даёт задание на следующего зверя. Отсюда же начинается путь к месту {area:379}, где ждёт {npc:5810}. Для всех остальных: {quest:99051} принимает {npc:3142}. Сдайте задание, когда маршрут гайда «{zone:1413}» пройдёт через поселение {area:362} по пути из зоны.",
 
 	-- Step 98: Razor Hill
 	-- {npc:3142} Orgnil Soulscar · {quest:99051} Threat from Below
-	["{npc:3142}: {quest:99051}, if not handed in yet"] = "",
+	["{npc:3142}: {quest:99051}, if not handed in yet"] = "{npc:3142} принимает {quest:99051}. Сдайте задание, если ещё не сделали этого.",
 	-- {npc:3142} Orgnil Soulscar · {npc:275666} Aggor the Young
 	["{npc:3142}: {npc:275666}, an elite sea giant"] = "{npc:3142}: {npc:275666}, элитный морской великан",
 
 	-- Step 99: Aggor the Young
 	-- {npc:275666} Aggor the Young · {zone:1411} Durotar
-	["{npc:275666}, a young sea giant, walks {zone:1411}'s north coast, north of the naga beach. {npc:275666} is elite: grouping up is advised."] = "",
+	["{npc:275666}, a young sea giant, walks {zone:1411}'s north coast, north of the naga beach. {npc:275666} is elite: grouping up is advised."] = "{zone:1411}: молодой морской великан {npc:275666} бродит по северному побережью, к северу от пляжа с нагами. {npc:275666} — элитный противник, лучше соберите группу.",
 	-- {npc:3142} Orgnil Soulscar · {area:362} Razor Hill
 	["{npc:3142}, back in {area:362}"] = "{npc:3142}, снова здесь: {area:362}",
 
@@ -428,11 +428,11 @@ return {
 	-- plural, as words: Armored Scorpids = {npc:3126} Armored Scorpid
 	["Armored Scorpids crawl over the plains west of {area:362}. Tame one, then return to {npc:3171}."] = "Бронескорпы ползают по равнинам к западу от места {area:362}. Приручите одного, затем вернитесь к персонажу {npc:3171}.",
 	-- {npc:3171} Thotar · {npc:3352} Ormak Grimshot · {zone:1454} Orgrimmar · {spell:5149} Beast Training
-	["{npc:3171}: {npc:3352} in {zone:1454} teaches {spell:5149}"] = "",
+	["{npc:3171}: {npc:3352} in {zone:1454} teaches {spell:5149}"] = "{npc:3171} направляет вас в город {zone:1454}. Там {npc:3352} обучает умению «{spell:5149}».",
 
 	-- Step 101: Far Watch Post
 	-- {area:362} Razor Hill · {area:814} Southfury River · {npc:3337} Kargal Battlescar · {npc:5810} Uzzek · {area:379} Far Watch Post · {zone:1411} Durotar · {zone:1454} Orgrimmar
-	["West from {area:362} over the {area:814} bridge: {npc:3337} and {npc:5810} stand together at {area:379} above it. From there the road north through {zone:1411} leads to {zone:1454}."] = "",
+	["West from {area:362} over the {area:814} bridge: {npc:3337} and {npc:5810} stand together at {area:379} above it. From there the road north through {zone:1411} leads to {zone:1454}."] = "От поселения {area:362} идите на запад и перейдите мост через реку ({area:814}). Над мостом находится {area:379}, где рядом стоят {npc:3337} и {npc:5810}. Оттуда дорога на север через зону {zone:1411} ведёт в город {zone:1454}.",
 
 	-- Step 102: Thunder lizards on the way north
 	["Thunder lizards on the way north"] = "Рокочущие ящерицы по пути на север",
@@ -443,7 +443,7 @@ return {
 	-- Step 104: Ormak Grimshot
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:3352} Ormak Grimshot · {object:172958} Valley of Honor
 	-- was: ["Follow the road north from {area:379} to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "Идите по дороге на север от места {area:379} к главным воротам ({zone:1454}), чуть к западу от места {area:817}. {npc:3352} стоит с учителями охотников, ориентир: {object:172958}."
-	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "",
+	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "Идите к главным воротам города {zone:1454}, чуть западнее места {area:817}. Нужный район — {object:172958}: там {npc:3352} стоит рядом с учителями охотников.",
 
 	-- Step 105: Hanashi
 	-- {npc:2704} Hanashi · {object:172958} Valley of Honor
@@ -453,7 +453,7 @@ return {
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "В {zone:1454}",
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {area:379} Far Watch Post · {quest:829} Neeru Fireblade · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest · {zone:1413} The Barrens
-	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "",
+	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "Идите к главным воротам города {zone:1454}, чуть западнее места {area:817} (воинам — на север по дороге от места {area:379}). Следующий гайд начинается в городе {zone:1454}: задание сектантов принимает {quest:829}, а учителя обучают новым рангам способностей. От башен за воротами отправляется дирижабль для продолжения пути в зоны {zone:1420} и {zone:1421}. После Серебряного бора вас ждут {zone:1413}.",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{zone:1454}: {object:172982}",
 

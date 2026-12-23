@@ -10,11 +10,11 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "Летите сюда: {area:1637}",
 	-- {area:2408} Shadowprey Village · {area:1637} Orgrimmar
-	["Fly from {area:2408} to {area:1637}."] = "",
+	["Fly from {area:2408} to {area:1637}."] = "Летите по маршруту {area:2408} → {area:1637}.",
 
 	-- Step 2: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
-	["Fly from {area:2408} to {area:1638} and train with {npc:3033} on {area:1639}; fly on to {zone:1454} from there."] = "",
+	["Fly from {area:2408} to {area:1638} and train with {npc:3033} on {area:1639}; fly on to {zone:1454} from there."] = "Летите по маршруту {area:2408} → {area:1638}. Освойте новые навыки: ваш учитель — {npc:3033}, место — {area:1639}. Оттуда летите дальше: пункт назначения — {zone:1454}.",
 
 	-- Step 3: Back to Orgrimmar
 	-- {area:1637} Orgrimmar
@@ -24,14 +24,14 @@ return {
 
 	-- Step 4: Keldran
 	-- {npc:5640} Keldran · {object:172961} Valley of Spirits
-	["{npc:5640} stands in the {object:172961} on the west side of the city."] = "",
+	["{npc:5640} stands in the {object:172961} on the west side of the city."] = "{npc:5640} стоит в западной части города, в районе {object:172961}.",
 
 	-- Step 5: Orgrimmar trainers
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} trainers"] = "Учителя: {zone:1454}",
-	["Train while you are in the city."] = "",
+	["Train while you are in the city."] = "Пока вы в городе, изучите новые навыки.",
 	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {area:720} Fray Island
-	["{npc:3354}, {object:172958}: for {area:720} in 30-40/04 (offered from level 30)"] = "",
+	["{npc:3354}, {object:172958}: for {area:720} in 30-40/04 (offered from level 30)"] = "{npc:3354}, {object:172958}: возьмите задание для этапа «{area:720}» в гайде 30-40/04 (доступно с 30-го уровня)",
 
 	-- Step 6: Fly to Ratchet
 	-- {area:392} Ratchet
@@ -51,7 +51,7 @@ return {
 	-- {quest:1111} Wharfmaster Dizzywig
 	["{quest:1111}, on the docks"] = "{quest:1111}, на причале",
 	-- {quest:1111} Wharfmaster Dizzywig · {quest:1112} Parts for Kravel · {area:2240} Mirage Raceway
-	["{quest:1111}: {quest:1112}, handed in on the {area:2240} stop in 30-40/04"] = "",
+	["{quest:1111}: {quest:1112}, handed in on the {area:2240} stop in 30-40/04"] = "После {quest:1111} возьмите {quest:1112}. Сдайте на остановке «{area:2240}» в гайде 30-40/04.",
 
 	-- Step 8: Boat to Booty Bay
 	-- {area:35} Booty Bay
@@ -59,11 +59,11 @@ return {
 
 	-- Step 9: Tokal
 	-- {npc:215643} Tokal · {object:56910} Salty Sailor Tavern · {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
-	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it inside the tavern, a few steps away."] = "",
+	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it inside the tavern, a few steps away."] = "{npc:215643}, на поиски которого вас отправил Биббли, ждёт рядом с заведением «{object:56910}». Ему нужен {item:4600}: его продаёт {npc:2832} внутри таверны, в нескольких шагах.",
 	-- {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
-	["{item:4600}, from {npc:2832}"] = "",
+	["{item:4600}, from {npc:2832}"] = "{item:4600} — продаёт {npc:2832}",
 	-- {npc:215643} Tokal · {quest:79242} No Honor Among Thieves · {zone:1417} Arathi Highlands
-	["{npc:215643}: {quest:79242}, on the eastern coast of {zone:1417} in 30-40/05"] = "",
+	["{npc:215643}: {quest:79242}, on the eastern coast of {zone:1417} in 30-40/05"] = "{npc:215643}: возьмите {quest:79242} для восточного побережья зоны {zone:1417} в гайде 30-40/05",
 
 	-- Step 10: Booty Bay
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:2858} Gringer
@@ -73,7 +73,7 @@ return {
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, inside"] = "{npc:2495}, внутри",
 	-- {npc:2498} Crank Fizzlebub
-	["{npc:2498}, inside, on the bottom floor"] = "",
+	["{npc:2498}, inside, on the bottom floor"] = "{npc:2498} — внутри, на нижнем этаже",
 	-- {npc:2496} Baron Revilgaz
 	["{npc:2496}, upstairs"] = "{npc:2496}, на втором этаже",
 	-- {npc:737} Kebok
@@ -87,7 +87,7 @@ return {
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497}: для Нагорья Арати, позже по маршруту",
 	-- {npc:5814} Innkeeper Thulbek
-	["{npc:5814}, by the flight master"] = "",
+	["{npc:5814}, by the flight master"] = "{npc:5814} — рядом с распорядителем полётов",
 
 	-- Step 12: Nesingwary's camp
 	["Nesingwary's camp"] = "Лагерь Эрнестуэя",
@@ -98,50 +98,50 @@ return {
 	-- {area:100} Nesingwary's Expedition
 	["{area:100}: kill these as you meet them"] = "{area:100}: убивайте их по пути",
 	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk · Young Stranglethorn Tigers = {npc:681} Young Stranglethorn Tiger · Young Panthers = {npc:683} Young Panther · Stranglethorn Raptors = {npc:685} Stranglethorn Raptor
-	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults."] = "Речные кроколиски лежат вдоль реки ниже лагеря. Молодые тигры Тернистой долины бродят к западу от лагеря, молодые пантеры — к востоку. Ящеры Тернистой долины (33–34) охотятся на полянах к юго-западу от лагеря. Осторожно: если нападёте на взрослых ящеров у гнезда, в бой вступят и детёныши.",
 
 	-- Step 14: Bloodscalp Tusks
 	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
-	["Bloodscalp Tusks"] = "",
+	["Bloodscalp Tusks"] = "Клыки троллей Кровавого Скальпа",
 	-- {item:4614} Pendant of Myzrael
-	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "",
+	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "Обойдите по этому маршруту крайние восточные лагеря троллей Кровавого Скальпа. Не заходите вглубь северо-западной части Зул’Кунды: там берсерки 36–37-го уровня. Бивень может выпасть с любого тролля племени. Изредка выпадает {item:4614} — если повезёт, прочитайте надпись.",
 
 	-- Step 15: Crystal in the Mountains
 	-- {item:4614} Pendant of Myzrael · {quest:635} Crystal in the Mountains
-	["If a {item:4614} dropped from the Bloodscalp trolls, read it to start {quest:635}."] = "",
+	["If a {item:4614} dropped from the Bloodscalp trolls, read it to start {quest:635}."] = "Если с троллей Кровавого Скальпа вам выпал предмет {item:4614}, прочитайте надпись, чтобы начать задание {quest:635}.",
 
 	-- Step 17: Stranglethorn Tigers and Panthers
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
-	["Stranglethorn Tigers and Panthers"] = "",
+	["Stranglethorn Tigers and Panthers"] = "Тигры Тернистой долины и пантеры",
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
-	["Stranglethorn Tigers (32) roam the hills west of the camp and toward {area:37}; Panthers (32) roam the clearings west and south-west of the camp."] = "",
+	["Stranglethorn Tigers (32) roam the hills west of the camp and toward {area:37}; Panthers (32) roam the clearings west and south-west of the camp."] = "Тигры Тернистой долины (32) бродят по холмам к западу от лагеря и дальше в сторону локации {area:37}. Пантеры (32) встречаются на полянах к западу и юго-западу от лагеря.",
 
 	-- Step 18: Nesingwary's camp
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "",
+	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "{npc:718} (охоту на пантер-тенебрюхов оставьте до возвращения в Тернистую долину на 38–40-м уровне)",
 
 	-- Step 19: Elder Stranglethorn Tigers
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
-	["Elder Stranglethorn Tigers"] = "",
+	["Elder Stranglethorn Tigers"] = "Старые тигры Тернистой долины",
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
-	["The Elder Stranglethorn Tigers (34-35) roam the hills south-west of Nesingwary's camp."] = "",
+	["The Elder Stranglethorn Tigers (34-35) roam the hills south-west of Nesingwary's camp."] = "Старые тигры Тернистой долины (34–35) бродят по холмам к юго-западу от лагеря Эрнестуэя.",
 
 	-- Step 20: Lake Nazferiti: Venture Co. Geologists
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist
-	["{area:37}: Venture Co. Geologists"] = "",
+	["{area:37}: Venture Co. Geologists"] = "{area:37}: геологи Торговой Компании",
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent
-	["East of the tigers, the Venture Co. Geologists (34-36) who carry Tumbled Crystals work the eastern shore of {area:37}. Stick to the outer eastern camps, well clear of the Venture Co. Agents (39) by the western house."] = "",
+	["East of the tigers, the Venture Co. Geologists (34-36) who carry Tumbled Crystals work the eastern shore of {area:37}. Stick to the outer eastern camps, well clear of the Venture Co. Agents (39) by the western house."] = "К востоку от тигров находится {area:37}. На восточном берегу работают геологи Торговой Компании (34–36), с которых выпадают полированные кристаллы. Держитесь крайних восточных лагерей, подальше от агентов Торговой Компании (39) у западного дома.",
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
-	["Tumbled Crystals, eastern shore geologists"] = "",
+	["Tumbled Crystals, eastern shore geologists"] = "Полированные кристаллы — с геологов на восточном берегу",
 
 	-- Step 21: Nesingwary's camp
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "",
+	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "Вернитесь на север в лагерь. Следующие цели — {npc:729} (37) и пантеры-тенебрюхи (37–38). Оставьте их до возвращения в Тернистую долину на 38–40-м уровне.",
 
 	-- Step 22: Thoroughly Scavenged Supplies
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words) · {quest:97328} Anything of Value · {area:102} Ruins of Zul'Kunda
@@ -151,22 +151,22 @@ return {
 	-- Step 23: The Savage Coast: Crystal Spine Basilisks
 	-- {area:301} The Savage Coast
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["{area:301}: Crystal Spine Basilisks"] = "",
+	["{area:301}: Crystal Spine Basilisks"] = "{area:301}: хрустогребневые василиски",
 	-- {area:301} The Savage Coast · {area:101} Kurzen's Compound
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "",
+	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "Идите дальше на запад мимо припасов. Ваша цель — {area:301}: у скал водятся хрустогребневые василиски (32–34). Держитесь этой западной полосы берега. Восточнее находится {area:101} — туда не заходите.",
 
 	-- Step 24: Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {quest:189} Bloodscalp Ears · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "",
+	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "{npc:268992} в плену на восточной окраине локации {area:102}. На юге похищенные грузы лежат примерно у 24.3,12.2. К востоку от пленника ({npc:268992}), около 26.3,13.4, убивайте повелителей зверей, мистиков и разведчиков из племени Кровавого Скальпа (34–35): так вы соберёте уши для задания {quest:189}, а заодно вам может выпасть {item:277957} для освобождения пленника. Держитесь южной и восточной окраин: глубже стоят берсерки и охотники за головами (36–37). Ключ выпадает редко (~5%). Если все уши уже собраны, а ключа так и нет, пленника ({npc:268992}) можно пропустить и идти дальше.",
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
-	["Stolen Shipments, in the southern ruins"] = "",
+	["Stolen Shipments, in the southern ruins"] = "Похищенные грузы — в южной части руин",
 	-- {quest:189} Bloodscalp Ears · {npc:268992} Zimmix Sputterspark
-	["{quest:189}, alongside {npc:268992}'s key"] = "",
+	["{quest:189}, alongside {npc:268992}'s key"] = "{quest:189} — выполняйте, пока ищете ключ для освобождения пленника: {npc:268992}",
 	-- {item:277957} Primitive Key · {npc:268992} Zimmix Sputterspark
 	-- plural, as words: Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "",
+	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "{item:277957} — с повелителей зверей и разведчиков племени Кровавого Скальпа к востоку от места, где сидит {npc:268992}",
 
 	-- Step 25: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
@@ -178,21 +178,21 @@ return {
 
 	-- Step 26: The Vile Reef
 	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
-	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
-	["Underwater, outer western reef edge away from Gazban"] = "",
+	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "Идите от Зул’Кунды на юг вдоль побережья {area:301}, затем плывите к внешней западной кромке локации {area:104} (от 23.5,22.5 до 24.2,22.4). На дне найдите табличку «{object:58}» и заберите {item:4094}. Держитесь внешней западной стороны, подальше от Газбана (40), который патрулирует восточные руины.",
+	["Underwater, outer western reef edge away from Gazban"] = "Под водой, на внешней западной кромке рифа, подальше от Газбана",
 
 	-- Step 27: Grom'gol
 	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
-	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
+	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "Возвращайтесь на юго-восток в лагерь {object:3202}. Бивни ждёт {npc:2497}, а табличку из локации {area:104} — {npc:2519}. Освободите место в сумках перед перелётом на юг. Пункт назначения — {area:35}.",
 	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
+	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "На 38–40-м уровне вы вернётесь в Тернистую долину. На этот заход оставьте ящеров-кнутохвостов, кроколисков-хрустогрызов, огров Мош’Огг, лагерь Курцена, задание «Охота за головами», окровавленные костяные ожерелья и пантер-тенебрюхов. В тот же маршрут входят {npc:729} и поход в зону {zone:1435}.",
 
 	-- Step 28: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Летите: {area:35}",
 	-- {object:3202} Grom'gol
-	["{object:3202} flight master"] = "",
+	["{object:3202} flight master"] = "{object:3202}: распорядитель полётов",
 
 	-- Step 29: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
@@ -207,7 +207,7 @@ return {
 
 	-- Step 30: Boat to Ratchet
 	-- {area:392} Ratchet
-	["Boat to {area:392}"] = "",
+	["Boat to {area:392}"] = "Корабль: {area:392}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north to the camp."] = "Обратно на север к лагерю.",

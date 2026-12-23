@@ -14,20 +14,20 @@ return {
 	-- {zone:1454} Orgrimmar · {npc:5639} Craven Drok · {npc:5640} Keldran · {object:172961} Valley of Spirits
 	["The zeppelin lands at the tower outside {zone:1454}'s main gate. {npc:5639} walks the Drag: if he isn't at the arrow, look along its streets to the south-west. {npc:5640} stands in the {object:172961} on the west side of the city."] = "Дирижабль причаливает к башне у главных ворот города {zone:1454}. {npc:5639} бродит по Аллее Чести: если его нет у стрелки, поищите на улицах к юго-западу. {npc:5640} стоит здесь: {object:172961}, в западной части города.",
 	-- {npc:5639} Craven Drok
-	["{npc:5639}: offered from level 30"] = "",
+	["{npc:5639}: offered from level 30"] = "{npc:5639}: задание доступно с 30-го уровня",
 	-- {npc:5641} Takata Steelblade · {zone:1443} Desolace
-	["for {npc:5641} in {zone:1443}, later in this guide"] = "",
+	["for {npc:5641} in {zone:1443}, later in this guide"] = "Для сдачи задания вас ждёт {npc:5641}, зона — {zone:1443}. Это будет позже по гайду.",
 
 	-- Step 3: Orgrimmar trainers
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} trainers"] = "Учителя: {zone:1454}",
-	["Train while you are in the city."] = "",
+	["Train while you are in the city."] = "Пока вы в городе, изучите новые навыки.",
 
 	-- Step 4: Searn Firewarder
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
 	["{npc:5892} stands in the {object:172957}."] = "{npc:5892} стоит здесь: {object:172957}.",
 	-- {npc:5892} Searn Firewarder · {npc:5905} Prate Cloudseer · {area:484} Freewind Post
-	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "",
+	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "{npc:5892}: задание для {npc:5905}. Место встречи — рядом с {area:484}, дальше по маршруту.",
 
 	-- Step 5: Orgrimmar flight master
 	-- {zone:1454} Orgrimmar
@@ -35,11 +35,11 @@ return {
 
 	-- Step 6: Thunder Bluff
 	-- {zone:1454} Orgrimmar · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {area:484} Freewind Post
-	["Fly from {zone:1454} to {area:1638} and train with {npc:3033} on {area:1639}; fly on to {area:484} from there."] = "",
+	["Fly from {zone:1454} to {area:1638} and train with {npc:3033} on {area:1639}; fly on to {area:484} from there."] = "Летите по маршруту {zone:1454} — {area:1638}. Ваш учитель — {npc:3033}, место обучения — {area:1639}. Изучите навыки и летите дальше: следующая остановка — {area:484}.",
 
 	-- Step 7: Islen Waterseer
 	-- {zone:1454} Orgrimmar · {area:392} Ratchet · {npc:5901} Islen Waterseer · {area:484} Freewind Post
-	["Fly from {zone:1454} to {area:392}. {npc:5901} camps on the coast a short walk south of the town; fly on to {area:484} from {area:392}."] = "",
+	["Fly from {zone:1454} to {area:392}. {npc:5901} camps on the coast a short walk south of the town; fly on to {area:484} from {area:392}."] = "Летите по маршруту {zone:1454} — {area:392}. Пройдите немного на юг от города: на берегу вас ждёт {npc:5901}. Затем летите по маршруту {area:392} — {area:484}.",
 	-- {npc:5901} Islen Waterseer · {npc:3527} Healing Stream Totem · {item:5177} Water Totem
 	["{npc:5901}: {npc:3527} and your {item:5177}"] = "{npc:5901}: {npc:3527} и ваш {item:5177}",
 
@@ -55,7 +55,7 @@ return {
 
 	-- Step 11: Prate Cloudseer
 	-- {npc:5905} Prate Cloudseer
-	["{npc:5905} hides in a small cave in the canyon wall north-east of the post, on the way east."] = "",
+	["{npc:5905} hides in a small cave in the canyon wall north-east of the post, on the way east."] = "По пути на восток, к северо-востоку от заставы, в стене каньона есть небольшая пещера. В ней прячется {npc:5905}.",
 	-- {npc:5905} Prate Cloudseer · {item:5178} Air Totem
 	["{npc:5905}: your {item:5178}"] = "{npc:5905}: ваш {item:5178}",
 	-- {npc:5905} Prate Cloudseer · {area:1717} Razorfen Kraul
@@ -63,8 +63,8 @@ return {
 
 	-- Step 12: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
-	["the end of the planks"] = "",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "В прошлый раз вы пропустили это задание. Теперь выполните его первым: оно быстрое и открывает следующие задания.\nВаш ориентир — {area:484}. Перейдите по верёвочным мостам на плато чуть северо-восточнее: там ждёт {npc:2986}.\nКогда вы примете у него {quest:1149}, вас перенесёт на высокую скалу далеко на западе. Идите по каменной тропе, затем до конца дощатого настила и шагните вниз — так вы благополучно приземлитесь. Если прыгнете в любом другом месте, разобьётесь насмерть.",
+	["the end of the planks"] = "Край деревянного настила",
 
 	-- Step 13: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post
@@ -74,7 +74,7 @@ return {
 
 	-- Step 14: Jandia
 	-- {npc:4877} Jandia · {area:484} Freewind Post
-	["{npc:4877}, the trade supplies vendor, stands inside {area:484}'s inn. The previous guide works her harpies; this is for a character who arrives without them."] = "",
+	["{npc:4877}, the trade supplies vendor, stands inside {area:484}'s inn. The previous guide works her harpies; this is for a character who arrives without them."] = "{area:484}: в таверне стоит {npc:4877}, торговка товарами для ремесленников. Её задание на гарпий входит в предыдущий гайд. Этот шаг — для тех, кто пришёл сюда, не выполнив его.",
 	-- {npc:4877} Jandia · {area:487} Roguefeather Den
 	["{npc:4877}: the Screeching harpies of {area:487}"] = "{npc:4877}: визгливые гарпии ({area:487})",
 	-- {npc:4877} Jandia
@@ -84,9 +84,9 @@ return {
 	-- {area:483} The Screeching Canyon
 	["{area:483}: kill these as you meet them"] = "{area:483}: убивайте их по пути",
 	-- {area:2097} Darkcloud Pinnacle · {area:487} Roguefeather Den · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {npc:4877} Jandia · {quest:98069} Stolen Freewind Supplies · {zone:1440} Ashenvale · {zone:1441} Thousand Needles
-	["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw. {npc:4877}'s harpies and {quest:98069} (on the ground along the foot of the cliff and in the cave up on top) are here for a character who didn't do them in the {zone:1440} & {zone:1441} guide."] = "",
+	["West of Freewind Post, below {area:2097}, the harpies of {area:487} (28-30). {npc:4490} (31) walks among them: thin out the harpies around her before you pull her, for {npc:2986}'s claw. {npc:4877}'s harpies and {quest:98069} (on the ground along the foot of the cliff and in the cave up on top) are here for a character who didn't do them in the {zone:1440} & {zone:1441} guide."] = "К западу от заставы Вольного Ветра находится {area:2097}, а ниже — {area:487}, где обитают гарпии (28–30). Среди них ходит {npc:4490} (31). Сначала убейте гарпий вокруг неё, а потом выманите её саму и добудьте коготь, который просит {npc:2986}. Если вы пропустили эти задания в гайде «{zone:1440} и {zone:1441}», здесь же убейте гарпий по заданию, которое даёт {npc:4877}, и выполните {quest:98069}: припасы лежат на земле у подножия скалы и в пещере наверху.",
 	-- {quest:98069} Stolen Freewind Supplies
-	["{quest:98069}, on the ground around the den"] = "",
+	["{quest:98069}, on the ground around the den"] = "{quest:98069} — на земле вокруг логова",
 	-- {item:5843} Grenka's Claw · {npc:4490} Grenka Bloodscreech
 	["{item:5843}, from {npc:4490}"] = "{item:5843}, с NPC {npc:4490}",
 
@@ -98,24 +98,24 @@ return {
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {npc:4499} Rok'Alim the Pounder
-	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "",
+	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "Вернитесь на плато к северо-востоку от заставы: там ждёт {npc:2986}. Следующее испытание, которое предлагает {npc:2986}, пропустите: его цель — элитный противник {npc:4499}.",
 
 	-- Step 18: Freewind Post: Family Tree
 	-- {npc:10537} Cliffwatcher Longhorn
-	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "",
+	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "Если вы достигли 32-го уровня, по пути к подъёмнику, ведущему на дно каньона, загляните в центр заставы: там стоит {npc:10537}.",
 	-- {npc:10537} Cliffwatcher Longhorn · {npc:11259} Nataka Longhorn · {zone:1443} Desolace
-	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "",
+	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "{npc:10537}: задание принимает {npc:11259}. Зона — {zone:1443}, во время второго визита.",
 
 	-- Step 20: Stormheart
 	-- {npc:270094} Stormheart · {area:484} Freewind Post
 	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone: the route has you grind the XP back.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "Это элитные противники: лучше собраться в группу, поищите, с кем пойти. {npc:270094} – элитный противник 30-го уровня: большинство классов справляются с ним в одиночку на 32-м уровне, но вам может понадобиться помощь. Если вы один, пропустите его: маршрут позволит набрать этот опыт другим способом.\n{npc:270094} ходит по дороге в каньоне к востоку от подъемника ({area:484}), по пути к соляной равнине: убейте его ради сердца."
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "Здесь элитные противники. Лучше найдите других игроков и соберите группу. {npc:270094} — элитный противник 30-го уровня. На 32-м уровне большинство классов справляется в одиночку, но вам может понадобиться помощь. Если вы одни, пропустите этот шаг.\n{area:484}: к востоку от подъёмника по дороге через каньон к соляной равнине ходит {npc:270094}. Убейте его и заберите сердце.",
 	-- {item:279186} Stormheart's Still-beating Heart · {npc:270094} Stormheart
 	["{item:279186}, from {npc:270094}"] = "{item:279186}, с NPC {npc:270094}",
 
 	-- Step 21: Moktar Krin
 	-- {npc:4483} Moktar Krin
-	["Take the lift down and follow the canyon east. {npc:4483} camps on the north-western edge of the salt flats."] = "",
+	["Take the lift down and follow the canyon east. {npc:4483} camps on the north-western edge of the salt flats."] = "Спуститесь на подъёмнике и идите по каньону на восток. На северо-западной окраине соляной равнины разбил лагерь {npc:4483}.",
 
 	-- Step 22: Moktar Krin
 	-- {quest:1146} The Swarm Grows · {npc:4483} Moktar Krin
@@ -123,16 +123,16 @@ return {
 
 	-- Step 23: Mirage Raceway
 	-- {area:2240} Mirage Raceway
-	["The goblins and gnomes of the {area:2240} are neutral and give quests to both factions."] = "",
+	["The goblins and gnomes of the {area:2240} are neutral and give quests to both factions."] = "{area:2240}: местные гоблины и гномы нейтральны и дают задания обеим фракциям.",
 	-- {npc:4452} Kravel Koalbeard · {quest:5762} Hemet Nesingwary
-	["{npc:4452}'s crate for {quest:5762} in Stranglethorn, later on the route"] = "",
+	["{npc:4452}'s crate for {quest:5762} in Stranglethorn, later on the route"] = "{npc:4452} даёт ящик для задания {quest:5762}. Он понадобится позже по маршруту, в Тернистой долине.",
 
 	-- Step 24: Shimmering Flats: kill these as you meet them
 	-- {area:439} Shimmering Flats
 	["{area:439}: kill these as you meet them"] = "{area:439}: убивайте их по пути",
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk · Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise · Salt Flats Scavengers = {npc:4154} Salt Flats Scavenger · Sparkleshell Snappers = {npc:4143} Sparkleshell Snapper · Scorpid Terrors = {npc:4139} Scorpid Terror
 	-- was: ["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east and are over you here: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "К северо-востоку от гоночной трассы, на равнину. Просоленные василиски (30-31) греются к северо-западу от нее, а блестопанцирные черепахи (30-31) бродят среди них на западе равнины; солончаковые падальщики и стервятники кружат на востоке. С каждого стервятника падает кость, примерно с каждой третьей черепахи – панцирь.\nОсторожно: падальщики и стервятники применяют «Казнь», когда у вас мало здоровья. Блестопанцирные крепкохваты (34-35) толпятся у полузарытого корабля на северо-востоке и здесь выше вас по уровню: черепахи на западе роняют панцири так же часто, оставайтесь с ними. Яд берите с разорителей (31-32) в северной половине, а скорпидов-убийц (33-34) южнее не трогайте."
-	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "",
+	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "От гоночной трассы идите на северо-восток, на равнины. К северо-западу от трассы греются на солнце солончаковые василиски (30–31). Среди них в западной части равнин бродят черепахи-искропанцири (30–31), а над восточной кружат падальщики и стервятники Соляных равнин. Кость выпадает с каждой птицы, панцирь — примерно с каждой третьей черепахи.\nОсторожно: когда у вас мало здоровья, падальщики и стервятники применяют «Казнь». Кусачие искропанцири (34–35) толпятся у полузанесённого песком корабля на северо-востоке. На западе панцири выпадают с черепах так же часто, так что оставайтесь там. Соберите яд со скорпидов-разорителей (31–32) в северной половине равнин, а ужасных скорпидов (33–34) южнее не трогайте.",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
 	["{item:5795}, from the Sparkleshell Tortoises of the western flats"] = "{item:5795}, с блестопанцирных черепах на западе равнины",
@@ -140,20 +140,20 @@ return {
 	["{object:19868}, all over the northern flats: pick it on the western flats, away from the Snappers"] = "{object:19868} – по всей северной равнине: собирайте на западе, подальше от крепкохватов",
 	-- {quest:1104} Salt Flat Venom
 	-- plural, as words: Scorpid Reavers = {npc:4140} Scorpid Reaver
-	["{quest:1104}, from the Scorpid Reavers of the north half"] = "",
+	["{quest:1104}, from the Scorpid Reavers of the north half"] = "{quest:1104}: соберите яд со скорпидов-разорителей в северной половине равнин",
 
 	-- Step 25: Mirage Raceway
 	-- {area:479} Rustmaul Dig Site · {zone:1443} Desolace · {area:976} Gadgetzan
 	-- plural, as words: Saltstone Gazers = {npc:4150} Saltstone Gazer · Silithid Invaders = {npc:4131} Silithid Invader
-	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "",
+	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "Вернитесь на юго-запад к гоночной трассе. Южную часть равнин (солончаковые созерцатели, 34–35) и {area:479} (силитиды-захватчики, 34–35) оставьте до гайда «Пылевые топи и {zone:1443}»: маршрут пройдёт через {area:976}, когда вы сравняетесь с противниками по уровню.",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
-	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "",
+	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "{npc:4452} даст заказ на детали. Адресат — {quest:1111}, место — {area:392}. Доставьте в следующем гайде",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
-	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "",
+	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "{npc:4630}: поручение для Газлоу. Место — {area:392}, в следующем гайде",
 
 	-- Step 26: Gadgetzan
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "",
+	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "От трассы идите на юг. За границей зоны {zone:1446} вас ждёт {area:976} — обнесённый стеной город гоблинов. Откройте маршрут полета и летите без пересадок: пункт назначения — {area:460}, оттуда путь лежит в {zone:1443}.",
 
 	-- Step 27: Fly to Sun Rock Retreat
 	-- {area:460} Sun Rock Retreat
@@ -161,15 +161,15 @@ return {
 
 	-- Step 28: Braelyn Firehand
 	-- {npc:4198} Braelyn Firehand · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "",
+	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "Покиньте поселение {area:460} по южной дороге в {zone:1443}. Сразу за выходом стоит {npc:4198}.",
 
 	-- Step 29: Desolace
 	-- {zone:1443} Desolace · {area:597} Ghost Walker Post
-	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "",
+	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "Из Когтистых гор идите на юг в {zone:1443}, затем по дороге на юго-запад. Ваша цель — {area:597}. Задание Смида «Отлов кодо» оставьте на 36–37-й уровень, когда во второй раз посетите {zone:1443}.",
 
 	-- Step 30: Takata Steelblade
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter · {area:597} Ghost Walker Post · {area:596} Kodo Graveyard
-	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "",
+	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "{npc:5641} и {npc:4498} ждут на возвышенности. К востоку от них — {area:597}, внизу — {area:596}.",
 
 	-- Step 31: Takata Steelblade and Maurin Bonesplitter
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter
@@ -177,93 +177,93 @@ return {
 
 	-- Step 32: Extinguished Campfire
 	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "",
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "Ориентир — {area:597}. Чуть западнее, там, где начинается {area:596}, нажмите на объект {object:417353}. Задание примет {npc:11438}; место сдачи — {area:2407}, по пути на северо-восток в {area:603}.",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire (no name in this language: may be words)
-	["{quest:79229}: the {object:417353}"] = "",
+	["{quest:79229}: the {object:417353}"] = "{quest:79229}: начало задания — {object:417353}",
 
 	-- Step 33: Thunder Axe Fortress
 	-- {area:597} Ghost Walker Post · {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "",
+	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "Начальная точка — {area:597}. Идите на север в {area:599}. Во внешнем северном дворе сражайтесь с авгурами из клана Пылающего Клинка (30–31). Чтобы наполнить {item:6436}, используйте его до смерти каждого культиста. В главном зале держитесь подальше от красного кристалла ({object:176581}): связанный с ним {npc:11876} (37) в маршрут не входит. С авгуров и разорителей во внешнем дворе иногда выпадает {item:20310} (шанс около 5%, необязательно). С него начинается задание {quest:1480}, которое примет {npc:4498}. Как только {item:6436} наполнится, не задерживайтесь ради кожи.",
 	-- {item:20310} Flayed Demon Skin
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "",
+	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "{item:20310}, если выпадет с авгуров или разорителей из клана Пылающего Клинка во внешнем дворе",
 
 	-- Step 34: Flayed Demon Skin
 	-- {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
-	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "",
+	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "Щёлкните правой кнопкой мыши по предмету {item:20310}, чтобы начать задание {quest:1480}. Его примет {npc:4498}.",
 
 	-- Step 35: Ghost Walker Post: The Burning of Spirits
 	-- {area:597} Ghost Walker Post · {item:6436} Burning Gem · {npc:4498} Maurin Bonesplitter · {area:603} Sargeron
-	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "",
+	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "Вернитесь на юг: ваша цель — {area:597}. Там {npc:4498} заберёт {item:6436}. Затем идите на северо-восток в {area:603}.",
 
 	-- Step 36: Ghost Walker Post: The Corrupter
 	-- {item:20310} Flayed Demon Skin · {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "",
+	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "{npc:4498} ждёт предмет {item:20310}. Для его следующего задания нужен {item:6441} с сатиров из племени Ярой Ненависти. Следующая остановка — {area:603}.",
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["{npc:4498}: {item:6441} at {area:603}, next"] = "",
+	["{npc:4498}: {item:6441} at {area:603}, next"] = "{npc:4498}: нужен {item:6441}. Следующая остановка — {area:603}",
 
 	-- Step 37: Kormek's Hut
 	-- {area:597} Ghost Walker Post · {area:603} Sargeron · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "",
+	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "Отправная точка — {area:597}, цель — {area:603}. По пути на северо-восток вам встретится {area:2407}, а рядом ждёт {npc:11438}.",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "{npc:11438}: поручение для Токала. Место — {area:35}, в следующем гайде",
 
 	-- Step 38: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
+	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "Продолжайте путь на северо-восток вдоль северных холмов к руинам сатиров — {area:603}. Держитесь внутри руин: по холмам снаружи бродят звери более высокого уровня.\nОсторожно: разбойники и тенеловы из племени Ярой Ненависти используют незаметность и могут внезапно вступить в бой.",
 
 	-- Step 39: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "",
+	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "По руинам незаметно бродят тенеловы из племени Ярой Ненависти (32–33). С них выпадает {item:6441}, который ждёт {npc:4498}.",
 	-- {item:6441} Shadowstalker Scalp
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["{item:6441}, from Hatefury Shadowstalkers"] = "",
+	["{item:6441}, from Hatefury Shadowstalkers"] = "{item:6441} — с тенеловов из племени Ярой Ненависти",
 
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
-	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "",
+	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "Идите по дороге на юго-запад к возвышенности. К востоку от неё — {area:597}. Задания Фелгура «{npc:5600}» и «Награда за головы кентавров», «Отлов кодо» Смида и тотемы Гурды оставьте до второго визита в {zone:1443}, примерно на 36–37-м уровне.",
 	-- {npc:5641} Takata Steelblade · {npc:5640} Keldran · {zone:1454} Orgrimmar
-	["{npc:5641}: for {npc:5640} in {zone:1454}, next guide"] = "",
+	["{npc:5641}: for {npc:5640} in {zone:1454}, next guide"] = "{npc:5641} даст поручение. Адресат — {npc:5640}, место — {zone:1454}. Сдайте в следующем гайде",
 	-- {npc:5641} Takata Steelblade
 	-- was: ["{npc:5641}'s next errand sends you after a demon lord with an elite guard: skip it."] = "Следующее поручение {npc:5641} – повелитель демонов с элитной охраной: пропустите его."
-	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "",
+	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "Затем {npc:5641} поручит вам расправиться с повелителем демонов с элитной охраной. Пропустите это задание.",
 
 	-- Step 41: Ghost Walker Post: The Corrupter hand-in
 	-- {area:597} Ghost Walker Post · {quest:1481} The Corrupter
-	["{area:597}: {quest:1481} hand-in"] = "",
+	["{area:597}: {quest:1481} hand-in"] = "{area:597}: сдайте задание {quest:1481}",
 	-- {npc:4498} Maurin Bonesplitter · {item:6442} Oracle Crystal · {zone:1443} Desolace
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "",
+	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "{npc:4498}: нужен {item:6442} с оракулов из клана Скользящего Плавника. Добудьте его, когда во второй раз посетите {zone:1443}",
 
 	-- Step 42: Shadowprey Village
 	-- {area:606} Gelkis Village
-	["Head west to the troll village on the coast, keeping clear of the {area:606} on the way."] = "",
+	["Head west to the troll village on the coast, keeping clear of the {area:606} on the way."] = "Идите на запад к деревне троллей на побережье. По пути обойдите стороной поселение {area:606}.",
 	-- {npc:11877} Roon Wildmane · {quest:5762} Hemet Nesingwary
-	["{npc:11877}: for {quest:5762} in Stranglethorn, next guide"] = "",
+	["{npc:11877}: for {quest:5762} in Stranglethorn, next guide"] = "{npc:11877}: возьмите задание {quest:5762} для сдачи в Тернистой долине в следующем гайде",
 	-- {npc:6726} Thalon
-	["{npc:6726}, at the village's south-west end"] = "",
+	["{npc:6726}, at the village's south-west end"] = "{npc:6726} — на юго-западной окраине деревни",
 
 	-- Step 43: Ethel Rethor
 	-- {npc:11863} Azore Aldamort · {quest:5741} Sceptre of Light · {area:599} Thunder Axe Fortress
-	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "",
+	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "Идите на север вдоль берега, затем сверните вглубь суши к башне. Там {npc:11863} даст задание {quest:5741}. После этого вернитесь на восток: ваша цель — {area:599}, верхний этаж.",
 
 	-- Step 44: Thunder Axe Fortress: Sceptre of Light
 	-- {area:2405} Ethel Rethor · {area:599} Thunder Axe Fortress · {npc:13019} Burning Blade Seer · {quest:5741} Sceptre of Light
-	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "",
+	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "Начальная точка — {area:2405}, чуть восточнее — {area:599}. На верхнем этаже крепости стоит {npc:13019} (33), у которого вы найдёте {quest:5741}.",
 	["On the top floor"] = "На верхнем этаже",
 
 	-- Step 45: Ethel Rethor: Sceptre of Light
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle
-	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "",
+	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "Вернитесь на запад к башне, где ждёт {npc:11863}. Затем займитесь моллюсками и нагами на побережье за один проход на север. Конечная точка — {area:2406}.",
 	-- {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru · {area:2406} Ranazjar Isle · {zone:1443} Desolace
-	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "",
+	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "Затем {npc:11863} попросит добыть {item:15803}. Ваша цель — {npc:12369} (38), место — {area:2406}. Оставьте это задание до второго визита в {zone:1443}.",
 
 	-- Step 46: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
-	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "",
+	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "Чуть к юго-западу от башни, где стоит {npc:11863}, по пути вниз к берегу найдите на земле {object:177787}. Оба ключа выпадают, только пока задание из записей есть в журнале заданий.",
 
 	-- Step 47: Clam beds
 	["Clam beds"] = "Отмели с моллюсками",
@@ -271,9 +271,9 @@ return {
 	-- plural, as words: Giant Softshell Clams = {object:177784} Giant Softshell Clam · Enraged Reef Crawlers = {npc:12347} Enraged Reef Crawler · Drysnap Crawlers = {npc:11562} Drysnap Crawler
 	["West to the shore. Giant Softshell Clams lie in the shallows and the Enraged Reef Crawlers walk the beach: each clam you open on the sea floor, and some crawlers, give a {item:15874}. Open each one in your bags for its meat.\nThe Drysnap Crawlers and Pincers on the same beach carry {item:15878}, about one in seven."] = "На запад к берегу. Гигантские мягкопанцирные моллюски лежат на мелководье, а разъяренные рифовые ползуны бродят по пляжу: каждый моллюск, открытый на морском дне, и некоторые ползуны дают {item:15874}. Откройте каждый в сумке, чтобы достать мясо.\nСухощелкие ползуны и клешнецы на том же пляже носят {item:15878} – примерно один из семи.",
 	-- plural, as words: Giant Softshell Clams = {object:177784} Giant Softshell Clam
-	["Giant Softshell Clams, on the sea floor"] = "",
+	["Giant Softshell Clams, on the sea floor"] = "Гигантские моллюски с мягкой раковиной — на морском дне",
 	-- {item:15874} Soft-shelled Clam
-	["{item:15874}: open it in your bags"] = "",
+	["{item:15874}: open it in your bags"] = "{item:15874}: откройте в сумке",
 	["Underwater"] = "Под водой",
 	-- {item:15878} Rackmore's Silver Key
 	["{item:15878}, from the Drysnap crabs"] = "{item:15878} – с сухощелких крабов",
@@ -281,9 +281,9 @@ return {
 	-- Step 48: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key · {zone:1443} Desolace
 	-- was: ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at 38."] = "Идите дальше на север ({area:598}) за предметом {item:15881}: он может выпасть с любой наги Скользящего Клинка.\nОсторожно: мирмидоны (34-35) держат северную половину пляжа вместе с морскими ведьмами и оракулами (34-36, заклинатели) – до двух уровней выше вас на 33-м. Бейте наг и колдуний (32-33) южной половины, пока не выпадет ключ, а север оставьте на второй визит в зону {zone:1443}, на 38-м уровне."
-	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "",
+	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "Двигайтесь дальше на север. Ваша цель — {area:598}: там с любого нага из клана Скользящего Плавника может выпасть {item:15881}.\nОсторожно: северную половину пляжа занимают мирмидоны (34–35), морские ведьмы и оракулы (34–36, заклинатели). Пока не выпадет ключ, убивайте нагов и колдуний (32–33) на южной половине. Задание «Смерть земноводным!» оставьте на второй визит в зону {zone:1443}, примерно на 36–37-м уровне.",
 	-- {item:15881} Rackmore's Golden Key
-	["{item:15881}, from the southern Slitherblade naga"] = "",
+	["{item:15881}, from the southern Slitherblade naga"] = "{item:15881} — с нагов из клана Скользящего Плавника на юге",
 
 	-- Step 49: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
@@ -291,9 +291,9 @@ return {
 
 	-- Step 50: Shadowprey Village
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff
-	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "",
+	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "Вернитесь в деревню Ночных Охотников камнем возвращения (вы привязали его по пути сюда) или идите обратно на юг вдоль берега. Следующий гайд начнётся с прямого перелёта отсюда. Пункт назначения — {zone:1454}, для друидов — {zone:1456}.",
 	-- {zone:1443} Desolace
-	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "",
+	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "Задание Друльзегара «Смерть земноводным!» и остальные задания 36–40-го уровня в зоне {zone:1443} оставьте на второй визит, примерно на 36–37-м уровне.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back across to {npc:2986}'s mesa north-east of the post, then take the lift down to the canyon floor. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "Обратно на плато к NPC {npc:2986}, к северо-востоку от поста, затем спуститесь на подъемнике на дно каньона. Следующее испытание NPC {npc:2986}, {npc:4499}, – элита: оставьте его.",

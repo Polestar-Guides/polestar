@@ -8,22 +8,22 @@
 return {
 	-- Step 1: Stormwind
 	-- {zone:1429} Elwynn Forest · {quest:174} Look to the Stars · {area:42} Darkshire · {item:4371} Bronze Tube · {npc:3133} Herble Baubbletump · {object:2096} Trade District
-	["Train, then leave by the main gate and follow the road east through {zone:1429}.\n{quest:174} in {area:42} needs a {item:4371}. Its vendors keep only one or two, and {npc:3133} in {area:42} is nearly always sold out: buy one at the Auction House in the {object:2096} on your way out. An engineer can make one too."] = "",
+	["Train, then leave by the main gate and follow the road east through {zone:1429}.\n{quest:174} in {area:42} needs a {item:4371}. Its vendors keep only one or two, and {npc:3133} in {area:42} is nearly always sold out: buy one at the Auction House in the {object:2096} on your way out. An engineer can make one too."] = "Выучите навыки, затем выйдите через главные ворота и идите по дороге на восток через зону «{zone:1429}».\nДля задания «{quest:174}» (место: {area:42}) нужна {item:4371}. У торговцев бывает всего одна-две трубки, а {npc:3133} (место: {area:42}) почти всегда уже всё распродал. На выходе купите одну на аукционе (район: {object:2096}). Её также может изготовить инженер.",
 	["Your new spells"] = "Ваши новые заклинания",
 	-- {item:4371} Bronze Tube · {quest:174} Look to the Stars · {area:42} Darkshire
-	["{item:4371}: the Auction House, for {quest:174} in {area:42}"] = "",
+	["{item:4371}: the Auction House, for {quest:174} in {area:42}"] = "{item:4371}: купите на аукционе для задания «{quest:174}» (место: {area:42}).",
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
-	["{npc:1440}, {object:2117}'s Royal Library"] = "",
+	["{npc:1440}, {object:2117}'s Royal Library"] = "{npc:1440}: {object:2117}, Королевская библиотека",
 	-- {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "",
+	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "{npc:1440}: возьмите задание «{quest:344}», чтобы выполнить его по пути на восток (место: {area:24}).",
 
 	-- Step 2: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
-	["While you're here: learn Polearms from {npc:11867} ({object:2096}, 1 gold); two-handers level a Warrior fastest."] = "",
+	["While you're here: learn Polearms from {npc:11867} ({object:2096}, 1 gold); two-handers level a Warrior fastest."] = "Пока вы здесь, освойте древковое оружие. Учитель — {npc:11867} ({object:2096}, 1 золотой). С двуручным оружием воин быстрее всего набирает уровни.",
 
 	-- Step 3: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
-	["While you're here: learn Polearms from {npc:11867} ({object:2096}, 1 gold); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "",
+	["While you're here: learn Polearms from {npc:11867} ({object:2096}, 1 gold); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Пока вы здесь, освойте древковое оружие. Учитель — {npc:11867} ({object:2096}, 1 золотой). Охотнику оружие ближнего боя нужно в основном ради прибавки к характеристикам, а у двуручного она самая большая.",
 
 	-- Step 4: Fly to Sentinel Hill
 	-- {area:108} Sentinel Hill
@@ -39,20 +39,20 @@ return {
 
 	-- Step 6: Brother Paxton
 	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:91} Tower of Azora
-	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "",
+	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "Ненадолго сверните на север: ваша остановка — {area:24}. Передайте послание: отправитель — {npc:1440}, получатель — {quest:344}. Затем идите на восток: сначала {area:91}, затем Красногорье.",
 	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{quest:344}, inside {area:24}"] = "",
+	["{quest:344}, inside {area:24}"] = "{quest:344}: {area:24}, внутри здания",
 	-- {quest:345} Ink Supplies · {npc:341} Foreman Oslow · {area:69} Lakeshire
-	["{quest:345}: for {npc:341} in {area:69}"] = "",
+	["{quest:345}: for {npc:341} in {area:69}"] = "{quest:345}: получатель — {npc:341} ({area:69})",
 
 	-- Step 7: Theocritus
 	-- {area:91} Tower of Azora
-	["On the top floor of the {area:91}"] = "",
+	["On the top floor of the {area:91}"] = "{area:91}, верхний этаж",
 
 	-- Step 8: Henze Faulk
 	-- {area:91} Tower of Azora · {area:86} Stone Cairn Lake · {npc:6172} Henze Faulk · {item:6866} Symbol of Life · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["On the road east, past the {area:91}, head north from the bridge to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "",
+	["On the road east, past the {area:91}, head north from the bridge to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "Идите по дороге на восток. Когда {area:91} останется позади, у моста сверните на север. Впереди — {area:86}. К югу от озера лежит {npc:6172}. Используйте на нём {item:6866}. У магов-изгоев из Братства Справедливости рядом с ним можно добыть {item:6846}.",
 	-- {item:6866} Symbol of Life · {npc:6172} Henze Faulk
 	["Use the {item:6866} on {npc:6172}"] = "Используйте {item:6866}. Цель: {npc:6172}",
 	-- {item:6846} Defias Script
@@ -74,7 +74,7 @@ return {
 	-- {npc:2409} Felicia Maline
 	["{npc:2409}, at the north end of town"] = "{npc:2409} – в северной части города",
 	-- {npc:265} Madame Eva
-	["{npc:265}, in her house by the tavern; inside"] = "",
+	["{npc:265}, in her house by the tavern; inside"] = "{npc:265} — у себя дома, рядом с таверной. Войдите внутрь.",
 	-- {npc:265} Madame Eva
 	["{npc:265}, inside"] = "{npc:265}, внутри",
 	-- {npc:6790} Innkeeper Trelayne
@@ -82,15 +82,15 @@ return {
 	-- {npc:267} Clerk Daltry
 	["{npc:267}, in the town hall"] = "{npc:267} – в ратуше",
 	-- {npc:267} Clerk Daltry · {quest:66} The Legend of Stalvan · {zone:1436} Westfall · {area:20} Moonbrook · {zone:1431} Duskwood
-	["{npc:267}: {quest:66}, the footlocker in {zone:1436}'s {area:20}, at the west end of your next {zone:1431} loop (the {zone:1431} guide)"] = "",
+	["{npc:267}: {quest:66}, the footlocker in {zone:1436}'s {area:20}, at the west end of your next {zone:1431} loop (the {zone:1431} guide)"] = "{npc:267}: для задания «{quest:66}» нужен сундучок в посёлке {area:20} (зона: {zone:1436}). Он в западной точке следующего круга по зоне {zone:1431} (гайд «{zone:1431}»).",
 	-- {npc:264} Commander Althea Ebonlocke
 	["{npc:264}, in the town hall"] = "{npc:264} – в ратуше",
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, in the house behind the town hall"] = "{npc:268} – в доме за ратушей",
 	-- {npc:633} Elaine Carevin
-	["{npc:633}, at the south end of town; inside"] = "",
+	["{npc:633}, at the south end of town; inside"] = "{npc:633} — в доме на южной окраине города.",
 	-- {npc:633} Elaine Carevin · {npc:288} Jitters · {quest:163} Raven Hill
-	["{npc:633}: {npc:288}, at {quest:163}"] = "",
+	["{npc:633}: {npc:288}, at {quest:163}"] = "{npc:633} направит вас в {quest:163}. Там вас ждёт {npc:288}.",
 
 	-- Step 13: Viktori Prism'Antras
 	-- {npc:276} Viktori Prism'Antras · {quest:174} Look to the Stars · {item:4371} Bronze Tube
@@ -111,7 +111,7 @@ return {
 	["{area:121}: kill these as you meet them"] = "{area:121}: убивайте их по пути",
 	-- {area:42} Darkshire · {npc:302} Blind Mary · {zone:1431} Duskwood · {item:2378} Skeleton Finger
 	-- plural, as words: Skeletal Warriors = {npc:48} Skeletal Warrior · Skeletal Mages = {npc:203} Skeletal Mage
-	["Skeletal Warriors and Skeletal Mages walk among the graves south-east of {area:42}, below {npc:302}'s house on the hill. Every skeleton in {zone:1431} can drop a {item:2378}.\nCareful: Because the skeletons stand near each other, running straight in tends to pull several at once."] = "",
+	["Skeletal Warriors and Skeletal Mages walk among the graves south-east of {area:42}, below {npc:302}'s house on the hill. Every skeleton in {zone:1431} can drop a {item:2378}.\nCareful: Because the skeletons stand near each other, running straight in tends to pull several at once."] = "Воины-скелеты и маги-скелеты бродят среди могил к юго-востоку от города {area:42}, ниже дома на холме, где живёт {npc:302}. В зоне {zone:1431} с любого скелета может выпасть {item:2378}.\nОсторожно: скелеты стоят близко друг к другу. Если побежать напрямик, скорее всего, на вас нападут сразу несколько.",
 
 	-- Step 17: Watcher Dodds
 	-- {npc:888} Watcher Dodds · {area:245} Yorgen Farmstead
@@ -119,11 +119,11 @@ return {
 
 	-- Step 18: Raven Hill
 	-- {quest:163} Raven Hill · {object:673515} Memory of Valor · {npc:288} Jitters
-	["Continue west to {quest:163}. The {object:673515} glows by the ruined house south of the road; {npc:288} hides in the house at the west end of the village."] = "",
+	["Continue west to {quest:163}. The {object:673515} glows by the ruined house south of the road; {npc:288} hides in the house at the west end of the village."] = "Продолжайте путь на запад. Цель — {quest:163}. У разрушенного дома к югу от дороги светится {object:673515}. В доме на западной окраине деревни прячется {npc:288}.",
 	-- {item:281046} Raven Hill Tome · {object:673515} Memory of Valor
 	["{item:281046}, from the {object:673515}"] = "{item:281046}: с объекта {object:673515}",
 	-- {npc:272} Chef Grual · {area:42} Darkshire
-	["for {npc:272} in {area:42}"] = "",
+	["for {npc:272} in {area:42}"] = "Получатель — {npc:272}, город — {area:42}",
 
 	-- Step 19: Sven's Camp
 	-- {npc:311} Sven Yorgen · {npc:893} Lars
@@ -134,20 +134,20 @@ return {
 	["{area:1097}: kill these as you meet them"] = "{area:1097}: убивайте их по пути",
 	-- {npc:289} Abercrombie · {area:1097} The Hushed Bank · {quest:163} Raven Hill · {npc:311} Sven Yorgen · {zone:1436} Westfall
 	-- plural, as words: Pygmy Venom Web Spiders = {npc:539} Pygmy Venom Web Spider
-	["Rabid Dire Wolves roam the woods around the cemetery and {npc:289}, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders are the small spiders, and few: most crawl along the {area:1097} west of {quest:163}, fewer up north towards {npc:311}'s camp; they drop the venom too. Every ghoul of the cemetery's northern half can drop a fang. Wolves and the bigger spiders share the {zone:1436} border, so pull with care."] = "",
+	["Rabid Dire Wolves roam the woods around the cemetery and {npc:289}, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders are the small spiders, and few: most crawl along the {area:1097} west of {quest:163}, fewer up north towards {npc:311}'s camp; they drop the venom too. Every ghoul of the cemetery's northern half can drop a fang. Wolves and the bigger spiders share the {zone:1436} border, so pull with care."] = "Бешеные лютые волки бродят в лесу вокруг кладбища и рядом с местом, где живёт {npc:289}. Голодные лютые волки водятся на холмах к северо-востоку от него. Карликовые ядовитые кругопряды — маленькие пауки, их немного. Большинство ползает вдоль берега (участок {area:1097}) к западу от деревни {quest:163}. Севернее, по пути к лагерю, где стоит {npc:311}, их меньше. С них тоже выпадает яд. С любого вурдалака в северной половине кладбища может выпасть клык. У границы зоны {zone:1436} волки и крупные пауки держатся рядом, так что выманивайте их осторожно.",
 	-- {item:1130} Vial of Spider Venom
 	-- plural, as words: Pygmy Venom Web Spiders = {npc:539} Pygmy Venom Web Spider · Venom Web Spiders = {npc:217} Venom Web Spider · Green Recluses = {npc:569} Green Recluse
 	["{item:1130}: Pygmy Venom Web Spiders, Venom Web Spiders and Green Recluses"] = "{item:1130}: карликовые ядовитые кругопряды, ядовитые кругопряды и зеленые отшельники",
 	-- {item:2251} Gooey Spider Leg · {npc:272} Chef Grual · {area:42} Darkshire
-	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "",
+	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}: сохраняйте лапки, которые выпадут с этих пауков. Они нужны повару в городе {area:42} — это {npc:272}.",
 
 	-- Step 21: Abercrombie
 	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
-	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "Хижина отшельника стоит в лесу к северо-востоку от места {area:492}. Вурдалаков и скелетов на кладбище оставьте до следующего гайда по зоне {zone:1431}.",
 
 	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
-	["Head back east along the road to the {area:245}."] = "",
+	["Head back east along the road to the {area:245}."] = "Возвращайтесь по дороге на восток. Ваша цель — {area:245}.",
 
 	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "Холмик рыхлой земли – к югу от фермерского дома, у старого пня.",
@@ -156,18 +156,18 @@ return {
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}, внутри",
 	-- {npc:272} Chef Grual
-	["{npc:272}, in the Scarlet Raven Tavern"] = "",
+	["{npc:272}, in the Scarlet Raven Tavern"] = "{npc:272} — в таверне «Алый ворон».",
 	-- {npc:272} Chef Grual · {zone:1431} Duskwood
 	-- plural, as words: Gooey Spider Legs = {item:2251} Gooey Spider Leg
-	["{npc:272}: six Gooey Spider Legs, which {zone:1431}'s spiders drop even without the quest"] = "",
+	["{npc:272}: six Gooey Spider Legs, which {zone:1431}'s spiders drop even without the quest"] = "{npc:272}: нужны шесть липких паучьих лапок. В зоне {zone:1431} они выпадают с пауков даже без задания.",
 	-- {npc:272} Chef Grual · {area:1097} The Hushed Bank
-	["{npc:272}: the six legs from the {area:1097}"] = "",
+	["{npc:272}: the six legs from the {area:1097}"] = "{npc:272}: отдайте шесть лапок, собранных на участке {area:1097}.",
 	-- {npc:288} Jitters · {quest:163} Raven Hill · {zone:1431} Duskwood
-	["For {npc:288}, at {quest:163} on the next {zone:1431} loop"] = "",
+	["For {npc:288}, at {quest:163} on the next {zone:1431} loop"] = "Получатель — {npc:288}. Место — {quest:163}, на следующем круге по зоне {zone:1431}.",
 
 	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
-	["Back north along the road from {area:42} to {area:1002}."] = "",
+	["Back north along the road from {area:42} to {area:1002}."] = "Возвращайтесь по дороге на север. Начало пути — {area:42}, конец — {area:1002}.",
 
 	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
@@ -175,7 +175,7 @@ return {
 
 	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
-	["{area:68}'s murlocs: kill these as you meet them"] = "",
+	["{area:68}'s murlocs: kill these as you meet them"] = "{area:68}: убивайте этих мурлоков по пути",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "Мурлоки-трупоеды и мурлоки-волномуты стоят вдоль южного берега ({area:68}), чуть восточнее грифонов и моста. У любого из них может оказаться плавник.",
@@ -184,13 +184,13 @@ return {
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "Перейдите по длинному мосту на север в город: {npc:381} – на пристани, {npc:900} – в ратуше, {npc:342} – в своем огороде в западной части. {npc:382} и {npc:341} стоят у северного конца моста: задания о лагерях клана Черной Горы и задание {quest:98386} выполняются на маршруте этого посещения к востоку от озера.",
 	-- {npc:415} Verner Osgood
-	["{npc:415}, by the road at the north end of the bridge"] = "",
+	["{npc:415}, by the road at the north end of the bridge"] = "{npc:415} — у дороги с северной стороны моста.",
 	-- {npc:382} Marshal Marris
 	["{npc:382}, at the north end of the bridge"] = "{npc:382}, у северного конца моста",
 	-- {npc:341} Foreman Oslow
 	["{npc:341}, beside him"] = "{npc:341}, рядом с ним",
 	-- {npc:341} Foreman Oslow · {quest:347} Rethban Ore · {area:98} Rethban Caverns
-	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "",
+	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "{npc:341}: задание «{quest:347}», место — {area:98}, к северо-западу от города.",
 	-- {npc:900} Bailiff Conacher
 	["{npc:900}, in the town hall"] = "{npc:900} – в ратуше",
 	["The Wanted poster by the inn"] = "Плакат «Разыскивается» у таверны",
@@ -201,17 +201,17 @@ return {
 
 	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
-	["{npc:342}'s garden is at the west end of town."] = "",
+	["{npc:342}'s garden is at the west end of town."] = "{npc:342} держит сад на западной окраине города.",
 
 	-- Step 32: Rethban Caverns
 	-- {npc:342} Martie Jainrose · {area:98} Rethban Caverns · {quest:347} Rethban Ore
-	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "",
+	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "От сада, где находится {npc:342}, идите по дороге на северо-запад. Впереди — {area:98}. Внутри с красногорских гноллов 20–21-го уровня выпадает {quest:347}.",
 
 	-- Step 33: Lakeshire
 	-- {npc:342} Martie Jainrose
-	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "",
-	["The Wanted poster on the town hall doorway"] = "",
-	["The Wanted poster beside it"] = "",
+	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "От сада, где находится {npc:342}, возвращайтесь на восток через город. На дверях ратуши висят два объявления о розыске.",
+	["The Wanted poster on the town hall doorway"] = "Объявление о розыске на дверях ратуши",
+	["The Wanted poster beside it"] = "Соседнее объявление о розыске",
 
 	-- Step 34: Alther's Mill
 	-- {quest:98386} Alther's Mill
@@ -219,45 +219,45 @@ return {
 	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Крупные тарантулы ползают по склонам ({quest:98386}) к северо-востоку от озера; их яйца лежат на земле среди них: соберите шесть.",
 
 	-- Step 35: Blackrock camps
-	["Blackrock camps"] = "",
+	["Blackrock camps"] = "Лагеря клана Черной горы",
 	-- {area:1000} Galardell Valley · {area:2099} Stonewatch Keep
-	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "",
+	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "От мельницы идите на юго-восток, держась западнее гноллов в зоне {area:1000}, к лагерям клана Черной горы восточнее {area:2099}. В лагерях полно отступников, рубак и гонцов. Держитесь восточнее крепости: орки в ней элитные. По лагерям разбросаны оружейные стойки и мечи. Чтобы собрать припасы, ищите окорока, мешки с зерном и бочки с водой.",
 	-- {item:280841} Stolen Weapon
-	["{item:280841}: weapon racks and swords on the ground"] = "",
+	["{item:280841}: weapon racks and swords on the ground"] = "{item:280841}: осматривайте оружейные стойки и мечи на земле.",
 	-- {item:280839} Blackrock Supplies
-	["{item:280839}: meat haunches, grain sacks, water barrels"] = "",
+	["{item:280839}: meat haunches, grain sacks, water barrels"] = "{item:280839}: окорока, мешки с зерном и бочки с водой.",
 
 	-- Step 36: Incinerator Gar'im
-	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "",
+	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "Гар'им держится в пещере на южном краю лагерей вместе со своим бесом и двумя орками. Он элитный: по возможности соберите группу. Если вы одни, сначала выманите орков у входа, а в бою с Гар'имом прервите его огненное заклинание.",
 
 	-- Step 37: Galardell Valley
 	-- {npc:703} Lieutenant Fangore · {area:2099} Stonewatch Keep
-	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "",
+	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "Идите на север по восточной стороне долины. Здесь полно гноллов из стаи Темношкуров. В северном конце долины стоят {npc:703} (26-й уровень) и два его охранника. Сначала убейте гноллов вокруг него и начните бой с полным здоровьем. Пока не дойдёте до сторожевой башни, не заходите в {area:2099} на западе: орки там элитные.",
 	-- {item:1075} Shadowhide Pendant
 	["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: любой гнолл из стаи Темношкуров",
 
 	-- Step 38: A Watchful Eye
 	-- {object:31} Old Lion Statue
-	["The {object:31} stands at the valley's east edge."] = "",
+	["The {object:31} stands at the valley's east edge."] = "{object:31} стоит у восточного края долины.",
 
 	-- Step 39: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "Идите на запад к уцелевшей сторожевой башне рядом с {area:2099}. Оставьте глиф в пустом кувшине наверху. Осторожно: крепость и лестницу башни охраняют элитные орки клана Черной горы 24–27-го уровня. Возьмите напарника или осторожно проскользните мимо.",
 
 	-- Step 40: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
-	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "",
+	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "Крепость стоит рядом с башней. В верхней комнате вас ждёт {npc:334} (элита) с двумя охранниками и драконом. С западной стороны крепости стоят темные чародеи клана Черной горы (элита) и часовые. По пути внутрь выманивайте их по одному. Входя в комнату, держитесь вплотную к правой стене, чтобы не вступить с ним в бой раньше времени. По возможности соберите группу для боя с элитой.",
 
 	-- Step 41: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
-	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "",
+	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "От крепости возвращайтесь на запад вдоль северного берега озера, затем идите на север через {area:95}. Чуть южнее зоны {area:997} среди красногорских вожаков и мистиков бродит {npc:518}, гнолл 25-го уровня.",
 
 	-- Step 42: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
-	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "",
+	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "От крепости возвращайтесь на запад вдоль северного берега озера, затем идите на север через {area:95}. Цель — {area:997}. В долине разбили лагерь защитники клана Черной горы. Задания в городе {area:69} сдайте после сопровождения Кишана: его маршрут заканчивается в этом городе.",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}, под землей",
 
@@ -275,13 +275,13 @@ return {
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "Обратно: {area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe
-	["Into {area:69} from the north with Keeshan: {npc:900} and {npc:344} in the town hall, {npc:382} and {npc:341} at the north end of the bridge, then over the bridge to {npc:903} and the gryphons."] = "",
+	["Into {area:69} from the north with Keeshan: {npc:900} and {npc:344} in the town hall, {npc:382} and {npc:341} at the north end of the bridge, then over the bridge to {npc:903} and the gryphons."] = "Войдите с Кишаном в город {area:69} с севера. В ратуше вас ждут {npc:900} и {npc:344}, у северного конца моста — {npc:382} и {npc:341}. Затем перейдите мост: на той стороне — {npc:903} и грифоны.",
 	-- {npc:415} Verner Osgood
-	["{npc:415}, by the road on the way to the bridge"] = "",
+	["{npc:415}, by the road on the way to the bridge"] = "{npc:415} — у дороги по пути к мосту.",
 	-- {npc:903} Guard Howe
 	["{npc:903}, by the gryphons south of the bridge"] = "{npc:903}, у грифонов к югу от моста",
 	-- {area:42} Darkshire · {zone:1431} Duskwood
-	["Next: the gryphon to {area:42} for {zone:1431}'s second loop (the {zone:1431} guide)."] = "",
+	["Next: the gryphon to {area:42} for {zone:1431}'s second loop (the {zone:1431} guide)."] = "Дальше летите на грифоне в город {area:42}, чтобы начать второй круг по зоне {zone:1431} (гайд «{zone:1431}»).",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {zone:1429}"] = "Назад: {zone:1429}",

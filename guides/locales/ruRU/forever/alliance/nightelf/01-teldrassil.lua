@@ -19,26 +19,26 @@ return {
 	["{area:188}: kill these as you meet them"] = "{area:188}: убивайте их по пути",
 	-- {area:256} Aldrassil
 	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Grells = {npc:1988} Grell
-	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "",
+	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "Вокруг дерева {area:256} бродят молодые ночные саблезубы и молодые щетинистые вепри (1–2-го уровня). Сначала убивайте их, затем идите на запад к греллям.",
 
 	-- Step 3: The grells west of the tree
 	["The grells west of the tree"] = "Грелли к западу от древа",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
 	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
 	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "{item:3297} носят грелли (2-3-го уровня) в лесу к западу от древа, у тотемов. Дальше к северу – {npc:1989} 3-4-го уровня: хватит греллей у тотемов."
-	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "",
+	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "В лесу к западу от дерева, у тотемов Кривой Сосны, с греллей (2–3-го уровня) падает {item:3297}. Севернее встречается {npc:1989} (3–4-го уровня), но греллей у тотемов хватит.",
 
 	-- Step 4: Back at Aldrassil
 	-- {area:256} Aldrassil
 	["Back at {area:256}"] = "Снова здесь: {area:256}",
 	-- {npc:3595} Shanda · {quest:97979} The Goddess Provides · {spell:1259799} Elune's Light · {spell:20580} Shadowmeld
-	["{npc:3595}'s quest, {quest:97979}, asks for the two night elf racial spells, {spell:1259799} and {spell:20580}, once each; both are in the spellbook (P)."] = "",
+	["{npc:3595}'s quest, {quest:97979}, asks for the two night elf racial spells, {spell:1259799} and {spell:20580}, once each; both are in the spellbook (P)."] = "{npc:3595} даёт задание {quest:97979}: примените по одному разу две расовые способности ночных эльфов — {spell:1259799} и {spell:20580}. Обе есть в книге заклинаний (P).",
 	-- {npc:2079} Conservator Ilthalaine · {npc:3596} Ayanna Everstride
 	["{npc:2079}: a sigil for {npc:3596}"] = "{npc:2079}: знак для персонажа {npc:3596}",
 	-- {npc:2082} Gilshalan Windwalker
 	["{npc:2082}, on the tree's ramp"] = "{npc:2082} – на пандусе древа",
 	-- {npc:3595} Shanda
-	["{npc:3595}: in at the tree's front entrance and up the ramp; upstairs"] = "",
+	["{npc:3595}: in at the tree's front entrance and up the ramp; upstairs"] = "{npc:3595} наверху. Войдите в дерево через главный вход и поднимитесь по пандусу.",
 	-- {quest:97979} The Goddess Provides · {spell:1259799} Elune's Light · {spell:20580} Shadowmeld · {npc:3595} Shanda
 	["{quest:97979}: cast {spell:1259799} and {spell:20580}, then hand it back to {npc:3595}"] = "{quest:97979}: примените «{spell:1259799}» и «{spell:20580}», затем сдайте задание: {npc:3595}",
 	-- {npc:8583} Dirania Silvershine
@@ -51,7 +51,7 @@ return {
 	-- plural, as words: Mangy Nightsabers = {npc:2032} Mangy Nightsaber · Thistle Boars = {npc:1985} Thistle Boar
 	["Mangy Nightsabers and Thistle Boars roam north of {area:256}, on the way to the cave. {npc:1994} sits deep inside. {npc:8584} waits in the trees west of the cave mouth."] = "Облезлые ночные саблезубы и щетинистые вепри бродят к северу от древа ({area:256}), по пути к пещере. {npc:1994} – в ее глубине. {npc:8584} ждет среди деревьев к западу от входа в пещеру.",
 	-- plural, as words: Webwood Spiders = {npc:1986} Webwood Spider
-	["Webwood Spiders; below ground"] = "",
+	["Webwood Spiders; below ground"] = "Чащобные пауки — под землёй",
 
 	-- Step 6: Aldrassil
 	-- {area:256} Aldrassil · {npc:3593} Alyissia · {npc:3594} Frahun Shadewhisper · {npc:3595} Shanda · {npc:3596} Ayanna Everstride · {npc:3597} Mardant Strongoak
@@ -79,7 +79,7 @@ return {
 	-- Step 9: Shadowglen
 	["Below ground"] = "Под землей",
 	-- {quest:97236} Fang of Githyiss
-	["{quest:97236}; below ground"] = "",
+	["{quest:97236}; below ground"] = "{quest:97236} — под землёй",
 
 	-- Step 10: Aldrassil
 	-- {npc:3514} Tenaron Stormgrip
@@ -88,7 +88,7 @@ return {
 	-- Step 11: The moonwell
 	["The moonwell"] = "Лунный колодец",
 	-- {area:256} Aldrassil
-	["The moonwell sits north of {area:256}."] = "",
+	["The moonwell sits north of {area:256}."] = "Лунный колодец находится к северу от дерева {area:256}.",
 	-- {item:5185} Crystal Phial
 	["Use the {item:5185} at the moonwell"] = "Используйте {item:5185} у лунного колодца",
 
@@ -97,13 +97,13 @@ return {
 	["Back to the top of {area:256}. The {object:654846} lies beside him."] = "Назад на вершину древа ({area:256}). {object:654846} лежит рядом с ним.",
 	["Upstairs"] = "Наверху",
 	-- {object:654846} Lost Journal
-	["{object:654846}, upstairs"] = "",
+	["{object:654846}, upstairs"] = "{object:654846} — наверху",
 	-- {npc:3595} Shanda · {area:256} Aldrassil · {npc:3600} Laurna Morninglight · {area:186} Dolanaar
 	["{npc:3595}, the priest trainer, on the second level of {area:256} on the way down: {npc:3600} in {area:186} takes it"] = "{npc:3595} – учитель жрецов, на втором ярусе древа ({area:256}) по пути вниз: задание принимает {npc:3600} ({area:186})",
 
 	-- Step 13: Iverron's Antidote
 	-- {npc:8583} Dirania Silvershine · {area:256} Aldrassil · {npc:8584} Iverron
-	["Take the antidote from {npc:8583} at the foot of {area:256} only now, on the way down: it lasts five minutes. {npc:8584} waits north-west, by the cave: go straight on to him."] = "",
+	["Take the antidote from {npc:8583} at the foot of {area:256} only now, on the way down: it lasts five minutes. {npc:8584} waits north-west, by the cave: go straight on to him."] = "{npc:8583} ждёт у подножия дерева {area:256}. Возьмите противоядие только сейчас, на спуске: оно действует пять минут. {npc:8584} ждёт на северо-западе у пещеры. Идите прямо к нему.",
 
 	-- Step 14: Porthannius
 	-- {area:188} Shadowglen · {area:256} Aldrassil · {npc:6780} Porthannius · {area:186} Dolanaar
@@ -191,7 +191,7 @@ return {
 
 	-- Step 29: Zarrin
 	-- {npc:6286} Zarrin
-	["{npc:6286}, south of the inn: Camping 101 asks you to learn it"] = "",
+	["{npc:6286}, south of the inn: Camping 101 asks you to learn it"] = "{npc:6286} — к югу от таверны. Для задания «Основы лагерного дела» освойте у него навык.",
 
 	-- Step 30: Cyndra Kindwhisper
 	["talk to the trainer"] = "поговорите с учителем",
@@ -208,7 +208,7 @@ return {
 
 	-- Step 33: Dolanaar
 	-- {quest:5621} Garments of the Moon · {spell:613} Lesser Heal · {npc:3600} Laurna Morninglight
-	["Priests: {quest:5621} counts only {spell:613} (Rank 2). {npc:3600} trains priests too: learn it from her now if you have not yet."] = "",
+	["Priests: {quest:5621} counts only {spell:613} (Rank 2). {npc:3600} trains priests too: learn it from her now if you have not yet."] = "Жрецам: для задания {quest:5621} засчитывается только {spell:613} (уровень 2). {npc:3600} также обучает жрецов. Если ещё не выучили заклинание, сделайте это сейчас.",
 	-- {npc:3515} Corithras Moonrage
 	["{npc:3515}, south of the inn"] = "{npc:3515} – к югу от таверны",
 	-- {npc:3608} Aldia
@@ -228,10 +228,10 @@ return {
 
 	-- Step 35: Teldrassil: kill these as you meet them
 	-- {quest:940} Teldrassil
-	["{quest:940}: kill these as you meet them"] = "",
+	["{quest:940}: kill these as you meet them"] = "{quest:940}: убивайте этих противников по пути",
 	-- {area:186} Dolanaar · {area:260} Starbreeze Village · {npc:3567} Tallonkai Swiftroot
 	-- plural, as words: Strigid Owls = {npc:1995} Strigid Owl · Webwood Lurkers = {npc:1998} Webwood Lurker · Befouled Webwoods = {npc:272096} Befouled Webwood
-	["Nightsabers, Strigid Owls and Webwood Lurkers roam all around {area:186} and along the road east; the lurkers also drop the recipe's spider legs. The moonwell is at the west edge of {area:260}.\nCareful: the Befouled Webwoods (10-11) in the woods north-west of {area:186}, around 47-52,34-56, are over you now: take the silk from the Webwood Lurkers and leave the webwoods for {npc:3567}'s quest later. Duskstalker (9, a rare nightsaber) and Oakenscowl (9, elite) roam the woods south of {area:186}, around 54-62,73-77: leave them be."] = "",
+	["Nightsabers, Strigid Owls and Webwood Lurkers roam all around {area:186} and along the road east; the lurkers also drop the recipe's spider legs. The moonwell is at the west edge of {area:260}.\nCareful: the Befouled Webwoods (10-11) in the woods north-west of {area:186}, around 47-52,34-56, are over you now: take the silk from the Webwood Lurkers and leave the webwoods for {npc:3567}'s quest later. Duskstalker (9, a rare nightsaber) and Oakenscowl (9, elite) roam the woods south of {area:186}, around 54-62,73-77: leave them be."] = "Ночные саблезубы, совы и чащобные тенетники встречаются вокруг деревни {area:186} и вдоль дороги на восток. С тенетников также падают паучьи лапки для рецепта. Лунный колодец находится на западной окраине поселения {area:260}.\nОсторожно: осквернённые чащобные пауки (10–11-го уровня) в лесу к северо-западу от деревни {area:186}, примерно на 47–52, 34–56, пока выше вас уровнем. Добудьте шёлк с чащобных тенетников, а осквернённых пауков оставьте на потом, когда {npc:3567} даст задание. В лесу к югу от деревни {area:186}, примерно на 54–62, 73–77, бродят Закатный ловец (редкий ночной саблезуб 9-го уровня) и Дубохмур (элита, 9-й уровень). Не трогайте их.",
 	["Nightsabers"] = "Ночные саблезубы",
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker
 	["Webwood Lurkers"] = "Чащобные тенетники",
@@ -275,7 +275,7 @@ return {
 
 	-- Step 43: Dolanaar
 	-- {area:186} Dolanaar · {area:262} Ban'ethil Barrow Den · {npc:3567} Tallonkai Swiftroot
-	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "",
+	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "Прежде чем отправляться в обитель {area:262}, вернитесь на запад в деревню {area:186}. По пути отдайте самоцвет — его ждёт {npc:3567}.",
 
 	-- Step 44: Fel Rock's mouth
 	-- {area:258} Fel Rock
@@ -285,7 +285,7 @@ return {
 	-- {npc:2038} Lord Melenas
 	["{npc:2038} waits inside the cave, at the bottom or up on the ledge; keep to the right."] = "{npc:2038} ждет в пещере, внизу или наверху на уступе; держитесь правой стороны.",
 	-- {npc:2038} Lord Melenas
-	["{npc:2038}; below ground"] = "",
+	["{npc:2038}; below ground"] = "{npc:2038} — под землёй",
 
 	-- Step 46: The road to Darnassus
 	-- {zone:1457} Darnassus
@@ -308,25 +308,25 @@ return {
 
 	-- Step 50: Darnassus
 	-- {quest:922} Rellian Greenspyre · {area:1658} Cenarion Enclave · {npc:7316} Sister Aquinne · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade · {item:279378} Lunar Pendant
-	["Into the city through the gate. {quest:922} is just south of the {area:1658} at the north end, {npc:7316} in the west, {npc:7313} and {npc:8396} in the Temple of the Moon at the south end. On the way back out, use Dalia's {item:279378} at the bank and at the city gate; the other two owls wait for your last visit."] = "",
+	["Into the city through the gate. {quest:922} is just south of the {area:1658} at the north end, {npc:7316} in the west, {npc:7313} and {npc:8396} in the Temple of the Moon at the south end. On the way back out, use Dalia's {item:279378} at the bank and at the city gate; the other two owls wait for your last visit."] = "Войдите в город через ворота. На севере города цель задания {quest:922} находится чуть южнее района {area:1658}. На западе вас ждёт {npc:7316}, а в храме Луны на юге — {npc:7313} и {npc:8396}. На обратном пути используйте предмет Далии — {item:279378} — у банка и у городских ворот. Двух других сов оставьте до последнего визита.",
 	-- {npc:7313} Priestess A'moora
 	["{npc:7313}, in the Temple of the Moon"] = "{npc:7313} – в Храме Луны",
 	-- {npc:8396} Sentinel Dalia Sunblade
-	["{npc:8396}, beside her"] = "",
+	["{npc:8396}, beside her"] = "{npc:8396} — рядом с ней",
 	-- {item:279378} Lunar Pendant
-	["{item:279378}: the bank, on the way out"] = "",
-	["the city gate"] = "",
+	["{item:279378}: the bank, on the way out"] = "{item:279378}: у банка, на пути из города",
+	["the city gate"] = "Городские ворота",
 
 	-- Step 51: Ban'ethil Barrow Den's entrance
 	-- {area:262} Ban'ethil Barrow Den
-	["{area:262}'s entrance"] = "",
+	["{area:262}'s entrance"] = "{area:262}: вход",
 
 	-- Step 52: Ban'ethil Barrow Den
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Обитель – к югу от дороги. Внутри держат в плену: {npc:275744}; в глубине спит {npc:7317}, а четыре сундука с реликвиями стоят в нижних залах. С ее фурболгов падают клыки для Шайлы.\nОсторожно: защитники, авгуры и шаманы из племени Кривой Сосны (7-9) стоят по трое в узких туннелях: отводите каждую группу назад ко входу, прежде чем идти глубже.",
 	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "",
+	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220} — с любого фурболга из племени Кривой Сосны",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, под землей",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -336,7 +336,7 @@ return {
 	-- {npc:7318} Rageclaw · {npc:7317} Oben Rageclaw · {area:736} Ban'ethil Hollow · {item:8149} Voodoo Charm
 	["{npc:7318} (level 10), {npc:7317}'s soulless body, walks around {area:736} in the den: kill him, then use {npc:7317}'s {item:8149}."] = "{npc:7318} (10-й уровень), бездушное тело NPC {npc:7317}, бродит в логове ({area:736}): убейте его, затем используйте {item:8149} (владелец: {npc:7317}).",
 	-- {npc:7318} Rageclaw · {area:736} Ban'ethil Hollow
-	["{npc:7318}, in the den; walks around {area:736}: look inside the circle on the map"] = "",
+	["{npc:7318}, in the den; walks around {area:736}: look inside the circle on the map"] = "{npc:7318} — в обители; бродит по зоне {area:736}. Ищите внутри круга на карте.",
 
 	-- Step 54: Escaping Ban'ethil
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:2081} Sentinel Kyra Starsong · {area:186} Dolanaar
@@ -359,7 +359,7 @@ return {
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade
-	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "",
+	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "{npc:2151} патрулирует дорогу к западу от деревни. Если её нет там, куда указывает стрелка, идите по дороге, пока не встретите её. Выучите заклинания 10-го уровня, затем отправляйтесь на северо-запад. Ваша цель — {area:264}.",
 
 	-- Step 58: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {quest:932} Twisted Hatred · {npc:272116} Xethorr the Wicked · {area:264} Oracle Glade
@@ -380,7 +380,7 @@ return {
 	-- plural, as words: Mossy Tumors = {item:5170} Mossy Tumor · Befouled Webwoods = {npc:272096} Befouled Webwood
 	["West from the webwoods to the {area:265}, then north along it to the glade: the timberlings along its banks drop the Mossy Tumors.\nCareful: {npc:272116}, a level 12 elite, prowls the east edge of the Befouled Webwoods north-west of {area:186}: if you are alone, keep clear of the webwoods and go round him."] = "От чащи тенетников на запад к реке ({area:265}), затем вдоль нее на север до поляны: с древней по берегам падают мшистые опухоли.\nОсторожно: {npc:272116}, элита 12-го уровня, бродит по восточному краю территории оскверненных чащобных тенетников к северо-западу от места {area:186}: если вы один, держитесь подальше от тенетников и обойдите его.",
 	-- {item:5170} Mossy Tumor
-	["{item:5170}: timberlings"] = "",
+	["{item:5170}: timberlings"] = "{item:5170} — с древесников",
 
 	-- Step 61: Oracle Glade
 	-- {object:6752} Strange Fronded Plant
@@ -393,11 +393,11 @@ return {
 	-- Step 62: Bloodfeather harpies
 	["Bloodfeather harpies"] = "Гарпии из стаи Кровавого Пера",
 	-- {quest:938} Mist
-	["The Bloodfeather harpies nest on the slopes west and north of the glade. {quest:938}, an injured sabercat, lies by the glade's west wall among them: lead her back to Sentinel Arynia at the moonwell before her time runs out.\nCareful: The harpies stand packed together, so extra ones often join a fight. Casters are mixed in among them."] = "",
+	["The Bloodfeather harpies nest on the slopes west and north of the glade. {quest:938}, an injured sabercat, lies by the glade's west wall among them: lead her back to Sentinel Arynia at the moonwell before her time runs out.\nCareful: The harpies stand packed together, so extra ones often join a fight. Casters are mixed in among them."] = "Гарпии из стаи Кровавого Пера гнездятся на склонах к западу и северу от поляны. Среди них у западной стены поляны лежит раненая саблезубка {quest:938}. Отведите её обратно к часовому Аринии у лунного колодца, пока не истекло время.\nОсторожно: гарпии стоят близко друг к другу и часто вступают в бой вслед за соседками. Среди них есть заклинательницы.",
 	-- {quest:938} Mist
-	["{quest:938}, by the west wall"] = "",
+	["{quest:938}, by the west wall"] = "{quest:938} — у западной стены",
 	-- {quest:938} Mist
-	["Lead {quest:938} to the moonwell"] = "",
+	["Lead {quest:938} to the moonwell"] = "{quest:938}: отведите её к лунному колодцу",
 
 	-- Step 63: Sentinel Arynia Cloudsbreak
 	["Back to the moonwell."] = "Назад к лунному колодцу.",
@@ -406,7 +406,7 @@ return {
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress
 	["{npc:272034} and {npc:272044}"] = "{npc:272034} и {npc:272044}",
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {object:6752} Strange Fronded Plant · {npc:7319} Lady Sathrah · {npc:272046} Witchmother Arysa · {area:186} Dolanaar
-	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "",
+	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "{npc:272034} и {npc:272044} (10-го уровня) летают чуть западнее лунного колодца. На северном краю поляны растёт {object:6752}. Следующие цели — {npc:7319} и {npc:272046} (12-го уровня). Оставьте их до 11-го уровня, когда деревня {area:186} и Урсал будут уже позади.",
 
 	-- Step 65: Sentinel Shayla Nightbreeze
 	-- {area:186} Dolanaar
@@ -414,7 +414,7 @@ return {
 
 	-- Step 66: Dolanaar
 	-- {area:186} Dolanaar
-	["South from the glade to the road, then east to {area:186}."] = "",
+	["South from the glade to the road, then east to {area:186}."] = "От поляны идите на юг до дороги, затем на восток в деревню {area:186}.",
 	-- {npc:6094} Byancie
 	["{npc:6094}, inside"] = "{npc:6094}, внутри",
 	-- {item:3371} Empty Vial · {npc:3614} Narret Shadowgrove · {npc:6094} Byancie
@@ -428,7 +428,7 @@ return {
 	-- {npc:3602} Kal · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus
 	["{npc:3602}: {npc:4217} in {zone:1457} takes it"] = "{npc:3602}: задание принимает {npc:4217} ({zone:1457})",
 	-- {npc:3598} Kyra Windblade · {quest:1684} Elanaria · {zone:1457} Darnassus
-	["{npc:3598}, the warrior trainer: {quest:1684} in {zone:1457} takes it"] = "",
+	["{npc:3598}, the warrior trainer: {quest:1684} in {zone:1457} takes it"] = "{npc:3598} — учительница воинов. Это понадобится для задания {quest:1684} в городе {zone:1457}.",
 
 	-- Step 67: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {npc:272116} Xethorr the Wicked
@@ -437,47 +437,47 @@ return {
 	-- Step 68: Lake Al'Ameth
 	-- {npc:2080} Denalan
 	-- plural, as words: Sprouted Fronds = {object:7510} Sprouted Frond · Lasher Sproutlings = {npc:275703} Lasher Sproutling
-	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "",
+	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "К юго-востоку от Доланаара вас ждёт {npc:2080}. Сдайте ему оба растения и возьмите рядом с ним проросшие листья. По берегу рядом с ним бродят молодые плеточники.",
 
 	-- Step 69: Dolanaar again
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "Снова здесь: {area:186}",
 	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
 	-- was: ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "От логова Урсала на северо-восток, обратно в {area:186}. {npc:6094} принимает {item:159} вместе с листьями и флаконом: если вы выпили свою, купите еще у NPC {npc:6736} в этой таверне, прежде чем сдавать."
-	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "",
+	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Отправная точка — {area:259}. Вернитесь на северо-запад в деревню {area:186}. {npc:6094} принимает листья и флакон, а также воду — {item:159}. Если вы уже выпили свою, перед сдачей купите ещё: в этой таверне её продаёт {npc:6736}.",
 
 	-- Step 70: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
-	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "",
+	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Для каждого задания Дазалар выдаёт {item:15921} и называет зверя, которого нужно приручить. Верните хлыст Дазалару в деревне {area:186}. Чащобные тенетники ползают вокруг деревни, а ночные саблезубы-охотники и совы-крикуны встречаются в лесу к югу от неё.",
 	-- {npc:1998} Webwood Lurker · {item:15921} Taming Rod
 	-- was: ["{npc:1998}: tame it with the {item:15908}"] = "{npc:1998}: приручите его с помощью предмета {item:15908}"
-	["{npc:1998}: tame it with the {item:15921}"] = "",
+	["{npc:1998}: tame it with the {item:15921}"] = "{npc:1998}: для приручения используйте хлыст ({item:15921})",
 	-- {npc:2043} Nightsaber Stalker · {item:15921} Taming Rod
 	-- was: ["{npc:2043}: tame it with the {item:15908}"] = "{npc:2043}: приручите его с помощью предмета {item:15908}"
-	["{npc:2043}: tame it with the {item:15921}"] = "",
+	["{npc:2043}: tame it with the {item:15921}"] = "{npc:2043}: для приручения используйте хлыст ({item:15921})",
 	-- {npc:1996} Strigid Screecher · {item:15921} Taming Rod
 	-- was: ["{npc:1996}: tame it with the {item:15908}"] = "{npc:1996}: приручите его с помощью предмета {item:15908}"
-	["{npc:1996}: tame it with the {item:15921}"] = "",
+	["{npc:1996}: tame it with the {item:15921}"] = "{npc:1996}: для приручения используйте хлыст ({item:15921})",
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "Задание принимает {npc:4146} ({zone:1457})",
 
 	-- Step 71: Ursal the Mauler
 	-- {area:186} Dolanaar · {area:478} Pools of Arlithrien
 	-- was: ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "На юго-запад от места {area:259}, мимо места {area:478}: Урсал бродит на крайнем юге острова.\nОсторожно: лагерь полон фурболгов Кривой Сосны примерно 9-11-го уровня, они стоят близко друг к другу, и легко привлечь нескольких сразу. Перебейте их по одному, прежде чем нападать на Урсала."
-	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "",
+	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "От деревни {area:186} идите на юго-запад. Когда позади останутся {area:478}, ищите Урсала на самом юге острова.\nОсторожно: в лагере много фурболгов из племени Кривой Сосны примерно 9–11-го уровня. Они сидят близко друг к другу, и легко задеть сразу нескольких. Разберитесь с ними по одному, прежде чем нападать на Урсала.",
 
 	-- Step 72: Dolanaar
 	-- {area:186} Dolanaar · {zone:1457} Darnassus
-	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "",
+	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "От логова Урсала вернитесь на северо-восток в деревню {area:186}. Сдайте задание на Урсала, затем идите на запад в сторону города {zone:1457}.",
 
 	-- Step 73: Sentinel Eralya Leafshadow
 	-- {area:186} Dolanaar · {area:264} Oracle Glade
-	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "",
+	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "Из деревни {area:186} идите по дороге на северо-запад. Она по-прежнему лежит у дороги, там, где тропа сворачивает на север. Ориентир в этом направлении — {area:264}.",
 
 	-- Step 74: Lady Sathrah
 	-- {area:264} Oracle Glade · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
-	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "",
+	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "От Эралии идите обратно на север, мимо поляны {area:264}, вдоль северного края острова. Ориентир — {area:266}: там прячется {npc:7319}, паучиха 12-го уровня.",
 
 	-- Step 75: Witchmother Arysa
 	-- {npc:272046} Witchmother Arysa
@@ -489,33 +489,33 @@ return {
 	-- {object:673378} Oracle Tree Bark (no name in this language: may be words)
 	["{object:673378}, just west of the moonwell"] = "{object:673378} – чуть западнее лунного колодца",
 	-- {object:673378} Oracle Tree Bark (no name in this language: may be words) · {zone:1457} Darnassus
-	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "",
+	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "Тот же предмет — {object:673378}. Его принимает Фэндрал. Город: {zone:1457}.",
 
 	-- Step 77: Into Darnassus
 	-- {area:1657} Darnassus
 	-- was: ["Into {zone:1457}"] = "В зону {zone:1457}"
-	["Into {area:1657}"] = "",
+	["Into {area:1657}"] = "В город: {area:1657}",
 	-- {npc:4241} Mydrannul · {area:1659} Craftsmen's Terrace
 	["{npc:4241}, on the {area:1659} just inside the city"] = "{npc:4241} – {area:1659}, сразу у входа в город",
 
 	-- Step 79: Elanaria
 	-- {quest:1684} Elanaria · {area:1660} Warrior's Terrace
-	["{quest:1684} stands on the {area:1660}, just inside the city."] = "",
+	["{quest:1684} stands on the {area:1660}, just inside the city."] = "Сразу за входом в город, в районе {area:1660}, стоит {quest:1684}.",
 
 	-- Step 80: Vorlus Vilehoof
 	-- {quest:1683} Vorlus Vilehoof · {area:736} Ban'ethil Hollow · {quest:1684} Elanaria
-	["Back out of the city gate and east along the road: {quest:1683} stands south of it, by {area:736}. Bring his horn back to {quest:1684}."] = "",
+	["Back out of the city gate and east along the road: {quest:1683} stands south of it, by {area:736}. Bring his horn back to {quest:1684}."] = "Выйдите обратно за городские ворота и идите по дороге на восток. К югу от дороги, рядом с лощиной ({area:736}), стоит {quest:1683}. Заберите его рог и вернитесь к той, кто его ждёт: {quest:1684}.",
 	-- {area:736} Ban'ethil Hollow
-	["East from the city gate to {area:736}"] = "",
+	["East from the city gate to {area:736}"] = "На восток от городских ворот. Цель: {area:736}",
 
 	-- Step 82: Darnassus
 	-- {area:1657} Darnassus · {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace · {area:3425} Cenarion Hold · {npc:4241} Mydrannul · {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave · {quest:922} Rellian Greenspyre · {npc:4092} Lariia · {npc:7999} Tyrande Whisperwind · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade
 	-- was: ["Follow the road west into {zone:1457} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "Идите по дороге на запад в город {zone:1457} и используйте {item:279378} у таверны ({area:1659}) и у входа в туннель под местом {area:3425} для последних двух сов. {npc:4241} стоит сразу у входа в город: {area:1659}. {npc:3516} – в северной части города ({area:1658}), {quest:922} – чуть южнее; {npc:4092}, {npc:7999}, {npc:7313} и {npc:8396} – в Храме Луны в южной части."
-	["Follow the road west into {area:1657} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "",
+	["Follow the road west into {area:1657} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "Идите по дороге на запад в город {area:1657}. Для последних двух сов нужен предмет {item:279378}: используйте его у таверны (район — {area:1659}) и у входа в туннель под крепостью ({area:3425}). Сразу за входом в город, в районе {area:1659}, стоит {npc:4241}. На севере города находится {area:1658}: там стоит {npc:3516}, а чуть южнее анклава — {quest:922}. В храме Луны на юге города вас ждут {npc:4092}, {npc:7999}, {npc:7313} и {npc:8396}.",
 	-- {npc:4088} Elanaria · {area:1660} Warrior's Terrace · {spell:71} Defensive Stance
-	["{npc:4088}, on the {area:1660}: {spell:71}"] = "",
+	["{npc:4088}, on the {area:1660}: {spell:71}"] = "{npc:4088} ({area:1660}): {spell:71}",
 	-- {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace
-	["{item:279378}: the inn on the {area:1659}"] = "",
+	["{item:279378}: the inn on the {area:1659}"] = "{item:279378}: у таверны, район — {area:1659}",
 
 	-- Step 83: Warrior trainer
 	["Warrior trainer"] = "Учитель воинов",
@@ -540,13 +540,13 @@ return {
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:4217}, in the {area:1658}"] = "{npc:4217} – здесь: {area:1658}",
 	-- {area:3425} Cenarion Hold
-	["the tunnel mouth below {area:3425}, on the way south"] = "",
+	["the tunnel mouth below {area:3425}, on the way south"] = "По пути на юг — вход в туннель под крепостью ({area:3425})",
 	-- {npc:4092} Lariia
 	["{npc:4092}, in the Temple of the Moon"] = "{npc:4092} – в Храме Луны",
 	-- {npc:7999} Tyrande Whisperwind · {npc:4092} Lariia
 	["{npc:7999}, above {npc:4092}"] = "{npc:7999} – выше, над персонажем {npc:4092}",
 	-- {quest:2520} Sathrah's Sacrifice
-	["{quest:2520}, standing in the temple's central fountain"] = "",
+	["{quest:2520}, standing in the temple's central fountain"] = "{quest:2520}: встаньте в центральный фонтан храма",
 	-- {npc:11401} Priestess Alathea
 	["{npc:11401}, in the Temple of the Moon: Starshards"] = "{npc:11401} – в Храме Луны: Звездные осколки",
 
@@ -557,11 +557,11 @@ return {
 
 	-- Step 91: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
-	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "",
+	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Пока вы здесь, освойте посохи за 10 серебряных. Учит {npc:11866} ({area:1660}). Для охотника оружие ближнего боя ценно прежде всего характеристиками, а на двуручном их больше всего.",
 
 	-- Step 92: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
-	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a staff carries more spell stats than a one-hander while you level."] = "",
+	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a staff carries more spell stats than a one-hander while you level."] = "Пока вы здесь, освойте посохи за 10 серебряных. Учит {npc:11866} ({area:1660}). При прокачке посох даёт больше характеристик для заклинаний, чем одноручное оружие.",
 
 	-- Step 95: Alanna Raveneye
 	-- {npc:3606} Alanna Raveneye · {quest:97940} Camping 101: Enchanting
@@ -569,20 +569,20 @@ return {
 
 	-- Step 96: Portal to Teldrassil
 	-- {quest:940} Teldrassil
-	["Portal to {quest:940}"] = "",
+	["Portal to {quest:940}"] = "Портал: {quest:940}",
 
 	-- Step 97: Rut'theran Village
 	-- {area:702} Rut'theran Village · {npc:10118} Nessa Shadowsong · {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine · {area:442} Auberdine · {npc:4200} Laird
-	["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs. Once you have {quest:6342}, talk to {npc:3838} again and choose the flight to {area:442}: it is free and lands beside {npc:4200}. If the flight map opens instead, close it and talk to him again holding Shift."] = "",
+	["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs. Once you have {quest:6342}, talk to {npc:3838} again and choose the flight to {area:442}: it is free and lands beside {npc:4200}. If the flight map opens instead, close it and talk to him again holding Shift."] = "Спуститесь через портал. Внизу — {area:702}. На причале стоит {npc:10118}, у гиппогрифов — {npc:3838}. Когда у вас будет задание «{quest:6342}», снова поговорите с распорядителем ({npc:3838}) и выберите пункт назначения {area:442}. Полёт бесплатный, у места посадки стоит {npc:4200}. Если вместо этого откроется карта полётов, закройте её и снова поговорите с ним, удерживая Shift.",
 	-- {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine
-	["talk to {npc:3838} again: free with {quest:6342}"] = "",
+	["talk to {npc:3838} again: free with {quest:6342}"] = "{npc:3838}: поговорите с ним ещё раз. С заданием «{quest:6342}» полёт бесплатный",
 
 	-- Step 98: Auberdine
 	-- {npc:3841} Caylais Moonfeather · {npc:4200} Laird
-	["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks.\nThe boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "",
+	["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks.\nThe boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "В месте посадки вас ждёт {npc:3841}: откройте у неё маршрут полёта. Чуть севернее, у причалов, рыбой торгует {npc:4200}.\nКорабль причаливает к западу от деревни. Распорядитель полётов стоит на холме к югу от таверны; задания дают в разных местах вдоль главной улицы.",
 	["The WANTED poster outside the inn"] = "Плакат «РАЗЫСКИВАЕТСЯ» у таверны",
 	-- {npc:3666} Wizbang Cranktoggle
-	["{npc:3666}, upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart"] = "",
+	["{npc:3666}, upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart"] = "{npc:3666} наверху в таверне: поднимитесь по лестнице внутри, стрелка не различает этажи",
 
 	-- Step 99: Return to Nessa
 	-- {area:702} Rut'theran Village · {npc:3841} Caylais Moonfeather · {item:16263} Laird's Response · {npc:10118} Nessa Shadowsong · {area:442} Auberdine
@@ -596,7 +596,7 @@ return {
 	["Crawler Legs: the Tide Crawlers"] = "Лапы краба: прибрежные крабы",
 	-- {quest:983} Buzzbox 827 · {zone:1439} Darkshore
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
-	["{quest:983}: Thresher Eyes, on the {zone:1439} guide's first beach stop"] = "",
+	["{quest:983}: Thresher Eyes, on the {zone:1439} guide's first beach stop"] = "{quest:983}: глаза крепкозубов — на первой остановке у пляжа в гайде «{zone:1439}»",
 
 	-- Step 101: Auberdine
 	-- {npc:3649} Thundris Windweaver
@@ -604,7 +604,7 @@ return {
 
 	-- Step 102: Gubber Blump
 	-- {npc:10216} Gubber Blump · {item:12238} Darkshore Grouper
-	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "",
+	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "Только для рыбаков: на пристани стоит {npc:10216}. Нужная ему рыба — {item:12238}; ловите её прямо с пристани.",
 	-- {npc:10216} Gubber Blump
 	["{npc:10216}, on the pier"] = "{npc:10216} – на пристани",
 
@@ -618,19 +618,19 @@ return {
 
 	-- Step 104: Back to Darnassus
 	-- {npc:10118} Nessa Shadowsong · {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
-	["{npc:10118} stands on the Rut'theran dock where you land. Then take the portal up to {npc:4217} in the {area:1658}."] = "",
+	["{npc:10118} stands on the Rut'theran dock where you land. Then take the portal up to {npc:4217} in the {area:1658}."] = "На причале Рут'терана, где вы приземлитесь, стоит {npc:10118}. Затем поднимитесь через портал. Ваша цель — {npc:4217}, район — {area:1658}.",
 
 	-- Step 107: Rut'theran Village flight master
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "Распорядитель полетов: {area:702}",
 	-- {zone:1457} Darnassus
-	["Take the portal down from {zone:1457} to the hippogryphs."] = "",
+	["Take the portal down from {zone:1457} to the hippogryphs."] = "В городе {zone:1457} войдите в портал, чтобы спуститься к гиппогрифам.",
 
 	-- Step 108: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "",
+	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "{object:177525} стоит в холмах чуть восточнее города {area:442}. Там {item:15208} призывает Лунокоготь. Победите её, и появится её дух.",
 
 	-- Step 109: Auberdine flight master
 	-- {area:442} Auberdine
@@ -642,9 +642,9 @@ return {
 
 	-- Step 111: Back to Auberdine
 	-- {area:442} Auberdine
-	["Back to {area:442}"] = "",
+	["Back to {area:442}"] = "Обратно в город {area:442}",
 	-- {area:702} Rut'theran Village
-	["Take the portal down to the hippogryphs at {area:702}."] = "",
+	["Take the portal down to the hippogryphs at {area:702}."] = "Спуститесь через портал к гиппогрифам. Внизу — {area:702}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to {zone:1453}"] = "Корабль: {zone:1453}",

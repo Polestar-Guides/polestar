@@ -8,17 +8,17 @@
 return {
 	-- Guide
 	-- {zone:1435} Swamp of Sorrows · {area:271} Southshore
-	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "",
+	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "Сначала {zone:1435}, затем на север: {area:271}, Альтерак и Арати. Для персонажей 37–39-го уровня.",
 
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "Летите сюда: {area:42}",
 	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
-	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "{npc:6790}, таверна «Алый ворон»: точка возвращения после посещения зоны {zone:1435}",
 
 	-- Step 3: Watcher Biggs
 	-- {npc:5476} Watcher Biggs · {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends
-	["{npc:5476} guards the road junction in the west of the swamp. {npc:217412} stands a short way north of him.\n{npc:217412} may not be here on Forever: if {npc:217412} doesn't offer {quest:93176}, skip it."] = "",
+	["{npc:5476} guards the road junction in the west of the swamp. {npc:217412} stands a short way north of him.\n{npc:217412} may not be here on Forever: if {npc:217412} doesn't offer {quest:93176}, skip it."] = "{npc:5476} охраняет развилку дорог на западе болота. Чуть севернее него стоит {npc:217412}.\nНа Forever {npc:217412} может здесь не появиться. Если {npc:217412} не предлагает задание «{quest:93176}», пропустите его.",
 	-- {npc:217412} Amaryllis Webb · {zone:1443} Desolace
 	["{npc:217412}: three critters to catch in Arathi, {zone:1443} and Stranglethorn"] = "{npc:217412}: три зверька, которых нужно поймать в Нагорье Арати, Пустошах ({zone:1443}) и Тернистой долине",
 
@@ -27,7 +27,7 @@ return {
 	-- plural, as words: Sorrow Spinners = {npc:858} Sorrow Spinner · Swamp Jaguars = {npc:767} Swamp Jaguar
 	["Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road."] = "Молодые кроколиски, ткачи скорби и болотные ягуары бродят по болоту вокруг дороги.",
 	-- {npc:767} Swamp Jaguar · {npc:5476} Watcher Biggs · {npc:14448} Molt Thorn
-	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "",
+	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "{npc:767}: охотьтесь там, где стоит {npc:5476}. Держитесь подальше от противника {npc:14448} (42)",
 
 	-- Step 6: Father Tuttle
 	-- {npc:255597} Father Tuttle · {area:657} Harborage
@@ -65,15 +65,15 @@ return {
 
 	-- Step 11: Harborage
 	-- {npc:5391} Galen Goodward · {area:657} Harborage
-	["West along the road from {npc:5391}'s strongbox to the {area:657}."] = "",
+	["West along the road from {npc:5391}'s strongbox to the {area:657}."] = "От сейфа, который оставил {npc:5391}, идите на запад по дороге. Ваша цель — {area:657}.",
 	-- {npc:1776} Magtoor
-	["{npc:1776}: Noboru's cudgel"] = "",
+	["{npc:1776}: Noboru's cudgel"] = "{npc:1776}: дубина Нобору",
 	-- {npc:1776} Magtoor · {quest:93464} The Visiting Mage · {npc:11863} Azore Aldamort · {zone:1443} Desolace
 	["{npc:1776}: {quest:93464}, for {npc:11863} in {zone:1443}, on the {zone:1443} guide at the end of 30-40"] = "{npc:1776}: {quest:93464}, для NPC {npc:11863} ({zone:1443}), в гайде по зоне {zone:1443} в конце 30-40",
 
 	-- Step 12: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
-	["South down the road to {npc:5476}, on the way west out of the swamp."] = "",
+	["South down the road to {npc:5476}, on the way west out of the swamp."] = "Идите на юг по дороге: по пути к западному выходу из болота вас ждёт {npc:5476}.",
 
 	-- Step 13: Duskwood
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire
@@ -93,9 +93,9 @@ return {
 
 	-- Step 17: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "",
+	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "{zone:1453}, {object:2101}: найдите заведение «{object:2164}» и спуститесь в подвал. Там вас ждёт {npc:6122}.",
 	-- {npc:5677} Summoned Succubus
-	["{npc:5677}, at the summoning circle"] = "",
+	["{npc:5677}, at the summoning circle"] = "{npc:5677} у круга призыва",
 	-- {quest:65602} What Is Love?
 	["{quest:65602}, if you took it"] = "{quest:65602}, если вы его взяли",
 	-- {npc:185335} Summoned Incubus
@@ -113,7 +113,7 @@ return {
 
 	-- Step 21: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {object:28027} Dwarven District · {area:2257} Deeprun Tram
-	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "",
+	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "{object:28027}: {npc:1416} работает у горна, совсем рядом с входом на станцию «{area:2257}».",
 
 	-- Step 22: Tram to Ironforge
 	-- {zone:1455} Ironforge
@@ -121,9 +121,9 @@ return {
 
 	-- Step 23: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {item:4521} Alterac Granite · {area:271} Southshore
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road north out of {area:271}."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road north out of {area:271}."] = "{npc:2790} стоит в Общем зале рядом со входом в район {object:32362}. Ему нужен {item:4521}. Отправная точка — {area:271}: гранит лежит на дороге, ведущей из города на север.",
 	-- {npc:2790} Grand Mason Marblesten · {item:4521} Alterac Granite · {area:271} Southshore
-	["{npc:2790}: {item:4521}, on the road north out of {area:271}"] = "",
+	["{npc:2790}: {item:4521}, on the road north out of {area:271}"] = "{npc:2790}: нужен {item:4521}. Место поиска — дорога на север из города {area:271}",
 
 	-- Step 24: Fly to Southshore
 	-- {area:271} Southshore
@@ -133,15 +133,15 @@ return {
 
 	-- Step 25: Southshore
 	-- {area:271} Southshore · {npc:2382} Darren Malvew · {npc:2711} Phin Odelic · {npc:2263} Marshal Redpath · {npc:2276} Magistrate Henry Maleb · {npc:247264} Emissary Jacques
-	["Off the flight, sweep {area:271}: {npc:2382} east of the inn, {npc:2711} outside the inn, {npc:2263} at the inn, then {npc:2276} and {npc:247264} at the town hall on the west side."] = "",
+	["Off the flight, sweep {area:271}: {npc:2382} east of the inn, {npc:2711} outside the inn, {npc:2263} at the inn, then {npc:2276} and {npc:247264} at the town hall on the west side."] = "После посадки обойдите город {area:271}: сначала {npc:2382} к востоку от таверны, затем {npc:2711} снаружи у таверны и {npc:2263} в самой таверне. После них — {npc:2276} и {npc:247264} у ратуши в западной части города.",
 	-- {npc:2382} Darren Malvew
-	["{npc:2382}: mountain lions north of town"] = "",
+	["{npc:2382}: mountain lions north of town"] = "{npc:2382}: горные львы к северу от города",
 	-- {npc:2711} Phin Odelic · {npc:2712} Quae
-	["{npc:2711}: his trail leads to {npc:2712} in Arathi"] = "",
+	["{npc:2711}: his trail leads to {npc:2712} in Arathi"] = "{npc:2711}: по его следу отправляйтесь в Арати, где вас ждёт {npc:2712}",
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}, inside: the Syndicate camp is on the way to Arathi"] = "",
+	["{npc:2276}, inside: the Syndicate camp is on the way to Arathi"] = "{npc:2276} внутри: лагерь Синдиката по пути в Арати",
 	-- {npc:247264} Emissary Jacques
-	["{npc:247264}, beside the town hall"] = "",
+	["{npc:247264}, beside the town hall"] = "{npc:247264} у ратуши",
 
 	-- Step 26: Shadowy Assassin
 	-- {npc:2434} Shadowy Assassin · {area:271} Southshore · {npc:2276} Magistrate Henry Maleb
@@ -157,13 +157,13 @@ return {
 	-- Step 29: Syndicate camp
 	-- {area:271} Southshore · {area:272} Tarren Mill · {area:280} Strahnbrad · {zone:1416} Alterac Mountains
 	-- plural, as words: Syndicate Wizards = {npc:2319} Syndicate Wizard
-	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "",
+	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "Отправная точка — {area:271}. Идите на север к лагерю Синдиката на границе Альтерака. Восточнее лагеря находится {area:272} (Орда). Малебу нужны местные разбойники и воры Синдиката; документы тоже лежат в лагере. Затем вернитесь в город {area:271}, сдайте задания и возьмите задание на перстни-печатки (место поиска — {area:280}), прежде чем отправиться в зону {zone:1416}.\nОсторожно: среди палаток стоят несколько волшебников Синдиката (34–35). Они атакуют заклинаниями издалека. Выманивайте их по одному.",
 
 	-- Step 30: Southshore: Syndicate hand-in
 	-- {area:271} Southshore
-	["{area:271}: Syndicate hand-in"] = "",
+	["{area:271}: Syndicate hand-in"] = "{area:271}: сдача заданий на Синдикат",
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs · {zone:1416} Alterac Mountains
-	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "",
+	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "Возвращайтесь на юг в город {area:271}. В ратуше {npc:2276} и {npc:2277} примут задания на лагерь Синдиката и отправят вас на север в зону {zone:1416}.",
 	-- {npc:2276} Magistrate Henry Maleb · {area:280} Strahnbrad
 	["{npc:2276}: the signet rings are in {area:280}"] = "{npc:2276}: перстни-печатки в месте {area:280}",
 	-- {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
@@ -171,7 +171,7 @@ return {
 
 	-- Step 32: Alterac Granite
 	-- {area:1677} Gavin's Naze · {area:271} Southshore · {object:2714} Alterac Granite · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "",
+	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "По дороге вверх из города {area:271} соберите пять плит: вам нужен {object:2714}. Место сбора — чуть к юго-западу от места {area:1677}. Плиты ждёт {npc:2790} (город {zone:1455}).",
 
 	-- Step 33: Gavin's Naze
 	-- {area:271} Southshore · {area:280} Strahnbrad
@@ -182,7 +182,7 @@ return {
 	["{area:281}: kill these as you meet them"] = "{area:281}: убивайте их по пути",
 	-- {area:280} Strahnbrad
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage · Crushridge Warmongers = {npc:2287} Crushridge Warmonger · Crushridge Maulers = {npc:2254} Crushridge Mauler · Crushridge Ogres = {npc:2252} Crushridge Ogre
-	["The tomes lie in the ruined keep west of {area:280}; Argus Shadow Mages hold the ruins.\nCareful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.\nThe Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up."] = "",
+	["The tomes lie in the ruined keep west of {area:280}; Argus Shadow Mages hold the ruins.\nCareful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.\nThe Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up."] = "Фолианты лежат в разрушенной крепости к западу от города {area:280}. Руины заняли темные маги Аргуса.\nОсторожно: когда у поджигателей войны из клана Раздробленного Хребта остаётся меньше половины здоровья, они зовут союзников в радиусе 15 м.\nИзверги, маги, головорезы и поджигатели войны клана Раздробленного Хребта (36–39) — элитные противники. Обычные огры и громилы того же клана (34–35) — не элитные, и с них тоже выпадают фолианты. Выманивайте противников по одному или соберите группу.",
 	-- {item:3658} Recovered Tome
 	["{item:3658}: Crushridge ogres"] = "{item:3658}: огры из клана Раздробленного Хребта",
 	-- {item:3659} Worn Leather Book · {object:1760} Weathered Bookcase · {quest:540} Preserving Knowledge
@@ -198,7 +198,7 @@ return {
 	-- {npc:2306} Baron Vardus · {area:280} Strahnbrad
 	["Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.\nCareful: {npc:2306} (40) turns up in one spot at a time: the cellar of {area:280}'s inn, or one of the Syndicate tent camps north of the village. Leave him be."] = "Осторожно: шпионы и убийцы Синдиката могут быть незаметны. Убийцы еще и отравляют.\nОсторожно: {npc:2306} (40) появляется каждый раз в одном месте: в подвале таверны (место {area:280}) или в одном из палаточных лагерей Синдиката к северу от деревни. Не трогайте его.",
 	-- {item:3505} Alterac Signet Ring · {area:280} Strahnbrad
-	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "",
+	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "{item:3505} выпадает с караульных Синдиката в городе {area:280}. Держитесь подальше от Нарилласанза (44)",
 
 	-- Step 37: Crushridge ogres
 	["Crushridge ogres"] = "Огры из клана Раздробленного Хребта",
@@ -215,13 +215,13 @@ return {
 	-- Step 40: Image of Archmage Modera
 	-- {area:16544} City of Dalaran · {npc:269127} Image of Archmage Modera · {quest:92458} Heart of Disruption · {item:277507} Dalaran Sewer Key
 	-- was: ["For your City of Dalaran run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "Для похода в Город Даларан, следующий шаг: {npc:269127} просит проредить магические остатки в городе и добыть частицу из сердца искажения. Задание {quest:92458} дает {item:277507}: он открывает решетку."
-	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "",
+	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "Следующий поход — в город {area:16544}. {npc:269127} просит сократить число остатков тайной магии в городе и добыть частицу из сердца возмущения. Награда за задание «{quest:92458}» — {item:277507}. Он открывает решётку.",
 
 	-- Step 41: City of Dalaran
 	-- {area:16544} City of Dalaran · {quest:92457} Starving Arcane · {item:251961} Arcane Mote · {quest:92458} Heart of Disruption
 	-- plural, as words: Seeking Remnants = {npc:247003} Seeking Remnant · Saturated Remnants = {npc:247001} Saturated Remnant
 	-- was: ["The City of Dalaran is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "Город Даларан – подземелье для группы из пяти игроков, примерно 28-33-й уровень: на вашем уровне оно проходится быстро. Вход – решетка канализации в западной стене города, у озера, в 30 ярдах от лагеря Модеры.\nВнутри: ищущие остатки, насыщенные остатки и отголоски маны нужны для задания Модеры {quest:92457}; {item:251961} для задания {quest:92458} тоже падает внутри."
-	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "",
+	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "{area:16544} — подземелье для группы из пяти игроков примерно 28–33-го уровня. На вашем уровне вы пройдёте его быстро. Вход — канализационная решётка в западной стене города, у озера, в 30 ярдах от лагеря Модеры.\nВнутри для задания Модеры {quest:92457} нужны ищущие останки, насыщенные останки и отголоски маны. Здесь же выпадает {item:251961} для задания {quest:92458}.",
 	-- {quest:92457} Starving Arcane
 	["{quest:92457}: the remnants and echoes, inside"] = "{quest:92457}: остатки и отголоски, внутри",
 	-- {quest:92458} Heart of Disruption · {item:251961} Arcane Mote
@@ -232,31 +232,31 @@ return {
 
 	-- Step 45: Southshore: Alterac hand-in
 	-- {area:271} Southshore
-	["{area:271}: Alterac hand-in"] = "",
+	["{area:271}: Alterac hand-in"] = "{area:271}: сдача задания из Альтерака",
 	-- {npc:1440} Milton Sheaf · {zone:1453} Stormwind
 	["For {npc:1440} in {zone:1453}: keep it"] = "Для NPC {npc:1440} ({zone:1453}): сохраните",
 
 	-- Step 46: Bartolo Ginsetti
 	-- {npc:2438} Bartolo Ginsetti · {npc:2381} Micha Yance · {item:2321} Fine Thread
-	["{npc:2438} stands between the flight master and the inn; {npc:2381} beside him sells {item:2321} if you have none."] = "",
+	["{npc:2438} stands between the flight master and the inn; {npc:2381} beside him sells {item:2321} if you have none."] = "{npc:2438} стоит между распорядителем полетов и таверной. Рядом торгует {npc:2381}: если у вас нет тонкой нити, у него есть {item:2321}.",
 	-- {item:2321} Fine Thread · {npc:2381} Micha Yance
 	["{item:2321}, from {npc:2381}"] = "{item:2321}, у персонажа {npc:2381}",
 
 	-- Step 47: Arathi Highlands
 	-- {area:271} Southshore · {area:1057} Thoradin's Wall · {zone:1417} Arathi Highlands · {area:320} Refuge Pointe
-	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "",
+	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "Идите по дороге на восток. Маршрут: {area:271} → {area:1057} → {zone:1417}. За стеной продолжайте путь до места назначения — {area:320}.",
 
 	-- Step 48: Refuge Pointe
 	-- {area:1057} Thoradin's Wall · {area:320} Refuge Pointe
-	["From {area:1057}, follow the road east to {area:320}."] = "",
+	["From {area:1057}, follow the road east to {area:320}."] = "Начало пути — {area:1057}. Идите по дороге на восток, ваша цель — {area:320}.",
 	-- {npc:2700} Captain Nials · {npc:1075} Rhag Garmason · {zone:1437} Wetlands
-	["{npc:2700}: {npc:1075}'s plea, from the {zone:1437}"] = "",
+	["{npc:2700}: {npc:1075}'s plea, from the {zone:1437}"] = "{npc:2700}: передайте просьбу, с которой к вам обратился {npc:1075} в зоне {zone:1437}.",
 	-- {npc:2700} Captain Nials · {quest:95315} The Riverglades Report · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "{npc:2700}: возьмите {quest:95315} и оставьте в журнале. Задание принимает {npc:257558} в зоне {zone:2548}.",
 
 	-- Step 49: Northfold Manor
 	-- {area:320} Refuge Pointe
-	["The Syndicate hold the farm north-west of {area:320}.\nCareful: Syndicate Highwaymen are level 30-31 and can cast Sneak while out of combat, so they are often stealthed and hard to spot."] = "",
+	["The Syndicate hold the farm north-west of {area:320}.\nCareful: Syndicate Highwaymen are level 30-31 and can cast Sneak while out of combat, so they are often stealthed and hard to spot."] = "Синдикат занял ферму к северо-западу от лагеря {area:320}.\nОсторожно: разбойники Синдиката 30–31-го уровня вне боя могут использовать «Незаметность». Они часто скрыты, и заметить их трудно.",
 
 	-- Step 50: Hay Weevil
 	-- {quest:681} Northfold Manor · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
@@ -284,14 +284,14 @@ return {
 	["The shards lie at the far end of {area:318}."] = "Радужные осколки лежат в дальнем конце места {area:318}.",
 	["Below ground"] = "Под землей",
 	-- {quest:651} Stones of Binding
-	["{quest:651}: three elemental keys across the Highlands"] = "",
+	["{quest:651}: three elemental keys across the Highlands"] = "{quest:651}: три ключа стихий в разных частях нагорья",
 
 	-- Step 54: Witherbark Village
 	-- {area:318} Drywhisker Gorge · {area:314} Go'Shek Farm · {area:317} Witherbark Village · {item:5040} Shadow Hunter Knife · {npc:2605} Zalas Witherbark
 	-- plural, as words: Witherbark Goliaths = {npc:218032} Witherbark Goliath
-	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "",
+	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "Начало пути — {area:318}. Идите на юг мимо фермы ({area:314}). Ваша цель — {area:317}. Сначала убивайте метателей топоров и знахарей (32–34) у северных хижин: с них часто выпадают клыки и сумки. Затем идите на юг в пещеру, где добывается {item:5040}. Осторожно: на южной окраине бродят голиафы из племени Сухокожих (35, элита) и {npc:2605} (40, редкий). Выманивайте темных охотников по одному.",
 	-- {item:4503} Witherbark Tusk
-	["{item:4503}, from the northern village"] = "",
+	["{item:4503}, from the northern village"] = "{item:4503} — в северной части деревни",
 	-- {item:5040} Shadow Hunter Knife
 	["{item:5040}; below ground"] = "{item:5040}; под землей",
 
@@ -305,7 +305,7 @@ return {
 
 	-- Step 57: Circle of Outer Binding
 	-- plural, as words: Thundering Exiles = {npc:2762} Thundering Exile
-	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "",
+	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "По одному отманите грохочущих изгнанников (38–39) от центрального камня и только потом нажмите на него.",
 
 	-- Step 58: Quae and Kinelory
 	-- {npc:2712} Quae · {npc:2713} Kinelory
@@ -324,7 +324,7 @@ return {
 	-- Step 61: Stones of Binding
 	-- {npc:2712} Quae · {object:2691} Stone of East Binding · {area:314} Go'Shek Farm
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
-	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "",
+	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "От лагеря, где стоит {npc:2712}, пройдите немного на северо-восток. Ваша цель — {object:2691} у холма с осколками. К югу от холма находится {area:314}. По одному убейте морских изгнанников (38–39) вокруг центрального камня, затем нажмите на него.",
 
 	-- Step 62: Refuge Pointe
 	-- {area:320} Refuge Pointe
@@ -335,18 +335,18 @@ return {
 	-- Step 63: Circle of West Binding
 	-- {object:2689} Stone of West Binding · {object:2702} Stone of Inner Binding · {area:320} Refuge Pointe
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile
-	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "",
+	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "Первый ориентир — {object:2689}. По одному убейте вокруг него огненных изгнанников (38–39). Затем сдайте все три ключа: вам нужен {object:2702}, восточнее которого находится {area:320}.",
 
 	-- Step 64: Kor'gresh Coldrage
 	-- {npc:2793} Kor'gresh Coldrage
 	-- was: ["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster, one or two over you here: clear the cave mouth first, then pull him alone at full health."] = "На юго-восток через холмы: {npc:2793}, огр-маг, занимает пещеру в южном конце долины Сухокожих.\nОсторожно: {npc:2793} 39-го уровня, заклинатель, на один-два уровня выше вас: сначала расчистите вход в пещеру, затем выманите его одного с полным здоровьем."
-	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "",
+	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "Идите на юго-восток через холмы. В пещере на южном краю долины Сухокожих обитает огр-маг {npc:2793}.\nОсторожно: {npc:2793} — заклинатель 39-го уровня. Сначала расчистите вход в пещеру, затем с полным здоровьем выманите его одного.",
 	-- {item:4525} Trelane's Wand of Invocation
 	["{item:4525}; below ground"] = "{item:4525}; под землей",
 
 	-- Step 65: Foggy MacKreel
 	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe · {npc:2789} Skuerto
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "",
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "От пещеры, где обитает {npc:2793}, идите на юго-запад. Ваша цель — {area:880}. На разрушенном пролёте стоит {npc:2696}. Чтобы спрыгнуть к нему с северного конца моста, нужно ускорение: «Спринт», {spell:783}, {spell:5118}, {spell:519} или {item:2459} (для любого класса). Без ускорения пропустите этот шаг: неудачный прыжок обойдётся в 5–10 минут. На сдачу задания {quest:647} даётся 15 минут. Его принимает {npc:2705}, место сдачи — {area:271}. Сразу возвращайтесь в лагерь {area:320}. По пути к распорядителю полетов сдайте жезл, который носил {npc:2793}: его принимает {npc:2789}. Пункт назначения полёта — {area:271}.",
 
 	-- Step 67: Fly to Southshore
 	-- {area:320} Refuge Pointe
@@ -354,21 +354,21 @@ return {
 
 	-- Step 68: Southshore
 	-- {area:271} Southshore · {npc:2711} Phin Odelic
-	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "",
+	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "Пункт прибытия — {area:271}. Сразу идите в таверну к Бочкопузу, затем выйдите на улицу: там вас ждёт {npc:2711}.",
 	-- {npc:2705} Brewmeister Bilger
 	["{npc:2705}, below ground"] = "{npc:2705}, под землей",
 
 	-- Step 70: Ironforge
 	-- {npc:1356} Prospector Stormpike · {quest:525} Further Mysteries · {npc:2276} Magistrate Henry Maleb · {area:271} Southshore
-	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "",
+	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "{npc:1356}: возьмите {quest:525}. Задание принимает {npc:2276}, место сдачи — {area:271}. Оставьте его в журнале до 40-50/02-badlands.",
 	-- {npc:1356} Prospector Stormpike · {npc:1344} Prospector Ironband · {zone:1432} Loch Modan
-	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "",
+	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "{npc:1356} даёт задание, которое принимает {npc:1344} в зоне {zone:1432} (30-40/06-badlands).",
 
 	-- Step 71: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "{npc:2790} стоит в Общем зале, рядом со входом в {object:32362}.",
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
-	["For {npc:2784}, next door in the {object:171709}"] = "",
+	["For {npc:2784}, next door in the {object:171709}"] = "Вас ждёт {npc:2784} в соседнем зале — {object:171709}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A group stop: two level 40 water elementals ambush {npc:2768}'s escort, and the Daggerspine naga in the reef are 38-40, with Sorceresses among them. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.\nSouth along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "Остановка для группы: два водных элементаля 40-го уровня нападают на сопровождение NPC {npc:2768}, а наги Колючего Хребта на рифе 38-40-го уровня, среди них есть волшебницы. Лучше собрать группу, поищите напарников. Если вы один, пропустите ее.\nНа юг вдоль западного побережья к бухте гоблинов; Лоло наблюдает со скал над ней.",

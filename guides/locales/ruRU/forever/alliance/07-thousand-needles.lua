@@ -21,7 +21,7 @@ return {
 	-- Step 5: Commander Althea Ebonlocke
 	-- {quest:58} The Night Watch · {zone:1431} Duskwood
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader
-	["{quest:58}'s Plague Spreaders, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "",
+	["{quest:58}'s Plague Spreaders, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "Распространителей чумы для задания {quest:58} вы убивали в прошлый раз, когда посещали зону {zone:1431}. Командир Алтея ждёт в ратуше.",
 
 	-- Step 6: Councilman Millstipe
 	-- {quest:377} Crime and Punishment · {area:717} Stockade · {npc:270} Councilman Millstipe
@@ -29,7 +29,7 @@ return {
 
 	-- Step 7: Calor
 	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
-	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "{npc:663} стоит у ратуши в городе {area:42}. Возьмите задание {quest:173}, прежде чем отправиться в Светлую рощу.",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663} – у ратуши",
 
@@ -52,7 +52,7 @@ return {
 	-- plural, as words: Nightbane Vile Fangs = {npc:206} Nightbane Vile Fang
 	["The {npc:511} hides in the small crypt by the {area:121}, south of {area:42}. {npc:663}'s Nightbane Vile Fangs and Tainted Ones (level 29-31) roam the woods around it: they come at the end of this guide, a level later."] = "{npc:511} прячется в маленьком склепе ({area:121}), к югу от поселка {area:42}. Ярые Клыки Ночной Погибели и Порченые (29-31-й уровень) для NPC {npc:663} бродят по лесу вокруг: они будут в конце этого гайда, уровнем позже.",
 	-- {item:1946} Mary's Looking Glass
-	["{item:1946}; inside"] = "",
+	["{item:1946}; inside"] = "{item:1946} — внутри.",
 
 	-- Step 13: Darkshire
 	-- {npc:276} Viktori Prism'Antras
@@ -71,26 +71,26 @@ return {
 	-- {zone:1431} Duskwood · {area:94} Raven Hill · {zone:1436} Westfall
 	["The Defias camp lies in the south-west of {zone:1431}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "Лагерь Братства Справедливости лежит на юго-западе зоны {zone:1431}, к югу от деревни {area:94}, у границы с зоной {zone:1436}. Сундук стоит среди палаток.",
 	-- {item:5947} Defias Docket
-	["{item:5947}; inside"] = "",
+	["{item:5947}; inside"] = "Внутри — {item:5947}",
 	-- {npc:272284} Lost Defender · {quest:79363} Silvia's Sword
-	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "",
+	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "Только если с {npc:272284} выпало {quest:79363}: щёлкните по добыче правой кнопкой мыши.",
 
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}: убивайте их по пути",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
-	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "Распространители чумы бродят по северной половине локации {area:492}. Убивайте скелетов-хранителей, скелетов-налётчиков и скелетов-лекарей у северных могил и у края склепа. Держитесь гораздо севернее южного маршрута, по которому ходит {npc:522} (35, элита), и подальше от места, где бродит {npc:771} (32, редкий).\nОсторожно: в катакомбах скелеты стоят тесно. Выманивайте их по одному с северного края.",
 	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
-	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	["{npc:785} (northern graves, away from {npc:522})"] = "{npc:785} (северные могилы, подальше от места, где ходит {npc:522})",
 	-- {npc:1110} Skeletal Raider
-	["{npc:1110} (northern graves)"] = "",
+	["{npc:1110} (northern graves)"] = "{npc:1110} (северные могилы)",
 	-- {npc:787} Skeletal Healer
-	["{npc:787} (northern graves)"] = "",
+	["{npc:787} (northern graves)"] = "{npc:787} (северные могилы)",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
-	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "",
+	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "Только если с {npc:272291} выпало {quest:79362}: щёлкните по добыче правой кнопкой мыши.",
 	-- {item:281146} Grant's Mace
-	["{item:281146}, from the skeletons"] = "",
+	["{item:281146}, from the skeletons"] = "{item:281146} — со скелетов",
 
 	-- Step 18: The Weathered Grave
 	-- {npc:311} Sven Yorgen · {npc:268} Sirra Von'Indi · {area:42} Darkshire
@@ -106,7 +106,7 @@ return {
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "Назад: {area:42}",
 	-- {area:42} Darkshire · {area:150} Menethil Harbor
-	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "Возвращайтесь на восток по дороге в город {area:42}. Для следующего гайда сохраните привязку камня возвращения: {area:150}.",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263} – в ратуше",
 	-- {npc:268} Sirra Von'Indi

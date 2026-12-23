@@ -17,10 +17,10 @@ return {
 	["{npc:7954}, riding trainer"] = "{npc:7954}, учитель верховой езды",
 
 	-- Step 2: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "Ваш бесплатный механодолгоног",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride · {quest:97046} Your First Mechanostrider
-	["{npc:7955} takes {quest:97188} and offers {quest:97046}: talk to each mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955} takes {quest:97188} and offers {quest:97046}: talk to each mechanostrider at the depot, then go back to {npc:7955} and pick the one you like as your reward. It's one free mount per character."] = "{npc:7955} принимает задание {quest:97188} и предлагает {quest:97046}. Поговорите с каждым механодолгоногом в поселке, затем вернитесь туда, где вас ждет {npc:7955}, и выберите в награду того, что вам понравился. Бесплатно можно получить только один транспорт на персонажа.",
+	["pick your mechanostrider"] = "Выберите механодолгонога",
 
 	-- Step 3: Mechanostrider Piloting for other races
 	-- {spell:10907} Mechanostrider Piloting

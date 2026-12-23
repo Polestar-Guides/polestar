@@ -8,23 +8,23 @@
 return {
 	-- Step 1: Forest Song
 	-- {zone:1413} Barrens · {area:2358} Forest Song · {zone:1440} Ashenvale · {npc:3848} Kayneth Stillwind · {npc:221269} Maseara Autumnmoon
-	["Head north from the {zone:1413} border to {area:2358}, in eastern {zone:1440}: {npc:3848} stands at the western edge of the camp and {npc:221269} beside him."] = "",
+	["Head north from the {zone:1413} border to {area:2358}, in eastern {zone:1440}: {npc:3848} stands at the western edge of the camp and {npc:221269} beside him."] = "От границы зоны {zone:1413} идите на север. Ваша цель — {area:2358} на востоке зоны {zone:1440}. На западном краю лагеря стоит {npc:3848}, рядом — {npc:221269}.",
 	-- {npc:3848} Kayneth Stillwind · {quest:1012} Insane Druids · {area:432} Dor'Danil Barrow Den
-	["{npc:3848}: {quest:1012}, at {area:432} just south"] = "",
+	["{npc:3848}: {quest:1012}, at {area:432} just south"] = "{npc:3848}: {quest:1012}. Место — {area:432}, чуть южнее",
 
 	-- Step 2: Maseara Autumnmoon
 	-- {npc:221269} Maseara Autumnmoon · {quest:98418} Shared Fury · {area:429} Xavian
-	["{npc:221269}: {quest:98418}, at {area:429} just west"] = "",
+	["{npc:221269}: {quest:98418}, at {area:429} just west"] = "{npc:221269}: {quest:98418}. Место — {area:429}, чуть западнее",
 
 	-- Step 3: Talrendis Point
 	-- {zone:1447} Azshara · {area:3137} Talrendis Point · {zone:1440} Ashenvale
-	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading west: it saves a long trip across {zone:1440} on the {zone:1447} visit at 46+."] = "",
+	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading west: it saves a long trip across {zone:1440} on the {zone:1447} visit at 46+."] = "Прежде чем идти на запад, пройдите по дороге на восток за мост в зону {zone:1447} и откройте маршрут полета «{area:3137}». Когда на уровне 46+ вам снова понадобится {zone:1447}, не придется пересекать всю зону {zone:1440}.",
 
 	-- Step 4: Xavian: Branch of Cenarius & Shared Fury
 	-- {area:429} Xavian · {npc:3920} Anilia · {npc:4619} Geltharis · {item:5461} Branch of Cenarius
-	["West into the satyr camp of {area:429}: {npc:3920} stands at its centre. {npc:4619} (32) holds the {item:5461} in the north of the camp, right among the {area:429} satyrs (28-30)."] = "",
+	["West into the satyr camp of {area:429}: {npc:3920} stands at its centre. {npc:4619} (32) holds the {item:5461} in the north of the camp, right among the {area:429} satyrs (28-30)."] = "Идите на запад в лагерь сатиров {area:429}. В центре стоит {npc:3920}. На севере лагеря, прямо среди сатиров из поселения {area:429} (28–30), находится {npc:4619} (32). У него — {item:5461}.",
 	-- {item:5461} Branch of Cenarius · {npc:4619} Geltharis
-	["{item:5461}, from {npc:4619}"] = "",
+	["{item:5461}, from {npc:4619}"] = "{item:5461} — добыча, которую оставляет {npc:4619}",
 
 	-- Step 5: Xavian satyrs
 	-- {area:429} Xavian
@@ -32,33 +32,33 @@ return {
 
 	-- Step 6: Dor'Danil Barrow Den
 	-- {area:429} Xavian · {area:432} Dor'Danil Barrow Den
-	["South from {area:429} to {area:432}: the three corrupted druids (32) hold the caverns inside."] = "",
+	["South from {area:429} to {area:432}: the three corrupted druids (32) hold the caverns inside."] = "От лагеря {area:429} идите на юг. Ваша цель — {area:432}: в пещерах внутри обосновались три оскверненных друида (32).",
 
 	-- Step 7: Forest Song: turn-ins
 	-- {area:2358} Forest Song
-	["{area:2358}: turn-ins"] = "",
+	["{area:2358}: turn-ins"] = "{area:2358}: сдайте задания",
 
 	-- Step 8: Maseara Autumnmoon: turn-in
 	-- {npc:221269} Maseara Autumnmoon
-	["{npc:221269}: turn-in"] = "",
+	["{npc:221269}: turn-in"] = "{npc:221269}: сдайте задание",
 
 	-- Step 9: Illiyana
 	-- {area:415} Astranaar · {npc:3901} Illiyana · {area:420} Silverwind Refuge · {item:5461} Branch of Cenarius · {quest:1032} Satyr Slaying!
-	["Follow the road west past {area:415} to {npc:3901}'s camp west of {area:420} to hand in the {item:5461} and take {quest:1032}."] = "",
+	["Follow the road west past {area:415} to {npc:3901}'s camp west of {area:420} to hand in the {item:5461} and take {quest:1032}."] = "Идите по дороге на запад мимо поселения {area:415}. К западу от места под названием {area:420} разбит лагерь, где вас ждет {npc:3901}. Сдайте предмет {item:5461} и примите {quest:1032}.",
 	-- {quest:1032} Satyr Slaying! · {area:428} Night Run
-	["{quest:1032}: Felmusk satyrs at {area:428} along the road east"] = "",
+	["{quest:1032}: Felmusk satyrs at {area:428} along the road east"] = "{quest:1032}: идите по дороге на восток. Ваша цель — {area:428}, где обитают сатиры из племени Сквернорогих",
 
 	-- Step 10: Night Run: Satyr Slaying!
 	-- {area:428} Night Run · {item:5481} Satyr Horns · {npc:3901} Illiyana
-	["Head back east to {area:428} south of the road for sixteen {item:5481} from the Felmusk satyrs (25-27), then return to {npc:3901}."] = "",
+	["Head back east to {area:428} south of the road for sixteen {item:5481} from the Felmusk satyrs (25-27), then return to {npc:3901}."] = "Возвращайтесь на восток. Ваша цель — {area:428} к югу от дороги. Добудьте у сатиров из племени Сквернорогих (25–27) предметы для задания: {item:5481} — 16 шт. Затем возвращайтесь в лагерь, где ждет {npc:3901}.",
 
 	-- Step 11: Delgren the Purifier: The Tower of Althalaxx
 	-- {area:413} Maestra's Post · {quest:981} The Tower of Althalaxx · {npc:3663} Delgren the Purifier
-	["Quick stop north-west at {area:413} to hand {quest:981} back to {npc:3663}."] = "",
+	["Quick stop north-west at {area:413} to hand {quest:981} back to {npc:3663}."] = "Ненадолго загляните на северо-запад: там находится {area:413}. Задание {quest:981} примет обратно {npc:3663}.",
 
 	-- Step 12: Heartswood
 	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
-	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "",
+	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "{quest:1738} — светящееся дерево на холмах к северо-западу от Астранаара ({area:415}), севернее дороги на заставу ({area:413}). Для задания «{quest:65602}» нужна {item:190309}. Она лежит в доме среди деревьев к северу от заставы ({area:413}, 26.6,22.0). На столе снаружи лежит {item:190307}. Зажгите его у костра и подожгите им повозку археолога, чтобы отвлечь обитателя дома от статуэтки на верхнем этаже. Дорога на запад ведёт дальше, в Когтистые горы.",
 	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
 	["{item:190309}, north of {area:413}"] = "{item:190309}, к северу (ориентир: {area:413})",
 
@@ -76,17 +76,17 @@ return {
 	-- Step 15: Sargeron
 	-- {area:603} Sargeron · {area:608} Nijel's Point
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue · Hatefury Tricksters = {npc:4671} Hatefury Trickster
-	["The Hatefury satyrs hold the ruins of {area:603}, east of {area:608}.\nCareful: Hatefury Rogues spawn stealthed, and Hatefury Tricksters have a poison proc on their attacks."] = "",
+	["The Hatefury satyrs hold the ruins of {area:603}, east of {area:608}.\nCareful: Hatefury Rogues spawn stealthed, and Hatefury Tricksters have a poison proc on their attacks."] = "Сатиры из племени Ярой Ненависти заняли руины в локации «{area:603}», к востоку от локации «{area:608}».\nОсторожно: разбойники из племени Ярой Ненависти появляются в незаметности, а плуты из этого племени могут отравить вас при ударе.",
 
 	-- Step 17: Nijel's Point
 	-- {npc:5642} Vahlarriel Demonslayer · {area:599} Thunder Axe Fortress
-	["{npc:5642}: the Burning Blade in {area:599}, where her search leads"] = "",
+	["{npc:5642}: the Burning Blade in {area:599}, where her search leads"] = "{npc:5642}: поиски приводят её в крепость ({area:599}), к членам Пылающего Клинка",
 	-- {npc:5752} Corporal Melkins
 	["{npc:5752}: the Kolkar are at the end of this guide"] = "{npc:5752}: колкары – в конце этого гайда",
 	-- {npc:5396} Captain Pentigast · {npc:5752} Corporal Melkins
 	["{npc:5396}, beside {npc:5752}"] = "{npc:5396} – рядом с NPC {npc:5752}",
 	-- {npc:5396} Captain Pentigast · {quest:1382} Strange Alliance
-	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "",
+	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "{npc:5396}: {quest:1382} — убивайте кентавров племени Маграм до дружелюбия с племенем Гелкис",
 
 	-- Step 18: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
@@ -98,20 +98,20 @@ return {
 	-- {npc:5638} Kreldig Ungor
 	["For {npc:5638}, at the end of this guide"] = "Для NPC {npc:5638}, в конце этого гайда",
 	-- {object:177787} Rackmore's Log
-	["{object:177787}, beside the chest: its two keys drop only while you have the quest"] = "",
+	["{object:177787}, beside the chest: its two keys drop only while you have the quest"] = "{object:177787} — рядом с сундуком. Оба ключа от сундука выпадают только при активном задании",
 
 	-- Step 20: Rackmore's Silver Key
 	-- {item:15878} Rackmore's Silver Key
 	-- plural, as words: Drysnap Crawlers = {npc:11562} Drysnap Crawler
-	["West to the shore: the Drysnap Crawlers and Pincers (33-35) on the beach and the clam beds around the wreck carry {item:15878}, about one in seven."] = "",
+	["West to the shore: the Drysnap Crawlers and Pincers (33-35) on the beach and the clam beds around the wreck carry {item:15878}, about one in seven."] = "Идите на запад к берегу. {item:15878} попадается примерно в одном случае из семи: ищите его у крабов-ползунов и клешнехватов из клана Сухощёлков (33–35) на пляже и в скоплениях моллюсков вокруг затонувшего корабля.",
 	-- {item:15878} Rackmore's Silver Key
 	["{item:15878}, from the Drysnap crabs"] = "{item:15878} – с сухощелких крабов",
 
 	-- Step 21: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key
-	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it. Work the Naga, Sorceresses and Warriors (32-34) of the strand's southern half until it drops.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), and Tidehunters (36-37) swim off the northern tip: on the way to the chest, keep to the beach and swim straight across."] = "",
+	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it. Work the Naga, Sorceresses and Warriors (32-34) of the strand's southern half until it drops.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), and Tidehunters (36-37) swim off the northern tip: on the way to the chest, keep to the beach and swim straight across."] = "Двигайтесь дальше на север. Ваша цель — {area:598}. Здесь с любого нага из клана Скользящего Плавника может выпасть {item:15881}. Убивайте наг, колдуний и воинов (32–34) на южной половине побережья, пока не получите ключ.\nОсторожно: на северной половине пляжа стоят мирмидоны (34–35), морские ведьмы и оракулы (34–36, заклинатели), а у северной оконечности плавают приливные охотники (36–37). По пути к сундуку держитесь пляжа, а затем плывите прямо на другую сторону.",
 	-- {item:15881} Rackmore's Golden Key
-	["{item:15881}, from the Slitherblade naga"] = "",
+	["{item:15881}, from the Slitherblade naga"] = "{item:15881} — добыча с наг из клана Скользящего Плавника",
 
 	-- Step 22: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
@@ -119,7 +119,7 @@ return {
 
 	-- Step 23: Dalinda Malem
 	-- {npc:11863} Azore Aldamort · {npc:5644} Dalinda Malem
-	["Back south-east past {npc:11863}'s tower to the Burning Blade's fortress: {npc:5644} hides inside it."] = "",
+	["Back south-east past {npc:11863}'s tower to the Burning Blade's fortress: {npc:5644} hides inside it."] = "Вернитесь на юго-восток мимо башни, где стоит {npc:11863}, к крепости Пылающего Клинка. Внутри прячется {npc:5644}.",
 	["Inside"] = "Внутри",
 
 	-- Step 24: Tyranis Malem and the Seer
@@ -128,9 +128,9 @@ return {
 	-- {npc:5643} Tyranis Malem · {npc:13019} Burning Blade Seer · {npc:5642} Vahlarriel Demonslayer
 	["Her brother {npc:5643} (36) walks the fortress with the Burning Blade cultists (30-33): pull him alone. The {npc:13019} keeps the sceptre in the fortress's main building. {npc:5642} wants four of each kind of cultist on the way."] = "Ее брат {npc:5643} (36) ходит по крепости с культистами (Пылающий Клинок, 30-33): выманите его одного. {npc:13019} хранит скипетр в главном здании крепости. По пути {npc:5642} просит по четыре культиста каждого вида.",
 	-- {item:6767} Tyranis' Pendant
-	["{item:6767}; inside"] = "",
+	["{item:6767}; inside"] = "{item:6767} — внутри",
 	-- {quest:5741} Sceptre of Light
-	["{quest:5741}; on the top floor"] = "",
+	["{quest:5741}; on the top floor"] = "{quest:5741} — на верхнем этаже",
 
 	-- Step 25: Escort Dalinda Malem
 	-- {npc:5644} Dalinda Malem
@@ -143,18 +143,18 @@ return {
 
 	-- Step 26: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:2407} Kormek's Hut
-	["Back west up the hill to {npc:11863}'s tower with the sceptre, then south along the road to {area:2407}."] = "",
+	["Back west up the hill to {npc:11863}'s tower with the sceptre, then south along the road to {area:2407}."] = "Со скипетром вернитесь на запад, поднимитесь на холм к башне, где стоит {npc:11863}. Затем идите на юг по дороге. Ваша цель — {area:2407}.",
 	-- {npc:11863} Azore Aldamort · {npc:12369} Lord Kragaru · {object:177673} Serpent Statue
-	["{npc:11863}: {npc:12369} (38) rises at the {object:177673}, for the south loop at the end of 30-40 (06b): keep it"] = "",
+	["{npc:11863}: {npc:12369} (38) rises at the {object:177673}, for the south loop at the end of 30-40 (06b): keep it"] = "{npc:11863}: {npc:12369} (38) появляется там, где стоит {object:177673}. Оставьте задание для южной части маршрута в конце гайда 30–40 (06b)",
 
 	-- Step 27: Bibbly F'utzbuckle
 	-- {area:2407} Kormek's Hut · {npc:11596} Smeed Scrabblescrew · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {area:596} Kodo Graveyard
-	["{area:2407} stands by the road south of the fortress, on the way to {npc:11596}'s camp. {npc:11438} collects {object:176751}; they lie among the skeletons of the {area:596}, where {npc:11596}'s kodos are."] = "",
+	["{area:2407} stands by the road south of the fortress, on the way to {npc:11596}'s camp. {npc:11438} collects {object:176751}; they lie among the skeletons of the {area:596}, where {npc:11596}'s kodos are."] = "{area:2407} стоит у дороги к югу от крепости, по пути в лагерь, где живёт {npc:11596}. {npc:11438} собирает кости. Ищите {object:176751} среди скелетов в локации «{area:596}», где находятся кодо для задания, которое даёт {npc:11596}.",
 
 	-- Step 28: Cork Gizelton: Bodyguard for Hire
 	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
-	["Optional: {npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there on your way south; otherwise skip it rather than waiting."] = "",
-	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "",
+	["Optional: {npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there on your way south; otherwise skip it rather than waiting."] = "Необязательно: {npc:11625} ведёт караван по кругу через зону «{zone:1443}». Круг занимает около часа. Задание «{quest:5821}» доступно только на стоянке в северном лагере (к северу от локации «{area:609}», примерно от 60,38 до 66,37), прежде чем караван отправится на юг в лагерь, где живёт {npc:11596}. Если по пути на юг застанете караван на стоянке, сопроводите его. Если нет, не ждите — пропустите задание.",
+	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "Сопроводите караван Гизлтона мимо деревни кентавров племени Колкар",
 
 	-- Step 29: Smeed Scrabblescrew
 	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:596} Kodo Graveyard
@@ -162,20 +162,20 @@ return {
 
 	-- Step 30: Kodo Bones
 	-- {area:596} Kodo Graveyard · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {object:417353} Extinguished Campfire (no name in this language: may be words) · {quest:79229} Highway Robbery
-	["West into the {area:596} first: {npc:11438}'s {object:176751} lie among the skeletons on its western side. Just north of them an {object:417353} starts {quest:79229}, also for {npc:11438}."] = "",
+	["West into the {area:596} first: {npc:11438}'s {object:176751} lie among the skeletons on its western side. Just north of them an {object:417353} starts {quest:79229}, also for {npc:11438}."] = "Сначала идите на запад. Ваша цель — {area:596}. {npc:11438} просит собрать кости: {object:176751} лежат среди скелетов в западной части кладбища. Чуть севернее находится {object:417353}. Там начинается задание «{quest:79229}», которое тоже принимает {npc:11438}.",
 	-- {item:13703} Kodo Bone
-	["{item:13703}, among the skeletons"] = "",
+	["{item:13703}, among the skeletons"] = "{item:13703} — среди скелетов",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire (no name in this language: may be words)
-	["{quest:79229}: the {object:417353}"] = "",
+	["{quest:79229}: the {object:417353}"] = "{quest:79229}: начало задания — {object:417353}",
 
 	-- Step 31: Kodo Graveyard
 	-- {npc:11596} Smeed Scrabblescrew · {item:13892} Kodo Kombobulator · {npc:4702} Ancient Kodo
 	-- plural, as words: Ancient Kodos = {npc:4702} Ancient Kodo
 	["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (36-37) hit hard: tame them, don't fight them."] = "Используйте {item:13892} от NPC {npc:11596} на старом, умирающем или древнем кодо ({npc:4702}): он станет прирученным кодо и пойдет за вами. Отведите его в лагерь NPC {npc:11596}; там поговорите с кодо: это засчитает его и позволит приручить следующего. Пять кодо, по одному. Осторожно: древние кодо (36-37) бьют сильно: приручайте их, не сражайтесь с ними.",
 	-- {npc:4702} Ancient Kodo
-	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "",
+	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "выберите на кладбище старого или умирающего кодо; подойдёт и {npc:4702}. Не убивайте его",
 	-- {npc:11596} Smeed Scrabblescrew
-	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "",
+	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "поговорите с каждым приручённым кодо в лагере, где стоит {npc:11596} (5 кодо, приводите по одному)",
 
 	-- Step 32: Kodo Graveyard: hides and venom
 	-- {area:596} Kodo Graveyard
@@ -185,23 +185,23 @@ return {
 
 	-- Step 34: Magram Village north-west edge
 	-- {area:604} Magram Village
-	["{area:604} north-west edge"] = "",
+	["{area:604} north-west edge"] = "{area:604}: северо-западная окраина",
 	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village · {npc:5397} Uthek the Wise · {area:606} Gelkis Village · {zone:1443} Desolace
 	-- plural, as words: Magram Scouts = {npc:4638} Magram Scout · Magram Guardians = {npc:255560} Magram Guardian
-	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs ({npc:5397} takes the hand-in in {area:606} on your next {zone:1443} visit). Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
+	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs ({npc:5397} takes the hand-in in {area:606} on your next {zone:1443} visit). Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "Из лагеря, где стоит {npc:11596}, идите на юго-восток. Ваша цель — {area:604}, северо-западная окраина. Убивайте разведчиков, гонцов и пастухов племени Маграм (32–34) до дружелюбия с кентаврами Гелкис. Когда в следующий раз попадёте в зону «{zone:1443}», задание примет {npc:5397} в локации «{area:606}». Осторожно: дальше в деревне, к юго-востоку, стоят стражи (39–41) и некроманты (42–43) племени Маграм. Держитесь северо-западной окраины.",
 	-- {quest:1382} Strange Alliance
-	["{quest:1382}: Friendly with Gelkis"] = "",
+	["{quest:1382}: Friendly with Gelkis"] = "{quest:1382}: дружелюбие с племенем Гелкис",
 
 	-- Step 35: Kolkar Village
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:11596} Smeed Scrabblescrew
 	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
-	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "На обратном пути к высоте ({area:608}) идите на северо-восток. Ваша цель — {area:609}. С любого кентавра Колкар выпадают уши кентавров, которые собирает {npc:5752}, и тотемы по заданию «{quest:93224}», которое принимает {npc:5396}. Уши и тотемы выпадают и с кентавров Маграм к юго-востоку от лагеря, где стоит {npc:11596}, но в их деревне есть некроманты (42–43) и стражи (39–41). Лучше убивайте кентавров Колкар (30–35).",
 
 	-- Step 36: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay
-	["North-west from {area:609} back along the road to {area:608}: {npc:11438} waits at {area:2407}. He sends you after the robber to {area:35}, where the next guide ends: keep it."] = "",
+	["North-west from {area:609} back along the road to {area:608}: {npc:11438} waits at {area:2407}. He sends you after the robber to {area:35}, where the next guide ends: keep it."] = "Отправная точка — {area:609}. Возвращайтесь по дороге на северо-запад к высоте ({area:608}). По пути вас ждёт {npc:11438}; ориентир — {area:2407}. Он отправит вас по следу грабителя. Цель — {area:35}, где заканчивается следующий гайд. Оставьте задание в журнале.",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: Tokal waits in {area:35}, at the end of the next guide"] = "",
+	["{npc:11438}: Tokal waits in {area:35}, at the end of the next guide"] = "{npc:11438}: Токал ждёт в конце следующего гайда, в локации «{area:35}»",
 
 	-- Step 38: Fly to Auberdine
 	-- {area:442} Auberdine

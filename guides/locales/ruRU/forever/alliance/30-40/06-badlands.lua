@@ -10,13 +10,13 @@ return {
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "Летите сюда: {area:144}",
 	-- {area:144} Thelsamar · {zone:1432} Loch Modan
-	["Fly to {area:144} in {zone:1432}."] = "",
+	["Fly to {area:144} in {zone:1432}."] = "Летите в зону {zone:1432}, пункт назначения — {area:144}.",
 
 	-- Step 2: To Thelsamar
 	-- {area:144} Thelsamar
 	["To {area:144}"] = "В место {area:144}",
 	-- {zone:1426} Dun Morogh · {zone:1432} Loch Modan · {area:144} Thelsamar
-	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "",
+	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "Идите по дороге на восток через зону {zone:1426}. За туннелем начнётся {zone:1432}; продолжайте путь до города {area:144}.",
 
 	-- Step 3: Thelsamar
 	-- {npc:1470} Ghak Healtouch
@@ -24,9 +24,9 @@ return {
 
 	-- Step 4: Prospector Ironband
 	-- {zone:1418} Badlands
-	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "",
+	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "Идите на юго-восток вдоль озера к раскопкам Сталекрута. Они как раз по пути к перевалу в зону {zone:1418}.",
 	-- {npc:1344} Prospector Ironband · {zone:1455} Ironforge
-	["{npc:1344}, from {zone:1455}"] = "",
+	["{npc:1344}, from {zone:1455}"] = "{npc:1344}: сдача задания из города {zone:1455}",
 
 	-- Step 5: Into Badlands
 	-- {zone:1418} Badlands
@@ -37,7 +37,7 @@ return {
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
 	["{npc:269577} of the Explorers' League camps at the foot of the pass. His artifacts drop from the Shadowforge diggers at {area:346} and the Stonevault Bonesnappers at {area:345}, and the helmet lies in the Shadowforge camp."] = "{npc:269577} из Лиги исследователей стоит лагерем у подножия перевала. Его артефакты падают с землекопов Тенегорна (место {area:346}) и костегрызов из племени Каменного Свода (место {area:345}), а каска лежит в лагере Тенегорна.",
 	-- {npc:269577} Dorgaron · {quest:97617} Safety Checks · {zone:1418} Badlands
-	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "",
+	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "{npc:269577}: возьмите {quest:97617}. Вернитесь сдать задание, когда поедете на север из зоны {zone:1418}.",
 
 	-- Step 8: Hammertoe's Digsite
 	-- {zone:1432} Loch Modan · {zone:1418} Badlands · {npc:2910} Prospector Ryedol · {npc:2860} Sigrun Ironhew
@@ -48,7 +48,7 @@ return {
 	["{area:346}: kill these as you meet them"] = "{area:346}: убивайте их по пути",
 	-- {npc:269577} Dorgaron
 	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Shadowforge Ruffians = {npc:4845} Shadowforge Ruffian
-	["The Shadowforge dwarves camp just north of the digsite; the crumpled map and {npc:269577}'s mining helmet lie among their tents. Tunnelers and Darkweavers carry Ryedol's pick and {npc:269577}'s artifacts. Crag Coyotes roam the slopes around it. Careful: Shadowforge Ruffians (36-37, elite) walk among them, most on the slopes between the pass and the camp: pull the Tunnelers and Darkweavers away from them."] = "",
+	["The Shadowforge dwarves camp just north of the digsite; the crumpled map and {npc:269577}'s mining helmet lie among their tents. Tunnelers and Darkweavers carry Ryedol's pick and {npc:269577}'s artifacts. Crag Coyotes roam the slopes around it. Careful: Shadowforge Ruffians (36-37, elite) walk among them, most on the slopes between the pass and the camp: pull the Tunnelers and Darkweavers away from them."] = "Дворфы Тенегорна разбили лагерь чуть севернее раскопок. Среди палаток лежат мятая карта и шахтёрская каска, которую ищет {npc:269577}. У землекопов и тёмных чародеев можно добыть кирку Ржанца и артефакты, которые ищет {npc:269577}. По склонам вокруг лагеря бродят скальные койоты. Осторожно: среди них ходят головорезы Тенегорна (36–37, элита). Больше всего их на склонах между перевалом и лагерем. Отманивайте от них землекопов и тёмных чародеев.",
 	-- {item:278403} Explorers' League Mining Helmet
 	["{item:278403}, in the Shadowforge camp"] = "{item:278403}: в лагере Тенегорна",
 	-- {item:7847} Buzzard Gizzard
@@ -68,19 +68,19 @@ return {
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} и {npc:2817} стоят лагерем вместе ({area:1877}), в центре зоны {zone:1418}.",
 	-- {quest:1106} Martek the Exiled · {area:345} Agmond's End
 	-- plural, as words: Indurium Flakes = {item:5797} Indurium Flake
-	["{quest:1106}: Indurium Flakes at {area:345} next"] = "",
+	["{quest:1106}: Indurium Flakes at {area:345} next"] = "{quest:1106}: дальше собирайте индарилиевые пластины, место — {area:345}",
 
 	-- Step 13: Agmond's End
 	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {npc:269577} Dorgaron · {item:278404} Pristine Mattock
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Indurium Flakes = {item:5797} Indurium Flake · Unstudied Artifacts = {item:278402} Unstudied Artifact
-	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "",
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "Искомое место — {area:345}. На окраине лежит истерзанный скелет: сдайте {quest:738} и возьмите {quest:739}. Начните у северного входа на раскопки: здесь цель задания {quest:739} (42), костеглоды из племени Каменного Свода (39–41), индарилиевые пластины и оставшиеся неизученные артефакты, которые ищет {npc:269577}. В центре лагеря лежит {item:278404}.\nОсторожно: Зарикотль (55–56, редкий) патрулирует южный гребень над местом раскопок {area:345}. Начните у северного входа и выманивайте троггов по одному подальше от гребня.",
 
 	-- Step 14: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["Buzzards east of {area:345}"] = "",
+	["Buzzards east of {area:345}"] = "Канюки: ориентир — {area:345}, ищите к востоку",
 	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
 	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Ориентир — {area:345}. Канюки кружат над равниной к востоку. Осторожно: далеко на юго-западе стоит лагерь Гнилобрюхих. Не трогайте их громил, шаманов и охотников на драконов (40–43).\nОсторожно: вожди Гнилобрюхих 44–45-го уровня применяют {spell:5242} и {spell:1160}. Когда у них остаётся меньше 50% здоровья, они зовут на помощь союзников в радиусе 15 ярдов. Ориентир — {area:340}: примерно в 750 ярдах к югу стоят семь вождей.",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}, если он еще нужен: с канюков к востоку от места {area:345} падает лишь изредка",
 
@@ -113,9 +113,9 @@ return {
 
 	-- Step 20: Valley of Fangs
 	-- {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:2817} и {npc:4618} стоят в одном лагере. Место — {area:1877}, на дороге, которая соединяет {area:1517} и {area:345}.",
 	-- {quest:1137} News for Fizzle · {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "",
+	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "{quest:1137}: оставьте в журнале. Задание принимает {npc:4454}, место сдачи — {area:2240}, зона — {zone:1441}.",
 
 	-- Step 21: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -125,7 +125,7 @@ return {
 	-- {area:345} Agmond's End
 	["Head south to {area:345}."] = "Идите на юг. Цель: {area:345}.",
 	-- {quest:727} To Ironforge for Yagyin's Digest · {npc:2786} Gerrig Bonegrip · {zone:1455} Ironforge
-	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "",
+	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "Оставьте {quest:727} в журнале. Его принимает {npc:2786} в зоне {zone:1455}.",
 
 	-- Step 23: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -136,7 +136,7 @@ return {
 
 	-- Step 25: Dorgaron
 	-- {zone:1432} Loch Modan · {npc:269577} Dorgaron · {quest:97617} Safety Checks
-	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "",
+	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "Езжайте на север к подножию перевала, ведущего в зону {zone:1432}. Там {npc:269577} принимает {quest:97617}.",
 
 	-- Step 26: Into Loch Modan
 	-- {zone:1432} Loch Modan
@@ -144,10 +144,10 @@ return {
 
 	-- Step 27: Prospector Ironband
 	-- {zone:1432} Loch Modan · {quest:739} Murdaloc · {quest:704} Agmond's Fate · {zone:1418} Badlands
-	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "",
+	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "Через перевал въезжайте в зону {zone:1432}, затем езжайте на восток вдоль южного берега к раскопкам Сталекрута. Сдайте {quest:739} и возьмите {quest:704} на следующий поход в зону {zone:1418}.",
 	-- {npc:1344} Prospector Ironband · {area:1517} Uldaman · {zone:1418} Badlands
 	-- plural, as words: Carved Stone Urns = {item:4610} Carved Stone Urn
-	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "",
+	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "{npc:1344}: резные каменные урны лежат на раскопках в локации {area:1517}. Соберите их во время следующего посещения зоны {zone:1418} (40-50/02).",
 
 	-- Step 28: To Stoutlager Inn
 	-- {area:2101} Stoutlager Inn
@@ -156,7 +156,7 @@ return {
 	-- Step 29: Thelsamar
 	-- {npc:1470} Ghak Healtouch
 	-- was: ["{npc:1470}, in the inn"] = "{npc:1470}, в таверне"
-	["{npc:1470}, in the inn; below ground"] = "",
+	["{npc:1470}, in the inn; below ground"] = "{npc:1470} — в таверне, под землёй.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {npc:217590} crawls about the {area:596}: catch one with the tool from {npc:217412}'s Entomology Starter Kit."] = "Здесь ({area:596}) ползает {npc:217590}: поймайте одного инструментом из набора начинающего энтомолога от {npc:217412}.",

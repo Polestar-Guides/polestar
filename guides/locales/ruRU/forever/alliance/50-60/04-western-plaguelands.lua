@@ -10,15 +10,15 @@ return {
 	-- {zone:1423} Eastern Plaguelands · {zone:1452} Winterspring · {zone:1448} Felwood
 	["Western & {zone:1423}, {zone:1452} & {zone:1448}"] = "Западные и {zone:1423}, {zone:1452} и {zone:1448}",
 	-- {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
-	["Both Plaguelands in one Eastern Kingdoms sweep, then {zone:1452} and {zone:1448} before {zone:2482}."] = "",
+	["Both Plaguelands in one Eastern Kingdoms sweep, then {zone:1452} and {zone:1448} before {zone:2482}."] = "Пройдите обе части Чумных земель за одну поездку по Восточным королевствам. Затем по порядку: {zone:1452}, {zone:1448} и {zone:2482}.",
 
 	-- Step 1: Ironforge
 	-- {npc:14724} Bubulo Acerbus · {npc:14723} Mistina Steelshield · {item:14047} Runecloth
-	["{npc:14724} and {npc:14723} each take sixty Wool, sixty Silk and sixty Mageweave, then sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "",
+	["{npc:14724} and {npc:14723} each take sixty Wool, sixty Silk and sixty Mageweave, then sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "{npc:14724} и {npc:14723} принимают по 60 единиц шерсти, шёлка и магической ткани каждый, а затем ещё по 60 единиц предмета «{item:14047}». Сдайте то, что есть с собой, или купите ткань на аукционе. Остальное пропустите.",
 	-- {npc:15187} Cenarion Emissary Jademoon · {npc:15191} Windcaller Proudhorn · {zone:1451} Silithus
-	["{npc:15187}, by the flight master where you land: for {npc:15191} in {zone:1451}, on the last guide; keep it"] = "",
+	["{npc:15187}, by the flight master where you land: for {npc:15191} in {zone:1451}, on the last guide; keep it"] = "На месте посадки рядом с распорядителем полетов стоит {npc:15187}. Оставьте задание до последнего гайда: в зоне {zone:1451} его примет {npc:15191}.",
 	-- {npc:13843} Lieutenant Rotimer · {npc:13841} Lieutenant Haggerdin · {area:3197} Chillwind Camp
-	["{npc:13843}: for {npc:13841}, on the way to {area:3197}"] = "",
+	["{npc:13843}: for {npc:13841}, on the way to {area:3197}"] = "{npc:13843} даёт задание. По пути к месту {area:3197} его примет {npc:13841}.",
 	-- {item:2592} Wool Cloth
 	["{item:2592}, from your bags"] = "{item:2592}, из ваших сумок",
 	-- {item:4306} Silk Cloth
@@ -30,17 +30,17 @@ return {
 
 	-- Step 2: Laris Geardawdle
 	-- {npc:9616} Laris Geardawdle · {object:32356} Hall of Explorers
-	["{npc:9616}, {object:32356}: fallback if not turned in on 01-burning-steppes"] = "",
+	["{npc:9616}, {object:32356}: fallback if not turned in on 01-burning-steppes"] = "{npc:9616}, {object:32356}: сдайте здесь, если не сдали по гайду 01-burning-steppes.",
 	-- {npc:9616} Laris Geardawdle
-	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "",
+	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "{npc:9616} предложит наполнить его банки в Ун'Горо. Пропустите это задание.",
 
 	-- Step 3: Tymor
 	-- {npc:8507} Tymor · {object:32362} Mystic Ward
-	["{npc:8507}, {object:32362}: fallback if not turned in on 01-burning-steppes"] = "",
+	["{npc:8507}, {object:32362}: fallback if not turned in on 01-burning-steppes"] = "{npc:8507}, {object:32362}: сдайте здесь, если не сдали по гайду 01-burning-steppes.",
 
 	-- Step 4: Courier Hammerfall
 	-- {npc:10877} Courier Hammerfall · {zone:1455} Ironforge · {npc:10838} Commander Ashlam Valorfist · {area:3197} Chillwind Camp
-	["{npc:10877} walks the ring of {zone:1455} and sends you to {npc:10838} at {area:3197}."] = "",
+	["{npc:10877} walks the ring of {zone:1455} and sends you to {npc:10838} at {area:3197}."] = "{npc:10877} ходит по кольцу в городе {zone:1455} и отправит вас в лагерь {area:3197}, где вас ждёт {npc:10838}.",
 
 	-- Step 5: Fly to Southshore
 	-- {area:271} Southshore
@@ -50,50 +50,50 @@ return {
 
 	-- Step 6: Orphan Matron Aria
 	-- {area:271} Southshore · {area:279} Dalaran · {npc:34365} Orphan Matron Aria
-	["Ride north from {area:271} into Alterac and west to the walls of {area:279}: {npc:34365} stands outside them."] = "",
+	["Ride north from {area:271} into Alterac and west to the walls of {area:279}: {npc:34365} stands outside them."] = "Из города {area:271} езжайте на север в Альтерак, затем на запад к стенам города {area:279}. Снаружи стоит {npc:34365}.",
 
 	-- Step 7: Arille Azuregaze: A Taste of Home
 	-- {item:274966} Silvermoon Shimmerwine · {npc:29049} Arille Azuregaze · {area:279} Dalaran · {area:3197} Chillwind Camp
-	["Hand the {item:274966} to {npc:29049} beside the walls of {area:279} before riding north to {area:3197}."] = "",
+	["Hand the {item:274966} to {npc:29049} beside the walls of {area:279} before riding north to {area:3197}."] = "У стен города {area:279} вас ждёт {npc:29049}. Передайте ему предмет «{item:274966}», затем езжайте на север к месту {area:3197}.",
 
 	-- Step 8: Lieutenant Haggerdin
 	-- {npc:13841} Lieutenant Haggerdin · {area:3197} Chillwind Camp
-	["{npc:13841} camps beside the road north to {area:3197}."] = "",
+	["{npc:13841} camps beside the road north to {area:3197}."] = "{npc:13841} разбил лагерь у дороги, ведущей на север в {area:3197}.",
 
 	-- Step 9: Chillwind Camp: Clear the Way
 	-- {npc:10838} Commander Ashlam Valorfist · {quest:5092} Clear the Way
-	["{npc:10838} stands in the middle of the camp. His {quest:5092} opens the camp's chain."] = "",
+	["{npc:10838} stands in the middle of the camp. His {quest:5092} opens the camp's chain."] = "{npc:10838} стоит в центре лагеря. Его задание «{quest:5092}» открывает цепочку заданий лагеря.",
 
 	-- Step 10: Sorrow Hill: Clear the Way
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul
-	["Skeletal Flayers and Slavering Ghouls (50) roam the fields just north of the camp.\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled."] = "",
+	["Skeletal Flayers and Slavering Ghouls (50) roam the fields just north of the camp.\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled."] = "Скелеты-живодёры и слюнявые вурдалаки (50) бродят по полям сразу к северу от лагеря.\nОсторожно: эта нежить замечает вас издалека. Стоит задеть одного противника, и в бой вступит нежить поблизости.",
 
 	-- Step 11: Chillwind Camp: the cauldrons
 	-- {area:3197} Chillwind Camp
-	["{area:3197}: the cauldrons"] = "",
+	["{area:3197}: the cauldrons"] = "{area:3197}: котлы",
 	-- {npc:11053} High Priestess MacDonnell
-	["Back to the camp: Valorfist, then {npc:11053} beside him."] = "",
+	["Back to the camp: Valorfist, then {npc:11053} beside him."] = "Вернитесь в лагерь. Сначала поговорите с Отважным Кулаком, затем рядом вас ждёт {npc:11053}.",
 	-- {area:199} Felstone Field
-	["{area:199}'s cauldron, next on this loop"] = "",
+	["{area:199}'s cauldron, next on this loop"] = "Следующая остановка на круговом маршруте — {area:199}, где стоит котёл.",
 
 	-- Step 12: Chillwind Camp
 	["Pureheart, Dumah, Valorfist and MacDonnell stand around the middle of the camp, by the flight master."] = "Чистое Сердце, Дума, Доблестный Кулак и Макдоннел стоят в центре лагеря, у распорядителя полетов.",
 	-- {npc:11616} Nathaniel Dumah · {area:2277} Plaguewood
 	-- was: ["{npc:11616}: the termites come later, in {area:2627}"] = "{npc:11616}: термиты будут позже, здесь: {area:2627}"
-	["{npc:11616}: the termites come later, in the {area:2277}"] = "",
+	["{npc:11616}: the termites come later, in the {area:2277}"] = "{npc:11616}: термиты встретятся позже, в зоне {area:2277}.",
 	-- {npc:10838} Commander Ashlam Valorfist · {area:199} Felstone Field
-	["{npc:10838}: the watchtowers stand around Andorhal, on the way to {area:199}"] = "",
+	["{npc:10838}: the watchtowers stand around Andorhal, on the way to {area:199}"] = "{npc:10838}: сторожевые башни стоят вокруг Андорала, по пути в зону {area:199}.",
 
 	-- Step 13: Argent Officer Pureheart
 	-- {quest:5401} Argent Dawn Commission
-	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "",
+	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "До сих пор нет жетона «{quest:5401}»? Офицер Чистосерд выдаст его здесь. Наденьте жетон в ячейку аксессуара: камни Плети выпадают с прислужников Плети, только пока он надет.",
 
 	-- Step 14: The Andorhal watchtowers
 	["The Andorhal watchtowers"] = "Сторожевые башни Андорала",
 	-- {item:12815} Beacon Torch · {area:199} Felstone Field · {npc:7572} Fallen Hero of the Horde
 	-- plural, as words: Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
 	-- was: ["Use the {item:12815} at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk Andorhal's streets, and the {npc:7572} (59, elite) wanders between Andorhal and Northridge: keep to the towers at the town's edge and let them pass."] = "Используйте {item:12815} у подножия каждой из четырех сторожевых башен по краю Андорала, к северу от лагеря.\nОсторожно: скелеты-вожди и мясные големы (57, элита) ходят по улицам Андорала, а {npc:7572} (59, элита) бродит между Андоралом и Северным Кряжем: держитесь башен на краю города и пропускайте их."
-	["Use the {item:12815} at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp, on the way to {area:199}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk Andorhal's streets, and the {npc:7572} (59, elite) wanders between Andorhal and Northridge: keep to the towers at the town's edge and let them pass."] = "",
+	["Use the {item:12815} at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp, on the way to {area:199}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk Andorhal's streets, and the {npc:7572} (59, elite) wanders between Andorhal and Northridge: keep to the towers at the town's edge and let them pass."] = "По дороге в зону {area:199} используйте предмет «{item:12815}» у подножия каждой из четырёх сторожевых башен. Они стоят по окраинам Андорала, к северу от лагеря.\nОсторожно: по улицам Андорала ходят скелеты-полководцы и големы из плоти (57, элита), а между Андоралом и Северным Кряжем бродит {npc:7572} (59, элита). Держитесь башен на окраине и пропускайте этих противников мимо.",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
 	["Mark {npc:10902} with the {item:12815}"] = "Отметьте предметом {item:12815}: {npc:10902}",
 	-- {npc:10903} Andorhal Tower Two · {item:12815} Beacon Torch
@@ -108,9 +108,9 @@ return {
 	["{area:199} cauldron"] = "Котел: {area:199}",
 	-- {area:199} Felstone Field · {npc:11075} Cauldron Lord Bilemaw · {npc:10778} Janice Felstone · {zone:1453} Stormwind
 	-- plural, as words: Jabbering Ghouls = {npc:10801} Jabbering Ghoul
-	["West of Andorhal to {area:199}: {npc:11075} (53) guards the cauldron among the Jabbering Ghouls (54).\n{npc:10778}'s ghost wanders by the farmhouse at the field's edge, upstairs; her parcel lies inside the house: take it for {zone:1453}, at the end of this guide."] = "",
+	["West of Andorhal to {area:199}: {npc:11075} (53) guards the cauldron among the Jabbering Ghouls (54).\n{npc:10778}'s ghost wanders by the farmhouse at the field's edge, upstairs; her parcel lies inside the house: take it for {zone:1453}, at the end of this guide."] = "К западу от Андорала находится {area:199}. Там среди бормочущих вурдалаков (54) котёл охраняет {npc:11075} (53).\nВ фермерском доме на краю поля, наверху, бродит призрак — {npc:10778}. Её посылка лежит в доме. Заберите её: в конце гайда вы доставите посылку в город {zone:1453}.",
 	-- {npc:10778} Janice Felstone
-	["{npc:10778}, upstairs in the farmhouse"] = "",
+	["{npc:10778}, upstairs in the farmhouse"] = "{npc:10778} — наверху в фермерском доме.",
 	-- {object:175894} Janice's Parcel
 	["{object:175894}, inside"] = "{object:175894}, внутри",
 	-- {zone:1453} Stormwind
@@ -118,14 +118,14 @@ return {
 
 	-- Step 16: Chillwind Camp
 	-- {area:3197} Chillwind Camp
-	["Back to {area:3197}."] = "",
+	["Back to {area:3197}."] = "Вернитесь к месту {area:3197}.",
 	-- {area:200} Dalson's Tears
-	["The cauldron is at {area:200}"] = "",
+	["The cauldron is at {area:200}"] = "Место, где стоит котёл, — {area:200}.",
 
 	-- Step 17: Commander Ashlam Valorfist: Alas, Andorhal
 	-- {quest:211} Alas, Andorhal · {npc:1852} Araj the Summoner
 	-- plural, as words: Spectral Attendants = {npc:11873} Spectral Attendant
-	["{quest:211} is a group quest: {npc:1852} is a level 61 elite surrounded by level 60 Spectral Attendants in the center of Andorhal. Skip it if you are alone."] = "",
+	["{quest:211} is a group quest: {npc:1852} is a level 61 elite surrounded by level 60 Spectral Attendants in the center of Andorhal. Skip it if you are alone."] = "{quest:211} — групповое задание. В центре Андорала стоит {npc:1852} (61, элита) в окружении призрачных служек 60-го уровня. Если вы без группы, пропустите задание.",
 
 	-- Step 18: Sorrow Hill: kill these as you meet them
 	-- {area:197} Sorrow Hill
@@ -133,13 +133,13 @@ return {
 	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Скелеты-живодеры и слюнявые вурдалаки бродят по полям к северу от лагеря; вся Плеть здесь роняет камни Плети, пока на вас {item:12846} (сначала наденьте его как аксессуар).\nОсторожно: эта нежить замечает вас издалека, а другая нежить рядом вступает в бой, когда вы атакуете одного.\nОсторожно: {npc:10411} (3 места появления, возрождение 15 мин) невидимо вне боя и призывает горгулий Крыла Скалы, как только начинается бой.",
-	["Scourgestones drop only while you wear it"] = "",
+	["Scourgestones drop only while you wear it"] = "Камни Плети выпадают, только пока жетон надет.",
 	-- {item:12840} Minion's Scourgestone · {object:92525} Argent Dawn
-	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "",
+	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "{item:12840} (необязательно: для репутации с фракцией «{object:92525}», пока надет жетон)",
 
 	-- Step 19: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire
-	["On the road east out of {area:3197}, {npc:10927}'s farmhouse stands on {area:197}: her {quest:5142} goes to the ghost in {area:2262}, the next stop."] = "",
+	["On the road east out of {area:3197}, {npc:10927}'s farmhouse stands on {area:197}: her {quest:5142} goes to the ghost in {area:2262}, the next stop."] = "От места {area:3197} езжайте по дороге на восток. В местности {area:197} у дороги стоит фермерский дом, где живёт {npc:10927}. Её задание «{quest:5142}» приведёт вас к призраку. Следующая остановка — {area:2262}.",
 	-- {npc:10927} Marlene Redpath · {area:2262} Darrowshire
 	["{npc:10927}: keep it for {area:2262}"] = "{npc:10927}: сохраните для места {area:2262}",
 
@@ -147,53 +147,53 @@ return {
 	-- {zone:1423} Eastern Plaguelands
 	["Into {zone:1423}"] = "В зону {zone:1423}",
 	-- {zone:1422} Western Plaguelands
-	["Follow the southern road east out of the {zone:1422}."] = "",
+	["Follow the southern road east out of the {zone:1422}."] = "Выезжайте из зоны {zone:1422} по южной дороге на восток.",
 
 	-- Step 21: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {area:2262} Darrowshire
 	-- plural, as words: Plaguehound Runts = {npc:8596} Plaguehound Runt
-	["Stop at {npc:1855}'s hut just north of the river crossing and take his three hunts: clear his Plaguehound Runts along the southern road on the way to {area:2262}."] = "",
+	["Stop at {npc:1855}'s hut just north of the river crossing and take his three hunts: clear his Plaguehound Runts along the southern road on the way to {area:2262}."] = "Сразу к северу от переправы стоит хижина, в которой живёт {npc:1855}. Возьмите у него три задания на охоту. По южной дороге к поселению {area:2262} убивайте для него щенков чумной гончей.",
 
 	-- Step 22: Western Eastern Plaguelands: Plaguehound Runts
 	-- {zone:1423} Eastern Plaguelands
 	-- plural, as words: Plaguehound Runts = {npc:8596} Plaguehound Runt
-	["Western {zone:1423}: Plaguehound Runts"] = "",
+	["Western {zone:1423}: Plaguehound Runts"] = "{zone:1423}, запад: щенки чумной гончей",
 	-- {area:2262} Darrowshire
 	-- plural, as words: Plaguehound Runts = {npc:8596} Plaguehound Runt
-	["Kill the Plaguehound Runts (53-54) along the southern road as you ride east to {area:2262}."] = "",
+	["Kill the Plaguehound Runts (53-54) along the southern road as you ride east to {area:2262}."] = "Езжайте на восток по южной дороге к поселению {area:2262}. По пути убивайте щенков чумной гончей (53–54).",
 
 	-- Step 23: Pamela Redpath
 	-- {npc:10926} Pamela Redpath · {area:2262} Darrowshire
-	["{npc:10926}'s ghost plays by the ruined house at the south end of {area:2262}."] = "",
+	["{npc:10926}'s ghost plays by the ruined house at the south end of {area:2262}."] = "У разрушенного дома на южной окраине поселения {area:2262} играет девочка-призрак — {npc:10926}.",
 
 	-- Step 24: Pamela Redpath's doll
 	-- {npc:10926} Pamela Redpath
 	["{npc:10926}'s doll"] = "Кукла {npc:10926}",
 	-- {area:2262} Darrowshire
-	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "",
+	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "Все три части куклы лежат в разрушенных домах поселения {area:2262}. Когда вы подбираете часть, могут появиться призраки.",
 	-- {item:12886} Pamela's Doll's Head
-	["{item:12886}; inside"] = "",
+	["{item:12886}; inside"] = "{item:12886} — в доме.",
 	-- {item:12888} Pamela's Doll's Right Side
-	["{item:12888}; inside"] = "",
+	["{item:12888}; inside"] = "{item:12888} — в доме.",
 
 	-- Step 25: Pamela Redpath
 	-- {quest:5152} Auntie Marlene · {zone:1422} Western Plaguelands
-	["{quest:5152}, back in the {zone:1422}: keep it"] = "",
+	["{quest:5152}, back in the {zone:1422}: keep it"] = "Оставьте задание «{quest:5152}» до возвращения в зону {zone:1422}.",
 	-- {npc:11063} Carlin Redpath · {area:2268} Light's Hope Chapel
-	["{npc:11063} at {area:2268}, on this guide's second ride east: keep it"] = "",
+	["{npc:11063} at {area:2268}, on this guide's second ride east: keep it"] = "Оставьте задание до второй поездки на восток по этому гайду. В пункте {area:2268} вас ждёт {npc:11063}.",
 
 	-- Step 26: Marlene Redpath
 	-- {npc:10927} Marlene Redpath · {npc:10936} Joseph Redpath
-	["Ride back west along the road to {npc:10927}'s farmhouse; {npc:10936}'s monument is just north of it."] = "",
+	["Ride back west along the road to {npc:10927}'s farmhouse; {npc:10936}'s monument is just north of it."] = "Возвращайтесь по дороге на запад к фермерскому дому, где живёт {npc:10927}. Чуть севернее дома стоит памятник в честь NPC {npc:10936}.",
 	["Upstairs"] = "Наверху",
 	-- {npc:10667} Chromie
-	["{npc:10667} in Andorhal, later on this loop: keep it"] = "",
+	["{npc:10667} in Andorhal, later on this loop: keep it"] = "Не бросайте задание: позже на этом круге вас ждёт {npc:10667} в Андорале.",
 	-- {item:12894} Joseph's Wedding Ring
 	["{item:12894}, at the monument"] = "{item:12894} – у памятника",
 
 	-- Step 27: Mulgris Deepriver
 	-- {npc:10739} Mulgris Deepriver · {area:202} Writhing Haunt · {npc:10927} Marlene Redpath
-	["{npc:10739} stands by the farm at the {area:202}, north of {npc:10927}."] = "",
+	["{npc:10739} stands by the farm at the {area:202}, north of {npc:10927}."] = "{npc:10739} стоит у фермы в местности {area:202}, севернее того места, где стоит {npc:10927}.",
 	["Inside"] = "Внутри",
 
 	-- Step 28: Writhing Haunt: kill these as you meet them
@@ -201,161 +201,161 @@ return {
 	["{area:202}: kill these as you meet them"] = "{area:202}: убивайте их по пути",
 	-- {item:12841} Invader's Scourgestone · {item:12846} Argent Dawn Commission
 	-- was: ["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: убивайте, надев {item:12846}"
-	["{item:12841}: wear the {item:12846} while you kill (optional)"] = "",
+	["{item:12841}: wear the {item:12846} while you kill (optional)"] = "{item:12841}: во время убийства врагов на вас должен быть {item:12846} (необязательно).",
 
 	-- Step 30: Diseased Grizzlies
 	["Diseased Grizzlies"] = "Болезненные гризли",
 	-- {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
-	["The Diseased Grizzlies (55-56) roam the woods around the {area:202}, east and north of {npc:10739}."] = "",
+	["The Diseased Grizzlies (55-56) roam the woods around the {area:202}, east and north of {npc:10739}."] = "Больные гризли (55–56) бродят по лесам вокруг местности {area:202}. Ищите их к востоку и северу от места, где стоит {npc:10739}.",
 
 	-- Step 31: Mulgris Deepriver
 	-- {quest:4986} Glyphed Oaken Branch · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus
-	["{quest:4986}: for {npc:4217} on this guide's {zone:1457} stop: keep it"] = "",
+	["{quest:4986}: for {npc:4217} on this guide's {zone:1457} stop: keep it"] = "Не бросайте {quest:4986}: задание примет {npc:4217}, когда по маршруту гайда вы заедете в город {zone:1457}.",
 
 	-- Step 32: Kirsta Deepshadow
 	-- {area:200} Dalson's Tears · {npc:11610} Kirsta Deepshadow
-	["Ride north past {area:200} to Northridge Lumber Mill: {npc:11610} hides at the southern edge of the camp."] = "",
+	["Ride north past {area:200} to Northridge Lumber Mill: {npc:11610} hides at the southern edge of the camp."] = "Езжайте на север мимо местности {area:200} к лесопилке Северного Кряжа. На южной окраине лагеря прячется {npc:11610}.",
 
 	-- Step 33: The Scarlet Crusade
 	["The Scarlet Crusade"] = "Алый орден",
 	-- {npc:11610} Kirsta Deepshadow · {npc:10996} Fallen Hero
 	-- plural, as words: Scarlet Medics = {npc:10605} Scarlet Medic · Scarlet Avengers = {npc:4493} Scarlet Avenger
-	["Work the southern camp and road south of {npc:11610} for Scarlet Medics (52-54), Hunters (52-53), Knights (54-55) and Mages (55-56); watch for Scarlet Avengers (56-57) and the {npc:10996} (58-60, elite) patrolling the western road."] = "",
+	["Work the southern camp and road south of {npc:11610} for Scarlet Medics (52-54), Hunters (52-53), Knights (54-55) and Mages (55-56); watch for Scarlet Avengers (56-57) and the {npc:10996} (58-60, elite) patrolling the western road."] = "Там, где стоит {npc:11610}, направляйтесь на юг. В южном лагере и на дороге убивайте медиков (52–54), охотников (52–53), рыцарей (54–55) и магов (55–56) Алого ордена. Берегитесь мстителей Алого ордена (56–57); западную дорогу патрулирует {npc:10996} (58–60, элита).",
 
 	-- Step 34: Kirsta Deepshadow
 	-- {quest:6004} Unfinished Business · {zone:1423} Eastern Plaguelands
-	["Hold {quest:6004} part 2 (Radley and Durgen, level 56-57) until after the {zone:1423}, when you return to Northridge at 56+."] = "",
+	["Hold {quest:6004} part 2 (Radley and Durgen, level 56-57) until after the {zone:1423}, when you return to Northridge at 56+."] = "Отложите вторую часть задания {quest:6004} (Редли и Дурген, 56–57). Вернитесь к ней после зоны {zone:1423}, когда снова окажетесь на Северном Кряже на уровне 56+.",
 	-- {zone:1423} Eastern Plaguelands
-	["Worked after {zone:1423} at 56+: keep it"] = "",
+	["Worked after {zone:1423} at 56+: keep it"] = "Не бросайте задание: вы займётесь им после зоны {zone:1423}, на уровне 56+.",
 
 	-- Step 35: Chromie
 	-- {area:200} Dalson's Tears · {item:12894} Joseph's Wedding Ring · {npc:10667} Chromie · {quest:5154} The Annals of Darrowshire
-	["Ride south-west past {area:200} to the west side of Andorhal, upstairs in the ruined inn, to hand {item:12894} to {npc:10667} and take {quest:5154}."] = "",
+	["Ride south-west past {area:200} to the west side of Andorhal, upstairs in the ruined inn, to hand {item:12894} to {npc:10667} and take {quest:5154}."] = "Езжайте на юго-запад мимо местности {area:200} в западную часть Андорала. Наверху в разрушенной таверне вас ждёт {npc:10667}. Передайте ей {item:12894} и возьмите {quest:5154}.",
 
 	-- Step 36: Andorhal
 	["Andorhal"] = "Андорал",
 	-- {quest:5154} The Annals of Darrowshire · {npc:10996} Fallen Hero · {npc:1852} Araj the Summoner
 	-- plural, as words: Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
-	["{quest:5154} is one of the musty tomes in the town hall: enter from the south side to avoid the {npc:10996} (58-60, elite) patrolling outside the northern door.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and {npc:1852} (61, elite) stands in the middle of town: stay to the western side and let them pass."] = "",
+	["{quest:5154} is one of the musty tomes in the town hall: enter from the south side to avoid the {npc:10996} (58-60, elite) patrolling outside the northern door.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and {npc:1852} (61, elite) stands in the middle of town: stay to the western side and let them pass."] = "{quest:5154} — один из затхлых фолиантов в ратуше. Входите с юга: снаружи у северной двери патрулирует {npc:10996} (58–60, элита).\nОсторожно: по улицам ходят скелеты-полководцы и големы из плоти (57, элита), а в центре города стоит {npc:1852} (61, элита). Держитесь западной стороны и пропускайте патрули.",
 
 	-- Step 37: Chromie: The Annals of Darrowshire
 	-- {npc:10667} Chromie · {area:200} Dalson's Tears
-	["Return to {npc:10667} upstairs in the ruined inn, then ride north-east to {area:200} at 55+."] = "",
+	["Return to {npc:10667} upstairs in the ruined inn, then ride north-east to {area:200} at 55+."] = "Вернитесь наверх в разрушенную таверну, где вас ждёт {npc:10667}. На уровне 55+ езжайте на северо-восток в местность {area:200}.",
 	-- {quest:5210} Brother Carlin · {area:2268} Light's Hope Chapel
 	["{quest:5210}, at {area:2268}: keep it"] = "{quest:5210} ({area:2268}): сохраните задание",
 
 	-- Step 38: Dalson's Tears
 	-- {area:200} Dalson's Tears · {object:177289} Scourge Cauldron · {quest:5058} Mrs. Dalson's Diary · {npc:10836} Farmer Dalson
-	["Ride north-east to {area:200}: clear the {object:177289} south-west of the farmhouse first; {quest:5058} lies in the barn, a wandering skeleton carries the outhouse key, and {npc:10836} (56) waits in the outhouse with the cabinet key."] = "",
+	["Ride north-east to {area:200}: clear the {object:177289} south-west of the farmhouse first; {quest:5058} lies in the barn, a wandering skeleton carries the outhouse key, and {npc:10836} (56) waits in the outhouse with the cabinet key."] = "Езжайте на северо-восток в местность {area:200}. Сначала зачистите место к юго-западу от фермерского дома, где стоит {object:177289}. В амбаре лежит {quest:5058}. Ключ от отхожего места носит бродячий скелет, а внутри поджидает {npc:10836} (56) с ключом от шкафа.",
 	-- {object:175924} Locked Cabinet
 	["{object:175924}, in the farmhouse; inside"] = "{object:175924} – в доме; внутри",
 
 	-- Step 39: Argent Officer Pureheart
 	-- {area:3197} Chillwind Camp
-	["Ride back south to {area:3197}."] = "",
+	["Ride back south to {area:3197}."] = "Возвращайтесь на юг. Цель — {area:3197}.",
 
 	-- Step 41: Chillwind Camp
 	-- {area:3197} Chillwind Camp · {area:202} Writhing Haunt · {npc:11056} Alchemist Arbington · {quest:5537} Skeletal Fragments
-	["Ride south to {area:3197}: pick up the {area:202} cauldron and {npc:11056}'s {quest:5537} before clearing Andorhal and the {area:202} in one pass."] = "",
+	["Ride south to {area:3197}: pick up the {area:202} cauldron and {npc:11056}'s {quest:5537} before clearing Andorhal and the {area:202} in one pass."] = "Езжайте на юг в {area:3197}. Возьмите задание на котёл в местности {area:202}; ещё одно задание, {quest:5537}, даст {npc:11056}. Затем за один заход зачистите Андорал и местность {area:202}.",
 	-- {npc:10838} Commander Ashlam Valorfist
-	["{npc:10838} (from level 55)"] = "",
-	["The skeletons at the south edge of Andorhal on your way north"] = "",
+	["{npc:10838} (from level 55)"] = "{npc:10838} (с 55-го уровня)",
+	["The skeletons at the south edge of Andorhal on your way north"] = "Скелеты на южной окраине Андорала по пути на север",
 
 	-- Step 42: Andorhal: Skeletal Fragments
 	-- {quest:5537} Skeletal Fragments
-	["Andorhal: {quest:5537}"] = "",
+	["Andorhal: {quest:5537}"] = "Андорал: {quest:5537}",
 	-- {quest:5537} Skeletal Fragments · {npc:1852} Araj the Summoner
-	["Hunt skeletons around Andorhal for {quest:5537}.\nCareful: avoid {npc:1852} and the elites in the centre of town."] = "",
+	["Hunt skeletons around Andorhal for {quest:5537}.\nCareful: avoid {npc:1852} and the elites in the centre of town."] = "Убивайте скелетов в окрестностях Андорала для задания {quest:5537}.\nОсторожно: в центре города стоят {npc:1852} и элитные противники. Обходите их.",
 
 	-- Step 43: Chromie: Counting Out Time
 	-- {quest:4972} Counting Out Time
-	["West side of Andorhal, upstairs in the ruined inn: take {quest:4972} for the grain silos on the north side of town."] = "",
+	["West side of Andorhal, upstairs in the ruined inn: take {quest:4972} for the grain silos on the north side of town."] = "На западе Андорала поднимитесь наверх в разрушенной таверне. Возьмите {quest:4972}: его нужно выполнять у зернохранилищ на севере города.",
 	-- {quest:4972} Counting Out Time
-	["{quest:4972}: grain silos on the north side of Andorhal"] = "",
+	["{quest:4972}: grain silos on the north side of Andorhal"] = "{quest:4972}: зернохранилища на севере Андорала",
 
 	-- Step 44: Araj the Summoner
 	-- {npc:1852} Araj the Summoner
 	-- plural, as words: Spectral Attendants = {npc:11873} Spectral Attendant
-	["{npc:1852} is a level 61 elite with level 60 Spectral Attendants in the center of Andorhal: fight him with a group and loot his phylactery."] = "",
+	["{npc:1852} is a level 61 elite with level 60 Spectral Attendants in the center of Andorhal: fight him with a group and loot his phylactery."] = "{npc:1852} — элитный противник 61-го уровня в центре Андорала. Рядом с ним призрачные служители 60-го уровня. Убейте его группой и заберите филактерию.",
 
 	-- Step 45: Andorhal's grain silos
 	["Andorhal's grain silos"] = "Зернохранилища Андорала",
 	-- plural, as words: Temporal Parasites = {npc:10717} Temporal Parasite · Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
 	-- was: ["Use the {item:12627} by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets."] = "Используйте {item:12627} у каждого зернохранилища в северной части города, чтобы выманить временных паразитов ({npc:10717}), одно хранилище за другим.\nОсторожно: временные паразиты 55-57 уровня: выманивайте их по одному хранилищу, подальше от скелетов-полководцев ({npc:1788}) и плотоглотов ({npc:1805}) (57, элита) на улицах."
-	["Stand by each grain silo on the north side of town to draw out Temporal Parasites (55-57), one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets."] = "",
+	["Stand by each grain silo on the north side of town to draw out Temporal Parasites (55-57), one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets."] = "На севере города по очереди встаньте у каждого зернохранилища, чтобы выманить временных паразитов (55–57).\nОсторожно: временные паразиты — 55–57-го уровня. Выманивайте их у одного зернохранилища за раз, подальше от скелетов-полководцев и големов из плоти (57, элита), которые ходят по улицам.",
 
 	-- Step 46: Chromie: Attuned Dampener watches
 	-- {npc:10667} Chromie · {item:12650} Attuned Dampener
-	["{npc:10667}: {item:12650} watches"] = "",
+	["{npc:10667}: {item:12650} watches"] = "{npc:10667}: часы для предмета «{item:12650}»",
 
 	-- Step 47: Andorhal: Attuned Dampener watches
 	-- {item:12650} Attuned Dampener
-	["Andorhal: {item:12650} watches"] = "",
-	["Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "",
+	["Andorhal: {item:12650} watches"] = "Андорал: часы для предмета «{item:12650}»",
+	["Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "По всему Андоралу среди обломков лежат небольшие шкатулки. В каждой — часы.\nОсторожно: рядом со шкатулками обычно стоят вурдалаки и скелеты. Если подойдёте близко, они нападут. Опаляющие вурдалаки также наносят урон всем поблизости и сбивают незаметность.",
 
 	-- Step 48: Chromie: Counting Out Time hand-in
 	-- {npc:10667} Chromie · {quest:4972} Counting Out Time
-	["{npc:10667}: {quest:4972} hand-in"] = "",
+	["{npc:10667}: {quest:4972} hand-in"] = "{npc:10667}: сдайте {quest:4972}",
 
 	-- Step 49: Writhing Haunt cauldron
 	-- {area:202} Writhing Haunt
 	["{area:202} cauldron"] = "Котел: {area:202}",
 	-- {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver · {npc:11076} Cauldron Lord Razarch
-	["Ride south-east to the {area:202} cauldron beside {npc:10739}' farm for {npc:11076} (56)."] = "",
+	["Ride south-east to the {area:202} cauldron beside {npc:10739}' farm for {npc:11076} (56)."] = "Езжайте на юго-восток к котлу в местности {area:202}, рядом с фермой, где стоит {npc:10739}. Ваша цель — {npc:11076} (56).",
 
 	-- Step 50: Chillwind Camp: Writhing Haunt hand-in
 	-- {area:3197} Chillwind Camp · {area:202} Writhing Haunt
-	["{area:3197}: {area:202} hand-in"] = "",
+	["{area:3197}: {area:202} hand-in"] = "{area:3197}: сдайте задание на котёл в местности {area:202}",
 	-- {area:3197} Chillwind Camp · {area:202} Writhing Haunt · {quest:5537} Skeletal Fragments · {zone:1423} Eastern Plaguelands · {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath
-	["Quick stop back at {area:3197} to hand in {area:202} and {quest:5537} before heading east into the {zone:1423}. {area:201} ({npc:11078}, level 58) is optional."] = "",
+	["Quick stop back at {area:3197} to hand in {area:202} and {quest:5537} before heading east into the {zone:1423}. {area:201} ({npc:11078}, level 58) is optional."] = "Ненадолго вернитесь в {area:3197}: сдайте задание на котёл в местности {area:202} и {quest:5537}. Затем езжайте на восток в зону {zone:1423}. Местность {area:201} можно пропустить ({npc:11078}, 58-й уровень).",
 	-- {npc:11078} Cauldron Lord Soulwrath
-	["Optional: {npc:11078} is level 58"] = "",
+	["Optional: {npc:11078} is level 58"] = "Необязательно: {npc:11078}, 58-й уровень",
 	-- {quest:5538} Mold Rhymes With... · {npc:5411} Krinkle Goodsteel · {area:976} Gadgetzan
-	["{quest:5538}: for {npc:5411} in {area:976} on this guide's Kalimdor sweep"] = "",
+	["{quest:5538}: for {npc:5411} in {area:976} on this guide's Kalimdor sweep"] = "{quest:5538}: задание примет {npc:5411} в городе {area:976}, когда гайд проведёт вас по Калимдору.",
 
 	-- Step 51: Commander Ashlam Valorfist: Alas, Andorhal hand-in
 	-- {npc:10838} Commander Ashlam Valorfist · {quest:211} Alas, Andorhal
-	["{npc:10838}: {quest:211} hand-in"] = "",
+	["{npc:10838}: {quest:211} hand-in"] = "{npc:10838}: сдайте {quest:211}",
 
 	-- Step 52: Eastern Plaguelands: Plaguebats
 	-- {zone:1423} Eastern Plaguelands
 	-- plural, as words: Plaguebats = {npc:8600} Plaguebat
-	["{zone:1423}: Plaguebats"] = "",
+	["{zone:1423}: Plaguebats"] = "{zone:1423}: чумные нетопыри",
 	-- {zone:1423} Eastern Plaguelands · {area:2268} Light's Hope Chapel
 	-- plural, as words: Plaguebats = {npc:8600} Plaguebat · Gargantuan Plaguebats = {npc:272342} Gargantuan Plaguebat
-	["Ride east along the southern road across the {zone:1423} to {area:2268}: Plaguebats fly beside the road.\nCareful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level."] = "",
+	["Ride east along the southern road across the {zone:1423} to {area:2268}: Plaguebats fly beside the road.\nCareful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level."] = "Езжайте на восток по южной дороге через зону {zone:1423}. Цель — {area:2268}. Вдоль дороги летают чумные нетопыри.\nОсторожно: у западной границы среди мелких нетопырей летают и гигантские чумные нетопыри (60). Выбирайте чумных нетопырей своего уровня.",
 
 	-- Step 53: Light's Hope Chapel
 	-- {npc:11063} Carlin Redpath · {quest:5211} Defenders of Darrowshire · {area:2623} Infectis Scar · {area:2624} Blackwood Lake
-	["{npc:11063}: {quest:5211}, free 15 spirits from ghouls around {area:2623} and {area:2624}"] = "",
+	["{npc:11063}: {quest:5211}, free 15 spirits from ghouls around {area:2623} and {area:2624}"] = "{npc:11063}: для задания {quest:5211} освободите 15 духов из вурдалаков в окрестностях двух мест: {area:2623} и {area:2624}.",
 	-- {npc:11038} Caretaker Alen · {quest:6021} Zaeldarr the Outcast · {area:2261} Undercroft · {area:2262} Darrowshire
-	["{npc:11038}: {quest:6021} (54-55), in the {area:2261} south-west of {area:2262}"] = "",
+	["{npc:11038}: {quest:6021} (54-55), in the {area:2261} south-west of {area:2262}"] = "{npc:11038}: {quest:6021} (54–55). Место — {area:2261}, к юго-западу от деревни {area:2262}.",
 
 	-- Step 54: Carlin Redpath: Heroes of Darrowshire
 	-- {area:190} Hearthglen · {item:12955} Redpath's Shield · {area:201} Gahrron's Withering
 	-- plural, as words: Haunting Visions = {npc:4472} Haunting Vision
-	["The libram is inside {area:190} among elite Scarlet guards, and {item:12955} among Haunting Visions at {area:201}: a group quest."] = "",
+	["The libram is inside {area:190} among elite Scarlet guards, and {item:12955} among Haunting Visions at {area:201}: a group quest."] = "Групповое задание. Манускрипт ищите в поселении {area:190} среди элитных стражей Алого ордена, а {item:12955} — среди навязчивых видений в местности {area:201}.",
 
 	-- Step 55: Villains and Defenders of Darrowshire
 	-- {quest:5211} Defenders of Darrowshire
-	["Villains and {quest:5211}"] = "",
+	["Villains and {quest:5211}"] = "Злодеи Дарроушира и {quest:5211}",
 	-- {area:2623} Infectis Scar · {area:2624} Blackwood Lake · {area:2264} Corin's Crossing
 	-- plural, as words: Plaguehounds = {npc:8597} Plaguehound · Darrowshire Spirits = {npc:11064} Darrowshire Spirit · Cannibal Ghouls = {npc:8530} Cannibal Ghoul · Gibbering Ghouls = {npc:8531} Gibbering Ghoul · Diseased Flayers = {npc:8532} Diseased Flayer
-	["West into the middle of the zone: Marduk's sword lies in the {area:2623} and Horgus' skull at {area:2624}, north of it, each where ghosts fight; grown Plaguehounds hunt the plains between. Talk to the Darrowshire Spirits that rise when you slay Cannibal Ghouls, Gibbering Ghouls and Diseased Flayers around the Scar and {area:2624} (stay clear of {area:2264}'s higher-level Scourge)."] = "",
+	["West into the middle of the zone: Marduk's sword lies in the {area:2623} and Horgus' skull at {area:2624}, north of it, each where ghosts fight; grown Plaguehounds hunt the plains between. Talk to the Darrowshire Spirits that rise when you slay Cannibal Ghouls, Gibbering Ghouls and Diseased Flayers around the Scar and {area:2624} (stay clear of {area:2264}'s higher-level Scourge)."] = "Езжайте на запад, в центр зоны. Меч Мардука ищите в месте {area:2623}, а череп Хоргуса — севернее, в месте {area:2624}. Оба лежат там, где сражаются призраки. На равнинах между ними охотятся взрослые чумные псы. Убивайте вурдалаков-каннибалов, бормочущих вурдалаков и больных живодёров в окрестностях оврага и водоёма {area:2624}. Говорите с появляющимися после их гибели духами Дарроушира. Держитесь подальше от местности {area:2264}: там нежить Плети более высокого уровня.",
 	-- {item:12956} Skull of Horgus
-	["{item:12956}; underwater"] = "",
+	["{item:12956}; underwater"] = "{item:12956} — под водой",
 
 	-- Step 56: Zaeldarr the Outcast
 	-- {area:2261} Undercroft · {area:2262} Darrowshire · {quest:6021} Zaeldarr the Outcast
-	["Ride south-west to the {area:2261}, south-west of {area:2262}: {quest:6021} (54-55) waits inside the crypt."] = "",
+	["Ride south-west to the {area:2261}, south-west of {area:2262}: {quest:6021} (54-55) waits inside the crypt."] = "Езжайте на юго-запад. Ваша цель — {area:2261}, к юго-западу от деревни {area:2262}. Внутри склепа поджидает {quest:6021} (54–55).",
 	-- {item:15785} Zaeldarr's Head
 	["{item:15785}; below ground"] = "{item:15785}; под землей",
 
 	-- Step 57: Light's Hope Chapel
 	-- {npc:11063} Carlin Redpath · {npc:11038} Caretaker Alen
-	["Back east to {npc:11063} and {npc:11038} at the chapel."] = "",
+	["Back east to {npc:11063} and {npc:11038} at the chapel."] = "Возвращайтесь на восток к часовне. Там вас ждут {npc:11063} и {npc:11038}.",
 	-- {npc:11038} Caretaker Alen · {npc:11140} Egan · {area:2627} Terrordale
-	["{npc:11038}, by the graves south of the chapel: {npc:11140} is in {area:2627}, ahead on this ride"] = "",
+	["{npc:11038}, by the graves south of the chapel: {npc:11140} is in {area:2627}, ahead on this ride"] = "{npc:11038} стоит у могил к югу от часовни. Дальше по пути вас ждёт {npc:11140} в местности {area:2627}.",
 
 	-- Step 58: Aurora Skycaller
 	-- {area:2276} Quel'Lithien Lodge · {area:2277} Plaguewood
@@ -363,69 +363,69 @@ return {
 
 	-- Step 59: Plaguewood: Termites and Carrion Worms
 	-- {area:2277} Plaguewood
-	["{area:2277}: Termites and Carrion Worms"] = "",
+	["{area:2277}: Termites and Carrion Worms"] = "{area:2277}: термиты и трупные черви",
 	-- {area:2277} Plaguewood · {area:3197} Chillwind Camp
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["Ride west into the {area:2277} for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until after {area:3197} once you reach 56."] = "",
+	["Ride west into the {area:2277} for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until after {area:3197} once you reach 56."] = "Езжайте на запад в {area:2277}. Найдите термитники для Думы и доберите мясо личинок-трупоедов, если его не хватает. Бешеных чумных псов 57–58-го уровня оставьте на потом: займитесь ими после посещения {area:3197}, когда достигнете 56-го уровня.",
 
 	-- Step 60: Egan
 	-- {area:2627} Terrordale · {npc:11038} Caretaker Alen · {npc:11140} Egan · {npc:16184} Nerubian Overseer · {area:2626} Terrorweb Tunnel
-	["Continue west into {area:2627} to hand {npc:11038}'s note to {npc:11140}.\nCareful: a {npc:16184} (60, elite) walks {area:2627} and the {area:2626} south-west of it. Look for him before you ride in, and wait for him to pass."] = "",
+	["Continue west into {area:2627} to hand {npc:11038}'s note to {npc:11140}.\nCareful: a {npc:16184} (60, elite) walks {area:2627} and the {area:2626} south-west of it. Look for him before you ride in, and wait for him to pass."] = "Продолжайте путь на запад. Ваша цель — {area:2627}: записку передал {npc:11038}, а ждёт её {npc:11140}.\nОсторожно: {npc:16184} (60, элита) патрулирует две области: {area:2627} и {area:2626} к юго-западу от неё. Прежде чем въезжать, осмотритесь и подождите, пока он пройдёт.",
 	-- {npc:11140} Egan · {area:2627} Terrordale · {npc:16117} Plagued Swine
-	["Augustus's errand beside {npc:11140} sends you into {area:2627}'s ruined inn among level 60 {npc:16117} for little experience: skip it."] = "",
+	["Augustus's errand beside {npc:11140} sends you into {area:2627}'s ruined inn among level 60 {npc:16117} for little experience: skip it."] = "Августус стоит рядом с {npc:11140}. Пропустите его поручение: опыта мало, а идти придётся в разрушенную таверну на территории {area:2627}, где обитают противники 60-го уровня — {npc:16117}.",
 
 	-- Step 61: Tirion Fordring: Bats and Carrion Worms
 	-- {npc:1855} Tirion Fordring
-	["{npc:1855}: Bats and Carrion Worms"] = "",
+	["{npc:1855}: Bats and Carrion Worms"] = "{npc:1855}: летучие мыши и личинки-трупоеды",
 	-- {area:2627} Terrordale · {area:2626} Terrorweb Tunnel · {npc:16184} Nerubian Overseer · {npc:1855} Tirion Fordring · {quest:5543} Blood Tinged Skies · {quest:5544} Carrion Grubbage
-	["Cross south-west from {area:2627} past the {area:2626} — watch for the level 60 elite {npc:16184} patrolling the {area:2626} mouth — to {npc:1855}'s hut to turn in {quest:5543} and {quest:5544} before clearing Dumah's termites at Chillwind."] = "",
+	["Cross south-west from {area:2627} past the {area:2626} — watch for the level 60 elite {npc:16184} patrolling the {area:2626} mouth — to {npc:1855}'s hut to turn in {quest:5543} and {quest:5544} before clearing Dumah's termites at Chillwind."] = "Отправляйтесь на юго-запад от {area:2627}, мимо {area:2626}. Осторожно: вход в {area:2626} патрулирует {npc:16184} (60, элита). У хижины вас ждёт {npc:1855}. Сдайте {quest:5543} и {quest:5544}, а затем отвезите термитов Думе в лагерь Промозглого Ветра.",
 
 	-- Step 62: Chillwind Camp: Termite Barrel
 	-- {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp · {item:15043} Plagueland Termites · {object:177491} Termite Barrel · {npc:1855} Tirion Fordring
-	["Cross back into {zone:1422} to {area:3197} to hand in {item:15043} and pick up Dumah's {object:177491} — you will place it at Northridge Lumber Mill on the same visit as Radley and Durgen after {npc:1855}'s chain."] = "",
+	["Cross back into {zone:1422} to {area:3197} to hand in {item:15043} and pick up Dumah's {object:177491} — you will place it at Northridge Lumber Mill on the same visit as Radley and Durgen after {npc:1855}'s chain."] = "Вернитесь в зону {zone:1422}. Ваша цель — {area:3197}: сдайте предмет «{item:15043}» и заберите у Думы {object:177491}. Бочку нужно поставить на лесопилке Северного Кряжа позже, когда поедете к Радли и Даргену, закончив цепочку заданий, которую даёт {npc:1855}.",
 	-- {quest:5903} A Plague Upon Thee
-	["{quest:5903}: placed at Northridge Lumber Mill alongside Radley and Durgen"] = "",
+	["{quest:5903}: placed at Northridge Lumber Mill alongside Radley and Durgen"] = "{quest:5903}: поставьте бочку на лесопилке Северного Кряжа по пути к Радли и Даргену",
 
 	-- Step 63: Level 56
 	["Level 56"] = "Уровень 56",
 	-- {npc:11886} Mercutio Filthgorger · {npc:11611} Cavalier Durgen · {npc:1855} Tirion Fordring
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound · Cannibal Ghouls = {npc:8530} Cannibal Ghoul
-	["Frenzied Plaguehounds (57-58), {npc:11886} (57) and {npc:11611} (57) come next. Still short of 56? Clear Cannibal Ghouls (54) on the western ridge near {npc:1855}'s hut until level 56."] = "",
+	["Frenzied Plaguehounds (57-58), {npc:11886} (57) and {npc:11611} (57) come next. Still short of 56? Clear Cannibal Ghouls (54) on the western ridge near {npc:1855}'s hut until level 56."] = "Следующие цели — бешеные чумные псы (57–58), {npc:11886} (57) и {npc:11611} (57). Ещё не взяли 56-й уровень? Убивайте каннибалов-вурдалаков (54) на западном гребне у хижины, где живёт {npc:1855}, пока не достигнете 56-го.",
 	-- plural, as words: Cannibal Ghouls = {npc:8530} Cannibal Ghoul
-	["Cannibal Ghouls"] = "",
+	["Cannibal Ghouls"] = "Каннибалы-вурдалаки",
 	-- {npc:8530} Cannibal Ghoul
-	["grind on {npc:8530} (54)"] = "",
+	["grind on {npc:8530} (54)"] = "Набирайте опыт. Цель: {npc:8530} (54)",
 
 	-- Step 64: Plaguewood: Frenzied Plaguehounds
 	-- {area:2277} Plaguewood
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["{area:2277}: Frenzied Plaguehounds"] = "",
+	["{area:2277}: Frenzied Plaguehounds"] = "{area:2277}: бешеные чумные псы",
 	-- {zone:1423} Eastern Plaguelands · {area:2277} Plaguewood · {npc:1855} Tirion Fordring
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["Cross east into the {zone:1423} and up to the {area:2277} (now at 56+) for {npc:1855}'s five Frenzied Plaguehounds.\nCareful: The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "",
+	["Cross east into the {zone:1423} and up to the {area:2277} (now at 56+) for {npc:1855}'s five Frenzied Plaguehounds.\nCareful: The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "Теперь, на 56-м уровне или выше, езжайте на восток в зону {zone:1423}, затем на север в {area:2277}. Для задания, которое дал {npc:1855}, убейте пять бешеных чумных псов.\nОсторожно: псы 57–58-го уровня. Опасно вступать в бой сразу с несколькими.",
 
 	-- Step 65: Tirion Fordring
 	-- {npc:1855} Tirion Fordring
-	["Ride south-west to {npc:1855}'s hut."] = "",
+	["Ride south-west to {npc:1855}'s hut."] = "Езжайте на юго-запад к хижине, где живёт {npc:1855}.",
 
 	-- Step 67: Tirion Fordring
 	["Listen to his story"] = "Выслушайте его историю",
 	-- {quest:5781} Of Forgotten Memories · {npc:11886} Mercutio Filthgorger · {area:2261} Undercroft
-	["{quest:5781}: {npc:11886} (57) in the {area:2261}"] = "",
+	["{quest:5781}: {npc:11886} (57) in the {area:2261}"] = "{quest:5781}: цель — {npc:11886} (57), место — {area:2261}",
 
 	-- Step 68: Undercroft
 	-- {area:2261} Undercroft · {npc:11886} Mercutio Filthgorger
-	["Cross the river south-east to the {area:2261}, the crypt in the south-west of the zone. Click the loose dirt mound to summon {npc:11886} (57) and his four non-elite adds.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot: clear the ghouls nearby first and pull carefully."] = "",
+	["Cross the river south-east to the {area:2261}, the crypt in the south-west of the zone. Click the loose dirt mound to summon {npc:11886} (57) and his four non-elite adds.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot: clear the ghouls nearby first and pull carefully."] = "Переправьтесь через реку на юго-восток. Ваша цель — {area:2261}, склеп на юго-западе зоны. Нажмите на холмик рыхлой земли: на вызов придут {npc:11886} (57) и четыре неэлитных спутника.\nОсторожно: с Меркуцио придут около четырёх неэлитных противников. Они не появляются прямо у могилы, а подходят к ней. Сначала убейте вурдалаков поблизости и осторожно вступайте в бой.",
 	-- {item:14613} Taelan's Hammer · {npc:11886} Mercutio Filthgorger
-	["{item:14613}, from {npc:11886}"] = "",
+	["{item:14613}, from {npc:11886}"] = "{item:14613}: добыча с цели {npc:11886}",
 
 	-- Step 69: Tirion Fordring
 	-- {quest:5845} Of Lost Honor · {area:2277} Plaguewood
-	["{quest:5845}: the symbol lies underwater in the lake south of the {area:2277}"] = "",
+	["{quest:5845}: the symbol lies underwater in the lake south of the {area:2277}"] = "{quest:5845}: символ лежит под водой в озере к югу от зоны {area:2277}",
 
 	-- Step 70: Eastern Plaguelands
 	-- {area:2277} Plaguewood · {area:2268} Light's Hope Chapel
-	["Ride to the lake south of the {area:2277}, north-west of {area:2268}."] = "",
+	["Ride to the lake south of the {area:2277}, north-west of {area:2268}."] = "Езжайте к озеру. К северу от него — {area:2277}, к юго-востоку — {area:2268}.",
 	-- {quest:5845} Of Lost Honor
 	["The lake for {quest:5845}"] = "Озеро для {quest:5845}",
 
@@ -434,21 +434,21 @@ return {
 
 	-- Step 72: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {zone:1422} Western Plaguelands
-	["West across the zone to {npc:1855}'s hut on the way back to the {zone:1422}."] = "",
+	["West across the zone to {npc:1855}'s hut on the way back to the {zone:1422}."] = "Возвращаясь в зону {zone:1422}, пересеките зону на запад и заедьте к хижине, где живёт {npc:1855}.",
 	-- {quest:5846} Of Love and Family · {npc:11936} Artist Renfray · {area:2298} Caer Darrow · {area:3197} Chillwind Camp
-	["{quest:5846}: {npc:11936} stands at {area:2298}, south of Andorhal on the way back to {area:3197}"] = "",
+	["{quest:5846}: {npc:11936} stands at {area:2298}, south of Andorhal on the way back to {area:3197}"] = "{quest:5846}: вас ждёт {npc:11936}. Место — {area:2298}, к югу от Андорала, на обратном пути в {area:3197}",
 
 	-- Step 73: Northridge Lumber Mill: Termite Barrel
 	-- {area:3422} Lumber Mill · {object:177491} Termite Barrel
-	["Northridge {area:3422}: {object:177491}"] = "",
+	["Northridge {area:3422}: {object:177491}"] = "Северный Кряж, {area:3422}: {object:177491}",
 	-- {zone:1422} Western Plaguelands
-	["Cross back into the {zone:1422} and ride north-west to Northridge Lumber Mill: set Dumah's termite barrel down in the center of the camp on the way to Radley and Durgen."] = "",
+	["Cross back into the {zone:1422} and ride north-west to Northridge Lumber Mill: set Dumah's termite barrel down in the center of the camp on the way to Radley and Durgen."] = "Вернитесь в зону {zone:1422} и езжайте на северо-запад к лесопилке Северного Кряжа. По пути к Радли и Даргену поставьте бочку Думы с термитами в центре лагеря.",
 
 	-- Step 74: Radley and Durgen
 	["Radley and Durgen"] = "Рэдли и Дурген",
 	-- {npc:11613} Huntsman Radley · {npc:11610} Kirsta Deepshadow · {npc:11611} Cavalier Durgen · {area:190} Hearthglen
 	-- was: ["{npc:11613} walks the Northridge camp east of {npc:11610}; {npc:11611} guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613} ходит по лагерю Северного Кряжа к востоку от {npc:11610}; {npc:11611} охраняет башню на южных подступах (ориентир: {area:190}).\nОсторожно: у подножия башни стоят стражи, и еще один патрулирует вокруг нее. Перебейте их, прежде чем нападать на Дургена, чтобы они не вмешались в бой."
-	["{npc:11613} (56) walks the camp east of {npc:11610} and {npc:11611} (57) guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "",
+	["{npc:11613} (56) walks the camp east of {npc:11610} and {npc:11611} (57) guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613} (56) ходит по лагерю к востоку от места, где стоит {npc:11610}. Башню на южном подступе к поселению {area:190} охраняет {npc:11611} (57).\nОсторожно: у подножия башни стоят стражники, а ещё один обходит её дозором. Убейте их до боя с Даргеном, чтобы они не вмешались.",
 
 	-- Step 75: Kirsta Deepshadow
 	-- {npc:11610} Kirsta Deepshadow
@@ -462,9 +462,9 @@ return {
 
 	-- Step 78: Gahrron's Withering
 	-- {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath · {area:2298} Caer Darrow
-	["Optional: {area:201} lies south-east of Northridge. {npc:11078} is level 58 and hits hard solo at 56 — clear him if you are 57+ or with a partner, or skip straight to {area:2298}."] = "",
+	["Optional: {area:201} lies south-east of Northridge. {npc:11078} is level 58 and hits hard solo at 56 — clear him if you are 57+ or with a partner, or skip straight to {area:2298}."] = "Необязательно: {area:201} находится к юго-востоку от Северного Кряжа. {npc:11078} — противник 58-го уровня, и на 56-м в одиночку его удары тяжело выдержать. Убейте его, если у вас уже 57-й уровень или выше либо вы с напарником. Иначе пропустите его: следующая цель — {area:2298}.",
 	-- {npc:11053} High Priestess MacDonnell · {area:3197} Chillwind Camp
-	["For {npc:11053} at {area:3197}, next"] = "",
+	["For {npc:11053} at {area:3197}, next"] = "Далее: получатель — {npc:11053}, место — {area:3197}",
 
 	-- Step 79: Davil's Libram
 	-- {item:12954} Davil's Libram · {area:190} Hearthglen · {npc:1839} Scarlet High Clerist
@@ -475,37 +475,37 @@ return {
 
 	-- Step 80: Redpath's Shield
 	-- {area:201} Gahrron's Withering
-	["The shield lies east of the barn at {area:201}. Take your group around the barn to reach it."] = "",
+	["The shield lies east of the barn at {area:201}. Take your group around the barn to reach it."] = "{area:201}: щит лежит к востоку от амбара. Обойдите амбар вместе с группой, чтобы добраться до щита.",
 
 	-- Step 81: Carlin Redpath
 	-- {npc:11063} Carlin Redpath · {area:2268} Light's Hope Chapel
-	["Back to {npc:11063} at {area:2268} with your group."] = "",
+	["Back to {npc:11063} at {area:2268} with your group."] = "Вернитесь вместе с группой к {area:2268}. Там вас ждёт {npc:11063}.",
 
 	-- Step 82: Artist Renfray
 	-- {area:2298} Caer Darrow · {area:2297} Darrowmere Lake · {npc:11936} Artist Renfray
-	["Ride south to {area:2298}, the island in {area:2297}: {npc:11936} stands outside the ruins."] = "",
+	["Ride south to {area:2298}, the island in {area:2297}: {npc:11936} stands outside the ruins."] = "Езжайте на юг. Ваша цель — {area:2298}, остров на водоёме {area:2297}. {npc:11936} стоит снаружи у руин.",
 
 	-- Step 83: Western Plaguelands
 	-- {area:2298} Caer Darrow · {area:3197} Chillwind Camp
-	["Ride west from {area:2298} to {area:3197}."] = "",
+	["Ride west from {area:2298} to {area:3197}."] = "{area:2298} → {area:3197}: езжайте на запад.",
 
 	-- Step 85: Chillwind Camp: Gahrron's Withering hand-in
 	-- {area:3197} Chillwind Camp · {area:201} Gahrron's Withering
-	["{area:3197}: {area:201} hand-in"] = "",
+	["{area:3197}: {area:201} hand-in"] = "{area:3197}: сдача задания из зоны {area:201}",
 
 	-- Step 86: Fly to Stormwind
 	-- {zone:1453} Stormwind
-	["Fly to {zone:1453}"] = "",
+	["Fly to {zone:1453}"] = "Летите в город {zone:1453}",
 	-- {area:3197} Chillwind Camp
 	["{area:3197} flight master"] = "Распорядитель полетов: {area:3197}",
 
 	-- Step 87: Stormwind
 	-- {npc:10778} Janice Felstone · {npc:10782} Royal Factor Bathrilor · {object:2096} Trade District · {npc:3520} Ol' Emma · {npc:14722} Clavicus Knavingham · {item:14047} Runecloth
-	["{npc:10778}'s parcel goes to {npc:10782} in the {object:2096}, then {npc:3520} takes her own errand on the canals. {npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "",
+	["{npc:10778}'s parcel goes to {npc:10782} in the {object:2096}, then {npc:3520} takes her own errand on the canals. {npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "Посылку отправила {npc:10778}. Получатель — {npc:10782}, квартал — {object:2096}. Затем сдайте отдельное поручение у каналов: там вас ждёт {npc:3520}. {npc:14722} принимает по 60 единиц каждого вида ткани: шёлк, магическая ткань и {item:14047}. Сдайте то, что есть с собой, или купите на аукционе. Остальное пропустите.",
 	-- {npc:3520} Ol' Emma
 	["{npc:3520}, who walks the canals"] = "{npc:3520} – ходит вдоль каналов",
 	-- {npc:10778} Janice Felstone · {zone:1422} Western Plaguelands
-	["Emma's charm goes back to {npc:10778} in the {zone:1422}, behind you now: skip it."] = "",
+	["Emma's charm goes back to {npc:10778} in the {zone:1422}, behind you now: skip it."] = "Оберег Эммы ждёт {npc:10778}, но ради этого придётся вернуться в зону {zone:1422}. Пропустите задание.",
 	-- {npc:14722} Clavicus Knavingham · {object:2096} Trade District
 	["{npc:14722}, in the {object:2096}"] = "{npc:14722} – здесь: {object:2096}",
 
@@ -517,226 +517,226 @@ return {
 
 	-- Step 89: Boat to Theramore
 	-- {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
-	["Take the boat to Theramore to finish your level 55-57 Un'Goro, {zone:1452} and {zone:1448} quests before {zone:2482}."] = "",
+	["Take the boat to Theramore to finish your level 55-57 Un'Goro, {zone:1452} and {zone:1448} quests before {zone:2482}."] = "Садитесь на корабль до Терамора. Завершите задания 55–57-го уровней в трёх зонах: Ун'Горо, {zone:1452} и {zone:1448}. После них — {zone:2482}.",
 
 	-- Step 90: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "Летите сюда: {area:976}",
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
-	["Fly south from Theramore to {area:976} for {quest:4005} and Un'Goro's level 55-56 finishes."] = "",
+	["Fly south from Theramore to {area:976} for {quest:4005} and Un'Goro's level 55-56 finishes."] = "Летите из Терамора на юг в город {area:976}, чтобы выполнить {quest:4005} и закончить задания 55–56-го уровней в Ун'Горо.",
 
 	-- Step 91: Gadgetzan: Pawn Captures Queen
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen · {npc:5594} Alchemist Pestlezugg · {npc:10041} Gorishi Hive Queen · {npc:5411} Krinkle Goodsteel
-	["Before riding out from {area:976}, grab {quest:4507} from {npc:5594} inside town for the {npc:10041} (level 56) in southern Un'Goro, and hand Arbington's note to {npc:5411}."] = "",
+	["Before riding out from {area:976}, grab {quest:4507} from {npc:5594} inside town for the {npc:10041} (level 56) in southern Un'Goro, and hand Arbington's note to {npc:5411}."] = "Прежде чем покинуть город {area:976}, примите {quest:4507}. Задание даёт {npc:5594} в городе, цель — {npc:10041} (56) на юге Ун'Горо. Здесь же передайте записку Арбингтона: её ждёт {npc:5411}.",
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, внутри",
 
 	-- Step 92: Krinkle Goodsteel: Mold Rhymes With...
 	-- {npc:5411} Krinkle Goodsteel · {area:976} Gadgetzan
-	["{npc:5411}, in {area:976}"] = "",
+	["{npc:5411}, in {area:976}"] = "{npc:5411}, город {area:976}",
 
 	-- Step 93: Aquementas
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
-	["Ride south-east from {area:976} to the stone circle in the desert to summon {quest:4005} (54)."] = "",
+	["Ride south-east from {area:976} to the stone circle in the desert to summon {quest:4005} (54)."] = "Из города {area:976} езжайте на юго-восток к каменному кругу в пустыне. Здесь нужно вызвать цель задания {quest:4005} (54).",
 
 	-- Step 94: The Bait for Lar'korwi
 	-- {zone:1446} Tanaris · {zone:1449} Un'Goro Crater · {npc:9684} Lar'korwi
-	["Ride west from {zone:1446} down the ramp into {zone:1449} and north to {npc:9684}'s lair (56) in the eastern jungle to draw him out and claim his head."] = "",
+	["Ride west from {zone:1446} down the ramp into {zone:1449} and north to {npc:9684}'s lair (56) in the eastern jungle to draw him out and claim his head."] = "Из зоны {zone:1446} езжайте на запад, спуститесь по склону в зону {zone:1449} и поверните на север. В восточных джунглях найдите логово, где обитает {npc:9684} (56). Выманите его и заберите голову.",
 
 	-- Step 95: The Mighty U'cha
 	-- {area:1943} Ironstone Plateau · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
-	["Ride north-west to {area:1943}'s deepest cave for {npc:9622} (55), then hand his pelt to {npc:9619} by the ramp."] = "",
+	["Ride north-west to {area:1943}'s deepest cave for {npc:9622} (55), then hand his pelt to {npc:9619} by the ramp."] = "Езжайте на северо-запад. В самой глубокой пещере в зоне {area:1943} обитает {npc:9622} (55). Заберите его шкуру и отвезите к склону: там её ждёт {npc:9619}.",
 	["Below ground"] = "Под землей",
 
 	-- Step 97: Slithering Scar: Pawn Captures Queen
 	-- {area:540} Slithering Scar · {npc:10041} Gorishi Hive Queen
-	["Ride south-west into the {area:540} hive to the crystal chamber: triggering the lure beside the crystal calls out waves of Gorishi guards before the {npc:10041} (56) appears."] = "",
+	["Ride south-west into the {area:540} hive to the crystal chamber: triggering the lure beside the crystal calls out waves of Gorishi guards before the {npc:10041} (56) appears."] = "Езжайте на юго-запад. Ваша цель — {area:540}: войдите в улей и доберитесь до зала с кристаллом. Активируйте приманку рядом с кристаллом: сначала волнами пойдут стражи Гориши, затем появится {npc:10041} (56).",
 	-- {item:11833} Gorishi Queen Lure
-	["{item:11833}, at the crystal"] = "",
+	["{item:11833}, at the crystal"] = "{item:11833}: используйте у кристалла",
 
 	-- Step 98: Marshal's Refuge: Linken's Adventure
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken
-	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}."] = "",
+	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}."] = "Скачите на северо-запад в {area:541} и сдайте {quest:4005}. Задание примет {npc:9117} в пещере позади {npc:8737}.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, под землей",
 
 	-- Step 100: Fly to Gadgetzan: Pawn Captures Queen
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen
-	["Fly to {area:976}: {quest:4507}"] = "",
+	["Fly to {area:976}: {quest:4507}"] = "Летите в город {area:976}: {quest:4507}",
 	-- {area:976} Gadgetzan · {item:11835} Gorishi Queen Brain · {area:2255} Everlook
-	["Hop east to {area:976} to turn in the {item:11835} before flying north to {area:2255}."] = "",
+	["Hop east to {area:976} to turn in the {item:11835} before flying north to {area:2255}."] = "Сначала летите на восток в город {area:976} и сдайте предмет {item:11835}, затем летите на север в город {area:2255}.",
 
 	-- Step 101: Gadgetzan: Calm Before the Storm
 	-- {quest:4508} Calm Before the Storm · {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus
-	["{quest:4508}: for {npc:7740} in {zone:1457} on 06-silithus, keep it"] = "",
+	["{quest:4508}: for {npc:7740} in {zone:1457} on 06-silithus, keep it"] = "{quest:4508}: оставьте в журнале до раздела 06-silithus. Задание примет {npc:7740} в городе {zone:1457}.",
 
 	-- Step 102: Fly to Everlook
 	-- {area:2255} Everlook
 	["Fly to {area:2255}"] = "Летите сюда: {area:2255}",
 	-- {area:2255} Everlook · {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
-	["Fly north to {area:2255} in {zone:1452} for the level 55-57 {zone:1452} and {zone:1448} quests before entering {zone:2482} at 57+."] = "",
+	["Fly north to {area:2255} in {zone:1452} for the level 55-57 {zone:1452} and {zone:1448} quests before entering {zone:2482} at 57+."] = "Летите на север в город {area:2255} (зона {zone:1452}). На уровнях 55–57 выполните задания в зонах {zone:1452} и {zone:1448}, затем на уровне 57+ отправляйтесь в зону {zone:2482}.",
 
 	-- Step 103: Felnok Steelspring
 	-- {quest:4808} Felnok Steelspring · {quest:4809} Chillwind Horns · {area:2255} Everlook
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
-	["Hand Tinkee's letter to {quest:4808} and pick up {quest:4809} — the Chillwind Chimaeras around {area:2255} carry them."] = "",
+	["Hand Tinkee's letter to {quest:4808} and pick up {quest:4809} — the Chillwind Chimaeras around {area:2255} carry them."] = "Передайте письмо Тинки по заданию {quest:4808} и возьмите {quest:4809}. Рога добываются со стылодыхов в окрестностях города {area:2255}.",
 
 	-- Step 105: Everlook: Shroud of the Winter Wilds
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:2482} Mount Hyjal · {quest:92859} Shroud of the Winter Wilds · {npc:11188} Evie Whirlbrew · {area:2256} Darkwhisper Gorge
-	["Bind your Hearthstone at {npc:11118} for the {area:2255} and {zone:2482} sweeps ahead, and take {quest:92859} from {npc:11188} before heading east and south — it rewards three Potions of Winterspring Shrouding to get past the elite demons in {area:2256} on your way into {zone:2482}."] = "",
+	["Bind your Hearthstone at {npc:11118} for the {area:2255} and {zone:2482} sweeps ahead, and take {quest:92859} from {npc:11188} before heading east and south — it rewards three Potions of Winterspring Shrouding to get past the elite demons in {area:2256} on your way into {zone:2482}."] = "Привяжите камень возвращения у {npc:11118} — он пригодится для заданий в городе {area:2255} и зоне {zone:2482}. Прежде чем ехать на восток и на юг, возьмите задание {quest:92859}, которое даёт {npc:11188}. В награду получите три зелья покрова Зимних Ключей: они помогут проехать мимо элитных демонов в местности {area:2256} по пути в зону {zone:2482}.",
 
 	-- Step 106: Chillwind Horns and Chimaera Fur
 	-- {quest:4809} Chillwind Horns
-	["{quest:4809} and Chimaera Fur"] = "",
+	["{quest:4809} and Chimaera Fur"] = "{quest:4809} и мех химеры",
 	-- {area:2255} Everlook · {npc:10468} Felnok Steelspring · {npc:11188} Evie Whirlbrew · {item:281241} Chillwind Chimaera Fur
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Uncracked Chillwind Horns = {item:12444} Uncracked Chillwind Horn
-	["Kill Chillwind Chimaeras around {area:2255} for {npc:10468}'s eight Uncracked Chillwind Horns and {npc:11188}'s five {item:281241}."] = "",
+	["Kill Chillwind Chimaeras around {area:2255} for {npc:10468}'s eight Uncracked Chillwind Horns and {npc:11188}'s five {item:281241}."] = "Убивайте стылодыхов вокруг города {area:2255}. Соберите всё, что просят {npc:10468} (восемь целых рогов стылодыха) и {npc:11188} ({item:281241}, пять штук).",
 
 	-- Step 107: Pristine Yeti Horns
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Pristine Yeti Horns"] = "",
+	["Pristine Yeti Horns"] = "Нетронутые рога йети",
 	-- {area:2255} Everlook
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn · Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
-	["Loot two Pristine Yeti Horns from the Ice Thistle Matriarchs and Patriarchs in the hills east of {area:2255}."] = "",
+	["Loot two Pristine Yeti Horns from the Ice Thistle Matriarchs and Patriarchs in the hills east of {area:2255}."] = "В холмах к востоку от города {area:2255} добудьте два нетронутых рога йети с матриархов и патриархов ледополохов.",
 	-- {item:12367} Pristine Yeti Horn
 	-- plural, as words: Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
-	["{item:12367}, from Ice Thistle Matriarchs and Patriarchs"] = "",
+	["{item:12367}, from Ice Thistle Matriarchs and Patriarchs"] = "{item:12367} — с матриархов и патриархов ледополохов",
 
 	-- Step 108: Winterfall Village
 	-- {area:2244} Winterfall Village · {npc:11556} Salfa · {npc:10738} High Chief Winterfall
-	["Hunt the furbolgs in {area:2244} east of the yetis for {npc:11556}.\nCareful: watch for {npc:10738}."] = "",
+	["Hunt the furbolgs in {area:2244} east of the yetis for {npc:11556}.\nCareful: watch for {npc:10738}."] = "{npc:11556} просит убить фурболгов. Их лагерь — {area:2244}, к востоку от йети.\nОсторожно: здесь встречается {npc:10738}.",
 
 	-- Step 109: Jaron's Wagon: Enraged Wildkin
 	-- {area:2244} Winterfall Village · {object:175586} Jaron's Wagon · {area:2245} Mazthoril · {quest:4863} Enraged Wildkin · {item:12525} Jaron's Supplies
-	["Ride south-east from {area:2244} to {object:175586} at {area:2245} to start {quest:4863} and loot {item:12525} right beside it."] = "",
+	["Ride south-east from {area:2244} to {object:175586} at {area:2245} to start {quest:4863} and loot {item:12525} right beside it."] = "Из {area:2244} скачите на юго-восток в {area:2245}. Найдите {object:175586}, возьмите задание {quest:4863} и заберите лежащий рядом предмет {item:12525}.",
 
 	-- Step 110: Mazthoril Owlbeasts: Blue-feathered Amulet
 	-- {item:12524} Blue-feathered Amulet
-	["Mazthoril Owlbeasts: {item:12524}"] = "",
+	["Mazthoril Owlbeasts: {item:12524}"] = "Совухи Маззорила: {item:12524}",
 	-- {area:2245} Mazthoril
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
-	["Hunt Crazed and Moontouched Owlbeasts near {area:2245}.\nCareful: Hailspite patrols east of the ruins."] = "",
+	["Hunt Crazed and Moontouched Owlbeasts near {area:2245}.\nCareful: Hailspite patrols east of the ruins."] = "Охотьтесь на обезумевших и осененных луной совухов возле пещеры {area:2245}.\nОсторожно: к востоку от руин патрулирует Градозлоб.",
 
 	-- Step 111: Ranshalla
 	-- {area:2244} Winterfall Village · {area:2245} Mazthoril · {npc:10300} Ranshalla · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
-	["Ride south-east from {area:2244} to {area:2245} and find {npc:10300} by the campfire. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
+	["Ride south-east from {area:2244} to {area:2245} and find {npc:10300} by the campfire. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "От деревни {area:2244} скачите на юго-восток к пещере {area:2245}. У костра вас ждёт {npc:10300}. Её следующее задание, {quest:4901}, необязательно: нужно сопроводить её в пещеры в местности {area:2250}.",
 	-- {quest:4901} Guardians of the Altar
-	["{quest:4901} (optional cave escort)"] = "",
+	["{quest:4901} (optional cave escort)"] = "{quest:4901} (необязательно: сопровождение в пещере)",
 
 	-- Step 113: Escort Ranshalla
 	-- {npc:10300} Ranshalla
-	["Escort {npc:10300}"] = "",
+	["Escort {npc:10300}"] = "Сопровождение: {npc:10300}",
 	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune
-	["Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}."] = "",
+	["Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}."] = "Сопровождайте {npc:10300} в местность {area:2250}, чтобы зажечь пять жаровен рядом с {object:177404}.",
 	-- {npc:10300} Ranshalla · {object:177404} Altar of Elune
-	["Escort {npc:10300} to the {object:177404}"] = "",
+	["Escort {npc:10300} to the {object:177404}"] = "Сопровождайте {npc:10300} к {object:177404}",
 
 	-- Step 114: Winterspring Owls
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl
-	["Winterspring Owls"] = "",
+	["Winterspring Owls"] = "Совы Зимних Ключей",
 	-- {area:2255} Everlook
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl · Winterspring Owl Feathers = {item:281242} Winterspring Owl Feather
-	["On the ride back north toward {area:2255}, kill Winterspring Owls west of town for five Winterspring Owl Feathers."] = "",
+	["On the ride back north toward {area:2255}, kill Winterspring Owls west of town for five Winterspring Owl Feathers."] = "На обратном пути на север в город {area:2255} убивайте сов Зимних Ключей к западу от города, пока не соберёте пять их перьев.",
 
 	-- Step 115: Everlook hand-ins
 	-- {area:2255} Everlook
-	["{area:2255} hand-ins"] = "",
+	["{area:2255} hand-ins"] = "{area:2255}: сдача заданий",
 	-- {area:2256} Darkwhisper Gorge · {zone:2482} Mount Hyjal
-	["Keep the Potions of Winterspring Shrouding Evie Whirlbrew gives you — you will drink one at the mouth of {area:2256} to ride past the elite demons into {zone:2482}."] = "",
+	["Keep the Potions of Winterspring Shrouding Evie Whirlbrew gives you — you will drink one at the mouth of {area:2256} to ride past the elite demons into {zone:2482}."] = "Сохраните зелья покрова Зимних Ключей, которые даст Иви Бурноварка. У входа в {area:2256} выпейте одно, чтобы проехать мимо элитных демонов в зону {zone:2482}.",
 
 	-- Step 116: Felnok Steelspring: Chillwind Horns hand-in
 	-- {npc:10468} Felnok Steelspring · {quest:4809} Chillwind Horns
-	["{npc:10468}: {quest:4809} hand-in"] = "",
+	["{npc:10468}: {quest:4809} hand-in"] = "{npc:10468}: сдайте {quest:4809}",
 
 	-- Step 117: Umi Rumplesnicker
 	-- {npc:10305} Umi Rumplesnicker · {npc:12257} Mechanical Yeti · {zone:1446} Tanaris
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Hand the Pristine Yeti Horns to {npc:10305} (skip her final {npc:12257} delivery across {zone:1446} and Un'Goro)."] = "",
+	["Hand the Pristine Yeti Horns to {npc:10305} (skip her final {npc:12257} delivery across {zone:1446} and Un'Goro)."] = "Отдайте нетронутые рога йети — их принимает {npc:10305}. Пропустите её последнее поручение по доставке {npc:12257} в зону {zone:1446} и кратер Ун'Горо.",
 
 	-- Step 118: Starfall Village: Enraged Wildkin
 	-- {area:2253} Starfall Village · {npc:9298} Donova Snowden · {quest:4864} Enraged Wildkin
-	["Ride west to {area:2253} on the way to {npc:9298} to hand in {quest:4864}."] = "",
+	["Ride west to {area:2253} on the way to {npc:9298} to hand in {quest:4864}."] = "Скачите на запад в {area:2253} и сдайте {quest:4864} по пути к {npc:9298}.",
 
 	-- Step 119: Road west: Moontouched Feathers
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
-	["Road west: Moontouched Feathers"] = "",
+	["Road west: Moontouched Feathers"] = "Западная дорога: осененные луной перья",
 	-- {npc:9298} Donova Snowden · {quest:978} Moontouched Wildkin
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
-	["Pick up ten Moontouched Feathers lying along the road west toward {npc:9298} if you took {quest:978} at 52+."] = "",
+	["Pick up ten Moontouched Feathers lying along the road west toward {npc:9298} if you took {quest:978} at 52+."] = "Если на уровне 52+ вы взяли задание {quest:978}, соберите десять осененных луной перьев вдоль западной дороги, ведущей туда, где стоит {npc:9298}.",
 
 	-- Step 120: Frostfire Hot Springs: Threat of the Winterfall
 	-- {area:2246} Frostfire Hot Springs · {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
-	["Clear the Winterfall camp at {area:2246} north of {npc:9298}: any furbolg here can drop an {item:12771} for {npc:9298}, and Winterfall Ritual Totems for {npc:11558} inside {area:1769} if you are Neutral."] = "",
+	["Clear the Winterfall camp at {area:2246} north of {npc:9298}: any furbolg here can drop an {item:12771} for {npc:9298}, and Winterfall Ritual Totems for {npc:11558} inside {area:1769} if you are Neutral."] = "Зачистите лагерь племени Зимней Спячки в местности {area:2246}, к северу от {npc:9298}. С любого местного фурболга может выпасть {item:12771} — её ждёт {npc:9298}. Если у вас нейтральная репутация, собирайте с них и ритуальные тотемы Зимней Спячки: их принимает {npc:11558} внутри {area:1769}.",
 	-- {item:12771} Empty Firewater Flask · {area:2246} Frostfire Hot Springs
-	["{item:12771}, from the Winterfall furbolgs at {area:2246}"] = "",
+	["{item:12771}, from the Winterfall furbolgs at {area:2246}"] = "{item:12771} — с фурболгов племени Зимней Спячки в местности {area:2246}",
 
 	-- Step 121: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
-	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
+	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "{npc:11558} примет тотем только при репутации не ниже нейтральной с Древобрюхами. Иначе пропустите этот шаг.",
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold · {zone:1448} Felwood
-	["For {npc:11558} in {area:1769} on the way into {zone:1448}"] = "",
+	["For {npc:11558} in {area:1769} on the way into {zone:1448}"] = "Для {npc:11558} внутри {area:1769} по пути в зону {zone:1448}",
 
 	-- Step 122: Donova Snowden: Threat of the Winterfall
 	-- {quest:5084} Falling to Corruption · {object:176091} Deadwood Cauldron · {zone:1448} Felwood
-	["{quest:5084}: {object:176091} just outside the {zone:1448} end of the tunnel"] = "",
+	["{quest:5084}: {object:176091} just outside the {zone:1448} end of the tunnel"] = "{quest:5084}: {object:176091} стоит сразу за выходом из туннеля в зону {zone:1448}",
 
 	-- Step 123: Salfa
 	-- {npc:11556} Salfa · {area:1769} Timbermaw Hold
-	["Ride north to {npc:11556} outside {area:1769}'s tunnel."] = "",
+	["Ride north to {npc:11556} outside {area:1769}'s tunnel."] = "Скачите на север к {npc:11556} у входа в туннель {area:1769}.",
 
 	-- Step 124: Salfa: Beads
 	-- {npc:11556} Salfa
-	["{npc:11556}: Beads"] = "",
+	["{npc:11556}: Beads"] = "{npc:11556}: бусы",
 
 	-- Step 125: Kernda: Winterfall totem
 	-- {npc:11558} Kernda
-	["{npc:11558}: Winterfall totem"] = "",
+	["{npc:11558}: Winterfall totem"] = "{npc:11558}: тотем Зимней Спячки",
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold · {zone:1448} Felwood
-	["Hand the {quest:8471} to {npc:11558} inside {area:1769} on your way into {zone:1448}."] = "",
+	["Hand the {quest:8471} to {npc:11558} inside {area:1769} on your way into {zone:1448}."] = "По пути в зону {zone:1448} сдайте {quest:8471} — задание принимает {npc:11558} внутри {area:1769}.",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: ходит здесь: ищите внутри круга на карте",
 
 	-- Step 126: Gorn One Eye: Timbermaw Reinforcements
 	-- {area:1769} Timbermaw Hold · {zone:1452} Winterspring · {npc:11555} Gorn One Eye · {quest:87346} Chieftain Bloodmaw · {area:1762} Felpaw Village · {zone:1448} Felwood
-	["Step into {area:1769} from {zone:1452}: hand Rageroar's letter to {npc:11555} and pick up {quest:87346} for {area:1762} just outside the {zone:1448} mouth."] = "",
+	["Step into {area:1769} from {zone:1452}: hand Rageroar's letter to {npc:11555} and pick up {quest:87346} for {area:1762} just outside the {zone:1448} mouth."] = "Из зоны {zone:1452} войдите в {area:1769}. Там вас ждёт {npc:11555}: передайте ему письмо Яркорыка и возьмите {quest:87346}. Цель — {area:1762}, сразу за выходом из туннеля в зону {zone:1448}.",
 	-- {quest:87346} Chieftain Bloodmaw · {area:1762} Felpaw Village
-	["{quest:87346}, in {area:1762} just outside the tunnel"] = "",
+	["{quest:87346}, in {area:1762} just outside the tunnel"] = "{quest:87346}: {area:1762}, сразу за выходом из туннеля",
 
 	-- Step 127: Gorn One Eye: Chieftain Bloodmaw
 	-- {npc:11555} Gorn One Eye
-	["{npc:11555}: catch-up if 86798 was handed in before this guide"] = "",
+	["{npc:11555}: catch-up if 86798 was handed in before this guide"] = "{npc:11555}: возьмите задание, если сдали 86798 до начала гайда",
 
 	-- Step 128: Deadwood Cauldron
 	-- {area:1762} Felpaw Village · {object:176091} Deadwood Cauldron · {quest:5085} Mystery Goo
-	["Step out into {area:1762} and touch the {object:176091} for {quest:5085}."] = "",
+	["Step out into {area:1762} and touch the {object:176091} for {quest:5085}."] = "Выйдите в {area:1762} и нажмите на {object:176091}, чтобы взять {quest:5085}.",
 	-- {quest:5085} Mystery Goo · {npc:9298} Donova Snowden
-	["{quest:5085}: right back through the tunnel to {npc:9298}"] = "",
+	["{quest:5085}: right back through the tunnel to {npc:9298}"] = "{quest:5085}: сразу возвращайтесь через туннель. Вас ждёт {npc:9298}.",
 
 	-- Step 129: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw · {area:1762} Felpaw Village · {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["Slay {npc:9462} (55-56) at the north end of {area:1762}, then hand his basher back to {npc:11555} inside {area:1769}."] = "",
+	["Slay {npc:9462} (55-56) at the north end of {area:1762}, then hand his basher back to {npc:11555} inside {area:1769}."] = "В северной части {area:1762} стоит {npc:9462} (уровень 55–56). Убейте его и отнесите его дубину обратно — её принимает {npc:11555} внутри {area:1769}.",
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["{npc:11555}, inside {area:1769}"] = "",
+	["{npc:11555}, inside {area:1769}"] = "{npc:11555} — внутри {area:1769}",
 
 	-- Step 130: Donova Snowden: Mystery Goo
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs · {quest:5085} Mystery Goo · {quest:5086} Toxic Horrors
-	["Step back through the tunnel to {npc:9298}'s camp beside {area:2246} to hand in {quest:5085} and pick up {quest:5086}."] = "",
+	["Step back through the tunnel to {npc:9298}'s camp beside {area:2246} to hand in {quest:5085} and pick up {quest:5086}."] = "Вернитесь через туннель в лагерь рядом с {area:2246}. Там вас ждёт {npc:9298}: сдайте {quest:5085} и возьмите {quest:5086}.",
 	-- {quest:5086} Toxic Horrors · {area:1769} Timbermaw Hold · {zone:1448} Felwood
-	["{quest:5086}: just south of {area:1769}'s {zone:1448} mouth"] = "",
+	["{quest:5086}: just south of {area:1769}'s {zone:1448} mouth"] = "{quest:5086}: чуть южнее выхода из {area:1769} в зону {zone:1448}",
 
 	-- Step 132: Toxic Horrors
 	-- {area:1769} Timbermaw Hold · {area:1767} Irontree Woods · {quest:5086} Toxic Horrors
 	-- plural, as words: Toxic Horror Droplets = {item:12822} Toxic Horror Droplet · Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
-	["Head south from {area:1769} to {area:1767} for three Toxic Horror Droplets.\nCareful: Ancient Irontree Walkers (59, elite) stand among the {quest:5086}. Pull one Horror at a time."] = "",
+	["Head south from {area:1769} to {area:1767} for three Toxic Horror Droplets.\nCareful: Ancient Irontree Walkers (59, elite) stand among the {quest:5086}. Pull one Horror at a time."] = "От {area:1769} направляйтесь на юг в местность {area:1767} и добудьте три капли ядовитого ужаса.\nОсторожно: среди целей задания {quest:5086} стоят древние древни Железнолесья (уровень 59, элита). Выманивайте ужасов по одному.",
 
 	-- Step 133: Donova Snowden: Winterfall Runners
 	-- {npc:9298} Donova Snowden · {quest:5087} Winterfall Runners
-	["Step back through the tunnel to {npc:9298}: kill {quest:5087} along the road outside her camp and hand the crate straight back.\nCareful: Turning in {quest:5087} spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn."] = "",
+	["Step back through the tunnel to {npc:9298}: kill {quest:5087} along the road outside her camp and hand the crate straight back.\nCareful: Turning in {quest:5087} spawns three or four level 56-57 Winterfall ambushers: mount up or slip aside as they spawn."] = "Вернитесь через туннель туда, где стоит {npc:9298}. Убейте гонцов по заданию {quest:5087} на дороге возле её лагеря и сразу отнесите ей ящик.\nОсторожно: при сдаче {quest:5087} из засады появятся три или четыре фурболга племени Зимней Спячки 56–57-го уровня. Как только они появятся, садитесь верхом или отойдите в сторону.",
 
 	-- Step 134: Shadow Hold: Rakaiah
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1770} Shadow Hold · {npc:9518} Rakaiah
-	["Ride back through {area:1769} into {zone:1448} and south into {area:1770}: kill {npc:9518} (56) beside Trey Lightforge's remains before continuing into the deepest chamber. Clear nearby cultists first."] = "",
+	["Ride back through {area:1769} into {zone:1448} and south into {area:1770}: kill {npc:9518} (56) beside Trey Lightforge's remains before continuing into the deepest chamber. Clear nearby cultists first."] = "Скачите обратно через {area:1769} в зону {zone:1448}, затем на юг в {area:1770}. У останков Трея Светогорна стоит {npc:9518} (уровень 56). Сначала убейте культистов поблизости, затем её и только потом идите в самый дальний зал.",
 	-- {npc:9518} Rakaiah
 	["{npc:9518}, below ground"] = "{npc:9518}, под землей",
 	-- {npc:11020} Remains of Trey Lightforge
@@ -745,7 +745,7 @@ return {
 	-- Step 136: Shadow Hold: A Final Blow
 	-- {area:1770} Shadow Hold · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {item:11511} Cenarion Beacon · {npc:9528} Arathandris Silversky
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["Continue into {area:1770}'s deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first; if you carry a {item:11511} from {npc:9528}, they can also drop optional Corrupted Soul Shards."] = "",
+	["Continue into {area:1770}'s deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first; if you carry a {item:11511} from {npc:9528}, they can also drop optional Corrupted Soul Shards."] = "Пройдите в самый дальний зал локации {area:1770}. Ваши цели — {npc:9861} (52), {npc:9860} (54) и {npc:9517} (57). Сначала убейте ближайших культистов. Если у вас с собой {item:11511}, который выдаёт {npc:9528}, с них могут выпасть и осквернённые осколки души. Собирать их необязательно.",
 	-- {npc:9861} Moora
 	["{npc:9861}, below ground"] = "{npc:9861}, под землей",
 	-- {npc:9860} Salia
@@ -753,71 +753,71 @@ return {
 	-- {npc:9517} Shadow Lord Fel'dan
 	["{npc:9517}; below ground"] = "{npc:9517}; под землёй",
 	-- {item:11515} Corrupted Soul Shard · {item:11511} Cenarion Beacon
-	["{item:11515}, if you carry a {item:11511}"] = "",
+	["{item:11515}, if you carry a {item:11511}"] = "{item:11515}, если у вас с собой {item:11511}",
 
 	-- Step 137: The Emerald Sanctuary: Greta Mosshoof
 	-- {area:2479} Emerald Sanctuary · {npc:10922} Greta Mosshoof
-	["The {area:2479}: {npc:10922}"] = "",
+	["The {area:2479}: {npc:10922}"] = "{area:2479}: {npc:10922}",
 	-- {quest:5242} A Final Blow · {area:2618} Jadefire Run
-	["Hand in {quest:5242} before clearing {area:2618}."] = "",
+	["Hand in {quest:5242} before clearing {area:2618}."] = "Сдайте {quest:5242}, прежде чем зачищать {area:2618}.",
 
 	-- Step 138: The Emerald Sanctuary: Jessir Moonbow
 	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
-	["The {area:2479}: {npc:11019}"] = "",
+	["The {area:2479}: {npc:11019}"] = "{area:2479}: {npc:11019}",
 
 	-- Step 139: Arathandris Silversky
 	-- {npc:9528} Arathandris Silversky · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["{npc:9528} takes the six Corrupted Soul Shards from {area:1770} on the spot."] = "",
+	["{npc:9528} takes the six Corrupted Soul Shards from {area:1770} on the spot."] = "{npc:9528} на месте примет шесть осквернённых осколков души, собранных в локации {area:1770}.",
 
 	-- Step 140: Jadefire Run
 	-- {area:2479} Emerald Sanctuary · {area:2618} Jadefire Run · {npc:10648} Xavaric · {quest:939} Flute of Xavaric · {item:11674} Jadefire Felbind
-	["Ride north-west from the {area:2479} to {area:2618} for {npc:10648} (55) and any remaining satyrs; loot the {quest:939} from {npc:10648} and take his quest while clearing satyrs for {item:11674}."] = "",
+	["Ride north-west from the {area:2479} to {area:2618} for {npc:10648} (55) and any remaining satyrs; loot the {quest:939} from {npc:10648} and take his quest while clearing satyrs for {item:11674}."] = "Отправляйтесь верхом на северо-запад: {area:2479} → {area:2618}. Ваши цели — {npc:10648} (55) и оставшиеся сатиры. С {npc:10648} выпадает {quest:939}: заберите флейту, примите задание и добивайте сатиров, чтобы получить {item:11674}.",
 
 	-- Step 141: The Emerald Sanctuary: Further Corruption
 	-- {area:2479} Emerald Sanctuary · {quest:4906} Further Corruption
-	["The {area:2479}: {quest:4906}"] = "",
+	["The {area:2479}: {quest:4906}"] = "{area:2479}: {quest:4906}",
 	-- {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary
-	["Back to {npc:9116} at the {area:2479}."] = "",
+	["Back to {npc:9116} at the {area:2479}."] = "Возвращайтесь в {area:2479}: вас ждёт {npc:9116}.",
 	-- {npc:9116} Eridan Bluewind
 	["{npc:9116}, inside"] = "{npc:9116}, внутри",
 	-- {npc:9116} Eridan Bluewind · {quest:4441} Felbound Ancients · {zone:1457} Darnassus · {zone:1448} Felwood · {quest:4261} Ancient Spirit · {npc:3848} Kayneth Stillwind · {zone:1440} Ashenvale
-	["{npc:9116}'s next task, {quest:4441}, bounces to {zone:1457} and back to {zone:1448}, and {quest:4261} escorts Arei across {zone:1448} to {npc:3848} in {zone:1440}: skip them."] = "",
+	["{npc:9116}'s next task, {quest:4441}, bounces to {zone:1457} and back to {zone:1448}, and {quest:4261} escorts Arei across {zone:1448} to {npc:3848} in {zone:1440}: skip them."] = "{npc:9116} предложит {quest:4441}: придётся посетить {zone:1457} и вернуться в {zone:1448}. В задании {quest:4261} нужно провести Арея через {zone:1448}; его ждёт {npc:3848} в зоне {zone:1440}. Пропустите оба задания.",
 
 	-- Step 142: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Летите сюда: {area:702}",
 	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {npc:7907} Daryn Lightwind · {item:9328} Super Snapper FX · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
-	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} / {npc:7907} if you carry Moontouched Feathers or a completed {item:9328}) before hearthing to {area:2255} for {zone:2482}."] = "",
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} / {npc:7907} if you carry Moontouched Feathers or a completed {item:9328}) before hearthing to {area:2255} for {zone:2482}."] = "Езжайте на юг (цель — {area:415}) или на север ({area:1998}), затем летите по маршруту «{area:702}». Сдайте задания в городе {zone:1457}. Если у вас есть осенённые луной перья, их примет {npc:7916}; если готов {item:9328}, вас ждёт {npc:7907}. Затем используйте камень возвращения: сначала {area:2255}, оттуда — {zone:2482}.",
 
 	-- Step 143: Fly to Rut'theran Village: The Super Snapper FX
 	-- {area:702} Rut'theran Village · {quest:2944} The Super Snapper FX
-	["Fly to {area:702}: {quest:2944}"] = "",
+	["Fly to {area:702}: {quest:2944}"] = "Перелёт: {area:702} — {quest:2944}",
 	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {npc:7907} Daryn Lightwind · {area:2255} Everlook · {zone:2482} Mount Hyjal
-	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} to hand your Gammerita snapshot to {npc:7907} before returning to {area:2255} for {zone:2482}."] = "",
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} to hand your Gammerita snapshot to {npc:7907} before returning to {area:2255} for {zone:2482}."] = "Езжайте на юг (цель — {area:415}) или на север ({area:1998}), затем летите по маршруту «{area:702}». Там снимок Гаммериты примет {npc:7907}. Вернитесь в {area:2255}, оттуда отправляйтесь в зону {zone:2482}.",
 
 	-- Step 144: Erelas Ambersky: Moontouched Wildkin
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla · {area:2255} Everlook · {zone:2482} Mount Hyjal
-	["If you picked up {quest:978} late, hand the feathers to {npc:7916} beside the flight master and take {quest:979} for {area:2255}'s stop before {zone:2482}."] = "",
+	["If you picked up {quest:978} late, hand the feathers to {npc:7916} beside the flight master and take {quest:979} for {area:2255}'s stop before {zone:2482}."] = "Если вы поздно взяли {quest:978}, сдайте перья: рядом с распорядителем полётов вас ждёт {npc:7916}. Возьмите {quest:979} для остановки в городе {area:2255} по пути в зону {zone:2482}.",
 
 	-- Step 145: Erelas Ambersky: Find Ranshalla (late catch-up)
 	-- {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla
-	["{npc:7916}: {quest:979} (late catch-up)"] = "",
+	["{npc:7916}: {quest:979} (late catch-up)"] = "{npc:7916}: {quest:979} (если наверстываете)",
 	-- {quest:978} Moontouched Wildkin · {quest:979} Find Ranshalla · {npc:7916} Erelas Ambersky
-	["{quest:978} is already handed in: take {quest:979} from {npc:7916} beside the flight master."] = "",
+	["{quest:978} is already handed in: take {quest:979} from {npc:7916} beside the flight master."] = "{quest:978} уже сдано. Рядом с распорядителем полётов стоит {npc:7916}: возьмите {quest:979}.",
 
 	-- Step 146: Daryn Lightwind: The Super Snapper FX
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands · {area:1116} Feathermoon Stronghold · {zone:1444} Feralas
-	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita in the {zone:1425}, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "",
+	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita in the {zone:1425}, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "{npc:7907} стоит этажом выше, прямо под ним — {npc:7916}. Зайдите внутрь и поднимитесь: стрелка не различает этажи. Если вы сфотографировали Гаммериту в зоне {zone:1425}, сдайте снимок здесь. Пропустите следующее задание, «Возвращение к Троясу»: оно ведёт обратно в {area:1116} (зона {zone:1444}).",
 	-- {npc:7907} Daryn Lightwind
-	["{npc:7907}, upstairs"] = "",
+	["{npc:7907}, upstairs"] = "{npc:7907}, наверху",
 
 	-- Step 148: Gracina Spiritmight: Calm Before the Storm
 	-- {npc:7740} Gracina Spiritmight · {npc:4155} Idriana · {zone:1457} Darnassus
-	["{npc:7740} stands in the Temple of the Moon, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "",
+	["{npc:7740} stands in the Temple of the Moon, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "{npc:7740} стоит в Храме Луны. Затем сдайте задание в банке города {zone:1457}, чуть севернее храма: его примет {npc:4155}.",
 	-- {npc:4155} Idriana · {zone:1457} Darnassus
-	["{npc:4155}, {zone:1457} bank"] = "",
+	["{npc:4155}, {zone:1457} bank"] = "{npc:4155}, банк города {zone:1457}",
 
 	-- Step 150: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker
@@ -825,21 +825,21 @@ return {
 
 	-- Step 151: Return to Everlook
 	-- {area:2255} Everlook
-	["Return to {area:2255}"] = "",
+	["Return to {area:2255}"] = "Вернитесь в {area:2255}",
 	-- {area:2255} Everlook · {area:702} Rut'theran Village · {zone:2482} Mount Hyjal
-	["Hearth back to {area:2255} (or fly from {area:702}) to enter {zone:2482} at 57.3+."] = "",
+	["Hearth back to {area:2255} (or fly from {area:702}) to enter {zone:2482} at 57.3+."] = "Вернитесь в {area:2255} камнем возвращения или прилетите от точки «{area:702}». Отсюда отправляйтесь в зону {zone:2482} на уровне 57,3 или выше.",
 
 	-- Step 152: Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
-	["{npc:10300} (late catch-up)"] = "",
+	["{npc:10300} (late catch-up)"] = "{npc:10300} (если наверстываете)",
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {area:702} Rut'theran Village · {npc:10300} Ranshalla · {area:2245} Mazthoril · {zone:2482} Mount Hyjal · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
-	["If you just handed {quest:978} to {npc:7916} at {area:702}, ride south to {npc:10300}'s campfire at {area:2245} before {zone:2482}. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
+	["If you just handed {quest:978} to {npc:7916} at {area:702}, ride south to {npc:10300}'s campfire at {area:2245} before {zone:2482}. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "Если вы только что сдали {quest:978} там, где стоит {npc:7916} ({area:702}), перед походом в зону {zone:2482} езжайте на юг. У костра в местности {area:2245} вас ждёт {npc:10300}. Её следующее задание, {quest:4901}, необязательно: нужно сопроводить её в пещеру в местности {area:2250}.",
 
 	-- Step 153: Escort Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
-	["Escort {npc:10300} (late catch-up)"] = "",
+	["Escort {npc:10300} (late catch-up)"] = "Сопровождение: {npc:10300} (если наверстываете)",
 	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune · {area:2255} Everlook · {zone:2482} Mount Hyjal
-	["Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}, then return north to {area:2255} for {zone:2482}."] = "",
+	["Escort {npc:10300} into {area:2250} to light the five braziers at the {object:177404}, then return north to {area:2255} for {zone:2482}."] = "Ваша спутница — {npc:10300}. Сопроводите её в местность {area:2250}, чтобы зажечь пять жаровен у объекта {object:177404}. Затем вернитесь на север в {area:2255}, оттуда отправляйтесь в зону {zone:2482}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["After the farm's keys: the {object:177289} stands just south-west of the farmhouse, and its Cauldron Lord beside it carries the key."] = "После ключей фермы: {object:177289} стоит чуть к юго-западу от фермерского дома, а ключ у его повелителя котла рядом.",

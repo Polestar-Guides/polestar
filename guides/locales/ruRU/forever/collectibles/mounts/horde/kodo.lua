@@ -18,15 +18,15 @@ return {
 
 	-- Step 2: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
-	["{quest:97204} to {npc:3685}"] = "",
+	["{quest:97204} to {npc:3685}"] = "Сдайте «{quest:97204}»: вас ждёт {npc:3685}",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
 	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "",
 
 	-- Step 3: Your free kodo
-	["Your free kodo"] = "",
+	["Your free kodo"] = "Ваш бесплатный кодо",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {zone:1442} Stonetalon Mountains
-	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "",
-	["pick your kodo"] = "",
+	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "{npc:3685} предлагает задание «{quest:96982}». Поговорите с каждым кодо рядом с ним. Затем вернитесь туда, где вас ждёт {npc:3685}, и выберите в награду понравившегося кодо. Бесплатно можно получить только одного на персонажа. Нужен именно {item:277960}? У него такого нет. Пропустите этот шаг: в зоне {zone:1442} вас ждёт {npc:269152}, у неё и возьмите «{quest:96982}».",
+	["pick your kodo"] = "Выберите кодо",
 
 	-- Step 4: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding

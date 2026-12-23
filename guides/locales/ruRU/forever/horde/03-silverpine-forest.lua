@@ -12,7 +12,7 @@ return {
 
 	-- Step 2: Borstan
 	-- {object:173016} Borstan's Firepit
-	["{object:173016} is a few steps north."] = "",
+	["{object:173016} is a few steps north."] = "{object:173016} — в нескольких шагах к северу.",
 
 	-- Step 3: Neeru Fireblade
 	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength · {quest:829} Neeru Fireblade
@@ -67,7 +67,7 @@ return {
 	-- Step 12: Class trainer
 	["Class trainer"] = "Учитель классовых навыков",
 	-- {npc:6018} Ur'kyo · {object:172961} Valley of Spirits · {quest:5654} Hex of Weakness
-	["Train while you are in the city: Druids and Paladins have no trainer here. Troll Priests: train with {npc:6018} in the {object:172961}, who takes {quest:5654}."] = "",
+	["Train while you are in the city: Druids and Paladins have no trainer here. Troll Priests: train with {npc:6018} in the {object:172961}, who takes {quest:5654}."] = "Пока вы в городе, изучите навыки. Учителей друидов и паладинов здесь нет. Жрецы-тролли, ваш учитель — {npc:6018} ({object:172961}). Ему же сдайте задание «{quest:5654}».",
 
 	-- Step 13: Sayoc
 	-- {spell:197} Two-Handed Axes · {npc:11868} Sayoc · {object:172958} Valley of Honor
@@ -90,7 +90,7 @@ return {
 	-- Step 19: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi · {object:172957} Valley of Wisdom
 	-- plural, as words: Smooth Boulders = {item:277952} Smooth Boulder
-	["{npc:268684} and {npc:268682} sit behind Grommash Hold in the {object:172957}; the Smooth Boulders lie around them."] = "",
+	["{npc:268684} and {npc:268682} sit behind Grommash Hold in the {object:172957}; the Smooth Boulders lie around them."] = "{object:172957}: за крепостью Громмаш сидят {npc:268684} и {npc:268682}. Вокруг них лежат гладкие валуны.",
 
 	-- Step 20: Thrall
 	-- {npc:4949} Thrall · {quest:98024} Journey to the Crossroads · {quest:93739} Exploring the Horde · {quest:95350} Welcome to Azeroth
@@ -104,15 +104,15 @@ return {
 	-- {npc:3230} Nazgrel
 	["Speak with {npc:3230}, in Grommash Hold"] = "Поговорите с NPC {npc:3230} в Крепости Громмаш",
 	-- {npc:3230} Nazgrel
-	["Talk to {npc:3230}"] = "",
+	["Talk to {npc:3230}"] = "Поговорите с NPC: {npc:3230}",
 	-- {npc:10540} Vol'jin
 	["Speak with {npc:10540}, in Grommash Hold"] = "Поговорите с NPC {npc:10540} в Крепости Громмаш",
 	-- {npc:10540} Vol'jin
-	["Talk to {npc:10540}"] = "",
+	["Talk to {npc:10540}"] = "Поговорите с NPC: {npc:10540}",
 
 	-- Step 21: Nazgrel
 	-- {npc:3230} Nazgrel
-	["{npc:3230}, in Grommash Hold"] = "",
+	["{npc:3230}, in Grommash Hold"] = "{npc:3230} — в крепости Громмаш",
 
 	-- Step 22: Thrall
 	-- {npc:4949} Thrall · {item:14544} Lieutenant's Insignia · {area:817} Skull Rock · {quest:829} Neeru Fireblade · {zone:1454} Orgrimmar
@@ -128,7 +128,7 @@ return {
 
 	-- Step 25: Brill
 	-- {area:159} Brill · {npc:1738} Deathguard Terrence · {npc:1518} Apothecary Johaan · {npc:246152} Shari Stilwell
-	["{area:159} is a short walk north up the road from the zeppelin towers: {npc:1738} stands by the road into town, {npc:1518} in the apothecary's house on the west side of the square; Paladins: {npc:246152} trains you in town."] = "",
+	["{area:159} is a short walk north up the road from the zeppelin towers: {npc:1738} stands by the road into town, {npc:1518} in the apothecary's house on the west side of the square; Paladins: {npc:246152} trains you in town."] = "{area:159} — чуть севернее башен дирижаблей, по дороге. У дороги на въезде стоит {npc:1738}, а в доме аптекаря на западной стороне площади — {npc:1518}. Паладины, здесь вас обучает {npc:246152}.",
 	-- {npc:1518} Apothecary Johaan
 	["{npc:1518}, inside"] = "{npc:1518}, внутри",
 	-- {npc:246152} Shari Stilwell · {area:159} Brill
@@ -136,12 +136,12 @@ return {
 
 	-- Step 26: Hadric Harlson
 	-- {npc:1495} Deathguard Linnea · {npc:267009} Hadric Harlson
-	["Back down the road past the zeppelin towers and east to {npc:1495}'s camp: {npc:267009} stands beside her."] = "",
+	["Back down the road past the zeppelin towers and east to {npc:1495}'s camp: {npc:267009} stands beside her."] = "Вернитесь по дороге мимо башен дирижаблей и идите на восток до лагеря. Там вас ждёт {npc:1495}, а рядом с ней стоит {npc:267009}.",
 
 	-- Step 27: The Cult of the Damned
 	-- {npc:267009} Hadric Harlson
 	-- plural, as words: Dark Neophytes = {npc:267006} Dark Neophyte · Dark Enforcers = {npc:275437} Dark Enforcer · Necrotic Crystal Fragments = {item:275851} Necrotic Crystal Fragment
-	["The cultists camp a short walk south-east of {npc:267009}. Dark Neophytes and Dark Enforcers drop the Necrotic Crystal Fragments; more fragments, black crystals, lie on the ground among the tents."] = "",
+	["The cultists camp a short walk south-east of {npc:267009}. Dark Neophytes and Dark Enforcers drop the Necrotic Crystal Fragments; more fragments, black crystals, lie on the ground among the tents."] = "Лагерь культистов — чуть юго-восточнее того места, где стоит {npc:267009}. С тёмных неофитов и тёмных карателей выпадают осколки некротического кристалла. Ищите их и на земле между палатками: это чёрные кристаллы.",
 
 	-- Step 30: The Sepulcher
 	-- {area:228} The Sepulcher · {npc:2226} Karos Razok
@@ -151,7 +151,7 @@ return {
 	-- {npc:1952} High Executor Hadrec
 	["{npc:1952}, below ground"] = "{npc:1952}, под землей",
 	-- {npc:1937} Apothecary Renferrel
-	["{npc:1937}: bear hearts from the Grizzled Bears all over the forest, the spiders' blood in the north-west hills later"] = "",
+	["{npc:1937}: bear hearts from the Grizzled Bears all over the forest, the spiders' blood in the north-west hills later"] = "{npc:1937}: добывайте сердца седых медведей по всему лесу. Паучью кровь соберите позже, в холмах на северо-западе",
 
 	-- Step 31: The Sepulcher
 	-- {quest:264} Until Death Do Us Part · {object:24776} Yuriv's Tombstone
@@ -184,18 +184,18 @@ return {
 
 	-- Step 39: The Sepulcher
 	-- {npc:1938} Dalar Dawnweaver · {area:227} Valgan's Field
-	["{npc:1938}: his books lie in the {area:227} farmhouse, on the walk north"] = "",
+	["{npc:1938}: his books lie in the {area:227} farmhouse, on the walk north"] = "{npc:1938}: по пути на север загляните в фермерский дом ({area:227}) — там лежат его книги",
 	-- {npc:1937} Apothecary Renferrel · {zone:1458} Undercity
-	["{npc:1937}: Zinge in the {zone:1458}, on the way to the zeppelin at the end"] = "",
+	["{npc:1937}: Zinge in the {zone:1458}, on the way to the zeppelin at the end"] = "{npc:1937}: в конце маршрута, по пути к дирижаблю, зайдите к Зинг в городе {zone:1458}",
 	["Allister's Ambermill Investigations is for the ride through Silverpine at 22; leave it."] = "«Расследование в Янтарной мельнице» Аллистера – для поездки через Серебряный бор на 22-м уровне; не берите его.",
 
 	-- Step 40: Valgan's Field farmhouse
 	-- {area:227} Valgan's Field
 	["{area:227} farmhouse"] = "Дом фермы: {area:227}",
 	-- {area:227} Valgan's Field · {object:1571} Dusty Spellbooks · {npc:1770} Moonrage Darkrunner
-	["On the road north, the farmhouse at {area:227}: go upstairs, the {object:1571} lie on the floor in the back room. Looting them brings a {npc:1770}."] = "",
+	["On the road north, the farmhouse at {area:227}: go upstairs, the {object:1571} lie on the floor in the back room. Looting them brings a {npc:1770}."] = "Идите на север по дороге до фермерского дома ({area:227}). Поднимитесь на второй этаж: на полу в дальней комнате лежат {object:1571}. Когда заберёте их, появится {npc:1770}.",
 	-- {object:1571} Dusty Spellbooks
-	["{object:1571}; upstairs"] = "",
+	["{object:1571}; upstairs"] = "{object:1571} — на втором этаже",
 
 	-- Step 41: Quinn Yorick
 	["North again to the Yoricks' house."] = "Снова на север к дому Йориков.",
@@ -217,28 +217,28 @@ return {
 	-- {npc:1937} Apothecary Renferrel
 	["{npc:1937}: for Quinn, on the road north at the end"] = "{npc:1937}: для Квинна, на дороге на север в конце",
 	-- {npc:1938} Dalar Dawnweaver
-	["{npc:1938}, just north of Allister"] = "",
+	["{npc:1938}, just north of Allister"] = "{npc:1938} — чуть севернее Аллистера",
 	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
-	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1952} — под землёй. В конце маршрута, по пути к дирижаблю, сдайте задание: вас ждёт {npc:1499} ({area:159})",
 
 	-- Step 45: North-west hills
-	["North-west hills"] = "",
+	["North-west hills"] = "Северо-западные холмы",
 	-- {area:228} The Sepulcher · {item:3254} Skittering Blood
 	-- plural, as words: Moonrage Gluttons = {npc:1779} Moonrage Glutton · Moss Stalkers = {npc:1780} Moss Stalker · Mist Creepers = {npc:1781} Mist Creeper · Giant Grizzled Bears = {npc:1797} Giant Grizzled Bear
-	["North-west of the {area:228} the Moonrage Gluttons and Darksouls roam the hills between the road and the lake; their shackles drop from them. Past them, farther north-west, Moss Stalkers and Mist Creepers bleed the {item:3254}, and Giant Grizzled Bears roam among them for the hearts (any Grizzled Bear in the forest drops one)."] = "",
+	["North-west of the {area:228} the Moonrage Gluttons and Darksouls roam the hills between the road and the lake; their shackles drop from them. Past them, farther north-west, Moss Stalkers and Mist Creepers bleed the {item:3254}, and Giant Grizzled Bears roam among them for the hearts (any Grizzled Bear in the forest drops one)."] = "Отправляйтесь на северо-запад от точки «{area:228}». В холмах между дорогой и озером бродят обжоры и тёмные духи Лунной Ярости — с них выпадают наручи. Ещё дальше на северо-запад с моховых ловцов и туманных ползунов выпадает {item:3254}. Среди них бродят гигантские седые медведи: добудьте их сердца. Подойдёт любой седой медведь в лесу.",
 	-- {item:3156} Glutton Shackle
 	-- plural, as words: Moonrage Gluttons = {npc:1779} Moonrage Glutton
-	["{item:3156}, from the Moonrage Gluttons"] = "",
+	["{item:3156}, from the Moonrage Gluttons"] = "{item:3156} — с обжор Лунной Ярости",
 	-- {item:3157} Darksoul Shackle
 	-- plural, as words: Moonrage Darksouls = {npc:1782} Moonrage Darksoul
-	["{item:3157}, from the Moonrage Darksouls"] = "",
+	["{item:3157}, from the Moonrage Darksouls"] = "{item:3157} — с тёмных духов Лунной Ярости",
 	-- {item:3254} Skittering Blood
 	-- plural, as words: Moss Stalkers = {npc:1780} Moss Stalker · Mist Creepers = {npc:1781} Mist Creeper
-	["{item:3254}, from the Moss Stalkers and Mist Creepers"] = "",
+	["{item:3254}, from the Moss Stalkers and Mist Creepers"] = "{item:3254} — с моховых ловцов и туманных ползунов",
 
 	-- Step 46: The Sepulcher
 	-- {area:228} The Sepulcher
-	["Back south-east to the {area:228}."] = "",
+	["Back south-east to the {area:228}."] = "Возвращайтесь на юго-восток. Ваша цель — {area:228}.",
 
 	-- Step 47: The Ivar Patch
 	-- {zone:1420} Tirisfal Glades · {area:238} Malden's Orchard · {quest:425} Ivar the Foul
@@ -251,7 +251,7 @@ return {
 
 	-- Step 51: The Undercity
 	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {npc:2050} Raleigh Andrean · {npc:7683} Alessandro Luca · {npc:11044} Doctor Martin Felben · {npc:5204} Apothecary Zinge · {npc:2055} Master Apothecary Faranell
-	["{object:1661} lies under the {area:153}, beside the zeppelin towers. {npc:2050} stands at the inn by the way down; {npc:7683} on the way down to the Apothecarium, where {npc:11044} and {npc:5204} stand beside {npc:2055}."] = "",
+	["{object:1661} lies under the {area:153}, beside the zeppelin towers. {npc:2050} stands at the inn by the way down; {npc:7683} on the way down to the Apothecarium, where {npc:11044} and {npc:5204} stand beside {npc:2055}."] = "Рядом с башнями дирижаблей находятся {area:153}, а под ними — {object:1661}. У таверны возле спуска стоит {npc:2050}. По пути вниз к Фармацевтической лаборатории стоит {npc:7683}. В самой лаборатории вас ждёт {npc:2055}, а рядом с ним — {npc:11044} и {npc:5204}.",
 	-- {npc:4556} Gordon Wendham
 	["{npc:4556}, the weapon merchant beside the bat handler"] = "{npc:4556}, торговец оружием рядом с укротителем летучих мышей",
 	-- {npc:4551} Michael Garrett
@@ -263,11 +263,11 @@ return {
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, in the Apothecarium"] = "{npc:5204}, в Аптекарии",
 	-- {npc:2055} Master Apothecary Faranell
-	["{npc:2055}, beside Zinge"] = "",
+	["{npc:2055}, beside Zinge"] = "{npc:2055} — рядом с Зинг",
 	-- {npc:5204} Apothecary Zinge
-	["{npc:5204}: Helbrim at the Crossroads, in the next guide"] = "",
+	["{npc:5204}: Helbrim at the Crossroads, in the next guide"] = "{npc:5204}: к Хелбриму в Перекрёсток вы отправитесь в следующем гайде",
 	-- {npc:260093} Garen Largo · {area:1497} Undercity
-	["{npc:260093}, the {area:1497}'s paladin trainer"] = "",
+	["{npc:260093}, the {area:1497}'s paladin trainer"] = "{npc:260093} — учитель паладинов в городе {area:1497}",
 
 	-- Step 52: Brom Killian
 	-- {npc:4598} Brom Killian · {zone:1458} Undercity
@@ -289,11 +289,11 @@ return {
 
 	-- Step 55: Lady Sylvanas Windrunner
 	-- {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter
-	["{npc:10181} holds court in the {object:36126}."] = "",
+	["{npc:10181} holds court in the {object:36126}."] = "{object:36126}: здесь принимает {npc:10181}.",
 	-- {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter · {quest:93739} Exploring the Horde
 	["Speak with {npc:10181}, in the {object:36126}: {quest:93739}"] = "Поговорите с NPC {npc:10181} ({object:36126}): {quest:93739}",
 	-- {npc:10181} Lady Sylvanas Windrunner
-	["Talk to {npc:10181}"] = "",
+	["Talk to {npc:10181}"] = "Поговорите с NPC: {npc:10181}",
 
 	-- Step 56: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -309,7 +309,7 @@ return {
 
 	-- Step 61: Neeru Fireblade
 	-- {object:172960} Cleft of Shadow · {object:172982} Valley of Strength · {npc:3216} Neeru Fireblade · {npc:4949} Thrall
-	["The {object:172960} is the canyon under the {object:172982}; {npc:3216} stands at its far end. Tell him what {npc:4949} found."] = "",
+	["The {object:172960} is the canyon under the {object:172982}; {npc:3216} stands at its far end. Tell him what {npc:4949} found."] = "{object:172960} — это каньон под районом {object:172982}. В дальнем конце стоит {npc:3216}. Расскажите ему, что обнаружил {npc:4949}.",
 
 	-- Step 62: Neeru Fireblade
 	-- {area:2437} Ragefire Chasm · {object:172960} Cleft of Shadow · {object:172982} Valley of Strength · {npc:3216} Neeru Fireblade
@@ -318,7 +318,7 @@ return {
 	-- Step 63: Ragefire Chasm
 	-- {area:2437} Ragefire Chasm · {object:172960} Cleft of Shadow · {npc:3216} Neeru Fireblade · {npc:11520} Taragaman the Hungerer · {npc:11518} Jergosh the Invoker · {quest:5726} Hidden Enemies
 	-- was: ["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {npc:4949}'s Hidden Enemies, which this route leaves out."] = "{area:2437} – подземелье для группы из пяти игроков, примерно 13-18-й уровень; полное прохождение занимает от 30 до 45 минут. Его портал – здесь: {object:172960}, рядом с NPC {npc:3216}.\nВнутри: за Огглфлинтом и его троггами в лавовой пещере ждет {npc:11520}, с него падает его сердце. {npc:11518} и Баззалан, дальше внутри, нужны для задания «Hidden Enemies» от NPC {npc:4949}, которое этот маршрут пропускает."
-	["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {quest:5726}' Ragefire part, which this route leaves out."] = "",
+	["{area:2437} is a dungeon for a group of five, about levels 13 to 18, and a full run takes 30 to 45 minutes. Its portal is in the {object:172960}, beside {npc:3216}.\nInside: past Oggleflint and his troggs, {npc:11520} waits in the lava cave and drops his heart. {npc:11518} and Bazzalan, further in, are for {quest:5726}' Ragefire part, which this route leaves out."] = "{area:2437} — подземелье для группы из пяти игроков примерно 13–18-го уровня. Полное прохождение занимает 30–45 минут. Портал находится в каньоне {object:172960}, рядом стоит {npc:3216}.\nВнутри пройдите мимо Огглфлинта и его троггов. В лавовой пещере вас ждёт {npc:11520} — с него выпадает сердце. Дальше находятся {npc:11518} и Баззалан. Они нужны для той части задания «{quest:5726}», которая проходит в Огненной пропасти. Этот маршрут её пропускает.",
 
 	-- Step 64: Neeru Fireblade
 	-- {npc:3216} Neeru Fireblade
@@ -332,15 +332,15 @@ return {
 	-- {npc:268684} Thra · {npc:268682} Migi · {object:172957} Valley of Wisdom · {area:362} Razor Hill · {area:379} Far Watch Post
 	-- plural, as words: Smooth Boulders = {item:277952} Smooth Boulder
 	-- was: ["{npc:268684} and {npc:268682} sit behind Grommash Hold in the {object:172957}; the Smooth Boulders lie around them. The next guide walks from here to {area:379} and the Crossroads."] = "{npc:268684} и {npc:268682} сидят за Крепостью Громмаш – {object:172957}; гладкие валуны лежат вокруг них. Следующий гайд идет отсюда к месту {area:379} и Перекрестку."
-	["{npc:268684} and {npc:268682} sit behind Grommash Hold in the {object:172957}; the Smooth Boulders lie around them. The next guide walks from here to {area:362}, then {area:379} and the Crossroads."] = "",
+	["{npc:268684} and {npc:268682} sit behind Grommash Hold in the {object:172957}; the Smooth Boulders lie around them. The next guide walks from here to {area:362}, then {area:379} and the Crossroads."] = "{object:172957}: за крепостью Громмаш сидят {npc:268684} и {npc:268682}. Вокруг них лежат гладкие валуны. В следующем гайде отсюда вы пойдёте пешком. По пути — {area:362}, затем {area:379} и Перекрёсток.",
 
 	-- Step 71: Thrall
 	-- {npc:4949} Thrall · {npc:268684} Thra · {npc:268682} Migi
-	["{npc:4949} waits in Grommash Hold, beside {npc:268684} and {npc:268682}."] = "",
+	["{npc:4949} waits in Grommash Hold, beside {npc:268684} and {npc:268682}."] = "{npc:4949} ждёт в крепости Громмаш. Рядом с ним — {npc:268684} и {npc:268682}.",
 
 	-- Step 72: Zor Lonetree
 	-- {npc:4047} Zor Lonetree · {npc:4049} Seereth Stonebreak
-	["{npc:4047}: {npc:4049}, on the road into Stonetalon in the next guide"] = "",
+	["{npc:4047}: {npc:4049}, on the road into Stonetalon in the next guide"] = "{npc:4047}: в следующем гайде на дороге в Когтистые горы вас ждёт {npc:4049}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At the {area:2362}"] = "Здесь: {area:2362}",

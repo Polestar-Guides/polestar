@@ -48,13 +48,13 @@ return {
 	-- {quest:93644} Tattered Journal · {zone:2652} Shen'dralas · {area:2657} Valley of Bones
 	-- plural, as words: Outcast Necromancers = {npc:11559} Outcast Necromancer · Magram Necromancers = {npc:253272} Magram Necromancer
 	-- was: ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "Новое в Forever: если шаг неверен, сообщите нам в Discord или на GitHub Polestar и назовите шаг.\nИзгнанные некромантки и некроманты Маграмов в долине роняют предмет «{quest:93644}», автор которого живет здесь: {zone:2652}. Игроки получали его за несколько убийств. Кентавры Маграмов не трогают вас, пока вы не нападете; некроханы Маграмов среди них (уровень 45) – элита: не трогайте их.\nУ кентавров Гелкис и Маграмов есть свои цепочки заданий ({area:2657}), еще около 20 000-30 000 опыта, но каждая требует уровня «Уважение» у своего клана. Кланы враждуют, так что работайте на один из них: как – описано в гайде «Репутация у кентавров Гелкис и Маграмов» в разделе «Репутация»."
-	["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. Take it from the Outcast Necromancers and leave the Magram alone: the Magram centaurs leave you be until you attack, but once you have killed Magram the whole clan turns on you, and their Necrokhans (level 45, elites) stand around the western pylon you repair later.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "",
+	["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. Take it from the Outcast Necromancers and leave the Magram alone: the Magram centaurs leave you be until you attack, but once you have killed Magram the whole clan turns on you, and their Necrokhans (level 45, elites) stand around the western pylon you repair later.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "Новое в Forever: если в шаге ошибка, сообщите об этом в Discord или на GitHub Polestar и укажите шаг.\nВ долине с некромантов-изгоев и некромантов из клана Маграм выпадает {quest:93644}. Место жительства автора — {zone:2652}. Игрокам хватало нескольких убийств. Бейте некромантов-изгоев, а Маграм не трогайте: кентавры этого клана не нападают первыми, но стоит убить одного, и против вас ополчится весь клан. А у западного пилона, который вам позже предстоит починить, стоят их некроханы (элита, 45-й уровень).\nВ области {area:2657} у кентавров из кланов Гелкис и Маграм есть свои цепочки заданий, за которые можно получить ещё примерно 20 000–30 000 опыта. Для каждой цепочки нужно уважение соответствующего клана. Кланы враждуют, поэтому выберите один. Как поднять репутацию, смотрите в гайде по кланам Гелкис и Маграм в разделе «Репутация».",
 
 	-- Step 7: The western pylon
 	["The western pylon"] = "Западный пилон",
 	-- {quest:92914} Strange Pylons
 	-- plural, as words: Decrepit Pylon Protectors = {npc:252711} Decrepit Pylon Protector · Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here.\nCareful: click the crystal from the road on its west side and move on: the Protectors stand two and three together east and north-east of it, where Corpsefeeders and the Magram Necrokhans (elites, 45) walk too."] = "",
+	["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here.\nCareful: click the crystal from the road on its west side and move on: the Protectors stand two and three together east and north-east of it, where Corpsefeeders and the Magram Necrokhans (elites, 45) walk too."] = "Идите на восток через долину к странному кристаллу на постаменте. Нажмите на него, чтобы начать задание {quest:92914}. Вокруг стоят ветхие защитники пилона (42–43-й уровни) — это охраняющие кристалл элементали маны. Восточнее по долине бродят трупоеды (элита, 45-й уровень).\nОсторожно: нажмите на кристалл с дороги к западу от него и идите дальше. К востоку и северо-востоку от кристалла защитники стоят по двое и по трое. Там же бродят трупоеды и некроханы из клана Маграм (элита, 45-й уровень).",
 
 	-- Step 8: Bristleback Retreat: the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -79,7 +79,7 @@ return {
 	-- Step 12: Magram Village
 	-- {item:255656} Pylon Fragment
 	-- plural, as words: Magram Guardians = {npc:255560} Magram Guardian
-	["The {item:255656} lies at the western edge of the village; Magram Guardians (levels 39-41) watch over it. They leave you be unless you have fought the Magram: pick the fragment up without a fight. Every Magram you kill turns the clan against you, and back in the valley that means the Necrokhans (level 45, elites) at the western pylon as well."] = "",
+	["The {item:255656} lies at the western edge of the village; Magram Guardians (levels 39-41) watch over it. They leave you be unless you have fought the Magram: pick the fragment up without a fight. Every Magram you kill turns the clan against you, and back in the valley that means the Necrokhans (level 45, elites) at the western pylon as well."] = "На западном краю деревни лежит {item:255656}. Его охраняют стражи из клана Маграм (39–41-й уровни). Если вы не сражались с Маграм, стражи вас не тронут: заберите фрагмент без боя. Стоит убить любого члена клана, и весь Маграм станет враждебным, в том числе некроханы (элита, 45-й уровень) у западного пилона в долине.",
 
 	-- Step 13: Gelkis Village
 	-- {area:405} Desolace · {area:606} Gelkis Village · {item:255657} Pylon Shard
@@ -101,46 +101,46 @@ return {
 
 	-- Step 17: Unstable Mana Rifts: mana for the western pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
-	["Unstable Mana Rifts: mana for the western pylon"] = "",
+	["Unstable Mana Rifts: mana for the western pylon"] = "Нестабильные разломы маны: мана для западного пилона",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "Проходите сквозь синие искры, которые появляются из нестабильных разломов маны, чтобы собрать слипшиеся кристаллы маны. В сумках должен быть {item:255662}. Разломы ищите вдоль дороги на север. На каждый ремонт уходит четыре кристалла.",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
-	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "",
+	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "{item:255667} — из нестабильных разломов маны; нужен {item:255662}",
 
 	-- Step 18: The road south of the western pylon
-	["The road south of the western pylon"] = "",
+	["The road south of the western pylon"] = "Дорога к югу от западного пилона",
 	-- {npc:252711} Decrepit Pylon Protector · {item:271882} Pile of Pylon Parts
 	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal · Magram Necrokhans = {npc:253274} Magram Necrokhan · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
-	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "",
-	["the road just south of the western pylon"] = "",
+	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "Встаньте на дороге чуть южнее пилона, у его западного края: здесь спокойно, за спиной нет защитников. Отсюда их можно выманивать по одному. Первая цель — ближайший к южной стороне пилона {npc:252711}. Предмет {item:271882} даёт способность «Восстановление и перезарядка пилона», на которую уйдут четыре слипшихся кристалла маны.\nОсторожно: не заходите с востока и северо-востока. Там защитники стоят по двое и по трое, между ними бродит мертвоед (элита, 45-й уровень), а чуть дальше стоят некроханы из клана Маграм (элита, 45-й уровень). Почти все зафиксированные смерти у этого пилона произошли к востоку от него. Если Маграм на вас нападают (так будет, если вы убили кого-то из клана), подождите у стрелки, пока возле пилона не останется некроханов, и только потом выманивайте защитника. По дороге к югу от пилона бродят зарождающиеся защитники пилона (элита, 43-й уровень): пропустите их.\nЕсли погибнете, вернитесь к стрелке в облике духа и только там воскресайте. Игроки, воскресавшие рядом с пилоном, через несколько секунд погибали снова.",
+	["the road just south of the western pylon"] = "дорога чуть южнее западного пилона",
 
 	-- Step 19: The western pylon: repair it
 	["The western pylon: repair it"] = "Западный пилон: почините его",
 	-- {item:271882} Pile of Pylon Parts
-	["Pull a single Protector down to the road, then use the {item:271882} on the pylon's west side."] = "",
+	["Pull a single Protector down to the road, then use the {item:271882} on the pylon's west side."] = "Выманите одного защитника вниз на дорогу, затем с западной стороны пилона используйте предмет {item:271882}.",
 	-- {item:271882} Pile of Pylon Parts · {spell:1289727} Repair and Recharge Pylon
-	["{item:271882}: {spell:1289727} on the pylon's west side"] = "",
+	["{item:271882}: {spell:1289727} on the pylon's west side"] = "{item:271882}: {spell:1289727} с западной стороны пилона",
 
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
-	["Unstable Mana Rifts: mana for the eastern pylon"] = "",
+	["Unstable Mana Rifts: mana for the eastern pylon"] = "Нестабильные разломы маны: мана для восточного пилона",
 	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Идите по дороге на восток (ориентир — {area:16677}). Чтобы собрать слипшиеся кристаллы маны, проходите сквозь синие искры, которые появляются из нестабильных разломов маны вдоль дороги. В сумках должен быть {item:255662}. Соберите ещё четыре кристалла для ремонта восточного пилона.",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
-	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "{item:255667} — из нестабильных разломов маны вдоль дороги в долине; нужен {item:255662}",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
 	["{area:16677}: repair the eastern pylon"] = "{area:16677}: почините восточный пилон",
 	-- {item:271882} Pile of Pylon Parts · {npc:252711} Decrepit Pylon Protector · {npc:253527} Kog'thug the Brave
 	-- was: ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "На восток по дороге через долину к восточному пилону и почините его так же, сначала {npc:252711}; подходите с запада: {npc:253527} (уровень 43, элита) с телохранителями удерживает южную часть лагеря свинобразов, а по дороге ходит трупоед (уровень 45, элита)."
-	["East along the valley road to the eastern pylon and repair it the same way with the {item:271882}, coming in from the west and pulling the nearest {npc:252711} away first: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "",
+	["East along the valley road to the eastern pylon and repair it the same way with the {item:271882}, coming in from the west and pulling the nearest {npc:252711} away first: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "Идите по дороге через долину на восток к восточному пилону. Почините его так же, используя предмет {item:271882}: подойдите с запада и сначала выманите ближайшего защитника (цель — {npc:252711}). Южную часть лагеря свинобразов охраняют {npc:253527} (элита, 43-й уровень) и его телохранители, а по дороге бродит мертвоед (элита, 45-й уровень).",
 	-- {item:271882} Pile of Pylon Parts · {spell:1289727} Repair and Recharge Pylon
-	["{item:271882}: {spell:1289727} on the eastern pylon"] = "",
+	["{item:271882}: {spell:1289727} on the eastern pylon"] = "{item:271882}: {spell:1289727} на восточном пилоне",
 
 	-- Step 22: Evenshade's Overlook
 	-- {npc:253471} Mordent Evenshade · {quest:93016} A Brief History Lesson
@@ -150,16 +150,16 @@ return {
 
 	-- Step 23: Prowlers: Partially Digested Collar
 	-- {item:259461} Partially Digested Collar
-	["Prowlers: {item:259461}"] = "",
+	["Prowlers: {item:259461}"] = "Ночные охотники: {item:259461}",
 	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
 	-- plural, as words: Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
-	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills.\nCareful: keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills.\nCareful: keep clear of the elite Nascent Pylon Protectors that wander the road."] = "Необязательно: ориентир — {area:16678}. На склонах к юго-востоку от него, по пути к месту, где стоит {npc:255385}, бродят ночные охотники (41–43-й уровни). Обычно уже с первого или второго выпадает {item:259461}.\nОсторожно: держитесь подальше от элитных зарождающихся защитников пилона, которые бродят по дороге.",
 	-- {item:259461} Partially Digested Collar
-	["{item:259461}, from Prowlers"] = "",
+	["{item:259461}, from Prowlers"] = "{item:259461} — с ночных охотников",
 
 	-- Step 24: Liranne
 	-- {npc:255385} Liranne
-	["{npc:255385}, north of the temple, knows whose collar the Prowler carried."] = "",
+	["{npc:255385}, north of the temple, knows whose collar the Prowler carried."] = "К северу от храма вас ждёт {npc:255385}. Она знает, чей ошейник был у ночного охотника.",
 
 	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
@@ -185,15 +185,15 @@ return {
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:255486} в храме теперь, когда вы встретили NPC {npc:254656}, дает вам поручение: сердце существа {npc:252711} (42-43, не элита), недалеко назад на север по дороге.",
 
 	-- Step 30: A Heart of Crystal
-	["The west face of the western pylon, where it was repaired, is the quiet side.\nCareful: elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
+	["The west face of the western pylon, where it was repaired, is the quiet side.\nCareful: elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "У западного пилона спокойнее с западной стороны, где вы его чинили.\nОсторожно: по дороге ходят элитные патрули, а с восточной стороны пилона группами стоят защитники.",
 
 	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
-	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "",
+	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "На дороге к северу от храма найдите разлом (цель — {npc:264149}) и поместите в него предмет {item:286648}. Из разлома выйдет {npc:276401} (элита, 43-й уровень), но один. Судя по нашим записям, большинство игроков начиная с 41-го уровня справлялись с ним без группы.",
 
 	-- Step 33: Shadowprey Village
 	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "",
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "С зоной {zone:2652} закончено. Возвращайтесь верхом на север через {area:2657}, затем на запад вдоль южной границы зоны {area:405} до {area:2408} и летите в {area:1637}: там начинается следующий гайд со сдачи заданий из гайда по зоне {zone:1444}. Приберегите камень возвращения с привязкой к {area:1099}: в следующем гайде он понадобится, чтобы из зоны {zone:1445} вернуться в {area:1099}.",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "Распорядитель полетов: {area:2408}",
 

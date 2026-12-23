@@ -8,34 +8,34 @@
 return {
 	-- Step 1: Wildhammer Keep
 	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {area:348} Aerie Peak
-	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "",
+	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "Пропала дипломатическая сумка, её владелец — {npc:270054}. Она лежит внутри крепости — {area:349}; совсем рядом находится {area:348}.",
 
 	-- Step 2: Lost Gryphon Eggs
 	-- plural, as words: Lost Gryphon Eggs = {item:279229} Lost Gryphon Egg
 	["Lost Gryphon Eggs"] = "Потерянные яйца грифона",
-	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "",
+	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "Езжайте чуть восточнее вольера: потерянные яйца грифонов лежат на холмах около 16.5,50.0.",
 
 	-- Step 3: Rhapsody Shindigger
 	-- {quest:1451} Rhapsody Shindigger
-	["Continue east along the road to {quest:1451}'s camp."] = "",
+	["Continue east along the road to {quest:1451}'s camp."] = "Продолжайте путь по дороге на восток до лагеря, где стоит {quest:1451}.",
 	-- {npc:5634} Rhapsody Shindigger
-	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
+	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "{npc:5634} предлагает задание «Калимдорский коктейль». Пропустите его, иначе придётся снова ехать через весь Калимдор.",
 
 	-- Step 4: Witherbark villages
 	["Witherbark villages"] = "Деревни племени Сухокожих",
 	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
-	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "",
+	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "Первые две клетки стоят рядом в деревне {area:352}, к югу от места, где стоит {npc:5634}. Третья — чуть восточнее, в деревне {area:1885}.\nОсторожно: {npc:270772} (49) и его заколдованные личинки (45) держатся у хижин в западной деревне, около 25,64. Обходите эти хижины стороной.",
 
 	-- Step 5: Witherbark villages: Troll Tribal Necklaces
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Witherbark villages: Troll Tribal Necklaces"] = "",
+	["Witherbark villages: Troll Tribal Necklaces"] = "Деревни Сухокожих: племенные тролльи ожерелья",
 	-- {area:352} Zun'watha · {npc:270772} Witch Doctor Ti'ik · {area:355} Altar of Zul
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "",
+	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "Доберите племенные тролльи ожерелья с троллей из племени Сухокожих в окрестностях деревни {area:352}.\nОсторожно: к югу находится {npc:270772}, а к востоку, у подножия {area:355}, стоят элитные противники.",
 
 	-- Step 6: Aerie Peak
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
-	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
+	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "Вернитесь в {area:348}, сдайте задания западной части маршрута и возьмите {quest:2989}.",
 	-- {npc:7884} Fraggar Thundermantle
 	["{npc:7884}, inside"] = "{npc:7884}, внутри",
 	-- {npc:5636} Gryphon Master Talonaxe
@@ -43,21 +43,21 @@ return {
 
 	-- Step 7: Sprinkle's Secret Ingredient
 	-- {area:355} Altar of Zul · {item:8526} Violet Tragan
-	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "",
+	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "Езжайте на юго-восток, ориентир — {area:355}. По пути нырните в озеро на 40.5,59.8. На дне растёт {item:8526} — сорвите его.",
 	-- {item:8526} Violet Tragan
-	["{item:8526}, underwater"] = "",
+	["{item:8526}, underwater"] = "{item:8526} — под водой",
 
 	-- Step 8: Vilebranch Soothsayers
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
 	["Vilebranch Soothsayers"] = "Ворожеи из племени Порочной Ветви",
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer · Vilebranch Totems = {item:279225} Vilebranch Totem
-	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "",
+	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "Езжайте на юго-восток, ориентир — {area:355}. Остановитесь с западной стороны алтаря. У подножия бродят прорицатели из племени Порочной Ветви (46–47). Их тотемы нужны Марет Огнехранительнице. Ещё тотемы Порочной Ветви можно подобрать с земли среди прорицателей. Осторожно: {npc:7996} и {npc:8636} (оба элитные, 50-го уровня) стоят на вершине алтаря и с его юго-восточной стороны. Выманивайте прорицателей с запада, с точки 44.6,65.5. Не подходите к вершине, пока не будете готовы забежать на неё для зачёта задания.",
 
 	-- Step 9: The Altar of Zul
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
-	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "",
+	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "Ваша цель — {area:355}. Подойдите к алтарю с запада. Забегите на верхнюю площадку для зачёта задания и сразу спрыгните обратно с западной стороны, не вступая в бой с элитными троллями.\nОсторожно: верхнюю площадку охраняют элитные тролли, в том числе {npc:7996} и {npc:8636} (оба элитные, 50-го уровня). Вместе с ними в бой вступают прорицатели из племени Порочной Ветви.",
 
 	-- Step 10: Skulk Rock
 	-- {area:351} Skulk Rock · {zone:1425} The Hinterlands
@@ -66,33 +66,33 @@ return {
 
 	-- Step 11: OOX-09/HL Distress Beacon
 	-- {zone:1425} The Hinterlands
-	["Only with the distress beacon, a rare drop in the {zone:1425}: it starts a quest to find the robot it calls for."] = "",
+	["Only with the distress beacon, a rare drop in the {zone:1425}: it starts a quest to find the robot it calls for."] = "Только если у вас есть аварийный маяк. Он редко выпадает в зоне {zone:1425} и начинает задание на поиски робота, от которого поступил сигнал.",
 
 	-- Step 12: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
+	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Робот стоит у истока реки, к западу от ориентира {area:351}. Сопроводите его на восток к берегу за {area:307}, затем займитесь восточным пляжем. Награду позже по гайду выдаст {npc:7406} в городе {area:35}.\nОсторожно: во время сопровождения появятся две засады: сначала три совуха, затем три тролля. Перед каждой засадой робот останавливается и сообщает, что чувствует опасность. Слизнюки, волки в незаметности и большая черепаха вдоль пути могут вступить в бой. Они появляются снова, даже если заранее расчистить путь.",
 
 	-- Step 13: Overlook Cliffs and eastern beach
 	-- {area:307} Overlook Cliffs
-	["{area:307} and eastern beach"] = "",
+	["{area:307} and eastern beach"] = "{area:307} и восточный пляж",
 	-- {area:307} Overlook Cliffs
-	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "",
+	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "Поезжайте на восток: минуйте {area:307} и спуститесь к морю. По северной части пляжа ходит Гаммерита, элитная черепаха 48-го уровня. Сфотографируйте её издалека, не вступая в бой. Южнее на пляже в песке разбросаны бутылки портвейна «Пупелливербос».",
 	-- {item:9328} Super Snapper FX
-	["{item:9328} on Gammerita: no kill"] = "",
+	["{item:9328} on Gammerita: no kill"] = "{item:9328}: сфотографируйте Гаммериту, не убивайте её",
 
 	-- Step 14: Wildkin feathers
 	["Wildkin feathers"] = "Перья диких совухов",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} The Hinterlands · {area:348} Aerie Peak
 	-- plural, as words: Wildkin Feathers = {item:10819} Wildkin Feather
-	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "",
+	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "{npc:7916} просит собрать перья совухов. Они лежат на земле по всей зоне {zone:1425}, там, где бродят совухи, к югу и востоку от поселения {area:348}. Соберите оставшиеся перья на обратном пути на запад, в {area:348}.",
 
 	-- Step 15: Aerie Peak
 	["Inside"] = "Внутри",
 	-- {npc:270263} Farseer Maret Firetend
 	["{npc:270263}, just east of the aviary"] = "{npc:270263}, чуть восточнее гнездовья",
 	-- {quest:2990} Thadius Grimshade · {area:1438} Nethergarde Keep · {zone:1428} Burning Steppes
-	["for {quest:2990} at {area:1438}: the {zone:1428} guide hands it in"] = "",
+	["for {quest:2990} at {area:1438}: the {zone:1428} guide hands it in"] = "Для задания {quest:2990}. Место сдачи — {area:1438}, до него дойдёте по гайду «{zone:1428}».",
 
 	-- Step 16: Fly to Ironforge
 	-- {area:1537} Ironforge
@@ -107,7 +107,7 @@ return {
 	-- {area:1537} Ironforge
 	["{area:1537} inn"] = "Таверна: {area:1537}",
 	-- {object:26486} Stonefire Tavern · {zone:1427} Searing Gorge · {area:144} Thelsamar
-	["Set your hearth at the {object:26486}: the {zone:1427} guide starts with the hearth back here and the gryphon to {area:144}."] = "",
+	["Set your hearth at the {object:26486}: the {zone:1427} guide starts with the hearth back here and the gryphon to {area:144}."] = "Привяжите камень возвращения здесь: {object:26486}. Гайд «{zone:1427}» начинается с возвращения сюда по камню и перелёта на грифоне в {area:144}.",
 
 	-- Step 19: Tram to Stormwind
 	-- {zone:1453} Stormwind
@@ -115,9 +115,9 @@ return {
 
 	-- Step 20: Stormwind Old Town
 	-- {object:2100} Old Town
-	["Stormwind {object:2100}"] = "",
+	["Stormwind {object:2100}"] = "Штормград: {object:2100}",
 	-- {object:2100} Old Town · {npc:332} Master Mathias Shaw
-	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "",
+	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "По пути к распорядителю полетов зайдите в ШРУ в районе {object:2100}. {npc:332} даст короткое поручение в Тераморе, куда вы прибудете по гайду по Ун’Горо.",
 
 	-- Step 21: Fly to Booty Bay
 	-- {area:35} Booty Bay
@@ -126,13 +126,13 @@ return {
 	["{zone:1453} flight master"] = "Распорядитель полетов: {zone:1453}",
 
 	-- Step 22: Booty Bay
-	["\"Sea Wolf\" MacKinley, on the top floor"] = "",
+	["\"Sea Wolf\" MacKinley, on the top floor"] = "«Морской волк» Маккинли, верхний этаж",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487} – верхний этаж",
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, внутри",
 	-- {npc:2491} Whiskey Slim
-	["{npc:2491}, inside the inn"] = "",
+	["{npc:2491}, inside the inn"] = "{npc:2491} — внутри таверны",
 
 	-- Step 23: Fin Fizracket
 	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
@@ -142,58 +142,58 @@ return {
 
 	-- Step 24: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
-	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
+	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "{npc:3945}: {quest:95295}, задание от Фриза из зоны {zone:2548}",
 
 	-- Step 25: Caravaneer Ruzzgot
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
-	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
+	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "{quest:95322}: сундук Кровавого Паруса сразу за городом {area:35}",
 
 	-- Step 26: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "",
+	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "Только если вы сопроводили робота в зоне {zone:1444}: здесь, в городе {area:35}, награду выдаст {npc:7406}.",
 
 	-- Step 27: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
-	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "",
+	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "Только если вы сопроводили робота в зоне {zone:1425}: награду за него тоже выдаст {npc:7406}.",
 
 	-- Step 28: Wild Shore: kill these as you meet them
 	-- {area:43} Wild Shore
 	["{area:43}: kill these as you meet them"] = "{area:43}: убивайте их по пути",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "",
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "Карты и приказы лежат в пиратском лагере в местности {area:43}, чуть южнее города {area:35}. По берегу ходят головорезы из лагеря. Чернокнижники и головорезы (41–43) уже ниже вас уровнем. С чернокнижников может выпасть задание {quest:95385}, его принимает {npc:260873} (необязательно: закончив дела в лагере, можете идти дальше). На этот пляж также выносит полузакопанные бутылки. Внутри может оказаться {item:4098}. Адресат — {npc:2634}, место — {area:297} (необязательно).",
 	-- {quest:95385} Torn Mystical Scroll
 	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
-	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "",
+	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "{quest:95385} — может выпасть с чернокнижников Кровавого Паруса (необязательно)",
 	-- {item:4098} Carefully Folded Note
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
+	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "{item:4098} — можно найти в полузакопанных бутылках на берегу (необязательно)",
 
 	-- Step 29: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
-	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
+	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "Переплывите пролив на восток. На другом берегу — {area:297}, там записку примет {npc:2634}. Пропустите её следующее задание: цель — {npc:1559}, элита 51-го уровня.",
 
 	-- Step 30: Booty Bay
 	-- {npc:2487} Fleet Master Seahorn
-	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "",
+	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "Карты и приказы примет {npc:2487}. Чтобы пропустить три корабля и сдачу задания, щёлкните правой кнопкой по следующему заданию в гайде и выберите «Пропустить это задание».",
 
 	-- Step 32: The Bloodsail captains
 	["The Bloodsail captains"] = "Капитаны шайки Кровавого Паруса",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "Три корабля Кровавого Паруса стоят на якоре у берега чуть южнее города {area:35}. На палубах ближних кораблей — {npc:2550} (45) и {npc:2548} (46), на флагмане — {npc:2546} (48). На каждом корабле команда пиратов 42–45-го уровня. Доплывите до кораблей и зачищайте палубы от края, выманивая пиратов по одному. На нижних палубах поищите свиток с заданием {quest:624} (необязательно: свиток один на три корабля, пропустите его, если его уже забрали).",
 	-- {quest:624} Cortello's Riddle
-	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
+	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "{quest:624} — один свиток на три корабля, ищите на нижней палубе (необязательно)",
 
 	-- Step 33: Bloodsail Trunk
-	["Bloodsail Trunk"] = "",
+	["Bloodsail Trunk"] = "Сундук Кровавого Паруса",
 	-- {area:35} Booty Bay
-	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
+	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "Выйдите из города {area:35} через туннель. Сразу за выходом, на тропе вдоль скалы, загляните в сундук Кровавого Паруса, прежде чем идти вдоль берега к нагам.",
 
 	-- Step 34: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "Наги-исследователи",
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer · Akiris Reeds = {item:4029} Akiris Reed
-	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "",
+	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "Идите на север вдоль берега мимо лагеря Кровавого Паруса. Убивайте наг-исследователей на пляжах и собирайте тростник акириса.",
 
 	-- Step 35: Zanzil's village
 	["Zanzil's village"] = "Деревня Занзила",
@@ -203,11 +203,11 @@ return {
 	-- Step 36: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	-- was: ["{npc:2535} and {npc:2536}"] = "{npc:2535} и {npc:2536}"
-	["{npc:2535} and Jon-Jon"] = "",
+	["{npc:2535} and Jon-Jon"] = "{npc:2535} и Джон-Джон",
 	-- {npc:2535} Maury "Club Foot" Wilkins · {npc:2536} Jon-Jon the Crow
 	["{npc:2535} and {npc:2536} stand together in the hills just north of Zanzil's village."] = "{npc:2535} и {npc:2536} стоят вместе в холмах чуть севернее деревни Занзила.",
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
-	["{item:3925}, from {npc:2536}"] = "",
+	["{item:3925}, from {npc:2536}"] = "{item:3925} — добыча, цель: {npc:2536}",
 
 	-- Step 37: Gorilla hills
 	["Gorilla hills"] = "Холмы горилл",
@@ -232,26 +232,26 @@ return {
 
 	-- Step 41: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
-	["{npc:2486}, by the inn"] = "",
+	["{npc:2486}, by the inn"] = "{npc:2486} — у таверны",
 
 	-- Step 43: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Противники элитные, так что поищите напарника. Для задания {quest:8552} нужна группа из 2 игроков. Если вы одни, пропустите его: дальше по маршруту доберёте опыт на противниках.",
 
 	-- Step 47: Negolash's bait
 	-- {npc:1494} Negolash
-	["{npc:1494}'s bait"] = "",
+	["{npc:1494}'s bait"] = "Приманка: цель — {npc:1494}",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
 	-- plural, as words: Barbecued Buzzard Wings = {item:4457} Barbecued Buzzard Wing
-	["{npc:1494} comes only for his food: hand in {quest:619} at Captain Smotts' ruined lifeboat on the shore south-east of {area:35}, with 10 Barbecued Buzzard Wings and 5 {item:4595}, and he comes to the boat. {npc:2832}, the food and drink vendor at the inn, sells the wine. The wings are a cook's dish: if you don't cook, bring them from the Auction House."] = "",
+	["{npc:1494} comes only for his food: hand in {quest:619} at Captain Smotts' ruined lifeboat on the shore south-east of {area:35}, with 10 Barbecued Buzzard Wings and 5 {item:4595}, and he comes to the boat. {npc:2832}, the food and drink vendor at the inn, sells the wine. The wings are a cook's dish: if you don't cook, bring them from the Auction House."] = "{npc:1494} приходит к шлюпке только на еду. Сдайте задание {quest:619} у разбитой спасательной шлюпки капитана Смоттса на берегу к юго-востоку от города {area:35}. Понадобятся 10 жареных крыльев канюка и вино: {item:4595} (5 шт.). Вино продаёт {npc:2832}, торговец едой и напитками в таверне. Крылья готовят кулинары. Если вы не готовите, заранее купите их на аукционе.",
 	-- {item:4457} Barbecued Buzzard Wing
-	["{item:4457}: in your bags already if you cook"] = "",
+	["{item:4457}: in your bags already if you cook"] = "{item:4457} — уже в сумках, если вы готовите",
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
-	["{object:2289}: the food goes in, {npc:1494} comes"] = "",
+	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}: положите туда еду, и появится {npc:1494}",
 
 	-- Step 48: Facing Negolash
 	-- {npc:1494} Negolash
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "Противники элитные, так что поищите напарника. Цель — {npc:1494}, элита 52-го уровня. Нужна группа из 2 игроков. Если вы одни, пропустите задание: дальше по маршруту доберёте опыт на противниках.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley, if the Stranglethorn guide didn't give it"] = "«Морской Волк» Маккинли, если гайд по Тернистой долине его не выдал",

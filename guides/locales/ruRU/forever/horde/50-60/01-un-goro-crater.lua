@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1449} Un'Goro Crater · {area:976} Gadgetzan · {zone:1448} Felwood · {zone:1447} Azshara
-	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "",
+	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "{zone:1449} и {area:976}. Оставайтесь в Калимдоре: дальше — {zone:1448} и {zone:1447}.",
 
 	-- Step 2: Into Un'Goro Crater
 	-- {zone:1449} Un'Goro Crater
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Жутедактили ({npc:9166}, 50-52) летают над востоком кратера, от склонов под лагерем на юг; их перепончатая чешуя — для персонажа {npc:9998}, а табличка ({npc:9997}) просит десять из них. Бесноватых жутедактилей ({npc:9167}) над западом оставьте для маршрута по пилонам."
-	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50–52) и {npc:9165} (48–50) летают над восточной частью кратера, от склонов ниже укрытия к югу. Их перепончатые чешуи ждет {npc:9998}. По объявлению, которое оставила {npc:9997}, убейте 10 особей вида «{npc:9166}». На западе летает {npc:9167} — оставьте эту цель на обход пилонов.",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -44,7 +44,7 @@ return {
 	["Lashers and Threshers"] = "Хлыстуны и крепкозубы",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	-- was: ["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Езжайте на север вдоль восточной части. Джунгли полны кровоцветов-хлыстунов и крепкозубов."
-	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "",
+	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Езжайте на юг вдоль восточного края кратера. В джунглях полно хлыстунов и молотильщиков Кровоцвета.",
 
 	-- Step 7: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
@@ -53,12 +53,12 @@ return {
 
 	-- Step 8: Muculent Oozes
 	-- plural, as words: Muculent Oozes = {npc:6556} Muculent Ooze
-	["Muculent Oozes"] = "",
+	["Muculent Oozes"] = "Липкие слизнюки",
 	-- {npc:10136} Chemist Fuely · {object:174848} Testing Equipment · {zone:1458} Undercity
 	-- plural, as words: Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample
-	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "",
+	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "Соберите со слизнюков 15 проб грязи Ун'Горо для проверки. Место — {zone:1458}, оборудование — {object:174848}, его владелец — {npc:10136}. Начните у прудов на востоке джунглей.",
 	-- {item:12235} Un'Goro Slime Sample
-	["{item:12235}, from Un'Goro oozes"] = "",
+	["{item:12235}, from Un'Goro oozes"] = "{item:12235} — со слизнюков Ун'Горо",
 
 	-- Step 9: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -81,7 +81,7 @@ return {
 	["Lar'korwi Mates"] = "Самки Лар'корви",
 	-- {npc:9619} Torwa Pathfinder
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands."] = "Самки Лар'корви не бродят по округе. Ориентир — {npc:9619}. Найдите к западу от него гнездо с яйцами равазавров, убейте равазавров вокруг и наступите на яйца. Самка выйдет и нападет. Две самки — две железы.",
 
 	-- Step 14: A Wrecked Raft
 	["The raft lies on the shore of the south-eastern lake; the small pack sits in the water beside it."] = "Плот лежит на берегу юго-восточного озера; небольшой рюкзак – в воде рядом.",
@@ -99,20 +99,20 @@ return {
 
 	-- Step 18: The Slithering Scar: Scent Gland
 	-- {area:540} The Slithering Scar
-	["{area:540}: Scent Gland"] = "",
+	["{area:540}: Scent Gland"] = "{area:540}: пахучая железа",
 	-- {area:540} The Slithering Scar
 	-- plural, as words: Gorishi Wasps = {npc:6551} Gorishi Wasp · Gorishi Workers = {npc:6552} Gorishi Worker
-	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
+	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "Убивайте ос Гориши вдоль северной окраины местности «{area:540}». Не заходите в центр улья, где враги стоят плотнее. Осторожно: когда у рабочего Гориши остается меньше 45% здоровья, он может позвать на помощь союзников в радиусе 25 м.",
 
 	-- Step 19: Research Equipment
 	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "В юго-западных джунглях у оборудования остерегайтесь элитных панцирных стегодонов (52–54). Подождите, пока между ними и старыми деметродонами (53–55) появится проход.",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
-	["Western jungle and hot springs: kill these as you meet them"] = "",
+	["Western jungle and hot springs: kill these as you meet them"] = "Западные джунгли и горячие источники: убивайте эти цели по пути",
 	-- {area:537} Fire Plume Ridge · {area:543} Golakka Hot Springs · {npc:9998} Shizzle
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "",
+	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "Езжайте на северо-запад. По пути останутся позади {area:537} и {area:543}. У гряды растут живодеры Кровоцвета. Кости динозавров лежат на земле среди стегодонов и падают с деметродонов помельче (51–52). С них же падает чешуя, которую ждет {npc:9998}. Осторожно: стегодоны — элита 52–53-го уровня, старые деметродоны — 53–55-го, а Груфф — стегодон 57-го уровня. Бейте только деметродонов помельче.",
 
 	-- Step 21: Marshal's Refuge
 	-- {npc:9998} Shizzle
@@ -120,14 +120,14 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, под землей",
 	-- {npc:9997} Spraggle Frock · {npc:9999} Ringo
-	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "",
+	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "{npc:9997} стоит рядом с распорядителем полетов. В конце этого круга вас ждет {npc:9999}.",
 	-- {npc:8737} Linken
-	["Keep {npc:8737}'s letter for later guides."] = "",
+	["Keep {npc:8737}'s letter for later guides."] = "Сохраните письмо, которое дал {npc:8737}: оно понадобится в следующих гайдах.",
 
 	-- Step 22: Lakkari Tar Pits
 	-- {item:11834} Super Sticky Tar
 	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
-	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "К юго-востоку от укрытия, на южном краю смоляных ям, убивайте смоляных тварей (50–51). С них падает {item:11834}. Держитесь подальше от смоляных скрытней и смоляных владык севернее: они выше уровнем.",
 
 	-- Step 23: Northern Pylon
 	["Northern Pylon"] = "Северный пилон",
@@ -140,22 +140,22 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "{npc:9623}, робот на плато; под землей",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "Затем {npc:9623} попросит предмет: {item:10561}, изготовленный с помощью профессии «{skill:202}». Если он у вас в сумке, отдайте его на следующем шаге.",
 
 	-- Step 25: A-Me 01
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623} заберёт у вас предмет {item:10561}, а затем попросит проводить её обратно в лагерь {area:541}, где ждёт {npc:9618}.",
 
 	-- Step 26: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "Сопровождение: {npc:9623}",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "Пока {npc:9623} спускается в лагерь {area:541}, не отходите от неё: по пути на неё нападают гориллы с плато и звери кратера.",
 
 	-- Step 27: Un'Goro Crater: Un'Goro Soil
 	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
-	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "На этом круге по востоку кратера доберите недостающее из куч земли для задания «{quest:3761}». Держитесь подальше от живого пламени в местности «{area:537}» и от равазавров на юге.",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "Восточный пилон",
@@ -176,14 +176,14 @@ return {
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167}: убивайте по пути",
 	-- {npc:9167} Frenzied Pterrordax · {npc:6584} King Mosh
-	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "",
+	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "Над западными скалами к северу от пилона летает {npc:9167}. Осторожно: самые крупные — 54-го уровня. Выманивайте их по одному на северном склоне, где их меньше. Внизу по западной части кратера бродит {npc:6584} (60, редкий).",
 
 	-- Step 34: Bloodpetal Trappers
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
-	["Bloodpetal Trappers"] = "",
+	["Bloodpetal Trappers"] = "Кровоцветы-звероловы",
 	-- {npc:6584} King Mosh
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "",
+	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "Закончите охоту на кровоцветов-звероловов к северу от пилона.\nОсторожно: здесь бродят старые деметродоны, а также {npc:6584}.",
 
 	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
@@ -192,7 +192,7 @@ return {
 	-- Step 36: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
-	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "",
+	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "Живые исполохи (54–55) и обжигающие элементали (53–54) бродят по склонам в зоне {area:537}. Меньше всего их на северном краю вершины.",
 
 	-- Step 37: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
@@ -200,22 +200,22 @@ return {
 
 	-- Step 38: Ringo
 	-- {area:537} Fire Plume Ridge · {npc:9999} Ringo
-	["Ride east again to the foot of {area:537}: {npc:9999} sits on its eastern slope, lost and exhausted."] = "",
+	["Ride east again to the foot of {area:537}: {npc:9999} sits on its eastern slope, lost and exhausted."] = "Снова поезжайте на восток, к подножию горы в зоне {area:537}. На восточном склоне сидит {npc:9999} — он заблудился и выбился из сил.",
 
 	-- Step 39: Escort Ringo
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Сопроводите NPC {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen · {area:537} Fire Plume Ridge
-	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "",
+	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "По дороге на север, к зоне {area:541}, {npc:9999} теряет сознание. Привести его в чувство поможет {item:11804}. Держитесь северной дороги, подальше от элементалей в зоне {area:537}.",
 
 	-- Step 40: J.D. Collie
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9118} Larion · {npc:9117} J.D. Collie
-	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "",
+	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "{area:541}: {npc:9997} — рядом с распорядителем полетов, {npc:9118} — у входа, {npc:9117} — под землей.",
 	-- {npc:9997} Spraggle Frock
-	["{npc:9997}, beside the flight master"] = "",
+	["{npc:9997}, beside the flight master"] = "{npc:9997} — рядом с распорядителем полетов",
 	["Below ground"] = "Под землей",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {area:392} Ratchet
-	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "",
+	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "{npc:9118} дает задание «{quest:4147}». Оставьте его в журнале до остановки в городе {area:392}.",
 
 	-- Step 41: To Gadgetzan
 	-- {area:976} Gadgetzan
@@ -235,12 +235,12 @@ return {
 
 	-- Step 46: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}"] = "",
+	["Fly to {area:1637}"] = "Перелет: {area:1637}",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "Распорядитель полетов: {area:976}",
 
 	-- Step 47: Class trainer
-	["Class trainer"] = "",
+	["Class trainer"] = "Учитель классовых навыков",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Вернитесь немного на запад к ферме Фелстоунов – первой ферме у дороги; {npc:10778} ждет в доме.",
