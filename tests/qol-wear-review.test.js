@@ -129,16 +129,15 @@ test('Review works when qol.wearOffer auto-prompts are disabled without turning 
 
 test('guide menu shows Review bag upgrades when gear scoring is active and prints notice when none found (#6851)', () => {
 	const [out] = runAddon({
-		stubs: ['stub_world.lua'],
-		addons: ['Polestar'],
-		login: true,
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Gear/Gear.xml', 'QoL/QoL.xml', 'UI/UI.xml'] }],
 		script: `
-			local W = Polestar.QoL.Wear
+			uistub.install()
+			stub.login()
+			uistub.setGuide(uistub.elwynn, 3)
 			local printed = {}
 			Polestar.Notice = function(msg) printed[#printed + 1] = msg end
 			local GF = Polestar.UI.GuideFrame
-			GF.Show()
-			stub.advance(0.1)
 			local menuItems
 			local origShowMenu = Polestar.Widgets.ShowMenu
 			Polestar.Widgets.ShowMenu = function(btn, items, opts)
