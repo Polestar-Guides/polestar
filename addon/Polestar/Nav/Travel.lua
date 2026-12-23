@@ -3687,6 +3687,8 @@ local function plan(target, held)
 	end
 	-- Handed to Shortest Path Forever (Nav/Handoff.lua): it plans the way; no route here.
 	if not (target and ns.Get("nav.travel") and not Nav.HandedOff() and #taxiList + #transports + #portals + #inns + pathCount + #crossEnds + #chains > 0) then return nil end
+	-- A detour to the exact corpse point would take precedence over arrival in Nav.Sample (#3013).
+	if target.heldInReach then return nil end
 	if Nav.IsBattlegroundMap and Nav.IsBattlegroundMap(target.map) then return nil end
 	local tc, twx, twy, tz = Nav.GetTargetWorld()
 	local C = ns.Compat
@@ -4808,6 +4810,12 @@ local CHOKE_TO = {
 	tunnel = L["Through the tunnel to %s"],
 	pass = L["Through the pass to %s"],
 	cave = L["Walk to the %s cave mouth"],
+	crypt = L["Walk to the crypt at %s"],
+	tomb = L["Walk to the tomb at %s"],
+	mine = L["Walk to the mine at %s"],
+	barrow = L["Walk to the barrow den at %s"],
+	tower = L["Walk to the tower at %s"],
+	keep = L["Walk to the keep at %s"],
 	building = L["Walk to the %s entrance"],
 	lift = L["Walk to %s"],
 }
@@ -4817,6 +4825,12 @@ local CHOKE_IN = {
 	tunnel = L["Through the tunnel in %s"],
 	pass = L["Through the pass in %s"],
 	cave = L["Walk to the cave mouth in %s"],
+	crypt = L["Walk to the crypt in %s"],
+	tomb = L["Walk to the tomb in %s"],
+	mine = L["Walk to the mine in %s"],
+	barrow = L["Walk to the barrow den in %s"],
+	tower = L["Walk to the tower in %s"],
+	keep = L["Walk to the keep in %s"],
 	building = L["Walk to the entrance in %s"],
 	lift = L["Walk to the lift in %s"],
 }
@@ -4826,17 +4840,58 @@ local CHOKE_BARE = {
 	tunnel = L["Through the tunnel"],
 	pass = L["Through the pass"],
 	cave = L["Walk to the cave mouth"],
+	crypt = L["Walk to the crypt"],
+	tomb = L["Walk to the tomb"],
+	mine = L["Walk to the mine"],
+	barrow = L["Walk to the barrow den"],
+	tower = L["Walk to the tower"],
+	keep = L["Walk to the keep"],
 	building = L["Walk to the entrance"],
 	lift = L["Walk to the lift"],
 }
--- A character who can ride (ns.CanRide): the walks to a cave or building
--- mouth, by place, zone or bare; every other kind keeps its caption above
--- (a lift's walk leads to a ride of its own). (A field, not a local: the
--- file's main chunk keeps clear of Lua 5.1's 200 locals.)
+-- Only indoor approaches change when riding. A lift has its own ride leg.
 Travel.CHOKE_RIDE = {
-	to = { cave = L["Ride to the %s cave mouth"], building = L["Ride to the %s entrance"] },
-	zone = { cave = L["Ride to the cave mouth in %s"], building = L["Ride to the entrance in %s"] },
-	bare = { cave = L["Ride to the cave mouth"], building = L["Ride to the entrance"] },
+	to = {
+		cave = L["Ride to the %s cave mouth"],
+		crypt = L["Ride to the crypt at %s"],
+		tomb = L["Ride to the tomb at %s"],
+		mine = L["Ride to the mine at %s"],
+		barrow = L["Ride to the barrow den at %s"],
+		tower = L["Ride to the tower at %s"],
+		keep = L["Ride to the keep at %s"],
+		building = L["Ride to the %s entrance"],
+	},
+	zone = {
+		cave = L["Ride to the cave mouth in %s"],
+		crypt = L["Ride to the crypt in %s"],
+		tomb = L["Ride to the tomb in %s"],
+		mine = L["Ride to the mine in %s"],
+		barrow = L["Ride to the barrow den in %s"],
+		tower = L["Ride to the tower in %s"],
+		keep = L["Ride to the keep in %s"],
+		building = L["Ride to the entrance in %s"],
+	},
+	bare = {
+		cave = L["Ride to the cave mouth"],
+		crypt = L["Ride to the crypt"],
+		tomb = L["Ride to the tomb"],
+		mine = L["Ride to the mine"],
+		barrow = L["Ride to the barrow den"],
+		tower = L["Ride to the tower"],
+		keep = L["Ride to the keep"],
+		building = L["Ride to the entrance"],
+	},
+}
+
+-- Test the pack's English name, even when Walk.Stops resolved a localised
+-- area. Older packs call mines, forts and even city gates caves.
+Travel.STRUCTURE = {
+	Cave = "cave", Caves = "cave", Cavern = "cave", Caverns = "cave", Grotto = "cave", Den = "cave", Lair = "cave", Burrow = "cave", Mound = "cave",
+	Crypt = "crypt", Crypts = "crypt", Catacombs = "crypt", Tomb = "tomb", Tombs = "tomb", Sepulcher = "tomb", Mausoleum = "tomb",
+	Mine = "mine", Mines = "mine", Quarry = "mine", Barrow = "barrow", Barrows = "barrow",
+	Tower = "tower", Towers = "tower", Lighthouse = "tower", Spire = "tower", Fortress = "keep", Keep = "keep", Hold = "keep",
+	Bastion = "keep", Stronghold = "keep", Hall = "keep", Armory = "keep", Castle = "keep", Citadel = "keep", Garrison = "keep",
+	Gate = "gate", Gates = "gate", Tunnel = "tunnel",
 }
 
 local function present(s)
@@ -4878,13 +4933,26 @@ local function stopLabel(s, c)
 			place = format(s.side == "top" and L["%s, Top"] or L["%s, Bottom"], place)
 		elseif s.kind == "building" and innDoor(c, s.wx, s.wy) then
 			place = format(L["%s Inn"], place)
-		elseif s.kind == "building" or s.kind == "cave" then
-			-- A mouth named after the area the player stands in says nothing about where it leads:
-			-- a house's door in the Ruins of Andorhal read "Walk to the Ruins of Andorhal entrance"
-			-- inside the ruins, as if it were the way into them (#2863). It is just the entrance.
-			local C, sub = ns.Compat, nil
-			if C and C.GetZoneText then sub = select(2, C.GetZoneText()) end
-			if sub == place then return ride and ride.bare[kind] or CHOKE_BARE[kind] end
+		elseif Travel.CHOKE_RIDE.to[kind] or (not s.to and (kind == "gate" or kind == "tunnel")) then
+			local english = present(s.entry and s.entry.name) or place
+			if Travel.CHOKE_RIDE.to[kind] then
+				-- Inside the named area, a door leads into a room, not into the area (#2863).
+				local C, sub = ns.Compat, nil
+				if C and C.GetZoneText then sub = select(2, C.GetZoneText()) end
+				if sub == place or place == s.zone or english:lower() == kind or english == "Entrance" then
+					return ride and ride.bare.building or CHOKE_BARE.building
+				end
+				if kind == "cave" then
+					if english == "Raven Hill Cemetery" then kind = "crypt"
+					elseif english == "Aerie Peak" then kind = "keep" end
+				end
+			end
+			for word in english:gmatch("%S+") do
+				local named = Travel.STRUCTURE[word]
+				if named and (named == kind or kind == "cave") then
+					return format(ride and L["Ride to %s"] or L["Walk to %s"], place)
+				end
+			end
 		end
 		local caption = ride and ride.to[kind] or CHOKE_TO[kind]
 		-- "Walk to the %s cave mouth" for The Screeching Canyon: one article, not "the The".
@@ -5735,7 +5803,7 @@ function board.check(leg, d, pc)
 	end
 end
 
-function Travel.Aim(pc, px, py)
+function Travel.Aim(pc, px, py, inside, fresh)
 	if not Travel.Active() then return nil end
 	-- Into or out of a place only portals reach other than by the route's own ride there: plan again from where it put them.
 	if Travel.Placed(pc, px, py) and not (legs[ci] and legs[ci].place ~= nil) then dirty = true end
@@ -5814,7 +5882,7 @@ function Travel.Aim(pc, px, py)
 						end
 					end
 					-- A piece aims no further than its chokepoint's spot on the path (leg.stop, Walk.Stops).
-					local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, gc, gx, gy, handmade, gz, P and leg.stop, checked)
+					local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, gc, gx, gy, handmade, gz, P and leg.stop, checked, inside, fresh)
 					-- The walk still to come: straight to the leg's end meanwhile, but for a checked detour (a corpse on
 					-- enemy ground, a priced crossing), whose straight way is the one it goes round.
 					if unmapped == "routing" then
@@ -5865,10 +5933,13 @@ function Travel.Aim(pc, px, py)
 			if not (z and from.z and to.z) then
 				local dLift = yards(pc, px, py, from.c, from.wx, from.wy)
 				local W = Nav.walk
-				if dLift > 8 and W and W.Track then W.Track(pc, px, py) end
+				-- Carry the filtered height (false for no usable reading) through
+				-- both deck checks, even when the lift has no published heights.
+				local pz = map == pc and z or false
+				if dLift > 8 and W and W.Track then W.Track(pc, px, py, inside, fresh, pz) end
 				departed = dLift > TK.LIFT_LEAVE
 				if departed and from.z and to.z then
-					local fz = W and W.TrackedFloor and W.TrackedFloor(pc, px, py)
+					local fz = W and W.TrackedFloor and W.TrackedFloor(pc, px, py, pz)
 					if fz and math.abs(fz - from.z) <= FLOOR_DZ and math.abs(fz - from.z) < math.abs(fz - to.z) then
 						dirty = true
 						return "instruction", from.c, from.wx, from.wy
@@ -5881,7 +5952,7 @@ function Travel.Aim(pc, px, py)
 					falling = not ok or C.Readable(value) ~= false
 				end
 				if map == pc and map == to.c and not falling
-					and not (C.IsOnTaxi and C.IsOnTaxi()) and not (C.IsSwimming and C.IsSwimming())
+					and (fresh or not (C.IsOnTaxi and C.IsOnTaxi())) and not (C.IsSwimming and C.IsSwimming())
 					and math.abs(z - to.z) < math.abs(z - from.z) then
 					local d = yards(map, x, y, to.c, to.wx, to.wy)
 					if d <= 8 and math.abs(z - to.z) <= TK.DECK_DZ then leg.landingSeen = true end

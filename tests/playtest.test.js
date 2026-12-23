@@ -216,6 +216,22 @@ test('a skipped quest collect does not block the active collect beside it', { sk
 	}
 });
 
+test('the simulated player earns a currency balance and a PvP rank, and a step gated on both then applies', { skip: !hasLua }, async (t) => {
+	const guide = { id: 'test/ranked', pack: 'test', title: 'Ranked', minLevel: 1, maxLevel: 60, steps: [
+		{ goals: [{ t: 'currency', currency: 1792, amount: 500, currencyName: 'Honor Points' }] },
+		{ goals: [{ t: 'pvprank', pvpRank: 2 }] },
+		{ when: [{ k: 'currency', currency: 1792, op: '>=', n: 500 }, { k: 'pvprank', op: '>=', n: 2 }], goals: [{ t: 'collect', item: 2589, itemName: 'Linen Cloth', count: 1 }] },
+	] };
+	const pack = { maps: '', loads: `${TEST_PACK}\n${TEST_SOURCE}\nassert(Polestar.RegisterGuide(${luaValue(guide)}))` };
+	for (const [runner, script] of [['playtest', SIMULATE], ['addon tests', fs.readFileSync(path.join(__dirname, 'lua', 'simulate.lua'), 'utf8')]]) {
+		await t.test(runner, () => {
+			const [play, bag] = playGuide(pack, guide, { race: 'Human', faction: 'Alliance', cls: 'WARRIOR', script: `${script}\nemit(w.items[2589] or 0)` });
+			assert.ok(play.done, JSON.stringify(play.stuck));
+			assert.equal(bag, 1, 'the gated step applies');
+		});
+	}
+});
+
 // Honest mode needs no Lua or private reference data. Leave out the kill to
 // prove that a matching character really plays the guide and finds its error.
 function honestMageArgs(broken = false, otherClassGuide = false) {
@@ -313,4 +329,48 @@ test('the pack folder is the one argument; two folders, or a folder and --pack, 
 	const none = await quiet(() => cmd.run([tmpdir()]));
 	assert.equal(none.result, 2, none.out);
 	assert.match(none.out, /no pack\.json in /);
+});
+
+test('inside-dungeon turn-ins after enter need no outdoor coordinates, while unlocated goals elsewhere still fail', { skip: !hasLua }, () => {
+	const dungeon = { k: 'dungeon', name: 'Shadowfang Keep', map: 33 };
+	const enter = { t: 'enter', location: dungeon.name, map: 1421, x: 44.8, y: 67.8 };
+	const turnin = { t: 'turnin', quest: 1098, title: 'Deathstalkers in Shadowfang' };
+	const dungeonGuide = { id: 'test/sfk', pack: 'test', title: 'SFK', minLevel: 20, maxLevel: 25, steps: [
+		{ when: [dungeon], goals: [enter, turnin] },
+	] };
+	const dungeonPack = {
+		maps: 'w.addMap(1421, { c=0, left=100, right=0, top=100, bottom=0 })',
+		loads: `${TEST_PACK}\n${TEST_SOURCE}\nassert(Polestar.RegisterGuide(${luaValue(dungeonGuide)}))`,
+	};
+	const [ok] = playGuide(dungeonPack, dungeonGuide, { race: 'Scourge', faction: 'Horde', cls: 'WARRIOR', dungeonMaps: [33] });
+	assert.deepEqual(Object.values(ok.missing), [], 'dungeon turn-in after enter needs no outdoor map coordinates');
+
+	const bareGuide = { id: 'test/bare-loc', pack: 'test', title: 'Bare', minLevel: 1, maxLevel: 10, steps: [
+		{ goals: [turnin] },
+		{ goals: [enter, turnin] },
+		{ when: [dungeon], goals: [turnin, enter] },
+		{ when: [dungeon], goals: [turnin] },
+		{ when: [dungeon], goals: [{ t: 'enter', location: dungeon.name }, turnin] },
+		{ when: [{ ...dungeon, neg: true }], goals: [enter, turnin] },
+		{ when: [dungeon], goals: [{ ...enter, location: 'Silverpine Forest' }, turnin] },
+	] };
+	const barePack = {
+		maps: dungeonPack.maps,
+		loads: `${TEST_PACK}\n${TEST_SOURCE}\nassert(Polestar.RegisterGuide(${luaValue(bareGuide)}))`,
+	};
+	const [miss] = playGuide(barePack, bareGuide, { race: 'Scourge', faction: 'Horde', cls: 'WARRIOR' });
+	assert.deepEqual(miss.missing, bareGuide.steps.map(({ goals }, i) =>
+		`step ${i + 1} goal ${goals.indexOf(turnin) + 1}: turnin ${turnin.title}`));
+});
+
+test('the solo playtest follows !party even when it opts into group quests', () => {
+	const a = { id: 'a', next: 'b', steps: [
+		{ when: [{ k: 'party' }], goals: [{ t: 'turnin', quest: 11 }] },
+		{ when: [{ k: 'party', neg: true }], goals: [{ t: 'turnin', quest: 12 }] },
+	] };
+	const b = { id: 'b', steps: [{ goals: [{ t: 'accept', quest: 21, pre: [11] }, { t: 'accept', quest: 22, pre: [12] }] }] };
+	const who = { race: 'Human', faction: 'Alliance', cls: 'WARRIOR' };
+	assert.deepEqual(chainDone([a, b], b, who, 'do').done, [12]);
+	a.nextWhen = { b: [{ k: 'party' }] };
+	assert.deepEqual(chainDone([a, b], b, who, 'do').done, []);
 });
