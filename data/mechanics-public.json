@@ -1656,6 +1656,12 @@
 				{ "n": 1, "action": "use-item", "item": 211272, "count": 1, "fact": "Capture a level 1 critter with the cage before heading to Gharrik in the Badlands; the Badlands has no suitable level 1 critters nearby.", "confidence": "high" }
 			],
 			"note": "Terror of the Desert Skies (78830): requires trapping a level 1 critter with source item 211272 before traveling to Gharrik in Badlands. Player report #6833."
+		},
+		"88917": {
+			"steps": [
+				{ "n": 50, "action": "collect", "item": { "id": 238345, "name": "Lady Sesspira's Key" }, "count": 1, "fact": "Sesspira's Hoard is locked: kill Lady Sesspira (52), who patrols the Ruins of Eldarath west of it, for her key first.", "confidence": "high" }
+			],
+			"note": "Slithering Looters (88917): the Staff of Archmage Selwyn (238347) is in Sesspira's Hoard (524759), which opens only with Lady Sesspira's Key (238345); no objective names the key, so the arrow stopped at the locked chest. The Codex has the key dropped by Lady Sesspira (239942) alone, so Lookup leads to her. Source: an in-game check (2026-12-23: a party at the chest without the key could not open it)."
 		}
 	}
 }
