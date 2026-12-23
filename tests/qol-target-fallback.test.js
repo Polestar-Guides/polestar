@@ -851,3 +851,26 @@ test('a quest dropper retries and clears a friendly namesake without changing di
 		assert.equal(hit.name, 'Ornery Galestrider');
 	}
 });
+
+test('quest collects keep suppliers friendly to the player on all three buttons (#6168)', () => {
+	const rows = run(`
+		set("targetSimple", false)
+		for _, source in ipairs({
+			{ "Alliance", 3909, 11243, 7775, "Gregan Brewspewer", "AH" },
+			{ "Alliance", 94897, 266434, 259013, "Resaan Nimbuswalker", "AH" },
+			{ "Horde", 5386, 13546, 11317, "Jinar'Zillen", "H" },
+		}) do
+			local side, quest, item, id, name, faction = unpack(source)
+			UnitFactionGroup = function() return side, side end
+			q.step({ { t = "collect", quest = quest, item = item, itemName = "Quest item",
+				fromKind = "npc", fromId = id, from = name, fromFaction = faction,
+				fromNpcs = { { npc = id, npcName = name } } } })
+			for _, button in ipairs({ B.rows[1], PolestarTargetButton, PolestarStepButton }) do
+				world(unit(name))
+				emit(click(button))
+			end
+		end
+	`);
+	assert.deepEqual(rows.map((hit) => hit.name),
+		['Gregan Brewspewer', 'Resaan Nimbuswalker', "Jinar'Zillen"].flatMap((name) => [name, name, name]));
+});

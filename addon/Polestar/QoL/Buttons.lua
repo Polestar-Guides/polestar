@@ -1860,6 +1860,7 @@ local function addSource(e, rg)
 	-- NPC, a use target or an unverified fallback may need to stay friendly.
 	local drop = goalVerb[goalCount] == "collect" and rg.quest and rg.fromKind == "npc"
 		and e.npc and e.npc == rg.fromId and not rg.npc and not rg.npcFaction and not e.npcFaction
+		and Buttons.KillVerb("kill", rg.fromFaction)
 	addName((N and N.Npc(e.npc)) or e.npcName, e.npc, rankedSource(rg, e.npc), nil, drop and "drop")
 end
 
