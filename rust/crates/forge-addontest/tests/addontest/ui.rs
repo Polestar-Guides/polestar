@@ -3069,7 +3069,7 @@ fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_work_for_the_item_the
 				{ t = "goto", verb = "Go to", subject = "Field of Giants", subjectKind = "place", text = "Go to Field of Giants", header = true, map = 1429, x = 44.7, y = 70.7, status = "active" },
 				{ t = "collect", verb = "Collect", subject = "Runed Scroll", subjectKind = "item", item = 10621, note = "Aean Swiftriver", map = 1429, x = 46, y = 70, status = "active",
 					starter = scroll, starterOf = 3, source = scroll.source, optional = true },
-				{ t = "accept", verb = "Accept", subject = "The Runed Scroll", subjectKind = "quest", quest = 3513, item = 10621, note = "Keep it: Kadrak", folded = true, status = "active", optional = true },
+				{ t = "accept", verb = "Accept", subject = "The Runed Scroll", subjectKind = "quest", quest = 3513, item = 10621, note = "Keep it: Kadrak", carriedTo = "t/later", folded = true, status = "active", optional = true },
 			} },
 		} }
 		uistub.guides[fog.id] = fog
@@ -3093,12 +3093,12 @@ fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_work_for_the_item_the
 	.remove(0);
 	assert_eq!(
 		out["rows"],
-		json!([{ "text": "Collect Runed Scroll  optional", "sub": "Kill Aean Swiftriver (rare elite)  \u{b7}  Starts the quest “The Runed Scroll”  \u{b7}  Keep it: Kadrak", "icon": "icon-collect", "index": 2 }]),
+		json!([{ "text": "Collect Runed Scroll  optional", "sub": "Kill Aean Swiftriver (rare elite)  \u{b7}  Starts the quest “The Runed Scroll”  \u{b7}  Keep it: Kadrak\nKeep this: a later guide hands it in", "icon": "icon-collect", "index": 2 }]),
 		"one row: the collect as it reads anywhere, saying the item starts the quest, acting as the collect (index 2)"
 	);
 	assert_eq!(out["header"], "Field of Giants");
 	assert_eq!(out["headerMark"], true, "the arrow on the Go to marks the header");
-	assert_eq!(out["held"], json!(["Runed Scroll: in your bags, right-click it  \u{b7}  Keep it: Kadrak"]));
+	assert_eq!(out["held"], json!(["Runed Scroll: in your bags, right-click it  \u{b7}  Keep it: Kadrak\nKeep this: a later guide hands it in"]));
 }
 
 // Fitz in Ashenvale (Horde, step "Shadumbra"): the head that starts "Shadumbra's Head" drops from Shadumbra. Before
@@ -4040,4 +4040,54 @@ fn the_progress_bar_keeps_its_count_while_the_engine_counts_and_paints_the_new_o
 	assert_eq!(out["same"], true, "one painter for every ask: {out}");
 	assert_eq!(out["landed"], "70%");
 	assert_eq!(out["done"], 7);
+}
+
+#[test]
+fn right_click_shows_a_quest_outside_the_log_and_upcoming_steps_on_the_map() {
+	let out = run(r#"
+		local points = {}
+		Polestar.Maps = { GuidePointMenuItem = function(place, label)
+			if not (place and place.map and place.x and place.y) then return nil end
+			return { text = "Show on map", onClick = function() points[#points + 1] = { place.map, place.x, place.y, label } end }
+		end }
+		Polestar.QuestLogMenuItem = function()
+			return { text = "Show in quest log", disabled = true, onClick = function() error("quest is not in the log") end }
+		end
+		local function reveal(row)
+			stub.RunScript(row, "OnClick", "RightButton")
+			for _, r in ipairs(PolestarMenu and PolestarMenu.rows or {}) do
+				if r:IsShown() and r.Text:GetText() == "Show on map" then r:Click(); return end
+			end
+		end
+		Polestar.Set("ui.upcoming", 3)
+		Polestar.Set("ui.upcomingOpen", true)
+		uistub.setGuide(uistub.elwynn, 4)
+		reveal(rowFor("Investigate Echo Ridge"))
+		for i = 1, 3 do uistub.goal(4, i).status = "done" end
+		GF.Render()
+		reveal(rowFor("Brother Neals"))
+		reveal(GF.parts.person)
+		reveal(GF.upRows[1])
+		Polestar.UI.StepList.Toggle(true)
+		for _, row in ipairs(Polestar.UI.StepList.rows) do
+			if row:IsShown() and row.psIndex == 4 then reveal(row); break end
+		end
+		emit({ points = points, current = Polestar.Engine.GetStepIndex(), aimed = lastCall("AimGoal") or false,
+			manual = lastCall("SetTarget") or false, toggled = lastCall("ToggleGoal") or false })
+	"#)
+	.remove(0);
+	let points = out["points"].as_array().unwrap_or_else(|| panic!("no map actions in {out}"));
+	assert_eq!(points.len(), 5);
+	assert_eq!(points[0][1], 48.9);
+	assert_eq!(points[0][2], 41.6);
+	assert_eq!(points[1][1], 49.6);
+	assert_eq!(points[1][2], 40.4);
+	assert_eq!(points[3][1], 42.1);
+	assert_eq!(points[3][2], 65.9);
+	assert_eq!(points[2][1], points[4][1]);
+	assert_eq!(points[2][2], points[4][2]);
+	assert_eq!(out["current"], 4);
+	assert_eq!(out["aimed"], false);
+	assert_eq!(out["manual"], false);
+	assert_eq!(out["toggled"], false);
 }

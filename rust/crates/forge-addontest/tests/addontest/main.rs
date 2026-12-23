@@ -99,6 +99,8 @@ mod engine_carried_work;
 mod engine_cast;
 #[path = "engine-catchup.rs"]
 mod engine_catchup;
+#[path = "engine-chain-only.rs"]
+mod engine_chain_only;
 #[path = "engine-current-log.rs"]
 mod engine_current_log;
 #[path = "engine-die.rs"]
@@ -191,6 +193,8 @@ mod engine_repeatable;
 mod engine_reset;
 #[path = "engine-review.rs"]
 mod engine_review;
+#[path = "engine-route-loops.rs"]
+mod engine_route_loops;
 #[path = "engine-routes.rs"]
 mod engine_routes;
 #[path = "engine-sections.rs"]
@@ -217,6 +221,8 @@ mod engine_tabs;
 mod engine_talk;
 #[path = "engine-training.rs"]
 mod engine_training;
+#[path = "engine-training-out-of-town.rs"]
+mod engine_training_out_of_town;
 #[path = "engine-travel-steps.rs"]
 mod engine_travel_steps;
 #[path = "engine-unavailable.rs"]
