@@ -6202,7 +6202,7 @@
 			{ "kind": "in-game-check", "ref": "#7232: Horde Riverglades route sent players through PvP-flagged Alliance guards near Southern Watch" },
 			{ "kind": "questie", "ref": "Alliance Riverglades guide: Watcher Fredericks (259051) at area 16744 Southern Watch" }
 		],
-		"note": "Watcher Fredericks (259051) is Alliance at Southern Watch. Forever leaves no faction template on this Riverglades NPC, so the hostile-hub layer ignored the outpost (#3830) until his codex side is set."
+		"note": "Watcher Fredericks (259051) is Alliance at Southern Watch. Forever leaves no faction template on this Riverglades NPC, so the hostile-hub layer ignored the outpost (#3830) until the merged NPC record marks him Alliance."
 	},
 	"260861": {
 		"set": { "faction": "A" },
