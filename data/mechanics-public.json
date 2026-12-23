@@ -1659,9 +1659,9 @@
 		},
 		"88917": {
 			"steps": [
-				{ "n": 50, "action": "collect", "item": { "id": 238345, "name": "Lady Sesspira's Key" }, "count": 1, "fact": "Sesspira's Hoard is locked: kill Lady Sesspira (52), who patrols the Ruins of Eldarath west of it, for her key first.", "confidence": "high" }
+				{ "n": 50, "action": "collect", "item": { "id": 238345, "name": "Lady Sesspira's Key" }, "count": 1, "fact": "Sesspira's Hoard is locked: kill Lady Sesspira (52), in the Ruins of Eldarath west of it, for her key first.", "confidence": "high" }
 			],
-			"note": "Slithering Looters (88917): the Staff of Archmage Selwyn (238347) is in Sesspira's Hoard (524759), which opens only with Lady Sesspira's Key (238345); no objective names the key, so the arrow stopped at the locked chest. The Codex has the key dropped by Lady Sesspira (239942) alone, so Lookup leads to her. Source: an in-game check (2026-12-23: a party at the chest without the key could not open it)."
+			"note": "Slithering Looters (88917): the Staff of Archmage Selwyn (238347) is in Sesspira's Hoard (524759), which opens only with Lady Sesspira's Key (238345); no objective names the key, so the arrow stopped at the locked chest. Lady Sesspira (239942) is the key's only source in data/codex/recorded.json (4 players looted it from her), so Lookup leads to her. Source: an in-game check (#7258, 2026-12-23: the arrow said Arrived at the chest with no word of a key, and the party there said they needed the key)."
 		}
 	}
 }

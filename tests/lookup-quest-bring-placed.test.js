@@ -44,7 +44,7 @@ end
 emit(out)`,
 }).emitted[0]);
 
-test('a key only one mob drops leads to that mob before the chest it opens', () => {
+test('a key only one mob drops leads to that mob before the chest it opens (#7258)', () => {
 	const goals = steps('{ type = "drop", npc = 239942 }');
 	const key = goals.findIndex((g) => g.item === 238345);
 	const staff = goals.findIndex((g) => g.item === 238347);
@@ -57,7 +57,7 @@ test('a key only one mob drops leads to that mob before the chest it opens', () 
 	assert.equal(goals[staff].x, 41);
 });
 
-test('the target button and the account macro name the mob that has the key', () => {
+test('the target button and the account macro name the mob that has the key (#7258)', () => {
 	const [out] = runAddon({
 		stubs: ['stub_qol.lua'],
 		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Theme/Theme.xml', 'QoL/QoL.xml'] }],
@@ -82,9 +82,17 @@ test('a brought item had in several ways keeps no place', () => {
 	assert.equal(key.mob, '');
 });
 
-test('the public mechanics name Lady Sesspira\'s Key for Slithering Looters', () => {
+test('the public mechanics name Lady Sesspira\'s Key for Slithering Looters (#7258)', () => {
 	const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'mechanics-public.json'), 'utf8'));
 	const step = m.quests['88917'].steps.find((s) => s.action === 'collect');
 	assert.equal(step.item.id, 238345);
 	assert.ok(!step.target, 'a targetless collect is what the Codex build turns into `bring`');
+});
+
+// The checked-in guide takes the tip when the maintainer publishes the next generated routes.
+test('the Winterspring guide\'s step says who has the key: a data/guide-fixes.json record (#7258)', () => {
+	const { fixes } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8'));
+	const fix = fixes.find((f) => f.issue === 7258);
+	assert.deepEqual(fix.at, { quest: 88917, goal: 'objective', objective: 1, guide: 'forever/alliance/50-60/03-winterspring' });
+	assert.match(fix.tip, /Kill Lady Sesspira .* for Lady Sesspira's Key first/);
 });
