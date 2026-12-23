@@ -17,6 +17,12 @@
 			"y": 43.75,
 			"outsideHitRect": true,
 			"source": "#7282, Blackwood Lake discovery at map 1423 @44.34,43.75 live (overlay centre is south-east of the lake shore)"
+		},
+		"5065": {
+			"x": 31.11,
+			"y": 47.13,
+			"outsideHitRect": true,
+			"source": "#7286, The Fungal Vale discovery at map 1423 @31.11,47.13 live (overlay centre is north-east of where you discover the vale)"
 		}
 	}
 }
