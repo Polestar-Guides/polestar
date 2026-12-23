@@ -329,9 +329,7 @@ fn issue_7232_southern_watch_sentries_and_sentry_pin_form_an_alliance_hub_for_ho
 	let head = "ID,Faction,FactionGroup,EnemyGroup,Enemies_0,Friend_0\n";
 	let rows = "1,1,3,12,0,0\n3,3,3,12,0,0\n4,4,3,12,0,0\n115,115,3,12,0,0\n2,2,5,10,0,0\n5,5,5,10,0,0\n6,6,5,10,0,0\n116,116,5,10,0,0\n";
 	let factions = csv_rows(&format!("{head}{rows}"));
-	let areas = csv_rows(
-		"ID,AreaName_lang,ParentAreaID,Flags_0\n16591,Riverglades,0,0\n16744,\"Southern Watch\",16591,0\n16743,Rogmar,16591,0\n",
-	);
+	let areas = csv_rows("ID,AreaName_lang,ParentAreaID,Flags_0\n16591,Riverglades,0,0\n16744,\"Southern Watch\",16591,0\n16743,Rogmar,16591,0\n");
 	let npcs: Vec<Value> = [
 		json!({ "id": 259051, "name": "Watcher Fredericks", "level_min": 35, "rank": 0 }),
 		json!({ "id": 260861, "name": "Sentry Welgrin", "level_min": 40, "rank": 0 }),
@@ -345,17 +343,7 @@ fn issue_7232_southern_watch_sentries_and_sentry_pin_form_an_alliance_hub_for_ho
 	let (mut templates, mut spawns) = (json!({}), json!({}));
 	assert_eq!(add_forever(&mut templates, &mut spawns, &npcs, &spawn_rows, &forever_flags(&codex, &json!({})), &sides), 3);
 	let area_at = |_: u32, x: f64, _: f64| if x > -8950.0 { 16744 } else { 16743 };
-	let out = build_hubs(&HubsIn {
-		spawns: &spawns,
-		templates: &templates,
-		moves: None,
-		faction_templates: &factions,
-		area_table: &areas,
-		area_at: &area_at,
-		zone_at: None,
-		maps: &[0],
-	})
-	.unwrap();
+	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, moves: None, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
 	let alliance: Vec<&Value> = out[0].1.iter().filter(|h| h["side"] == "Alliance").collect();
 	assert_eq!(alliance.len(), 1, "{alliance:?}");
 	assert_eq!(alliance[0]["name"].as_str(), Some("Southern Watch"));
