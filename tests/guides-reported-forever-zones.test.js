@@ -1669,3 +1669,15 @@ test('Mount Hyjal (#7012): each Ashen workstation prompts Slimy Pinecone at its 
 		}
 	}
 });
+
+// #7230: From Powderfuse Port (78.8,54.0), Captain Bentcoin (91.26,39.72) lies east of the Sweetberry
+// ridge (78.9,37.3) and Twilight Hollow (76.59,26.77). Hand in Smuggler's Special (95293) to Captain
+// Bentcoin first, then pick Sweetberries (94734.1) on the ridge west toward Rotflesh Mushrooms.
+test('Horde 01b-riverglades (#7230): hand in Smuggler\'s Special at Captain Bentcoin before picking Sweetberries', () => {
+	const { overrides } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	const pair = overrides.pairs.find(
+		(p) => p.faction === 'Horde' && p.a[0] === 'turnin' && p.a[1] === 95293 && p.b[0] === 'task' && p.b[1] === 94734,
+	);
+	assert.ok(pair, 'data/route-fixes.json overrides.pairs orders turnin 95293 before task 94734 for Horde');
+	assert.equal(pair.source, '#7230');
+});
