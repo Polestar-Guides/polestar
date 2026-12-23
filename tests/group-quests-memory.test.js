@@ -19,6 +19,9 @@ w.race, w.raceName, w.faction, w.class, w.className, w.level = "${race}", "${rac
 			addons: ['Polestar', 'Polestar_Guides'],
 			login: true,
 			script: `
+-- LuaJIT counts its compiled traces in collectgarbage("count") and drops them as it goes: with the JIT on, this
+-- reading was theirs (from -479 to 310 KiB in eight runs), not the list's. With it off, the reading is the heap's.
+if jit then jit.off() end
 local function full() for _ = 1, 4 do collectgarbage("collect") end return collectgarbage("count") end
 local E = Polestar.Engine
 local before = full()
