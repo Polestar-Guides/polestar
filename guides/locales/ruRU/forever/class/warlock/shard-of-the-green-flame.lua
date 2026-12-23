@@ -13,11 +13,11 @@ return {
 	-- Step 1: Niby the Almighty
 	-- {npc:14469} Niby the Almighty · {npc:14470} Impsy · {zone:1448} Felwood · {area:1997} Bloodvenom Post · {area:1765} Bloodvenom Falls
 	-- plural, as words: Flawless Fel Essences = {quest:7602} Flawless Fel Essence
-	["At 50 {npc:14469} and his imp {npc:14470} wait on a rise in central {zone:1448} just north-east of {area:1997}: coming north over the {area:1765} bridge, they stand off the road to the east, past a few oozes. {npc:14469} sends you to {npc:14470}, beside him, who wants three Flawless Fel Essences from three places."] = "",
+	["At 50 {npc:14469} and his imp {npc:14470} wait on a rise in central {zone:1448} just north-east of {area:1997}: coming north over the {area:1765} bridge, they stand off the road to the east, past a few oozes. {npc:14469} sends you to {npc:14470}, beside him, who wants three Flawless Fel Essences from three places."] = "На 50-м уровне вас ждут {npc:14469} и его бес {npc:14470}. Они стоят на возвышенности в центре зоны {zone:1448}, чуть северо-восточнее места {area:1997}. Идите на север через мост у водопада {area:1765}. За мостом, к востоку от дороги, пройдите мимо нескольких слизней. {npc:14469} отправит вас поговорить с бесом, который стоит рядом: {npc:14470} попросит принести три безупречные субстанции Скверны из трёх разных мест.",
 
 	-- Step 2: Azshara
 	-- {zone:1447} Azshara
-	["The Legashi satyrs (level 51-53) hold the Legash Encampment on {zone:1447}'s northern coast. Every kind drops the essence three times in four; the satyrs burn mana and the Hellcallers rain fire, so pull them singly."] = "",
+	["The Legashi satyrs (level 51-53) hold the Legash Encampment on {zone:1447}'s northern coast. Every kind drops the essence three times in four; the satyrs burn mana and the Hellcallers rain fire, so pull them singly."] = "Сатиры из племени Легаши (51–53-й уровень) занимают лагерь Легаш на северном побережье зоны {zone:1447}. Субстанция падает с любого из них в трёх случаях из четырёх. Сатиры выжигают ману, а призыватели огня обрушивают огненный ливень: выманивайте их по одному.",
 
 	-- Step 3: Jaedenar
 	-- {area:1763} Jaedenar · {area:1997} Bloodvenom Post · {area:1770} Shadow Hold · {npc:9516} Lord Banehollow
@@ -26,15 +26,15 @@ return {
 
 	-- Step 4: The Dark Portal
 	-- {area:72} The Dark Portal · {zone:1419} Blasted Lands
-	["The Felguard Sentries (level 54) walk around the {area:72} in the south of the {zone:1419}, each with a felhunter. Leave the level 57 Servants of Razelikh alone: they cannot be killed without their own quest."] = "",
+	["The Felguard Sentries (level 54) walk around the {area:72} in the south of the {zone:1419}, each with a felhunter. Leave the level 57 Servants of Razelikh alone: they cannot be killed without their own quest."] = "Караульные-стражи Скверны (54-й уровень) патрулируют окрестности {area:72} на юге зоны {zone:1419}. С каждым ходит охотник Скверны. Не трогайте слуг Разелиха 57-го уровня: без отдельного задания на них убить их нельзя.",
 
 	-- Step 5: Impsy
 	-- {npc:14470} Impsy · {item:18626} Fel Fire · {npc:14467} Kroshius
-	["Back to {npc:14470}. He hands you the {item:18626}: keep it, it wakes the infernal {npc:14467}."] = "",
+	["Back to {npc:14470}. He hands you the {item:18626}: keep it, it wakes the infernal {npc:14467}."] = "Вернитесь туда, где стоит {npc:14470}. Он даст вам {item:18626}. Сохраните этот предмет: с его помощью вы пробудите инфернала по имени {npc:14467}.",
 
 	-- Step 6: Kroshius
 	-- {npc:14467} Kroshius · {area:1766} Shatter Scar Vale · {npc:14469} Niby the Almighty · {item:18626} Fel Fire · {npc:14470} Impsy
-	["{npc:14467}' remains lie in {area:1766}, the burnt crater north of {npc:14469}: follow the road north from his camp; the remains lie a little east of it. Use the {item:18626} beside them and wait for him to rise. {npc:14467} is elite (level 55): grouping up is encouraged; a warlock of 55 or more can solo him with Fear and damage over time, or with Enslave Demon, but fire spells do nothing to him and he knocks you back. If you die he heals to full; he rises again three minutes after he dies. An elite infernal patrols the pool south of the remains: pull {npc:14467} away from it. He always drops his core. Lost the {item:18626}? Abandon the quest and take it again from {npc:14470}."] = "",
+	["{npc:14467}' remains lie in {area:1766}, the burnt crater north of {npc:14469}: follow the road north from his camp; the remains lie a little east of it. Use the {item:18626} beside them and wait for him to rise. {npc:14467} is elite (level 55): grouping up is encouraged; a warlock of 55 or more can solo him with Fear and damage over time, or with Enslave Demon, but fire spells do nothing to him and he knocks you back. If you die he heals to full; he rises again three minutes after he dies. An elite infernal patrols the pool south of the remains: pull {npc:14467} away from it. He always drops his core. Lost the {item:18626}? Abandon the quest and take it again from {npc:14470}."] = "{npc:14467} лежит в выжженном кратере {area:1766}, к северу от места, где стоит {npc:14469}. Идите от его лагеря по дороге на север: останки лежат чуть восточнее дороги. Используйте рядом с ними предмет {item:18626} и дождитесь, пока инфернал поднимется. {npc:14467} — элита 55-го уровня. Лучше собрать группу, но чернокнижник 55-го уровня или выше может справиться один с помощью «Страха» и периодического урона или «Порабощения демона». Инфернал невосприимчив к огню и отбрасывает вас назад. Если вы погибнете, он полностью восстановит здоровье. После своей гибели он вновь появляется через три минуты. У водоёма к югу от останков бродит элитный инфернал. Ваша цель — {npc:14467}: выманите его подальше от водоёма. Ядро падает всегда. Если предмет {item:18626} потерян, откажитесь от задания и возьмите его снова. Задание даёт {npc:14470}.",
 	-- {item:18626} Fel Fire · {object:179677} Kroshius' Remains (no name in this language: may be words)
 	["{item:18626}, at {object:179677}"] = "{item:18626} — у объекта {object:179677}",
 

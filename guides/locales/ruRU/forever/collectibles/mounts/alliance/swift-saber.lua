@@ -13,26 +13,26 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762} (подмастерье)",
 	-- {npc:4753} Jartsam · {npc:4730} Lelanai · {area:1658} Cenarion Enclave · {faction:69} Darnassus · {skill:762} Riding · {quest:99205} Swift as the Wind
-	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 60 {npc:4753} teaches Journeyman {skill:762} to Night Elves for 1,000g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:99205}, as you train: it sends you to {npc:4730} for your free first swift saber. Other races train it at their own race's riding trainer. More swift sabers cost 200g each here."] = "",
+	["{npc:4753} and {npc:4730}'s sabers are in the {area:1658}'s riding grounds in {faction:69}. At 60 {npc:4753} teaches Journeyman {skill:762} to Night Elves for 1,000g (10% less at Honored with {faction:69}). Take {npc:4753}'s quest, {quest:99205}, as you train: it sends you to {npc:4730} for your free first swift saber. Other races train it at their own race's riding trainer. More swift sabers cost 200g each here."] = "На площадке для верховой езды (район — {area:1658}, город — {faction:69}) вас ждёт {npc:4753}. Там же стоят саблезубы, которыми торгует {npc:4730}. На 60-м уровне {npc:4753} обучает ночных эльфов навыку {skill:762} ранга «Подмастерье» за 1 000 золотых (на 10% дешевле при уважении у фракции {faction:69}). Во время обучения примите задание {quest:99205}, которое предлагает {npc:4753}. По заданию вас ждёт {npc:4730} с вашим первым бесплатным стремительным саблезубом. Персонажи других рас изучают этот ранг у учителя верховой езды своей расы. Другие стремительные саблезубы здесь стоят по 200 золотых.",
 	-- {npc:4753} Jartsam
 	["{npc:4753}, riding trainer"] = "{npc:4753}, учитель верховой езды",
 
 	-- Step 2: Your free swift saber
-	["Your free swift saber"] = "",
+	["Your free swift saber"] = "Ваш бесплатный стремительный саблезуб",
 	-- {npc:4730} Lelanai · {quest:99205} Swift as the Wind · {quest:99214} An Epic Ride
-	["{npc:4730} takes {quest:99205} and offers {quest:99214}: talk to each armored saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward."] = "",
-	["pick your swift saber"] = "",
+	["{npc:4730} takes {quest:99205} and offers {quest:99214}: talk to each armored saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward."] = "{npc:4730} принимает задание «{quest:99205}» и предлагает «{quest:99214}». Поговорите с каждым саблезубом в броне на площадке для верховой езды. Затем вернитесь туда, где вас ждёт {npc:4730}, и выберите в награду понравившегося саблезуба.",
+	["pick your swift saber"] = "Выберите стремительного саблезуба",
 
 	-- Step 3: Tiger Riding for other races
 	-- {spell:828} Tiger Riding
-	["{spell:828} for other races"] = "",
+	["{spell:828} for other races"] = "{spell:828} для других рас",
 	-- {spell:828} Tiger Riding · {skill:762} Riding · {npc:4753} Jartsam · {faction:69} Darnassus
-	["Any Alliance race can buy these sabers, but riding one also takes {spell:828}, which only Night Elves get with {skill:762}. {npc:4753} teaches it to other races once they are Exalted with {faction:69} (the Darnassus Reputation guide shows the way). Until then, don't buy a saber for this character."] = "",
+	["Any Alliance race can buy these sabers, but riding one also takes {spell:828}, which only Night Elves get with {skill:762}. {npc:4753} teaches it to other races once they are Exalted with {faction:69} (the Darnassus Reputation guide shows the way). Until then, don't buy a saber for this character."] = "Этих саблезубов может купить любой персонаж Альянса, но для езды нужен ещё и навык {spell:828}. Только ночные эльфы получают его вместе с навыком {skill:762}. Остальных обучает {npc:4753}, но для этого нужно превознесение у фракции {faction:69} (см. гайд «Репутация в Дарнассе»). До тех пор не покупайте саблезуба для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите окраску",
 	-- {npc:4730} Lelanai
-	["Your first swift saber is free through the quest above. {npc:4730} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift saber is free through the quest above. {npc:4730} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Первого стремительного саблезуба вы получите бесплатно за задание выше. {npc:4730} продаёт саблезубов других расцветок (в клиенте Forever — по 200 золотых). Покупайте только тех, кто вам нравится, или не покупайте вовсе.",
 	-- {item:18766} Reins of the Swift Frostsaber
 	["{item:18766}, 200g"] = "{item:18766}, 200з",
 	-- {item:18767} Reins of the Swift Mistsaber

@@ -19,7 +19,7 @@ return {
 
 	-- Step 2: Beram Skychaser
 	-- {npc:3032} Beram Skychaser · {area:1640} Spirit Rise · {zone:1456} Thunder Bluff · {npc:6176} Bath'rah the Windwatcher · {quest:8410} Elemental Mastery · {quest:8412} Spirit Totem · {quest:8411} Mastering the Elements
-	["At 50 {npc:3032}, a shaman trainer on {area:1640} in {zone:1456}, asks for the four elements for {npc:6176}. Skyborne: Forever's quest page lists {quest:8410} and {quest:8412} for Orcs, Tauren and Trolls only; if {npc:3032} has nothing for you, {npc:6176}'s own {quest:8411} is open to every Horde race, but {quest:8412} after it may still turn you away."] = "",
+	["At 50 {npc:3032}, a shaman trainer on {area:1640} in {zone:1456}, asks for the four elements for {npc:6176}. Skyborne: Forever's quest page lists {quest:8410} and {quest:8412} for Orcs, Tauren and Trolls only; if {npc:3032} has nothing for you, {npc:6176}'s own {quest:8411} is open to every Horde race, but {quest:8412} after it may still turn you away."] = "На 50-м уровне {npc:3032}, учитель шаманов ({zone:1456}, {area:1640}), просит собрать четыре стихии. Получатель — {npc:6176}. На странице заданий Skyborne: Forever указано, что {quest:8410} и {quest:8412} доступны только оркам, тауренам и троллям. Если {npc:3032} ничего не предлагает, {npc:6176} сам даёт задание {quest:8411} всем расам Орды, но следующее за ним задание {quest:8412} вам всё равно могут не дать.",
 
 	-- Step 3: The four elements
 	["The four elements"] = "Четыре стихии",
@@ -47,24 +47,24 @@ return {
 	["Spider eye and bear claw"] = "Паучий глаз и медвежий коготь",
 	-- {area:813} Bulwark · {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp · {item:20610} Bloodshot Spider Eye · {spell:3427} Infected Wound · {item:20611} Thick Black Claw · {area:159} Brill
 	-- plural, as words: Venom Mist Lurkers = {npc:1822} Venom Mist Lurker · Diseased Black Bears = {npc:1815} Diseased Black Bear · Carrion Vultures = {npc:1809} Carrion Vulture · Plague Lurkers = {npc:1824} Plague Lurker
-	["Eight of each. Fly or ride to the {area:813} and on to the west edge of the {zone:1422}, north-west of {area:3197}: the Venom Mist Lurkers (level 50-51, they poison) give the {item:20610} and the Diseased Black Bears (level 51-52, {spell:3427}) the {item:20611}, one kill in five each; the two Carrion Vultures there drop either. The bigger Diseased Grizzlies and Plague Lurkers further east almost never drop them. A few bears and lurkers also roam south-east of {area:159} in Tirisfal."] = "",
+	["Eight of each. Fly or ride to the {area:813} and on to the west edge of the {zone:1422}, north-west of {area:3197}: the Venom Mist Lurkers (level 50-51, they poison) give the {item:20610} and the Diseased Black Bears (level 51-52, {spell:3427}) the {item:20611}, one kill in five each; the two Carrion Vultures there drop either. The bigger Diseased Grizzlies and Plague Lurkers further east almost never drop them. A few bears and lurkers also roam south-east of {area:159} in Tirisfal."] = "Соберите по восемь штук. Долетите или доберитесь верхом до точки {area:813}, затем направляйтесь к западной границе зоны {zone:1422}, к северо-западу от точки {area:3197}. Добыча с ядовитых ловцов-пауков (уровни 50–51, отравляют) — {item:20610}, с больных черных медведей (уровни 51–52, {spell:3427}) — {item:20611}. В обоих случаях шанс — один к пяти. С двух местных грифов-падальщиков может выпасть любой из этих предметов. С более крупных больных гризли и чумных воронковых пауков дальше к востоку они почти не падают. Несколько медведей и пауков бродят и в Тирисфале, к юго-востоку от поселения {area:159}.",
 
 	-- Step 7: The Sunken Temple
 	-- {area:1417} Sunken Temple
 	["The {area:1417}"] = "{area:1417}",
 	-- {area:75} Stonard · {area:1417} Sunken Temple · {area:1477} Temple of Atal'Hakkar · {area:74} Pool of Tears · {npc:5716} Zul'Lor · {spell:139} Renew · {npc:3560} Healing Ward
 	-- plural, as words: Shadow Bolt Volleys = {spell:9081} Shadow Bolt Volley
-	["A five-player dungeon: needs a group of five, about level 50-55. Fly to {area:75} and ride east. The {area:1417} ({area:1477}) stands in the middle of the {area:74}: climb the stairs on the ruin's south side, dive into the flooded hall, swim down through it and follow the stairs and passages down to the portal. Two feathers of each colour, one from each of six elite troll mini-bosses (level 51-52) on the balconies around the temple's great round room, every kill, and each player on the quest loots their own: Gasher and {npc:5716} the Amber, Hukku and Mijan the Blue, Zolo and Loro the Green. Mijan heals the others ({spell:139}, a {npc:3560}): kill him first; Hukku summons guardians and throws Shadow Bolt Volleys."] = "",
+	["A five-player dungeon: needs a group of five, about level 50-55. Fly to {area:75} and ride east. The {area:1417} ({area:1477}) stands in the middle of the {area:74}: climb the stairs on the ruin's south side, dive into the flooded hall, swim down through it and follow the stairs and passages down to the portal. Two feathers of each colour, one from each of six elite troll mini-bosses (level 51-52) on the balconies around the temple's great round room, every kill, and each player on the quest loots their own: Gasher and {npc:5716} the Amber, Hukku and Mijan the Blue, Zolo and Loro the Green. Mijan heals the others ({spell:139}, a {npc:3560}): kill him first; Hukku summons guardians and throws Shadow Bolt Volleys."] = "Для этого подземелья нужна группа из пяти игроков примерно 50–55-го уровня. Долетите до поселения {area:75} и езжайте на восток. {area:1417} ({area:1477}) стоит посреди водоёма {area:74}. Поднимитесь по лестнице с южной стороны руин, нырните в затопленный зал, проплывите через него вниз и спускайтесь по лестницам и переходам до портала. Нужно по два пера каждого цвета. На балконах вокруг большого круглого зала храма стоят шесть элитных троллей — мини-боссов 51–52-го уровня. С каждого всегда падает одно перо, и каждый игрок с заданием забирает своё. Ранокол и {npc:5716} дают янтарные перья, Хукку и Миджан — синие, Золо и Лоро — зелёные. Первым убейте Миджана: он лечит остальных ({spell:139}, {npc:3560}). Хукку призывает стражей и применяет «Залп стрел Тьмы».",
 	-- {item:20606} Amber Voodoo Feather · {npc:5716} Zul'Lor
-	["{item:20606}: Gasher, {npc:5716}"] = "",
+	["{item:20606}: Gasher, {npc:5716}"] = "{item:20606}: Ранокол, {npc:5716}",
 	-- {item:20607} Blue Voodoo Feather
-	["{item:20607}: Hukku, Mijan"] = "",
+	["{item:20607}: Hukku, Mijan"] = "{item:20607}: Хукку, Миджан",
 	-- {item:20608} Green Voodoo Feather
-	["{item:20608}: Zolo, Loro"] = "",
+	["{item:20608}: Zolo, Loro"] = "{item:20608}: Золо, Лоро",
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher
-	["{npc:6176}: the old item choice may be gone, count on the experience"] = "",
+	["{npc:6176}: the old item choice may be gone, count on the experience"] = "{npc:6176}: прежнего выбора предметов может уже не быть, рассчитывайте на опыт",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 50 {npc:3032}, a shaman trainer in {zone:1456}, sends you to {npc:6176}."] = "На 50-м уровне {npc:3032}, учитель шаманов ({zone:1456}), отправит вас сюда: {npc:6176}.",

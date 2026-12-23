@@ -11,24 +11,24 @@ return {
 	["{item:8705} in {zone:1444}"] = "{item:8705} — зона {zone:1444}",
 	-- {zone:1444} Feralas · {area:1108} Forgotten Coast
 	-- plural, as words: Coast Crawl Snapclaws = {npc:5327} Coast Crawl Snapclaw · Sprite Dragons = {npc:5276} Sprite Dragon
-	["Each robot starts with a distress beacon that mobs in its zone drop, about one kill in 40 to 100 in Classic's data. In {zone:1444} the best are the Coast Crawl Snapclaws and Deepseers (levels 43-45) on the {area:1108} and the Sprite Dragons (47-48), about 2.5%; ogres, harpies, naga and Grimtotems drop it about 1%. You can loot it from level 40."] = "",
+	["Each robot starts with a distress beacon that mobs in its zone drop, about one kill in 40 to 100 in Classic's data. In {zone:1444} the best are the Coast Crawl Snapclaws and Deepseers (levels 43-45) on the {area:1108} and the Sprite Dragons (47-48), about 2.5%; ogres, harpies, naga and Grimtotems drop it about 1%. You can loot it from level 40."] = "Для каждого робота сначала нужен аварийный маяк. Он выпадает с противников в зоне этого робота, по данным Classic — примерно раз в 40–100 убийств. В зоне {zone:1444} самый высокий шанс (около 2,5%) у крепкозубов и глубомеров из племени Бича Берега (43–45-й уровень) в районе {area:1108}, а также у летучих дракончиков (47–48-й уровень). С огров, гарпий, наг и членов племени Зловещего Тотема маяк выпадает с вероятностью около 1%. Получить его можно с 40-го уровня.",
 	-- {area:1108} Forgotten Coast
 	-- plural, as words: Coast Crawl Snapclaws = {npc:5327} Coast Crawl Snapclaw
-	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "",
+	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "Крепкозубы и глубомеры из племени Бича Берега, {area:1108}",
 
 	-- Step 2: OOX-22/FE's beacon
-	["OOX-22/FE's beacon"] = "",
+	["OOX-22/FE's beacon"] = "Маяк ККХ-22/FE",
 	-- {quest:2766} Find OOX-22/FE!
-	["Right-click the beacon: it starts {quest:2766}"] = "",
+	["Right-click the beacon: it starts {quest:2766}"] = "Щёлкните по маяку правой кнопкой мыши, чтобы начать задание {quest:2766}",
 
 	-- Step 3: Find OOX-22/FE!
 	-- {area:1105} Feral Scar Vale
-	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "",
+	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "ККХ-22/FE сидит среди йети и обезьян в пещере рядом с районом {area:1105}.",
 
 	-- Step 4: Rescue OOX-22/FE
 	["Rescue OOX-22/FE"] = "Спасите КПX-22/FE",
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {area:35} Booty Bay
-	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes. Its escort runs west along the road to the dock on the {area:1108} with three ambushes: three yetis, then three gorillas, then four or five gnolls with a caster. Bring a friend if you are under 47. The robot keeps walking unless it is hit, so stay close; if it will not move, another player has it: wait for it to come back. Its turn-in is in {area:35}; keep the quest for later."] = "",
+	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes. Its escort runs west along the road to the dock on the {area:1108} with three ambushes: three yetis, then three gorillas, then four or five gnolls with a caster. Bring a friend if you are under 47. The robot keeps walking unless it is hit, so stay close; if it will not move, another player has it: wait for it to come back. Its turn-in is in {area:35}; keep the quest for later."] = "ККХ-22/FE сидит среди йети и обезьян в пещере рядом с районом {area:1105}. Сопроводите его на запад по дороге до причала в районе {area:1108}. По пути будет три засады: сначала три йети, затем три гориллы, а под конец четыре или пять гноллов, среди которых есть заклинатель. Если ваш уровень ниже 47-го, возьмите напарника. Робот идёт дальше, пока его не ударят, так что держитесь рядом. Если он не двигается с места, его уже сопровождает другой игрок: дождитесь возвращения робота. Место сдачи — {area:35}; оставьте задание на потом.",
 	["Escort OOX-22/FE"] = "Сопроводите КПX-22/FE",
 
 	-- Step 5: OOX-17/TN Distress Beacon in Tanaris
@@ -36,55 +36,55 @@ return {
 	["{item:8623} in {zone:1446}"] = "{item:8623} — зона {zone:1446}",
 	-- {zone:1446} Tanaris · {area:981} Gaping Chasm · {area:1336} Lost Rigger Cove
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "",
+	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "Зона: {zone:1446}. Аварийный маяк КПХ-17/TN выпадает примерно раз в 80–200 убийств. Ориентир — {area:981}: здесь, рядом с роботом, много силитидов из улья Хаззали (47–50-й уровень, шанс до 1,2%) и живых бурь (47–49-й уровень, 3%). На низких уровнях проще бить пиратов Южных морей (44–45-й уровень, около 0,5–0,6%); место — {area:1336}. Маяк можно добыть с 43-го уровня.",
 	-- {zone:1446} Tanaris
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "",
+	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "Силитиды из улья Хаззали и живые бури, южнее центра зоны {zone:1446}",
 
 	-- Step 6: OOX-17/TN's beacon
-	["OOX-17/TN's beacon"] = "",
+	["OOX-17/TN's beacon"] = "Аварийный маяк КПХ-17/TN",
 	-- {quest:351} Find OOX-17/TN!
-	["Right-click the beacon: it starts {quest:351}"] = "",
+	["Right-click the beacon: it starts {quest:351}"] = "Нажмите на маяк правой кнопкой мыши, чтобы начать задание {quest:351}",
 
 	-- Step 7: Find OOX-17/TN!
 	-- {area:981} Gaping Chasm · {zone:1446} Tanaris
-	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "",
+	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "КПХ-17/TN стоит на холмах на юго-востоке зоны {zone:1446}. Ближайший ориентир — {area:981}.",
 
 	-- Step 8: Rescue OOX-17/TN
 	["Rescue OOX-17/TN"] = "Спасите КПХ-17/TN",
 	-- {area:981} Gaping Chasm · {zone:1446} Tanaris · {area:977} Steamwheedle Port · {area:35} Booty Bay
-	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}. Its escort to {area:977} has two ambushes: three scorpids near the start, three Wastewander bandits near the end. The robot has about 3,000 health and stops to fight what you attack, so it can tank for a moment while you recover. Its turn-in is in {area:35} too."] = "",
+	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}. Its escort to {area:977} has two ambushes: three scorpids near the start, three Wastewander bandits near the end. The robot has about 3,000 health and stops to fight what you attack, so it can tank for a moment while you recover. Its turn-in is in {area:35} too."] = "КПХ-17/TN стоит на холмах на юго-востоке зоны {zone:1446}. Ближайший ориентир — {area:981}. Цель сопровождения — {area:977}. По пути будут две засады: в начале нападут три скорпида, ближе к концу — три бандита из шайки Скитальцев Пустыни. У робота около 3000 здоровья. Он останавливается и бьёт вашу цель, так что может ненадолго взять удар на себя, пока вы восстанавливаетесь. Место сдачи этого задания — тоже {area:35}.",
 	["Escort OOX-17/TN"] = "Сопроводите КПХ-17/TN",
 
 	-- Step 9: OOX-09/HL Distress Beacon in the Hinterlands
 	-- {item:8704} OOX-09/HL Distress Beacon · {zone:1425} Hinterlands
 	["{item:8704} in the {zone:1425}"] = "{item:8704} — зона {zone:1425}",
 	-- {zone:1425} Hinterlands · {area:352} Zun'watha
-	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "",
+	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "В зоне {zone:1425} аварийный маяк КПХ-09/HL выпадает с большинства противников примерно раз в 100 убийств. Подойдут тролли из племени Сухокожих (ориентир — {area:352}), среброгривые волки, совухи, эльфы Высокодолья и тролли из племени Порочной Ветви. Маяк можно добыть с 43-го уровня.",
 	-- {area:352} Zun'watha
-	["Witherbark trolls and Silvermane wolves, {area:352}"] = "",
+	["Witherbark trolls and Silvermane wolves, {area:352}"] = "Тролли из племени Сухокожих и среброгривые волки, {area:352}",
 
 	-- Step 10: OOX-09/HL's beacon
-	["OOX-09/HL's beacon"] = "",
+	["OOX-09/HL's beacon"] = "Аварийный маяк КПХ-09/HL",
 	-- {quest:485} Find OOX-09/HL!
-	["Right-click the beacon: it starts {quest:485}"] = "",
+	["Right-click the beacon: it starts {quest:485}"] = "Нажмите на маяк правой кнопкой мыши, чтобы начать задание {quest:485}",
 
 	-- Step 11: Find OOX-09/HL!
 	-- {area:351} Skulk Rock
-	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "",
+	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "Ориентир — {area:351}. К западу от скалы есть озеро; КПХ-09/HL ждёт на самом большом острове.",
 
 	-- Step 12: Rescue OOX-09/HL
 	["Rescue OOX-09/HL"] = "Спасите КПХ-9/HL",
 	-- {area:351} Skulk Rock
 	-- plural, as words: Marauding Owlbeasts = {npc:7808} Marauding Owlbeast · Vilebranch Ambushers = {npc:7809} Vilebranch Ambusher
-	["OOX-09/HL waits on the largest island of the lake west of {area:351}. Its escort to the shore beyond Overlook Cliff has two ambushes of three: Marauding Owlbeasts, then Vilebranch Ambushers; the robot warns you just before each."] = "",
+	["OOX-09/HL waits on the largest island of the lake west of {area:351}. Its escort to the shore beyond Overlook Cliff has two ambushes of three: Marauding Owlbeasts, then Vilebranch Ambushers; the robot warns you just before each."] = "Ориентир — {area:351}. К западу от скалы есть озеро; КПХ-09/HL ждёт на самом большом острове. Сопроводите его к берегу за Обзорной скалой. По пути будут две засады: сначала нападут три совуха-мародёра, затем — трое засадников из племени Порочной Ветви. Перед каждой засадой робот вас предупредит.",
 	["Escort OOX-09/HL"] = "Сопроводите КПХ-9/HL",
 
 	-- Step 13: Oglethorpe Obnoticus in Booty Bay
 	-- {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	["{npc:7406} in {area:35}"] = "{npc:7406} — {area:35}",
 	-- {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay · {npc:2490} First Mate Crazz · {quest:3721} An OOX of Your Own · {item:10398} Mechanical Chicken
-	["{npc:7406} is in {area:35}, upstairs in the building north of the inn, above {npc:2490}. Hand in all three rescues; at level 45 he then offers {quest:3721}, which you turn straight back in for the {item:10398}."] = "",
+	["{npc:7406} is in {area:35}, upstairs in the building north of the inn, above {npc:2490}. Hand in all three rescues; at level 45 he then offers {quest:3721}, which you turn straight back in for the {item:10398}."] = "{area:35}: войдите в здание к северу от таверны. {npc:7406} ждёт наверху, этажом выше, чем {npc:2490}. Сдайте ему все три задания на спасение. После этого с 45-го уровня он предложит задание {quest:3721}. Сразу сдайте его тут же. Награда — {item:10398}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Each robot starts with a distress beacon that mobs in its zone drop (about 1-2.5% per kill in our data). Start in {zone:1444}."] = "Каждый робот начинается с аварийного маячка, который падает с существ его зоны (по нашим данным примерно 1-2,5% за убийство). Начните с зоны {zone:1444}.",

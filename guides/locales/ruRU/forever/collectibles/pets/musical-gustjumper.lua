@@ -23,8 +23,8 @@ return {
 	-- Step 3: Sing to the frogs
 	["Sing to the frogs"] = "Спойте лягушкам",
 	-- {area:16635} Thendal Village · {item:268109} Musical Gustjumper
-	["From {area:16635} follow the road south, then cut across the field to the top of the waterfall: five frogs sit together on a rock there, by a log. Mobs patrol nearby, so a level 1 character should watch its back. A /sing at a frog by the rock makes them sing back, then the group disappears and one frog hops onto the log beside you: the {item:268109}, which teaches the pet. The item is not bound until used, so a friend on the island can sing again and trade you one."] = "",
-	["/sing at a frog by the rock"] = "",
+	["From {area:16635} follow the road south, then cut across the field to the top of the waterfall: five frogs sit together on a rock there, by a log. Mobs patrol nearby, so a level 1 character should watch its back. A /sing at a frog by the rock makes them sing back, then the group disappears and one frog hops onto the log beside you: the {item:268109}, which teaches the pet. The item is not bound until used, so a friend on the island can sing again and trade you one."] = "Отправная точка — {area:16635}. Идите по дороге на юг, затем срежьте через поле к вершине водопада. Там на камне у бревна сидят вместе пять лягушек. Рядом ходят противники: если вы 1-го уровня, будьте начеку. Выберите лягушку у камня и введите /sing. Лягушки споют в ответ, затем группа исчезнет, а одна лягушка запрыгнет на бревно рядом с вами. Это {item:268109}: используйте предмет, чтобы получить питомца. Предмет становится персональным только при использовании, так что друг на острове может спеть ещё раз и передать его вам.",
+	["/sing at a frog by the rock"] = "Выберите лягушку у камня и введите /sing",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Target one of the frogs here and type /sing; a {item:268109} appears. Interact with it to get the pet."] = "Выберите целью одну из лягушек здесь и введите /sing; появится {item:268109}. Взаимодействуйте с ней, чтобы получить питомца.",

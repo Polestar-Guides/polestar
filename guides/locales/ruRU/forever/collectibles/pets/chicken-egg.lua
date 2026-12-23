@@ -8,14 +8,14 @@
 return {
 	-- Step 1: Special Chicken Feed
 	-- {item:11109} Special Chicken Feed · {npc:233} Farmer Saldean
-	["Buy one {item:11109} (25 copper) from {npc:233} at his farm first: it is not a quest item, and the chicken stays friendly only for a short while."] = "",
+	["Buy one {item:11109} (25 copper) from {npc:233} at his farm first: it is not a quest item, and the chicken stays friendly only for a short while."] = "Сначала купите одну порцию корма: {item:11109} стоит 25 медных монет, продаёт его {npc:233} у себя на ферме. Это не предмет задания, а курица остаётся дружелюбной лишь ненадолго.",
 
 	-- Step 2: CLUCK!
 	-- {quest:3861} CLUCK!
-	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "",
+	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "Выберите курицу возле фермы Сальдена и много раз повторите /chicken. Может пройти несколько минут, прежде чем курица предложит {quest:3861}. Корм она примет только после того, как от /cheer станет дружелюбной (имя станет зелёным). До этого не щёлкайте по ней правой кнопкой мыши, иначе атакуете её. Получив корм, курица снесёт яйцо прямо на землю.",
 	-- {quest:3861} CLUCK!
-	["/chicken at a chicken until it offers {quest:3861}"] = "",
-	["/cheer at the chicken until it turns friendly (green)"] = "",
+	["/chicken at a chicken until it offers {quest:3861}"] = "Выберите курицу и повторяйте /chicken, пока она не предложит {quest:3861}",
+	["/cheer at the chicken until it turns friendly (green)"] = "Выберите курицу и повторяйте /cheer, пока она не станет дружелюбной (имя станет зелёным)",
 	-- {object:161513} Farm Chicken Egg
 	["Loot the {object:161513} the chicken lays"] = "Заберите {object:161513}, которое снесет курица",
 

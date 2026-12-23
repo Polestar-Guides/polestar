@@ -19,40 +19,40 @@ return {
 
 	-- Step 1: Mistina Steelshield, the cloth quartermaster
 	-- {npc:14723} Mistina Steelshield
-	["{npc:14723}, the cloth quartermaster"] = "",
+	["{npc:14723}, the cloth quartermaster"] = "{npc:14723} — принимает пожертвования тканью",
 	-- {npc:14723} Mistina Steelshield · {faction:47} Ironforge · {object:32372} Great Forge · {item:14047} Runecloth · {quest:7806} Additional Runecloth · {zone:1426} Dun Morogh · {zone:1432} Loch Modan · {zone:1437} Wetlands · {area:132} Coldridge Valley · {area:131} Kharanos · {zone:1428} Burning Steppes · {zone:1452} Winterspring · {zone:1453} Stormwind · {zone:1457} Darnassus
-	["{npc:14723} takes cloth for {faction:47}; she stands outside the clothier on the north side of the {object:32372}, among the tailors. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7806} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. Forever pays low-level quests in full at any level, so {zone:1426}, {zone:1432} and the {zone:1437} pay full reputation whenever you do them. After Wool come the optional {zone:1426} hubs, best rate first: {area:132} (about 37 a minute), {area:131} (26) and the quarry (17), then Silk, Mageweave and {item:14047}, the level 52-59 quests of the {zone:1428} and {zone:1452} (about 600), and {quest:7806} to Exalted. Every {faction:47} gain also gives a quarter as much to {zone:1453}, {zone:1457} and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "",
+	["{npc:14723} takes cloth for {faction:47}; she stands outside the clothier on the north side of the {object:32372}, among the tailors. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7806} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. Forever pays low-level quests in full at any level, so {zone:1426}, {zone:1432} and the {zone:1437} pay full reputation whenever you do them. After Wool come the optional {zone:1426} hubs, best rate first: {area:132} (about 37 a minute), {area:131} (26) and the quarry (17), then Silk, Mageweave and {item:14047}, the level 52-59 quests of the {zone:1428} and {zone:1452} (about 600), and {quest:7806} to Exalted. Every {faction:47} gain also gives a quarter as much to {zone:1453}, {zone:1457} and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "{npc:14723} принимает ткань для фракции {faction:47}. Ищите её среди портных у входа в магазин одежды, с северной стороны кузни {object:32372}. За первую партию каждого вида ткани дают по 150 репутации: нужно по 60 штук шерсти, шёлка, магической ткани и ткани типа «{item:14047}». После первой сдачи последнего вида ткани ({item:14047}) открывается {quest:7806}: за каждую партию из 20 штук ({item:14047}) дают 50 репутации без ограничения числа сдач. Быстрее всего купить ткань на аукционе в Общем зале. На Forever низкоуровневые задания дают полную репутацию независимо от вашего уровня. Это касается и заданий в зонах {zone:1426}, {zone:1432} и {zone:1437}. После шерсти по желанию выполните задания в зоне {zone:1426}. По скорости набора репутации порядок такой: {area:132} (около 37 в минуту), {area:131} (26), затем карьер (17). После этого сдайте шёлк, магическую ткань и ткань типа «{item:14047}», выполните задания 52–59-го уровня в зонах {zone:1428} и {zone:1452} (около 600 репутации), а затем повторяйте {quest:7806} до превознесения. При каждом приросте репутации с фракцией {faction:47} ещё по четверти получают {zone:1453}, {zone:1457} и изгнанники Гномрегана. Исключение — задания в стартовых зонах 1–10-го уровня. Legacy Diplomat увеличивает каждый прирост максимум на 10%.",
 	-- {item:2592} Wool Cloth · {zone:1432} Loch Modan · {zone:1437} Wetlands
-	["{item:2592}: troggs, gnolls and kobolds in {zone:1432} and the {zone:1437}"] = "",
+	["{item:2592}: troggs, gnolls and kobolds in {zone:1432} and the {zone:1437}"] = "{item:2592}: трогги, гноллы и кобольды в зонах {zone:1432} и {zone:1437}",
 
 	-- Step 2: Coldridge Valley
 	-- {area:131} Kharanos · {npc:658} Sten Stoutarm · {npc:713} Balir Frosthammer · {area:77} Anvilmar
-	["Optional: the Dwarf and Gnome start valley south-west of {area:131}, about 1,100 reputation in 30 minutes at 60. {npc:658} and {npc:713} stand at {area:77}. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "",
+	["Optional: the Dwarf and Gnome start valley south-west of {area:131}, about 1,100 reputation in 30 minutes at 60. {npc:658} and {npc:713} stand at {area:77}. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "По желанию: стартовая долина дворфов и гномов к юго-западу от поселения {area:131}. На 60-м уровне здесь можно набрать около 1100 репутации за 30 минут. {npc:658} и {npc:713} ждут вас в крепости {area:77}. На Forever эти старые задания дают полную репутацию на любом уровне. Если не хотите выполнять задания в долине, пропустите этот шаг.",
 
 	-- Step 3: Coldridge: wolves, troggs and Felix Whindlebolt's things
 	-- {npc:8416} Felix Whindlebolt
-	["Coldridge: wolves, troggs and {npc:8416}'s things"] = "",
+	["Coldridge: wolves, troggs and {npc:8416}'s things"] = "Холодная долина: волки, трогги и вещи, которые потерял {npc:8416}",
 	-- {area:77} Anvilmar · {npc:8416} Felix Whindlebolt
-	["The wolves roam the valley floor; the troggs dig in the camps east of {area:77}; {npc:8416}'s box, chest and bucket lie in the trogg camps."] = "",
+	["The wolves roam the valley floor; the troggs dig in the camps east of {area:77}; {npc:8416}'s box, chest and bucket lie in the trogg camps."] = "Волки бродят по дну долины. Трогги ведут раскопки в лагерях к востоку от крепости {area:77}. Там же лежат ящик, сундук и ведро, которые ищет {npc:8416}.",
 
 	-- Step 4: Coldridge: Anvilmar and Talin Keeneye
 	-- {area:77} Anvilmar · {npc:714} Talin Keeneye
-	["Coldridge: {area:77} and {npc:714}"] = "",
+	["Coldridge: {area:77} and {npc:714}"] = "Холодная долина: {area:77} и {npc:714}",
 
 	-- Step 5: Coldridge: Grelin Whitebeard and the troll cave
 	-- {npc:786} Grelin Whitebeard
-	["Coldridge: {npc:786} and the troll cave"] = "",
+	["Coldridge: {npc:786} and the troll cave"] = "Холодная долина: {npc:786} и пещера троллей",
 	-- {npc:786} Grelin Whitebeard · {area:77} Anvilmar
-	["{npc:786} camps south of {area:77}, at the mouth of the troll cave; the journal lies at the back of the cave."] = "",
+	["{npc:786} camps south of {area:77}, at the mouth of the troll cave; the journal lies at the back of the cave."] = "{npc:786} разбил лагерь к югу от крепости {area:77}, у входа в пещеру троллей. Дневник лежит в самом конце пещеры.",
 
 	-- Step 6: Coldridge: the hot Mornbrew
-	["Coldridge: the hot Mornbrew"] = "",
+	["Coldridge: the hot Mornbrew"] = "Холодная долина: горячий утренний напиток",
 	-- {npc:836} Durnan Furcutter · {area:77} Anvilmar
-	["The Scalding Mornbrew cools in five minutes: run straight to {npc:836} at {area:77}."] = "",
+	["The Scalding Mornbrew cools in five minutes: run straight to {npc:836} at {area:77}."] = "Обжигающий утренний напиток остынет через пять минут. Бегите прямо в крепость {area:77}: там вас ждёт {npc:836}.",
 
 	-- Step 7: Coldridge: on to Kharanos
 	-- {area:131} Kharanos
-	["Coldridge: on to {area:131}"] = "",
+	["Coldridge: on to {area:131}"] = "Холодная долина: дальше — {area:131}",
 	-- {npc:1252} Senir Whitebeard · {area:131} Kharanos
 	["{npc:1252}, in {area:131}"] = "{npc:1252}, здесь: {area:131}",
 	-- {npc:6806} Tannok Frosthammer
@@ -60,105 +60,105 @@ return {
 
 	-- Step 8: Kharanos
 	-- {area:131} Kharanos · {area:133} Gnomeregan · {area:2102} Thunderbrew Distillery · {area:189} Steelgrill's Depot
-	["Optional: {area:131} and the Brewnall and {area:133} roads around it, about 1,300 reputation in 50 minutes at 60. Most givers stand in and around the {area:2102} and at {area:189} east of it. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "",
+	["Optional: {area:131} and the Brewnall and {area:133} roads around it, about 1,300 reputation in 50 minutes at 60. Most givers stand in and around the {area:2102} and at {area:189} east of it. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "Необязательно: {area:131} и окрестные дороги, ведущие в посёлок Пивоваров и город {area:133}. На 60-м уровне — около 1 300 репутации за 50 минут. Основные места с заданиями — {area:2102} (внутри и рядом) и {area:189} к востоку от неё. В Forever за эти старые задания дают полную репутацию на любом уровне. Если не хотите проходить этот узел заданий, пропустите шаг.",
 
 	-- Step 9: Kharanos: the hills and the depot
 	-- {area:131} Kharanos
-	["{area:131}: the hills and the depot"] = "",
+	["{area:131}: the hills and the depot"] = "{area:131}: холмы и посёлок Сталежара",
 	-- {area:131} Kharanos · {area:136} Grizzled Den · {area:133} Gnomeregan
-	["The boars and bears roam around {area:131}; the wendigos live in the {area:136} south-west of town; the leper gnomes at the {area:133} road carry the cogs and gears; Rumbleshot's ammo lies at his camp west of town."] = "",
+	["The boars and bears roam around {area:131}; the wendigos live in the {area:136} south-west of town; the leper gnomes at the {area:133} road carry the cogs and gears; Rumbleshot's ammo lies at his camp west of town."] = "Кабаны и медведи бродят в окрестностях города {area:131}. Вендиго обитают в пещере {area:136} к юго-западу от города. Винтики и шестерёнки добываются с прокажённых гномов у дороги в город {area:133}. Боеприпасы Громострела лежат в его лагере к западу от города.",
 
 	-- Step 10: Kharanos: back in town
 	-- {area:131} Kharanos
-	["{area:131}: back in town"] = "",
+	["{area:131}: back in town"] = "{area:131}: возвращение в город",
 
 	-- Step 11: Kharanos: Brewnall and Frostmane Hold
 	-- {area:131} Kharanos · {quest:287} Frostmane Hold
-	["{area:131}: Brewnall and {quest:287}"] = "",
+	["{area:131}: Brewnall and {quest:287}"] = "{area:131}: посёлок Пивоваров и {quest:287}",
 	-- {npc:1374} Rejold Barleybrew · {area:137} Brewnall Village · {area:131} Kharanos · {quest:287} Frostmane Hold
 	["{npc:1374} stands by {area:137} on the lake north-west of {area:131}; {quest:287} is the troll cave west of it."] = "",
 	["walk to the back of the cave"] = "",
 
 	-- Step 12: Kharanos: last hand-in
 	-- {area:131} Kharanos
-	["{area:131}: last hand-in"] = "",
+	["{area:131}: last hand-in"] = "{area:131}: последняя сдача",
 
 	-- Step 13: The quarry and Amberstill Ranch
 	-- {area:803} Amberstill Ranch
-	["The quarry and {area:803}"] = "",
+	["The quarry and {area:803}"] = "Карьер и {area:803}",
 	-- {zone:1426} Dun Morogh · {npc:264936} Earthseer Farsen · {area:134} Gol'Bolar Quarry · {area:803} Amberstill Ranch
-	["Optional: eastern {zone:1426}, from {npc:264936}'s camp to the {area:134} and {area:803}, about 500 reputation in 30 minutes at 60. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "",
+	["Optional: eastern {zone:1426}, from {npc:264936}'s camp to the {area:134} and {area:803}, about 500 reputation in 30 minutes at 60. Forever pays these old quests in full at any level. Skip this step to skip the hub."] = "Необязательно: восток зоны {zone:1426}. Начните в лагере, где стоит {npc:264936}, затем посетите {area:134} и {area:803}. На 60-м уровне — около 500 репутации за 30 минут. В Forever за эти старые задания дают полную репутацию на любом уровне. Если не хотите проходить этот узел заданий, пропустите шаг.",
 
 	-- Step 14: The quarry: troggs, spies and Vagash
 	-- {npc:1388} Vagash
-	["The quarry: troggs, spies and {npc:1388}"] = "",
+	["The quarry: troggs, spies and {npc:1388}"] = "Карьер: трогги, шпионы и {npc:1388}",
 	-- {area:134} Gol'Bolar Quarry · {npc:1388} Vagash · {area:803} Amberstill Ranch
-	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "",
+	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "Шпионы из клана Чёрного Железа прячутся вокруг лагеря Фарсена. Место раскопок троггов — {area:134}. По холмам над фермой бродит большой снежный барс {npc:1388}; ориентир внизу — {area:803}.",
 
 	-- Step 15: The Reports
 	-- {npc:1274} Senator Barin Redstone
-	["{npc:1274}, in the throne room"] = "",
+	["{npc:1274}, in the throne room"] = "{npc:1274} — в тронном зале",
 
 	-- Step 16: A Donation of Silk
 	-- {item:4306} Silk Cloth · {zone:1437} Wetlands
-	["{item:4306} drops from humanoids level 23 to 40: the Dragonmaw of the {zone:1437}, the Syndicate of Alterac and Arathi, Stranglethorn's trolls."] = "",
+	["{item:4306} drops from humanoids level 23 to 40: the Dragonmaw of the {zone:1437}, the Syndicate of Alterac and Arathi, Stranglethorn's trolls."] = "{item:4306} выпадает с гуманоидов 23–40-го уровней: орков клана Драконьей Пасти (зона: {zone:1437}), членов Синдиката в Альтераке и Арати и троллей Тернистой долины.",
 
 	-- Step 17: A Donation of Mageweave
 	-- {item:4338} Mageweave Cloth · {object:147516} Dark Iron · {zone:1418} Badlands · {zone:1427} Searing Gorge · {zone:1446} Tanaris · {zone:1444} Feralas
-	["{item:4338} drops from humanoids level 35 to 50: the Shadowforge and {object:147516} dwarves of the {zone:1418} and {zone:1427}, the Dunemaul ogres of {zone:1446}, the Hatecrest naga of {zone:1444}."] = "",
+	["{item:4338} drops from humanoids level 35 to 50: the Shadowforge and {object:147516} dwarves of the {zone:1418} and {zone:1427}, the Dunemaul ogres of {zone:1446}, the Hatecrest naga of {zone:1444}."] = "{item:4338} выпадает с гуманоидов 35–50-го уровней: дворфов Тенегорна и клана «{object:147516}» (зоны: {zone:1418} и {zone:1427}), огров из клана Песчаного Молота ({zone:1446}) и наг из клана Гребня Ненависти ({zone:1444}).",
 
 	-- Step 18: A Donation of Runecloth
 	-- {item:14047} Runecloth · {zone:1448} Felwood · {zone:1452} Winterspring · {quest:7806} Additional Runecloth
-	["{item:14047} drops from humanoids level 50 and up: the Scourge cultists and Scarlet Crusade in the Plaguelands, the Deadwood furbolgs of {zone:1448}, the Winterfall furbolgs of {zone:1452}. Keep any {item:14047} past the first 60 for {quest:7806}."] = "",
+	["{item:14047} drops from humanoids level 50 and up: the Scourge cultists and Scarlet Crusade in the Plaguelands, the Deadwood furbolgs of {zone:1448}, the Winterfall furbolgs of {zone:1452}. Keep any {item:14047} past the first 60 for {quest:7806}."] = "{item:14047} выпадает с гуманоидов 50-го уровня и выше: сектантов Плети и бойцов Алого ордена в Чумных землях, фурболгов из племени Мертвого Леса в зоне {zone:1448} и фурболгов из племени Зимней Спячки в зоне {zone:1452}. После первых 60 штук откладывайте остаток ткани ({item:14047}) для задания {quest:7806}.",
 
 	-- Step 19: Ironforge: Royal Historian Archesonus
 	-- {faction:47} Ironforge · {npc:8879} Royal Historian Archesonus · {object:171709} High Seat · {zone:1428} Burning Steppes
-	["These quests are level 52 to 59, so they pay in full at 60: about 600 {faction:47} reputation. {npc:8879} stands beside King Magni in the {object:171709}; he sends you to the ruins of Thaurissan in the {zone:1428}."] = "",
+	["These quests are level 52 to 59, so they pay in full at 60: about 600 {faction:47} reputation. {npc:8879} stands beside King Magni in the {object:171709}; he sends you to the ruins of Thaurissan in the {zone:1428}."] = "Это задания 52–59-го уровня, поэтому на 60-м за них дают полную награду: около 600 репутации с фракцией {faction:47}. {npc:8879} стоит рядом с королём Магни в зале {object:171709} и отправит вас в руины Тауриссана в зоне {zone:1428}.",
 	-- {npc:8879} Royal Historian Archesonus
-	["Hear {npc:8879} out"] = "",
+	["Hear {npc:8879} out"] = "Дослушайте, что скажет {npc:8879}",
 
 	-- Step 20: Morgan's Vigil: Oralius
 	-- {area:2418} Morgan's Vigil · {zone:1428} Burning Steppes · {npc:9177} Oralius · {area:249} Dreadmaul Rock
-	["{area:2418} sits in the south-east of the {zone:1428}, at the top of the pass up from Redridge. {npc:9177} wants the Firegut ogres of {area:249}, north of the Vigil, thinned out; the Brutes keep to the rock's east side."] = "",
+	["{area:2418} sits in the south-east of the {zone:1428}, at the top of the pass up from Redridge. {npc:9177} wants the Firegut ogres of {area:249}, north of the Vigil, thinned out; the Brutes keep to the rock's east side."] = "{area:2418} находится на юго-востоке зоны {zone:1428}, на вершине перевала, куда ведёт дорога из Красногорья. {npc:9177} просит сократить число огров из клана Огненного Чрева. Их обиталище — {area:249}, к северу от Дозора. Громилы держатся с восточной стороны скалы.",
 
 	-- Step 21: Thaurissan and Blackrock Stronghold
 	-- {area:252} Blackrock Stronghold
-	["Thaurissan and {area:252}"] = "",
+	["Thaurissan and {area:252}"] = "Тауриссан и {area:252}",
 	-- {area:251} Flame Crest · {npc:9176} Gor'tesh · {area:254} Blackrock Mountain · {item:11467} Blackrock Medallion · {npc:9177} Oralius · {item:14047} Runecloth · {quest:7806} Additional Runecloth
-	["The Thaurissan relics are the carved stones in the ruins around {area:251}, west along the road: click twelve of them. {npc:9176} and the Blackrock orcs and worgs hold the camps at the foot of {area:254}, further west; each may drop a {item:11467} (about one kill in three), and {npc:9177} wants fifty. The orcs are level 50 and up, so they drop {item:14047} too: keep it for {quest:7806}."] = "",
+	["The Thaurissan relics are the carved stones in the ruins around {area:251}, west along the road: click twelve of them. {npc:9176} and the Blackrock orcs and worgs hold the camps at the foot of {area:254}, further west; each may drop a {item:11467} (about one kill in three), and {npc:9177} wants fifty. The orcs are level 50 and up, so they drop {item:14047} too: keep it for {quest:7806}."] = "Реликвии Тауриссана — резные камни в руинах вокруг лагеря {area:251}. Идите на запад по дороге и нажмите на двенадцать камней. Ещё западнее, у подножия {area:254}, стоят лагеря, где обитают {npc:9176}, орки клана Черной горы и ворги. С каждого может выпасть {item:11467} (примерно с каждого третьего), а {npc:9177} просит пятьдесят медальонов. Орки здесь 50-го уровня и выше, так что с них выпадает и {item:14047}. Оставьте ткань для задания {quest:7806}.",
 
 	-- Step 22: Morgan's Vigil: hand in
 	-- {area:2418} Morgan's Vigil
-	["{area:2418}: hand in"] = "",
+	["{area:2418}: hand in"] = "{area:2418}: сдайте задание",
 
 	-- Step 23: Ironforge: Archesonus again
 	-- {faction:47} Ironforge
-	["{faction:47}: Archesonus again"] = "",
+	["{faction:47}: Archesonus again"] = "{faction:47}: снова к Аркессону",
 	-- {area:1584} Blackrock Depths · {npc:9021} Kharan Mighthammer · {npc:9177} Oralius · {zone:1459} Alterac Valley · {faction:47} Ironforge · {item:17542} Coldtooth Supplies
 	-- plural, as words: Dark Iron Fanny Packs = {item:11468} Dark Iron Fanny Pack · Storm Crystals = {item:17423} Storm Crystal
-	["With a group, {area:1584} pays more: Archesonus's chain goes on with {npc:9021} (100) and The Fate of the Kingdom (Emperor Thaurissan, 150), and {npc:9177} takes 20 Dark Iron Fanny Packs from the dwarves inside (The Good Stuff, 100). {zone:1459}, from level 51, pays {faction:47} too: its one-time quests about 1,900 as your Stormpike standing grows (the {zone:1459} guide walks them), and inside the battle 25 for every 10 Irondeep or {item:17542} and 50 for 5 Storm Crystals, as often as you like."] = "",
+	["With a group, {area:1584} pays more: Archesonus's chain goes on with {npc:9021} (100) and The Fate of the Kingdom (Emperor Thaurissan, 150), and {npc:9177} takes 20 Dark Iron Fanny Packs from the dwarves inside (The Good Stuff, 100). {zone:1459}, from level 51, pays {faction:47} too: its one-time quests about 1,900 as your Stormpike standing grows (the {zone:1459} guide walks them), and inside the battle 25 for every 10 Irondeep or {item:17542} and 50 for 5 Storm Crystals, as often as you like."] = "С группой можно набрать больше репутации в подземелье {area:1584}: цепочку Аркессона продолжают {npc:9021} (100) и «Судьба королевства» (император Тауриссан, 150). Кроме того, {npc:9177} принимает 20 поясных сумок дворфов Черного Железа из подземелья («Хороший товар», 100). С 51-го уровня поле боя {zone:1459} тоже даёт репутацию с фракцией {faction:47}. По мере роста репутации со Стражей Грозовой Вершины разовые задания принесут около 1900; они разобраны в гайде по полю боя {zone:1459}. Во время боя можно сколько угодно раз сдавать по 10 припасов Железного рудника или по 10 припасов ({item:17542}) за 25 репутации, а также по 5 кристаллов бури за 50.",
 
 	-- Step 24: Winterspring: Enraged Wildkin
 	-- {npc:11755} Harlo Wigglesworth · {area:2255} Everlook · {npc:10301} Jaron Stoneshaper · {area:2253} Starfall Village · {area:2245} Mazthoril · {faction:47} Ironforge
-	["{npc:11755} in {area:2255} sends you west to {npc:10301} at {area:2253}. {npc:10301}'s damaged crate and wrecked wagon lie at {area:2245}, down the valley to the south-east; his supplies lie around the wagon and the owlbeasts nearby carry his amulet. The last quest is level 59: 100 {faction:47} in full."] = "",
+	["{npc:11755} in {area:2255} sends you west to {npc:10301} at {area:2253}. {npc:10301}'s damaged crate and wrecked wagon lie at {area:2245}, down the valley to the south-east; his supplies lie around the wagon and the owlbeasts nearby carry his amulet. The last quest is level 59: 100 {faction:47} in full."] = "{npc:11755} из города {area:2255} отправит вас на запад: там вас ждёт {npc:10301}, а место встречи — {area:2253}. Повреждённый ящик и разбитая повозка, которые потерял {npc:10301}, находятся ниже по долине, на юго-востоке, в местности {area:2245}. Припасы разбросаны вокруг повозки, а амулет можно найти у совухов поблизости. Последнее задание — 59-го уровня и даёт полную награду: 100 репутации с фракцией {faction:47}.",
 
 	-- Step 25: Additional Runecloth to Honored
 	-- {quest:7806} Additional Runecloth
 	["{quest:7806} to Honored"] = "{quest:7806} — до уважения",
 	-- {quest:7806} Additional Runecloth · {item:14047} Runecloth · {zone:1426} Dun Morogh · {faction:47} Ironforge · {area:144} Thelsamar · {zone:1432} Loch Modan · {area:150} Menethil Harbor · {zone:1437} Wetlands · {zone:1459} Alterac Valley
-	["{quest:7806}: 50 reputation for 20 {item:14047}, as often as you like. After the four first donations a Human, Night Elf or Gnome stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 {item:14047} (Dwarves start 900 higher: 88 turn-ins; Skyborne start at Neutral 2,000, so 6,400 away: 128, two fewer after Exploring the Alliance). The level 52-59 quests above take 12 turn-ins off; each {zone:1426} hub you did takes 10 to 26 more off. More hubs pay {faction:47} in full at any level in Forever: {area:144} in {zone:1432} (about 3,500 in all) and {area:150} in the {zone:1437} (about 2,500). From level 51 {zone:1459}'s one-time quests add about 1,900. Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your {item:14047} at once."] = "",
+	["{quest:7806}: 50 reputation for 20 {item:14047}, as often as you like. After the four first donations a Human, Night Elf or Gnome stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 {item:14047} (Dwarves start 900 higher: 88 turn-ins; Skyborne start at Neutral 2,000, so 6,400 away: 128, two fewer after Exploring the Alliance). The level 52-59 quests above take 12 turn-ins off; each {zone:1426} hub you did takes 10 to 26 more off. More hubs pay {faction:47} in full at any level in Forever: {area:144} in {zone:1432} (about 3,500 in all) and {area:150} in the {zone:1437} (about 2,500). From level 51 {zone:1459}'s one-time quests add about 1,900. Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your {item:14047} at once."] = "{quest:7806}: партия ткани ({item:14047}) из 20 штук даёт 50 репутации, число сдач не ограничено. После первых четырёх пожертвований у людей, ночных эльфов и гномов будет 700 из 6000 на дружелюбии. До уважения останется 5300: это 106 сдач, или 2120 штук ткани ({item:14047}). У дворфов начальная репутация на 900 выше: им нужно 88 сдач. У Skyborne на старте 2000 на равнодушии, так что останется 6400: это 128 сдач, на две меньше после «Изучения Альянса». Перечисленные выше задания 52–59-го уровня заменят 12 сдач, а задания каждого пройденного центра в зоне {zone:1426} — ещё от 10 до 26. На Forever полную репутацию с фракцией {faction:47} на любом уровне дают и другие центры заданий: {area:144} в зоне {zone:1432} (всего около 3500) и {area:150} в зоне {zone:1437} (около 2500). С 51-го уровня разовые задания поля боя {zone:1459} принесут ещё около 1900. При каждом приросте репутации одного города остальные три города Альянса получают по четверти этой суммы (здесь это не учтено). Сдайте весь запас ткани ({item:14047}) за один раз.",
 
 	-- Step 26: Additional Runecloth to Revered
 	-- {quest:7806} Additional Runecloth
 	["{quest:7806} to Revered"] = "{quest:7806} — до почтения",
 	-- {npc:1261} Veron Amberstill · {item:14047} Runecloth
-	["Honored: in Classic Ironforge's vendors take 10% off for you, {npc:1261}'s rams (20g, the swift ones 200g) included; Forever has not settled it, and guide sites report 5% at Friendly rising to 20% at Exalted. Honored to Revered is 12,000 reputation: 240 turn-ins, 4,800 {item:14047}."] = "",
+	["Honored: in Classic Ironforge's vendors take 10% off for you, {npc:1261}'s rams (20g, the swift ones 200g) included; Forever has not settled it, and guide sites report 5% at Friendly rising to 20% at Exalted. Honored to Revered is 12,000 reputation: 240 turn-ins, 4,800 {item:14047}."] = "Уважение: в Classic торговцы Стальгорна дают скидку 10%. Она действует и на баранов, которых продаёт {npc:1261} (20 золотых, стремительные — 200). В Forever размер скидки пока не подтверждён; по данным сайтов с гайдами, она растёт с 5% при дружелюбии до 20% при превознесении. От уважения до почтения нужно 12 000 репутации: 240 сдач, всего {item:14047} × 4 800.",
 
 	-- Step 27: Additional Runecloth to Exalted
 	-- {quest:7806} Additional Runecloth
 	["{quest:7806} to Exalted"] = "{quest:7806} — до превознесения",
 	-- {item:14047} Runecloth · {npc:1261} Veron Amberstill · {area:803} Amberstill Ranch · {zone:1426} Dun Morogh
-	["Revered to Exalted is 21,000 reputation: 420 turn-ins, 8,400 {item:14047}. At Exalted, {npc:1261} at {area:803} in eastern {zone:1426} sells his rams to other races in Classic; the Ram and Swift Ram guides cover them."] = "",
+	["Revered to Exalted is 21,000 reputation: 420 turn-ins, 8,400 {item:14047}. At Exalted, {npc:1261} at {area:803} in eastern {zone:1426} sells his rams to other races in Classic; the Ram and Swift Ram guides cover them."] = "От почтения до превознесения нужно 21 000 репутации: 420 сдач, всего {item:14047} × 8 400. В Classic при превознесении {npc:1261} продаёт своих баранов и другим расам. Место: {area:803}, восточная часть зоны {zone:1426}. Подробнее — в гайдах «Баран» и «Стремительный баран».",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Dark Adepts and Shadowmages (level 58-60) drop it here; every Scourge kill here also counts toward the {object:92525} (see that guide). The Auction House works too."] = "Адепты Тьмы и темные маги (уровень 58-60) роняют его здесь; каждое убийство Плети здесь также идет в зачет фракции {object:92525} (см. тот гайд). Также можно купить на аукционе.",

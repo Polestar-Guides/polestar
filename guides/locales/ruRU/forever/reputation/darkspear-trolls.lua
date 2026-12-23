@@ -15,24 +15,24 @@ return {
 
 	-- Step 1: Vehena: how it works
 	-- {npc:14727} Vehena
-	["{npc:14727}: how it works"] = "",
+	["{npc:14727}: how it works"] = "{npc:14727}: как это работает",
 	-- {npc:14727} Vehena · {zone:1454} Orgrimmar · {object:172961} Valley of Spirits · {quest:7837} Additional Runecloth · {item:14047} Runecloth · {faction:530} Darkspear Trolls · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {zone:1411} Durotar · {area:414} Zoram Strand · {zone:1440} Ashenvale · {object:3202} Grom'gol
-	["Darkspear reputation comes from quests and cloth. {npc:14727}, the Darkspear cloth quartermaster, stands in {zone:1454}'s {object:172961}. She takes four one-time donations of 60 cloth (150 each) and then {quest:7837}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:530} also gives a quarter as much to {zone:1454}, {zone:1456} and the {zone:1458}. Forever pays low-level quests in full at any level, so {zone:1411}, {area:414} in {zone:1440} and {object:3202} in Stranglethorn pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Darkspear merchants sell to you for 10% less (the Classic rule), the raptor vendor included; at Exalted other races can buy the raptors: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60, once you have mount training. The {faction:530} have no tabard or other reward."] = "",
+	["Darkspear reputation comes from quests and cloth. {npc:14727}, the Darkspear cloth quartermaster, stands in {zone:1454}'s {object:172961}. She takes four one-time donations of 60 cloth (150 each) and then {quest:7837}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:530} also gives a quarter as much to {zone:1454}, {zone:1456} and the {zone:1458}. Forever pays low-level quests in full at any level, so {zone:1411}, {area:414} in {zone:1440} and {object:3202} in Stranglethorn pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Darkspear merchants sell to you for 10% less (the Classic rule), the raptor vendor included; at Exalted other races can buy the raptors: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60, once you have mount training. The {faction:530} have no tabard or other reward."] = "Репутацию с племенем Черного Копья дают за задания и сдачу ткани. Ткань принимает интендант племени {npc:14727} (город: {zone:1454}, район: {object:172961}). Сначала сдайте 4 разовых пожертвования по 60 кусков ткани (по 150 репутации), затем повторяйте {quest:7837} сколько угодно (ткань: {item:14047}, 20 кусков за 50 репутации). Когда растёт репутация с фракцией «{faction:530}», четверть каждого полученного очка засчитывается и каждой из трёх столиц: {zone:1454}, {zone:1456} и {zone:1458}. На Forever низкоуровневые задания дают полную репутацию на любом уровне. Это касается и заданий в следующих местах: {zone:1411}, {area:414} (зона {zone:1440}) и {object:3202} в Тернистой долине. Бонус наследия «Дипломат» добавляет до 10%. При уважении торговцы племени, включая продавца ящеров, дают скидку 10%, как в Classic. При превознесении персонажи других рас, обученные верховой езде, могут купить ящера за 20 золотых на 40-м уровне, а на 60-м — стремительного ящера за 200 золотых. У фракции «{faction:530}» нет ни гербовой накидки, ни других наград.",
 	["her donations are handed in from her window and never enter the log"] = "ее пожертвования сдаются через ее окно и не попадают в журнал",
 
 	-- Step 2: Valley of Trials (optional hub)
 	-- {area:363} Valley of Trials
 	["{area:363} (optional hub)"] = "{area:363} (необязательный узел)",
 	-- {area:363} Valley of Trials · {zone:1454} Orgrimmar · {npc:3143} Gornek · {npc:10176} Kaltunk
-	["Forever pays these old quests in full at any level. The {area:363} is the best of them: about 1,400 {zone:1454} and 1,400 Darkspear reputation in 25 minutes. {npc:3143} waits in the Den, the big hut; {npc:10176} stands outside it."] = "",
+	["Forever pays these old quests in full at any level. The {area:363} is the best of them: about 1,400 {zone:1454} and 1,400 Darkspear reputation in 25 minutes. {npc:3143} waits in the Den, the big hut; {npc:10176} stands outside it."] = "На Forever эти старые задания дают полную репутацию на любом уровне. Лучшее место — {area:363}: за 25 минут можно получить примерно по 1400 репутации с Оргриммаром ({zone:1454}) и племенем Черного Копья. {npc:3143} ждёт в Логове — это большая хижина. {npc:10176} стоит снаружи.",
 	-- {npc:3144} Eitrigg · {zone:1454} Orgrimmar · {quest:787} The New Horde
-	["{npc:3144}, in {zone:1454}: {quest:787}, +50"] = "",
+	["{npc:3144}, in {zone:1454}: {quest:787}, +50"] = "{npc:3144} (город: {zone:1454}): {quest:787}, +50",
 	-- {npc:5765} Ruzan · {quest:792} Vile Familiars
 	["{npc:5765}: {quest:792}, warlocks only"] = "{npc:5765}: {quest:792}, только для чернокнижников",
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Кабаны, оружие и прислужники",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "Учебное оружие лежит на земле в Логове и дальше к северу, среди кабанов.",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: ударьте его {item:16114}",
 	-- {npc:10556} Lazy Peon
@@ -67,7 +67,7 @@ return {
 	-- {area:367} Sen'jin Village
 	["{area:367} (optional hub)"] = "{area:367} (необязательный узел)",
 	-- {area:367} Sen'jin Village · {area:368} Echo Isles · {zone:1454} Orgrimmar · {npc:3188} Master Gadrin · {npc:3304} Master Vornal · {npc:3194} Vel'rin Fang · {npc:7953} Xar'Ti
-	["Forever pays these old quests in full at any level. {area:367} and the {area:368}: about 625 {zone:1454} and 650 Darkspear reputation in 25 minutes. {npc:3188} and {npc:3304} stand by the huts, {npc:3194} near the water, {npc:7953} south of the village."] = "",
+	["Forever pays these old quests in full at any level. {area:367} and the {area:368}: about 625 {zone:1454} and 650 Darkspear reputation in 25 minutes. {npc:3188} and {npc:3304} stand by the huts, {npc:3194} near the water, {npc:7953} south of the village."] = "На Forever эти старые задания дают полную репутацию на любом уровне. {area:367} и {area:368}: за 25 минут примерно 625 репутации со столицей ({zone:1454}) и 650 с племенем Черного Копья. {npc:3188} и {npc:3304} стоят у хижин, {npc:3194} — у воды, {npc:7953} — к югу от деревни.",
 	-- {quest:97225} Forgotten Loa Idols · {quest:805} Report to Sen'jin Village
 	["{quest:97225}, +100: needs {quest:805} from the Den"] = "{quest:97225}, +100: нужно {quest:805} из Логова",
 
@@ -83,7 +83,7 @@ return {
 	-- Step 11: The coast and the road
 	["The coast and the road"] = "Побережье и дорога",
 	-- {quest:97223} Bloodtalon Matriarch
-	["Makrura and surf crawlers walk the beaches east and south of Sen'jin. The {quest:97223} is east of the village."] = "",
+	["Makrura and surf crawlers walk the beaches east and south of Sen'jin. The {quest:97223} is east of the village."] = "Макруры и прибрежные крабы бродят по пляжам к востоку и югу от Сен'джина. Цель задания «{quest:97223}» ищите к востоку от деревни.",
 
 	-- Step 12: Sen'jin Village: hand in
 	-- {area:367} Sen'jin Village
@@ -97,25 +97,25 @@ return {
 	-- {area:362} Razor Hill
 	["{area:362} (optional hub)"] = "{area:362} (необязательный узел)",
 	-- {area:362} Razor Hill · {zone:1411} Durotar · {zone:1454} Orgrimmar · {npc:3142} Orgnil Soulscar · {npc:3139} Gar'Thok · {npc:3191} Cook Torka · {npc:3147} Furl Scornbrow
-	["Forever pays these old quests in full at any level. {area:362} and north {zone:1411}: about 1,650 {zone:1454} and 1,650 Darkspear reputation in 80 minutes. {npc:3142} and {npc:3139} stand in the middle of the town, {npc:3191} by the barracks, {npc:3147} at the edge."] = "",
+	["Forever pays these old quests in full at any level. {area:362} and north {zone:1411}: about 1,650 {zone:1454} and 1,650 Darkspear reputation in 80 minutes. {npc:3142} and {npc:3139} stand in the middle of the town, {npc:3191} by the barracks, {npc:3147} at the edge."] = "На Forever эти старые задания дают полную репутацию на любом уровне. {area:362} и север зоны {zone:1411}: за 80 минут примерно по 1650 репутации со столицей ({zone:1454}) и племенем Черного Копья. {npc:3142} и {npc:3139} стоят в центре поселения, {npc:3191} — у казарм, {npc:3147} — на окраине.",
 	-- {quest:806} Dark Storms · {quest:823} Report to Orgnil
 	["{quest:806}, +100: needs {quest:823} from Sen'jin"] = "{quest:806}, +100: нужно {quest:823} из Сен'джина",
 
 	-- Step 15: Tiragarde Keep
 	-- {area:362} Razor Hill · {npc:3192} Lieutenant Benedict · {object:3239} Benedict's Chest · {item:4881} Aged Envelope · {quest:830} The Admiral's Orders · {item:4870} Canvas Scraps
-	["The keep is south of {area:362} on the coast. {npc:3192} is in the keep's only building; his key opens {object:3239} on the roof, and the {item:4881} inside starts {quest:830}. The sailors and marines drop the {item:4870}."] = "",
+	["The keep is south of {area:362} on the coast. {npc:3192} is in the keep's only building; his key opens {object:3239} on the roof, and the {item:4881} inside starts {quest:830}. The sailors and marines drop the {item:4870}."] = "Крепость стоит на побережье. Отправная точка — {area:362}, оттуда идите на юг. В единственном здании крепости вас ждёт {npc:3192}. Его ключом открывается {object:3239} на крыше. Внутри лежит {item:4881}, с которого начинается задание «{quest:830}». С матросов и морских пехотинцев выпадают {item:4870}.",
 
 	-- Step 16: Razormane Grounds and the Echo Isles
 	-- {area:816} Razormane Grounds · {area:368} Echo Isles
 	["{area:816} and the {area:368}"] = "{area:816} и {area:368}",
 	-- {area:362} Razor Hill · {area:368} Echo Isles · {object:3240} Taillasher Eggs
-	["The Razormane camps are south-west and west of {area:362}. Then head to the {area:368} for the {object:3240}: each nest gives an egg every time."] = "",
+	["The Razormane camps are south-west and west of {area:362}. Then head to the {area:368} for the {object:3240}: each nest gives an egg every time."] = "Отправная точка — {area:362}. Лагеря племени Иглогривых находятся к юго-западу и к западу оттуда. Затем отправляйтесь на {area:368}. Ваша цель — {object:3240}: в каждом гнезде всегда есть яйцо.",
 
 	-- Step 17: Razor Hill: hand in
 	-- {area:362} Razor Hill
 	["{area:362}: hand in"] = "{area:362}: сдать",
 	-- {quest:830} The Admiral's Orders · {npc:3230} Nazgrel · {zone:1454} Orgrimmar
-	["{quest:830}, +100: to {npc:3230} in {zone:1454}"] = "",
+	["{quest:830}, +100: to {npc:3230} in {zone:1454}"] = "{quest:830}, +100: задание принимает {npc:3230}, город — {zone:1454}.",
 
 	-- Step 18: The wreck
 	["The wreck"] = "Кораблекрушение",
@@ -134,7 +134,7 @@ return {
 	-- {area:369} Thunder Ridge · {area:410} Razorwind Canyon
 	["{area:369} and {area:410}"] = "{area:369} и {area:410}",
 	-- {npc:3203} Fizzle Darkstorm · {area:369} Thunder Ridge · {zone:1454} Orgrimmar · {area:410} Razorwind Canyon · {area:362} Razor Hill · {item:4891} Kron's Amulet
-	["{npc:3203} keeps a Burning Blade camp in {area:369}, south of {zone:1454}, among the thunder lizards. The supply sacks lie in {area:410}, north of {area:362}. {item:4891} drops from the crocolisks along the river to the west, about one in ten."] = "",
+	["{npc:3203} keeps a Burning Blade camp in {area:369}, south of {zone:1454}, among the thunder lizards. The supply sacks lie in {area:410}, north of {area:362}. {item:4891} drops from the crocolisks along the river to the west, about one in ten."] = "{npc:3203} держит лагерь Пылающего Клинка среди грозовых ящеров. Место — {area:369}, к югу от города {zone:1454}. Мешки с припасами лежат здесь: {area:410}, к северу от поселения {area:362}. С кроколисков вдоль реки на западе выпадает {item:4891} — примерно с каждого десятого.",
 
 	-- Step 21: Rezlak and Misha
 	-- {npc:3293} Rezlak
@@ -151,23 +151,23 @@ return {
 
 	-- Step 24: Skull Rock
 	-- {quest:828} Margoz · {quest:827} Skull Rock · {zone:1454} Orgrimmar
-	["{quest:828} camps outside {quest:827}, the cave just east of {zone:1454}."] = "",
+	["{quest:828} camps outside {quest:827}, the cave just east of {zone:1454}."] = "{quest:828} разбил лагерь у входа в пещеру {quest:827}. Ближайший город — {zone:1454}, пещера чуть восточнее.",
 
 	-- Step 25: Orgrimmar: Neeru Fireblade and Nazgrel
 	-- {zone:1454} Orgrimmar · {npc:3216} Neeru Fireblade · {npc:3230} Nazgrel
-	["{zone:1454}: {npc:3216} and {npc:3230}"] = "",
+	["{zone:1454}: {npc:3216} and {npc:3230}"] = "{zone:1454}: {npc:3216} и {npc:3230}",
 	-- {quest:829} Neeru Fireblade · {object:172960} Cleft of Shadow · {npc:3230} Nazgrel
-	["{quest:829} is in the {object:172960}; {npc:3230} in Grommash Hold beside Thrall."] = "",
+	["{quest:829} is in the {object:172960}; {npc:3230} in Grommash Hold beside Thrall."] = "{quest:829} ждёт вас в районе «{object:172960}», а {npc:3230} — в крепости Громмаш рядом с Траллом.",
 
 	-- Step 26: Far Watch Post
 	-- {zone:1454} Orgrimmar · {zone:1413} Barrens · {npc:3337} Kargal Battlescar · {quest:809} Ak'Zeloth · {area:379} Far Watch Post
-	["Run out of {zone:1454}'s west gate and over the bridge into the {zone:1413}. {npc:3337} and {quest:809} stand at {area:379}."] = "",
+	["Run out of {zone:1454}'s west gate and over the bridge into the {zone:1413}. {npc:3337} and {quest:809} stand at {area:379}."] = "Отправная точка — {zone:1454}. Выбегите через западные ворота и пересеките мост — за ним {zone:1413}. На заставе ({area:379}) стоят {npc:3337} и {quest:809}.",
 	-- {quest:842} Crossroads Conscription · {npc:3338} Sergra Darkthorn
-	["{quest:842}, +100: to {npc:3338}"] = "",
+	["{quest:842}, +100: to {npc:3338}"] = "{quest:842}, +100: задание принимает {npc:3338}.",
 
 	-- Step 28: Vehena: A Donation of Wool
 	-- {npc:14727} Vehena · {item:14047} Runecloth · {quest:7837} Additional Runecloth
-	["From here it is cloth. Wool, Silk and Mageweave must all be handed in before {npc:14727} offers the {item:14047} donation, and {quest:7837} needs the {item:14047} donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, {item:14047} 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey."] = "",
+	["From here it is cloth. Wool, Silk and Mageweave must all be handed in before {npc:14727} offers the {item:14047} donation, and {quest:7837} needs the {item:14047} donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, {item:14047} 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey."] = "Дальше сдавайте ткань. Сначала сдайте шерсть, шёлк и магическую ткань. Только тогда {npc:14727} предложит пожертвование «{item:14047}». Чтобы открылось задание «{quest:7837}», сначала сдайте пожертвование «{item:14047}». Покупайте ткань на аукционе или добывайте с гуманоидов. Шерсть выпадает на уровнях 15–25, шёлк — 25–40, магическая ткань — 40–50, {item:14047} — с 50-го уровня. На 60-м уровне выбирайте противников не ниже 52-го: остальные для вас серые.",
 	-- {item:2592} Wool Cloth
 	["{item:2592}: the Thistlefur furbolgs drop it about one kill in four"] = "{item:2592}: фурболги Хилствера роняют её примерно с одного убийства из четырёх",
 
@@ -192,22 +192,22 @@ return {
 	-- Step 32: Everlook: A Little Luck
 	-- {quest:969} Luck Be With You · {npc:11755} Harlo Wigglesworth · {area:2255} Everlook · {npc:10307} Witch Doctor Mau'ari · {item:12334} Frostmaul Shards · {area:2249} Frostwhisper Gorge · {zone:1452} Winterspring
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["{quest:969} is level 60, so it pays in full. {npc:11755} in {area:2255} sends you to {npc:10307}, who stands in the same town. The {item:12334} lie on the ground in {area:2249}, the canyon at the south end of {zone:1452}, and the Frostmaul Giants there drop them too (about one in five). The giants are elite level 59 and 60 and stand close together: pick the shards at the edges, pull one giant at a time, or bring a friend."] = "",
+	["{quest:969} is level 60, so it pays in full. {npc:11755} in {area:2255} sends you to {npc:10307}, who stands in the same town. The {item:12334} lie on the ground in {area:2249}, the canyon at the south end of {zone:1452}, and the Frostmaul Giants there drop them too (about one in five). The giants are elite level 59 and 60 and stand close together: pick the shards at the edges, pull one giant at a time, or bring a friend."] = "{quest:969} — задание 60-го уровня, поэтому даёт полную репутацию. Город — {area:2255}. Задание даёт {npc:11755}, а принимает {npc:10307} в том же городе. {item:12334} лежат на земле в каньоне {area:2249} на южной окраине зоны «{zone:1452}». Там же кристаллы выпадают примерно с каждого пятого великана Ледяного Молота. Великаны элитные, 59-го и 60-го уровней, и стоят близко друг к другу. Собирайте осколки по краям, выманивайте великанов по одному или возьмите с собой друга.",
 
 	-- Step 33: Blackrock Mountain, with a group
 	["Blackrock Mountain, with a group"] = "Гора Черной Скалы, с группой",
 	-- {area:1583} Blackrock Spire · {faction:530} Darkspear Trolls · {area:340} Kargath · {zone:1418} Badlands · {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {quest:4903} Warlord's Command · {npc:3144} Eitrigg · {zone:1458} Undercity · {area:978} Zul'Farrak · {zone:1425} Hinterlands
-	["For The Horde! (Rend's head, {area:1583}) and The Lord of Blackrock (Nefarian's head) pay 200 to every Horde city, the {faction:530} included. {area:340} in the {zone:1418} starts the Rend chain: {npc:9077} asks for {quest:98325} first on Forever, then {quest:4903}, {npc:3144}'s Wisdom and For The Horde!. Take them when your group goes. The Spider God chain of the {zone:1458} guide ({area:978} and the {zone:1425}) pays 225 Darkspear on the way."] = "",
+	["For The Horde! (Rend's head, {area:1583}) and The Lord of Blackrock (Nefarian's head) pay 200 to every Horde city, the {faction:530} included. {area:340} in the {zone:1418} starts the Rend chain: {npc:9077} asks for {quest:98325} first on Forever, then {quest:4903}, {npc:3144}'s Wisdom and For The Horde!. Take them when your group goes. The Spider God chain of the {zone:1458} guide ({area:978} and the {zone:1425}) pays 225 Darkspear on the way."] = "«За Орду!» (голова Ренда, {area:1583}) и «Владыка Черной горы» (голова Нефариана) дают по 200 репутации со всеми городами Орды, включая фракцию «{faction:530}». Цепочка Ренда начинается здесь: {zone:1418}, {area:340}. На Forever {npc:9077} сначала даёт задание «{quest:98325}». Далее по порядку: «{quest:4903}», «Мудрость Эйтригга» (нужный NPC — {npc:3144}) и «За Орду!». Берите их, когда туда отправится ваша группа. Цепочка «Паучья богиня» из гайда «{zone:1458}» ({area:978} и {zone:1425}) попутно даст 225 репутации с племенем Черного Копья.",
 	-- {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {quest:4903} Warlord's Command
-	["{npc:9077}: {quest:98325} (unlocks {quest:4903})"] = "",
+	["{npc:9077}: {quest:98325} (unlocks {quest:4903})"] = "{npc:9077}: {quest:98325} (открывает задание «{quest:4903}»)",
 	-- {npc:9077} Warlord Goretooth · {quest:4903} Warlord's Command
-	["{npc:9077}: {quest:4903}, a group of five"] = "",
+	["{npc:9077}: {quest:4903}, a group of five"] = "{npc:9077}: {quest:4903}, группа из пяти игроков",
 
 	-- Step 34: Additional Runecloth to Honored
 	-- {quest:7837} Additional Runecloth
 	["{quest:7837} to Honored"] = "{quest:7837} — до уважения",
 	-- {quest:7837} Additional Runecloth · {item:14047} Runecloth
-	["{quest:7837}: 20 {item:14047} for 50 reputation, as often as you like. Friendly to Honored is 6,000: 120 hand-ins, 2,400 {item:14047}, less what the quests gave you (a troll starts at Friendly 1,000: 100 hand-ins; an Undead or Skyborne at Neutral 2,000 first needs 20 more to reach Friendly). Hand in every 20 you carry, one after another."] = "",
+	["{quest:7837}: 20 {item:14047} for 50 reputation, as often as you like. Friendly to Honored is 6,000: 120 hand-ins, 2,400 {item:14047}, less what the quests gave you (a troll starts at Friendly 1,000: 100 hand-ins; an Undead or Skyborne at Neutral 2,000 first needs 20 more to reach Friendly). Hand in every 20 you carry, one after another."] = "{quest:7837}: сдавайте ткань ({item:14047}) по 20 штук за 50 репутации без ограничений. От дружелюбия до уважения нужно 6 000 репутации: 120 сдач ({item:14047} — 2 400 шт.), а если вы уже получили репутацию за задания, то меньше. Тролль начинает с дружелюбия (1 000), ему хватит 100 сдач. У нежити и небеснорождённых сначала равнодушие (2 000): до дружелюбия нужны ещё 20 сдач. Сдавайте всю ткань подряд партиями по 20.",
 
 	-- Step 35: Additional Runecloth to Revered
 	-- {quest:7837} Additional Runecloth
@@ -219,9 +219,9 @@ return {
 	-- {quest:7837} Additional Runecloth
 	["{quest:7837} to Exalted"] = "{quest:7837} — до превознесения",
 	-- {item:14047} Runecloth · {npc:7952} Zjolnir · {area:367} Sen'jin Village
-	["Revered to Exalted is 21,000: 420 hand-ins, 8,400 {item:14047}. At Exalted, {npc:7952} in {area:367} sells the raptors to every Horde race: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60 (Forever's prices); in Classic other races needed Exalted to buy them."] = "",
+	["Revered to Exalted is 21,000: 420 hand-ins, 8,400 {item:14047}. At Exalted, {npc:7952} in {area:367} sells the raptors to every Horde race: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60 (Forever's prices); in Classic other races needed Exalted to buy them."] = "От почтения до превознесения нужно 21 000 репутации: 420 сдач ({item:14047} — 8 400 шт.). При превознесении {npc:7952} продаёт ящеров всем расам Орды. Место — {area:367}. Цены на Forever: 20 золотых за ящера для 40-го уровня, 200 золотых за стремительного ящера для 60-го. В Classic другим расам для покупки требовалось превознесение.",
 	-- {npc:7952} Zjolnir
-	["{npc:7952}: the raptors"] = "",
+	["{npc:7952}: the raptors"] = "{npc:7952}: ездовые ящеры",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Dark Adepts and Shadowmages (level 58-60) drop it here; every Scourge kill here also counts toward the {object:92525} (see that guide). The Auction House works too."] = "Адепты Тьмы и темные маги (уровень 58-60) роняют его здесь; каждое убийство Плети здесь также идет в зачет фракции {object:92525} (см. тот гайд). Также можно купить на аукционе.",

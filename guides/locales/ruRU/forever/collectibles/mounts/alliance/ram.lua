@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь верховой езде",
 	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:97018} Learning to Ride
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:97018}, as you train: it sends you to {npc:1261} for your free first ram. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 40 {npc:4772} teaches {skill:762} to Dwarves for 100g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:97018}, as you train: it sends you to {npc:1261} for your free first ram. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{area:803} находится к востоку от города {area:131}, на дороге в зону {zone:1432}. {npc:4772} стоит рядом с баранами, которых держит {npc:1261}. На 40-м уровне {npc:4772} обучает дворфов навыку «{skill:762}» за 100 золотых (на 10% дешевле при уважении фракции {faction:47}). Во время обучения {npc:4772} предложит задание «{quest:97018}». Примите его: вашего первого барана бесплатно выдаст {npc:1261}. Персонажи других рас осваивают навык «{skill:762}» и получают свой первый бесплатный транспорт у учителя верховой езды своей расы.",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "{npc:4772}, учитель верховой езды",
 
@@ -24,14 +24,14 @@ return {
 
 	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding
-	["{spell:826} for other races"] = "",
+	["{spell:826} for other races"] = "{spell:826} для других рас",
 	-- {spell:826} Ram Riding · {skill:762} Riding · {npc:4772} Ultham Ironhorn · {faction:47} Ironforge
-	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "",
+	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "Этих баранов может купить любой персонаж Альянса, но для езды нужен ещё и навык {spell:826}. Только дворфы получают его вместе с навыком {skill:762}. Остальных обучает {npc:4772}, но для этого нужно превознесение у фракции {faction:47} (см. гайд «Отношение Стальгорна»). До тех пор не покупайте барана для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите цвет",
 	-- {npc:1261} Veron Amberstill
-	["Your first ram is free through the quest above. {npc:1261} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first ram is free through the quest above. {npc:1261} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Первого барана вы получите бесплатно за задание выше. {npc:1261} продаёт баранов других мастей (в клиенте Forever — по 20 золотых). Покупайте, только если хотите.",
 	-- {item:5864} Gray Ram
 	["{item:5864}, 20g"] = "{item:5864}, 20 з.",
 	-- {item:5872} Brown Ram

@@ -10,16 +10,16 @@ return {
 	-- {npc:10260} Kibler · {area:251} Flame Crest
 	["{npc:10260} at {area:251}"] = "{npc:10260} ({area:251})",
 	-- {npc:10260} Kibler · {area:251} Flame Crest · {zone:1428} Burning Steppes · {area:254} Blackrock Mountain · {item:12264} Worg Carrier
-	["{npc:10260} stands inside the cave at {area:251}, the camp in northern {zone:1428} east of {area:254}. He also gives {npc:10260}'s Exotic Pets (the {item:12264}): take both, they are done in the same run."] = "",
+	["{npc:10260} stands inside the cave at {area:251}, the camp in northern {zone:1428} east of {area:254}. He also gives {npc:10260}'s Exotic Pets (the {item:12264}): take both, they are done in the same run."] = "{npc:10260} стоит в пещере в лагере {area:251} на севере зоны {zone:1428}. Ориентир к западу от лагеря — {area:254}. Он также даёт задание «Экзотические питомцы» (дающий задание — {npc:10260}, награда — {item:12264}). Возьмите оба задания: их можно выполнить за один заход.",
 
 	-- Step 2: Lower Blackrock Spire
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "{area:1583}: нижняя часть",
 	-- {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {npc:10596} Mother Smolderweb
 	-- plural, as words: Spire Spider Eggs = {item:12530} Spire Spider Egg
-	["Lower {area:1583} is a group of five, level 55-60, inside {area:254}. The Spire Spider Eggs lie around {npc:10596}'s nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer."] = "",
+	["Lower {area:1583} is a group of five, level 55-60, inside {area:254}. The Spire Spider Eggs lie around {npc:10596}'s nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer."] = "{area:1583}, нижняя часть — подземелье для группы из пяти игроков 55–60-го уровня внутри {area:254}. В Туннелях Ползучей Сети, в паучьих залах, ищите гнездо, где обитает {npc:10596}. Вокруг него лежат яйца пауков Вершины: нажимайте на них, пока не соберёте 15 яиц (по 1–3 за раз). При сборе могут вылупиться паучки, которые больно бьют. По словам игроков, в рейде яйца собрать нельзя, так что идите группой не больше пяти человек.",
 	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
-	["Lower {area:1583} ({zone:1428} entrance)"] = "",
+	["Lower {area:1583} ({zone:1428} entrance)"] = "{area:1583}, нижняя часть (вход со стороны зоны {zone:1428})",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler

@@ -23,31 +23,31 @@ return {
 
 	-- Step 3: Boarton Shadetotem
 	-- {npc:205729} Boarton Shadetotem · {zone:1456} Thunder Bluff · {item:206176} Mortar and Pestle
-	["Back to {npc:205729} in {zone:1456}. He gives you the {item:206176} for his next test."] = "",
+	["Back to {npc:205729} in {zone:1456}. He gives you the {item:206176} for his next test."] = "Вернитесь в город {zone:1456}. Вас ждёт {npc:205729}. Для следующего испытания он выдаст вам предмет {item:206176}.",
 
 	-- Step 4: Windfury Cones
 	-- plural, as words: Windfury Cones = {item:206170} Windfury Cone
-	["Windfury Cones"] = "",
+	["Windfury Cones"] = "Шишки Ярости Ветра",
 	-- {area:819} Windfury Ridge · {zone:1456} Thunder Bluff · {item:206176} Mortar and Pestle
 	-- plural, as words: Windfury Cones = {item:206170} Windfury Cone
-	["Windfury Cones lie on the ground under the harpies' nest trees on {area:819}, north-west of {zone:1456}; the harpies do not drop them. The Windfury Sorceresses (level 9-10) and Matriarchs (10-11) there stand close together: pick the cones from the edges. Once you have eight, use the {item:206176} to grind them."] = "",
-	["the mortar takes all eight"] = "",
+	["Windfury Cones lie on the ground under the harpies' nest trees on {area:819}, north-west of {zone:1456}; the harpies do not drop them. The Windfury Sorceresses (level 9-10) and Matriarchs (10-11) there stand close together: pick the cones from the edges. Once you have eight, use the {item:206176} to grind them."] = "Место сбора — {area:819}, к северо-западу от города {zone:1456}. Шишки Ярости Ветра лежат на земле под деревьями с гнёздами гарпий. С самих гарпий они не падают. Колдуньи из стаи Ярости Ветра (уровни 9–10) и матриархи (10–11) стоят близко друг к другу, поэтому собирайте шишки по краям. Когда наберёте восемь, разотрите их с помощью предмета {item:206176}.",
+	["the mortar takes all eight"] = "Ступка расходует все восемь шишек",
 	-- {item:206175} Pine Salve
-	["grind the eight cones into the {item:206175}"] = "",
+	["grind the eight cones into the {item:206175}"] = "Разотрите восемь шишек. Получится {item:206175}.",
 
 	-- Step 5: Boarton Shadetotem
 	-- {npc:205729} Boarton Shadetotem · {item:206344} Knife Set
-	["Back to {npc:205729}. He hands you the {item:206344} for the last test."] = "",
+	["Back to {npc:205729}. He hands you the {item:206344} for the last test."] = "Вернитесь туда, где вас ждёт {npc:205729}. Для последнего испытания он выдаст вам предмет {item:206344}.",
 
 	-- Step 6: Raw Brilliant Smallfish
 	-- {item:6291} Raw Brilliant Smallfish · {npc:8674} Auctioneer Stampi · {npc:3028} Kah Mistrunner · {skill:356} Fishing · {npc:3029} Sewa Mistrunner · {item:6256} Fishing Pole · {item:6529} Shiny Bauble · {item:206344} Knife Set
-	["Buy a {item:6291} at the Auction House ({npc:8674}, north of the pool), or fish one yourself: {npc:3028} trains {skill:356} and {npc:3029} beside him sells the {item:6256} and a {item:6529}; the pool on the main mesa gives smallfish at any skill. Then use the {item:206344} on it, wherever you are."] = "",
+	["Buy a {item:6291} at the Auction House ({npc:8674}, north of the pool), or fish one yourself: {npc:3028} trains {skill:356} and {npc:3029} beside him sells the {item:6256} and a {item:6529}; the pool on the main mesa gives smallfish at any skill. Then use the {item:206344} on it, wherever you are."] = "Купите на аукционе {item:6291} ({npc:8674} стоит к северу от пруда) или поймайте сами: {npc:3028} обучает навыку «{skill:356}», а стоящий рядом {npc:3029} продаёт {item:6256} и {item:6529}. В пруду на центральном плато рыбка ловится при любом уровне навыка. Затем примените к рыбке {item:206344} — это можно сделать где угодно.",
 	-- {item:6291} Raw Brilliant Smallfish
-	["{item:6291}: the Auction House, or the pool; the knife takes it"] = "",
+	["{item:6291}: the Auction House, or the pool; the knife takes it"] = "{item:6291}: купите на аукционе или поймайте в пруду, затем разделайте ножом",
 	-- {item:206345} Fish Chunks · {npc:205729} Boarton Shadetotem
-	["fillet the smallfish into {item:206345} (where players did it, on the way back to {npc:205729})"] = "",
+	["fillet the smallfish into {item:206345} (where players did it, on the way back to {npc:205729})"] = "Разделайте рыбку, чтобы получить {item:206345} (здесь игроки делали это на обратном пути к NPC {npc:205729}).",
 
 	-- Step 7: Boarton Shadetotem
 	-- {npc:205729} Boarton Shadetotem · {item:277988} Hoof-Holstered Blade · {item:278002} Valley Cosh
-	["Take your weapon from {npc:205729}: the {item:277988} or the {item:278002}."] = "",
+	["Take your weapon from {npc:205729}: the {item:277988} or the {item:278002}."] = "{npc:205729} предлагает оружие. Заберите одно на выбор: {item:277988} или {item:278002}.",
 }

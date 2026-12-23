@@ -20,16 +20,16 @@ return {
 
 	-- Step 3: Jennea Cannon
 	-- {npc:5497} Jennea Cannon · {object:2101} Mage Quarter · {item:7247} Chest of Containment Coffers · {item:7308} Cantation of Manifestation
-	["{npc:5497} stands at the top of the Wizard's Sanctum, the violet tower of the {object:2101}: climb the spiral ramp and take the portal near the top. The {item:7247} and the {item:7308} lie on the table behind her (both come back 5 minutes after someone takes them). You hand both in at the end, so keep them."] = "",
+	["{npc:5497} stands at the top of the Wizard's Sanctum, the violet tower of the {object:2101}: climb the spiral ramp and take the portal near the top. The {item:7247} and the {item:7308} lie on the table behind her (both come back 5 minutes after someone takes them). You hand both in at the end, so keep them."] = "{npc:5497} стоит наверху в Святилище магов. Ищите фиолетовую башню в районе {object:2101}: поднимитесь по спиральному пандусу и войдите в портал почти у самой вершины. На столе за ней лежат {item:7247} и {item:7308}. Если кто-то их забрал, через 5 минут они появятся снова. Сохраните оба предмета: в конце их нужно сдать.",
 
 	-- Step 4: The Blue Recluse
 	-- {object:2169} The Blue Recluse · {object:2101} Mage Quarter · {item:7308} Cantation of Manifestation · {spell:122} Frost Nova · {item:7247} Chest of Containment Coffers · {item:7292} Filled Containment Coffer
 	-- plural, as words: Rift Spawns = {npc:6492} Rift Spawn
-	["{object:2169} is the tavern in the {object:2101}. Read the {item:7308} inside to make the invisible Rift Spawns (level 16-17) show: in the basement it brings out one, on the balcony or in the kitchen two, in the main room or by the door three, so read it downstairs. They hit hard and break out of {spell:122} fast. Beat one down: it does not die but sits stunned with a spiral over its head; use the {item:7247} on it while it is stunned, then click the {item:7292} it leaves on the floor (clicking before it appears wastes a charge). You need three, and the cantation works only once every 5 minutes (logging out does not reset it), so plan on three rounds."] = "",
+	["{object:2169} is the tavern in the {object:2101}. Read the {item:7308} inside to make the invisible Rift Spawns (level 16-17) show: in the basement it brings out one, on the balcony or in the kitchen two, in the main room or by the door three, so read it downstairs. They hit hard and break out of {spell:122} fast. Beat one down: it does not die but sits stunned with a spiral over its head; use the {item:7247} on it while it is stunned, then click the {item:7292} it leaves on the floor (clicking before it appears wastes a charge). You need three, and the cantation works only once every 5 minutes (logging out does not reset it), so plan on three rounds."] = "{object:2169} — таверна в районе {object:2101}. Внутри прочтите свиток {item:7308}, чтобы увидеть невидимых порождений разлома (16–17-й уровень). Читайте в подвале: там появится одно порождение, на балконе или на кухне — два, в общем зале или у двери — три. Они сильно бьют и быстро вырываются из-под действия заклинания {spell:122}. Бейте одно порождение: вместо того чтобы умереть, оно сядет оглушённое, со спиралью над головой. Пока оно оглушено, примените к нему {item:7247}. На полу появится {item:7292} — нажмите на неё. Если нажать раньше, заряд пропадёт зря. Нужно три шкатулки, а свиток срабатывает лишь раз в 5 минут (выход из игры не сбрасывает таймер), так что рассчитывайте на три захода.",
 	-- {npc:6492} Rift Spawn
-	["{npc:6492}, down to the stun"] = "",
+	["{npc:6492}, down to the stun"] = "{npc:6492} — бейте до оглушения",
 	-- {item:7247} Chest of Containment Coffers · {npc:6492} Rift Spawn
-	["{item:7247}, on the stunned {npc:6492}"] = "",
+	["{item:7247}, on the stunned {npc:6492}"] = "{item:7247} — примените, пока {npc:6492} оглушено",
 
 	-- Step 5: Back to Jennea Cannon
 	-- {npc:5497} Jennea Cannon
@@ -37,7 +37,7 @@ return {
 
 	-- Step 6: Linen Cloth
 	-- {item:2589} Linen Cloth · {area:149} Silver Stream Mine · {object:2096} Trade District
-	["Any humanoid drops {item:2589}, and the Tunnel Rats in the {area:149} drop it while you gather the gems; the Auction House in the {object:2096} sells it. You hand in ten."] = "",
+	["Any humanoid drops {item:2589}, and the Tunnel Rats in the {area:149} drop it while you gather the gems; the Auction House in the {object:2096} sells it. You hand in ten."] = "{item:2589} выпадает с любых гуманоидов. Пока собираете самоцветы, его можно добыть с кобольдов-туннельщиков в локации {area:149} или купить на аукционе в районе {object:2096}. Сдайте десять штук.",
 	-- {item:2589} Linen Cloth
 	["{item:2589}: humanoids, or the Auction House"] = "{item:2589}: гуманоиды или аукцион",
 
@@ -45,7 +45,7 @@ return {
 	-- {area:149} Silver Stream Mine
 	["The {area:149}"] = "{area:149}",
 	-- {area:2257} Deeprun Tram · {zone:1455} Ironforge · {zone:1432} Loch Modan · {area:149} Silver Stream Mine · {area:144} Thelsamar · {object:271} Miners' League Crates
-	["Take the {area:2257} to {zone:1455}, then the road east through the South Gate tunnel into {zone:1432}. The {area:149} is at the north end of the loch, north of {area:144}; Tunnel Rat kobolds hold it. The gems come only from the tall stacked {object:271} (the cursor shows a cog over them; single boxes hold nothing): every crate gives one, there are fourteen and they come back after 3 to 5 minutes. You may have to go as deep as the end chamber for six. The same crates serve the dwarves' Filthy Paws quest."] = "",
+	["Take the {area:2257} to {zone:1455}, then the road east through the South Gate tunnel into {zone:1432}. The {area:149} is at the north end of the loch, north of {area:144}; Tunnel Rat kobolds hold it. The gems come only from the tall stacked {object:271} (the cursor shows a cog over them; single boxes hold nothing): every crate gives one, there are fourteen and they come back after 3 to 5 minutes. You may have to go as deep as the end chamber for six. The same crates serve the dwarves' Filthy Paws quest."] = "Сядьте на {area:2257} до города {zone:1455}, затем идите по дороге на восток через туннель Южных ворот в зону {zone:1432}. {area:149} находится у северной оконечности озера, севернее посёлка {area:144}. Рудник захватили кобольды-туннельщики. Самоцветы есть только в высоких штабелях с названием «{object:271}»: при наведении курсор становится шестерёнкой. Одиночные ящики пусты. Каждый штабель даёт один самоцвет; всего их четырнадцать, они появляются снова через 3–5 минут. Чтобы собрать шесть самоцветов, возможно, придётся дойти до последнего зала. Эти же ящики нужны дворфам для задания «Грязные лапы».",
 
 	-- Step 8: Wynne Larson
 	-- {zone:1453} Stormwind · {npc:1309} Wynne Larson · {object:23296} Larson Clothiers · {object:2101} Mage Quarter

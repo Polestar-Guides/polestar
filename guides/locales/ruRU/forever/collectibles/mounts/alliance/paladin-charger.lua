@@ -17,44 +17,44 @@ return {
 	-- Step 2: Lord Grayson Shadowbreaker
 	-- {spell:23214} Summon Charger · {area:2279} Stratholme · {area:2057} Scholomance · {item:14047} Runecloth · {item:8836} Arthas' Tears · {npc:6171} Duthorian Rall
 	-- plural, as words: Arcanite Bars = {item:12360} Arcanite Bar
-	["The {spell:23214} chain is long: {area:2279}, Dire Maul West and {area:2057} with a group, 350 gold in donations, and materials worth several hundred more (6 Arcanite Bars, 40 {item:14047}, 10 {item:8836}, two diamonds). Start saving early. Lord Grayson stands in the Cathedral of Light, {npc:6171} nearby."] = "",
+	["The {spell:23214} chain is long: {area:2279}, Dire Maul West and {area:2057} with a group, 350 gold in donations, and materials worth several hundred more (6 Arcanite Bars, 40 {item:14047}, 10 {item:8836}, two diamonds). Start saving early. Lord Grayson stands in the Cathedral of Light, {npc:6171} nearby."] = "Цепочка заданий на «{spell:23214}» длинная. Вас ждут три похода с группой: {area:2279}, западное крыло Забытого Города и {area:2057}. Понадобятся 350 золотых на пожертвования и еще несколько сотен на материалы: 6 арканитовых слитков, {item:14047} — 40 шт., {item:8836} — 10 шт. и два алмаза. Начинайте копить заранее. Лорд Грейсон стоит в Соборе Света, рядом с ним — {npc:6171}.",
 	-- {npc:6171} Duthorian Rall
 	["{npc:6171}, Cathedral of Light"] = "{npc:6171}, Собор Света",
 
 	-- Step 3: High Priest Rohan
 	-- {npc:11406} High Priest Rohan · {object:32386} Hall of Mysteries · {zone:1455} Ironforge · {object:32362} Mystic Ward
-	["{npc:11406}, the priest trainer, walks about the {object:32386} in {zone:1455}'s {object:32362}. He gives you his censer for a donation of 150 gold, taken at the hand-in. Keep the censer."] = "",
+	["{npc:11406}, the priest trainer, walks about the {object:32386} in {zone:1455}'s {object:32362}. He gives you his censer for a donation of 150 gold, taken at the hand-in. Keep the censer."] = "Учитель жрецов {npc:11406} ходит по залу {object:32386} (город {zone:1455}, район {object:32362}). Он отдаст вам свою курильницу за пожертвование в 150 золотых. Деньги спишутся при сдаче задания. Сохраните курильницу.",
 	-- {npc:11406} High Priest Rohan
 	["{npc:11406}: 150 gold"] = "{npc:11406}: 150 золотых",
 
 	-- Step 4: Back to Lord Grayson
 	["Back to Lord Grayson"] = "Обратно к лорду Грейсону",
 	-- {item:18752} Exorcism Censer · {area:2627} Terrordale
-	["Lord Grayson blesses the censer into the {item:18752} for {area:2627}."] = "",
+	["Lord Grayson blesses the censer into the {item:18752} for {area:2627}."] = "Лорд Грейсон благословит курильницу. Получится {item:18752}, которая понадобится в зоне {area:2627}.",
 
 	-- Step 5: Fly to Chillwind Camp
 	-- {area:3197} Chillwind Camp
 	["Fly to {area:3197}"] = "Летите сюда: {area:3197}",
 	-- {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {area:2627} Terrordale
-	["Fly to {area:3197} in the {zone:1422} for the ride to {area:2627}."] = "",
+	["Fly to {area:3197} in the {zone:1422} for the ride to {area:2627}."] = "Летите в {area:3197} (зона {zone:1422}), а оттуда отправляйтесь верхом в зону {area:2627}.",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Распорядитель полетов: {zone:1453}",
 
 	-- Step 6: Terrordale
 	-- {area:2627} Terrordale · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {area:2619} Thondroril River
-	["{area:2627} lies in the far north-west of the {zone:1423}, west of the {area:2279} gates: from {area:3197} in the {zone:1422}, ride north-east over the {area:2619}."] = "",
+	["{area:2627} lies in the far north-west of the {zone:1423}, west of the {area:2279} gates: from {area:3197} in the {zone:1422}, ride north-east over the {area:2619}."] = "{area:2627} находится на крайнем северо-западе зоны {zone:1423}, к западу от ворот города {area:2279}. Отправляйтесь из {area:3197} (зона {zone:1422}) на северо-восток и пересеките {area:2619}.",
 
 	-- Step 7: Exorcising Terrordale
 	-- {object:179747} Terrordale Haunting Spirit · {item:18752} Exorcism Censer · {spell:7713} Wailing Dead · {spell:2878} Turn Undead
 	-- plural, as words: Terrordale Spirits = {npc:14564} Terrordale Spirit
-	["Stand inside a green glowing patch on the ground (a {object:179747}; some are inside the ruined houses) when activating the {item:18752}: up to three Terrordale Spirits (level 59-60) rise and attack. Their {spell:7713} lowers all your stats by 30%: fight them one at a time and use {spell:2878}. The patches come back quickly; several paladins can work side by side."] = "",
+	["Stand inside a green glowing patch on the ground (a {object:179747}; some are inside the ruined houses) when activating the {item:18752}: up to three Terrordale Spirits (level 59-60) rise and attack. Their {spell:7713} lowers all your stats by 30%: fight them one at a time and use {spell:2878}. The patches come back quickly; several paladins can work side by side."] = "Встаньте на светящееся зелёное пятно на земле ({object:179747}) и активируйте предмет {item:18752}. Такие пятна есть и внутри разрушенных домов. Появятся и нападут до трёх духов Долины Ужаса (59–60-й уровень). Их способность {spell:7713} снижает все ваши характеристики на 30%. Сражайтесь с духами по одному и применяйте заклинание {spell:2878}. Пятна быстро появляются снова, так что несколько паладинов могут выполнять задание рядом.",
 	-- {item:18752} Exorcism Censer
-	["{item:18752}, inside a green patch"] = "",
+	["{item:18752}, inside a green patch"] = "{item:18752}: используйте на зелёном пятне",
 	-- plural, as words: Terrordale Spirits = {npc:14564} Terrordale Spirit
 	["Terrordale Spirits x25"] = "Духи долины Ужаса x25",
 
 	-- Step 8: Lord Grayson Shadowbreaker
-	["Lord Grayson takes the censer back."] = "",
+	["Lord Grayson takes the censer back."] = "Лорд Грейсон заберёт курильницу обратно.",
 
 	-- Step 9: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {zone:1453} Stormwind · {object:28027} Dwarven District · {item:18753} Arcanite Barding
@@ -64,30 +64,30 @@ return {
 	-- {npc:1416} Grimand Elmore
 	["{npc:1416}'s materials"] = "Материалы {npc:1416}",
 	-- {item:14047} Runecloth · {area:2255} Everlook · {area:2577} Dire Maul · {item:8836} Arthas' Tears · {skill:182} Herbalism · {area:3197} Chillwind Camp · {item:12360} Arcanite Bar · {item:12359} Thorium Bar · {item:12363} Arcane Crystal
-	["{item:14047} drops from humanoids of level 50 and up ({area:2255}'s Bruisers, the Scarlet Crusade in the Plaguelands, the {area:2577} ogres). {item:8836} is a Plaguelands herb ({skill:182} 220), common around {area:3197}. An {item:12360} is an alchemist's transmute from a {item:12359} and an {item:12363}, once every two days per alchemist: ask a guild alchemist early, or buy the bars. The Auction House sells all three."] = "",
+	["{item:14047} drops from humanoids of level 50 and up ({area:2255}'s Bruisers, the Scarlet Crusade in the Plaguelands, the {area:2577} ogres). {item:8836} is a Plaguelands herb ({skill:182} 220), common around {area:3197}. An {item:12360} is an alchemist's transmute from a {item:12359} and an {item:12363}, once every two days per alchemist: ask a guild alchemist early, or buy the bars. The Auction House sells all three."] = "{item:14047} выпадает с гуманоидов 50-го уровня и выше: с костоломов в городе {area:2255}, бойцов Алого ордена в Чумных землях и огров в подземелье {area:2577}. {item:8836} — трава из Чумных земель. Для сбора нужен навык {skill:182} 220; трава часто встречается вокруг {area:3197}. {item:12360} получают трансмутацией. Реагенты: {item:12359} и {item:12363}. Каждый алхимик может выполнить трансмутацию лишь раз в два дня, поэтому заранее договоритесь с алхимиком из гильдии или купите готовые слитки. Все три материала продаются на аукционе.",
 	-- {item:14047} Runecloth
-	["{item:14047} x40"] = "",
+	["{item:14047} x40"] = "{item:14047} ×40",
 	-- {item:8836} Arthas' Tears
-	["{item:8836} x10"] = "",
+	["{item:8836} x10"] = "{item:8836} ×10",
 	-- plural, as words: Arcanite Bars = {item:12360} Arcanite Bar
 	["Arcanite Bars x6: an alchemist, or the Trade District Auction House"] = "Арканитовые слитки x6: алхимик или аукцион в Торговом квартале",
 
 	-- Step 11: Stratholme Holy Water
 	-- {area:2279} Stratholme · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Stratholme Supply Crates = {object:181085} Stratholme Supply Crate
-	["{area:2279} is a dungeon for a group of five at 58-60, at the north end of the {zone:1423}. Stratholme Supply Crates along the streets of both halves hold the Holy Water, one to three each; they come back after three minutes. Some crates let out a swarm of plagued rats or maggots: be ready. The main gate (the Scarlet half) needs no key."] = "",
+	["{area:2279} is a dungeon for a group of five at 58-60, at the north end of the {zone:1423}. Stratholme Supply Crates along the streets of both halves hold the Holy Water, one to three each; they come back after three minutes. Some crates let out a swarm of plagued rats or maggots: be ready. The main gate (the Scarlet half) needs no key."] = "{area:2279} — подземелье на севере зоны {zone:1423} для группы из пяти игроков 58–60-го уровня. На улицах обеих частей города стоят ящики с припасами Стратхольма. В них бывает от одной до трёх порций святой воды. Ящики появляются снова через три минуты. Будьте готовы: из некоторых вырываются полчища чумных крыс или личинок. Для главных ворот, ведущих в часть города под контролем Алого ордена, ключ не нужен.",
 	-- plural, as words: Stratholme Supply Crates = {object:181085} Stratholme Supply Crate
 	-- was: ["Supply Crates, inside"] = "Ящики с припасами, внутри"
-	["Stratholme Supply Crates, inside"] = "",
+	["Stratholme Supply Crates, inside"] = "В ящиках с припасами Стратхольма",
 
 	-- Step 12: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {item:18753} Arcanite Barding
-	["Bring the materials and 150 gold, taken at the hand-in. {npc:1416} walks to his forge and hands you the {item:18753}."] = "",
+	["Bring the materials and 150 gold, taken at the hand-in. {npc:1416} walks to his forge and hands you the {item:18753}."] = "Принесите материалы и 150 золотых. Деньги спишутся при сдаче задания. {npc:1416} подойдёт к своей кузне и выдаст вам предмет {item:18753}.",
 	-- {npc:1416} Grimand Elmore
 	["{npc:1416}: 150 gold"] = "{npc:1416}: 150 золотых",
 
 	-- Step 13: Lord Grayson Shadowbreaker
-	["Lord Grayson keeps the barding for now: you get it back with the next quest."] = "",
+	["Lord Grayson keeps the barding for now: you get it back with the next quest."] = "Лорд Грейсон пока оставит чепрак у себя. Вы получите его обратно вместе со следующим заданием.",
 	-- {npc:928} Lord Grayson Shadowbreaker · {item:18753} Arcanite Barding
 	["{npc:928}: the {item:18753}"] = "{npc:928}: {item:18753}",
 
@@ -104,35 +104,35 @@ return {
 	-- Step 15: Merideth Carlson
 	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
 	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "{npc:2357} разводит лошадей в конюшне города {area:271}. Она приготовит {quest:7645} из 20 обогащённых манной печений и возьмёт 50 золотых при сдаче задания. Если вы ещё не купили печенье, его продаёт {npc:10857} в {area:3197}.",
 
 	-- Step 16: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
-	["{area:2577} lies in central {zone:1444}. From the gate at the foot of the ruins, walk up through the outer courtyards to the West wing's door at their north end; it needs a {item:18249} (from Pusillin in Dire Maul East) or a rogue's lockpicking. {npc:11489} (level 60 elite) stands at the far end of the West wing's first courtyard. Once attacked he calls every {npc:11459} still alive in the courtyard: kill them first. His death frees the {quest:7643}: talk to it to give it the horse feed and the {item:18753}, and it blesses the barding. A group of five at 60."] = "",
-	["Dire Maul West's door"] = "",
+	["{area:2577} lies in central {zone:1444}. From the gate at the foot of the ruins, walk up through the outer courtyards to the West wing's door at their north end; it needs a {item:18249} (from Pusillin in Dire Maul East) or a rogue's lockpicking. {npc:11489} (level 60 elite) stands at the far end of the West wing's first courtyard. Once attacked he calls every {npc:11459} still alive in the courtyard: kill them first. His death frees the {quest:7643}: talk to it to give it the horse feed and the {item:18753}, and it blesses the barding. A group of five at 60."] = "{area:2577} находится в центре зоны {zone:1444}. От ворот у подножия руин поднимитесь через внешние дворы. На их северном краю находится дверь западного крыла. Для неё нужен {item:18249} (его можно добыть у Пузиллина в восточном крыле Забытого Города), либо замок может вскрыть разбойник. {npc:11489} (элита, 60-й уровень) стоит в дальнем конце первого двора западного крыла. Если его атаковать, на помощь придут все оставшиеся во дворе противники с именем «{npc:11459}». Сначала убейте их. После смерти босса освободится {quest:7643}. Поговорите с духом, чтобы передать ему корм и предмет {item:18753}. Дух благословит чепрак. Нужна группа из пяти игроков 60-го уровня.",
+	["Dire Maul West's door"] = "Дверь западного крыла Забытого Города",
 	-- {npc:11489} Tendris Warpwood
 	["{npc:11489}, inside the West wing"] = "{npc:11489}, в западном крыле",
 
 	-- Step 18: Two diamonds
 	["Two diamonds"] = "Два алмаза",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
-	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "",
+	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "{item:12800} можно добыть из ториевых жил и обсидиана — примерно один алмаз на сто жил. {item:18335} изредка выпадает с элитных противников 59-го уровня и выше: Реваншион — примерно раз за девять убийств, {npc:14695} — раз за сто. Обычно оба алмаза покупают на аукционе.",
 	-- {item:12800} Azerothian Diamond
-	["{item:12800}: Trade District Auction House"] = "",
+	["{item:12800}: Trade District Auction House"] = "{item:12800}: аукцион в Торговом квартале",
 	-- {item:18335} Pristine Black Diamond
-	["{item:18335}: Trade District Auction House"] = "",
+	["{item:18335}: Trade District Auction House"] = "{item:18335}: аукцион в Торговом квартале",
 
 	-- Step 19: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
-	["Lord Grayson hands you {item:18804}: open it for the {item:18746} and the {item:18792}. Keep both."] = "",
+	["Lord Grayson hands you {item:18804}: open it for the {item:18746} and the {item:18792}. Keep both."] = "Лорд Грейсон выдаст вам предмет {item:18804}. Откройте сумку: внутри {item:18746} и {item:18792}. Сохраните оба предмета.",
 	-- {item:18792} Blessed Arcanite Barding
 	["{item:18792}, from the satchel"] = "{item:18792}, из сумки",
 
 	-- Step 20: The Great Ossuary
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:13704} Skeleton Key · {object:179746} The Great Ossuary (no name in this language: may be words) · {item:18746} Divination Scryer · {spell:1105} Seal of Wisdom · {npc:14516} Death Knight Darkreaver · {item:18749} Charger's Lost Soul · {item:18792} Blessed Arcanite Barding · {npc:14568} Darkreaver's Fallen Charger
-	["{area:2057} lies under {area:2298}, the island town in the south-east of the {zone:1422}; the door needs the {item:13704} (The Key to {area:2057}). Clear the {object:179746}, Rattlegore's room in the basement, then use the {item:18746} at its centre. Four waves of spirits come, each ending with an Aspect: players judge them with {spell:1105}, Justice, Righteousness and then Light, which stuns them. {npc:14516} (level 62 elite) comes after the last; he mind-controls players. Loot the {item:18749}, use it inside the Ossuary to redeem it, and give it and the {item:18792} to {npc:14568}. If the group wipes, the gates lock and the scryer is gone: abandon the quest and take it again from Lord Grayson for a new satchel. A group of five at 60. Again Into the {object:179746}, after the mount, lets you fight him again."] = "",
+	["{area:2057} lies under {area:2298}, the island town in the south-east of the {zone:1422}; the door needs the {item:13704} (The Key to {area:2057}). Clear the {object:179746}, Rattlegore's room in the basement, then use the {item:18746} at its centre. Four waves of spirits come, each ending with an Aspect: players judge them with {spell:1105}, Justice, Righteousness and then Light, which stuns them. {npc:14516} (level 62 elite) comes after the last; he mind-controls players. Loot the {item:18749}, use it inside the Ossuary to redeem it, and give it and the {item:18792} to {npc:14568}. If the group wipes, the gates lock and the scryer is gone: abandon the quest and take it again from Lord Grayson for a new satchel. A group of five at 60. Again Into the {object:179746}, after the mount, lets you fight him again."] = "{area:2057} находится под городом {area:2298}, на острове на юго-востоке зоны {zone:1422}. Для входа нужна {item:13704} (награда за задание на ключ от подземелья {area:2057}). Зачистите зал {object:179746} — это комната Громоклина в подвале. В центре зала активируйте предмет {item:18746}. Духи нападут четырьмя волнами, в конце каждой появится Аспект. Чтобы оглушить духов, применяйте «Правосудие» с нужной печатью. Для первой волны нужна {spell:1105}, затем по порядку — печати справедливости, праведности и Света. После последней волны появится {npc:14516} (элита, 62-й уровень). Он берёт игроков под контроль. Заберите предмет {item:18749} и используйте его в склепе, чтобы искупить душу. Передайте душу и предмет {item:18792} скакуну по имени {npc:14568}. Если вся группа погибнет, ворота запрутся, а кристалл пропадёт. Откажитесь от задания и возьмите его снова у лорда Грейсона, чтобы получить новую сумку. Нужна группа из пяти игроков 60-го уровня. Получив скакуна, вы сможете снова сразиться с рыцарем смерти по заданию на возвращение в зал {object:179746}.",
 	-- {item:18749} Charger's Lost Soul · {object:179746} The Great Ossuary (no name in this language: may be words)
-	["{item:18749}, inside the {object:179746}"] = "",
+	["{item:18749}, inside the {object:179746}"] = "{item:18749}: используйте в зале {object:179746}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["An {item:12800} comes from Thorium veins, a {item:18335} from the elites of the {zone:1422}, both rarely: the Auction House is the usual source."] = "{item:12800} добывается из ториевых жил, {item:18335} — с элитных противников зоны {zone:1422}, оба редко: обычно их покупают на аукционе.",

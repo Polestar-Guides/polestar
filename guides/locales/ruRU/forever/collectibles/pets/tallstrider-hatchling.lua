@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Strider Clutchmother
 	-- {npc:2172} Strider Clutchmother · {zone:1439} Darkshore · {area:449} Master's Glaive
-	["The {npc:2172} is a rare level 20 tallstrider in southern {zone:1439}, near the {area:449}. She appears at one of three spots, hours after she last died; the arrow takes you round them. Kill counts so far give her about 0.6% per kill, roughly one in 170: check her spots whenever you pass, rather than camping. The hatchling binds when you loot it, so it never reaches the Auction House."] = "",
+	["The {npc:2172} is a rare level 20 tallstrider in southern {zone:1439}, near the {area:449}. She appears at one of three spots, hours after she last died; the arrow takes you round them. Kill counts so far give her about 0.6% per kill, roughly one in 170: check her spots whenever you pass, rather than camping. The hatchling binds when you loot it, so it never reaches the Auction House."] = "{npc:2172} — редкая самка долгонога 20-го уровня на юге зоны {zone:1439}, возле ориентира {area:449}. Через несколько часов после гибели она появляется в одной из трёх точек. Стрелка проведёт вас по всем трём. По имеющимся данным, шанс добыть птенца — около 0,6% за убийство, то есть примерно 1 к 170. Лучше проверяйте эти места по пути, а не ждите там. Птенец становится персональным при получении, так что на аукционе его не найти.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The {npc:2172} is a rare level 20 tallstrider in southern {zone:1439}; early kill counts give about 0.6% per kill, so expect many respawns."] = "{npc:2172} — редкий долгоног 20-го уровня на юге зоны {zone:1439}; по первым подсчетам шанс около 0,6% за убийство, так что придется ждать много появлений.",

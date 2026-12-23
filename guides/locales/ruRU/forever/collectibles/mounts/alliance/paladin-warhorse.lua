@@ -12,7 +12,7 @@ return {
 
 	-- Step 1: The Tome of Nobility (Ironforge)
 	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {npc:5149} Brandur Ironhammer · {area:2257} Deeprun Tram
-	["At 40 {npc:6179}, upstairs in the {object:32386}, sends you to {npc:6171} in {zone:1453} ({npc:5149} downstairs gives the same errand; take one). Take the {area:2257} to {zone:1453}."] = "",
+	["At 40 {npc:6179}, upstairs in the {object:32386}, sends you to {npc:6171} in {zone:1453} ({npc:5149} downstairs gives the same errand; take one). Take the {area:2257} to {zone:1453}."] = "На 40-м уровне поднимитесь на верхний этаж зала {object:32386}: там вас ждёт {npc:6179}. Цель поручения — {npc:6171} в городе {zone:1453}. Внизу {npc:5149} даёт то же поручение; возьмите только одно. Садитесь на {area:2257} и поезжайте в город {zone:1453}.",
 
 	-- Step 4: Summon Warhorse
 	-- {npc:6171} Duthorian Rall · {quest:1661} The Tome of Nobility · {spell:13819} Summon Warhorse

@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь ездить верхом",
 	-- {npc:4752} Kildar · {npc:3362} Ogunaro Wolfrunner · {faction:76} Orgrimmar · {object:172958} Valley of Honor · {skill:762} Riding · {quest:97194} Learning to Ride
-	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4752} and {npc:3362}'s kennel are in {faction:76}'s {object:172958}. At 40 {npc:4752} teaches {skill:762} to Orcs for 100g (10% less at Honored with {faction:76}). Take {npc:4752}'s quest, {quest:97194}, as you train: it sends you to {npc:3362} for your free first wolf. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "Город — {faction:76}, район — {object:172958}. Здесь вас ждёт {npc:4752}, а рядом находится волчатник, которым заведует {npc:3362}. На 40-м уровне {npc:4752} обучает орков навыку «{skill:762}» за 100 золотых (скидка 10% за уважение фракции «{faction:76}»). При обучении возьмите задание {quest:97194}, которое даёт {npc:4752}. По нему вас ждёт {npc:3362}: у него вы бесплатно получите первого волка. Представители других рас изучают навык «{skill:762}» и бесплатно получают свой первый транспорт у учителя верховой езды своей расы.",
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}, учитель верховой езды",
 
@@ -24,14 +24,14 @@ return {
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding
-	["{spell:825} for other races"] = "",
+	["{spell:825} for other races"] = "{spell:825} для других рас",
 	-- {spell:825} Wolf Riding · {skill:762} Riding · {npc:4752} Kildar · {faction:76} Orgrimmar
-	["Any Horde race can buy these wolves, but riding one also takes {spell:825}, which only Orcs get with {skill:762}. {npc:4752} teaches it to other races once they are Exalted with {faction:76} (the Orgrimmar Reputation guide shows the way). Until then, don't buy a wolf for this character."] = "",
+	["Any Horde race can buy these wolves, but riding one also takes {spell:825}, which only Orcs get with {skill:762}. {npc:4752} teaches it to other races once they are Exalted with {faction:76} (the Orgrimmar Reputation guide shows the way). Until then, don't buy a wolf for this character."] = "Купить этих волков может представитель любой расы Орды, но для езды нужен ещё и навык «{spell:825}». Вместе с навыком «{skill:762}» его получают только орки. {npc:4752} обучает ему представителей других рас, когда они достигнут превознесения у фракции «{faction:76}» (см. гайд «Отношение Оргриммара»). До тех пор не покупайте волка для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите окраску",
 	-- {npc:3362} Ogunaro Wolfrunner
-	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first wolf is free through the quest above. {npc:3362} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "За задание выше вы бесплатно получите первого волка. {npc:3362} продаёт волков других расцветок (в клиенте Forever — по 20 золотых). Покупайте только тех, которые вам нравятся, или не покупайте вовсе.",
 	-- {item:1132} Horn of the Timber Wolf
 	["{item:1132}, 20g"] = "{item:1132}, 20з",
 	-- {item:5665} Horn of the Dire Wolf

@@ -18,7 +18,7 @@ return {
 	["{faction:76}: how it works"] = "{faction:76}: как это работает",
 	-- {faction:76} Orgrimmar · {npc:14726} Rashona Straglash · {quest:7832} Additional Runecloth · {item:14047} Runecloth · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {zone:1411} Durotar · {npc:4949} Thrall · {quest:5726} Hidden Enemies
 	-- was: ["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:76}'s quests within 5 levels of them: {zone:1411} at 5 to 12, the Crossroads at 12 to 20, {npc:4949}'s {quest:5726} at 12 to 16. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "Репутация {faction:76} растет за задания и ткань. {npc:14726}, интендант ткани, стоит в Драге рядом с лавкой тканевой и кожаной брони. Она принимает четыре разовых пожертвования по 60 ткани (по 150 очков), а затем {quest:7832} — 20 {item:14047} за 50, сколько угодно раз. Каждый заработанный у {faction:76} пункт даёт вчетверо меньше {zone:1456}, {zone:1458} и троллям Черного Копья. Пока вы поднимаете уровень, делайте задания {faction:76} в пределах 5 уровней от них: {zone:1411} с 5 по 12, Перекресток с 12 по 20, {quest:5726} от {npc:4949} с 12 по 16. Талант наследия Дипломат добавляет до 10%. Награды: на уровне «Уважение» торговцы Оргриммара продают вам на 10% дешевле (правило Classic), включая торговца волками; на «Превознесении» другие расы могут покупать волков: 20 золота за волка 40-го уровня, 200 золота за стремительного волка на 60-м, если вы изучили езду. У {faction:76} нет табарда и других наград."
-	["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so {zone:1411}, the Crossroads and {npc:4949}'s {quest:5726} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "",
+	["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so {zone:1411}, the Crossroads and {npc:4949}'s {quest:5726} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "Репутацию с фракцией «{faction:76}» дают за задания и сдачу ткани. В Волоке рядом с лавкой тканевых и кожаных доспехов стоит интендант по сбору ткани — {npc:14726}. Сначала сдайте четыре разовых пожертвования по 60 кусков ткани (по 150 репутации). Затем повторяйте задание «{quest:7832}» сколько угодно: за 20 шт. «{item:14047}» дают 50 репутации. За каждое очко репутации с фракцией «{faction:76}» вы также получаете по четверти очка у трёх фракций: {zone:1456}, {zone:1458} и тролли Черного Копья. На Forever низкоуровневые задания дают полную репутацию на любом уровне. Это касается и заданий в зоне «{zone:1411}» и на Перекрестке, и задания «{quest:5726}», которое даёт {npc:4949}. Бонус наследия «Дипломат» добавляет до 10%. Награды: с уровня «Уважение» торговцы Оргриммара, включая продавца волков, дают скидку 10%, как в Classic. При превознесении представители других рас тоже могут купить волков, если обучились верховой езде: волк для 40-го уровня стоит 20 золотых, стремительный волк для 60-го — 200. У фракции «{faction:76}» нет ни гербовой накидки, ни других наград.",
 	["her donations are handed in from her window and never enter the log"] = "ее пожертвования сдаются через ее окно и не попадают в журнал",
 
 	-- Step 2: Valley of Trials (optional hub)
@@ -33,7 +33,7 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Кабаны, оружие и прислужники",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "Учебное оружие лежит на земле в Логове и дальше к северу, среди кабанов.",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: ударьте его {item:16114}",
 	-- {npc:10556} Lazy Peon
@@ -107,7 +107,7 @@ return {
 	-- {faction:76} Orgrimmar · {npc:4949} Thrall · {npc:3216} Neeru Fireblade
 	["{faction:76}: {npc:4949} and {npc:3216}"] = "{faction:76}: {npc:4949} и {npc:3216}",
 	-- {npc:3216} Neeru Fireblade · {object:172960} Cleft of Shadow
-	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "",
+	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "Место встречи — {object:172960}. Там вас ждёт {npc:3216}. Скажите ему, что он может говорить открыто, чтобы весь его рассказ засчитался.",
 	-- {npc:3216} Neeru Fireblade
 	["{npc:3216}: hear him out"] = "{npc:3216}: выслушайте его",
 
@@ -116,7 +116,7 @@ return {
 	["{area:2437} opens off the {object:172960}. {npc:11518} and {npc:11519} wait at the far end."] = "{area:2437} открывается от {object:172960}. {npc:11518} и {npc:11519} ждут в дальнем конце.",
 	-- {area:2437} Ragefire Chasm · {npc:11518} Jergosh the Invoker · {npc:11519} Bazzalan
 	-- was: ["{npc:11518} and {npc:11519}"] = "{npc:11518} и {npc:11519}"
-	["{area:2437}: {npc:11518} and {npc:11519}"] = "",
+	["{area:2437}: {npc:11518} and {npc:11519}"] = "{area:2437}: {npc:11518} и {npc:11519}",
 
 	-- Step 17: Orgrimmar: Hidden Enemies done
 	-- {faction:76} Orgrimmar · {quest:5728} Hidden Enemies
@@ -208,7 +208,7 @@ return {
 	["Around the Crossroads"] = "Вокруг Перекрестка",
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill · {npc:10668} Beaten Corpse · {area:378} Camp Taurajo
 	-- was: ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "Лагеря серебрянокожих и ящики с припасами находятся северо-восточнее города; {npc:267307}, элитный кабан, сидит глубоко в пещере {area:1699} там. Гарпии Когтистого Крыла гнездятся далеко на северо-западе. {npc:10668} лежит северо-восточнее {area:378}, на юге: щёлкните по нему. Рапторы и равнинные страусы повсюду."
-	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "",
+	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "Лагеря племени Иглогривых и ящики с припасами находятся к северо-востоку от города. Там, в глубине пещеры в местности «{area:1699}», обитает элитный вепрь {npc:267307}. Гарпии из стаи Зачарованного Крыла гнездятся далеко на северо-западе. На юге, к северо-востоку от места «{area:378}», лежит {npc:10668}. Ящеры и долгоноги встречаются повсюду.",
 	-- {npc:10668} Beaten Corpse
 	["{npc:10668}: right-click it"] = "{npc:10668}: щёлкните по нему",
 
@@ -232,7 +232,7 @@ return {
 	["Prowlers, {npc:3452} and {quest:881}"] = "Следопыты, {npc:3452} и {quest:881}",
 	-- {quest:876} Serena Bloodfeather · {quest:881} Echeyakee · {object:147524} Echeyakee's Lair (no name in this language: may be words)
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler
-	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "",
+	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "Саванновые охотники бродят к западу и северу от Перекрестка. Далеко на северо-западе гарпиями из стаи Зачарованного Крыла предводительствует {quest:876}. Белый лев {quest:881} появляется к северу от города, у костей кодо ({object:147524}).",
 
 	-- Step 39: Chen's Empty Keg (optional hub)
 	-- {quest:819} Chen's Empty Keg
@@ -337,7 +337,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Лагерь: {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning · {quest:3505} Betrayed · {npc:8578} Magus Rimtori
-	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "",
+	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "{object:151286} — книга внутри кольца каменных столбов. Для задания «{quest:3505}» разбейте кристаллы по кругу: сначала появится страж, затем — {npc:8578}.",
 	-- {npc:8578} Magus Rimtori
 	["Find {npc:8578}'s camp"] = "Найдите лагерь {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
@@ -355,9 +355,9 @@ return {
 	["Blackrock Mountain, with a group"] = "Гора Черной Скалы, с группой",
 	-- {area:340} Kargath · {zone:1418} Badlands · {faction:76} Orgrimmar · {area:1584} Blackrock Depths · {area:1583} Blackrock Spire · {quest:4724} The Pack Mistress · {item:12652} Bijou's Reconnaissance Report · {quest:4903} Warlord's Command · {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {npc:3144} Eitrigg
 	-- was: ["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "{area:340} в {zone:1418} раздаёт задания {faction:76} для {area:1584} и {area:1583}, все 58-60 уровней и оплачиваются полностью: Шаткое положение и Операция: Смерть Гневной Кузне (по 150), {quest:4724} и {item:12652} (по 100), {quest:4903} (150), Мудрость {npc:3144} (100) и За Орду! (голова Ренда, 200 каждому городу Орды). Это задания подземелий: берите их, когда идёт ваша группа."
-	["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150; {npc:9077} asks you to complete {quest:98325} first on Forever), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "",
+	["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150; {npc:9077} asks you to complete {quest:98325} first on Forever), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "{area:340} (зона «{zone:1418}») — место, где дают задания фракции «{faction:76}» для двух подземелий: {area:1584} и {area:1583}. Все задания рассчитаны на уровни 58–60 и дают полную репутацию: «Опасное положение» и «Операция: смерть Кузне Гнева» — по 150; «{quest:4724}» и «{item:12652}» — по 100; «{quest:4903}» — 150 (на Forever {npc:9077} сначала просит выполнить «{quest:98325}»); за задание «Мудрость Эйтригга», которое даёт {npc:3144}, — 100; «За Орду!» — по 200 у каждого города Орды за голову Ренда. Берите эти задания, когда ваша группа собирается в подземелье.",
 	-- {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {quest:4903} Warlord's Command
-	["{npc:9077}: {quest:98325} (unlocks {quest:4903})"] = "",
+	["{npc:9077}: {quest:98325} (unlocks {quest:4903})"] = "{npc:9077}: {quest:98325} (открывает задание «{quest:4903}»)",
 	-- {npc:9077} Warlord Goretooth · {quest:4903} Warlord's Command
 	["{npc:9077}: {quest:4903}, +150, a group of five"] = "{npc:9077}: {quest:4903}, +150, группа из пяти",
 	-- {npc:9081} Galamav the Marksman · {quest:4724} The Pack Mistress

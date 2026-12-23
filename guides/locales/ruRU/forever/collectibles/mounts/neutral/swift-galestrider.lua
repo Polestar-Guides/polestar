@@ -31,27 +31,27 @@ return {
 
 	-- Step 4: Journeyman Riding with Genn Fairweather
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
-	["Journeyman {skill:762} with {npc:265756}"] = "",
+	["Journeyman {skill:762} with {npc:265756}"] = "{skill:762} (подмастерье): учитель — {npc:265756}",
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
+	["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g. Take his quest, {quest:99203}, as you train: once you've trained he gives you your first Swift Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Небеснорождённых навыку «{skill:762}» до ранга «Подмастерье» обучает сам {npc:265756} за 1 000 золотых. При обучении возьмите у него задание {quest:99203}. После обучения за его следующее задание вы бесплатно получите первого стремительного буренога. Ориентир в городе {area:16638} — {area:17684}: учитель стоит там, у причалов воздушных кораблей.",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}, учитель верховой езды",
 
 	-- Step 5: Your free Swift Galestrider
-	["Your free Swift Galestrider"] = "",
+	["Your free Swift Galestrider"] = "Ваш бесплатный стремительный буреног",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
-	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "",
-	["pick your Swift Galestrider"] = "",
+	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "{npc:265756} принимает {quest:99203} и даёт {quest:99216}. Поговорите с каждым буреногом в доспехах в его стойлах, затем вернитесь к нему и выберите в награду понравившегося буренога.",
+	["pick your Swift Galestrider"] = "Выберите стремительного буренога",
 
 	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
-	["{spell:1285849} for other races"] = "",
+	["{spell:1285849} for other races"] = "{spell:1285849} для других рас",
 	-- {spell:1285849} Galestrider Riding · {skill:762} Riding · {npc:265756} Genn Fairweather
-	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "",
+	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "Купить буренога может представитель любой расы, но для езды нужен ещё и навык «{spell:1285849}». Вместе с навыком «{skill:762}» его получают только небеснорождённые. Представители других рас тоже могут ему обучиться, но как именно — пока неизвестно. В Classic для езды на транспорте другой расы требовалось превознесение у её родной фракции. Здесь это Высший орден для Альянса или Ваятели ветра для Орды. Перед покупкой уточните условия у учителя: {npc:265756}.",
 
 	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Swift Galestrider is free through his quest above; the Forever client lists each Swift Galestrider at 200g."] = "{npc:265756} ждёт у причалов воздушных кораблей. Ориентир — {area:17684}, портовый город острова — {area:16638}. За его задание выше небеснорождённые бесплатно получают первого стремительного буренога. В клиенте Forever каждый стремительный буреног стоит 200 золотых.",
 	["200g"] = "200 з.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

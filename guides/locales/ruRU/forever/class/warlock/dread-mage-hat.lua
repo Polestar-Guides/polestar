@@ -11,22 +11,22 @@ return {
 
 	-- Step 1: Zardeth of the Black Claw
 	-- {npc:1435} Zardeth of the Black Claw · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter · {zone:1431} Duskwood · {zone:1437} Wetlands
-	["At 25 {npc:1435}, in the cellar of the {object:2164} in the {object:2101} (beside the warlock trainers), wants two ingredients for a brew. Do it when your leveling takes you to {zone:1431} and the {zone:1437}."] = "",
+	["At 25 {npc:1435}, in the cellar of the {object:2164} in the {object:2101} (beside the warlock trainers), wants two ingredients for a brew. Do it when your leveling takes you to {zone:1431} and the {zone:1437}."] = "На 25-м уровне {npc:1435} просит два ингредиента для напитка. Он стоит рядом с учителями чернокнижников, в подвале ({object:2101}, {object:2164}). Займитесь этим, когда будете набирать уровни в зонах {zone:1431} и {zone:1437}.",
 
 	-- Step 2: Tear of Tilloa
 	-- {area:1098} Manor Mistmantle · {zone:1431} Duskwood · {area:42} Darkshire · {object:321} Tear of Tilloa · {npc:315} Stalvan Mistmantle
 	-- plural, as words: Fetid Corpses = {npc:1270} Fetid Corpse
-	["{area:1098} stands in the north-east of {zone:1431}, north of {area:42}. The {object:321} is a small white flower low in the grass of the fenced garden beside Stalvan's house: hard to see, so sweep the garden with your mouse. Fetid Corpses (level 29) wander the grounds and come quickly: at 25, send your voidwalker at the nearest one, grab the flower and leave. {npc:315} (32) is inside the house; leave him alone."] = "",
+	["{area:1098} stands in the north-east of {zone:1431}, north of {area:42}. The {object:321} is a small white flower low in the grass of the fenced garden beside Stalvan's house: hard to see, so sweep the garden with your mouse. Fetid Corpses (level 29) wander the grounds and come quickly: at 25, send your voidwalker at the nearest one, grab the flower and leave. {npc:315} (32) is inside the house; leave him alone."] = "{area:1098} находится на северо-востоке зоны {zone:1431}, к северу от города {area:42}. {object:321} — маленький белый цветок в траве огороженного сада у дома Сталвана. Его трудно заметить: поводите курсором по саду. Поблизости бродят зловонные трупы 29-го уровня и быстро сбегаются. На 25-м уровне пошлите демона Бездны на ближайшего, сорвите цветок и уходите. В доме находится {npc:315} (32-й уровень), не трогайте его.",
 
 	-- Step 3: Musquash Root
 	-- {area:836} Dun Algaz · {object:147516} Dark Iron · {area:146} Stonewrought Dam
-	["The root grows at the water's edge in the pool below the small falls east of {area:836}, beside the {object:147516} cave below the {area:146}: a tall, spiky wooden root, not at the foot of the dam itself."] = "",
+	["The root grows at the water's edge in the pool below the small falls east of {area:836}, beside the {object:147516} cave below the {area:146}: a tall, spiky wooden root, not at the foot of the dam itself."] = "Ищите высокий остроконечный деревянистый корень у кромки воды в заводи под небольшим водопадом, к востоку от прохода {area:836}. Ориентир — пещера {object:147516} ниже сооружения {area:146}, а не само подножие плотины.",
 
 	-- Step 4: A Noble Brew
 	-- {item:2788} Black Claw Stout · {npc:1439} Lord Baurles K. Wishock · {object:2117} Stormwind Keep
-	["Back to Zardeth. He brews the {item:2788} and gives it to you for {npc:1439} in the Hall of Petitioners, the first hall on the right inside {object:2117}."] = "",
+	["Back to Zardeth. He brews the {item:2788} and gives it to you for {npc:1439} in the Hall of Petitioners, the first hall on the right inside {object:2117}."] = "Вернитесь к Зардету. Он сварит напиток {item:2788} и передаст его вам. Получатель — {npc:1439} в Зале просителей. Вход — {object:2117}, нужный зал — первый справа.",
 
 	-- Step 5: You Have Served Us Well
 	-- {npc:1733} Zggi
-	["Back to Zardeth once more: he offers warlocks a reward, which his imp {npc:1733}, standing beside him, hands over."] = "",
+	["Back to Zardeth once more: he offers warlocks a reward, which his imp {npc:1733}, standing beside him, hands over."] = "Ещё раз вернитесь к Зардету. Он предлагает чернокнижникам награду, а вручает её его бес {npc:1733}, который стоит рядом.",
 }

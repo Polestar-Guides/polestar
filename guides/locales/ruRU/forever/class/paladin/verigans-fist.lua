@@ -12,24 +12,24 @@ return {
 
 	-- Step 1: The Tome of Valor (Ironforge)
 	-- {npc:6179} Tiza Battleforge · {object:32386} Hall of Mysteries · {object:32362} Mystic Ward · {item:6776} Tome of Valor · {npc:6171} Duthorian Rall · {zone:1453} Stormwind · {area:2257} Deeprun Tram
-	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "",
+	["At 20 {npc:6179}, upstairs in the {object:32386} in the {object:32362}, gives the {item:6776}, which sends you to {npc:6171} in {zone:1453}'s Cathedral of Light, by the {area:2257}."] = "На 20-м уровне поднимитесь наверх: район — {object:32362}, здание — {object:32386}. Там {npc:6179} даст вам {item:6776}. Фолиант укажет, к кому идти дальше: вас ждёт {npc:6171} в Соборе Света (город — {zone:1453}, ориентир — {area:2257}).",
 
 	-- Step 2: The Tome of Valor
 	-- {npc:6171} Duthorian Rall · {item:6776} Tome of Valor
 	["{npc:6171} stands in the Cathedral of Light. Humans get the {item:6776} from him. Right-click the book to start its quest and hand it straight back to him."] = "{npc:6171} стоит в Соборе Света. Люди получают {item:6776} у него. Щелкните правой кнопкой мыши по книге, чтобы начать ее задание, и сразу сдайте его ему же.",
 	-- {item:6776} Tome of Valor
-	["Right-click the {item:6776}"] = "",
+	["Right-click the {item:6776}"] = "Щёлкните правой кнопкой мыши по предмету {item:6776}.",
 
 	-- Step 3: Daphne Stilwell
 	-- {npc:6182} Daphne Stilwell · {zone:1436} Westfall · {area:20} Moonbrook · {area:1581} Deadmines
 	-- plural, as words: Defias Raiders = {npc:6180} Defias Raider
-	["{npc:6182}'s farmhouse stands on the south-west coast of {zone:1436}, south of {area:20}: take the path that runs south beside the {area:1581}' back exit. When you take her quest, she walks from her orchard to the house and three waves of Defias Raiders (level 17-18) attack: three, then four, then five. Fight close to her so they do not swarm her, and heal her when she drops. You get time to eat and drink between waves, and she heals to full. If you or {npc:6182} die, the quest fails: abandon it and take it again from her (she is back five minutes after dying). Players find it hard alone before about 24."] = "",
+	["{npc:6182}'s farmhouse stands on the south-west coast of {zone:1436}, south of {area:20}: take the path that runs south beside the {area:1581}' back exit. When you take her quest, she walks from her orchard to the house and three waves of Defias Raiders (level 17-18) attack: three, then four, then five. Fight close to her so they do not swarm her, and heal her when she drops. You get time to eat and drink between waves, and she heals to full. If you or {npc:6182} die, the quest fails: abandon it and take it again from her (she is back five minutes after dying). Players find it hard alone before about 24."] = "{npc:6182} живёт на ферме на юго-западном побережье зоны {zone:1436}, южнее поселения {area:20}. Идите по тропе, которая ведёт на юг мимо чёрного хода в подземелье {area:1581}. Когда вы примете задание, она пойдёт из сада к дому, а налётчики Братства Справедливости (уровни 17–18) нападут тремя волнами: сначала трое, потом четверо, затем пятеро. Сражайтесь рядом с ней, чтобы они не набросились на неё всей толпой, и лечите её, когда она теряет здоровье. Между волнами вы успеете поесть и попить, а она полностью восстановит здоровье. Если погибнете вы или {npc:6182}, задание будет провалено. Откажитесь от него и возьмите у неё снова. После гибели она появится через пять минут. В одиночку трудно примерно до 24-го уровня.",
 	-- {npc:6182} Daphne Stilwell
-	["Protect {npc:6182}: three waves"] = "",
+	["Protect {npc:6182}: three waves"] = "Защитите NPC {npc:6182}: три волны.",
 
 	-- Step 4: Duthorian Rall
 	-- {npc:6171} Duthorian Rall · {item:9607} Bastion of Stormwind · {spell:5502} Sense Undead
-	["Back to the Cathedral of Light: {npc:6171} gives you the {item:9607} shield and teaches you {spell:5502}."] = "",
+	["Back to the Cathedral of Light: {npc:6171} gives you the {item:9607} shield and teaches you {spell:5502}."] = "Вернитесь в Собор Света: {npc:6171} даст вам щит {item:9607} и обучит заклинанию {spell:5502}.",
 
 	-- Step 5: Jordan Stilwell
 	-- {npc:6181} Jordan Stilwell · {zone:1455} Ironforge · {item:6996} Jordan's Weapon Notes
@@ -37,11 +37,11 @@ return {
 
 	-- Step 6: Bailor Stonehand
 	-- {npc:6241} Bailor Stonehand · {area:144} Thelsamar
-	["{npc:6241} is downstairs in the house of {area:144} that has a tailoring merchant outside. His quest only opens once you hold Jordan's."] = "",
+	["{npc:6241} is downstairs in the house of {area:144} that has a tailoring merchant outside. His quest only opens once you hold Jordan's."] = "В поселении {area:144} найдите дом, у которого стоит торговец портняжными принадлежностями. Внизу вас ждёт {npc:6241}. Его задание доступно, только если в журнале уже есть задание Джордана.",
 
 	-- Step 7: Bailor's Ore
 	-- {zone:1432} Loch Modan
-	["The crate of ore sits outdoors in the middle of the Mo'grosh ogre camp in north-east {zone:1432}, beside a big tree and a broken wagon, between the caves. The camp holds about fifteen Mo'grosh ogres, elite (level 18-19), who knock you down and come back after five minutes: grouping up is encouraged; at 20-22 it needs a group of about three. The crate is back two seconds after each loot, so every paladin in the group gets one."] = "",
+	["The crate of ore sits outdoors in the middle of the Mo'grosh ogre camp in north-east {zone:1432}, beside a big tree and a broken wagon, between the caves. The camp holds about fifteen Mo'grosh ogres, elite (level 18-19), who knock you down and come back after five minutes: grouping up is encouraged; at 20-22 it needs a group of about three. The crate is back two seconds after each loot, so every paladin in the group gets one."] = "На северо-востоке зоны {zone:1432}, в центре лагеря огров Мо'грош, найдите ящик с рудой. Он стоит под открытым небом между пещерами, у большого дерева и сломанной повозки. В лагере около пятнадцати элитных огров Мо'грош (уровни 18–19). Они сбивают с ног и появляются снова через пять минут. Лучше идти группой: на уровнях 20–22 понадобится человека три. Ящик появляется снова через две секунды после того, как из него заберут руду, так что её хватит каждому паладину в группе.",
 	-- {object:92420} Bailor's Ore
 	["{object:92420} crate"] = "Ящик: {object:92420}",
 
@@ -62,25 +62,25 @@ return {
 
 	-- Step 10: Jordan's Smithing Hammer
 	-- {area:236} Shadowfang Keep · {zone:1421} Silverpine Forest · {zone:1437} Wetlands · {area:287} Hillsbrad
-	["{area:236} is a dungeon for a group of five in the low to mid 20s, in southern {zone:1421}, Horde land: a long trip for the Alliance, through the {zone:1437}, Arathi and {area:287}. The hammer lies on a crate across from the horses in the stables, early in the dungeon, at the far end of the courtyard before the ramp up; it is back five minutes after someone takes it."] = "",
+	["{area:236} is a dungeon for a group of five in the low to mid 20s, in southern {zone:1421}, Horde land: a long trip for the Alliance, through the {zone:1437}, Arathi and {area:287}. The hammer lies on a crate across from the horses in the stables, early in the dungeon, at the far end of the courtyard before the ramp up; it is back five minutes after someone takes it."] = "{area:236} — подземелье для группы из пяти игроков примерно с 20-го по 25-й уровень. Оно находится на юге зоны {zone:1421}, на территории Орды. Альянсу предстоит долгий путь: сначала {zone:1437}, затем Нагорье Арати и {area:287}. Молот лежит в начале подземелья: пройдите в дальний конец двора и перед подъёмом зайдите в конюшню. Ищите на ящике напротив лошадей. Молот появляется снова через пять минут после того, как его заберут.",
 	-- {object:91138} Jordan's Hammer
 	["{object:91138}, inside"] = "{object:91138}, внутри",
 
 	-- Step 11: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
-	["{npc:3649} is in {area:442}. Take his quest before you hunt naga: the Kor Gem never drops without it."] = "",
+	["{npc:3649} is in {area:442}. Take his quest before you hunt naga: the Kor Gem never drops without it."] = "В поселении {area:442} вас ждёт {npc:3649}. Возьмите у него задание до охоты на наг: без задания самоцвет Кора не выпадет.",
 
 	-- Step 12: The north end of the Zoram Strand
 	-- {area:414} Zoram Strand
-	["The north end of the {area:414}"] = "",
+	["The north end of the {area:414}"] = "{area:414}: северная оконечность",
 	-- {area:414} Zoram Strand · {zone:1439} Darkshore
-	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "",
+	["The naga's flooded ruins lie just past the north end of the {area:414}, south of {zone:1439} along the coast. The arrow cannot find its own way down into them, so it leads you to the water's edge first: from there swim north into the ruins."] = "Затопленные руины наг лежат сразу за северной оконечностью побережья {area:414}, к югу от зоны {zone:1439}, вдоль берега. Стрелка не может проложить спуск в руины, поэтому сначала приведёт вас к воде. Оттуда плывите на север, в руины.",
 
 	-- Step 13: The Corrupted Kor Gem
 	-- {item:6995} Corrupted Kor Gem
 	["The {item:6995}"] = "{item:6995}",
 	-- {area:2797} Blackfathom Deeps · {zone:1440} Ashenvale · {item:6995} Corrupted Kor Gem · {spell:122} Frost Nova
-	["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast {spell:122} up close. Some players report no drop while in a raid group."] = "",
+	["The Blackfathom naga in the flooded passages around the {area:2797} entrance, on {zone:1440}'s north-west coast, drop the {item:6995}: Tide Priestesses (level 20-21), Oracles (21-22) and Sea Witches (23-24), one in two. You do not need to enter the instance. All are elite: grouping up is encouraged; players solo them one at a time, with difficulty. They heal themselves, run for help at low health, satyrs stand near some, and the Sea Witches cast {spell:122} up close. Some players report no drop while in a raid group."] = "На северо-западном побережье зоны {zone:1440}, в затопленных проходах у входа в подземелье {area:2797}, обитают наги Непроглядной Пучины: жрицы прилива (уровни 20–21), оракулы (21–22) и морские ведьмы (23–24). Примерно с каждой второй выпадает {item:6995}. В само подземелье заходить не нужно. Все наги элитные: лучше идти группой. В одиночку с ними трудно справиться даже по одной. Они лечат себя, а когда здоровья остаётся мало, бегут за помощью. Рядом с некоторыми стоят сатиры, а морские ведьмы вблизи применяют {spell:122}. По словам некоторых игроков, в рейдовой группе самоцвет не выпадает.",
 
 	-- Step 14: The Purified Kor Gem
 	-- {item:7083} Purified Kor Gem

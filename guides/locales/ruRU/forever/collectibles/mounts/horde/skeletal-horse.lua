@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь ездить верхом",
 	-- {npc:4773} Velma Warnam · {npc:4731} Zachariah Post · {area:159} Brill · {zone:1420} Tirisfal Glades · {skill:762} Riding · {faction:68} Undercity · {quest:97203} Learning to Ride
-	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 40 {npc:4773} teaches {skill:762} to Undead for 100g (10% less at Honored with {faction:68}). Take {npc:4773}'s quest, {quest:97203}, as you train: it sends you to {npc:4731} for your free first skeletal horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "Вас ждёт {npc:4773} в поселении {area:159}, зона «{zone:1420}». Здесь же держит конюшню {npc:4731}. С 40-го уровня {npc:4773} обучает нежить навыку «{skill:762}» за 100 золотых (скидка 10% за уважение у фракции «{faction:68}»). При обучении возьмите задание «{quest:97203}», которое даёт {npc:4773}. По заданию вам бесплатно выдаст первого коня-скелета {npc:4731}. Персонажи других рас изучают навык «{skill:762}» и получают свой первый бесплатный транспорт у учителя верховой езды своей расы.",
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, учитель верховой езды",
 
@@ -21,21 +21,21 @@ return {
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship
-	["{spell:10906} for other races"] = "",
+	["{spell:10906} for other races"] = "{spell:10906} для других рас",
 	-- {spell:10906} Undead Horsemanship · {skill:762} Riding · {npc:4773} Velma Warnam · {faction:68} Undercity
-	["Any Horde race can buy these skeletal horses, but riding one also takes {spell:10906}, which only Undead get with {skill:762}. {npc:4773} teaches it to other races once they are Exalted with {faction:68} (the Undercity Reputation guide shows the way). Until then, don't buy a skeletal horse for this character."] = "",
+	["Any Horde race can buy these skeletal horses, but riding one also takes {spell:10906}, which only Undead get with {skill:762}. {npc:4773} teaches it to other races once they are Exalted with {faction:68} (the Undercity Reputation guide shows the way). Until then, don't buy a skeletal horse for this character."] = "Купить этих коней-скелетов может любая раса Орды, но для езды нужен ещё и навык «{spell:10906}». Только нежить получает его вместе с навыком «{skill:762}». {npc:4773} обучает ему персонажей других рас, когда они достигнут превознесения у фракции «{faction:68}» (см. гайд «Репутация в Подгороде»). До тех пор не покупайте коня-скелета для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите масть",
 	-- {npc:4731} Zachariah Post
-	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first skeletal horse is free through the quest above. {npc:4731} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Первого коня-скелета вы получите бесплатно за задание выше. {npc:4731} продаёт коней других мастей (в клиенте Forever — по 20 золотых). Покупайте только тех, кто вам нравится, или не покупайте вовсе.",
 	-- {item:13331} Red Skeletal Horse
 	["{item:13331}, 20g"] = "{item:13331}, 20 з",
 	-- {item:13332} Blue Skeletal Horse
 	["{item:13332}, 20g"] = "{item:13332}, 20 з",
 	-- {item:13333} Brown Skeletal Horse
 	["{item:13333}, 20g"] = "{item:13333}, 20 з",
-	["new in Forever, 20g; beta players found it here"] = "",
+	["new in Forever, 20g; beta players found it here"] = "Новинка Forever, 20 золотых; на бета-тесте игроки нашли этот транспорт здесь",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{npc:267354} is a new Forever horse (level 40) whose source is not known yet."] = "{npc:267354} — новый конь Forever (уровень 40), источник которого пока неизвестен.",

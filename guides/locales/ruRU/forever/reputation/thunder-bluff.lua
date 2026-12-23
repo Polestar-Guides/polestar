@@ -18,7 +18,7 @@ return {
 	["{faction:81}: how it works"] = "{faction:81}: как это работает",
 	-- {faction:81} Thunder Bluff · {item:11040} Morrowgrain · {npc:14728} Rumstag Proudstrider · {quest:7825} Additional Runecloth · {item:14047} Runecloth · {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:1412} Mulgore · {area:378} Camp Taurajo · {zone:1441} Thousand Needles
 	-- was: ["{faction:81} reputation comes from quests, {item:11040} and cloth. {npc:14728}, the cloth quartermaster, stands on the central rise among the leatherworkers' and tailors' tents. He takes four one-time donations of 60 cloth (150 each) and then {quest:7825}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:81} also gives a quarter as much to {zone:1454}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:81}'s quests within 5 levels of them: {zone:1412} at 1 to 12, {area:378} and the Crossroads at 13 to 22, {zone:1441} at 25 to 30. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Thunder Bluff's merchants sell to you for 10% less (the Classic rule), the kodo vendor included; at Exalted other races can buy the kodos: 20 gold for a level 40 kodo, 200 gold for a great kodo at level 60, once you have mount training. {faction:81} has no tabard or other reward."] = "Репутация с {faction:81} идёт от заданий, {item:11040} и ткани. {npc:14728}, интендант по ткани, стоит на центральном холме среди шатров кожевников и портных. Он принимает четыре одноразовых пожертвования по 60 ткани (по 150), а затем {quest:7825} — 20 {item:14047} за 50, сколько угодно раз. Каждая единица, заработанная у {faction:81}, даёт вчетверо меньше {zone:1454}, {zone:1458} и троллям Черного Копья. Пока вы поднимаете уровень, делайте задания {faction:81} в пределах 5 уровней от вашего: {zone:1412} с 1 по 12, {area:378} и Перекрёсток с 13 по 22, {zone:1441} с 25 по 30. Талант наследия Дипломат добавляет до 10%. Награды: на «Уважении» торговцы Громового Утёса продают вам на 10% дешевле (правило классики), включая продавца кодо; на «Превознесении» другие расы могут покупать кодо: 20 золота за кодо 40-го уровня, 200 золота за большого кодо 60-го уровня, если вы выучили езду. У {faction:81} нет гербовой накидки и другой награды."
-	["{faction:81} reputation comes from quests, {item:11040} and cloth. {npc:14728}, the cloth quartermaster, stands on the central rise among the leatherworkers' and tailors' tents. He takes four one-time donations of 60 cloth (150 each) and then {quest:7825}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:81} also gives a quarter as much to {zone:1454}, the {zone:1458} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so {zone:1412}, {area:378}, the Crossroads and {zone:1441} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Thunder Bluff's merchants sell to you for 10% less (the Classic rule), the kodo vendor included; at Exalted other races can buy the kodos: 20 gold for a level 40 kodo, 200 gold for a great kodo at level 60, once you have mount training. {faction:81} has no tabard or other reward."] = "",
+	["{faction:81} reputation comes from quests, {item:11040} and cloth. {npc:14728}, the cloth quartermaster, stands on the central rise among the leatherworkers' and tailors' tents. He takes four one-time donations of 60 cloth (150 each) and then {quest:7825}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:81} also gives a quarter as much to {zone:1454}, the {zone:1458} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so {zone:1412}, {area:378}, the Crossroads and {zone:1441} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Thunder Bluff's merchants sell to you for 10% less (the Classic rule), the kodo vendor included; at Exalted other races can buy the kodos: 20 gold for a level 40 kodo, 200 gold for a great kodo at level 60, once you have mount training. {faction:81} has no tabard or other reward."] = "{faction:81}: репутацию дают за задания, сдачу рассветницы ({item:11040}) и ткани. Ткань принимает {npc:14728} на центральной возвышенности, среди шатров кожевников и портных. Сначала сдайте по 60 кусков ткани по четырём разовым заданиям (по 150 репутации), затем повторяйте {quest:7825} сколько угодно: {item:14047}, 20 шт. за 50 репутации. Когда растёт репутация с фракцией {faction:81}, четверть прироста также получают {zone:1454}, {zone:1458} и тролли Черного Копья. В Forever низкоуровневые задания дают полную репутацию на любом уровне. Это касается и заданий в следующих местах: {zone:1412}, {area:378}, Перекресток и {zone:1441}. Бонус наследия «Дипломат» увеличивает прирост репутации на величину до 10%. При уважении торговцы Громового Утеса, включая продавца кодо, дают скидку 10%, как в Classic. При превознесении персонажи других рас, обученные верховой езде, могут купить кодо на 40-м уровне за 20 золотых, а большого кодо на 60-м — за 200. Фракция {faction:81} не предлагает ни гербовой накидки, ни других наград.",
 	["his donations are handed in from his window and never enter the log"] = "его пожертвования сдаются через его окно и не попадают в журнал",
 
 	-- Step 2: Camp Narache (optional hub)
@@ -95,7 +95,7 @@ return {
 	["{area:360}: the Clearcutter"] = "{area:360}: «Отсекатель»",
 	-- {npc:272173} Venture Co. Clearclutter · {quest:98427} Ceasing Operations
 	-- was: ["The elite shredder Venture Co. Clearcutter works deep inside the mine, beyond where Fizsprocket stood: its key is for {quest:98427}."] = "Элитный крошер Торговой компании «Отсекатель» работает глубоко внутри шахты, дальше того места, где стоял Физсрокет: его ключ нужен для {quest:98427}."
-	["The elite shredder {npc:272173} works deep inside the mine, beyond where Fizsprocket stood: its key is for {quest:98427}."] = "",
+	["The elite shredder {npc:272173} works deep inside the mine, beyond where Fizsprocket stood: its key is for {quest:98427}."] = "Элитный крошшер {npc:272173} работает в глубине шахты, дальше того места, где стоял Шпрокер. Его ключ нужен для задания {quest:98427}.",
 
 	-- Step 16: Bloodhoof Village: last hand-in
 	-- {area:222} Bloodhoof Village
@@ -115,7 +115,7 @@ return {
 
 	-- Step 19: Gloomrise
 	-- {area:17044} Gloomrise · {faction:81} Thunder Bluff · {npc:264082} Broodmother Valraxx · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "",
+	["{area:17044} is the tauren burial ground north of {faction:81}. {npc:264082} is at its heart, and her body carries a {item:273658} that starts {quest:96294}."] = "{area:17044} — кладбище тауренов. К югу от него находится {faction:81}. В самом центре кладбища вас ждёт {npc:264082}. На её теле найдётся {item:273658}, с которого начинается задание {quest:96294}.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, с прядильщиц ({npc:264081})",
@@ -169,7 +169,7 @@ return {
 	-- {item:12733} Sacred Frostsaber Meat
 	["{item:12733}, from the frostsabers"] = "{item:12733}, с морозных саблезубов",
 	-- {object:103819} Stone of Shy-Rotam (no name in this language: may be words) · {quest:5056} Shy-Rotam
-	["At the {object:103819}: summons {quest:5056}"] = "",
+	["At the {object:103819}: summons {quest:5056}"] = "Место призыва: {object:103819}. Цель: {quest:5056}",
 
 	-- Step 29: Bloodvenom Post: Trull Failbane
 	-- {npc:10306} Trull Failbane · {area:1997} Bloodvenom Post · {zone:1452} Winterspring
@@ -193,7 +193,7 @@ return {
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} принимает почву. Раз в 10 минут {item:11020} превращает пакетик семян и 2 порции почвы ({quest:3761}) в контейнер {item:11024}. Примерно в каждом третьем попадается {item:11040} (от 1 до 5 шт.), в остальных — обычные травы.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 золото",
 	-- {item:11022} Packet of Tharlendris Seeds

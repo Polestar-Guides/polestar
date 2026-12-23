@@ -16,87 +16,87 @@ return {
 	-- {npc:252377} Seena Skybreaker · {area:16638} Valanaar
 	["{npc:252377} in {area:16638}"] = "{npc:252377} ({area:16638})",
 	-- {npc:252377} Seena Skybreaker · {area:16638} Valanaar · {npc:257196} Zaal Stormshield · {area:16629} Shrine of Akir
-	["At 10, {npc:252377} stands with the trainers by {area:16638}'s west gate. A cultist, {npc:257196}, holds her family's shield at the {area:16629}."] = "",
+	["At 10, {npc:252377} stands with the trainers by {area:16638}'s west gate. A cultist, {npc:257196}, holds her family's shield at the {area:16629}."] = "На 10-м уровне вас ждёт {npc:252377}: она стоит с учителями у западных ворот города {area:16638}. Её семейный щит находится у культиста {npc:257196}. Его местонахождение — {area:16629}.",
 
 	-- Step 2: Zaal Stormshield
 	-- {area:16638} Valanaar · {area:16629} Shrine of Akir · {npc:257196} Zaal Stormshield · {item:263993} Skybreaker Bulwark
-	["Head north-west from {area:16638} to the {area:16629}. {npc:257196} stands west of the shrine's approach, among the cult's Guardians, Spiritcallers and Blademasters: pull them one at a time before you take him. He drops the {item:263993}."] = "",
+	["Head north-west from {area:16638} to the {area:16629}. {npc:257196} stands west of the shrine's approach, among the cult's Guardians, Spiritcallers and Blademasters: pull them one at a time before you take him. He drops the {item:263993}."] = "Начните путь в городе {area:16638} и идите на северо-запад. Ваша цель — {area:16629}. {npc:257196} стоит западнее подхода к святилищу среди стражей, призывателей духов и мастеров клинка из культа. Выманивайте их по одному, прежде чем вступать с ним в бой. С него выпадает {item:263993}.",
 	-- {item:263993} Skybreaker Bulwark · {npc:257196} Zaal Stormshield
 	["{item:263993}, from {npc:257196}"] = "{item:263993}, у персонажа {npc:257196}",
 
 	-- Step 3: The Skybreaker Bulwark
 	-- {npc:252377} Seena Skybreaker · {area:16638} Valanaar · {spell:71} Defensive Stance · {item:275290} Stormforged Protector · {npc:6090} Bartleby · {zone:1453} Stormwind
-	["Back to {npc:252377} in {area:16638}. She teaches {spell:71} and gives you the {item:275290}, a shield to use it with. {npc:6090}'s road below still gives a weapon, once you reach {zone:1453}."] = "",
+	["Back to {npc:252377} in {area:16638}. She teaches {spell:71} and gives you the {item:275290}, a shield to use it with. {npc:6090}'s road below still gives a weapon, once you reach {zone:1453}."] = "Вернитесь в город {area:16638}, где вас ждёт {npc:252377}. Она обучит вас способности «{spell:71}» и даст щит для этой стойки — {item:275290}. Когда доберётесь до города {zone:1453}, вы всё ещё сможете получить оружие: ниже описана цепочка, в которой участвует {npc:6090}.",
 
 	-- Step 4: Muren Stormpike
 	-- {npc:1229} Granis Swiftaxe · {area:131} Kharanos · {quest:1679} Muren Stormpike · {zone:1455} Ironforge · {zone:1453} Stormwind · {npc:5480} Ilsa Corbin · {quest:1638} A Warrior's Training
-	["At 10, {npc:1229}, the warrior trainer in {area:131}, sends you to {quest:1679} in {zone:1455}. Any Alliance warrior may take one of the three roads, never two: in {zone:1453} at 10 anyway? {npc:5480}'s {quest:1638} is the quickest stance (one fight in a tavern), with a Haggard's weapon after it."] = "",
+	["At 10, {npc:1229}, the warrior trainer in {area:131}, sends you to {quest:1679} in {zone:1455}. Any Alliance warrior may take one of the three roads, never two: in {zone:1453} at 10 anyway? {npc:5480}'s {quest:1638} is the quickest stance (one fight in a tavern), with a Haggard's weapon after it."] = "На 10-м уровне {npc:1229}, учитель воинов в поселении {area:131}, направит вас в город {zone:1455}, где вас ждёт {quest:1679}. Любой воин Альянса может выбрать любой из трёх путей, но только один. Если на 10-м уровне вы и так в городе {zone:1453}, быстрее всего выучить стойку за задание «{quest:1638}», которое даёт {npc:5480}: всего один бой в таверне. Затем можно получить оружие Хаггарда.",
 
 	-- Step 5: Muren Stormpike in Ironforge
 	-- {quest:1679} Muren Stormpike · {zone:1455} Ironforge
-	["{quest:1679} in {zone:1455}"] = "",
+	["{quest:1679} in {zone:1455}"] = "{quest:1679} — {zone:1455}",
 	-- {quest:1679} Muren Stormpike · {object:32390} Hall of Arms · {object:32359} Military Ward
-	["{quest:1679} stands in the {object:32390} in the {object:32359}."] = "",
+	["{quest:1679} stands in the {object:32390} in the {object:32359}."] = "{quest:1679} ждёт вас в здании {object:32390}, квартал {object:32359}.",
 
 	-- Step 6: Vejrek
 	-- {quest:1678} Vejrek · {area:135} Frostmane Hold · {spell:71} Defensive Stance · {spell:6343} Thunder Clap
-	["{quest:1678} (level 11, a lone troll) waits at his hut on a hill south of {area:135}, near the mountains at the top of a short ramp, with no other trolls around; the hut at the front of {area:135} is the wrong one. He fights in {spell:71} and sunders your armor; {spell:6343} slows him. His head always drops; he returns about 8 minutes after dying."] = "",
+	["{quest:1678} (level 11, a lone troll) waits at his hut on a hill south of {area:135}, near the mountains at the top of a short ramp, with no other trolls around; the hut at the front of {area:135} is the wrong one. He fights in {spell:71} and sunders your armor; {spell:6343} slows him. His head always drops; he returns about 8 minutes after dying."] = "{quest:1678} — тролль 11-го уровня. Ориентир — {area:135}: идите оттуда на юг к горам и поднимитесь по короткому склону. Тролль ждёт у своей хижины на холме, других троллей рядом нет. Не перепутайте: хижина перед входом в локацию {area:135} — не та. В бою он использует стойку «{spell:71}» и раскалывает вашу броню; {spell:6343} замедляет его атаки. Голова выпадает всегда. Тролль появляется вновь примерно через 8 минут после гибели.",
 
 	-- Step 7: Tormus Deepforge
 	-- {npc:6114} Muren Stormpike · {spell:71} Defensive Stance · {quest:1680} Tormus Deepforge · {object:32372} Great Forge · {zone:1455} Ironforge
-	["Back to {npc:6114} for {spell:71}, then to {quest:1680} at the {object:32372} in the middle of {zone:1455}."] = "",
+	["Back to {npc:6114} for {spell:71}, then to {quest:1680} at the {object:32372} in the middle of {zone:1455}."] = "Вернитесь за способностью «{spell:71}»: ей обучает {npc:6114}. Затем отправляйтесь в центр города {zone:1455}. У кузни {object:32372} вас ждёт {quest:1680}.",
 
 	-- Step 8: Ironband's Compound
 	-- {quest:1681} Ironband's Compound · {zone:1426} Dun Morogh · {area:212} Helm's Bed Lake · {object:85562} Ironband's Strongbox · {npc:6124} Captain Beld
-	["{quest:1681} lies in eastern {zone:1426}, below {area:212} on its south side. Dark Iron Spies (level 8-10) stand along the way, far enough apart to pull one at a time. {object:85562} is in the basement of the southernmost house; {npc:6124} (level 11) stands by it and charges on sight. The box always holds the ore and refills 15 minutes after opening."] = "",
+	["{quest:1681} lies in eastern {zone:1426}, below {area:212} on its south side. Dark Iron Spies (level 8-10) stand along the way, far enough apart to pull one at a time. {object:85562} is in the basement of the southernmost house; {npc:6124} (level 11) stands by it and charges on sight. The box always holds the ore and refills 15 minutes after opening."] = "{quest:1681} находится на востоке зоны {zone:1426}, южнее локации {area:212}. По пути стоят шпионы из клана Чёрного Железа (8–10-й уровни). Расстояние позволяет выманивать их по одному. В подвале самого южного дома стоит {object:85562}. Рядом — {npc:6124} (11-й уровень): заметив вас, он сразу идёт в атаку. В сейфе всегда есть руда; она появляется вновь через 15 минут после открытия.",
 	-- {item:6800} Umbral Ore · {object:85562} Ironband's Strongbox
 	["{item:6800}, from {object:85562}"] = "{item:6800} – из объекта {object:85562}",
 
 	-- Step 10: Elanaria
 	-- {npc:3598} Kyra Windblade · {area:186} Dolanaar · {npc:2151} Moon Priestess Amara · {quest:1684} Elanaria · {area:1660} Warrior's Terrace · {zone:1457} Darnassus · {zone:1453} Stormwind · {npc:5480} Ilsa Corbin · {quest:1638} A Warrior's Training
-	["At 10, {npc:3598}, the warrior trainer in {area:186}, or {npc:2151}, who patrols the road west of {area:186}, sends you to {quest:1684} on the {area:1660} in {zone:1457}. Any Alliance warrior may take one of the three roads, never two: in {zone:1453} at 10 anyway? {npc:5480}'s {quest:1638} teaches the same stance after one fight in a tavern."] = "",
+	["At 10, {npc:3598}, the warrior trainer in {area:186}, or {npc:2151}, who patrols the road west of {area:186}, sends you to {quest:1684} on the {area:1660} in {zone:1457}. Any Alliance warrior may take one of the three roads, never two: in {zone:1453} at 10 anyway? {npc:5480}'s {quest:1638} teaches the same stance after one fight in a tavern."] = "На 10-м уровне вас направят в город {zone:1457}: там вас ждёт {quest:1684}, место встречи — {area:1660}. Задание даёт {npc:3598}, учитель воинов в поселении {area:186}, или {npc:2151}, которая патрулирует дорогу к западу от поселения {area:186}. Любой воин Альянса может выбрать любой из трёх путей, но только один. Если на 10-м уровне вы и так в городе {zone:1453}, ту же стойку можно выучить за один бой в таверне: {npc:5480} даёт задание «{quest:1638}».",
 
 	-- Step 11: Elanaria in Darnassus
 	-- {quest:1684} Elanaria · {zone:1457} Darnassus
-	["{quest:1684} in {zone:1457}"] = "",
+	["{quest:1684} in {zone:1457}"] = "{quest:1684} — {zone:1457}",
 	-- {quest:1684} Elanaria · {area:1660} Warrior's Terrace
-	["{quest:1684} stands on the {area:1660}."] = "",
+	["{quest:1684} stands on the {area:1660}."] = "Место, где стоит {quest:1684}, — {area:1660}.",
 
 	-- Step 12: Vorlus Vilehoof
 	-- {quest:1683} Vorlus Vilehoof · {area:186} Dolanaar
-	["{quest:1683} (level 10, a satyr) stands at a hidden moonwell up a hillside west of {area:186}. The trail is hard to spot: it starts behind a Gnarlpine camp and climbs in switchbacks lined with lamp posts. The furbolgs below can come in groups. His horn always drops; he returns 5 minutes after dying."] = "",
+	["{quest:1683} (level 10, a satyr) stands at a hidden moonwell up a hillside west of {area:186}. The trail is hard to spot: it starts behind a Gnarlpine camp and climbs in switchbacks lined with lamp posts. The furbolgs below can come in groups. His horn always drops; he returns 5 minutes after dying."] = "{quest:1683} — сатир 10-го уровня. Он стоит у потайного лунного колодца на склоне холма к западу от поселения {area:186}. Тропу трудно заметить: она начинается за лагерем племени Кривой Сосны и петляет вверх по склону. Вдоль неё стоят фонари. Фурболги внизу могут напасть группой. Рог выпадает всегда. Сатир появляется вновь через 5 минут после гибели.",
 
 	-- Step 14: Elunite under Auberdine
 	-- {area:442} Auberdine
-	["Elunite under {area:442}"] = "",
+	["Elunite under {area:442}"] = "{area:442}: элунит под водой",
 	-- {area:702} Rut'theran Village · {area:442} Auberdine · {npc:6133} Shade of Elura
-	["Take the boat from {area:702} to {area:442}. The wreck lies underwater just south of {area:442}'s southern pier, where the Menethil boat docks. Open Crates of Elunite on the sea floor around the wreck, by a huge sunken turtle, toward the beach and under the pier until you have eight; every crate holds ore and comes back in 3-5 minutes. The grey {npc:6133} (level 11) drifts around the middle of the wreck and always drops the medallion: target it when you see it, so you can find it after surfacing for air. Watch your breath; Threshers can join in."] = "",
+	["Take the boat from {area:702} to {area:442}. The wreck lies underwater just south of {area:442}'s southern pier, where the Menethil boat docks. Open Crates of Elunite on the sea floor around the wreck, by a huge sunken turtle, toward the beach and under the pier until you have eight; every crate holds ore and comes back in 3-5 minutes. The grey {npc:6133} (level 11) drifts around the middle of the wreck and always drops the medallion: target it when you see it, so you can find it after surfacing for air. Watch your breath; Threshers can join in."] = "Маршрут корабля: {area:702} → {area:442}. В порту {area:442} найдите южный причал, куда приходит корабль из гавани Менетилов. Чуть южнее под водой лежат обломки корабля. Открывайте ящики с элунитом на дне вокруг обломков, у огромной затонувшей черепахи, в сторону пляжа и под причалом, пока не соберёте восемь единиц руды. Руда есть в каждом ящике; ящики появляются вновь через 3–5 минут. Среди обломков, ближе к середине, плывёт серая {npc:6133} (11-й уровень). С неё всегда выпадает медальон. Как увидите её, возьмите в цель, чтобы не потерять, когда всплывёте за воздухом. Следите за запасом воздуха: в бой могут вступить жесткозубы.",
 	-- {item:6808} Elunite Ore
-	["{item:6808}, from Crates of Elunite"] = "",
+	["{item:6808}, from Crates of Elunite"] = "{item:6808} — из ящиков с элунитом",
 	-- {item:6809} Elura's Medallion · {npc:6133} Shade of Elura
 	["{item:6809}, from the {npc:6133}"] = "{item:6809}: {npc:6133}",
 
 	-- Step 15: Smith Mathiel
 	-- {area:1660} Warrior's Terrace · {npc:4088} Elanaria · {item:6812} Case of Elunite · {npc:6142} Mathiel
-	["Back on the {area:1660}: {npc:4088} hands you the {item:6812}; {npc:6142} works on the far, south side of the same terrace, easy to miss."] = "",
+	["Back on the {area:1660}: {npc:4088} hands you the {item:6812}; {npc:6142} works on the far, south side of the same terrace, easy to miss."] = "Возвращайтесь, ваша цель — {area:1660}. {npc:4088} даст вам сундук — {item:6812}. На дальнем, южном краю той же террасы работает {npc:6142}; его легко пропустить.",
 
 	-- Step 16: A Warrior's Training
 	-- {npc:913} Lyria Du Lac · {area:87} Goldshire · {npc:6089} Harry Burlguard · {zone:1453} Stormwind · {npc:5480} Ilsa Corbin · {object:2100} Old Town
-	["At 10, {npc:913}, the warrior trainer by the inn in {area:87}, sends you to {npc:6089} in {zone:1453}; {npc:5480}, the warrior trainer in {zone:1453}'s {object:2100}, offers it too."] = "",
+	["At 10, {npc:913}, the warrior trainer by the inn in {area:87}, sends you to {npc:6089} in {zone:1453}; {npc:5480}, the warrior trainer in {zone:1453}'s {object:2100}, offers it too."] = "На 10-м уровне вас направит в город {zone:1453} учитель воинов {npc:913}. Она стоит у таверны в поселении {area:87}. В городе вас ждёт {npc:6089}. То же задание даёт {npc:5480}, учитель воинов в городе {zone:1453}, квартал {object:2100}.",
 
 	-- Step 17: Bartleby
 	-- {npc:6089} Harry Burlguard · {npc:6090} Bartleby · {object:2100} Old Town · {quest:1638} A Warrior's Training · {npc:5480} Ilsa Corbin · {zone:1453} Stormwind
-	["{npc:6089} and {npc:6090} are in the Pig and Whistle tavern in {object:2100}; {npc:6090} is the drunk at the far end of the bar. {npc:6090} (level 10) hits harder than his level, so start at full health; he gives up at low health instead of dying. If he wins, he disappears for about three minutes: keep the quest and talk to him again when he is back. A Dwarf, Gnome or Night Elf who took {quest:1638} from {npc:5480} instead of their home road is led through {zone:1453} from here."] = "",
+	["{npc:6089} and {npc:6090} are in the Pig and Whistle tavern in {object:2100}; {npc:6090} is the drunk at the far end of the bar. {npc:6090} (level 10) hits harder than his level, so start at full health; he gives up at low health instead of dying. If he wins, he disappears for about three minutes: keep the quest and talk to him again when he is back. A Dwarf, Gnome or Night Elf who took {quest:1638} from {npc:5480} instead of their home road is led through {zone:1453} from here."] = "{npc:6089} и {npc:6090} находятся в таверне «Свинья и свисток», квартал {object:2100}. Пьяница у дальнего конца стойки — {npc:6090}. {npc:6090} бьёт сильнее, чем можно ожидать на 10-м уровне, так что перед боем полностью восстановите здоровье. Когда у него останется мало здоровья, он не погибнет, а сдастся. Если он победит, то исчезнет примерно на три минуты. Не бросайте задание: когда он вернётся, поговорите с ним снова. Если вы дворф, гном или ночной эльф и вместо цепочки у себя на родине взяли задание «{quest:1638}», которое даёт {npc:5480}, дальше ваш путь лежит через город {zone:1453}.",
 
 	-- Step 18: Marshal Haggard
 	-- {npc:294} Marshal Haggard · {area:88} Eastvale Logging Camp
-	["{npc:294}'s manor stands at the south-east edge of the {area:88} in eastern Elwynn, at the end of a short road that does not join the main one."] = "",
+	["{npc:294}'s manor stands at the south-east edge of the {area:88} in eastern Elwynn, at the end of a short road that does not join the main one."] = "{npc:294} живёт в усадьбе на востоке Элвиннского леса. Ориентир — {area:88}: усадьба стоит на её юго-восточной окраине, в конце короткой дороги, которая не соединяется с главным трактом.",
 
 	-- Step 19: Dead-tooth Jack
 	-- {npc:6093} Dead-Tooth Jack · {item:6783} Dead-tooth's Key · {object:85563} Dead-tooth's Strongbox · {item:6782} Marshal Haggard's Badge
-	["{npc:6093} (level 11) camps in the far south-east of Elwynn. A guard stands beside him and Defias and wolves are spread around the camp (now and then a rarer guard too): clear them one at a time, then kill Jack. He always drops {item:6783}; open {object:85563} in the crates by him for {item:6782}. Jack returns 3 minutes after dying, the box 1 minute after opening."] = "",
+	["{npc:6093} (level 11) camps in the far south-east of Elwynn. A guard stands beside him and Defias and wolves are spread around the camp (now and then a rarer guard too): clear them one at a time, then kill Jack. He always drops {item:6783}; open {object:85563} in the crates by him for {item:6782}. Jack returns 3 minutes after dying, the box 1 minute after opening."] = "{npc:6093} (11-й уровень) разбил лагерь на самом юго-востоке Элвиннского леса. Рядом с ним стоит охранник, а вокруг лагеря бродят члены Братства Справедливости и волки. Иногда встречается и другой, более редкий охранник. Убейте их по одному, а затем и Джека. С него всегда выпадает {item:6783}. Среди ящиков рядом с ним стоит {object:85563}; откройте его, и вам достанется {item:6782}. Джек появляется через 3 минуты после смерти, сейф — через 1 минуту после открытия.",
 	-- {npc:6093} Dead-Tooth Jack
-	["from {npc:6093}"] = "",
+	["from {npc:6093}"] = "Источник: {npc:6093}",
 	-- {item:6782} Marshal Haggard's Badge · {object:85563} Dead-tooth's Strongbox
 	["{item:6782}, from {object:85563}"] = "{item:6782} – из объекта {object:85563}",
 

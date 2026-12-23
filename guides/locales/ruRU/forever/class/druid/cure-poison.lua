@@ -12,40 +12,40 @@ return {
 
 	-- Step 1: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave · {skill:182} Herbalism · {item:2449} Earthroot
-	["{npc:4217} stands upstairs in the druids' building of the {area:1658}. No {skill:182}? Buy five {item:2449} on the Auction House first: you need them later."] = "",
+	["{npc:4217} stands upstairs in the druids' building of the {area:1658}. No {skill:182}? Buy five {item:2449} on the Auction House first: you need them later."] = "{npc:4217} стоит на верхнем этаже здания друидов в районе {area:1658}. Не изучено {skill:182}? Заранее купите на аукционе {item:2449} (5 шт.) — пригодится позже.",
 
 	-- Step 3: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave · {npc:270459} Alfina Nightgaze · {spell:18960} Teleport: Moonglade · {npc:11800} Silva Fil'naveth · {area:2361} Nighthaven · {area:702} Rut'theran Village · {skill:182} Herbalism · {item:2449} Earthroot
-	["{npc:4217} stands upstairs in the druids' building of the {area:1658}; {npc:270459} by the Skyborne Portal does not give this quest. Cast {spell:18960} and take {npc:11800}'s flight from the middle of {area:2361} (she flies druids to {area:702}, no flight path needed), then the portal up. No {skill:182}? Buy five {item:2449} on the Auction House first: you need them later."] = "",
+	["{npc:4217} stands upstairs in the druids' building of the {area:1658}; {npc:270459} by the Skyborne Portal does not give this quest. Cast {spell:18960} and take {npc:11800}'s flight from the middle of {area:2361} (she flies druids to {area:702}, no flight path needed), then the portal up. No {skill:182}? Buy five {item:2449} on the Auction House first: you need them later."] = "{npc:4217} стоит на верхнем этаже здания друидов в районе {area:1658}. У портала Skyborne стоит {npc:270459}, но она не даёт это задание. Примените {spell:18960}. В центре поселения {area:2361} вас ждёт {npc:11800}: она доставит друида в поселение {area:702}, даже если маршрут полёта не открыт. Оттуда поднимитесь через портал. Не изучено {skill:182}? Заранее купите на аукционе {item:2449} (5 шт.) — пригодится позже.",
 
 	-- Step 5: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {item:15844} Empty Cliffspring Falls Sampler · {area:442} Auberdine · {zone:1450} Moonglade
-	["Cast {spell:18960}: {npc:11802} stands upstairs in the building beside you. He hands you the {item:15844}. Then fly to {area:442} (learn the {zone:1450} flight path at Sindrayl first if you have not)."] = "",
+	["Cast {spell:18960}: {npc:11802} stands upstairs in the building beside you. He hands you the {item:15844}. Then fly to {area:442} (learn the {zone:1450} flight path at Sindrayl first if you have not)."] = "Примените {spell:18960}: в здании рядом с вами, на верхнем этаже, стоит {npc:11802}. Он выдаст вам предмет {item:15844}. Затем летите в город {area:442}. Если маршрут полёта в зоне {zone:1450} ещё не открыт, сначала откройте его у Синдрайл.",
 
 	-- Step 6: Cliffspring Falls
 	-- {area:442} Auberdine · {area:445} Cliffspring Falls · {item:15844} Empty Cliffspring Falls Sampler · {item:12350} Empty Sampling Tube
-	["Head north-east from {area:442} to {area:445}. Stand at the cave mouth at the top of the waterfall, not in the river below, and use the {item:15844} (not the {item:12350} of another quest). Naga line the climb, a caster waits on the far bank, and filling the sampler calls two more (a Wave Rider and a Toxicologist, level 15): clear the way first and be ready to fight."] = "",
+	["Head north-east from {area:442} to {area:445}. Stand at the cave mouth at the top of the waterfall, not in the river below, and use the {item:15844} (not the {item:12350} of another quest). Naga line the climb, a caster waits on the far bank, and filling the sampler calls two more (a Wave Rider and a Toxicologist, level 15): clear the way first and be ready to fight."] = "Отправляйтесь на северо-восток из города {area:442}. Ваша цель — {area:445}. Встаньте у входа в пещеру наверху водопада, а не в реке внизу. Используйте предмет {item:15844}, а не {item:12350} из другого задания. На подъёме стоят наги, на дальнем берегу ждёт заклинатель. Когда вы наполните колбу, появятся ещё двое: волноход и токсиколог, оба 15-го уровня. Сначала расчистите путь и будьте готовы к бою.",
 	-- {item:15844} Empty Cliffspring Falls Sampler
-	["{item:15844}, at the cave mouth"] = "",
+	["{item:15844}, at the cave mouth"] = "{item:15844} — у входа в пещеру",
 
 	-- Step 7: Alanndarian Nightsong
 	-- {area:442} Auberdine
-	["Back in {area:442}, at the north end of the village."] = "",
+	["Back in {area:442}, at the north end of the village."] = "Вернитесь в {area:442}, на северную окраину деревни.",
 
 	-- Step 8: Lunar Fungus and Earthroot
 	-- {item:15851} Lunar Fungus · {item:2449} Earthroot
 	["{item:15851} and {item:2449}"] = "{item:15851} и {item:2449}",
 	-- {area:442} Auberdine · {skill:182} Herbalism · {item:2449} Earthroot · {zone:1439} Darkshore · {npc:1313} Maria Lumere · {npc:1302} Bernard Gump · {zone:1453} Stormwind
 	-- plural, as words: Lunar Fungal Blooms = {object:177750} Lunar Fungal Bloom
-	["The Lunar Fungal Blooms are tiny white-spotted mushrooms on the floors and walls of the small moonkin caves in the hills just east and south-east of {area:442}; each gives one or two fungus, and each cave holds only a few, so go from cave to cave (they regrow in three minutes). The moonkin there are irritable. No {skill:182} needed for the blooms. {item:2449} needs {skill:182}: herbalists pick it all over {zone:1439}, anyone else buys it ({npc:1313} or {npc:1302} in {zone:1453}, or the Auction House)."] = "",
+	["The Lunar Fungal Blooms are tiny white-spotted mushrooms on the floors and walls of the small moonkin caves in the hills just east and south-east of {area:442}; each gives one or two fungus, and each cave holds only a few, so go from cave to cave (they regrow in three minutes). The moonkin there are irritable. No {skill:182} needed for the blooms. {item:2449} needs {skill:182}: herbalists pick it all over {zone:1439}, anyone else buys it ({npc:1313} or {npc:1302} in {zone:1453}, or the Auction House)."] = "Лунные грибницы похожи на крошечные грибы в белую крапинку. Ищите их на полу и стенах маленьких пещер совухов в холмах сразу к востоку и юго-востоку от поселения {area:442}. С каждой грибницы можно собрать один-два гриба. В каждой пещере всего несколько грибниц, поэтому переходите из одной в другую. Грибницы вырастают снова через три минуты. Местные совухи раздражительны. Для сбора грибов не требуется {skill:182}. Для сбора травы {item:2449} требуется {skill:182}: травники найдут её по всей зоне {zone:1439}. Остальные могут купить её на аукционе или у торговцев в городе {zone:1453}: {npc:1313} или {npc:1302}.",
 
 	-- Step 9: Alanndarian Nightsong
 	-- {item:15826} Curative Animal Salve · {item:15851} Lunar Fungus
-	["She hands you the {item:15826}: ten doses, one per deer. Destroy any leftover {item:15851}."] = "",
+	["She hands you the {item:15826}: ten doses, one per deer. Destroy any leftover {item:15851}."] = "Она выдаст вам предмет {item:15826}: десять доз, по одной на оленя. Если остался {item:15851}, уничтожьте остатки.",
 
 	-- Step 10: Sickly Deer
 	-- {npc:12298} Sickly Deer · {zone:1439} Darkshore · {area:456} Cliffspring River · {zone:1440} Ashenvale · {spell:339} Entangling Roots · {npc:3702} Alanndarian Nightsong
-	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "{npc:12298} (5-й уровень) заметен по зелёному облаку над головой. Эти олени бродят по зоне {zone:1439} от локации {area:456} до границы зоны {zone:1440}. Особенно много их у лагеря фурболгов из племени Чернолесья. Примените к оленю {spell:339} и нанесите мазь до того, как корни нанесут первый урон: олень засчитается дважды. Если отказаться от задания и взять его снова, {npc:3702} выдаст новую мазь.",
 	-- {item:15826} Curative Animal Salve · {npc:12298} Sickly Deer
 	["Use the {item:15826} on {npc:12298}"] = "Используйте {item:15826}. Цель: {npc:12298}",
 
@@ -59,9 +59,9 @@ return {
 
 	-- Step 14: Lessons Anew
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:262560} Hana Lighthoof · {zone:1412} Mulgore · {skill:182} Herbalism · {npc:3490} Hula'mahi · {item:2449} Earthroot
-	["{npc:3033} stands in the druids' hut on {area:1639}; {npc:262560}, the Skyborne druid trainer where the airship from Zephras Isle lands in northern {zone:1412}, gives the same quest. No {skill:182}? {npc:3490} at the Crossroads sells {item:2449} later, or buy five on the Auction House now."] = "",
+	["{npc:3033} stands in the druids' hut on {area:1639}; {npc:262560}, the Skyborne druid trainer where the airship from Zephras Isle lands in northern {zone:1412}, gives the same quest. No {skill:182}? {npc:3490} at the Crossroads sells {item:2449} later, or buy five on the Auction House now."] = "{npc:3033} стоит в хижине друидов в районе {area:1639}. То же задание даёт {npc:262560}, учитель друидов Skyborne. Ищите её на севере зоны {zone:1412}, там, где причаливает дирижабль с острова Зефрис. Не изучено {skill:182}? Позже в Перекрёстке вам продаст {item:2449} торговец {npc:3490}, либо купите пять штук на аукционе уже сейчас.",
 	-- {npc:3033} Turak Runetotem · {npc:262560} Hana Lighthoof · {zone:1412} Mulgore
-	["{npc:3033}, or {npc:262560} in northern {zone:1412}"] = "",
+	["{npc:3033}, or {npc:262560} in northern {zone:1412}"] = "{npc:3033} или {npc:262560} на севере зоны {zone:1412}",
 
 	-- Step 15: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {item:15842} Empty Dreadmist Peak Sampler · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
@@ -70,9 +70,9 @@ return {
 	-- Step 16: Dreadmist Peak
 	-- {area:384} Dreadmist Peak · {object:19464} Dreadmist Peak Pool · {item:15842} Empty Dreadmist Peak Sampler
 	-- plural, as words: Burning Blade Toxicologists = {npc:12319} Burning Blade Toxicologist
-	["From the Crossroads head north to {area:384} and climb to the bubbling {object:19464} on its summit. Burning Blade cultists camp around it: pull them one or two at a time. Stand in the water and use the {item:15842}: three Burning Blade Toxicologists (level 13-14, curses and warlock spells) appear and attack. You need not kill them: once the sampler is full, run."] = "",
+	["From the Crossroads head north to {area:384} and climb to the bubbling {object:19464} on its summit. Burning Blade cultists camp around it: pull them one or two at a time. Stand in the water and use the {item:15842}: three Burning Blade Toxicologists (level 13-14, curses and warlock spells) appear and attack. You need not kill them: once the sampler is full, run."] = "Идите от Перекрёстка на север. Ваша цель — {area:384}. Поднимитесь на вершину: там бурлит {object:19464}. Вокруг разбили лагерь сектанты Пылающего Клинка. Выманивайте их по одному-два за раз. Встаньте в воду и используйте предмет {item:15842}. На вас нападут три токсиколога Пылающего Клинка (13–14-й уровень, используют проклятия и заклинания чернокнижника). Убивать их не нужно: как только пробоотборник наполнится, бегите.",
 	-- {item:15842} Empty Dreadmist Peak Sampler
-	["{item:15842}, standing in the pool"] = "",
+	["{item:15842}, standing in the pool"] = "{item:15842} — стоя в озере",
 
 	-- Step 17: Tonga Runetotem
 	-- {npc:3448} Tonga Runetotem · {skill:182} Herbalism · {npc:3490} Hula'mahi · {item:2449} Earthroot
@@ -85,21 +85,21 @@ return {
 	-- plural, as words: Kodo Horns = {item:15852} Kodo Horn
 	["{item:2449} and Kodo Horns"] = "{item:2449} и рога кодо",
 	-- {npc:3234} Lost Barrens Kodo · {area:382} Sludge Fen · {area:388} Stagnant Oasis · {item:2449} Earthroot · {zone:1413} Barrens
-	["Every {npc:3234} (level 14-15) drops a horn, but they are few and wander: search the far north near the {area:382} and the oases, above all the {area:388} south-east of the Crossroads. They charge from range and stomp. Herbalists find {item:2449} all over the northern {zone:1413}."] = "",
+	["Every {npc:3234} (level 14-15) drops a horn, but they are few and wander: search the far north near the {area:382} and the oases, above all the {area:388} south-east of the Crossroads. They charge from range and stomp. Herbalists find {item:2449} all over the northern {zone:1413}."] = "Каждый {npc:3234} (14–15-й уровень) даёт по рогу, но этих кодо мало, и они бродят с места на место. Ищите их на крайнем севере (ориентир — {area:382}) и у оазисов, особенно у оазиса к юго-востоку от Перекрёстка — {area:388}. Издалека кодо бросаются в рывок и бьют топотом. Травникам: {item:2449} растёт по всему северу зоны {zone:1413}.",
 
 	-- Step 19: Tonga Runetotem
 	-- {item:15826} Curative Animal Salve
-	["He hands you the {item:15826}: ten doses, one per gazelle."] = "",
+	["He hands you the {item:15826}: ten doses, one per gazelle."] = "Он даст вам мазь — {item:15826}. В ней десять доз, по одной на газель.",
 
 	-- Step 20: Sickly Gazelles
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
 	["Sickly Gazelles"] = "Больные газели",
 	-- {zone:1440} Ashenvale · {area:392} Ratchet · {spell:339} Entangling Roots · {npc:3448} Tonga Runetotem
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
-	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "Хилые газели (3-й уровень) пасутся вдоль дороги к северу от Перекрёстка вплоть до границы зоны {zone:1440}, а также западнее города {area:392}. Примените {spell:339} и смажьте газель мазью до первого урона от корней — она зачтётся дважды. Если отказаться от задания и взять его снова, {npc:3448} выдаст новую мазь.",
 	-- {item:15826} Curative Animal Salve
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
-	["Use the {item:15826} on Sickly Gazelles"] = "",
+	["Use the {item:15826} on Sickly Gazelles"] = "Примените {item:15826} к хилым газелям",
 
 	-- Step 21: Curing the Sick
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
