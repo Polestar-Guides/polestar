@@ -109,6 +109,43 @@ fn run(o: Run) -> Value {
 	.remove(0)
 }
 
+#[test]
+fn finishing_the_first_visit_to_a_repeated_hand_in_stop_keeps_silverpine_open() {
+	let out = run(Run {
+		next: NEXT,
+		saved: None,
+		script: r#"
+			local function stop()
+				return { goals = {
+					{ t = "turnin", quest = 97249, title = "Migi" },
+					{ t = "accept", quest = 97326, title = "Thra" },
+					{ t = "collect", quest = 97326, item = 277952, itemName = "Smooth Boulder", oi = 1, count = 1 },
+					{ t = "turnin", quest = 97326, title = "Thra" },
+				} }
+			end
+			local first = stop()
+			first.only = { races = { "Orc", "Tauren" } }
+			assert(Polestar.RegisterGuide({ id = "test/return", pack = "test", title = "Silverpine", faction = "Horde",
+				minLevel = 1, maxLevel = 18, next = "test/barrens", steps = {
+					{ goals = { { t = "accept", quest = 97249, title = "Migi" } } },
+					first, { goals = { { t = "accept", quest = 96895, title = "Brill" } } }, stop(),
+				} }))
+			E.SetGuide("test/return"); flush(); takeLog()
+			w.accept(97249, {}); flush()
+			local r = { first = E.GetLiveStep() }
+			w.turnIn(97249); flush(); w.accept(97326, { 1 }); flush()
+			w.finish(97326); flush(); w.turnIn(97326); flush()
+			r.live, r.log = E.GetLiveStep() or false, takeLog()
+			w.accept(96895, {}); flush()
+			r.done = takeLog()
+			emit(r)"#,
+	});
+	assert_eq!(out["first"], 2);
+	assert_eq!(out["live"], 3);
+	assert_eq!(out["log"], json!({}));
+	assert_eq!(out["done"], json!(["GUIDE_COMPLETED test/return", "GUIDE_END test/return next=test/barrens choose=nil"]));
+}
+
 // The last step done with steps before it still open (#3517: "37/39 of Hinterlands"): reaching a guide's last
 // step is its end (Fitz, 2026-12-02). The guide is finished with the next guide offered, the steps left stay open
 // in the step list, and doing them later tells nothing more; a reload does not ask again.

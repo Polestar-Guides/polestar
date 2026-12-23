@@ -15157,6 +15157,20 @@ function Own.endHolds(last)
 	return Own.endDoneAhead(last)
 end
 
+-- Silverpine visits Thra and Migi before the zeppelin and again on the
+-- way back for characters who missed them. One hand-in completes both
+-- copies. Finishing the current stop says nothing about the return trip.
+function Own.sameHandInStop(a, b)
+	if not a or a >= b then return false end
+	local here, last = guide.steps[a].goals, guide.steps[b].goals
+	if #here ~= #last or #last == 0 or last[#last].t ~= "turnin" then return false end
+	for i, goal in ipairs(last) do
+		local other = here[i]
+		if not goal.quest or goal.quest ~= other.quest or goal.t ~= other.t or goal.oi ~= other.oi then return false end
+	end
+	return true
+end
+
 -- The end of the loaded leveling guide reached with steps still open before
 -- it (Fitz, 2026-12-02: reaching a guide's last step is its end): its last
 -- step for everyone (Own.lastWork) done ahead of the live step and the end
@@ -15176,7 +15190,7 @@ function Own.endReached()
 	local holds = Own.endHolds(last)
 	if ends[id] then return holds end
 	if not holds or not Own.wasOpen(id, last) then return false end
-	if last ~= current and Own.onlyOpenAccepts(last) and Own.hereAcceptAhead(last) then
+	if Own.sameHandInStop(current, last) or (last ~= current and Own.onlyOpenAccepts(last) and Own.hereAcceptAhead(last)) then
 		if Own.lastOpen[id] then Own.lastOpen[id][last] = nil end
 		return false
 	end
