@@ -12,853 +12,853 @@ return {
 	["No character level needed."] = "Уровень персонажа не важен.",
 
 	-- Step 2: Buy 10 Salt
-	["Buy 10 Salt"] = "",
+	["Buy 10 Salt"] = "Купите 10 ед. соли",
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides."] = "",
+	["For 10 Cured Light Hides."] = "Для 10 обработанных легких шкур.",
 
 	-- Step 3: Buy 40 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 40 {item:2320}"] = "",
+	["Buy 40 {item:2320}"] = "Купите материал: {item:2320} × 40",
 	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}."] = "",
+	["For 20 {spell:3756}."] = "На 20 пар перчаток по рецепту «{spell:3756}».",
 
 	-- Step 4: Get 105 Ruined Leather Scraps
 	-- {item:2934} Ruined Leather Scraps
-	["Get 105 {item:2934}"] = "",
+	["Get 105 {item:2934}"] = "Добудьте материал: {item:2934} × 105",
 	-- {item:2318} Light Leather
-	["For 35 {item:2318}."] = "",
+	["For 35 {item:2318}."] = "Из них получится {item:2318} × 35.",
 
 	-- Step 5: Craft 35 Light Leather · keep it for the gloves
 	-- {item:2318} Light Leather
-	["Craft 35 {item:2318} · keep it for the gloves"] = "",
+	["Craft 35 {item:2318} · keep it for the gloves"] = "Изготовьте и сохраните для перчаток: {item:2318} × 35",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 30."] = "",
+	["They take {skill:165} to about 30."] = "Так навык «{skill:165}» вырастет примерно до 30.",
 
 	-- Step 7: Get 10 Light Hides
 	-- plural, as words: Light Hides = {item:783} Light Hide
-	["Get 10 Light Hides"] = "",
+	["Get 10 Light Hides"] = "Добудьте 10 легких шкур",
 
 	-- Step 8: Learn Cured Light Hide
 	-- {spell:3816} Cured Light Hide
-	["Learn {spell:3816}"] = "",
+	["Learn {spell:3816}"] = "Изучите рецепт «{spell:3816}»",
 
 	-- Step 9: Craft 10 Cured Light Hides · keep them for the pants at 70
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides · keep them for the pants at 70"] = "",
+	["Craft 10 Cured Light Hides · keep them for the pants at 70"] = "Изготовьте 10 обработанных легких шкур и сохраните их для штанов, которые сошьете при навыке 70",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 40."] = "",
+	["They take {skill:165} to about 40."] = "Так навык «{skill:165}» вырастет примерно до 40.",
 
 	-- Step 11: Get 25 Light Leather
 	-- {item:2318} Light Leather
-	["Get 25 {item:2318}"] = "",
+	["Get 25 {item:2318}"] = "Добудьте материал: {item:2318} × 25",
 	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}; your 35 count too."] = "",
+	["For 20 {spell:3756}; your 35 count too."] = "На 20 пар перчаток по рецепту «{spell:3756}». Уже заготовленные 35 ед. кожи тоже пойдут в дело.",
 
 	-- Step 12: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
-	["Learn {spell:3756}"] = "",
+	["Learn {spell:3756}"] = "Изучите рецепт «{spell:3756}»",
 
 	-- Step 13: Craft 20 Embossed Leather Gloves until 60
 	-- {spell:3756} Embossed Leather Gloves
-	["Craft 20 {spell:3756} until 60"] = "",
+	["Craft 20 {spell:3756} until 60"] = "Сшейте 20 пар перчаток по рецепту «{spell:3756}», чтобы поднять навык до 60",
 
 	-- Step 14: Buy 84 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 84 {item:2320}"] = "",
-	["For the crafts to 150."] = "",
+	["Buy 84 {item:2320}"] = "Купите: {item:2320} × 84",
+	["For the crafts to 150."] = "Для повышения навыка до 150.",
 
 	-- Step 15: Buy 95 Salt
-	["Buy 95 Salt"] = "",
+	["Buy 95 Salt"] = "Купите 95 ед. соли",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide · Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 20 Cured Medium Hides and 25 Cured Heavy Hides."] = "",
+	["For 20 Cured Medium Hides and 25 Cured Heavy Hides."] = "Для обработки 20 средних шкур и 25 тяжелых шкур.",
 
 	-- Step 16: Buy 72 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 72 {item:2321}"] = "",
+	["Buy 72 {item:2321}"] = "Купите: {item:2321} × 72",
 
 	-- Step 17: Buy 20 Gray Dye
 	-- {item:4340} Gray Dye
-	["Buy 20 {item:4340}"] = "",
+	["Buy 20 {item:4340}"] = "Купите: {item:4340} × 20",
 	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
-	["For 20 Dark Leather Belts."] = "",
+	["For 20 Dark Leather Belts."] = "Для 20 темных кожаных поясов.",
 
 	-- Step 18: Get 90 Light Leather
 	-- {item:2318} Light Leather
-	["Get 90 {item:2318}"] = "",
-	["For the crafts to 80."] = "",
+	["Get 90 {item:2318}"] = "Добудьте: {item:2318} × 90",
+	["For the crafts to 80."] = "Для изготовления предметов до навыка 80.",
 
 	-- Step 19: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
-	["Train Journeyman {skill:165}"] = "",
+	["Train Journeyman {skill:165}"] = "Изучите следующую ступень: {skill:165} (подмастерье)",
 
 	-- Step 20: Learn Embossed Leather Pants
 	-- {spell:3759} Embossed Leather Pants
-	["Learn {spell:3759}"] = "",
-	["For 70-80: taught now, saving a trip."] = "",
+	["Learn {spell:3759}"] = "Изучите рецепт «{spell:3759}»",
+	["For 70-80: taught now, saving a trip."] = "Для навыка 70–80. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 21: Learn Fine Leather Belt
 	-- {spell:3763} Fine Leather Belt
-	["Learn {spell:3763}"] = "",
-	["For 95-105: taught now, saving a trip."] = "",
+	["Learn {spell:3763}"] = "Изучите рецепт «{spell:3763}»",
+	["For 95-105: taught now, saving a trip."] = "Для навыка 95–105. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 22: Learn Embossed Leather Gloves
 	["Taught at 40, earlier in the guide."] = "Изучается на 40, ранее в руководстве.",
 
 	-- Step 23: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
-	["Craft 10 {spell:3756} until 70"] = "",
+	["Craft 10 {spell:3756} until 70"] = "Изготовьте: {spell:3756} × 10, до навыка 70",
 
 	-- Step 24: Get 10 Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides, if yours are gone."] = "",
+	["For 10 Cured Light Hides, if yours are gone."] = "Для 10 обработанных легких шкур, если прежних уже нет.",
 
 	-- Step 26: Learn Cured Light Hide
-	["Taught at 30, earlier in the guide."] = "",
+	["Taught at 30, earlier in the guide."] = "Рецепт изучается при навыке 30 — ранее в гайде.",
 
 	-- Step 27: Craft 10 Cured Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Cured Light Hides"] = "Обработайте 10 легких шкур",
+	["Only if the ones made earlier are gone."] = "Только если у вас не осталось ничего из сделанного ранее.",
 
 	-- Step 28: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
-	["Craft 10 {spell:3759} until 80"] = "",
-	["No points past 75 until Journeyman is trained."] = "",
+	["Craft 10 {spell:3759} until 80"] = "Изготовьте: {spell:3759} × 10, до навыка 80",
+	["No points past 75 until Journeyman is trained."] = "Без ранга «Подмастерье» навык не поднимется выше 75.",
 
 	-- Step 29: Buy 20 Salt
-	["Buy 20 Salt"] = "",
+	["Buy 20 Salt"] = "Купите 20 ед. соли",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides."] = "",
+	["For 20 Cured Medium Hides."] = "Для обработки 20 средних шкур.",
 
 	-- Step 30: Get 20 Medium Hides
 	-- plural, as words: Medium Hides = {item:4232} Medium Hide
-	["Get 20 Medium Hides"] = "",
+	["Get 20 Medium Hides"] = "Добудьте 20 средних шкур",
 
 	-- Step 31: Learn Cured Medium Hide
 	-- {spell:3817} Cured Medium Hide
-	["Learn {spell:3817}"] = "",
+	["Learn {spell:3817}"] = "Изучите рецепт «{spell:3817}»",
 
 	-- Step 32: Craft 20 Cured Medium Hides · keep them for the belts at 105
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides · keep them for the belts at 105"] = "",
+	["Craft 20 Cured Medium Hides · keep them for the belts at 105"] = "Обработайте 20 средних шкур и оставьте их для поясов на навыке 105",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 95."] = "",
+	["They take {skill:165} to about 95."] = "Так вы поднимете навык «{skill:165}» примерно до 95.",
 
 	-- Step 33: Buy 44 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 44 {item:2320}"] = "",
+	["Buy 44 {item:2320}"] = "Купите: {item:2320} × 44",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 22 Fine Leather Belts."] = "",
+	["For 22 Fine Leather Belts."] = "Для 22 тонких кожаных поясов.",
 
 	-- Step 34: Get 132 Light Leather
 	-- {item:2318} Light Leather
-	["Get 132 {item:2318}"] = "",
+	["Get 132 {item:2318}"] = "Добудьте: {item:2318} × 132",
 
 	-- Step 35: Learn Fine Leather Belt
-	["Taught at 60, earlier in the guide."] = "",
+	["Taught at 60, earlier in the guide."] = "Рецепт изучается при навыке 60 — ранее в гайде.",
 
 	-- Step 36: Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt · Dark Leather Belts = {spell:3766} Dark Leather Belt
-	["Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts"] = "",
+	["Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts"] = "Сделайте 22 тонких кожаных пояса и оставьте 20 из них для темных кожаных поясов",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 105."] = "",
+	["They take {skill:165} to about 105."] = "Так вы поднимете навык «{skill:165}» примерно до 105.",
 
 	-- Step 37: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 40 {item:2321}"] = "",
+	["Buy 40 {item:2321}"] = "Купите: {item:2321} × 40",
 
 	-- Step 39: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides, if yours are gone."] = "",
+	["For 20 Cured Medium Hides, if yours are gone."] = "Для 20 обработанных средних шкур, если прежних уже нет.",
 
 	-- Step 41: Learn Cured Medium Hide
-	["Taught at 80, earlier in the guide."] = "",
+	["Taught at 80, earlier in the guide."] = "Рецепт изучается при навыке 80 — ранее в гайде.",
 
 	-- Step 42: Craft 20 Cured Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides"] = "",
+	["Craft 20 Cured Medium Hides"] = "Обработайте 20 средних шкур",
 
 	-- Step 43: Get 120 Light Leather
 	-- {item:2318} Light Leather
-	["Get 120 {item:2318}"] = "",
+	["Get 120 {item:2318}"] = "Добудьте: {item:2318} × 120",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 20 Fine Leather Belts, if yours are gone."] = "",
+	["For 20 Fine Leather Belts, if yours are gone."] = "Для 20 тонких кожаных поясов, если прежних уже нет.",
 
 	-- Step 46: Craft 20 Fine Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["Craft 20 Fine Leather Belts"] = "",
+	["Craft 20 Fine Leather Belts"] = "Сделайте 20 тонких кожаных поясов",
 
 	-- Step 47: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
-	["Learn {spell:3766}"] = "",
+	["Learn {spell:3766}"] = "Изучите рецепт «{spell:3766}»",
 
 	-- Step 48: Craft 20 Dark Leather Belts until 125
 	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
-	["Craft 20 Dark Leather Belts until 125"] = "",
+	["Craft 20 Dark Leather Belts until 125"] = "Сделайте 20 темных кожаных поясов, чтобы поднять навык до 125",
 
 	-- Step 49: Get 40 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 40 {item:2319}"] = "",
+	["Get 40 {item:2319}"] = "Добудьте: {item:2319} × 40",
 	-- {item:4234} Heavy Leather
-	["For 8 {item:4234}."] = "",
+	["For 8 {item:4234}."] = "Из этого получится: {item:4234} × 8.",
 
 	-- Step 50: Learn Heavy Leather
 	-- {spell:20649} Heavy Leather
-	["Learn {spell:20649}"] = "",
+	["Learn {spell:20649}"] = "Изучите рецепт «{spell:20649}»",
 
 	-- Step 51: Learn Cured Heavy Hide
 	-- {spell:3818} Cured Heavy Hide
-	["Learn {spell:3818}"] = "",
-	["For 130-143: taught now, saving a trip."] = "",
+	["Learn {spell:3818}"] = "Изучите рецепт «{spell:3818}»",
+	["For 130-143: taught now, saving a trip."] = "Для навыка 130–143. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 52: Learn Hillman's Leather Gloves
 	-- {spell:3764} Hillman's Leather Gloves
-	["Learn {spell:3764}"] = "",
-	["For 143-150: taught now, saving a trip."] = "",
+	["Learn {spell:3764}"] = "Изучите рецепт «{spell:3764}»",
+	["For 143-150: taught now, saving a trip."] = "Для навыка 143–150. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 53: Craft 8 Heavy Leather · keep it for the shoulders at 150
 	-- {item:4234} Heavy Leather
-	["Craft 8 {item:4234} · keep it for the shoulders at 150"] = "",
+	["Craft 8 {item:4234} · keep it for the shoulders at 150"] = "Изготовьте: {item:4234} × 8. Оставьте кожу для наплечников на навыке 150",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 130."] = "",
+	["They take {skill:165} to about 130."] = "Так вы поднимете навык «{skill:165}» примерно до 130.",
 
 	-- Step 54: Buy 75 Salt
-	["Buy 75 Salt"] = "",
+	["Buy 75 Salt"] = "Купите 75 ед. соли",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 25 Cured Heavy Hides."] = "",
+	["For 25 Cured Heavy Hides."] = "Для обработки 25 тяжелых шкур.",
 
 	-- Step 55: Get 25 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 25 Heavy Hides"] = "",
+	["Get 25 Heavy Hides"] = "Добудьте 25 тяжелых шкур",
 
 	-- Step 56: Learn Cured Heavy Hide
-	["Taught at 125, earlier in the guide."] = "",
+	["Taught at 125, earlier in the guide."] = "Рецепт доступен при навыке 125 и уже встречался в гайде.",
 
 	-- Step 57: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves"] = "",
+	["Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves"] = "Обработайте 25 тяжелых шкур и оставьте их для наплечников и перчаток",
 	-- {skill:165} Leatherworking
-	["They take {skill:165} to about 143."] = "",
+	["They take {skill:165} to about 143."] = "Так вы поднимете навык «{skill:165}» примерно до 143.",
 
 	-- Step 58: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "Купите: {item:2321} × 32",
 	-- {spell:3764} Hillman's Leather Gloves
-	["For 8 {spell:3764}."] = "",
+	["For 8 {spell:3764}."] = "Чтобы 8 раз изготовить «{spell:3764}».",
 
 	-- Step 59: Get 112 Medium Leather
 	-- {item:2319} Medium Leather
-	["Get 112 {item:2319}"] = "",
+	["Get 112 {item:2319}"] = "Раздобудьте: {item:2319} × 112",
 
 	-- Step 61: Craft 8 Hillman's Leather Gloves until 150
 	-- {spell:3764} Hillman's Leather Gloves
-	["Craft 8 {spell:3764} until 150"] = "",
+	["Craft 8 {spell:3764} until 150"] = "Изготовьте: {spell:3764} × 8, чтобы поднять навык до 150",
 
 	-- Step 62: Buy 50 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 50 {item:2321}"] = "",
+	["Buy 50 {item:2321}"] = "Купите: {item:2321} × 50",
 	-- {item:5964} Barbaric Shoulders · {item:5739} Barbaric Harness
-	["For 15 {item:5964} and 10 {item:5739}."] = "",
+	["For 15 {item:5964} and 10 {item:5739}."] = "На изготовление: {item:5964} × 15 и {item:5739} × 10.",
 
 	-- Step 63: Buy 54 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 54 {item:4291}"] = "",
+	["Buy 54 {item:4291}"] = "Купите: {item:4291} × 54",
 	-- {item:5966} Guardian Gloves
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
-	["For 10 {item:5966} and 22 Nightscape Headbands."] = "",
+	["For 10 {item:5966} and 22 Nightscape Headbands."] = "На изготовление: {item:5966} × 10 и 22 ночные головные повязки.",
 
 	-- Step 64: Get 152 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 152 {item:4234}"] = "",
+	["Get 152 {item:4234}"] = "Раздобудьте: {item:4234} × 152",
 	-- {item:5964} Barbaric Shoulders · {item:5966} Guardian Gloves
-	["For 15 {item:5964} and 10 {item:5966}."] = "",
+	["For 15 {item:5964} and 10 {item:5966}."] = "На изготовление: {item:5964} × 15 и {item:5966} × 10.",
 
 	-- Step 65: Train Expert Leatherworking
 	-- {skill:165} Leatherworking
-	["Train Expert {skill:165}"] = "",
+	["Train Expert {skill:165}"] = "Освойте профессию «{skill:165}» на уровне умельца",
 
 	-- Step 66: Learn Barbaric Shoulders
 	-- {spell:7151} Barbaric Shoulders
-	["Learn {spell:7151}"] = "",
+	["Learn {spell:7151}"] = "Изучите рецепт «{spell:7151}»",
 
 	-- Step 67: Get 15 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 15 Heavy Hides"] = "",
+	["Get 15 Heavy Hides"] = "Раздобудьте 15 толстых шкур",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 15 Cured Heavy Hides, if yours are gone."] = "",
+	["For 15 Cured Heavy Hides, if yours are gone."] = "Чтобы получить 15 обработанных толстых шкур, если ваши закончились.",
 
 	-- Step 68: Buy 45 Salt
-	["Buy 45 Salt"] = "",
+	["Buy 45 Salt"] = "Купите 45 ед. соли",
 
 	-- Step 70: Craft 15 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 15 Cured Heavy Hides"] = "",
+	["Craft 15 Cured Heavy Hides"] = "Изготовьте 15 обработанных толстых шкур",
 
 	-- Step 71: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
-	["Craft 15 {item:5964} until 165"] = "",
+	["Craft 15 {item:5964} until 165"] = "Изготовьте: {item:5964} × 15, чтобы поднять навык до 165",
 
 	-- Step 72: Get 10 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 10 Heavy Hides"] = "",
+	["Get 10 Heavy Hides"] = "Раздобудьте 10 толстых шкур",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 10 Cured Heavy Hides, if yours are gone."] = "",
+	["For 10 Cured Heavy Hides, if yours are gone."] = "Чтобы получить 10 обработанных толстых шкур, если ваши закончились.",
 
 	-- Step 73: Buy 30 Salt
-	["Buy 30 Salt"] = "",
+	["Buy 30 Salt"] = "Купите 30 ед. соли",
 
 	-- Step 75: Craft 10 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 10 Cured Heavy Hides"] = "",
+	["Craft 10 Cured Heavy Hides"] = "Изготовьте 10 обработанных толстых шкур",
 
 	-- Step 76: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
-	["Learn {spell:7156}"] = "",
+	["Learn {spell:7156}"] = "Изучите рецепт «{spell:7156}»",
 
 	-- Step 77: Learn Barbaric Harness
 	-- {spell:6661} Barbaric Harness
-	["Learn {spell:6661}"] = "",
-	["For 175-185: taught now, saving a trip."] = "",
+	["Learn {spell:6661}"] = "Изучите рецепт «{spell:6661}»",
+	["For 175-185: taught now, saving a trip."] = "Рецепт пригодится на 175–185. Изучите его сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 78: Craft 10 Guardian Gloves until 175
 	-- {item:5966} Guardian Gloves
-	["Craft 10 {item:5966} until 175"] = "",
-	["Orange to 185: they can stand in for the harness."] = "",
+	["Craft 10 {item:5966} until 175"] = "Изготовьте: {item:5966} × 10, чтобы поднять навык до 175",
+	["Orange to 185: they can stand in for the harness."] = "До 185 рецепт оранжевый: вместо портупеи можно делать перчатки.",
 
 	-- Step 79: Buy 20 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 20 {item:2321}"] = "",
+	["Buy 20 {item:2321}"] = "Купите: {item:2321} × 20",
 	-- {item:5739} Barbaric Harness
-	["For 10 {item:5739}."] = "",
+	["For 10 {item:5739}."] = "На изготовление: {item:5739} × 10.",
 
 	-- Step 80: Get 140 Heavy Leather
 	-- {item:4234} Heavy Leather
-	["Get 140 {item:4234}"] = "",
+	["Get 140 {item:4234}"] = "Раздобудьте: {item:4234} × 140",
 
 	-- Step 81: Get 10 Iron Buckles
 	-- plural, as words: Iron Buckles = {item:7071} Iron Buckle
-	["Get 10 Iron Buckles"] = "",
+	["Get 10 Iron Buckles"] = "Раздобудьте 10 железных скоб",
 
 	-- Step 82: Learn Barbaric Harness
-	["Taught at 165, earlier in the guide."] = "",
+	["Taught at 165, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 165.",
 
 	-- Step 83: Craft 10 Barbaric Harness until 185
 	-- {item:5739} Barbaric Harness
-	["Craft 10 {item:5739} until 185"] = "",
+	["Craft 10 {item:5739} until 185"] = "Изготовьте: {item:5739} × 10, чтобы поднять навык до 185",
 
 	-- Step 84: Buy 44 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 44 {item:4291}"] = "",
+	["Buy 44 {item:4291}"] = "Купите: {item:4291} × 44",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
-	["For 22 Nightscape Headbands."] = "",
+	["For 22 Nightscape Headbands."] = "Для 22 ночных головных повязок.",
 
 	-- Step 85: Get 110 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 110 {item:4304}"] = "",
+	["Get 110 {item:4304}"] = "Раздобудьте: {item:4304} × 110",
 
 	-- Step 86: Learn Nightscape Headband
 	-- {spell:10507} Nightscape Headband
-	["Learn {spell:10507}"] = "",
+	["Learn {spell:10507}"] = "Изучите рецепт «{spell:10507}»",
 
 	-- Step 87: Craft 22 Nightscape Headbands until 205
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
-	["Craft 22 Nightscape Headbands until 205"] = "",
+	["Craft 22 Nightscape Headbands until 205"] = "Изготовьте 22 ночные головные повязки, чтобы поднять навык до 205",
 
 	-- Step 88: Buy 144 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 144 {item:4291}"] = "",
+	["Buy 144 {item:4291}"] = "Купите: {item:4291} × 144",
 	-- {item:8193} Nightscape Pants
-	["For 36 {item:8193}."] = "",
+	["For 36 {item:8193}."] = "На изготовление: {item:8193} × 36.",
 
 	-- Step 89: Buy 36 Black Dye
 	-- {item:2325} Black Dye
-	["Buy 36 {item:2325}"] = "",
+	["Buy 36 {item:2325}"] = "Купите: {item:2325} × 36",
 	-- {item:15083} Wicked Leather Gauntlets
-	["For 36 {item:15083}."] = "",
+	["For 36 {item:15083}."] = "На изготовление: {item:15083} × 36.",
 
 	-- Step 90: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 85 {item:14341}"] = "",
+	["Buy 85 {item:14341}"] = "Купите: {item:14341} × 85",
 	["For the crafts to 300."] = "Для изготовления до 300.",
 
 	-- Step 91: Get 504 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 504 {item:4304}"] = "",
+	["Get 504 {item:4304}"] = "Раздобудьте: {item:4304} × 504",
 
 	-- Step 92: Train Artisan Leatherworking
 	-- {skill:165} Leatherworking
-	["Train Artisan {skill:165}"] = "",
+	["Train Artisan {skill:165}"] = "Освойте профессию «{skill:165}» на уровне искусника",
 
 	-- Step 93: Learn Nightscape Pants
 	-- {spell:10548} Nightscape Pants
-	["Learn {spell:10548}"] = "",
+	["Learn {spell:10548}"] = "Изучите рецепт «{spell:10548}»",
 
 	-- Step 94: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
-	["Craft 36 {item:8193} until 235"] = "",
-	["No points past 225 until Artisan is trained."] = "",
+	["Craft 36 {item:8193} until 235"] = "Изготовьте: {item:8193} × 36, чтобы поднять навык до 235",
+	["No points past 225 until Artisan is trained."] = "Навык не поднимется выше 225, пока вы не станете искусником.",
 
 	-- Step 95: Choose your specialisation
-	["Choose your specialisation"] = "",
-	["Mail for hunters and shamans"] = "",
-	["Fire and nature resistance"] = "",
+	["Choose your specialisation"] = "Выберите специализацию",
+	["Mail for hunters and shamans"] = "Кольчужные доспехи для охотников и шаманов",
+	["Fire and nature resistance"] = "Сопротивление огню и силам природы",
 	-- {item:8345} Wolfshead Helm
-	["Druid leather, {item:8345}"] = "",
-	["Not now"] = "",
+	["Druid leather, {item:8345}"] = "Кожаные доспехи для друидов, {item:8345}",
+	["Not now"] = "Не сейчас",
 	-- {skill:165} Leatherworking
 	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
 
 	-- Step 96: Reach level 40
-	["Reach level 40"] = "",
-	["The quests ask for level 40."] = "",
+	["Reach level 40"] = "Достигните 40-го уровня",
+	["The quests ask for level 40."] = "Для этих заданий нужен 40-й уровень.",
 
 	-- Step 97: Accept Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking
-	["Accept {quest:5141}"] = "",
+	["Accept {quest:5141}"] = "Примите задание «{quest:5141}»",
 
 	-- Step 98: Accept Dragonscale Leatherworking
 	-- {quest:5145} Dragonscale Leatherworking
-	["Accept {quest:5145}"] = "",
+	["Accept {quest:5145}"] = "Примите задание «{quest:5145}»",
 
 	-- Step 99: Get 1 Pattern: Tough Scorpid Breastplate
 	-- {item:8395} Pattern: Tough Scorpid Breastplate
-	["Get 1 {item:8395}"] = "",
+	["Get 1 {item:8395}"] = "Раздобудьте: {item:8395} × 1",
 
 	-- Step 100: Get 1 Pattern: Tough Scorpid Gloves
 	-- {item:8398} Pattern: Tough Scorpid Gloves
-	["Get 1 {item:8398}"] = "",
+	["Get 1 {item:8398}"] = "Раздобудьте: {item:8398} × 1",
 
 	-- Step 101: Get 36 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 36 {item:4304}"] = "",
+	["Get 36 {item:4304}"] = "Раздобудьте: {item:4304} × 36",
 	-- plural, as words: Tough Scorpid Breastplates = {item:8203} Tough Scorpid Breastplate
-	["For 2 Tough Scorpid Breastplates."] = "",
+	["For 2 Tough Scorpid Breastplates."] = "Для 2 жестких кирас из чешуи скорпида.",
 
 	-- Step 102: Get 40 Scorpid Scales
 	-- plural, as words: Scorpid Scales = {item:8154} Scorpid Scale
-	["Get 40 Scorpid Scales"] = "",
+	["Get 40 Scorpid Scales"] = "Раздобудьте 40 чешуек скорпида",
 
 	-- Step 103: Get 12 Silken Thread
 	-- {item:4291} Silken Thread
-	["Get 12 {item:4291}"] = "",
+	["Get 12 {item:4291}"] = "Добудьте: {item:4291} × 12",
 
 	-- Step 104: Use Pattern: Tough Scorpid Breastplate
 	-- {item:8395} Pattern: Tough Scorpid Breastplate
-	["Use {item:8395}"] = "",
+	["Use {item:8395}"] = "Используйте {item:8395}",
 
 	-- Step 105: Craft 2 Tough Scorpid Breastplates
 	-- plural, as words: Tough Scorpid Breastplates = {item:8203} Tough Scorpid Breastplate
-	["Craft 2 Tough Scorpid Breastplates"] = "",
+	["Craft 2 Tough Scorpid Breastplates"] = "Изготовьте 2 жесткие кирасы из чешуи скорпида",
 
 	-- Step 106: Use Pattern: Tough Scorpid Gloves
 	-- {item:8398} Pattern: Tough Scorpid Gloves
-	["Use {item:8398}"] = "",
+	["Use {item:8398}"] = "Используйте {item:8398}",
 
 	-- Step 107: Craft 2 Tough Scorpid Gloves
 	-- {item:8204} Tough Scorpid Gloves
-	["Craft 2 {item:8204}"] = "",
+	["Craft 2 {item:8204}"] = "Изготовьте: {item:8204} × 2",
 
 	-- Step 108: Get 10 Worn Dragonscales
 	-- plural, as words: Worn Dragonscales = {item:8165} Worn Dragonscale
-	["Get 10 Worn Dragonscales"] = "",
+	["Get 10 Worn Dragonscales"] = "Добудьте: потертая драконья чешуя × 10",
 	-- {quest:5141} Dragonscale Leatherworking
-	["For {quest:5141}."] = "",
+	["For {quest:5141}."] = "Для задания «{quest:5141}».",
 
 	-- Step 109: Hand in Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking
-	["Hand in {quest:5141}"] = "",
+	["Hand in {quest:5141}"] = "Сдайте задание «{quest:5141}»",
 
 	-- Step 110: Hand in Dragonscale Leatherworking
 	-- {quest:5145} Dragonscale Leatherworking
-	["Hand in {quest:5145}"] = "",
+	["Hand in {quest:5145}"] = "Сдайте задание «{quest:5145}»",
 
 	-- Step 112: Accept Elemental Leatherworking
 	-- {quest:5144} Elemental Leatherworking
-	["Accept {quest:5144}"] = "",
+	["Accept {quest:5144}"] = "Примите задание «{quest:5144}»",
 
 	-- Step 113: Accept Elemental Leatherworking
 	-- {quest:5146} Elemental Leatherworking
-	["Accept {quest:5146}"] = "",
+	["Accept {quest:5146}"] = "Примите задание «{quest:5146}»",
 
 	-- Step 114: Get 2 Hearts of Fire
-	["Get 2 Hearts of Fire"] = "",
+	["Get 2 Hearts of Fire"] = "Добудьте 2 сердца огня",
 	-- {quest:5144} Elemental Leatherworking
-	["For {quest:5144}."] = "",
+	["For {quest:5144}."] = "Для задания «{quest:5144}».",
 
 	-- Step 115: Get 2 Globes of Water
-	["Get 2 Globes of Water"] = "",
+	["Get 2 Globes of Water"] = "Добудьте 2 сферы воды",
 
 	-- Step 116: Get 2 Cores of Earth
-	["Get 2 Cores of Earth"] = "",
+	["Get 2 Cores of Earth"] = "Добудьте 2 ядра земли",
 
 	-- Step 117: Get 2 Breaths of Wind
-	["Get 2 Breaths of Wind"] = "",
+	["Get 2 Breaths of Wind"] = "Добудьте 2 дыхания ветра",
 
 	-- Step 118: Hand in Elemental Leatherworking
 	-- {quest:5144} Elemental Leatherworking
-	["Hand in {quest:5144}"] = "",
+	["Hand in {quest:5144}"] = "Сдайте задание «{quest:5144}»",
 
 	-- Step 119: Hand in Elemental Leatherworking
 	-- {quest:5146} Elemental Leatherworking
-	["Hand in {quest:5146}"] = "",
+	["Hand in {quest:5146}"] = "Сдайте задание «{quest:5146}»",
 
 	-- Step 120: Accept Wild Leather Armor
 	-- {quest:2847} Wild Leather Armor
-	["Accept {quest:2847}"] = "",
+	["Accept {quest:2847}"] = "Примите задание «{quest:2847}»",
 
 	-- Step 121: Get 10 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 10 {item:4304}"] = "",
+	["Get 10 {item:4304}"] = "Добудьте: {item:4304} × 10",
 	-- {quest:2847} Wild Leather Armor
-	["For {quest:2847}."] = "",
+	["For {quest:2847}."] = "Для задания «{quest:2847}».",
 
 	-- Step 122: Hand in Wild Leather Armor
 	-- {quest:2847} Wild Leather Armor
-	["Hand in {quest:2847}"] = "",
+	["Hand in {quest:2847}"] = "Сдайте задание «{quest:2847}»",
 
 	-- Step 123: Accept Wild Leather Shoulders
 	-- {quest:2848} Wild Leather Shoulders
-	["Accept {quest:2848}"] = "",
+	["Accept {quest:2848}"] = "Примите задание «{quest:2848}»",
 
 	-- Step 124: Accept Wild Leather Vest
 	-- {quest:2849} Wild Leather Vest
-	["Accept {quest:2849}"] = "",
+	["Accept {quest:2849}"] = "Примите задание «{quest:2849}»",
 
 	-- Step 125: Accept Wild Leather Helmet
 	-- {quest:2850} Wild Leather Helmet
-	["Accept {quest:2850}"] = "",
+	["Accept {quest:2850}"] = "Примите задание «{quest:2850}»",
 
 	-- Step 126: Get 78 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 78 {item:4304}"] = "",
+	["Get 78 {item:4304}"] = "Добудьте: {item:4304} × 78",
 	-- plural, as words: Thick Armor Kits = {item:8173} Thick Armor Kit
-	["For 6 Thick Armor Kits."] = "",
+	["For 6 Thick Armor Kits."] = "Для 6 комплектов плотной брони.",
 
 	-- Step 127: Get 14 Silken Thread
 	-- {item:4291} Silken Thread
-	["Get 14 {item:4291}"] = "",
+	["Get 14 {item:4291}"] = "Добудьте: {item:4291} × 14",
 
 	-- Step 128: Get 4 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Get 4 {item:8343}"] = "",
+	["Get 4 {item:8343}"] = "Добудьте: {item:8343} × 4",
 	-- plural, as words: Turtle Scale Breastplates = {item:8189} Turtle Scale Breastplate
-	["For 2 Turtle Scale Breastplates."] = "",
+	["For 2 Turtle Scale Breastplates."] = "Для 2 кирас из черепашьего панциря.",
 
 	-- Step 129: Get 40 Turtle Scales
 	-- plural, as words: Turtle Scales = {item:8167} Turtle Scale
-	["Get 40 Turtle Scales"] = "",
+	["Get 40 Turtle Scales"] = "Добудьте: черепаший панцирь × 40",
 
 	-- Step 130: Get 3 Wildvine
 	-- {item:8153} Wildvine
-	["Get 3 {item:8153}"] = "",
+	["Get 3 {item:8153}"] = "Добудьте: {item:8153} × 3",
 	-- {quest:2848} Wild Leather Shoulders
-	["For {quest:2848}."] = "",
+	["For {quest:2848}."] = "Для задания «{quest:2848}».",
 
 	-- Step 131: Learn Thick Armor Kit
 	-- {spell:10487} Thick Armor Kit
-	["Learn {spell:10487}"] = "",
+	["Learn {spell:10487}"] = "Изучите рецепт «{spell:10487}»",
 
 	-- Step 132: Craft 6 Thick Armor Kits
 	-- plural, as words: Thick Armor Kits = {item:8173} Thick Armor Kit
-	["Craft 6 Thick Armor Kits"] = "",
+	["Craft 6 Thick Armor Kits"] = "Изготовьте 6 комплектов плотной брони",
 
 	-- Step 133: Learn Turtle Scale Breastplate
 	-- {spell:10511} Turtle Scale Breastplate
-	["Learn {spell:10511}"] = "",
+	["Learn {spell:10511}"] = "Изучите рецепт «{spell:10511}»",
 
 	-- Step 134: Craft 2 Turtle Scale Breastplates
 	-- plural, as words: Turtle Scale Breastplates = {item:8189} Turtle Scale Breastplate
-	["Craft 2 Turtle Scale Breastplates"] = "",
+	["Craft 2 Turtle Scale Breastplates"] = "Изготовьте 2 кирасы из черепашьего панциря",
 
 	-- Step 135: Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
 	-- {item:8385} Pattern: Turtle Scale Gloves · {npc:7852} Pratt McGrubben
-	["Buy {item:8385} · {npc:7852}"] = "",
+	["Buy {item:8385} · {npc:7852}"] = "Купите: {item:8385} · Торговец: {npc:7852}",
 
 	-- Step 136: Use Pattern: Turtle Scale Gloves
 	-- {item:8385} Pattern: Turtle Scale Gloves
-	["Use {item:8385}"] = "",
+	["Use {item:8385}"] = "Используйте {item:8385}",
 
 	-- Step 137: Craft 2 Turtle Scale Gloves
 	-- {item:8187} Turtle Scale Gloves
-	["Craft 2 {item:8187}"] = "",
+	["Craft 2 {item:8187}"] = "Изготовьте: {item:8187} × 2",
 
 	-- Step 138: Learn Nightscape Tunic
 	-- {spell:10499} Nightscape Tunic
-	["Learn {spell:10499}"] = "",
+	["Learn {spell:10499}"] = "Изучите рецепт «{spell:10499}»",
 
 	-- Step 139: Craft 2 Nightscape Tunics
 	-- plural, as words: Nightscape Tunics = {item:8175} Nightscape Tunic
-	["Craft 2 Nightscape Tunics"] = "",
+	["Craft 2 Nightscape Tunics"] = "Изготовьте 2 ночных мундира",
 
 	-- Step 141: Craft 2 Nightscape Headbands
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
-	["Craft 2 Nightscape Headbands"] = "",
+	["Craft 2 Nightscape Headbands"] = "Изготовьте 2 ночные головные повязки",
 
 	-- Step 142: Hand in Wild Leather Shoulders
 	-- {quest:2848} Wild Leather Shoulders
-	["Hand in {quest:2848}"] = "",
+	["Hand in {quest:2848}"] = "Сдайте задание «{quest:2848}»",
 
 	-- Step 143: Hand in Wild Leather Vest
 	-- {quest:2849} Wild Leather Vest
-	["Hand in {quest:2849}"] = "",
+	["Hand in {quest:2849}"] = "Сдайте задание «{quest:2849}»",
 
 	-- Step 144: Hand in Wild Leather Helmet
 	-- {quest:2850} Wild Leather Helmet
-	["Hand in {quest:2850}"] = "",
+	["Hand in {quest:2850}"] = "Сдайте задание «{quest:2850}»",
 
 	-- Step 145: Accept Wild Leather Boots
 	-- {quest:2851} Wild Leather Boots
-	["Accept {quest:2851}"] = "",
+	["Accept {quest:2851}"] = "Примите задание «{quest:2851}»",
 
 	-- Step 146: Accept Wild Leather Leggings
 	-- {quest:2852} Wild Leather Leggings
-	["Accept {quest:2852}"] = "",
+	["Accept {quest:2852}"] = "Примите задание «{quest:2852}»",
 
 	-- Step 147: Get 104 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 104 {item:4304}"] = "",
+	["Get 104 {item:4304}"] = "Добудьте: {item:4304} × 104",
 	-- {item:8193} Nightscape Pants
-	["For 2 {item:8193}."] = "",
+	["For 2 {item:8193}."] = "Для изготовления: {item:8193} × 2.",
 
 	-- Step 148: Get 8 Silken Thread
 	-- {item:4291} Silken Thread
-	["Get 8 {item:4291}"] = "",
+	["Get 8 {item:4291}"] = "Добудьте: {item:4291} × 8",
 
 	-- Step 149: Get 8 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Get 8 {item:8343}"] = "",
+	["Get 8 {item:8343}"] = "Добудьте: {item:8343} × 8",
 	-- {item:8197} Nightscape Boots
-	["For 2 {item:8197}."] = "",
+	["For 2 {item:8197}."] = "Для изготовления: {item:8197} × 2.",
 
 	-- Step 150: Get 72 Turtle Scales
 	-- plural, as words: Turtle Scales = {item:8167} Turtle Scale
-	["Get 72 Turtle Scales"] = "",
+	["Get 72 Turtle Scales"] = "Добудьте: черепаший панцирь × 72",
 	-- plural, as words: Turtle Scale Helms = {item:8191} Turtle Scale Helm
-	["For 2 Turtle Scale Helms."] = "",
+	["For 2 Turtle Scale Helms."] = "Для 2 шлемов из черепашьего панциря.",
 
 	-- Step 151: Get 4 Wildvine
 	-- {item:8153} Wildvine
-	["Get 4 {item:8153}"] = "",
+	["Get 4 {item:8153}"] = "Добудьте: {item:8153} × 4",
 	-- {quest:2851} Wild Leather Boots
-	["For {quest:2851}."] = "",
+	["For {quest:2851}."] = "Для задания «{quest:2851}».",
 
 	-- Step 153: Craft 2 Nightscape Pants
 	-- {item:8193} Nightscape Pants
-	["Craft 2 {item:8193}"] = "",
+	["Craft 2 {item:8193}"] = "Изготовьте: {item:8193} × 2",
 
 	-- Step 154: Learn Nightscape Boots
 	-- {spell:10558} Nightscape Boots
-	["Learn {spell:10558}"] = "",
+	["Learn {spell:10558}"] = "Изучите рецепт «{spell:10558}»",
 
 	-- Step 155: Craft 2 Nightscape Boots
 	-- {item:8197} Nightscape Boots
-	["Craft 2 {item:8197}"] = "",
+	["Craft 2 {item:8197}"] = "Изготовьте: {item:8197} × 2",
 
 	-- Step 156: Learn Turtle Scale Helm
 	-- {spell:10552} Turtle Scale Helm
-	["Learn {spell:10552}"] = "",
+	["Learn {spell:10552}"] = "Изучите рецепт «{spell:10552}»",
 
 	-- Step 157: Craft 2 Turtle Scale Helms
 	-- plural, as words: Turtle Scale Helms = {item:8191} Turtle Scale Helm
-	["Craft 2 Turtle Scale Helms"] = "",
+	["Craft 2 Turtle Scale Helms"] = "Изготовьте 2 шлема из черепашьего панциря",
 
 	-- Step 158: Learn Turtle Scale Bracers
 	-- {spell:10518} Turtle Scale Bracers
-	["Learn {spell:10518}"] = "",
+	["Learn {spell:10518}"] = "Изучите рецепт «{spell:10518}»",
 
 	-- Step 159: Craft 2 Turtle Scale Bracers
 	-- {item:8198} Turtle Scale Bracers
-	["Craft 2 {item:8198}"] = "",
+	["Craft 2 {item:8198}"] = "Изготовьте: {item:8198} × 2",
 
 	-- Step 160: Hand in Wild Leather Boots
 	-- {quest:2851} Wild Leather Boots
-	["Hand in {quest:2851}"] = "",
+	["Hand in {quest:2851}"] = "Сдайте задание «{quest:2851}»",
 
 	-- Step 161: Hand in Wild Leather Leggings
 	-- {quest:2852} Wild Leather Leggings
-	["Hand in {quest:2852}"] = "",
+	["Hand in {quest:2852}"] = "Сдайте задание «{quest:2852}»",
 
 	-- Step 162: Accept Master of the Wild Leather
 	-- {quest:2853} Master of the Wild Leather
-	["Accept {quest:2853}"] = "",
+	["Accept {quest:2853}"] = "Примите задание «{quest:2853}»",
 
 	-- Step 163: Hand in Master of the Wild Leather
 	-- {quest:2853} Master of the Wild Leather
-	["Hand in {quest:2853}"] = "",
+	["Hand in {quest:2853}"] = "Сдайте задание «{quest:2853}»",
 
 	-- Step 165: Accept Tribal Leatherworking
 	-- {quest:5143} Tribal Leatherworking
-	["Accept {quest:5143}"] = "",
+	["Accept {quest:5143}"] = "Примите задание «{quest:5143}»",
 
 	-- Step 166: Get 22 Thick Leather
 	-- {item:4304} Thick Leather
-	["Get 22 {item:4304}"] = "",
+	["Get 22 {item:4304}"] = "Добудьте: {item:4304} × 22",
 	-- {quest:2849} Wild Leather Vest
-	["For 1 {quest:2849}."] = "",
+	["For 1 {quest:2849}."] = "Для изготовления: {quest:2849} × 1.",
 
 	-- Step 168: Get 2 Thick Hides
 	-- plural, as words: Thick Hides = {item:8169} Thick Hide
-	["Get 2 Thick Hides"] = "",
+	["Get 2 Thick Hides"] = "Добудьте 2 плотные шкуры",
 	-- plural, as words: Cured Thick Hides = {item:8172} Cured Thick Hide
-	["For 2 Cured Thick Hides."] = "",
+	["For 2 Cured Thick Hides."] = "На 2 обработанные плотные шкуры.",
 
 	-- Step 169: Get 2 Deeprock Salt
 	-- {item:8150} Deeprock Salt
-	["Get 2 {item:8150}"] = "",
+	["Get 2 {item:8150}"] = "Добудьте: {item:8150} × 2",
 
 	-- Step 170: Learn Cured Thick Hide
 	-- {spell:10482} Cured Thick Hide
-	["Learn {spell:10482}"] = "",
+	["Learn {spell:10482}"] = "Изучите рецепт «{spell:10482}»",
 
 	-- Step 171: Craft 2 Cured Thick Hides
 	-- plural, as words: Cured Thick Hides = {item:8172} Cured Thick Hide
-	["Craft 2 Cured Thick Hides"] = "",
+	["Craft 2 Cured Thick Hides"] = "Изготовьте 2 обработанные плотные шкуры",
 
 	-- Step 172: Use Pattern: Wild Leather Vest
 	-- {item:8404} Pattern: Wild Leather Vest
-	["Use {item:8404}"] = "",
+	["Use {item:8404}"] = "Используйте предмет «{item:8404}»",
 
 	-- Step 173: Craft 1 Wild Leather Vest
 	-- {item:8211} Wild Leather Vest
-	["Craft 1 {item:8211}"] = "",
+	["Craft 1 {item:8211}"] = "Изготовьте: {item:8211} × 1",
 
 	-- Step 174: Use Pattern: Wild Leather Helmet
 	-- {item:8405} Pattern: Wild Leather Helmet
-	["Use {item:8405}"] = "",
+	["Use {item:8405}"] = "Используйте предмет «{item:8405}»",
 
 	-- Step 175: Craft 1 Wild Leather Helmet
 	-- {item:8214} Wild Leather Helmet
-	["Craft 1 {item:8214}"] = "",
+	["Craft 1 {item:8214}"] = "Изготовьте: {item:8214} × 1",
 
 	-- Step 176: Hand in Tribal Leatherworking
 	-- {quest:5143} Tribal Leatherworking
-	["Hand in {quest:5143}"] = "",
+	["Hand in {quest:5143}"] = "Сдайте задание «{quest:5143}»",
 
 	-- Step 177: Accept Wild Leather Armor
 	-- {quest:2854} Wild Leather Armor
-	["Accept {quest:2854}"] = "",
+	["Accept {quest:2854}"] = "Примите задание «{quest:2854}»",
 
 	-- Step 179: Hand in Wild Leather Armor
 	-- {quest:2854} Wild Leather Armor
-	["Hand in {quest:2854}"] = "",
+	["Hand in {quest:2854}"] = "Сдайте задание «{quest:2854}»",
 
 	-- Step 180: Accept Wild Leather Shoulders
 	-- {quest:2855} Wild Leather Shoulders
-	["Accept {quest:2855}"] = "",
+	["Accept {quest:2855}"] = "Примите задание «{quest:2855}»",
 
 	-- Step 181: Accept Wild Leather Vest
 	-- {quest:2856} Wild Leather Vest
-	["Accept {quest:2856}"] = "",
+	["Accept {quest:2856}"] = "Примите задание «{quest:2856}»",
 
 	-- Step 182: Accept Wild Leather Helmet
 	-- {quest:2857} Wild Leather Helmet
-	["Accept {quest:2857}"] = "",
+	["Accept {quest:2857}"] = "Примите задание «{quest:2857}»",
 
 	-- Step 192: Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
 	-- {item:8385} Pattern: Turtle Scale Gloves · {npc:7854} Jangdor Swiftstrider
-	["Buy {item:8385} · {npc:7854}"] = "",
+	["Buy {item:8385} · {npc:7854}"] = "Купите: {item:8385} · Торговец: {npc:7854}",
 
 	-- Step 199: Hand in Wild Leather Shoulders
 	-- {quest:2855} Wild Leather Shoulders
-	["Hand in {quest:2855}"] = "",
+	["Hand in {quest:2855}"] = "Сдайте задание «{quest:2855}»",
 
 	-- Step 200: Hand in Wild Leather Vest
 	-- {quest:2856} Wild Leather Vest
-	["Hand in {quest:2856}"] = "",
+	["Hand in {quest:2856}"] = "Сдайте задание «{quest:2856}»",
 
 	-- Step 201: Hand in Wild Leather Helmet
 	-- {quest:2857} Wild Leather Helmet
-	["Hand in {quest:2857}"] = "",
+	["Hand in {quest:2857}"] = "Сдайте задание «{quest:2857}»",
 
 	-- Step 202: Accept Wild Leather Boots
 	-- {quest:2858} Wild Leather Boots
-	["Accept {quest:2858}"] = "",
+	["Accept {quest:2858}"] = "Примите задание «{quest:2858}»",
 
 	-- Step 203: Accept Wild Leather Leggings
 	-- {quest:2859} Wild Leather Leggings
-	["Accept {quest:2859}"] = "",
+	["Accept {quest:2859}"] = "Примите задание «{quest:2859}»",
 
 	-- Step 217: Hand in Wild Leather Boots
 	-- {quest:2858} Wild Leather Boots
-	["Hand in {quest:2858}"] = "",
+	["Hand in {quest:2858}"] = "Сдайте задание «{quest:2858}»",
 
 	-- Step 218: Hand in Wild Leather Leggings
 	-- {quest:2859} Wild Leather Leggings
-	["Hand in {quest:2859}"] = "",
+	["Hand in {quest:2859}"] = "Сдайте задание «{quest:2859}»",
 
 	-- Step 219: Accept Master of the Wild Leather
 	-- {quest:2860} Master of the Wild Leather
-	["Accept {quest:2860}"] = "",
+	["Accept {quest:2860}"] = "Примите задание «{quest:2860}»",
 
 	-- Step 220: Hand in Master of the Wild Leather
 	-- {quest:2860} Master of the Wild Leather
-	["Hand in {quest:2860}"] = "",
+	["Hand in {quest:2860}"] = "Сдайте задание «{quest:2860}»",
 
 	-- Step 221: Accept Tribal Leatherworking
 	-- {quest:5148} Tribal Leatherworking
-	["Accept {quest:5148}"] = "",
+	["Accept {quest:5148}"] = "Примите задание «{quest:5148}»",
 
 	-- Step 232: Hand in Tribal Leatherworking
 	-- {quest:5148} Tribal Leatherworking
-	["Hand in {quest:5148}"] = "",
+	["Hand in {quest:5148}"] = "Сдайте задание «{quest:5148}»",
 
 	-- Step 234: Buy 36 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 36 {item:14341}"] = "",
+	["Buy 36 {item:14341}"] = "Купите: {item:14341} × 36",
 
 	-- Step 235: Get 288 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 288 {item:8170}"] = "",
+	["Get 288 {item:8170}"] = "Добудьте: {item:8170} × 288",
 
 	-- Step 236: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12942} Leonard Porter
-	["Buy {item:15725} · {npc:12942}"] = "",
-	["It binds when picked up."] = "",
+	["Buy {item:15725} · {npc:12942}"] = "Купите: {item:15725} · Торговец: {npc:12942}",
+	["It binds when picked up."] = "Становится персональным при получении.",
 
 	-- Step 237: Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade
-	["Buy {item:15725} · {npc:12943}"] = "",
+	["Buy {item:15725} · {npc:12943}"] = "Купите: {item:15725} · Торговец: {npc:12943}",
 
 	-- Step 238: Use Pattern: Wicked Leather Gauntlets
 	-- {item:15725} Pattern: Wicked Leather Gauntlets
-	["Use {item:15725}"] = "",
+	["Use {item:15725}"] = "Используйте предмет «{item:15725}»",
 	-- {item:15083} Wicked Leather Gauntlets
-	["It teaches {item:15083}."] = "",
+	["It teaches {item:15083}."] = "По этой выкройке вы научитесь изготавливать предмет «{item:15083}».",
 
 	-- Step 239: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
-	["Craft 36 {item:15083} until 265"] = "",
+	["Craft 36 {item:15083} until 265"] = "Изготавливайте до навыка 265: {item:15083} × 36",
 
 	-- Step 240: Buy 49 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 49 {item:14341}"] = "",
+	["Buy 49 {item:14341}"] = "Купите: {item:14341} × 49",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
-	["For 49 Runic Leather Headbands."] = "",
+	["For 49 Runic Leather Headbands."] = "На 49 рунических кожаных головных повязок.",
 
 	-- Step 241: Get 686 Rugged Leather
 	-- {item:8170} Rugged Leather
-	["Get 686 {item:8170}"] = "",
+	["Get 686 {item:8170}"] = "Добудьте: {item:8170} × 686",
 
 	-- Step 242: Get 490 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 490 Runecloths"] = "",
+	["Get 490 Runecloths"] = "Добудьте 490 кусков рунической ткани",
 
 	-- Step 243: Buy Pattern: Runic Leather Headband · Jase Farlane
 	-- {item:15756} Pattern: Runic Leather Headband · {npc:12941} Jase Farlane
-	["Buy {item:15756} · {npc:12941}"] = "",
+	["Buy {item:15756} · {npc:12941}"] = "Купите: {item:15756} · Торговец: {npc:12941}",
 	-- {area:2268} Light's Hope Chapel
-	["At {area:2268}. It binds when picked up."] = "",
+	["At {area:2268}. It binds when picked up."] = "Место покупки: {area:2268}. Выкройка становится персональной при получении.",
 
 	-- Step 244: Use Pattern: Runic Leather Headband
 	-- {item:15756} Pattern: Runic Leather Headband
-	["Use {item:15756}"] = "",
+	["Use {item:15756}"] = "Используйте предмет «{item:15756}»",
 	-- {item:15094} Runic Leather Headband
-	["It teaches {item:15094}."] = "",
+	["It teaches {item:15094}."] = "Обучает изготовлению: {item:15094}.",
 
 	-- Step 245: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
-	["Craft 49 Runic Leather Headbands until 300"] = "",
-	["Yellow from 285, green from 295."] = "",
+	["Craft 49 Runic Leather Headbands until 300"] = "Изготовьте 49 рунических кожаных головных повязок, чтобы поднять навык до 300",
+	["Yellow from 285, green from 295."] = "С 285 рецепт жёлтый, с 295 — зелёный.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["1029 {item:8170} for {item:15564}, {item:15083} and {item:15094}: {skill:393}: beasts of level 48-60. Skin {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} and {npc:6377} here (level 48-60); the {skill:393} guide routes this."] = "1029 {item:8170} для {item:15564}, {item:15083} и {item:15094}: {skill:393}: звери 48-60 уровня. Снимайте шкуры здесь: {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} и {npc:6377} (уровень 48-60); маршрут – в гайде {skill:393}.",
