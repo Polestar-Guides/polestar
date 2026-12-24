@@ -26904,6 +26904,19 @@ ns.RegisterEvent("QUEST_ACCEPTED", function(_, a, b)
 	if type(q) ~= "number" then return end
 	turnedIn[q] = nil
 	Own.removed[q], Own.wasFailed[q], Own.escortFailed[q], Own.acceptedAt[q] = nil, nil, nil, GetTime()
+	-- The log can still be unreadable through the last quest event (#6011).
+	-- Recheck once for an accept on this step. Only the log confirms it.
+	if guide and current and not Compat().IsOnQuest(q) then
+		local step = guide.steps[current]
+		for _, goal in ipairs(step.goals) do
+			if goal.t == "accept" and goal.quest == q then
+				ns.After(1, function()
+					if guide and guide.steps[current] == step and Compat().IsOnQuest(q) then requestUpdate() end
+				end)
+				break
+			end
+		end
+	end
 	if player then
 		for i = 1, #tabs do
 			use(tabs[i])
