@@ -735,9 +735,54 @@ end
 
 local builders = {}
 
+-- #6925 and the merchant lookup at Light's Hope: the imported innkeeper
+-- has not been seen there on Forever. Keep the row selectable and let
+-- direct evidence for this item supersede the report.
+local function disputedShop(r)
+	if r.src.npc ~= 16256 or r.map ~= 1423 or not GetBuildInfo or GetBuildInfo() ~= "1.60.1" then return false end
+	local origins = r.src.from
+	if not origins or #origins == 0 then return false end
+	for _, origin in ipairs(origins) do
+		if origin ~= "questie" and origin ~= "pfquest" then return false end
+	end
+	return true
+end
+
+-- These shops move with Desolace's caravan and despawn between stops (#5213).
+function Lookup.IsCaravanVendor(id)
+	return id == 12245 or id == 12246
+end
+
+-- An AH vendor may have a shop in only one side's capital. Keep neutral
+-- towns and accessible copies of the same vendor eligible.
+local CAPITAL_SIDE = { [1453] = "A", [1455] = "A", [1457] = "A", [1454] = "H", [1456] = "H", [1458] = "H" }
+local function vendorSpawn(id, p, from, direct)
+	local npc = Codex().Npc(id)
+	if not npc then return nil end
+	local spawns = npc.spawns
+	local wrongSide, allowed
+	if npc.faction == "AH" and p.code then
+		for i, s in ipairs(spawns or {}) do
+			local side = CAPITAL_SIDE[s.map]
+			if side and side ~= p.code then
+				wrongSide = side
+				if not allowed then
+					allowed = {}
+					for j = 1, i - 1 do allowed[j] = spawns[j] end
+				end
+			elseif allowed then
+				allowed[#allowed + 1] = s
+			end
+		end
+	end
+	if allowed and #allowed > 0 then spawns, wrongSide = allowed, nil end
+	local s, t = nearest(spawns, from, direct)
+	return npc, s, t, wrongSide
+end
+
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
-	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local npc, s, t, wrongSide = vendorSpawn(src.npc, p, from, direct)
 	local inst
 	if npc and not s and npc.instance then
 		inst, s, t = instanceEntrance(npc, from, direct)
@@ -750,7 +795,14 @@ builders.vendor = function(src, p, from, direct)
 	r.price = src.cost
 	if src.limited then r.effort = LIMITED_RESTOCK end
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
-	r.guideable = npc ~= nil and located(r)
+	if wrongSide then block(r, "faction", sideText(wrongSide)) end
+	r.guideable = npc ~= nil and not wrongSide and located(r)
+	-- Match Codex.WithRole and the quest item planner: this shop is closed until hand-in.
+	if npc and npc.vendorAfter and not ns.Compat.IsQuestCompleted(npc.vendorAfter) then
+		local q = Codex().Quest(npc.vendorAfter)
+		block(r, "quest", L["Requires"] .. " " .. (q and q.title or L["Quest"]))
+		r.guideable = false
+	end
 	return r
 end
 
@@ -999,14 +1051,15 @@ end
 
 builders.pvp = function(src, p, from, direct)
 	local r = newRow(src, "pvp")
-	local npc, s, t
-	if src.npc then npc, s, t = npcSpawn(src.npc, from, direct) end
+	local npc, s, t, wrongSide
+	if src.npc then npc, s, t, wrongSide = vendorSpawn(src.npc, p, from, direct) end
 	r.label = npc and npc.name or L["PvP"]
 	place(r, s, t)
 	r.detail = detail(src.rank and (L["PvP rank"] .. " " .. src.rank) or L["PvP"], r.zone)
 	r.effort = PVP_EFFORT
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
-	r.guideable = npc ~= nil and located(r)
+	if wrongSide then block(r, "faction", sideText(wrongSide)) end
+	r.guideable = npc ~= nil and not wrongSide and located(r)
 	return r
 end
 
@@ -1034,11 +1087,31 @@ builders.world = function(src, p)
 end
 
 local function rank(list)
+	local stationaryVendor = false
 	for _, r in ipairs(list) do
+		if r.type == "vendor" and r.available and r.guideable and not Lookup.IsCaravanVendor(r.src.npc) then
+			stationaryVendor = true
+			break
+		end
+	end
+	local pricedVendor = false
+	for _, r in ipairs(list) do
+		if r.type == "vendor" and r.available and r.guideable and r.travel then pricedVendor = true end
 		r.cost = (r.travel or 0) + (r.effort or 0)
 	end
 	table.sort(list, function(a, b)
 		if a.available ~= b.available then return a.available end
+		if stationaryVendor and a.available then
+			local aCaravan = a.type == "vendor" and Lookup.IsCaravanVendor(a.src.npc)
+			local bCaravan = b.type == "vendor" and Lookup.IsCaravanVendor(b.src.npc)
+			if aCaravan ~= bCaravan then return bCaravan end
+		end
+		-- A missing map conversion is not a zero-second trip. Keep unpriced
+		-- shops as fallbacks when another usable shop has a travel estimate.
+		if pricedVendor and a.available then
+			local ua, ub = a.type == "vendor" and not a.travel, b.type == "vendor" and not b.travel
+			if ua ~= ub then return ub end
+		end
 		if a.cost ~= b.cost then return a.cost < b.cost end
 		local la, lb = a.label or "", b.label or ""
 		if la ~= lb then return la < lb end
@@ -1111,8 +1184,8 @@ local function routedVendors(sources, p, from, direct)
 	local near = {}
 	for _, src in ipairs(sources) do
 		if src.type == "vendor" then
-			local npc, _, t = npcSpawn(src.npc, from, true)
-			if npc and t and sideOK(npc.faction, p) then near[#near + 1] = { src = src, t = t } end
+			local npc, _, t, wrongSide = vendorSpawn(src.npc, p, from, true)
+			if npc and t and not wrongSide and sideOK(npc.faction, p) then near[#near + 1] = { src = src, t = t } end
 		end
 	end
 	if #near <= ROUTED_VENDORS then return nil end
@@ -1180,6 +1253,7 @@ local function itemSources(id, p, from, direct)
 			block(r, "level", levelText(item.reqLevel))
 		end
 		if PURCHASE[r.type] or r.type == "gift" then purchaseGates(item, r) end
+		if r.type == "vendor" and disputedShop(r) then block(r, "unseen", L["Not seen on Forever yet"]) end
 		-- Retired stock (item.status, from codex build): listed by the Era
 		-- databases, no longer handed out. Shown for the record, never guided.
 		if item.status == "retired" then
