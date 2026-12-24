@@ -6235,5 +6235,17 @@
 			{ "kind": "recording", "ref": "forever-db spawn cluster at Southern Watch around Watcher Fredericks (259051)" }
 		],
 		"note": "Sentry Tillman (260864) at Southern Watch, same pattern as 260861."
+	},
+	"275062": {
+		"set": {
+			"faction": "H",
+			"level": 45,
+			"levelMax": 55
+		},
+		"source": [
+			{ "kind": "in-game-check", "ref": "#7216: Alliance travel planner sent Pip past a Horde PvP guard at Freewind Post on the walk toward Grimtotem Post" },
+			{ "kind": "recording", "ref": "forever-db spawn at Freewind Post mesa beside the Freewind Brave cluster (map 1, -5434, -2444.5)" }
+		],
+		"note": "Freewind Enforcer (275062) is a Horde guard on Freewind Post's mesa with no faction template in the merged data, so the hostile-hub layer ignored it until the codex marks it Horde (#3830 pattern, #7216)."
 	}
 }
