@@ -580,7 +580,8 @@ impl MeshRouter {
 			hubs: Vec::new(),
 			area_names: BTreeMap::new(),
 		};
-		let loaded = Self::from_pmsh(pmsh)?;
+		let mut loaded = Self::from_pmsh(pmsh)?;
+		loaded.cuts = crate::cuts::from_pack(map_id, &meta_text)?;
 		self.continents.insert(map_id, loaded);
 		Ok(())
 	}
