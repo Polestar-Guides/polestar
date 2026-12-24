@@ -494,3 +494,27 @@ test('parallel lane shift never collapses aim onto the player feet near a corner
 	`);
 	assert.ok(minDist >= 5, `parallel shift never shrinks aim below REACH (5 yd), got minDist=${minDist.toFixed(2)}`);
 });
+
+test('the arrow follows the approach and landing of the Starfall Village climb (#7151)', () => {
+	const [blocked, open] = follow(`
+		-- Rounded walking path from the east. The first turn is sharper than
+		-- 60 degrees but the next piece is less than three yards long.
+		local xs = {7149.1,7115.4,7116.6,7118.7,7118.5,7118.2,7117.8,7117.3,7115.5,7112.7,7074}
+		xs.covered = { [4] = "terrain", [5] = "terrain" }
+		local ys = {-4051.5,-4017.1,-4014.7,-4013.2,-4007,-4006.3,-4005.1,-4003.8,-4000.8,-3996.8,-3969.6}
+		local zs = {728.5,737.3,737.9,739.1,743.1,743.3,743.8,744.5,745.6,745.7,746.7}
+		local aim = path(xs, ys, zs, function(_, _, _, y) return y <= -4016 end, true)
+		local _, entry = aim(7124, -4024.8)
+		local _, exit = aim(xs[5], ys[5])
+		local _, landing = aim(xs[9], ys[9])
+		local _, beyond = aim(xs[10], ys[10])
+		-- The same turns on flat ground can still take a clear shortcut.
+		for i = 1, #zs do zs[i] = 737 end
+		local flat = path(xs, ys, zs, function() return true end, true)
+		local _, shortcut = flat(7124, -4024.8)
+		emit({{entry, exit, landing, beyond}, shortcut})
+	`);
+	assert.deepEqual(blocked.slice(0, 3), [-4017.1, -4006.3, -3996.8]);
+	assert.ok(blocked[3] > -3996.8, 'look ahead resumes after the landing');
+	assert.ok(open > -4016, 'a clear shortcut remains available on flat ground');
+});
