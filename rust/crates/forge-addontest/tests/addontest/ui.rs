@@ -1298,28 +1298,28 @@ fn compact_mode_keeps_a_slim_strip_that_lists_and_switches_the_tabs_one_tab_incl
 	assert_eq!(out["one"], json!({ "shown": true, "title": false }), "one tab: the slim strip stays and names the guide, the navigator does not repeat it");
 }
 
-// Six tabs on the slim strip at the compact window's width: the titles truncate clear of each tab's close, and New
-// tab keeps its room at the right end.
+// Eight tabs on the slim strip at the compact window's width: the titles truncate clear of each tab's close, a tab too
+// narrow for a close shows its glyph alone, and New tab keeps its room at the right end.
 #[test]
-fn compact_mode_with_six_tabs_truncates_the_titles_before_the_close_and_new_tab() {
+fn compact_mode_with_eight_tabs_truncates_the_titles_before_the_close_and_new_tab() {
 	let out = run(r#"
 		Polestar.Set("ui.compact", true)
 		uistub.openTabs({ TABS[1], TABS[2], TABS[3], { "forever/alliance/03-darkshore", 1 }, { "forever/professions/cooking", 1 },
-			{ "forever/exploration/eastern-kingdoms-1-30", 1 } }, 1)
+			{ "forever/exploration/eastern-kingdoms-1-30", 1 }, { "forever/alliance/02-westfall", 1 }, { "forever/professions/first-aid", 1 } }, 1)
 		local strip = GF.parts.strip
 		local tabs, used, bad = shownTabs(), 1, {}
 		for i, b in ipairs(tabs) do
 			used = used + b:GetWidth()
 			-- The label ends clear of the close (27 from the tab's left to the label, the close's 20 at its right).
 			if b.Label:IsShown() and 27 + b.Label:GetWidth() > b:GetWidth() - 20 then bad[#bad + 1] = i end
-			if not b.Close:IsShown() then bad[#bad + 1] = "close " .. i end
+			if b.Close:IsShown() ~= (b.psActive or b:GetWidth() >= 30) then bad[#bad + 1] = "close " .. i end
 		end
 		emit({ n = #tabs, bad = table.concat(bad, ","), room = F:GetWidth() - used, add = strip.Add:GetWidth(), full = not strip.Add:IsEnabled() })"#)
 	.remove(0);
-	assert_eq!(out["n"], 6);
-	assert_eq!(out["bad"], "", "each title ends clear of its close, and every tab has one");
+	assert_eq!(out["n"], 8);
+	assert_eq!(out["bad"], "", "each title ends clear of its close, and every tab with room for a close has one");
 	assert!(f(&out["room"]) >= f(&out["add"]), "New tab keeps its room: {} for {}", out["room"], out["add"]);
-	assert_eq!(out["full"], true, "six tabs is the limit: New tab is off");
+	assert_eq!(out["full"], true, "eight tabs is the limit: New tab is off");
 }
 
 #[test]

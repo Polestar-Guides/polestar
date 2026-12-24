@@ -5,18 +5,22 @@
 -- window's top edge; "strip" runs an icon column down the window's left
 -- edge, "stripRight" the same column down its right edge. Every style keeps
 -- a tab's clicks, tooltip and menu (GF.TabClick, GF.TabTip, GF.TabMenu) and
--- the limit of six tabs. A part of the window (GF.Part): it joins the live
+-- the limit of tabs (Engine.MAX_TABS). A part of the window (GF.Part): it joins the live
 -- window and every copy.
 
 local ns = Polestar
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, Anim, L, floor, max, min = ns.UI, ns.Theme, ns.Widgets, ns.Anim, ns.L, math.floor, math.max, math.min
 	local Engine, T = GF.Engine, GF.Text
-	local MAX_TABS = 6
+	local function maxTabs()
+		local E = Engine()
+		return E and E.MAX_TABS or 8
+	end
 
 	-- Sizes: an edge tab, its lit height and the row it stands in; a side
 	-- strip's column, its buttons and their gap.
 	local EDGE_W, EDGE_H, EDGE_ON_H, EDGE_ROW, EDGE_GAP, EDGE_IN = 30, 22, 25, 25, 3, 8
+	local EDGE_MIN_W = 18 -- the glyph and a little air
 	local SIDE_W, SIDE_BTN_W, SIDE_BTN_H, SIDE_GAP, SIDE_PAD = 33, 29, 30, 2, 4
 
 	local F, nav
@@ -27,8 +31,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		own = GF.TabStyleFrames()
 	end)
 
-	local function full(n) return n >= MAX_TABS end
-	local function addTip(n) return full(n) and L["Six tabs is the limit"] or L["Open a guide in a new tab"] end
+	local function full(n) return n >= maxTabs() end
+	local function addTip(n) return full(n) and L["Eight tabs is the limit"] or L["Open a guide in a new tab"] end
 	local function openPicker() UI.ShowPicker({ newTab = true }) end
 
 	-- A tab frame in the window's own paint (an edge tab, the side strip):
@@ -139,7 +143,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tabs, active = GF.TabsOf(E)
 		if not tabs then return end
 		local n = #tabs
-		local items = { { heading = true, text = L["Open guides"], right = string.format(L["%d of %d"], n, MAX_TABS) } }
+		local items = { { heading = true, text = L["Open guides"], right = string.format(L["%d of %d"], n, maxTabs()) } }
 		local probe = {}
 		for i, t in ipairs(tabs) do
 			GF.TabFacts(probe, t)
@@ -158,7 +162,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		items[#items + 1] = { separator = true }
 		items[#items + 1] = { text = L["Open a guide in a new tab"], icon = "plus", disabled = full(n),
-			tip = full(n) and L["Six tabs is the limit"] or nil, onClick = openPicker }
+			tip = full(n) and L["Eight tabs is the limit"] or nil, onClick = openPicker }
 		local reopen = GF.ReopenItem()
 		if reopen then
 			if reopen.tip and #reopen.tip <= 28 then reopen.sub, reopen.tip = reopen.tip, nil end
@@ -437,6 +441,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local x = 0
 		local n = #tabs
 		local lift = outside(bottom) * (bottom and -1 or 1)
+		-- A window too narrow for every tab and the + at their full width: each gives a little.
+		local w = max(EDGE_MIN_W, min(EDGE_W, floor((F:GetWidth() - 2 * EDGE_IN - n * EDGE_GAP) / (n + 1))))
 		for i = 1, n do
 			local b = e.tabs[i]
 			if not b then
@@ -445,7 +451,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			b.psMenuAt = bottom and { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 }
 				or { point = "BOTTOMLEFT", relPoint = "TOPLEFT", x = 0, y = 2 }
-			b:SetSize(EDGE_W, i == active and EDGE_ON_H or EDGE_H)
+			b:SetSize(w, i == active and EDGE_ON_H or EDGE_H)
 			fillTab(b, i, tabs[i], active)
 			b:ClearAllPoints()
 			-- The active tab stands on the window's edge, the window's lines
@@ -456,10 +462,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Bar:SetPoint(cap .. "RIGHT", b, cap .. "RIGHT", 0, 0)
 			b:SetFrameLevel(e:GetFrameLevel() + (b.psActive and 3 or 1))
 			b:Show()
-			x = x + EDGE_W + EDGE_GAP
+			x = x + w + EDGE_GAP
 		end
 		for i = n + 1, #e.tabs do e.tabs[i]:Hide() end
-		e.Add:SetSize(EDGE_W, EDGE_H)
+		e.Add:SetSize(w, EDGE_H)
 		e.Add:ClearAllPoints()
 		e.Add:SetPoint(foot .. "LEFT", e, foot .. "LEFT", x, lift)
 		e.Add:SetFrameLevel(e:GetFrameLevel() + 1)

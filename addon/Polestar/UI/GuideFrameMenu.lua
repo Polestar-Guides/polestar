@@ -268,7 +268,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local last = list and list[1]
 		if not last then return nil end
 		local tabs = tabsOf(E) or {}
-		return { text = L["Reopen closed tab"], icon = "reset", tip = last.title, disabled = #tabs >= (E.MAX_TABS or 6),
+		return { text = L["Reopen closed tab"], icon = "reset", tip = last.title, disabled = #tabs >= (E.MAX_TABS or 8),
 			onClick = function() E.ReopenClosedTab() end }
 	end
 

@@ -11294,7 +11294,8 @@ end
 -- to the tab it found loaded.
 ---------------------------------------------------------------------------
 
-local MAX_TABS = 6
+-- The limit's one home: the tab strip, its menus and the character snapshot read Engine.MAX_TABS.
+local MAX_TABS = 8
 Engine.MAX_TABS = MAX_TABS
 
 local tabs = {} -- { { guide, current, computed, pin, ... }, ... }
@@ -16017,6 +16018,7 @@ end
 Own.backgroundTabsDirty = false
 Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluation
 Own.backgroundQueued = false
+Own.backgroundLast = nil -- the tab evaluated last while others still waited: the next turn is the one after it
 -- tab -> true: left as it was by a pass asked for by something it does not read
 -- (Own.bgUnmoved), not evaluated since. A flag it reads that no event of the
 -- log carries (a quest flagged done, a hidden entry) may have moved, so a
@@ -16308,11 +16310,18 @@ function Own.backgroundNext()
 	Own.backgroundQueued = false
 	if Compat().InCombat() then
 		if next(Own.backgroundDue) then Own.backgroundTabsDirty = true end
-		Own.backgroundDue = {}
+		Own.backgroundDue, Own.backgroundLast = {}, nil
 		return
 	end
+	-- From the tab after the last one served: evaluations that keep coming
+	-- mark the first tabs due again, and the last ones would never have a turn.
+	local n, from = #tabs, 0
+	for i = 1, n do
+		if tabs[i] == Own.backgroundLast then from = i end
+	end
 	local tab, more
-	for i = 1, #tabs do
+	for k = 1, n do
+		local i = (from + k - 1) % n + 1
 		local t = tabs[i]
 		if Own.backgroundDue[t] and i ~= activeIndex then
 			if tab then
@@ -16322,6 +16331,7 @@ function Own.backgroundNext()
 			tab = t
 		end
 	end
+	Own.backgroundLast = more and tab or nil
 	if not more then Own.backgroundDue = {} end
 	if not tab then return end
 	if more and not Own.backgroundQueued then
@@ -16895,7 +16905,7 @@ end
 -- Reopen a closed tab: guide `id`'s, else the last one closed (of
 -- Engine.ClosedTabs), at its old place, active, at the step the player was
 -- looking at. -> index | nil
--- (none closed, or six tabs open).
+-- (none closed, or MAX_TABS open).
 function Engine.ReopenClosedTab(id)
 	if not ns.IsLoggedIn() or #tabs >= MAX_TABS then return nil end
 	for _, c in ipairs(Engine.ClosedTabs()) do

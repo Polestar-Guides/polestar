@@ -1916,8 +1916,8 @@ local function register(def)
 end
 
 -- Opens guideId in a tab. A generated guide already open is reloaded in its
--- own tab (the tab holds the guide table it was opened with). Six tabs open:
--- nil, "tabs" (its callers say "Six tabs is the limit"), as the guide menu
+-- own tab (the tab holds the guide table it was opened with). Every tab taken:
+-- nil, "tabs" (its callers say "Eight tabs is the limit"), as the guide menu
 -- and the class guide banner do; the active tab, often the leveling guide, is
 -- never replaced (#1328).
 local function openTab(guideId, rebuilt)
