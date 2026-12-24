@@ -26408,11 +26408,11 @@
 				"guide": "forever/horde/30-40/04-dustwallow-marsh"
 			},
 			"tip": "South down the coast to Shadowprey: Aka'rai first on the path into the village; Drulzegar takes the naga. Nataka's two Bloodbelly Fish aren't sold: Jinar'Zillen on the piers gives one for his repeatable quest Fish in a Bucket, which takes 5 Shellfish from the Shellfish Traps in the water off the pier. Do the quest twice (10 Shellfish) for the two fish.",
-			"note": "#7301: the step said Jinar'Zillen gives two Bloodbelly Fish and that they can be bought from him, but the client data has no vendor or drop for item 13546; it is only the reward (1 fish) of Fish in a Bucket (5421), which Jinar'Zillen starts and ends, repeatable, for 5 Shellfish (13545). Shellfish drops from the Shellfish Trap object (176582, 84.9%).",
+			"note": "#7301: the step said Jinar'Zillen gives two Bloodbelly Fish and that they can be bought from him, but the built item data (items.json) lists no vendor and no drop for item 13546; it is only the reward (1 fish) of Fish in a Bucket (5421), which Jinar'Zillen starts and ends, repeatable, for 5 Shellfish (13545). Shellfish drops from the Shellfish Trap object (176582, 84.9%).",
 			"source": [
 				{
 					"kind": "client",
-					"ref": "Fish in a Bucket (5421): started and ended by Jinar'Zillen (11317), repeatable, objective 5 Shellfish (13545), reward 1 Bloodbelly Fish (13546); item 13546 has no vendor"
+					"ref": "Fish in a Bucket (5421): started and ended by Jinar'Zillen (11317), repeatable, objective 5 Shellfish (13545), reward 1 Bloodbelly Fish (13546); items.json lists item 13546 with no vendors and no drops"
 				}
 			],
 			"issue": 7301
