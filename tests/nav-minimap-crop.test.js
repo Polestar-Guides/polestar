@@ -209,3 +209,51 @@ emit(r)`,
 	assert.deepEqual(out.wideTight, ['inside'], 'tighter side crop hides east pin outside width/2 - cropX');
 	assert.deepEqual(out.uncropped, ['east', 'inside', 'north', 'south'], 'removing crop restores all pins');
 });
+
+test('OpenMap MiniMap far zoom keeps the route scaled to the widget but clipped to the visible map', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w, N, R = stub.world, Polestar.Nav, Polestar.RouteLines
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 50, 50, 12)
+Polestar.Set("nav.lineStyle", "line")
+Polestar.Set("ui.reduceMotion", true)
+C_Minimap = { GetViewRadius = function() return 200 end }
+GetMinimapShape = function() return "SQUARE" end
+local body = CreateFrame("Frame", nil, Minimap:GetParent())
+body:SetSize(240, 240)
+local function zoom(size, dx)
+	Minimap:ClearAllPoints()
+	Minimap:SetPoint("CENTER", body, "CENTER", dx, 0)
+	Minimap:SetSize(size, size)
+	stub.advance(0.5, 0.02)
+	local s, edge = R.GetStrokes("minimap"), 0
+	for i = 1, s.n do edge = math.max(edge, s.x1[i], s.x2[i], -s.y1[i], -s.y2[i]) end
+	Polestar.Pins.PlaceFace()
+	local _, anchor = R.GetMinimapFrame():GetPoint(1)
+	return { body = anchor == body, edge = edge }
+end
+local pts = { { 0, -500, 0 }, { 0, -500, -600 } }
+N.GetRouteGeometry = function() return { legs = { { kind = "walk", pts = pts, current = true } } } end
+Polestar.Fire("NAV_ROUTE_GEOMETRY")
+local out = { other = zoom(120, 0) }
+OpenMapMiniMapDB = {}
+out.near = zoom(240, 0)
+out.far = zoom(120, 0)
+out.away = zoom(60, -100000)
+out.pan = zoom(1, -99990)
+out.back = zoom(240, 0)
+emit(out)`,
+	}).emitted;
+	assert.equal(out.other.body, false);
+	assert.equal(out.near.body, false);
+	assert.equal(out.far.body, true);
+	assert.ok(out.far.edge > 230 && out.far.edge <= 240);
+	assert.equal(out.away.body, true);
+	assert.ok(out.away.edge > 200 && out.away.edge <= 211);
+	assert.equal(out.pan.edge, 0);
+	assert.deepEqual(out.back, out.near);
+});

@@ -1431,6 +1431,21 @@ end
 -- hands over every change): the driver's ticks draw from it and read nothing.
 local seen = { ok = false }
 
+-- OpenMap MiniMap shrinks the native widget inside its painted map at far
+-- zoom, then parks it offscreen. Its diameter still gives the yard scale.
+-- A drag reduces it to one pixel, with no player-centred view to draw on.
+local OPENMAP_PARKED_X = -100000 -- OpenMap MiniMap 2.1.3, Frame.SetWidget
+local function openMapBody(width, height)
+	if type(OpenMapMiniMapDB) ~= "table" or width <= 1 or width ~= height then return end
+	local point, body, relative, x, y = Minimap:GetPoint(1)
+	if point ~= "CENTER" or relative ~= "CENTER" or not body or y ~= 0 or (x ~= 0 and x ~= OPENMAP_PARKED_X) then return end
+	local w, h = body:GetWidth(), body:GetHeight()
+	local side = math.min(w, h)
+	if side > width and body:GetEffectiveScale() == Minimap:GetEffectiveScale() then
+		return body, w, h, side / width
+	end
+end
+
 -- given: pc .. square come from Pins' sampling of the view (WatchMinimapView).
 local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	local C = ns.Compat
@@ -1451,10 +1466,19 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 		last.revision = nil
 		return
 	end
-	-- mm covers the minimap (SetAllPoints): its size is the minimap's. It does not clip (Pins.MinimapCover's open):
-	-- the strokes and sparkles keep inside a cropped square map's shown part themselves.
 	local width, height, scale = Minimap:GetWidth(), Minimap:GetHeight(), mm:GetEffectiveScale()
 	local cropX, cropY = ns.Pins.FACE.cropX, ns.Pins.FACE.cropY
+	last.widgetWidth, last.widgetHeight = width, height
+	local body, w, h, factor = openMapBody(width, height)
+	if mm.mapBody ~= body then
+		mm.mapBody = body
+		mm:ClearAllPoints()
+		mm:SetAllPoints(body or Minimap)
+	end
+	if body then
+		width, height, radius = w, h, radius and radius * factor
+		cropX, cropY = 0, 0
+	end
 	local v = minimapView
 	v.c, v.x, v.y, v.radius, v.facing, v.square = pc, px, py, radius, facing, square
 	v.width, v.height, v.cropX, v.cropY = width, height, cropX, cropY
@@ -1521,7 +1545,8 @@ local function tick(_, elapsed)
 			sparkleProgress()
 		end
 	elseif not growing and crawling() and last.revision == revision
-		and Minimap:GetWidth() == last.width and Minimap:GetHeight() == last.height and mm:GetEffectiveScale() == last.scale then
+		and Minimap:GetWidth() == last.widgetWidth and Minimap:GetHeight() == last.widgetHeight
+		and mm:GetEffectiveScale() == last.scale then
 		-- Nothing but the flow changed since the layout (a change to the view, the
 		-- route or a setting lays it out at once): the dots move along it.
 		local phase = trailPhase()
