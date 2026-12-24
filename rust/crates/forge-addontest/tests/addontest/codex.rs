@@ -741,6 +741,7 @@ fn inputs(s: Synth) -> Inputs {
 			instances: V::obj(),
 			spawnz: v(&f["spawnz"]),
 			dungeons: v(&f["dungeons"]),
+			patrols: V::Null,
 		},
 		atlasloot: s.atlasloot.as_ref().map(v),
 		rarescanner: s.rarescanner.as_ref().map(v),
@@ -1443,4 +1444,19 @@ emit({ count = r and #r.spawns or -1, x = r and r.spawns[1] and r.spawns[1].x, y
 	assert_eq!(out[0]["count"], 1, "valid pair decoded while malformed pairs are skipped: {}", out[0]);
 	assert_eq!(out[0]["x"], 52.0);
 	assert_eq!(out[0]["y"], 64.0);
+}
+
+#[test]
+fn patrol_fields_keep_wing_count_vendor_and_spawns_and_skip_bad_lines() {
+	let out = run(
+		r#"
+Polestar.Codex.Register("meta", { version = "1" })
+Polestar.Codex.Register("npc", "\n99901\t\tTest NPC\n", "\n99901\t30;;;;;;;1441,e,178,198;v7003;c4;weast;pw,1,1441,e,178,bad,154,317;pw,1,1441,e,178,198,154,317;pe,0,1441,,100,100,125,100\n")
+local r = Polestar.Codex.Npc(99901)
+emit({ r.wing, r.spawnCount, r.vendorAfter, #r.spawns, #r.paths, r.paths[1].kind, r.paths[1][1], r.paths[2].kind, r.paths[2][3] })
+"#,
+		"",
+		None,
+	);
+	assert_eq!(out[0], json!(["east", 4, 7003, 1, 2, "w", 17.8, "e", 12.5]));
 }

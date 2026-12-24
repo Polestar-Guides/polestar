@@ -32,6 +32,7 @@ pub mod names_sources;
 pub mod newquests;
 pub mod normalize;
 pub mod objectives;
+pub mod patrols;
 pub mod pfquest;
 pub mod place;
 pub mod players;
