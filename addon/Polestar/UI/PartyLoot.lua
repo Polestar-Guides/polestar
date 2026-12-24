@@ -178,13 +178,15 @@ end
 
 local function onRoll(_, rollID, rollTime)
 	if not rollID then return end
-	local link = GetLootRollItemLink and GetLootRollItemLink(rollID)
+	-- In an instance the client may give secret values: nothing is said then.
+	local readable = ns.Compat.Readable
+	local link = GetLootRollItemLink and readable((GetLootRollItemLink(rollID)))
 	if type(link) ~= "string" then return end
 	-- Whether the game offers Need on it; nil when it does not say.
 	local canNeed
 	if GetLootRollItemInfo then
 		local _, name, _, _, _, need = GetLootRollItemInfo(rollID)
-		if name then canNeed = need and true or false end
+		if readable(name) and not ns.Compat.IsSecret(need) then canNeed = need and true or false end
 	end
 	local roll = { link = link, canNeed = canNeed }
 	work(roll)

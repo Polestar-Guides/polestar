@@ -135,6 +135,22 @@ fn cloth_tools_and_fishing_poles_say_nothing() {
 }
 
 #[test]
+fn a_secret_link_says_nothing_and_a_secret_need_flag_leaves_the_advice() {
+	let out = run(
+		true,
+		"local link = \"|cff1eff00|Hitem:9002::::::::|h[Better Helm]|h|r\"
+g.secret[link] = true
+emit({ say(9002), shown() })
+g.secret[link] = nil
+canNeed = false
+g.secret[false] = true
+emit(say(9002))",
+	);
+	assert_eq!(out[0], json!([false, false]));
+	assert_eq!(out[1], "Need | Better Helm | Upgrade for you  +25%");
+}
+
+#[test]
 fn rolls_stand_together_each_goes_with_its_own_and_a_score_on_its_way_is_said_once_there() {
 	let out = run(
 		true,
