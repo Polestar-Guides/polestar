@@ -165,9 +165,9 @@ local function rollLines(roll)
 	tell(roll, mine)
 	local lines = { advice }
 	for _, line in ipairs(PL.PartnerLines(roll.link, mine)) do
-		-- With no line of your own, theirs names the item.
+		-- Set in under the item's line; with none of your own, theirs names it.
 		local _, name = itemOf(roll.link)
-		lines[#lines + 1] = not advice and name and (name .. DOT .. line) or line
+		lines[#lines + 1] = advice and "    " .. line or name and (name .. DOT .. line) or line
 	end
 	for _, line in ipairs(needs) do lines[#lines + 1] = line end
 	return lines
