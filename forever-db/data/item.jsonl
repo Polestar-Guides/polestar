@@ -1360,9 +1360,9 @@
 {"id":2590,"name":"Forest Spider Webbing"}
 {"id":2591,"name":"Dirty Trogg Cloth"}
 {"id":2592,"name":"Wool Cloth"}
-{"id":2593,"name":"Flask of Port"}
-{"id":2594,"name":"Flagon of Mead"}
-{"id":2595,"name":"Jug of Bourbon"}
+{"id":2593,"name":"Flask of Stormwind Tawny"}
+{"id":2594,"name":"Flagon of Dwarven Honeymead"}
+{"id":2595,"name":"Jug of Badlands Bourbon"}
 {"id":2596,"name":"Skin of Dwarven Stout"}
 {"id":2598,"name":"Pattern: Red Linen Robe"}
 {"id":2601,"name":"Pattern: Gray Woolen Robe"}
@@ -1474,7 +1474,7 @@
 {"id":2720,"name":"Muddy Note","quest_item":true}
 {"id":2721,"name":"Holy Shroud"}
 {"id":2722,"name":"Wine Ticket","quest_item":true}
-{"id":2723,"name":"Bottle of Pinot Noir"}
+{"id":2723,"name":"Bottle of Dalaran Noir"}
 {"id":2724,"name":"Cloth Request","quest_item":true}
 {"id":2725,"name":"Green Hills of Stranglethorn - Page 1"}
 {"id":2728,"name":"Green Hills of Stranglethorn - Page 4"}
@@ -2063,7 +2063,7 @@
 {"id":3391,"name":"Elixir of Ogre's Strength"}
 {"id":3392,"name":"Ringed Helm"}
 {"id":3393,"name":"Recipe: Minor Magic Resistance Potion"}
-{"id":3394,"name":"Recipe: Elixir of Poison Resistance"}
+{"id":3394,"name":"Recipe: Potion of Poison Cleansing"}
 {"id":3395,"name":"Recipe: Limited Invulnerability Potion"}
 {"id":3396,"name":"Recipe: Elixir of Lesser Agility"}
 {"id":3397,"name":"Young Crocolisk Skin","quest_item":true}
@@ -2442,7 +2442,7 @@
 {"id":3808,"name":"Double Mail Belt"}
 {"id":3809,"name":"Double Mail Boots"}
 {"id":3810,"name":"Double Mail Bracers"}
-{"id":3811,"name":"Double-stitched Cloak"}
+{"id":3811,"name":"Double-Stitched Cloak"}
 {"id":3812,"name":"Double Mail Gloves"}
 {"id":3813,"name":"Double Mail Pants"}
 {"id":3814,"name":"Double Mail Shoulderpads"}
@@ -2462,7 +2462,7 @@
 {"id":3828,"name":"Elixir of Detect Lesser Invisibility"}
 {"id":3829,"name":"Frost Oil"}
 {"id":3830,"name":"Recipe: Elixir of Lesser Fortitude"}
-{"id":3831,"name":"Recipe: Mighty Troll's Blood Potion"}
+{"id":3831,"name":"Recipe: Troll's Blood Elixir"}
 {"id":3832,"name":"Recipe: Elixir of Detect Lesser Invisibility"}
 {"id":3833,"name":"Adept's Cloak"}
 {"id":3834,"name":"Sturdy Cloth Trousers"}
@@ -3574,7 +3574,7 @@
 {"id":5019,"name":"Sodium Nitrate","quest_item":true}
 {"id":5020,"name":"Kolkar Booty Key"}
 {"id":5021,"name":"Explosive Stick of Gann","quest_item":true}
-{"id":5022,"name":"Barak's Head","quest_item":true}
+{"id":5022,"name":"Kodobane's Head","quest_item":true}
 {"id":5023,"name":"Verog's Head","quest_item":true}
 {"id":5024,"name":"Frost Vial"}
 {"id":5025,"name":"Hezrul's Head","quest_item":true}
@@ -4664,7 +4664,7 @@
 {"id":6310,"name":"19 Pound Catfish"}
 {"id":6311,"name":"22 Pound Catfish"}
 {"id":6312,"name":"Dalin's Heart","quest_item":true}
-{"id":6313,"name":"Comar's Heart","quest_item":true}
+{"id":6313,"name":"Corma's Heart","quest_item":true}
 {"id":6314,"name":"Wolfmaster Cape"}
 {"id":6315,"name":"Steelarrow Crossbow"}
 {"id":6316,"name":"Loch Frenzy Delight"}
@@ -4697,7 +4697,7 @@
 {"id":6343,"name":"Formula: Imbue Chest - Spirit"}
 {"id":6344,"name":"Formula: Enchant Bracer - Minor Spirit"}
 {"id":6345,"name":"Formula: Imbue Cloak - Protection"}
-{"id":6346,"name":"Formula: Enchant Chest - Lesser Mana"}
+{"id":6346,"name":"Formula: Enchant Chest - Lesser Intellect"}
 {"id":6347,"name":"Formula: Enchant Bracer - Minor Strength"}
 {"id":6348,"name":"Formula: Enchant Weapon - Minor Beastslayer"}
 {"id":6349,"name":"Formula: Enchant 2H Weapon - Lesser Intellect"}
@@ -4989,11 +4989,11 @@
 {"id":6640,"name":"Felstalker Hoof","quest_item":true}
 {"id":6641,"name":"Haunting Blade"}
 {"id":6642,"name":"Phantom Armor"}
-{"id":6643,"name":"Bloated Smallfish"}
+{"id":6643,"name":"Bloated Brilliant Smallfish"}
 {"id":6644,"name":"Bloated Mackerel"}
 {"id":6645,"name":"Bloated Mud Snapper"}
 {"id":6646,"name":"Bloated Albacore"}
-{"id":6647,"name":"Bloated Catfish"}
+{"id":6647,"name":"Bloated Bristle Whisker Catfish"}
 {"id":6648,"name":"Stoneskin Totem Scroll"}
 {"id":6649,"name":"Searing Totem Scroll"}
 {"id":6650,"name":"Healing Stream Totem Scroll"}
@@ -5819,7 +5819,7 @@
 {"id":7988,"name":"Plans: Ornate Mithril Boots"}
 {"id":7989,"name":"Plans: Mithril Spurs"}
 {"id":7990,"name":"Plans: Heavy Mithril Helm"}
-{"id":7991,"name":"Plans: Mithril Scale Shoulders"}
+{"id":7991,"name":"Plans: Mithril Plate Shoulders"}
 {"id":7992,"name":"Plans: Blue Glittering Axe"}
 {"id":7993,"name":"Plans: Dazzling Mithril Rapier"}
 {"id":7994,"name":"Plans: Orcish War Leggings"}
@@ -6077,7 +6077,7 @@
 {"id":8363,"name":"Shaman Voodoo Charm","quest_item":true}
 {"id":8364,"name":"Mithril Head Trout"}
 {"id":8365,"name":"Raw Mithril Head Trout"}
-{"id":8366,"name":"Bloated Trout"}
+{"id":8366,"name":"Bloated Mithril Head Trout"}
 {"id":8367,"name":"Dragonscale Breastplate"}
 {"id":8368,"name":"Thick Wolfhide"}
 {"id":8383,"name":"Plain Letter"}
@@ -6412,7 +6412,7 @@
 {"id":8948,"name":"Dried King Bolete"}
 {"id":8949,"name":"Elixir of Agility"}
 {"id":8950,"name":"Homemade Cherry Pie"}
-{"id":8951,"name":"Elixir of Greater Defense"}
+{"id":8951,"name":"Elixir of Defense"}
 {"id":8952,"name":"Roasted Quail"}
 {"id":8953,"name":"Deep Fried Plantains"}
 {"id":8954,"name":"Codex of Holy Word: Fortitude"}
@@ -6593,7 +6593,7 @@
 {"id":9151,"name":"Tablet of Flame Shock V"}
 {"id":9152,"name":"Tablet of Fire Nova Totem V"}
 {"id":9153,"name":"Rig Blueprints","quest_item":true}
-{"id":9154,"name":"Elixir of Detect Undead"}
+{"id":9154,"name":"Draught of Detect Undead"}
 {"id":9155,"name":"Arcane Elixir"}
 {"id":9156,"name":"Tablet of Molten Blast VII"}
 {"id":9157,"name":"Tablet of Chain Heal III"}
@@ -6634,7 +6634,7 @@
 {"id":9193,"name":"Grimoire of Life Tap"}
 {"id":9194,"name":"Grimoire of Curse of Agony"}
 {"id":9195,"name":"Grimoire of Drain Soul"}
-{"id":9197,"name":"Elixir of Dream Vision"}
+{"id":9197,"name":"Draught of Dream Vision"}
 {"id":9198,"name":"Grimoire of Health Funnel"}
 {"id":9199,"name":"Grimoire of Curse of Recklessness"}
 {"id":9200,"name":"Grimoire of Curse of Weakness II"}
@@ -6643,7 +6643,7 @@
 {"id":9203,"name":"Grimoire of Ritual of Summoning"}
 {"id":9204,"name":"Grimoire of Health Funnel II"}
 {"id":9205,"name":"Grimoire of Curse of Agony II"}
-{"id":9206,"name":"Elixir of Giants"}
+{"id":9206,"name":"Elixir of Greater Strength"}
 {"id":9207,"name":"Grimoire of Create Bloodstone II"}
 {"id":9208,"name":"Grimoire of Drain Soul II"}
 {"id":9209,"name":"Grimoire of Curse of Weakness III"}
@@ -6659,7 +6659,7 @@
 {"id":9221,"name":"Grimoire of Curse of Agony III"}
 {"id":9222,"name":"Grimoire of Curse of the Elements"}
 {"id":9223,"name":"Grimoire of Curse of Weakness IV"}
-{"id":9224,"name":"Elixir of Demonslaying"}
+{"id":9224,"name":"Potion of Demon Slaying"}
 {"id":9225,"name":"Grimoire of Shadow Bolt VI"}
 {"id":9226,"name":"Grimoire of Health Funnel IV"}
 {"id":9227,"name":"Grimoire of Drain Soul III"}
@@ -6723,7 +6723,7 @@
 {"id":9294,"name":"Recipe: Wildvine Potion"}
 {"id":9295,"name":"Recipe: Invisibility Potion"}
 {"id":9296,"name":"Recipe: Gift of Arthas"}
-{"id":9297,"name":"Recipe: Elixir of Dream Vision"}
+{"id":9297,"name":"Recipe: Draught of Dream Vision"}
 {"id":9298,"name":"Recipe: Elixir of Giants"}
 {"id":9299,"name":"Thermaplugg's Safe Combination","quest_item":true}
 {"id":9300,"name":"Recipe: Elixir of Demonslaying"}
@@ -6744,7 +6744,7 @@
 {"id":9316,"name":"Prismatic Punch Card","quest_item":true}
 {"id":9317,"name":"Red, White and Blue Firework"}
 {"id":9318,"name":"Red Firework"}
-{"id":9319,"name":"Nimboya's Laden Pike"}
+{"id":9319,"name":"Nimboya's Laden Pike","quest_item":true}
 {"id":9320,"name":"Witherbark Skull","quest_item":true}
 {"id":9321,"name":"Venom Bottle","quest_item":true}
 {"id":9322,"name":"Undamaged Venom Sac","quest_item":true}
@@ -6766,7 +6766,7 @@
 {"id":9356,"name":"A Wooden Leg"}
 {"id":9357,"name":"A Parrot Skeleton"}
 {"id":9358,"name":"A Head Rag"}
-{"id":9359,"name":"Wirt's Third Leg"}
+{"id":9359,"name":"Southsea Lamp"}
 {"id":9360,"name":"Cuergo's Gold"}
 {"id":9361,"name":"Cuergo's Gold with Worm"}
 {"id":9362,"name":"Brilliant Gold Ring"}
@@ -6891,7 +6891,7 @@
 {"id":9484,"name":"Spellshock Leggings"}
 {"id":9485,"name":"Vibroblade"}
 {"id":9486,"name":"Supercharger Battle Axe"}
-{"id":9487,"name":"Hi-tech Supergun"}
+{"id":9487,"name":"Hi-Tech Supergun"}
 {"id":9488,"name":"Oscillating Power Hammer"}
 {"id":9489,"name":"Gyromatic Icemaker"}
 {"id":9490,"name":"Gizmotron Megachopper"}
@@ -7073,14 +7073,14 @@
 {"id":9747,"name":"Simple Britches"}
 {"id":9748,"name":"Simple Robe"}
 {"id":9749,"name":"Simple Blouse"}
-{"id":9750,"name":"Gypsy Sash"}
-{"id":9751,"name":"Gypsy Sandals"}
-{"id":9752,"name":"Gypsy Bands"}
-{"id":9753,"name":"Gypsy Buckler"}
-{"id":9754,"name":"Gypsy Cloak"}
-{"id":9755,"name":"Gypsy Gloves"}
-{"id":9756,"name":"Gypsy Trousers"}
-{"id":9757,"name":"Gypsy Tunic"}
+{"id":9750,"name":"Nomad Sash"}
+{"id":9751,"name":"Nomad Sandals"}
+{"id":9752,"name":"Nomad Bands"}
+{"id":9753,"name":"Nomad Buckler"}
+{"id":9754,"name":"Nomad Cloak"}
+{"id":9755,"name":"Nomad Gloves"}
+{"id":9756,"name":"Nomad Trousers"}
+{"id":9757,"name":"Nomad Tunic"}
 {"id":9758,"name":"Cadet Belt"}
 {"id":9759,"name":"Cadet Boots"}
 {"id":9760,"name":"Cadet Bracers"}
@@ -7776,7 +7776,7 @@
 {"id":10589,"name":"Oathstone of Ysera's Dragonflight","quest_item":true}
 {"id":10590,"name":"Pocked Black Box","quest_item":true}
 {"id":10591,"name":"Monster - Mace, Stormhammer"}
-{"id":10592,"name":"Catseye Elixir"}
+{"id":10592,"name":"Catseye Draught"}
 {"id":10593,"name":"Imperfect Draenethyst Fragment","quest_item":true}
 {"id":10595,"name":"Kum'isha's Junk"}
 {"id":10597,"name":"Head of Magus Rimtori","quest_item":true}
@@ -8500,7 +8500,7 @@
 {"id":11919,"name":"Cragplate Greaves"}
 {"id":11920,"name":"Wraith Scythe"}
 {"id":11921,"name":"Impervious Giant"}
-{"id":11922,"name":"Blood-etched Blade"}
+{"id":11922,"name":"Blood-Etched Blade"}
 {"id":11923,"name":"The Hammer of Grace"}
 {"id":11924,"name":"Robes of the Royal Crown"}
 {"id":11925,"name":"Ghostshroud"}
@@ -8992,7 +8992,7 @@
 {"id":12688,"name":"Plans: Imperial Plate Belt"}
 {"id":12689,"name":"Plans: Radiant Breastplate"}
 {"id":12690,"name":"Plans: Imperial Plate Bracers"}
-{"id":12691,"name":"Plans: Wildthorn Mail"}
+{"id":12691,"name":"Pattern: Wildthorn Mail"}
 {"id":12692,"name":"Plans: Thorium Shield Spike"}
 {"id":12693,"name":"Plans: Thorium Boots"}
 {"id":12694,"name":"Plans: Thorium Helm"}
@@ -9004,20 +9004,20 @@
 {"id":12700,"name":"Plans: Imperial Plate Boots"}
 {"id":12701,"name":"Plans: Imperial Plate Helm"}
 {"id":12702,"name":"Plans: Radiant Circlet"}
-{"id":12703,"name":"Plans: Storm Gauntlets"}
+{"id":12703,"name":"Pattern: Storm Gauntlets"}
 {"id":12704,"name":"Plans: Thorium Leggings"}
 {"id":12705,"name":"Plans: Imperial Plate Chest"}
 {"id":12706,"name":"Plans: Runic Plate Shoulders"}
 {"id":12707,"name":"Plans: Runic Plate Boots"}
 {"id":12708,"name":"Crossroads' Supply Crates","quest_item":true}
-{"id":12709,"name":"Finkle's Skinner"}
+{"id":12709,"name":"Pip's Skinner"}
 {"id":12710,"name":"Glowing Hunk of the Beast's Flesh","quest_item":true}
 {"id":12711,"name":"Plans: Whitesoul Helm"}
 {"id":12712,"name":"Warosh's Mojo"}
 {"id":12713,"name":"Plans: Radiant Leggings"}
 {"id":12714,"name":"Plans: Runic Plate Helm"}
 {"id":12715,"name":"Plans: Imperial Plate Leggings"}
-{"id":12716,"name":"Plans: Helm of the Great Chief"}
+{"id":12716,"name":"Pattern: Helm of the Great Chief"}
 {"id":12717,"name":"Plans: Lionheart Helm"}
 {"id":12718,"name":"Plans: Runic Breastplate"}
 {"id":12719,"name":"Plans: Runic Plate Leggings"}
@@ -9029,7 +9029,7 @@
 {"id":12725,"name":"Plans: Enchanted Thorium Helm"}
 {"id":12726,"name":"Plans: Enchanted Thorium Leggings"}
 {"id":12727,"name":"Plans: Enchanted Thorium Breastplate"}
-{"id":12728,"name":"Plans: Invulnerable Mail"}
+{"id":12728,"name":"Pattern: Invulnerable Mail"}
 {"id":12729,"name":"Viagra"}
 {"id":12730,"name":"Warosh's Scroll","quest_item":true}
 {"id":12731,"name":"Pristine Hide of the Beast"}
@@ -9512,7 +9512,7 @@
 {"id":13282,"name":"Ogreseer Tower Boots"}
 {"id":13283,"name":"Magus Ring"}
 {"id":13284,"name":"Swiftdart Battleboots"}
-{"id":13285,"name":"The Nicker"}
+{"id":13285,"name":"The Blackrock Slicer"}
 {"id":13286,"name":"Rivenspike"}
 {"id":13287,"name":"Pattern: Raptor Hide Harness"}
 {"id":13288,"name":"Pattern: Raptor Hide Belt"}
@@ -9527,7 +9527,7 @@
 {"id":13304,"name":"Festival Lane Postbox Key"}
 {"id":13305,"name":"Elders' Square Postbox Key"}
 {"id":13306,"name":"King's Square Postbox Key"}
-{"id":13307,"name":"Fras Siabi's Postbox Key"}
+{"id":13307,"name":"Ezra Grimm's Postbox Key"}
 {"id":13308,"name":"Schematic: Ice Deflector"}
 {"id":13309,"name":"Schematic: Lovingly Crafted Boomstick"}
 {"id":13310,"name":"Schematic: Accurate Scope"}
@@ -9583,7 +9583,7 @@
 {"id":13361,"name":"Skullforge Reaver"}
 {"id":13362,"name":"Letter from the Front"}
 {"id":13363,"name":"Municipal Proclamation"}
-{"id":13364,"name":"Fras Siabi's Advertisement"}
+{"id":13364,"name":"Ezra Grimm's Advertisement"}
 {"id":13365,"name":"Town Meeting Notice"}
 {"id":13366,"name":"Ingenious Toy"}
 {"id":13367,"name":"Wrapped Gift"}
@@ -9849,7 +9849,7 @@
 {"id":13752,"name":"Soulbound Keepsake","quest_item":true}
 {"id":13753,"name":"Monster - Staff, Jeweled Green Staff"}
 {"id":13754,"name":"Raw Glossy Mightfish"}
-{"id":13755,"name":"Winter Squid"}
+{"id":13755,"name":"Raw Winter Squid"}
 {"id":13756,"name":"Raw Summer Bass"}
 {"id":13757,"name":"Lightning Eel"}
 {"id":13758,"name":"Raw Redgill"}
@@ -9906,11 +9906,11 @@
 {"id":13873,"name":"Viewing Room Key"}
 {"id":13874,"name":"Heavy Crate"}
 {"id":13875,"name":"Ironbound Locked Chest"}
-{"id":13876,"name":"40 Pound Grouper"}
-{"id":13877,"name":"47 Pound Grouper"}
-{"id":13878,"name":"53 Pound Grouper"}
-{"id":13879,"name":"59 Pound Grouper"}
-{"id":13880,"name":"68 Pound Grouper"}
+{"id":13876,"name":"40 Pound Yellowtail"}
+{"id":13877,"name":"47 Pound Yellowtail"}
+{"id":13878,"name":"53 Pound Yellowtail"}
+{"id":13879,"name":"59 Pound Yellowtail"}
+{"id":13880,"name":"68 Pound Yellowtail"}
 {"id":13881,"name":"Bloated Redgill"}
 {"id":13882,"name":"42 Pound Redgill"}
 {"id":13883,"name":"45 Pound Redgill"}
@@ -9920,8 +9920,8 @@
 {"id":13887,"name":"52 Pound Redgill"}
 {"id":13888,"name":"Darkclaw Lobster"}
 {"id":13889,"name":"Raw Whitescale Salmon"}
-{"id":13890,"name":"Plated Armorfish"}
-{"id":13891,"name":"Bloated Salmon"}
+{"id":13890,"name":"Raw Plated Armorfish"}
+{"id":13891,"name":"Bloated Whitescale Salmon"}
 {"id":13892,"name":"Kodo Kombobulator","quest_item":true}
 {"id":13893,"name":"Large Raw Mightfish"}
 {"id":13894,"name":"Monster - Mace, Standard B01 White"}
@@ -11951,17 +11951,17 @@
 {"id":16218,"name":"Formula: Enchant Bracer - Superior Spirit"}
 {"id":16219,"name":"Formula: Enchant Gloves - Greater Agility"}
 {"id":16220,"name":"Formula: Enchant Boots - Spirit"}
-{"id":16221,"name":"Formula: Enchant Chest - Major Health"}
+{"id":16221,"name":"Formula: Enchant Chest - Major Stamina"}
 {"id":16222,"name":"Formula: Enchant Shield - Superior Spirit"}
 {"id":16223,"name":"Formula: Enchant Weapon - Icy Chill"}
 {"id":16224,"name":"Formula: Enchant Cloak - Superior Defense"}
-{"id":16242,"name":"Formula: Enchant Chest - Major Mana"}
+{"id":16242,"name":"Formula: Enchant Chest - Major Intellect"}
 {"id":16243,"name":"Formula: Runed Arcanite Rod"}
 {"id":16244,"name":"Formula: Enchant Gloves - Greater Strength"}
 {"id":16245,"name":"Formula: Enchant Boots - Greater Agility"}
 {"id":16246,"name":"Formula: Enchant Bracer - Superior Strength"}
 {"id":16247,"name":"Formula: Enchant 2H Weapon - Superior Impact"}
-{"id":16248,"name":"Formula: Enchant Weapon - Unholy"}
+{"id":16248,"name":"Formula: Enchant Weapon - Unholy Weapon"}
 {"id":16249,"name":"Formula: Enchant 2H Weapon - Major Intellect"}
 {"id":16250,"name":"Formula: Enchant Weapon - Superior Striking"}
 {"id":16251,"name":"Formula: Enchant Bracer - Superior Stamina"}
@@ -12933,10 +12933,10 @@
 {"id":17759,"name":"Mark of Resolution"}
 {"id":17760,"name":"Seed of Life","quest_item":true}
 {"id":17761,"name":"Gem of the First Khan","quest_item":true}
-{"id":17762,"name":"Gem of the Second Kahn","quest_item":true}
-{"id":17763,"name":"Gem of the Third Kahn","quest_item":true}
-{"id":17764,"name":"Gem of the Fourth Kahn","quest_item":true}
-{"id":17765,"name":"Gem of the Fifth Kahn","quest_item":true}
+{"id":17762,"name":"Gem of the Second Khan","quest_item":true}
+{"id":17763,"name":"Gem of the Third Khan","quest_item":true}
+{"id":17764,"name":"Gem of the Fourth Khan","quest_item":true}
+{"id":17765,"name":"Gem of the Fifth Khan","quest_item":true}
 {"id":17766,"name":"Princess Theradras' Scepter"}
 {"id":17767,"name":"Bloomsprout Headpiece"}
 {"id":17768,"name":"Woodseed Hoop"}
@@ -13104,7 +13104,7 @@
 {"id":18225,"name":"Worn Running Shoes"}
 {"id":18226,"name":"A Sealed Pact"}
 {"id":18227,"name":"Nubless Pacifier"}
-{"id":18228,"name":"Autographed Picture of Foror & Tigule"}
+{"id":18228,"name":"Autographed Picture of Tigule"}
 {"id":18229,"name":"Nat Pagle's Guide to Extreme Anglin'"}
 {"id":18230,"name":"Broken I.W.I.N. Button"}
 {"id":18231,"name":"Sleeveless T-Shirt"}
@@ -15101,8 +15101,8 @@
 {"id":20560,"name":"Alterac Valley Mark of Honor","quest_item":true}
 {"id":20561,"name":"Flimsy Male Dwarf Mask"}
 {"id":20562,"name":"Flimsy Female Dwarf Mask"}
-{"id":20563,"name":"Flimsy Female Nightelf Mask"}
-{"id":20564,"name":"Flimsy Male Nightelf Mask"}
+{"id":20563,"name":"Flimsy Female Night Elf Mask"}
+{"id":20564,"name":"Flimsy Male Night Elf Mask"}
 {"id":20565,"name":"Flimsy Female Human Mask"}
 {"id":20566,"name":"Flimsy Male Human Mask"}
 {"id":20567,"name":"Flimsy Female Troll Mask"}
@@ -15524,7 +15524,7 @@
 {"id":21240,"name":"Winter Veil Candy"}
 {"id":21241,"name":"Winter Veil Eggnog"}
 {"id":21242,"name":"Blessed Qiraji War Axe"}
-{"id":21243,"name":"Bloated Mightfish"}
+{"id":21243,"name":"Bloated Glossy Mightfish"}
 {"id":21244,"name":"Blessed Qiraji Pugio"}
 {"id":21245,"name":"Tactical Task Briefing I","quest_item":true}
 {"id":21246,"name":"Combat Task Briefing I"}
@@ -15793,7 +15793,7 @@
 {"id":21544,"name":"Festive Blue Pant Suit"}
 {"id":21545,"name":"Smokywood Supplies","quest_item":true}
 {"id":21546,"name":"Elixir of Greater Firepower"}
-{"id":21547,"name":"Recipe: Elixir of Greater Firepower"}
+{"id":21547,"name":"Recipe: Elixir of Holy Power"}
 {"id":21548,"name":"Pattern: Stormshroud Gloves"}
 {"id":21549,"name":"Monster - Shield, Shieldguard"}
 {"id":21550,"name":"Monster - Bow, Kaldorei"}
@@ -16378,7 +16378,7 @@
 {"id":22342,"name":"Leggings of Torment"}
 {"id":22343,"name":"Handguards of Savagery"}
 {"id":22344,"name":"Brazier of Invocation: User's Manual"}
-{"id":22345,"name":"Totem of Rebirth"}
+{"id":22345,"name":"Totem of Tides"}
 {"id":22346,"name":"Monster - Mace2H, Unstoppable Force"}
 {"id":22347,"name":"Fahrad's Reloading Repeater"}
 {"id":22348,"name":"Doomulus Prime"}
@@ -16436,7 +16436,7 @@
 {"id":22400,"name":"Libram of Truth"}
 {"id":22401,"name":"Libram of Hope"}
 {"id":22402,"name":"Libram of Grace"}
-{"id":22403,"name":"Diana's Pearl Necklace"}
+{"id":22403,"name":"Nacreous Shell Necklace"}
 {"id":22404,"name":"Willey's Back Scratcher"}
 {"id":22405,"name":"Mantle of the Scarlet Crusade"}
 {"id":22406,"name":"Redemption"}
@@ -17471,7 +17471,7 @@
 {"id":211247,"name":"Pattern: Phoenix Bindings"}
 {"id":211269,"name":"Primitive Drawing","quest_item":true}
 {"id":211272,"name":"Empty Bait Cage"}
-{"id":211273,"name":"Trapped Critter"}
+{"id":211273,"name":"Trapped Critter","quest_item":true}
 {"id":211293,"name":"Crimson Trophy Quill","quest_item":true}
 {"id":211301,"name":"Rune of Expose Weakness"}
 {"id":211315,"name":"Waylaid Supplies: Light Leather"}
@@ -25564,9 +25564,9 @@
 {"id":285279,"name":"Cracked Blacksmith Hammer"}
 {"id":285280,"name":"Mithril Blacksmith Hammer"}
 {"id":285281,"name":"Arcanite Blacksmith Hammer"}
-{"id":285282,"name":"Jagged Knives of Frost Protection"}
-{"id":285283,"name":"Serrated Axes of the Champion"}
-{"id":285284,"name":"Balanced Knives of the Gorilla"}
+{"id":285282,"name":"Jagged Knives"}
+{"id":285283,"name":"Serrated Axes"}
+{"id":285284,"name":"Balanced Knives"}
 {"id":285285,"name":"Schematic: Satchel of Copper Bombs"}
 {"id":285286,"name":"Schematic: Satchel of Bronze Bombs"}
 {"id":285287,"name":"Schematic: Satchel of Iron Bombs"}
