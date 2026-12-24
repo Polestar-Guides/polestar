@@ -4909,6 +4909,9 @@ GF.Part(function(GF)
 
 		-- Banner: out-levelled offer or training reminder.
 		banner = CreateFrame("Frame", nil, body)
+		-- A notice can first appear long after the window's font refresh.
+		-- Redraw it on the next frame if the face was still loading (#7296).
+		banner:SetScript("OnShow", Theme.RetextLater)
 		banner.Fill = banner:CreateTexture(nil, "BACKGROUND")
 		banner.Fill:SetTexture(Theme.Media("white"))
 		banner.Fill:SetAllPoints(banner)
