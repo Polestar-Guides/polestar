@@ -1,7 +1,9 @@
 -- What to press on a loot roll (#7345): Need or Greed, and why. Words only
 -- (UI/PartyLoot.lua shows them under the roll): nothing is rolled for you.
 --
---   Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | nil), text | nil
+--   Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | nil), text | nil, gain
+--       gain: on an upgrade, what the party hears (Party.SendRoll): percent,
+--       or "e" into an empty slot; nil otherwise
 --       canNeed false: the game does not offer Need, so none is advised.
 --       nil for what nobody wears, an item a quest in the log hands over
 --       (Quests/Party.lua says those), with gear.rollAdvice off, and while
@@ -98,7 +100,7 @@ function Gear.RollAdvice(link, canNeed)
 
 	local slot = r.slot and Gear.SlotName(r.slot)
 	if Gear.IsUpgrade(link) or Gear.FillsEmptySlot(link) then
-		return canNeed ~= false and "need" or nil, join(gain(r), slot)
+		return canNeed ~= false and "need" or nil, join(gain(r), slot), r.empty and "e" or r.pct
 	end
 	-- Better, but not yet: say when, and leave the pick to the player.
 	if later and r.delta >= Gear.FLB_GAIN and (not r.pct or r.pct >= (tonumber(ns.Get("gear.minUpgrade")) or 0)) then

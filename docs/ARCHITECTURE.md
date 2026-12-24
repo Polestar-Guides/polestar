@@ -8161,6 +8161,8 @@ Polestar.Party.EncodePos(pos) / DecodePos(text)  -- "1P|<live step>|<Polestar ve
 Polestar.Party.EncodeUnit(u) / DecodeUnit(text)  -- "2U|<level>|<XP %>|<class id>|<race id>|<Polestar version>" (0.3.6 and older: no version); later fields ignored
 Polestar.Party.EncodeDone(ids) / DecodeDone(text)  -- "2D|<quest>,<quest>,...": quests handed in around the live step -> { [q] = true }
 Polestar.Party.EncodeRest(left) / DecodeRest(text)  -- "2B|<seconds left>", "2B|*" (on, no end), "2B|0" (ended) -> seconds | true | false; later fields ignored
+Polestar.Party.EncodeRoll(item, gain) / DecodeRoll(text)  -- "2R|<item id>:<random suffix>|<gain %, or e>": the item up for a roll is an upgrade for the sender; later fields ignored
+Polestar.Party.SendRoll(link, gain) -> true | false (refused) | nil (nobody to tell); RollGains(link) -> { { name, gain }, ... }; ForgetRoll(link)  -- UI/PartyLoot.lua
 Polestar.Party.EncodeAt(pos, request) / DecodeAt(text)  -- "2P|<step key>|<guide id>" (where you are), "2G|" (sync request) -> at, request
 Polestar.Party.EncodeAnswer(code) / DecodeAnswer(text)  -- "2A|<y|n|x|=>": accepted, declined, cannot, already there
 Polestar.Party.EncodeWhy(code) / DecodeWhy(text)  -- "2X|<g|c|s>" before a "2A|x": no such guide shown, not for the character, no such step
@@ -8657,8 +8659,8 @@ Polestar.Gear.SellPrice(link) -> copper | nil
 ### Need or Greed on a loot roll — Gear/Roll.lua
 
 ```lua
-Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | nil), text | nil
-Polestar.UI.PartyLoot.AdviceFor(link, canNeed) -> the whole line | nil
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | nil), text | nil, gain (percent | "e" | nil)
+Polestar.UI.PartyLoot.AdviceFor(link, canNeed) -> the whole line | nil, gain
 ```
 
 - `UI/PartyLoot.lua` shows the line under the roll, above the lines on what
@@ -8674,6 +8676,13 @@ Polestar.UI.PartyLoot.AdviceFor(link, canNeed) -> the whole line | nil
 - No pick, only what is known: an upgrade for a later level, an item
   ForeverLevelingBiS has no score for, anything wearable without
   ForeverLevelingBiS, and an item whose skill the character may still learn.
+- **The party** (party sync): an upgrade goes out once per roll as "2R|"
+  (`party.share`; tried again every 3 s while the roll is up if the client
+  refuses it), and a member's shows under your line (`party.show`):
+  "Upgrade for Ana: +40%", "Bigger upgrade for Ana: +40%" when it beats your
+  own gain. Each gain is the member's own ForeverLevelingBiS's share of what
+  they wear, so it is a hint across classes, not a ruling: your pick stays
+  yours. Kept 180 s at most, or until the roll ends; `PARTY_ROLL` redraws.
 - Nothing on items nobody wears, profession tools, fishing poles and items a
   quest in the log hands over. While item data or a score is on its way
   there is no line; `GEAR_UPDATED` says every open roll again.

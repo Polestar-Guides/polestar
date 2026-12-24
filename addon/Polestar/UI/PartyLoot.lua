@@ -7,7 +7,9 @@
 --
 -- On a loot roll for gear, also whether to press Need or Greed and why
 -- (Gear/Roll.lua, gear.rollAdvice, #7345), with or without party sync:
--- "Militia Helm: Need: +20.0 (+25%) upgrade: Head".
+-- "Militia Helm: Need: +20.0 (+25%) upgrade: Head". With party sync, under it
+-- the members it is an upgrade for, by their own Polestar (Party.SendRoll,
+-- Party.RollGains): "Bigger upgrade for Ana: +40%".
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -44,11 +46,11 @@ function PL.LinesFor(link)
 end
 
 -- The line for a roll on gear: "<name>: Need: +6.1 (+8%) upgrade: Head", or
--- nil with nothing to say.
+-- nil with nothing to say; and your gain on it (Gear.RollAdvice).
 function PL.AdviceFor(link, canNeed)
 	local G = ns.Gear
 	if not (G and G.RollAdvice) then return nil end
-	local pick, text = G.RollAdvice(link, canNeed)
+	local pick, text, mine = G.RollAdvice(link, canNeed)
 	if not (pick or text) then return nil end
 	local _, name = itemOf(link)
 	local word = pick == "need" and "|c" .. ns.Theme.Hex("success") .. (NEED or L["Need"]) .. "|r"
@@ -57,7 +59,24 @@ function PL.AdviceFor(link, canNeed)
 	if name and name ~= "" then parts[#parts + 1] = name end
 	if word then parts[#parts + 1] = word end
 	if text and text ~= "" then parts[#parts + 1] = text end
-	return table.concat(parts, DOT)
+	return table.concat(parts, DOT), mine
+end
+
+-- Whom in the party the roll's item is an upgrade for, one line each: "Bigger"
+-- when theirs beats your own gain (percent, "e" into an empty slot, nil: none).
+function PL.PartnerLines(link, mine)
+	local P = ns.Party
+	local out = {}
+	if not (P and P.RollGains) then return out end
+	for _, e in ipairs(P.RollGains(link)) do
+		if e.gain == "e" then
+			out[#out + 1] = (L["Upgrade for %s: empty slot"]):format(e.name)
+		else
+			local bigger = type(mine) == "number" and e.gain > mine + 0.5
+			out[#out + 1] = (bigger and L["Bigger upgrade for %s: %s"] or L["Upgrade for %s: %s"]):format(e.name, (ns.Gear.GainText(e.gain)))
+		end
+	end
+	return out
 end
 
 -- Every line shown now: the loot window's, then each roll's.
@@ -122,11 +141,47 @@ local function onLootClosed()
 	paint()
 end
 
+-- The party hears of an upgrade once per roll, as soon as it is known; one the
+-- client refused is tried again while the roll is up.
+local TELL_AGAIN, TELL_TRIES = 3, 10
+local function tell(roll, mine)
+	local P = ns.Party
+	if not mine or roll.told or roll.telling or not (P and P.SendRoll) then return end
+	local sent = P.SendRoll(roll.link, mine)
+	if sent then roll.told = true end
+	roll.tries = (roll.tries or 0) + 1
+	if sent ~= false or roll.tries >= TELL_TRIES or not C_Timer then return end
+	roll.telling = true
+	ns.After(TELL_AGAIN, function()
+		roll.telling = nil
+		if not roll.over then tell(roll, mine) end
+	end)
+end
+
 local function rollLines(roll)
-	local lines = needsOn and PL.LinesFor(roll.link) or {}
-	local advice = adviceOn and PL.AdviceFor(roll.link, roll.canNeed)
-	if advice then table.insert(lines, 1, advice) end
+	local needs = needsOn and PL.LinesFor(roll.link) or {}
+	if not adviceOn then return needs end
+	local advice, mine = PL.AdviceFor(roll.link, roll.canNeed)
+	tell(roll, mine)
+	local lines = { advice }
+	for _, line in ipairs(PL.PartnerLines(roll.link, mine)) do
+		-- With no line of your own, theirs names the item.
+		local _, name = itemOf(roll.link)
+		lines[#lines + 1] = not advice and name and (name .. DOT .. line) or line
+	end
+	for _, line in ipairs(needs) do lines[#lines + 1] = line end
 	return lines
+end
+
+local function over(rollID)
+	local link = rolls[rollID].link
+	rolls[rollID].over = true
+	rolls[rollID] = nil
+	-- Two of the same item up at once share what the party said of it.
+	local again = false
+	for _, roll in pairs(rolls) do again = again or roll.link == link end
+	if not again and ns.Party and ns.Party.ForgetRoll then ns.Party.ForgetRoll(link) end
+	paint()
 end
 
 local function onRoll(_, rollID, rollTime)
@@ -146,10 +201,7 @@ local function onRoll(_, rollID, rollTime)
 	-- The roll ends by itself when its time runs out (milliseconds).
 	if C_Timer then
 		ns.After((tonumber(rollTime) or 60000) / 1000 + 1, function()
-			if rolls[rollID] == roll then
-				rolls[rollID] = nil
-				paint()
-			end
+			if rolls[rollID] == roll then over(rollID) end
 		end)
 	end
 end
@@ -162,10 +214,7 @@ local function rescore()
 end
 
 local function onRollGone(_, rollID)
-	if rollID and rolls[rollID] then
-		rolls[rollID] = nil
-		paint()
-	end
+	if rollID and rolls[rollID] then over(rollID) end
 end
 
 local function want(event, on, fn)
@@ -192,6 +241,7 @@ end
 
 ns.On("PARTY_LIVE", PL.Sync)
 ns.On("GEAR_UPDATED", rescore)
+ns.On("PARTY_ROLL", rescore)
 ns.OnLogin(PL.Sync)
 local WATCHED = { [""] = true, party = true, ["party.lootNeeds"] = true, ["party.show"] = true,
 	gear = true, ["gear.enabled"] = true, ["gear.rollAdvice"] = true, ui = true, ["ui.mode"] = true }

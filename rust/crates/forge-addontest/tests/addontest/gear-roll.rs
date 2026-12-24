@@ -55,8 +55,30 @@ ForeverLevelingBiS_API = { version = 2, OnChanged = function() end,
 "#;
 
 fn run(flb: bool, script: &str) -> Vec<Value> {
+	run_files(flb, &["stub_world.lua", "stub_gear.lua"], &["Core/Core.xml", "Theme/Theme.xml", "Gear/Gear.xml", "Maps/Maps.lua", "UI/UI.xml"], script)
+}
+
+// In a party with Ana, who runs Polestar.
+fn party(script: &str) -> Vec<Value> {
+	run_files(
+		true,
+		&["stub_world.lua", "stub_gear.lua", "stub_party.lua"],
+		&["Core/Core.xml", "Theme/Theme.xml", "Gear/Gear.xml", "Maps/Maps.lua", "UI/UI.xml", "Quests/QuestDB.lua", "Quests/Party.lua"],
+		&[
+			r#"
+local P, p = Polestar.Party, stub.party
+local function ana(text) p.receive("Ana-TestRealm", text) end
+local function told() local out = {}; for _, m in ipairs(p.sent) do if m.text:sub(1, 3) == "2R|" then out[#out + 1] = m.chatType .. " " .. m.text end end return out end
+"#,
+			script,
+		]
+		.concat(),
+	)
+}
+
+fn run_files(flb: bool, stubs: &[&'static str], files: &[&str], script: &str) -> Vec<Value> {
 	emitted(&RunAddon {
-		stubs: vec!["stub_world.lua", "stub_gear.lua"],
+		stubs: stubs.to_vec(),
 		before: format!(
 			"w = stub.world; g = stub.gear
 w.class, w.className, w.classID, w.level = \"WARRIOR\", \"Warrior\", 1, 30
@@ -64,7 +86,7 @@ HEADSLOT, BACKSLOT, NEED, GREED = \"Head\", \"Back\", \"Need\", \"Greed\"
 {}",
 			if flb { FLB } else { "" }
 		),
-		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Gear/Gear.xml", "Maps/Maps.lua", "UI/UI.xml"])],
+		addons: vec![Addon::files("Polestar", files)],
 		login: true,
 		script: [SETUP, script].concat(),
 		..Default::default()
@@ -166,4 +188,108 @@ emit(say(9004))",
 	assert_eq!(out[1], json!([0, false, false]));
 	assert_eq!(out[2], true);
 	assert_eq!(out[3], false);
+}
+
+#[test]
+fn a_partner_s_upgrade_is_said_under_your_line_and_yours_goes_out_once_per_roll() {
+	let out = party(
+		"roll(1, 9002)
+emit(told())
+stub.fire(\"CANCEL_LOOT_ROLL\", 1)
+p.join(\"Ana\"); ana(\"1H|0.6.0\"); stub.advance(8)
+roll(2, 9002)
+G.Invalidate(\"items\")
+emit(told())
+ana(\"2R|9002:0|40\")
+emit(plain())
+ana(\"2R|9002:0|10\")
+emit(plain())
+stub.fire(\"CANCEL_LOOT_ROLL\", 2)
+roll(3, 9002)
+emit(#plain())
+roll(4, 9004)
+ana(\"2R|9004:0|e\")
+ana(\"2R|9004:77|50\")
+roll(5, 2589)
+emit(plain())
+emit(told())",
+	);
+	let mine = format!("Better Helm{DOT}Need{DOT}+20.0 (+25%) upgrade{DOT}Head");
+	assert_eq!(out[0], json!({}), "nobody there runs Polestar: nothing goes out");
+	assert_eq!(out[1], json!(["PARTY 2R|9002:0|25"]), "once, however often the line is worked out");
+	assert_eq!(out[2], json!([mine, "Bigger upgrade for Ana: +40%"]));
+	assert_eq!(out[3], json!([mine, "Upgrade for Ana: +10%"]), "a smaller one is not called bigger");
+	assert_eq!(out[4], 1, "the next roll of it starts afresh");
+	assert_eq!(
+		out[5],
+		json!([mine, format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s"), "Upgrade for Ana: empty slot"]),
+		"another suffix is another item, cloth is nobody's"
+	);
+	assert_eq!(out[6], json!(["PARTY 2R|9002:0|25", "PARTY 2R|9002:0|25"]), "no upgrade, no message");
+}
+
+#[test]
+fn a_refused_message_is_tried_again_while_the_roll_is_up() {
+	let out = party(
+		"p.join(\"Ana\"); ana(\"1H|0.6.0\"); stub.advance(8)
+p.result = 3
+local before = #told()
+roll(1, 9002)
+stub.advance(3.5)
+local refused = #told() - before
+p.result = 0
+stub.advance(3)
+local sent = #told() - before
+stub.advance(20)
+emit({ refused = refused, sent = sent, later = #told() - before })
+stub.fire(\"CANCEL_LOOT_ROLL\", 1)
+p.result, before = 3, #told()
+roll(2, 9002)
+stub.fire(\"CANCEL_LOOT_ROLL\", 2)
+stub.advance(20)
+emit(#told() - before)",
+	);
+	assert_eq!(out[0], json!({ "refused": 2, "sent": 3, "later": 3 }), "again until it goes out, then no more");
+	assert_eq!(out[1], 1, "the roll is over: not tried again");
+}
+
+#[test]
+fn sharing_showing_and_the_setting_each_hold_for_partner_upgrades() {
+	let out = party(
+		"p.join(\"Ana\"); ana(\"1H|0.6.0\"); stub.advance(8)
+Polestar.Set(\"party.share\", false)
+roll(1, 9002); ana(\"2R|9002:0|40\")
+emit({ told = #told(), lines = #plain() })
+Polestar.Set(\"party.share\", true); Polestar.Set(\"party.show\", false)
+emit(#plain())
+stub.fire(\"CANCEL_LOOT_ROLL\", 1)
+Polestar.Set(\"party.show\", true); Polestar.Set(\"gear.rollAdvice\", false)
+local before = #told()
+roll(2, 9002); ana(\"2R|9002:0|40\")
+emit({ told = #told() - before, lines = #plain() })",
+	);
+	assert_eq!(out[0], json!({ "told": 0, "lines": 2 }), "not sharing: theirs still shows");
+	assert_eq!(out[1], 1, "not showing: your own line stays");
+	assert_eq!(out[2], json!({ "told": 0, "lines": 0 }));
+}
+
+#[test]
+fn the_roll_message_round_trips_and_other_decoders_drop_it() {
+	let out = party(
+		"emit({ P.EncodeRoll(\"9002:0\", 24.6), P.EncodeRoll(\"9002:-12\", \"e\"), P.EncodeRoll(\"9002:0\", 5000), P.EncodeRoll(\"9002:0\", 0.2) })
+emit({ P.EncodeRoll(\"9002:0\", 0) == nil, P.EncodeRoll(\"9002:0\") == nil, P.EncodeRoll(nil, 5) == nil })
+emit({ P.DecodeRoll(\"2R|9002:0|25|later\") }); emit({ P.DecodeRoll(\"2R|9002:-12|e\") })
+emit({ P.DecodeRoll(\"2R|9002:0|1000\") == nil, P.DecodeRoll(\"2R|9002|5\") == nil, P.DecodeRoll(\"2R|9002:0|x\") == nil, P.DecodeRoll(\"1R|9002:0|5\") == nil })
+local m = \"2R|9002:0|25\"
+emit({ P.Decode(m) == nil, P.DecodePos(m) == nil, P.DecodeUnit(m) == nil, P.DecodeAt(m) == nil, P.DecodeAnswer(m) == nil, P.DecodeWhy(m) == nil,
+	P.DecodeDone(m) == nil, P.DecodeRest(m) == nil, P.DecodeHello(m) == nil })
+emit({ P.RollItem(\"|Hitem:9002:0:0:0:0:0:1180:0:30|h[x]|h\"), P.RollItem(\"item:9002\"), P.RollItem(5) == nil })",
+	);
+	assert_eq!(out[0], json!(["2R|9002:0|25", "2R|9002:-12|e", "2R|9002:0|999", "2R|9002:0|1"]));
+	assert_eq!(out[1], json!([true, true, true]));
+	assert_eq!(out[2], json!(["9002:0", 25]));
+	assert_eq!(out[3], json!(["9002:-12", "e"]));
+	assert_eq!(out[4], json!([true, true, true, true]));
+	assert_eq!(out[5], json!([true, true, true, true, true, true, true, true, true]));
+	assert_eq!(out[6], json!(["9002:1180", "9002:0", true]));
 }

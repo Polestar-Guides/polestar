@@ -81,6 +81,12 @@
 -- debounced) and with every snapshot while it is on; never while it was
 -- never on. Fields after the first are ignored. The party panel shows it.
 --
+-- A loot roll: "2R|<item id>:<random suffix>|<gain>", when the item up for a
+-- roll is an upgrade for you (Gear.RollAdvice; its gain in whole percent, "e"
+-- into an empty slot), once per roll; nothing goes out for one that is not.
+-- Every older decoder drops it, and fields after the gain are ignored. The
+-- others' roll lines say it (UI/PartyLoot.lua). Never chat.
+--
 -- Group play on top (party.waitForGroup, default on): a goal done for you
 -- that a member still needs holds the live step, its turn-in and the arrow
 -- (Party.Waiting, Party.HoldsQuest; Core/Engine.lua asks); a member in
@@ -357,6 +363,39 @@ function Party.DecodeRest(text)
 	local n = tonumber(v)
 	if not n or n > 86400 then return nil end
 	return n > 0 and n or false
+end
+
+local MAX_GAIN = 999
+local ROLL_KEEP = 180 -- seconds a member's gain counts: no roll is longer
+
+-- An item link as a roll message names it, "<item id>:<random suffix>" (0:
+-- none); nil for anything but a link.
+function Party.RollItem(link)
+	if type(link) ~= "string" then return nil end
+	local id, rest = link:match("item:(%d+)([%-%d:]*)")
+	if not id then return nil end
+	return id .. ":" .. (rest:match("^:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:(%-?%d+)") or "0")
+end
+
+-- The "2R|" message for an item (Party.RollItem) and your gain: whole
+-- percent (at least 1), or "e" into an empty slot; nil for no gain.
+function Party.EncodeRoll(item, gain)
+	if type(gain) == "number" then
+		gain = gain > 0 and math.max(1, math.min(math.floor(gain + 0.5), MAX_GAIN)) or nil
+	end
+	if not (item and gain) then return nil end
+	return UNIT_VERSION .. "R|" .. item .. "|" .. gain
+end
+
+-- -> the item, the gain (a number or "e"); nil for anything else.
+function Party.DecodeRoll(text)
+	if type(text) ~= "string" then return nil end
+	local item, gain, rest = text:match("^" .. UNIT_VERSION .. "R|(%d+:%-?%d+)|(%w+)(.*)$")
+	if not item or (rest ~= "" and rest:sub(1, 1) ~= "|") then return nil end
+	if gain == "e" then return item, gain end
+	local n = gain:match("^%d+$") and tonumber(gain)
+	if not n or n < 1 or n > MAX_GAIN then return nil end
+	return item, n
 end
 
 ---------------------------------------------------------------------------
@@ -1717,6 +1756,19 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		progressChanged()
 		return
 	end
+	local item, gain = Party.DecodeRoll(text)
+	if item then
+		heard(key, false)
+		if not ns.Get("party.show") then return end
+		local m, now = memberFor(key, short), GetTime()
+		m.rolls = m.rolls or {}
+		for k, e in pairs(m.rolls) do
+			if now - e.at > ROLL_KEEP then m.rolls[k] = nil end
+		end
+		m.rolls[item] = { gain = gain, at = now }
+		ns.Fire("PARTY_ROLL")
+		return
+	end
 	local snap, entries, asks = Party.Decode(text)
 	if snap == nil then return end
 	heard(key, asks)
@@ -2619,6 +2671,41 @@ function Party.ItemNeeds(itemID)
 	end
 	table.sort(out, function(a, b) return a.name < b.name end)
 	return out
+end
+
+-- Tell the party that the item up for a roll is an upgrade for you, with
+-- sharing on and a member who runs Polestar. -> true: it went out; false:
+-- the client refused it (a throttle, a fight just over); nil: nobody to tell.
+function Party.SendRoll(link, gain)
+	local text = sharing() and Party.EncodeRoll(Party.RollItem(link), gain)
+	if not text then return nil end
+	return send({ text }) == 1
+end
+
+-- The members the item up for a roll is an upgrade for, the biggest gain
+-- first ("e", an empty slot, before any): { { name, gain }, ... }.
+function Party.RollGains(link)
+	local out, item = {}, Party.RollItem(link)
+	if not item or not (ns.Get("party.show") and grouped()) then return out end
+	local now = GetTime()
+	for _, m in pairs(members) do
+		local e = m.rolls and m.rolls[item]
+		if e and now - e.at <= ROLL_KEEP then out[#out + 1] = { name = m.name, gain = e.gain } end
+	end
+	local function size(e) return e.gain == "e" and MAX_GAIN + 1 or e.gain end
+	table.sort(out, function(a, b)
+		if size(a) ~= size(b) then return size(a) > size(b) end
+		return a.name < b.name
+	end)
+	return out
+end
+
+-- The roll is over: a later one of the same item starts afresh.
+function Party.ForgetRoll(link)
+	local item = Party.RollItem(link)
+	for _, m in pairs(members) do
+		if item and m.rolls then m.rolls[item] = nil end
+	end
 end
 
 -- "For Ana: she still needs 2" for an entry of Party.ItemNeeds (the
