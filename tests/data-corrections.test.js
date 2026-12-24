@@ -15,6 +15,10 @@ const { loadCorrections, loadPublicCorrections, overlayCorrections, PUBLIC_DIR, 
 const corrections = loadPublicCorrections();
 const { blockingPrereqs, closedByOf } = require('../tools/lib/data/prereqs');
 
+test('Lee Brown has one trainer position at Crystal Lake (#7311)', () => {
+	assert.deepEqual(corrections.npcs[1651]?.addSpawns[1429], { f: 'l', pts: [[47.61, 62.32]] });
+});
+
 test('every public correction names an independent source, and its note cites no web page', () => {
 	const bad = [];
 	for (const section of SECTIONS) {
