@@ -3709,8 +3709,11 @@ local function pickFor(goal)
 		local usable = Guides.CandidateMatches(c, player)
 		-- A band's estimated gain includes its early ranks. Copper stops giving points
 		-- partway through the 65-125 band. Material purchases and collects still need it.
-		local color = mining and usable and c.nodes and ns.Nodes and ns.Nodes.MiningColor(c.nodes, rank)
-		if color == "grey" then usable = false end
+		local color, veinSkill
+		if mining and usable and c.nodes and ns.Nodes then
+			color, veinSkill = ns.Nodes.MiningColor(c.nodes, rank)
+			if color == "grey" then usable = false end
+		end
 		-- Another race's starting area is never theirs (a level 3 Tauren must never be offered the Valley of Trials).
 		if usable and areaGoal and not Own.starterHome(c, here, hc, hx, hy) then usable = false end
 		if usable and areaGoal and not angler and Own.loopLevel(c) > level then
@@ -3721,6 +3724,7 @@ local function pickFor(goal)
 		-- An area asking a higher rank than the player's (a water where fish still get away, or Skinning beasts above
 		-- the player's skill) is none of theirs yet.
 		local ask = areaGoal and Own.areaSkill(goal, c)
+		if veinSkill and (not ask or veinSkill > ask) then ask = veinSkill end
 		if usable and ask and ask > rank then
 			if not skillFrom or ask < skillFrom then skillFrom = ask end
 			usable = false

@@ -902,16 +902,28 @@ emit({ before = #before.list, during = #during.list, above = during.list[1] and 
 test('#7199: prefer Tin for Mining points as Copper turns green, and drop grey Copper', () => {
 	const vein = (area, nodes) => area.replace('yield = 10', `gain = 2, nodes = "${nodes}"`);
 	const out = engine([BARRENS], { level: 21, at: [1413, 50, 35] }, `
-local rank = 85
+local rank = 51
 Polestar.Compat.GetSkillRank = function(line) if line == 186 then return rank, 150 end end
 Polestar.RegisterGuide({ id = "test/tin", pack = "test", title = "Mining", category = "Professions", minLevel = 1, maxLevel = 60,
 	steps = { { title = "Mine", goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 125, candidates = {
 		${vein(BARRENS, 'Copper Vein')}, ${vein(SKULL, 'Tin Vein')}
 	} } } } } })
 E.SetGuide("test/tin"); stub.advance(0.6)
+local early = choices()
+local color, need = Polestar.Nodes.MiningColor("Iron Deposit,Tin Vein", rank)
+assert(not color and need == 65)
+color, need = Polestar.Nodes.MiningColor("Copper Vein,Tin Vein", rank)
+assert(color == "green" and not need)
+color, need = Polestar.Nodes.MiningColor("Tin Vein,Unknown", rank)
+assert(not color and not need)
+rank = 64
+local below = choices()
+rank = 65
 local green = choices()
 rank = 101
-emit({ green = green, grey = choices() })`);
+emit({ early = early, below = below, green = green, grey = choices() })`);
+	assert.deepEqual(out.early.names, ['The Forgotten Pools']);
+	assert.deepEqual(out.below.names, ['The Forgotten Pools']);
 	assert.equal(out.green.names[out.green.best - 1], 'Skull Rock');
 	assert.equal(out.green.names.length, 2);
 	assert.deepEqual(out.grey.names, ['Skull Rock']);
