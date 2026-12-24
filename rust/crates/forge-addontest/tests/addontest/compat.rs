@@ -578,19 +578,27 @@ fn item_and_spell_links_come_from_the_cache_an_uncached_item_or_spell_is_request
 fn faction_standing_area_exploration_and_achievements_read_the_client() {
 	let out = run(r#"
 		w.setRep(72, "Stormwind", 6, 4500, 3000, 9000)
+		w.addAreaName(87, "Goldshire")
 		w.addArea(1429, 40, 60, 50, 70, 87)
 		w.explore(87)
 		w.addAchievement(9001, "Legacy: Northshire", { { "Kill wolves", 10 }, { "Explore", 0 } })
 		w.criteria(9001, 1, 4)
 		w.achievements[9001].criteria[2].completed = true -- event criterion: 0/0, completed
 		emit({ rep = { C.GetFactionStanding(72) }, unknown = { C.GetFactionStanding(1) },
-			inside = C.IsAreaExploredAt(1429, 42, 64), outside = C.IsAreaExploredAt(1429, 20, 20),
+			areaName = C.GetAreaName(87), inside = C.IsAreaExploredAt(1429, 42, 64), outside = C.IsAreaExploredAt(1429, 20, 20),
+			matchId = C.IsAreaExploredAt(1429, 42, 64, 87), wrongId = C.IsAreaExploredAt(1429, 42, 64, 99),
+			matchSet = C.IsAreaExploredAt(1429, 42, 64, { [87] = true }), wrongSet = C.IsAreaExploredAt(1429, 42, 64, { [99] = true }),
 			ach = C.GetAchievement(9001), none = C.GetAchievement(1) == nil })
 	"#);
 	assert_eq!(out["rep"], json!([6, 4500, 3000, 9000, "Stormwind"]));
 	assert_eq!(out["unknown"], json!({}));
+	assert_eq!(out["areaName"], "Goldshire");
 	assert_eq!(out["inside"], true);
 	assert_eq!(out["outside"], false);
+	assert_eq!(out["matchId"], true);
+	assert_eq!(out["wrongId"], false);
+	assert_eq!(out["matchSet"], true);
+	assert_eq!(out["wrongSet"], false);
 	assert_eq!(
 		out["ach"],
 		json!({
@@ -828,6 +836,58 @@ fn isindoors_the_client_s_indoor_state_nil_without_isindoors_or_when_it_errors()
 	assert_eq!(out, json!({ "inside": true, "outside": false, "err": true, "none": true }));
 }
 
+/// `when party` reads the party's size (Compat.PartySize): the players of the party with the character among
+/// them, 0 alone, in a raid, or on a client without the calls or that will not say.
+#[test]
+fn partysize_the_players_of_the_party_the_character_among_them_zero_alone_in_a_raid_or_without_the_calls() {
+	let out = run(r#"
+		local r = {}
+		local party, raid = 0, false
+		IsInGroup = function() return party > 0 end
+		IsInRaid = function() return raid end
+		GetNumGroupMembers = function() return party end
+		r.alone = C.PartySize()
+		party = 2; r.two = C.PartySize()
+		party = 5; r.five = C.PartySize()
+		raid = true; r.raid = C.PartySize()
+		raid = false
+		GetNumGroupMembers = function() return nil end
+		r.unsaid = C.PartySize()
+		GetNumGroupMembers = function() return party end
+		IsInRaid = nil
+		r.noRaidCall = C.PartySize()
+		IsInGroup = nil
+		r.noGroupCall = C.PartySize()
+		emit(r)
+	"#);
+	assert_eq!(out, json!({ "alone": 0, "two": 2, "five": 5, "raid": 0, "unsaid": 0, "noRaidCall": 0, "noGroupCall": 0 }));
+}
+
+#[test]
+fn party_size_rejects_secret_values_errors_and_impossible_counts() {
+	let out = run(r#"
+		local secret = {}
+		issecretvalue = function(v) return v == secret end
+		IsInGroup = function() return true end
+		IsInRaid = function() return false end
+		GetNumGroupMembers = function() return 3 end
+		for _, api in ipairs({ "IsInGroup", "IsInRaid", "GetNumGroupMembers" }) do
+			local saved = _G[api]
+			_G[api] = function() return secret end
+			assert(C.PartySize() == nil, api)
+			_G[api] = function() error("unavailable") end
+			assert(C.PartySize() == nil, api)
+			_G[api] = saved
+		end
+		for _, n in ipairs({ 1, 2.5, 6, "3" }) do
+			GetNumGroupMembers = function() return n end
+			assert(C.PartySize() == nil)
+		end
+		emit(true)
+	"#);
+	assert_eq!(out, json!(true));
+}
+
 #[test]
 fn isswimming_the_client_s_swimming_state_nil_without_isswimming_or_when_it_errors() {
 	let out = run(r#"
@@ -901,5 +961,105 @@ fn an_objective_label_without_a_colon_leaves_its_count_to_the_guide_window() {
 	assert_eq!(
 		out,
 		json!(["Explora a conciencia el Poblado Peloescarcha", "Explora a conciencia el Poblado Peloescarcha", "Rebanacabezas Peloescarcha", "", "Read page 2/5 of the journal", "Find model X2/5"])
+	);
+}
+
+#[test]
+fn get_unit_zone_and_world_to_map_treat_secret_map_values_as_unavailable() {
+	let out = run(r#"
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		function issecretvalue(v) return rawequal(v, SECRET) end
+
+		local bestMap = 9991
+		local infos = {
+			[9991] = { mapType = 5, parentMapID = 9992 },
+			[9992] = { mapType = 3, parentMapID = 9993 },
+		}
+		C_Map.GetBestMapForUnit = function() return bestMap end
+		C_Map.GetMapInfo = function(id) return infos[id] end
+
+		local zoneOk = C.GetUnitZone("party1")
+		bestMap = SECRET
+		local zoneSecretBest = C.GetUnitZone("party1") == nil
+		bestMap = 9991
+		infos[9991] = { mapType = SECRET, parentMapID = 9992 }
+		local zoneSecretType = C.GetUnitZone("party1")
+		infos[9991] = { mapType = 5, parentMapID = SECRET }
+		local zoneSecretParent = C.GetUnitZone("party1")
+		infos[9991] = SECRET
+		local zoneSecretInfo = C.GetUnitZone("party1")
+
+		local retMap, retPos = 99991, { x = 0.5, y = 0.25 }
+		C_Map.GetMapPosFromWorldPos = function() return retMap, retPos end
+		local mx, my = C.WorldToMap(0, 100, 200, 99991)
+		retMap = SECRET
+		local mapSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		retMap, retPos = 99991, SECRET
+		local posSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		retPos = { x = SECRET, y = 0.25 }
+		local xSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		local inputContinentSecret = C.WorldToMap(SECRET, 100, 200, 1429) == nil
+		local inputCoordSecret = C.WorldToMap(0, SECRET, 200, 1429) == nil
+
+		emit({
+			zoneOk = zoneOk,
+			zoneSecretBest = zoneSecretBest,
+			zoneSecretType = zoneSecretType,
+			zoneSecretParent = zoneSecretParent,
+			zoneSecretInfo = zoneSecretInfo,
+			worldOk = { mx, my },
+			mapSecret = mapSecret,
+			posSecret = posSecret,
+			xSecret = xSecret,
+			inputContinentSecret = inputContinentSecret,
+			inputCoordSecret = inputCoordSecret,
+		})
+	"#);
+	assert_eq!(out["zoneOk"], 9992);
+	assert_eq!(out["zoneSecretBest"], true);
+	assert_eq!(out["zoneSecretType"], 9991);
+	assert_eq!(out["zoneSecretParent"], 9991);
+	assert_eq!(out["zoneSecretInfo"], 9991);
+	assert_eq!(out["worldOk"], json!([50, 25]));
+	assert_eq!(out["mapSecret"], true);
+	assert_eq!(out["posSecret"], true);
+	assert_eq!(out["xSecret"], true);
+	assert_eq!(out["inputContinentSecret"], true);
+	assert_eq!(out["inputCoordSecret"], true);
+}
+
+#[test]
+fn get_zone_text_and_bind_location_ignore_secret_values() {
+	let out = run(r#"
+		local SECRET = {}
+		local origSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) or false end
+		local zone, real, sub, bind = SECRET, SECRET, SECRET, SECRET
+		function GetZoneText() return zone end
+		function GetRealZoneText() return real end
+		function GetSubZoneText() return sub end
+		function GetBindLocation() return bind end
+		local z1, s1 = C.GetZoneText()
+		local b1 = C.GetBindLocation()
+		real = "Elwynn Forest"
+		local z2, s2 = C.GetZoneText()
+		zone, sub, bind = "Goldshire Inn", "Lion's Pride Inn", "Goldshire"
+		local z3, s3 = C.GetZoneText()
+		local b3 = C.GetBindLocation()
+		emit({
+			none = { z1 == nil, s1 == nil, b1 == nil },
+			fallback = { z2, s2 == nil },
+			readable = { z3, s3, b3 },
+		})
+	"#);
+	assert_eq!(
+		out,
+		json!({
+			"none": [true, true, true],
+			"fallback": ["Elwynn Forest", true],
+			"readable": ["Goldshire Inn", "Lion's Pride Inn", "Goldshire"],
+		})
 	);
 }

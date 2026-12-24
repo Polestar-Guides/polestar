@@ -83,9 +83,9 @@ pub fn stubs_dir() -> PathBuf {
 }
 
 /// Polestar's own load-on-demand addons besides the walking maps' parts, which [`run_addon`] loads from their
-/// TOC when the addon asks (C_AddOns.LoadAddOn): the quest-log modes (Free mode, the hand-in planner), settings window, our skins and layouts, Freedoom Arcade
+/// TOC when the addon asks (C_AddOns.LoadAddOn): the quest-log modes (Free mode, the hand-in planner), settings and Lookup windows, frame editor, our skins and layouts, Freedoom Arcade
 /// (the first Play) and the ground trail (when it is turned on or its introduction opens).
-pub const LOAD_ON_DEMAND: &[&str] = &["Polestar_FreeMode", "Polestar_Options", "Polestar_Skins", "Polestar_Arcade", "Polestar_GroundTrail"];
+pub const LOAD_ON_DEMAND: &[&str] = &["Polestar_FreeMode", "Polestar_Options", "Polestar_Lookup", "Polestar_Movers", "Polestar_Skins", "Polestar_Arcade", "Polestar_GroundTrail"];
 
 /// An addon to load, as the client loads it.
 #[derive(Clone, Debug)]
@@ -268,10 +268,29 @@ fn path_str(p: &Path) -> String {
 	lua_string(&p.to_string_lossy())
 }
 
+/// A folder for a `package.path` template: without the `\\?\` prefix a canonical path has on Windows
+/// (`\\?\C:\x` → `C:\x`, `\\?\UNC\server\share` → `\\server\share`; anything else as it is). `?` is the
+/// template's wildcard, so with the prefix in a template `require` looks for `\\<module>\C:\...` and finds
+/// no stub.
+pub fn path_dir(p: &Path) -> String {
+	let s = p.to_string_lossy();
+	const UNC: &str = r"\\?\UNC\";
+	const DRIVE: &str = r"\\?\";
+	match s.strip_prefix(UNC) {
+		Some(rest) => format!(r"\\{rest}"),
+		None => match s.strip_prefix(DRIVE) {
+			// `C:\x`: a drive letter and a colon, not a volume (`\\?\Volume{...}`).
+			Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_owned(),
+			_ => s.into_owned(),
+		},
+	}
+}
+
 /// The program [`run_addon`] runs (one chunk).
 pub fn build_program(opts: &RunAddon) -> Result<String, String> {
 	let stubs = stubs_dir();
-	let mut lines = vec![format!("package.path = {} .. package.path", lua_string(&format!("{}/?.lua;", stubs.display()))), format!("dofile({})", path_str(&stubs.join("wow_stub.lua")))];
+	let path = lua_string(&format!("{}/?.lua;", path_dir(&stubs)));
+	let mut lines = vec![format!("package.path = {} .. package.path", path), format!("dofile({})", path_str(&stubs.join("wow_stub.lua")))];
 	for s in &opts.stubs {
 		lines.push(format!("dofile({})", path_str(&stubs.join(s))));
 	}
@@ -296,7 +315,8 @@ end"
 	// The load-on-demand addons, loaded as the client loads them, when asked (a test's own stub.packs entry for
 	// one, stub_packs.lua, wins): the walking maps' part addons (Polestar_Nav_EK, _Kalimdor: Routing/PathGrid.lua
 	// asks for one the first time it searches its continent), the settings window (Polestar_Options:
-	// UI/OptionsLoader.lua asks for it the first time the settings open), our skins and layouts (Polestar_Skins:
+	// UI/OptionsLoader.lua asks for it the first time the settings open), the Lookup window (Polestar_Lookup:
+	// UI/Lookup.lua, the first time Lookup opens), our skins and layouts (Polestar_Skins:
 	// Theme/SkinApi.lua, when one of them is wanted), Freedoom Arcade (Polestar_Arcade: Maps/Arcade.lua, the
 	// first Play), the quest-log modes (Polestar_FreeMode: Lookup/Free.lua or Lookup/Handins.lua, when one opens) and the
 	// ground trail (Polestar_GroundTrail: Nav/WorldTrail.lua, when it is turned on or its introduction opens).
@@ -524,8 +544,20 @@ fn thread_cpu_seconds() -> f64 {
 
 #[cfg(test)]
 mod tests {
-	use super::checkout_root;
+	use super::{checkout_root, path_dir};
 	use crate::tmp::TempDir;
+	use std::path::Path;
+
+	/// `?` is `package.path`'s wildcard: a canonical Windows folder loses its `\\?\` there and no other
+	/// spelling changes.
+	#[test]
+	fn a_template_folder_loses_the_verbatim_prefix_and_keeps_every_other_spelling() {
+		assert_eq!(path_dir(Path::new(r"\\?\C:\Users\x\polestar\tests\lua")), r"C:\Users\x\polestar\tests\lua");
+		assert_eq!(path_dir(Path::new(r"\\?\UNC\nas\games\polestar\tests\lua")), r"\\nas\games\polestar\tests\lua");
+		assert_eq!(path_dir(Path::new(r"\\?\Volume{1234}\x")), r"\\?\Volume{1234}\x");
+		assert_eq!(path_dir(Path::new("/home/x/polestar/tests/lua")), "/home/x/polestar/tests/lua");
+		assert_eq!(path_dir(Path::new("polestar/tests/lua")), "polestar/tests/lua");
+	}
 
 	#[test]
 	fn the_root_is_the_checkout_the_tests_run_in_not_the_one_they_were_built_in() {
