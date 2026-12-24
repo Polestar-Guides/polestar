@@ -256,6 +256,7 @@ end
 ---------------------------------------------------------------------------
 
 local engineWp    -- last waypoint announced by the Engine
+local engineSuppressors = {} -- API owners temporarily keeping the Engine target out of the arrow
 local override    -- point picked with Nav.SetTarget, kept until the step changes
 local dismissed   -- engine waypoint hidden by ClearTarget until the Engine moves on
 local hold        -- point held with Nav.Hold (the way back to your corpse), over everything until Nav.Unhold
@@ -382,8 +383,8 @@ end
 
 -- The Engine's waypoint as the arrow may take it: not while dismissed, nor
 -- while paused (Pause takes the arrow; a hold and a picked point still show).
-local function engineTarget()
-	if dismissed or ns.PauseHides("arrow") then return nil end
+local function engineTarget(ignoreSuppression)
+	if dismissed or (not ignoreSuppression and next(engineSuppressors)) or ns.PauseHides("arrow") then return nil end
 	return engineWp
 end
 
@@ -511,11 +512,31 @@ end
 
 -- Drops the override only: the engine's waypoint (if any) is guided to again.
 -- A queued native pin can still be waiting for its first read.
-function Nav.ReleaseTarget()
+-- With an expected target, only release that exact override, even under
+-- a hold. Other callers release the current override as before.
+function Nav.ReleaseTarget(expected)
+	if expected and override ~= expected then return false end
 	clearFollowedPin()
-	if not override then return end
+	if not override then return false end
 	override = nil
 	apply(true)
+	return true
+end
+
+function Nav.SuppressEngine(owner, on)
+	local was = next(engineSuppressors) ~= nil
+	engineSuppressors[owner] = on and true or nil
+	-- Holds and explicit overrides already win; no replan for them.
+	if was ~= (next(engineSuppressors) ~= nil) and not hold and not override then apply(true) end
+end
+
+-- The owners keeping an otherwise reachable Engine waypoint out of the arrow.
+function Nav.GetEngineSuppressors()
+	if not next(engineSuppressors) or hold or override or not engineTarget(true) then return nil end
+	local owners = {}
+	for owner in pairs(engineSuppressors) do owners[#owners + 1] = owner end
+	table.sort(owners)
+	return owners
 end
 
 function Nav.GetTarget()
