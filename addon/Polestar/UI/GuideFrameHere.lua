@@ -33,12 +33,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
 		local raised, clear = Theme.House("raised"), transparent()
+		-- Compact and super compact: no panel; the heading is a dim line and the rows plain text (GF.LayoutHere).
+		local plain = GF.Compact and GF.Compact()
+		if plain then raised, clear = false, true end
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
 		elseif clear then
 			local r, g, b = Theme.Accent()
-			t:SetVertexColor(r, g, b, GF.HERE_CLEAR)
+			t:SetVertexColor(r, g, b, plain and 0 or GF.HERE_CLEAR)
 		elseif raised then
 			local r, g, b = Theme.Color("panelAlt")
 			t:SetVertexColor(r, g, b, raised)
@@ -46,6 +49,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			t:SetVertexColor(Theme.AccentGround(GF.HERE_TINT))
 		end
 		local here = GF.here
+		here.psLaid = nil -- Repainting can change the row font.
 		local edge = here.psHairline
 		if raised and not clear and not edge and here.psKey then
 			edge = CreateFrame("Frame", nil, here.Body)
@@ -58,26 +62,85 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif edge then
 			for _, e in ipairs(edge.psBorder or {}) do e:Hide() end
 		end
-		here.Edge:SetShown(not raised)
+		here.Edge:SetShown(not raised and not plain)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
+	end
+	-- While you're here as Polestar paints it: the panel and its edge (a texture's alpha is its colour's, so a layout
+	-- that faded them and gives them back leaves them solid), the heading's words (here.psLabel, GF.FillHere) and
+	-- colour, dim in compact and super compact, else the accent. For a layout that dressed it (Atlas in super compact).
+	function GF.HereLook()
+		local here = GF.here
+		GF.PaintHerePanel(here.Panel)
+		W.Color(here.Edge, "accent", 0.9)
+		if here.psLabel then here.Label:SetText(here.psLabel) end
+		W.Color(here.Label, compact() and "textMuted" or "accent")
+	end
+	local function finderWidth(r)
+		local b = r.psFinder
+		return b and b:IsShown() and b:GetWidth() or nil
 	end
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
+		-- Compact and super compact (UI/GuideFramePill.lua's bar or the slim one): plain text by the goal, no panel
+		-- and no pill: a dim heading by a ring where the glyphs stand, then the rows, which a click on the heading
+		-- folds away and brings back (here.psFolded, for the session).
+		local plain = compact()
+		if here.psPlain ~= plain then
+			here.psPlain = plain
+			GF.PaintHerePanel(here.Panel)
+			W.Color(here.Label, plain and "textMuted" or "accent")
+			if plain and not here.psRing then
+				here.psRing = W.Tex(hb, "ARTWORK", "ring", "textMuted")
+				here.psRing:SetSize(ICON - 3, ICON - 3)
+				here.psRing:SetPoint("CENTER", here.Label, "LEFT", -(TEXT_X - PAD - ICON / 2), 0)
+			end
+			if here.psRing then here.psRing:SetShown(plain) end
+		end
+		-- The skin's metal (its guidePill edge, GF.PillDress) on the ring and the rows' glyphs in super compact, as on
+		-- the goal's rim and the badge; else their dim colours.
+		local metal = plain and GF.PillDress(here, false, false, GF.PillRound(), 0) or nil
+		local function tint(t, token)
+			if metal then
+				W.Uncolor(t)
+				t:SetVertexColor(metal[1], metal[2], metal[3], 1)
+			else
+				W.Color(t, token)
+			end
+		end
+		if here.psRing then tint(here.psRing, "textMuted") end
 		here.Label:ClearAllPoints()
-		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", PAD, -top)
+		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", plain and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
+		local fold = here.Fold
+		fold:SetShown(plain)
+		fold:SetHeight(y)
+		local folded = plain and here.psFolded or false
+		fold.Icon:SetTexture(Theme.Media(folded and "chevron-down" or "chevron-up"))
 		for _, r in ipairs(here.Rows) do
+			if r.psView or r.psOff then r:SetShown(not folded) end
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
-				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
+				local distW = floor(r.Dist:GetStringWidth() + 1)
+				r.psLaidW, r.psCloseW = distW, closeW
+				local right = PAD - 4 + closeW + 4 + distW + 8
+				r.psFinderW = finderWidth(r)
 				r.Icon:ClearAllPoints()
+				tint(r.Icon, "textDim")
 				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -16)
 				r.Close:ClearAllPoints()
 				r.Close:SetPoint("CENTER", r, "TOPRIGHT", -(PAD - 4 + closeW / 2), -16)
 				r.Dist:ClearAllPoints()
-				r.Dist:SetPoint("RIGHT", r.Close, "LEFT", -4, 0)
+				if r.psFinderW then
+					local finder = r.psFinder
+					finder:ClearAllPoints()
+					finder:SetPoint("RIGHT", r.Close, "LEFT", -4, 0)
+					r.Dist:SetPoint("RIGHT", finder, "LEFT", -4, 0)
+					right = right + r.psFinderW + 4
+				else
+					r.Dist:SetPoint("RIGHT", r.Close, "LEFT", -4, 0)
+				end
 				r.Text:ClearAllPoints()
 				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -8)
 				local tw = max(40, width - TEXT_X - right)
@@ -98,11 +161,21 @@ ns.UI.GuideFrame.Part(function(GF)
 				r:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, -y)
 				r:SetSize(width, h)
 				y = y + h
+			else
+				r.psLaidW = nil
 			end
 		end
+		-- What this layout went by besides the rows' texts (GF.FillHere clears it when they are written).
+		here.psLaid, here.psLaidFolded, here.psLaidMini = width, folded, GF.Minimal()
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
 		here:SetHeight(h)
+		-- Super compact with ui.minimalPanels: on the goal's ground, unlit (UI/GuideFramePill.lua).
+		GF.Pill(here, GF.PanelPill(), false)
+		-- The layout's and the skin's turn (hooks.guideHere(here, width)): the heading and the rows stand where
+		-- Polestar puts them. Also when the panel lays itself out alone (GF.HereChanged, GF.HereMoved: a distance
+		-- changed and the height held), where no guideLayout follows.
+		GF.Hook("guideHere", here, width)
 		return h
 	end
 	-- "While you're here" (Engine.GetWhileHereList): quick objectives of later
@@ -130,7 +203,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.offs = {}
 
 	function GF.FillHere(E)
-		local list = E.GetWhileHereList()
+		-- The rows are written anew: the layout before no longer holds for them (GF.HereMoved).
+		GF.here.psLaid = nil
+		-- Turned off (guideWindow.whileHere), the window lists none of it; the
+		-- arrow, the map and the toast still have the Engine's list, and a
+		-- timed quest's off-route line below stays.
+		local list = GF.On("whileHere") and E.GetWhileHereList() or {}
 		-- A guide whose kind has no quest rows here (a profession guide: Core/Guides.lua, GuideKinds) keeps
 		-- its own work and leaves out quests to take, do or hand in. `at`: each row's place in the Engine's
 		-- list, which Aim and Not now go by.
@@ -150,12 +228,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		local offs = Timed and GF.offs or {}
 		local nOff = #offs
 		local tight = compact()
+		local mini = GF.Minimal()
 		local here = GF.here
 		local body = here.Body
-		if not ((list and list[1]) or nOff > 0) then
+		-- Hidden in super compact (the eye on its line in Settings > Order): as with nothing to show.
+		if mini and GF.MiniHidden("here") or not ((list and list[1]) or nOff > 0) then
 			local was = here.psKey
 			here.psKey = nil
-			for _, r in ipairs(here.Rows) do r.psView, r.psOff = nil, nil end
+			for _, r in ipairs(here.Rows) do
+				r.psView, r.psOff = nil, nil
+				if r.psFinder then r.psFinder:Hide() end
+			end
 			if was and here:IsShown() and F:IsVisible() and not GF.catchingUp then
 				Anim.To(body, "offsetX", 0, -6, Anim.FAST, "out")
 				Anim.To(body, "alpha", body:GetAlpha(), 0, Anim.FAST, "out", function()
@@ -186,6 +269,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Sub:SetShown(true)
 			if r.psChip then r.psChip:Hide() end
 			r.Dist:SetText("")
+			if r.psFinder then r.psFinder:Hide() end
 			r:Show()
 		end
 		for i, v in ipairs(list) do
@@ -205,13 +289,20 @@ ns.UI.GuideFrame.Part(function(GF)
 				r.psChip:Hide()
 			end
 			r.Dist:SetText(v.yards and ns.FormatDistance(v.yards, GF.HERE_DIST) or "")
+			GF.HereFinder(r, v, E)
 			r:Show()
 		end
 		for i = nOff + #list + 1, #here.Rows do
+			if here.Rows[i].psFinder then here.Rows[i].psFinder:Hide() end
 			here.Rows[i].psView, here.Rows[i].psOff = nil, nil
 			here.Rows[i]:Hide()
 		end
-		here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+		if compact() then
+			here.psLabel = (list[1] and L["While you're here (%d)"] or L["Timed quest (%d)"]):format(nOff + #list)
+		else
+			here.psLabel = list[1] and L["While you're here"] or L["Timed quest"]
+		end
+		here.Label:SetText(here.psLabel)
 		-- The panel slides in when it comes; rows coming and going inside it do not.
 		local fresh = here.psKey == nil
 		local wasShown = here:IsShown()
@@ -258,6 +349,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Dist:SetText(ns.FormatDistance(yards, GF.HERE_DIST))
 		-- A wider distance can wrap the text onto another line: lay the window out.
 		if here:IsShown() then
+			-- Same space for the text and no skin or layout waiting for the move.
+			-- Compact and super compact share the fold, but only the latter has pills.
+			local plain = compact()
+			if here.psLaid == F:GetWidth() and here.psPlain == plain and here.psLaidMini == GF.Minimal()
+				and here.psLaidFolded == (plain and here.psFolded or false) and r:IsShown()
+				and r.psCloseW == r.Close:GetWidth() and r.psFinderW == finderWidth(r)
+				and r.psLaidW == floor(r.Dist:GetStringWidth() + 1)
+				and GF.layoutChoice == nil and not Theme.SkinHooks("guideHere") and not (plain and Theme.SkinHooks("guidePill")) then
+				return
+			end
 			local was = here:GetHeight()
 			if GF.LayoutHere(F:GetWidth()) ~= was then GF.Layout() end
 		end
@@ -281,7 +382,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r = CreateFrame("Button", nil, here.Body)
 		r.psAt = i
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
-		W.Hover(r)
+		r.psHover = W.Hover(r)
 		r.Icon = r:CreateTexture(nil, "ARTWORK")
 		r.Icon:SetSize(ICON, ICON)
 		W.Color(r.Icon, "textDim")
@@ -296,18 +397,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameHere r", function(self, button)
 			local q = self.psOff or (self.psView and self.psView.quest)
 			if ns.QuestRowClick and ns.QuestRowClick(q, button) then return end
 			if self.psOff then return GF.HereOff(self.psOff, button) end
 			local E = Engine()
 			if not (E and self.psAt) then return end
-			if button ~= "RightButton" then return E.AimWhileHere(self.psAt) end
+			-- The line's goal leads the arrow, over a point picked by hand too (as a step goal's row, GF.AimGoal).
+			if button ~= "RightButton" then
+				if not E.AimWhileHere(self.psAt) then return end
+				local nav = ns.Nav
+				if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+				if GF.UpdateTargets then GF.UpdateTargets() end
+				return
+			end
 			local v = self.psView
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end
 			W.ShowMenu(self, { show, { text = L["Not now"], icon = "close", onClick = function() E.DismissWhileHere(self.psAt) end } })
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			if self.psOff then
 				local lines = {
@@ -339,6 +447,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 		here.Rows[i] = r
 		return r
+	end
+
+	-- A suggestion whose quest wants a group gets the group finder's button, as a step goal's row does
+	-- (GroupFinder.SuggestionWanted, #6839): one click opens the finder and searches that quest, wherever the
+	-- player is. Made the first time a row wants it.
+	function GF.HereFinder(r, v, E)
+		local G, id = ns.GroupFinder, tonumber(v.quest)
+		if id and G and G.SuggestionWanted and G.SuggestionWanted(id, E.WhileHereGoal and E.WhileHereGoal(r.psAt), v) then
+			GF.FinderButton(r):Show()
+		elseif r.psFinder then
+			r.psFinder:Hide()
+		end
 	end
 
 	-- An off-route timer's row clicked (GF.FillHere): the arrow to its ender, or
@@ -384,6 +504,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
+		-- Super compact counts the rows in the heading (GF.FillHere); a click on it folds them (GF.LayoutHere),
+		-- its chevron right of the words.
+		local fold = CreateFrame("Button", nil, hb)
+		fold:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
+		fold:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
+		fold:SetHeight(GF.HERE_H)
+		W.Hover(fold, 0.7)
+		fold.Icon = fold:CreateTexture(nil, "ARTWORK")
+		fold.Icon:SetSize(10, 10)
+		fold.Icon:SetPoint("LEFT", here.Label, "RIGHT", 5, 0)
+		W.Color(fold.Icon, "textMuted")
+		fold:SetScript("OnClick", ns.Hook("click GuideFrame here fold", function()
+			here.psFolded = not here.psFolded or nil
+			GF.Layout()
+		end))
+		fold:SetScript("OnEnter", function() W.Color(here.Label, "textDim"); GF.HoverIn() end)
+		fold:SetScript("OnLeave", function() W.Color(here.Label, "textMuted") end)
+		fold:Hide()
+		here.Fold = fold
 		here:Hide()
 	end
 	if GF.live then

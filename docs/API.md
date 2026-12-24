@@ -38,9 +38,12 @@ Polestar.Lookup.BuildGuide(kind, id) -> guide | nil, reason
 Polestar.RegisterGuide(guide) -> true | false, reason
 Polestar.Engine.SetGuide(guideId) -> true | false
 Polestar.API.ReplaceSteps(guideId, steps) -> true | false, reason
+Polestar.API.GetProgressSnapshot() -> snapshot
 Polestar.Compat.IsOnQuest(questID) -> boolean
 Polestar.Compat.IsQuestCompleted(questID) -> boolean
 Polestar.Compat.IsQuestReadyForTurnIn(questID) -> boolean
+Polestar.API.IsItemNeeded(itemID) -> boolean
+Polestar.API.PaintBagButton(button, bag, slot, link)
 Polestar.On(message, handler) -> handle
 Polestar.Off(handle)
 ```
@@ -119,6 +122,71 @@ changes; for a guide in another tab only `TABS_CHANGED`. After a `/reload`
 the guide is what your addon registers again, and the ticks and skips saved
 on it carry over to the steps it kept, as for any guide that changed.
 
+### Read the active guide's progress
+
+`Polestar.API.GetProgressSnapshot()` returns a fresh copy of the active
+tab's progress from the engine's last settled evaluation. It works with the
+guide window closed, in Lite mode and with community packs. In Free mode
+the snapshot follows the current plan. A new plan can replace steps while
+keeping the same guide ID, so read again after a guide change.
+
+The first read after an evaluation prepares the snapshot. Further reads
+reuse it and each caller receives its own copy. Quest and character events that
+schedule an evaluation invalidate access while it is pending. A newly
+settled evaluation replaces the cache, including after a guide or tab
+change, browsing another step, or changing the character's context.
+Call outside event handlers and defer a read prompted by a game event until
+the other handlers have run. A read neither schedules nor runs a guide
+evaluation. Reading a snapshot does not change saved progress, move the
+arrow, open a tab, start a timer or fire a message. Callers may change any
+part of their copy, including nested goal counts and locations.
+
+| Field | Meaning |
+| --- | --- |
+| `schemaVersion` | Integer, currently `1`. Check this before reading the payload. The new call is additive, so `Polestar.API.version` stays at `1`. Older builds with API version 1 may lack the function. |
+| `state` | `active` has a live step. `no_guide` means no active tab. `no_live_step` means the active guide has no live step left (including when the remaining work was skipped). `not_ready` means login, quest-log placement or an evaluation is pending, or the call was made during Polestar message or game event dispatch. Read again after the handler returns and the engine settles. `unavailable` means the engine could not build the snapshot. |
+| `guide` | Present with `active` or `no_live_step`. Contains `id`, `title`, and `stepTotal` in the player's step numbering. Optional fields are `zoneMapID`, `zoneName`, `minLevel`, and `maxLevel`. The level range uses the player's faction. |
+| `live`, `viewed` | A step reference has `index` (one-based within this evaluation's guide), plus `number` (the displayed number), `title` and `zoneMapID` where available. `live` is the progression step. `viewed` is present only if another step is being browsed, even with the window closed. Step indexes can change when routes change. |
+| `live.goals`, `live.goalsTruncated` | The first eight goals in guide order, with a flag when more exist. See the goal fields below. |
+| `upcoming`, `upcomingComplete` | In the `active` state, up to three step references after the live step in the same guide. Hidden, skipped, inapplicable and already resolved steps are left out. At most 32 subsequent positions are considered for inclusion. `upcomingComplete` is true when three are found or the guide ends within the scan. A false value means the preview is partial. The confirmed prefix is still returned. This is a preview of the current evaluation. Branches may change as the character plays. |
+
+When `upcomingComplete` is false, `upcomingStop` is `scan_limit` if the
+32-position scan ended first, `budget` if the work allowance ran out, or
+`unavailable` if a candidate could not be evaluated safely, for example
+when it would need to start a cooldown watch or build a quest index.
+A work unit covers a step, goal, predicate or quest check, or an iteration
+of a traversal needed by those checks. The live step and the upcoming scan
+each have 256 units and a cooperative 1.5 ms elapsed-time limit when the
+client exposes its profiling clock. The engine checks time at checkpoints
+between calls. If the live step cannot be read safely within its allowance,
+the whole snapshot is `unavailable` until the next evaluation.
+
+Each goal has an `index` (one-based in the step), `action` (guide verb),
+`status` (`open`, `done`, `skipped`, `not_applicable` or `unknown`),
+`optional`, and `manuallySkipped` (a goal dismissed individually).
+`manualTick` is true for an explicit player check-off, false when there
+is no stored mark, and omitted for other stored marks. A `skipped` goal
+may be unavailable to the character or skipped by another rule. Goal
+status and optional `progress = { current, required }` describe the
+engine's view of the guide. Use the quest state API below for game facts.
+
+Where present, `text` is a guide-provided label, `questID` and `npcID`
+identify the goal's quest and NPC, and `location = { uiMapID, x, y }`
+is the written point mapped to Forever coordinates (0–1 fractions).
+Missing optional fields are omitted. False and zero are returned as values.
+Display a verb and ID if the guide provides no label.
+
+```lua
+local api = Polestar and Polestar.API
+local snapshot = api and api.version == 1 and api.GetProgressSnapshot
+    and api.GetProgressSnapshot()
+if snapshot and snapshot.schemaVersion == 1 and snapshot.state == "active" then
+    local live = snapshot.live
+    local viewed = snapshot.viewed
+    -- live.index is the progression step. viewed.index may differ.
+end
+```
+
 ### Quest state
 
 `Polestar.Compat.IsOnQuest(questID)`: the quest is in the quest log.
@@ -127,6 +195,43 @@ on it carry over to the steps it kept, as for any guide that changed.
 objectives done, ready to hand in. Each returns `true` or `false`, never
 `nil` (`false` on a client without the call), and reads the game itself: no
 data addon has to be loaded.
+
+### Items a quest still needs
+
+`Polestar.API.IsItemNeeded(itemID)`: a quest in the quest log, or one ahead in
+the guide the player is running, still asks for this item. A bag, vendor or
+auction addon asks it before the player sells, deletes or lists the item: it
+is what Polestar's own bag marks and item guards go by. Returns `true` or
+`false`, never `nil`. `false` means "not known to be needed", not "safe to
+part with": it is also the answer for an item no quest names, for anything
+that is not a number, and while Polestar's quest database (the
+load-on-demand `Polestar_QuestDB`) is not loaded. The answer changes as
+quests are taken and handed in and as the guide moves on, so ask again when
+you repaint (`BAG_UPDATE_DELAYED`, `QUEST_LOG_UPDATE`). Fires nothing.
+
+### Polestar's marks in your bag window
+
+`Polestar.API.PaintBagButton(button, bag, slot, link)` paints Polestar's
+marks for the item in a bag slot on an item button of yours: the quest mark
+and the leftover's border, the upgrade arrow, the step's glow and its keep
+lock, whichever the player has switched on, where Polestar puts them on the
+game's own bags (the top right, top left and bottom left corners and round
+the slot; the bottom right is the stack count's). Call it each time your
+window fills or empties that button. `button` is your frame: the marks are
+textures made on it, and nothing is written into its table. `bag` and `slot`
+are the bag slot it shows, `link` its item link when you have it at hand;
+without one Polestar reads the slot. An empty slot (no link, nothing in the
+slot) takes the marks off.
+
+Polestar keeps the button (weakly) with what it painted, and paints it again
+by itself while it is on screen when one of its marks changes (a quest taken
+or handed in, the guide moving on), so you call only when what the button
+shows changes. Anything that is not a frame is ignored. Returns nothing,
+fires nothing.
+
+A bag addon with an extension point of its own needs none of this: Polestar
+registers itself with Baganator's and BagSmith's corner widgets and with
+EllesmereUI Bags' overlay icons, and hooks the game's own bag frames.
 
 ### Messages
 

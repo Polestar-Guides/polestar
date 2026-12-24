@@ -246,6 +246,25 @@ fn spawn_spots_get_the_z_of_a_spawn_within_15_yards_else_within_their_own_radius
 	}
 }
 
+/// #5204 (haunts, Mount Hyjal): the Fleshflay Raveners have no spawn heights, and the walk to their spot over the
+/// Deadwood furbolgs' cave went into the cave. A spot no spawn gives a height takes a data/goal-heights.json record's
+/// within 5 yards of it; the other spots still none.
+#[test]
+fn a_spawn_spot_with_no_spawn_height_takes_a_goal_heights_record_at_it_5204() {
+	let mut data = height_data();
+	data.spawnz = v(&json!({ "npc": {}, "object": {} }));
+	data.goal_heights = v(&json!([
+		{ "id": "rec-camp", "map": 1429, "x": 45.1, "y": 33.9, "frame": "era", "z": 7.7, "source": { "kind": "recording", "ref": "fixture" } }
+	]));
+	let r = compile_with(&src(), &data);
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let g = goals(&r);
+	let kill = find(&g, "kill", None);
+	let spot = |x: f64, y: f64| kill["spots"].as_array().unwrap().iter().find(|s| s["x"] == x && s["y"] == y).unwrap().clone();
+	assert_eq!(spot(45.1, 33.9)["z"], 7.7, "the record's floor: {kill}");
+	assert!(spot(52.3, 26.8).get("z").is_none(), "no record there: {kill}");
+}
+
 /// #4363 (gidi_, Undercity): Harbinger Balthazad walks round the Trade Quarter; the data has 18 points for him and a
 /// height for one spawn, 31 to 84 yd from the goal's point and spots, so they had none and the walk to him ended in
 /// the ruins above. An NPC met to talk to with one spawn with a height on the map is that one creature: its other
@@ -316,4 +335,19 @@ fn z_is_emitted_right_after_y_deterministically() {
 	let b = emit(&compile_with(&src(), &height_data()).guides);
 	assert_eq!(a, b);
 	assert_match(&a, r#"\{ t = "talk", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48\.92, y = 41\.61, z = 12\.3, f = "e""#);
+}
+
+#[test]
+fn collect_camp_ignores_one_isolated_floor_only_with_full_spawn_coverage_5717() {
+	let mut data = fixture_data();
+	let (x, y) = at(&data, 45.0, 40.0);
+	let goal = v(&json!({"t":"collect", "map":1429, "x":45, "y":40, "f":"e", "fromNpcs":[{"npc":69}]}));
+	let spot = v(&json!({"x":45, "y":40, "r":30, "n":5}));
+	let height = |data: &Data| forge_guide::heights::spot_height(data, &goal, &spot).unwrap().num();
+	for (centre, far, expected) in [(112, 93, 90), (70, 93, 90), (94, 93, 94), (109, 93, 109), (112, 111, 112), (112, 100, 112)] {
+		data.spawnz = v(&json!({"npc":{"69":[[1415,x,y,centre],[1415,x+25.0,y,far],[1415,x+18.0,y,90],[1415,x-22.0,y,91],[1415,x-24.0,y,92]]}}));
+		assert_eq!(height(&data), expected as f64);
+	}
+	data.spawnz = v(&json!({"npc":{"69":[[1415,x,y,112],[1415,x+18.0,y,90],[1415,x-22.0,y,91],[1415,x-24.0,y,92],[1415,x+31.0,y,93]]}}));
+	assert_eq!(height(&data), 112.0);
 }

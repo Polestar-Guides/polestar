@@ -77,12 +77,12 @@ pub const GUIDE_KEYS: [&str; 33] = [
 /// `image` follows note, so a step without one is emitted as before; so does `section`. `via` (a leveling step of
 /// places only, a hidden hint on the way to the next step: resolve.rs, mark_vias) and `keep` (one kept as a step, its
 /// kind) come after `skipto`, so a step with neither is emitted as before.
-pub const STEP_KEYS: [&str; 12] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "via", "keep", "section", "goals"];
+pub const STEP_KEYS: [&str; 13] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "loop", "via", "keep", "section", "goals"];
 /// A step's picture: its path in the pack's addon folder (no extension) and its size in pixels.
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
 /// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
 /// `taxi` predicate's flight master, sits where no other predicate has a value).
-pub const WHEN_KEYS: [&str; 24] = [
+pub const WHEN_KEYS: [&str; 25] = [
 	"k",
 	"neg",
 	"op",
@@ -90,6 +90,7 @@ pub const WHEN_KEYS: [&str; 24] = [
 	"frac",
 	"q",
 	"item",
+	"currency",
 	"spell",
 	"name",
 	"label",
@@ -112,7 +113,7 @@ pub const WHEN_KEYS: [&str; 24] = [
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 97] = [
+pub const GOAL_KEYS: [&str; 104] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -130,6 +131,12 @@ pub const GOAL_KEYS: [&str; 97] = [
 	"standing",
 	// Points inside a `rep` goal's standing (format 11).
 	"points",
+	// Spendable currency and current PvP rank (format 14).
+	"currency",
+	"amount",
+	"currencyName",
+	"forItem",
+	"pvpRank",
 	"achievement",
 	"achievementName",
 	"criteria",
@@ -140,6 +147,8 @@ pub const GOAL_KEYS: [&str; 97] = [
 	"logLine",
 	"npc",
 	"npcName",
+	// A `kill`'s NPC friendly to Alliance, Horde or both ("A", "H", "AH"; none for a hostile one).
+	"npcFaction",
 	"object",
 	"objName",
 	"item",
@@ -214,6 +223,8 @@ pub const GOAL_KEYS: [&str; 97] = [
 	"fromAlso",
 	"fromId",
 	"fromAlsoId",
+	// How many more sources drop it as well as those two (#5516): "or 5 more".
+	"fromMore",
 	"fromNpcs",
 	// Per spot, the places in `fromNpcs` of the sources spawning there, where the spots hold more than it named (#1616).
 	"fromNpcsAt",
@@ -655,6 +666,7 @@ fn step_lines(steps: &V, ind: &str, shared: &Shared) -> Vec<String> {
 				"image" => out.push(format!("{ind}\t\timage = {},", inline(&sv, &Keys::Fixed(&IMAGE_KEYS), 2))),
 				"when" => out.push(format!("{ind}\t\twhen = {},", list(&sv, Some(&WHEN_KEYS), 2))),
 				// `skipto` (format 5): each jump's label, then its one predicate.
+				"loop" => out.push(format!("{ind}\t\tloop = {},", inline(&sv, &Keys::Fixed(&["to", "mode"]), 2))),
 				"skipto" => {
 					let jumps: Vec<String> = sv.items().iter().map(|k| format!("{{ to = {}, when = {} }}", lua_str_v(&k.get("to")), inline(&k.get("when"), &Keys::Fixed(&WHEN_KEYS), 2))).collect();
 					out.push(format!("{ind}\t\tskipto = {{ {} }},", jumps.join(", ")));
@@ -849,6 +861,7 @@ pub fn guide_data(guide: &V) -> V {
 							"only" => s.set("only", data_inline(&sv, &Keys::Fixed(&ONLY_KEYS), 2)),
 							"image" => s.set("image", data_inline(&sv, &Keys::Fixed(&IMAGE_KEYS), 2)),
 							"when" => s.set("when", data_list(&sv, Some(&WHEN_KEYS), 2)),
+							"loop" => s.set("loop", data_inline(&sv, &Keys::Fixed(&["to", "mode"]), 2)),
 							"skipto" => s.set(
 								"skipto",
 								V::from(sv.items().iter().map(|k| V::Obj(crate::obj! { "to" => k.get("to"), "when" => data_inline(&k.get("when"), &Keys::Fixed(&WHEN_KEYS), 2) })).collect::<Vec<_>>()),
@@ -1065,6 +1078,18 @@ pub fn race_guard(text: String, race: &str) -> String {
 	}
 }
 
+/// A faction's shared legs file in Polestar's own pack's faction part (project.rs build_pack_files:
+/// Legs.lua): `text` with a line after its header that returns at once for a player of another faction
+/// (Core/Guides.lua Polestar.IsPlayerFaction), so loading the other faction's part for a saved tab
+/// neither builds its tables nor overwrites a neutral guide's legs with the other side's.
+pub fn faction_guard(text: String, faction: &str) -> String {
+	let guard = format!("if Polestar.IsPlayerFaction and not Polestar.IsPlayerFaction({}) then return end\n", lua_string(faction));
+	match text.find('\n') {
+		Some(at) => format!("{}\n{guard}{}", &text[..at], &text[at + 1..]),
+		None => format!("{guard}{text}"),
+	}
+}
+
 /// One of Polestar's own extra packs' Guides.lua (project.rs OwnExtra: inside Polestar's own folder, loaded with
 /// it): `text` after its header line wrapped in one function handed to Polestar.DeferGuides, which Core/Guides.lua
 /// runs the first time the pack is shown, as it loaded the pack's own folder before 0.4.3.
@@ -1077,8 +1102,10 @@ pub fn defer_guides(pack_id: &str, text: &str) -> String {
 /// the guides of one faction that no race part holds, <folder>_<faction>,
 /// which Polestar loads on demand once the pack is in, for a player of that
 /// faction (and the other faction's when the player asks for its guides), then
-/// `races`: the faction's races' own guides and baked legs (Guides_<race>.lua,
-/// Legs_<race>.lua, each kept for a player of that race only). Its guides
+/// `races`: the faction's races' own guides, shared baked legs (Legs.lua,
+/// kept for a player of that faction only), and race-specific baked legs
+/// (Guides_<race>.lua, Legs_<race>.lua, each kept for a player of that race
+/// only). Its guides
 /// register into the pack; its TOC names the pack and the faction, and
 /// (Polestar's own) the AddOns list in every client language.
 pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str, races: &[&str]) -> String {

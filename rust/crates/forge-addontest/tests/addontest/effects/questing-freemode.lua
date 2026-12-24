@@ -5,17 +5,20 @@
 -- west, 2,400 XP) and Gnoll Ears (6 Gnoll Ears at 8%). What each row changes is what Free mode's tab lists.
 local w, E, dungeons
 local function free() return Polestar.Free end
--- Free mode's steps as its tab holds them: each step's title, and each collect's note.
+-- Free mode's steps as its tab holds them: each step's title (a stop of several quests: its quests in order, the
+-- names over their objectives), and each collect's note.
 local function steps()
 	local out = {}
 	for i = 1, E.GetStepCount() do
 		local v = E.GetStepView(i)
-		local notes = {}
+		local notes, heads = {}, {}
 		for _, g in ipairs(v.goals) do
+			if g.heading then heads[#heads + 1] = g.text end
 			if g.note then notes[#notes + 1] = g.note end
 			if g.rewards and g.rewards.xp then notes[#notes + 1] = g.rewards.xp .. " XP" end
 		end
-		out[#out + 1] = v.title .. (#notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
+		local title = v.title .. (#heads > 0 and (": " .. table.concat(heads, ", ")) or "")
+		out[#out + 1] = title .. (#notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
 	end
 	return table.concat(out, " / ")
 end
@@ -23,8 +26,20 @@ local function on()
 	if not free().IsOn() then free().Start() end
 	stub.advance(1)
 end
+-- Forever Leveling BiS's API as its version 6 gives it (Polestar_FreeMode/Wish.lua): item 8999, which the fixture's Codex does
+-- not hold, on the wish list, its GetSources giving Merrow's Errand (7101, at Merrow Fields) as the quest for it.
+local function wishAPI()
+	stub.addonsLoaded.ForeverLevelingBiS = true
+	ForeverLevelingBiS_API = { version = 6,
+		GetWishLists = function() return { { name = "Wish list", open = true, account = false, items = { { id = 8999 } } } } end,
+		GetWishList = function() return { { id = 8999 } } end,
+		OnWishListChanged = function() end,
+		GetSources = function(id) if id == 8999 then return { { type = "quest", id = 7101 } } end end }
+end
+local function noWishAPI() ForeverLevelingBiS_API, stub.addonsLoaded.ForeverLevelingBiS = nil, nil end
 return {
 	setup = function()
+		wishAPI() -- present when Free mode first loads
 		w = stub.world
 		E = Polestar.Engine
 		w.addMap(9001, { name = "Hale's Reach", c = 0, left = 1000, right = -1000, top = 1000, bottom = -1000 })
@@ -37,9 +52,9 @@ return {
 		stub.advance(1)
 	end,
 	probes = {
-		-- The order: balanced (the gnolls, then the boars), nearest first (the gnolls, then their ears) or the most
-		-- XP a minute first (the boars).
-		["free.pick"] = { prepare = on, probe = steps },
+		-- The order: balanced or nearest first (the gnolls' stop, Gnoll Trouble and Gnoll Ears, then the boars) or the
+		-- most XP a minute first (the boars).
+		["free.pick"] = { value = "xp", prepare = on, probe = steps },
 		-- With nothing in the log to lead to, the zone hint is the step (never ahead of the player's own quests).
 		["free.hints"] = { prepare = function()
 			-- Away from the camp's givers (standing at a hub, taking its quests is next, no hint).
@@ -64,15 +79,49 @@ return {
 		end },
 		-- The hand-ins' XP and the Gnoll Ears' low drop rate.
 		["free.details"] = { prepare = on, probe = steps },
-		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here): alone, Only first in a group puts it after
-		-- the others; Order normally leaves it where its XP and walk put it.
+		-- Turned on and off again: the quest log's open and close sounds, told from the others the stub's kits all
+		-- answer 1 for by kits of their own (free-mode.rs).
+		["free.sound"] = function()
+			local kit = SOUNDKIT
+			SOUNDKIT = { IG_QUEST_LOG_OPEN = 8441, IG_QUEST_LOG_CLOSE = 8451 }
+			local function log()
+				local n = 0
+				for _, s in ipairs(stub.sounds) do if s == 8441 or s == 8451 then n = n + 1 end end
+				return n
+			end
+			if free().IsOn() then free().Stop(); stub.advance(1) end
+			local before = log()
+			free().Start()
+			stub.advance(1)
+			free().Stop()
+			stub.advance(1)
+			SOUNDKIT = kit
+			return log() - before
+		end,
+		-- Boar Hunt as a dungeon's quest (its Dungeons mark, stubbed here), by the most XP a minute (which puts it
+		-- first): alone, Only first in a group puts it after the others; Order normally leaves it first.
 		["free.group"] = { prepare = function()
 			dungeons = Polestar.Dungeons
 			Polestar.Dungeons = setmetatable({ QuestMark = function(q) if q == 7002 then return { key = "wailing-caverns" } end end,
 				Get = function(key) return { key = key, name = "Wailing Caverns", kind = "dungeon" } end }, { __index = dungeons })
+			Polestar.Set("free.pick", "xp")
 			on()
 		end, cleanup = function()
 			Polestar.Dungeons = dungeons
+			Polestar.Set("free.pick", "balanced")
+			free().Plan(true)
+			stub.advance(1)
+		end, probe = function()
+			free().Plan(true)
+			stub.advance(1)
+			return steps()
+		end },
+		-- The wished item's quest, Merrow's Errand, not in the log: a "Pick up" stop at its giver, or none.
+		["free.wishlist"] = { prepare = function()
+			wishAPI()
+			on()
+		end, cleanup = function()
+			noWishAPI()
 			free().Plan(true)
 			stub.advance(1)
 		end, probe = function()

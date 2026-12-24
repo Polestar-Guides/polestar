@@ -63,6 +63,17 @@ test('--dry-run reports the plan and changes nothing', async () => {
 	assert.deepEqual(snapshot(dest), before);
 });
 
+test('upgrading adds Lookup and the frame editor beside Settings and replaces stale files on reinstall', async () => {
+	const src = compiledAddons(), dest = liveAddOns();
+	const parts = ['Polestar_Lookup', 'Polestar_Movers'];
+	for (const pass of ['upgrade', 'reinstall']) {
+		if (pass === 'reinstall') for (const part of parts) fs.writeFileSync(path.join(dest, part, 'stale.lua'), 'old');
+		const { result } = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
+		assert.equal(result, 0);
+		for (const part of parts) assert.deepEqual(fs.readdirSync(path.join(dest, part)).sort(), ['Main.lua', part + '.toc']);
+	}
+});
+
 test('the built data addons (Polestar_QuestDB, Polestar_ItemDB, Polestar_Codex) install by default; a missing one is skipped', async () => {
 	const src = compiledAddons();
 	fakeAddons(src, ['Polestar_QuestDB']);
@@ -71,7 +82,7 @@ test('the built data addons (Polestar_QuestDB, Polestar_ItemDB, Polestar_Codex) 
 	assert.equal(result, 0, out);
 	assert.match(out, /note: Polestar_ItemDB not built \(no Polestar_ItemDB\/Polestar_ItemDB\.toc\); skipping it/);
 	assert.match(out, /note: Polestar_Codex not built \(no Polestar_Codex\/Polestar_Codex\.toc\); skipping it/);
-	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Nav', 'Polestar_Options', 'Polestar_QuestDB', 'OtherAddon'].sort());
+	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options', 'Polestar_QuestDB', 'OtherAddon'].sort());
 	fakeAddons(src, ['Polestar_ItemDB', 'Polestar_Codex']);
 	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run'], {}));
 	assert.match(dry.out, /would replace Polestar_QuestDB[\s\S]*would add Polestar_ItemDB[\s\S]*would add Polestar_Codex/);
@@ -82,7 +93,7 @@ test('--dest copies only the Polestar folders, replacing old copies and leaving 
 	const dest = liveAddOns();
 	const { result, out } = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
 	assert.equal(result, 0, out);
-	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Nav', 'Polestar_Options', 'OtherAddon'].sort());
+	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options', 'OtherAddon'].sort());
 	const after = snapshot(dest);
 	assert.equal(after['OtherAddon/OtherAddon.toc'], 'other\n');
 	assert.equal(after['Polestar/old-file.lua'], undefined, 'old copy replaced, not merged');
@@ -95,14 +106,14 @@ test('--dest copies only the Polestar folders, replacing old copies and leaving 
 test('install removes the folders 0.4.3 folded into others and leaves another skin addon alone', async () => {
 	const src = compiledAddons();
 	const dest = liveAddOns();
-	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
+	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_GroupFinder', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
 	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run'], {}));
 	assert.equal(dry.result, 0, dry.out);
-	assert.match(dry.out, /would remove Polestar_Looks \(inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins since 0\.4\.3\)/);
+	assert.match(dry.out, /would remove Polestar_Looks \(now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins\)/);
 	assert.ok(fs.existsSync(path.join(dest, 'Polestar_Looks')), 'a dry run removes nothing');
 	const { result, out } = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
 	assert.equal(result, 0, out);
-	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Nav', 'Polestar_Options', 'Polestar_Skin_Example', 'Polestar_Skin_Joes', 'OtherAddon'].sort());
+	assert.deepEqual(fs.readdirSync(dest).sort(), ['Polestar', 'Polestar_Guides', 'Polestar_FreeMode', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options', 'Polestar_Skin_Example', 'Polestar_Skin_Joes', 'OtherAddon'].sort());
 });
 
 test('--link symlinks the folders, and a later copy replaces the links without touching the sources', async () => {
@@ -117,6 +128,29 @@ test('--link symlinks the folders, and a later copy replaces the links without t
 	assert.ok(fs.lstatSync(path.join(dest, 'Polestar')).isDirectory());
 	assert.ok(fs.existsSync(path.join(src, 'Polestar', 'Polestar.toc')), 'source survives replacing its link');
 	assert.ok(fs.lstatSync(path.join(dest, 'Polestar_Recorder')).isSymbolicLink(), 'not reinstalled without --recorder');
+});
+
+test('--arcade installs Polestar_Arcade only on request, and tells how to init the submodule when missing', async () => {
+	const src = compiledAddons();
+	const dest = liveAddOns();
+	// Missing / uninitialized submodule: clear error with git submodule update --init.
+	const missing = await quiet(() => install.run(['--dest', dest, '--addons', src, '--arcade'], {}));
+	assert.equal(missing.result, 1, missing.out);
+	assert.match(missing.out, /Polestar_Arcade\.toc/);
+	assert.match(missing.out, /git submodule update --init/);
+	// Present in addon/: skipped by default, installed with --arcade.
+	fakeAddons(src, ['Polestar_Arcade']);
+	fs.writeFileSync(path.join(src, 'Polestar_Arcade', '.git'), 'gitdir: ../../.git/modules/addon/Polestar_Arcade\n');
+	const without = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
+	assert.equal(without.result, 0, without.out);
+	assert.equal(fs.existsSync(path.join(dest, 'Polestar_Arcade')), false, 'arcade only on request');
+	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run', '--arcade'], {}));
+	assert.equal(dry.result, 0, dry.out);
+	assert.match(dry.out, /would add Polestar_Arcade/);
+	const withArcade = await quiet(() => install.run(['--dest', dest, '--addons', src, '--arcade'], {}));
+	assert.equal(withArcade.result, 0, withArcade.out);
+	assert.ok(fs.existsSync(path.join(dest, 'Polestar_Arcade', 'Polestar_Arcade.toc')));
+	assert.equal(fs.existsSync(path.join(dest, 'Polestar_Arcade', '.git')), false, 'submodule .git file is not copied');
 });
 
 test('$WOW_FOREVER_ADDONS is used when --dest is absent; --dest wins over it', async () => {
@@ -181,7 +215,7 @@ test('auto-detected installs create Interface/AddOns when the client has none ye
 	const src = compiledAddons();
 	const { result, out } = await quiet(() => install.run(['--addons', src], { HOME: home }, NO_NATIVE));
 	assert.equal(result, 0, out);
-	assert.deepEqual(fs.readdirSync(path.join(client, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_Options']);
+	assert.deepEqual(fs.readdirSync(path.join(client, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options']);
 	const none = await quiet(() => install.run(['--addons', src], { HOME: tmpdir() }, NO_NATIVE));
 	assert.equal(none.result, 1);
 	assert.match(none.out, /no World of Warcraft: Forever client found/);
@@ -215,8 +249,8 @@ test('install with beta + wowf clients installs into both; --client picks one; u
 	// Installs for real into both.
 	const real = await quiet(() => install.run(['--addons', src], { HOME: home }, NO_NATIVE));
 	assert.equal(real.result, 0, real.out);
-	assert.deepEqual(fs.readdirSync(path.join(beta, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_Options']);
-	assert.deepEqual(fs.readdirSync(path.join(stress, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_Options']);
+	assert.deepEqual(fs.readdirSync(path.join(beta, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options']);
+	assert.deepEqual(fs.readdirSync(path.join(stress, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options']);
 
 	// --client _forever_ picks only the stress-test client.
 	const pickFolder = await quiet(() => install.run(['--addons', src, '--dry-run', '--client', '_forever_'], { HOME: home }, NO_NATIVE));
@@ -407,7 +441,7 @@ test('auto-detect finds native Windows and macOS installs by .flavor.info (platf
 	// install itself takes the same injection.
 	const { result, out } = await quiet(() => install.run(['--addons', compiledAddons()], { HOME: home }, { platform: 'win32', root: winRoot }));
 	assert.equal(result, 0, out);
-	assert.deepEqual(fs.readdirSync(path.join(win, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_Options']);
+	assert.deepEqual(fs.readdirSync(path.join(win, 'Interface', 'AddOns')).sort(), ['Polestar', 'Polestar_FreeMode', 'Polestar_Guides', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Nav', 'Polestar_Options']);
 	const macRoot = tmpdir();
 	const mac = flavorClient(path.join(macRoot, 'Applications', 'World of Warcraft'), '_classic_era_', 'wow_forever');
 	assert.deepEqual(detectAddonsDirs(home, { platform: 'darwin', root: macRoot }).map((f) => f.client), [mac]);

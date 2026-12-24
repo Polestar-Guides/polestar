@@ -326,14 +326,14 @@ function A.hookPolestar()
 		for i, e in ipairs(C.ideas or {}) do e.name = P("p", i) end
 	end
 	local Names = ns.Names
-	-- A name Names had none for, with the Codex's English when it has one.
-	local function missed(kind, id)
+	-- A name Names had none for, with the Codex's English when it has one (or the caller's fallback).
+	local function missed(kind, id, fallback)
 		local key = kind .. ":" .. tostring(id)
 		if type(nmiss[key]) == "string" then return end
 		local C = ns.Codex
 		local ok, en = false, nil
 		if C and C.Name and C.IsLoaded and C.IsLoaded() then ok, en = pcall(C.Name, kind, id) end
-		nmiss[key] = (ok and type(en) == "string" and en ~= "") and en or true
+		nmiss[key] = (ok and type(en) == "string" and en ~= "") and en or (type(fallback) == "string" and fallback ~= "" and fallback) or true
 	end
 	for _, kind in ipairs({ "Quest", "Npc", "Object", "Item", "Spell", "Faction", "Instance", "Area", "Taxi", "Encounter" }) do
 		local f = Names[kind]
@@ -348,9 +348,9 @@ function A.hookPolestar()
 	end
 	for _, fn in ipairs({ "Get", "Cached" }) do
 		local f = Names[fn]
-		Names[fn] = function(kind, id, ...)
-			local v = f(kind, id, ...)
-			if v == nil and kind and id ~= nil then missed(tostring(kind), id) else shown(v) end
+		Names[fn] = function(kind, id, fallback, ...)
+			local v = f(kind, id, fallback, ...)
+			if v == nil and kind and id ~= nil then missed(tostring(kind), id, fn == "Get" and fallback or nil) else shown(v) end
 			return v
 		end
 	end
@@ -495,7 +495,7 @@ local function stretches(s)
 end
 
 -- The languages written in Latin letters: their translations teach words.
-local LATIN = { deDE = true, esES = true, esMX = true, frFR = true, ptBR = true }
+local LATIN = { deDE = true, esES = true, esMX = true, frFR = true, ptBR = true, trTR = true }
 
 -- A text with what is the same in every language cut out: the allow list's
 -- products and terms (LEAKS.products), slash commands with their documented
@@ -612,6 +612,33 @@ function A.dump()
 		return false
 	end
 
+	-- Credit lines (LEAKS.creditKeys: an interface key that starts with one of
+	-- them): names and licences shown as written, cut out whole, in the
+	-- language and in English.
+	local credits = {}
+	for _, L in pairs(A.L or {}) do
+		for k, v in pairs(L) do
+			if type(k) == "string" then
+				for _, p in ipairs(LEAKS.creditKeys or {}) do
+					if k:sub(1, #p) == p then
+						credits[#credits + 1] = strip(k)
+						if type(v) == "string" and v ~= "" then credits[#credits + 1] = strip(v) end
+					end
+				end
+			end
+		end
+	end
+	local function cutCredits(s)
+		for _, c in ipairs(credits) do
+			local a, b = s:find(c, 1, true)
+			while a do
+				s = s:sub(1, a - 1) .. " " .. s:sub(b + 1)
+				a, b = s:find(c, 1, true)
+			end
+		end
+		return s
+	end
+
 	local out = {}
 	for _, e in ipairs(texts) do
 		local plain = strip(e.text)
@@ -623,7 +650,7 @@ function A.dump()
 			end
 			return flagged
 		end
-		local rest = cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain)
+		local rest = cutCredits(cutTyped(authorCredits[e.text] and strip(authorCredits[e.text]) or plain))
 		local flagged = flag(rest)
 		if #flagged > 0 then
 			-- Cut the names the client gave that hold a flagged word, the longest first.

@@ -59,6 +59,7 @@ local SPELLS = {
 }
 local flashes = 0
 local ridings = 0
+local marksShown = 0
 return {
 	setup = function()
 		q, QoL = stub.qol, Polestar.QoL
@@ -83,6 +84,7 @@ return {
 		}
 		FlashClientIcon = function() flashes = flashes + 1 end
 		Polestar.On("RIDING_DUE", function() ridings = ridings + 1 end)
+		Polestar.On("SHOW_MARKS", function() marksShown = marksShown + 1 end)
 	end,
 	probes = {
 		-- A flight master's gossip (a taxi option among others): the flight map opened.
@@ -246,6 +248,15 @@ return {
 			stub.advance(0.1)
 			return flashes - before
 		end,
+		-- Breath runs under the ten-second mark with the warning on: the raid warning sound.
+		["qol.breathWarningSound"] = { with = { ["qol.breathWarning"] = true }, probe = function()
+			local before = #stub.sounds
+			stub.fire("MIRROR_TIMER_START", "BREATH", 9000, 30000, -1, false, "Breath")
+			stub.advance(0.5)
+			stub.fire("MIRROR_TIMER_STOP", "BREATH")
+			stub.advance(0.1)
+			return #stub.sounds - before
+		end },
 		["qol.autoReleasePvP"] = function()
 			q.calls = {}
 			s.battleground = true
@@ -315,6 +326,22 @@ return {
 		end,
 		["qol.restock"] = { prepare = function() QoL.Restock.Set("drink", 20) end, probe = restock,
 			cleanup = function() QoL.Restock.Set("drink", nil) end },
+		["qol.restockLow"] = {
+			with = { ["qol.restock"] = true, ["ui.chatMessages"] = true },
+			prepare = function()
+				q.addItem(0, 1, 30, 10)
+				QoL.Restock.Set("drink", 20)
+			end,
+			probe = function()
+				local before = #stub.messages
+				q.bags[0].slots[1].stackCount = 5
+				bagsChanged()
+				q.bags[0].slots[1].stackCount = 10
+				bagsChanged()
+				return #stub.messages == before + 1 and stub.messages[before + 1]:find("Drinks low", 1, true) ~= nil
+			end,
+			cleanup = function() QoL.Restock.Set("drink", nil); emptyBags() end,
+		},
 		["Quality of Life:Drinks"] = restock,
 		["Quality of Life:Food"] = restock,
 		["Quality of Life:Ammunition"] = restock,
@@ -331,6 +358,17 @@ return {
 			end,
 			probe = function() return QoL.Buttons.bag.Label:GetText() or "" end,
 			cleanup = emptyBags,
+		},
+		["qol.bagsBanner"] = {
+			prepare = function()
+				q.step({ { t = "collect", item = 3 } })
+				fill(2)
+			end,
+			probe = function() return QoL.Space.Banner() ~= nil end,
+			cleanup = function()
+				emptyBags()
+				q.step({})
+			end,
 		},
 		-- Ctrl-Alt-click an item link: marked as junk (the mark taken off again).
 		["qol.itemMarks"] = function()
@@ -352,6 +390,8 @@ return {
 			M.Set(3, nil)
 			return mark
 		end,
+		-- Marked items' Show: the marks' window asked for (SHOW_MARKS; UI/Marks.lua, not in this environment, draws it).
+		["Quality of Life:Marked items"] = { press = true, probe = function() return marksShown end },
 		-- The flight map on a step flying to Lakeshire, its node marked: the flight taken.
 		["qol.flightAutoTake"] = function()
 			q.step({ { t = "fly", location = "Lakeshire" } })

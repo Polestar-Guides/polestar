@@ -1,7 +1,8 @@
 'use strict';
 // Every texture shipped in addon/Polestar/Media is used: its name appears in
-// the Lua, XML or TOC of the addon, of the settings window (Polestar_Options)
-// or of Free mode (Polestar_FreeMode), both of which draw with core's Media, as a quoted name or the end of a path, or it
+// the Lua, XML or TOC of the addon, of Lookup (Polestar_Lookup), Settings (Polestar_Options), the frame editor (Polestar_Movers),
+// of Free mode (Polestar_FreeMode) or of the ground trail (Polestar_GroundTrail),
+// which all draw with core's Media, as a quoted name or the end of a path, or it
 // is a goal verb's icon, which Theme.lua builds as "icon-" .. verb, or a
 // profession's glyph, which UI.lua builds as "prof-" .. name from
 // UI.PROFESSION_GLYPH (the guide tabs, the arrow's rest glyph), or a map
@@ -17,8 +18,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ADDON = path.join(__dirname, '..', 'addon', 'Polestar');
+const LOOKUP = path.join(__dirname, '..', 'addon', 'Polestar_Lookup');
 const OPTIONS = path.join(__dirname, '..', 'addon', 'Polestar_Options');
+const MOVERS = path.join(__dirname, '..', 'addon', 'Polestar_Movers');
 const FREE_MODE = path.join(__dirname, '..', 'addon', 'Polestar_FreeMode');
+const GROUND_TRAIL = path.join(__dirname, '..', 'addon', 'Polestar_GroundTrail');
 
 function sources(dir, out = []) {
 	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -30,7 +34,7 @@ function sources(dir, out = []) {
 }
 
 test('every texture in Media is named by the addon', () => {
-	const text = sources(ADDON, sources(OPTIONS, sources(FREE_MODE))).join('\n');
+	const text = [ADDON, OPTIONS, LOOKUP, MOVERS, FREE_MODE, GROUND_TRAIL].flatMap((dir) => sources(dir)).join('\n');
 	const theme = fs.readFileSync(path.join(ADDON, 'Theme', 'Theme.lua'), 'utf8');
 	const verbs = /for _, v in ipairs\(\{([^}]*)\}\) do\s+VERB_ICON\[v\]/.exec(theme);
 	assert.ok(verbs, 'Theme.lua builds VERB_ICON from a verb list');

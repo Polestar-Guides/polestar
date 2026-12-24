@@ -72,11 +72,11 @@ end
 -- guides. The empty states and a question at login turn it back on.
 local OWN = "Polestar_Guides"
 
--- The parts every release needs beside the guides: the settings window
--- (load on demand). An update can leave it
--- unticked (#2594, on GeForce NOW): Options then cannot open. Polestar asks
--- before it turns it back on, never on its own.
-local NEEDED = { Polestar_Options = true }
+-- The parts every release needs beside the guides: the settings and Lookup
+-- windows (Polestar_Options, Polestar_Lookup: load on demand). An update can
+-- leave one unticked (#2594, on GeForce NOW): that window then cannot open.
+-- Polestar asks before it turns it back on, never on its own.
+local NEEDED = { Polestar_Options = true, Polestar_Lookup = true }
 
 -- Ours to turn on with it: its faction parts, the walking packs
 -- (Polestar_Nav*) and the needed parts, never the 0.2.x language folders a
@@ -116,7 +116,7 @@ function P.OwnGuidesOff()
 	return #offAddOns(function(name) return name == OWN end) > 0
 end
 
--- The needed parts (the settings) installed and turned off: their names.
+-- The needed parts (settings and Lookup) installed and turned off: their names.
 function P.NeededOff()
 	return offAddOns(function(name) return NEEDED[name] == true end)
 end
@@ -137,8 +137,8 @@ end
 -- answer is kept per account until the guides are on again, so a player who
 -- keeps them off on purpose is asked once. Never with the gamepad interface
 -- (its focus owns the game's dialogs): the guide window's button stays.
--- The same question covers the needed parts, and opening Options while one
--- is off asks again whatever the answer was.
+-- The same question covers the needed parts, and opening Options or Lookup
+-- while one is off asks again whatever the answer was.
 local POPUP = "POLESTAR_GUIDES_OFF"
 local askPending = false
 
@@ -159,7 +159,20 @@ local function question()
 	end
 	local needed = P.NeededOff()
 	if #needed == 0 then return nil end
-	return string.format(L["Part of Polestar is turned off in the AddOns list (%s), so its settings cannot open. Turn it on for all your characters and reload?"], titles(needed))
+	-- What cannot open: the settings, Lookup, or both.
+	local settings, lookup = false, false
+	for _, name in ipairs(needed) do
+		if name == "Polestar_Lookup" then lookup = true else settings = true end
+	end
+	local text
+	if lookup and settings then
+		text = L["Part of Polestar is turned off in the AddOns list (%s), so its settings and Lookup cannot open. Turn it on for all your characters and reload?"]
+	elseif lookup then
+		text = L["Part of Polestar is turned off in the AddOns list (%s), so Lookup cannot open. Turn it on for all your characters and reload?"]
+	else
+		text = L["Part of Polestar is turned off in the AddOns list (%s), so its settings cannot open. Turn it on for all your characters and reload?"]
+	end
+	return string.format(text, titles(needed))
 end
 
 local function showQuestion()
@@ -188,7 +201,8 @@ local function ask()
 	showQuestion()
 end
 
--- Options could not load: ask now when a needed part is off (true: asked).
+-- Options or Lookup could not load: ask now when a needed part is off (true:
+-- asked).
 function P.AskNeeded()
 	if ns.Compat.InCombat() or #P.NeededOff() == 0 then return false end
 	return showQuestion()
@@ -534,13 +548,56 @@ function P.Build(view)
 	none:SetText(L["No community addons installed."])
 	local suggestH = W.SectionHeader(view)
 	W.SetSection(suggestH, L["Suggestions"])
-	local source = W.Dropdown(view, L["Suggest guides from"], "behavior.suggestFrom", P.SourceChoices,
-		L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."], nil,
-		{ get = function()
-			local G = registry()
-			return G and G.SuggestSource and G.SuggestSource() or "guides"
-		end })
-	view.Source = source
+	local suggestLabel = oneLine(W.Text(view, "body", "rowLabel"))
+	suggestLabel:SetText(L["Suggest guides from"])
+	local suggestNote = W.Text(view, "note", "textDim")
+	suggestNote:SetWordWrap(true)
+	suggestNote:SetJustifyH("LEFT")
+	suggestNote:SetText(L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."])
+	view.sourceRows = {}
+
+	local function selectedList()
+		local G = registry()
+		return G and G.SuggestSelected and G.SuggestSelected() or { "guides" }
+	end
+	local function isSelected(id)
+		for _, s in ipairs(selectedList()) do
+			if s == id then return true end
+		end
+		return false
+	end
+	local function canUncheck(id)
+		local sel = selectedList()
+		return not (#sel == 1 and sel[1] == id)
+	end
+	local function setSelected(id, on)
+		if on == nil then
+			ns.Set("behavior.suggestFrom", nil)
+			return
+		end
+		if not on and not canUncheck(id) then return end
+		local picked = {}
+		for _, s in ipairs(selectedList()) do picked[s] = true end
+		picked[id] = on and true or nil
+		local G = registry()
+		local next = {}
+		for _, s in ipairs(G and G.SuggestSources and G.SuggestSources() or { "guides" }) do
+			if picked[s] then next[#next + 1] = s end
+		end
+		if #next == 0 then next[1] = "guides" end
+		ns.Set("behavior.suggestFrom", (#next == 1 and next[1] == "guides") and nil or next)
+	end
+	local function sourceRow(i)
+		local row = view.sourceRows[i]
+		if row then return row end
+		row = W.Toggle(view, "", "behavior.suggestFrom", nil, nil, {
+			get = function() return row ~= nil and isSelected(row.psPackId) or false end,
+			set = function(on) if row then setSelected(row.psPackId, on) end end,
+		})
+		W.SetDisabledWhen(row, function() return row ~= nil and not canUncheck(row.psPackId) end)
+		view.sourceRows[i] = row
+		return row
+	end
 	local aboutH = W.SectionHeader(view)
 	W.SetSection(aboutH, L["About community guides"])
 	local about = W.Text(view, "note", "textDim")
@@ -601,10 +658,28 @@ function P.Build(view)
 		suggestH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
 		suggestH:SetWidth(width)
 		y = y + 44
-		source:ClearAllPoints()
-		source:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
-		source:Refresh()
-		y = y + W.LayoutRow(source, width) + 16
+		suggestLabel:SetWidth(width)
+		suggestLabel:ClearAllPoints()
+		suggestLabel:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+		y = y + suggestLabel:GetStringHeight() + 4
+		suggestNote:SetWidth(width)
+		suggestNote:ClearAllPoints()
+		suggestNote:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+		y = y + suggestNote:GetStringHeight() + 8
+		local choices = P.SourceChoices()
+		for i, c in ipairs(choices) do
+			local row = sourceRow(i)
+			row.psPackId = c.value
+			row.psLabel, row.psTip = c.text, c.text
+			row.Label:SetText(c.text)
+			row:ClearAllPoints()
+			row:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+			row:Refresh()
+			row:Show()
+			y = y + W.LayoutRow(row, width)
+		end
+		for i = #choices + 1, #view.sourceRows do view.sourceRows[i]:Hide() end
+		y = y + 16
 
 		aboutH:ClearAllPoints()
 		aboutH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)

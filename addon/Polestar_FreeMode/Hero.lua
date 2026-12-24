@@ -164,6 +164,7 @@ function H.Kit(frame)
 		local hot = K.Place(K.Tex("emblem-hot", "ARTWORK", 2), x, y, size)
 		hot:SetVertexColor(hr, hg, hb, 1)
 		hot:SetShown(house())
+		if W and W.SeasonalHat then e.Hat = W.SeasonalHat(frame, e, size) end
 		if beam and beam > 0 and house() then
 			local t = K.Tex("white", "BORDER", 3)
 			t:SetSize(1, beam)
@@ -333,7 +334,7 @@ local function strip(c, x, y, width)
 	parts.Rule:Show()
 	y = y + 20
 	if #route == 0 then
-		parts.Strip:SetText(L["Pick up quests and Free mode leads you to them."])
+		parts.Strip:SetText(Free.EmptyText())
 		c.shown.empty = true
 	else
 		local first = route[1]

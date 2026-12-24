@@ -181,9 +181,9 @@ fn pack_guides_carry_their_pack_s_title_in_rows_and_search_results() {
 		P.SetQuery("")
 		P.SetCategory("pack:joe")
 		emit({ all = all, search = search, own = rowFor("Joe's Barrens").Note:GetText() })"#);
-	assert_eq!(out["all"], json!({ "joe": "Joe's Routes", "ours": "" }));
-	assert_eq!(out["search"], "Joe's Routes");
-	assert_eq!(out["own"], "", "the pack's own list does not repeat its title");
+	assert_eq!(out["all"], json!({ "joe": "1 step  \u{b7}  Joe's Routes", "ours": "1 step" }));
+	assert_eq!(out["search"], "1 step  \u{b7}  Joe's Routes");
+	assert_eq!(out["own"], "1 step", "the pack's own list does not repeat its title");
 }
 
 #[test]
@@ -220,7 +220,7 @@ fn a_in_a_pack_title_and_source_prints_literally_in_the_sidebar_the_header_a_row
 	let nav = out["nav"].as_array().unwrap();
 	assert_eq!(nav[nav.len() - 2], format!("{title}  ·  Joe").as_str());
 	assert_eq!(out["title"], title);
-	assert_eq!(out["note"], title);
+	assert_eq!(out["note"], format!("1 step  \u{b7}  {title}").as_str());
 	assert_eq!(out["credits"], format!("By Joe  ·  {title} 1.2.0  ·  CC-BY-4.0").as_str());
 	assert_eq!(out["source"], "“My ||Hitem:1||h notes”");
 }
@@ -280,7 +280,7 @@ fn a_64_character_pack_title_is_cut_in_the_sidebar_the_header_and_a_row_s_note()
 			title = { text = PolestarPicker.Title:GetText(), n = PolestarPicker.Title:GetNumPoints(), point = t2, own = trel == PolestarPicker.Header, x = tx } })"#,
 		&format!("JOE_TITLE = \"{long}\""),
 	);
-	assert_eq!(out["note"]["text"], long.as_str());
+	assert_eq!(out["note"]["text"], format!("1 step  \u{b7}  {long}").as_str());
 	let w = out["note"]["w"].as_f64().unwrap();
 	let row = out["note"]["row"].as_f64().unwrap();
 	assert!(w <= (row * 0.45).floor(), "note {w} within 45% of {row}");
@@ -313,8 +313,8 @@ fn a_pooled_row_measures_its_note_and_title_from_scratch_longer_ones_after_short
 			full = row.Note:GetUnboundedStringWidth(), row = row:GetWidth(),
 			title = row.Title:GetWidth(), titleFull = row.Title:GetUnboundedStringWidth() })"#);
 	assert_eq!(out["same"], true, "the pool hands the same row back");
-	assert_eq!(out["short"]["text"], "Joe's Routes");
-	assert_eq!(out["text"], "Ann's Long Winding Routes");
+	assert_eq!(out["short"]["text"], "1 step  \u{b7}  Joe's Routes");
+	assert_eq!(out["text"], "1 step  \u{b7}  Ann's Long Winding Routes");
 	let full = out["full"].as_f64().unwrap();
 	assert!(full > out["short"]["w"].as_f64().unwrap(), "the second note is longer than the first");
 	let row = out["row"].as_f64().unwrap();
@@ -397,7 +397,7 @@ fn every_community_addon_switched_off_ours_not_installed_the_empty_states_point_
 		json!({ "title": out["title"], "text": out["text"], "installed": out["installed"], "button": out["button"] }),
 		json!({ "title": true, "text": true, "installed": false, "button": true })
 	);
-	assert_eq!(out["options"], "Community guides");
+	assert_eq!(out["options"], "Add-ons \u{203a} Community guides");
 }
 
 // Polestar Guides installed but unticked in the AddOns list (Fitz's 0.3.6 screenshot): the client nests it
@@ -594,4 +594,90 @@ fn settings_off_and_asked_before_opening_options_asks_again() {
 		Some("PolestarDB = { schema = 1, guidesOffAsked = true }"),
 	);
 	assert_eq!(out, json!({ "atLogin": 0, "after": 1, "options": false }));
+}
+
+// The Lookup window is its own load-on-demand folder too (Polestar_Lookup): an update that leaves it unticked would
+// lose Lookup, which lived in the core before. The same question covers it, in its own words, and opening Lookup asks
+// again after a "Not now".
+fn lookup_off(addons: &str, script: &str, saved: Option<&str>) -> Value {
+	emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: format!(
+			r#"stub.addons = {{
+	{{ name = "Polestar", loaded = true }},
+	{{ name = "Polestar_Guides", loaded = true }},
+	{addons}
+	{{ name = "Polestar_Recorder", reason = "DISABLED" }},
+}}"#
+		),
+		saved: saved.map(|s| vec![("Polestar".to_string(), s.to_string())]).unwrap_or_default(),
+		addons: vec![Addon::files("Polestar", FILES)],
+		script: format!("uistub.install()\nPolestar.Guides = uistub.realGuides\n{script}"),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+const ASK_AND_ACCEPT: &str = r#"
+		stub.login()
+		stub.advance(3)
+		local p = stub.popups[1]
+		local dialog = p and StaticPopupDialogs[p.which]
+		if dialog then dialog.OnAccept() end
+		emit({ popups = #stub.popups, text = p and p.args[1], enabled = stub.enabledAddOns, reloaded = stub.reloaded == true })"#;
+
+#[test]
+fn lookup_off_asked_at_login_and_yes_turns_it_on_and_reloads() {
+	let out = lookup_off(
+		r#"{ name = "Polestar_Options", title = "Polestar Settings" },
+	{ name = "Polestar_Lookup", title = "Polestar Lookup", reason = "DISABLED" },"#,
+		ASK_AND_ACCEPT,
+		None,
+	);
+	assert_eq!(out["popups"], 1);
+	assert_eq!(out["text"], "Part of Polestar is turned off in the AddOns list (Polestar Lookup), so Lookup cannot open. Turn it on for all your characters and reload?");
+	assert_eq!(out["enabled"], json!(["Polestar_Lookup"]), "never the Recorder");
+	assert_eq!(out["reloaded"], true);
+}
+
+#[test]
+fn settings_and_lookup_off_are_asked_about_together() {
+	let out = lookup_off(
+		r#"{ name = "Polestar_Options", title = "Polestar Settings", reason = "DISABLED" },
+	{ name = "Polestar_Lookup", title = "Polestar Lookup", reason = "DISABLED" },"#,
+		ASK_AND_ACCEPT,
+		None,
+	);
+	assert_eq!(
+		out["text"],
+		"Part of Polestar is turned off in the AddOns list (Polestar Settings, Polestar Lookup), so its settings and Lookup cannot open. Turn it on for all your characters and reload?"
+	);
+	assert_eq!(out["enabled"], json!(["Polestar_Options", "Polestar_Lookup"]));
+}
+
+#[test]
+fn lookup_off_and_asked_before_opening_lookup_asks_again() {
+	let out = lookup_off(
+		r#"{ name = "Polestar_Options", title = "Polestar Settings" },
+	{ name = "Polestar_Lookup", title = "Polestar Lookup", reason = "DISABLED" },"#,
+		r#"
+		-- the game refuses to load a switched-off addon
+		local load = C_AddOns.LoadAddOn
+		function C_AddOns.LoadAddOn(name)
+			local _, _, _, _, reason = C_AddOns.GetAddOnInfo(name)
+			if reason == "DISABLED" then return false, "DISABLED" end
+			return load(name)
+		end
+		stub.login()
+		stub.advance(3)
+		local atLogin = #stub.popups
+		Polestar.UI.ShowLookup()
+		emit({ atLogin = atLogin, after = #stub.popups, text = stub.popups[1] and stub.popups[1].args[1],
+			loaded = C_AddOns.IsAddOnLoaded("Polestar_Lookup") })"#,
+		Some("PolestarDB = { schema = 1, guidesOffAsked = true }"),
+	);
+	assert_eq!(out["atLogin"], 0);
+	assert_eq!(out["after"], 1);
+	assert_eq!(out["loaded"], false);
+	assert_eq!(out["text"], "Part of Polestar is turned off in the AddOns list (Polestar Lookup), so Lookup cannot open. Turn it on for all your characters and reload?");
 }

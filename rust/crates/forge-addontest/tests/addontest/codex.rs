@@ -438,7 +438,7 @@ emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), s
 
 #[test]
 fn a_complete_install_of_one_version_says_nothing_at_login_the_optional_data_packs_may_be_absent() {
-	let out = login_with(&[("Polestar", None), ("Polestar_Guides", None), ("Polestar_Codex", None), ("Polestar_FreeMode", None), ("Polestar_Options", None)]);
+	let out = login_with(&[("Polestar", None), ("Polestar_Guides", None), ("Polestar_Codex", None), ("Polestar_FreeMode", None), ("Polestar_Options", None), ("Polestar_Lookup", None)]);
 	assert_eq!(out["missing"], "");
 	assert_eq!(out["stale"], "");
 	assert_eq!(len(&out["said"]), 0);
@@ -446,7 +446,7 @@ fn a_complete_install_of_one_version_says_nothing_at_login_the_optional_data_pac
 
 #[test]
 fn a_missing_codex_and_a_guides_folder_from_an_old_zip_are_named_once_in_chat_with_how_to_reinstall() {
-	let out = login_with(&[("Polestar", None), ("Polestar_Guides", Some("0.2.1")), ("Polestar_QuestDB", None), ("Polestar_FreeMode", None), ("Polestar_Options", None)]);
+	let out = login_with(&[("Polestar", None), ("Polestar_Guides", Some("0.2.1")), ("Polestar_QuestDB", None), ("Polestar_FreeMode", None), ("Polestar_Options", None), ("Polestar_Lookup", None)]);
 	assert_eq!(out["missing"], "Polestar_Codex");
 	assert_eq!(out["stale"], "Polestar_Guides 0.2.1");
 	assert_eq!(out["said"].as_array().unwrap().len(), 1);
@@ -461,10 +461,10 @@ fn a_missing_codex_and_a_guides_folder_from_an_old_zip_are_named_once_in_chat_wi
 #[test]
 fn the_folders_0_4_3_folded_left_from_an_older_install_get_one_line_to_delete_them_and_no_mixed_install() {
 	let out = emitted(&RunAddon {
-		before: r#"stub.addons = { { name = "Polestar" }, { name = "Polestar_Guides" }, { name = "Polestar_Codex" }, { name = "Polestar_FreeMode" }, { name = "Polestar_Options" },
-	{ name = "Polestar_Looks" }, { name = "Polestar_Skin_Vellum" }, { name = "Polestar_Guides_Orc" }, { name = "Polestar_Experimental" }, { name = "Polestar_Skin_Example" },
+		before: r#"stub.addons = { { name = "Polestar" }, { name = "Polestar_Guides" }, { name = "Polestar_Codex" }, { name = "Polestar_FreeMode" }, { name = "Polestar_Options" }, { name = "Polestar_Lookup" },
+	{ name = "Polestar_Looks" }, { name = "Polestar_Skin_Vellum" }, { name = "Polestar_Guides_Orc" }, { name = "Polestar_Experimental" }, { name = "Polestar_GroupFinder" }, { name = "Polestar_Skin_Example" },
 	{ name = "Polestar_Skin_Joes" } }
-for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_Orc", "Polestar_Experimental", "Polestar_Skin_Example", "Polestar_Skin_Joes" }) do stub.addonMeta[n] = { Version = "0.4.2.2" } end"#
+for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_Orc", "Polestar_Experimental", "Polestar_GroupFinder", "Polestar_Skin_Example", "Polestar_Skin_Joes" }) do stub.addonMeta[n] = { Version = "0.4.2.2" } end"#
 			.into(),
 		addons: vec![files()],
 		login: true,
@@ -472,17 +472,21 @@ for _, n in ipairs({ "Polestar_Looks", "Polestar_Skin_Vellum", "Polestar_Guides_
 local missing, stale, _, _, folded = Polestar.Data.CheckInstall()
 local said = {}
 for _, m in ipairs(stub.messages) do if m:find("Polestar no longer uses these folders", 1, true) or m:find("mixed", 1, true) then said[#said + 1] = m end end
-emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), folded = folded, said = said, vellum = Polestar.Data.Folded("Polestar_Skin_Vellum"), example = Polestar.Data.Folded("Polestar_Skin_Example"), joes = Polestar.Data.Folded("Polestar_Skin_Joes") })"#
+emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), folded = folded, said = said, vellum = Polestar.Data.Folded("Polestar_Skin_Vellum"), groupFinder = Polestar.Data.Folded("Polestar_GroupFinder"), example = Polestar.Data.Folded("Polestar_Skin_Example"), joes = Polestar.Data.Folded("Polestar_Skin_Joes") })"#
 			.into(),
 		..Default::default()
 	})
 	.remove(0);
 	assert_eq!(out["missing"], "");
 	assert_eq!(out["stale"], "");
-	assert_eq!(out["folded"], json!(["Polestar_Experimental", "Polestar_Guides_Orc", "Polestar_Looks", "Polestar_Skin_Vellum"]));
+	assert_eq!(out["folded"], json!(["Polestar_Experimental", "Polestar_GroupFinder", "Polestar_Guides_Orc", "Polestar_Looks", "Polestar_Skin_Vellum"]));
 	assert_eq!(out["said"].as_array().unwrap().len(), 1);
-	assert!(out["said"][0].as_str().unwrap().contains("(Polestar_Experimental, Polestar_Guides_Orc, Polestar_Looks, Polestar_Skin_Vellum): since 0.4.3 they are inside Polestar"));
-	assert_eq!((out["vellum"].as_bool(), out["example"].as_bool(), out["joes"].as_bool()), (Some(true), Some(false), Some(false)), "the example and another author's skin are not ours to delete");
+	assert!(out["said"][0].as_str().unwrap().contains("(Polestar_Experimental, Polestar_GroupFinder, Polestar_Guides_Orc, Polestar_Looks, Polestar_Skin_Vellum): they are now inside Polestar"));
+	assert_eq!(
+		(out["vellum"].as_bool(), out["groupFinder"].as_bool(), out["example"].as_bool(), out["joes"].as_bool()),
+		(Some(true), Some(true), Some(false), Some(false)),
+		"the example and another author's skin are not ours to delete"
+	);
 }
 
 // Our guides' part for the player's faction (format 8) ships in every release: without it the player has no
@@ -491,7 +495,7 @@ emit({ missing = table.concat(missing, ","), stale = table.concat(stale, ","), f
 fn a_missing_faction_part_of_our_guides_is_named_at_login_the_other_faction_s_is_not() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
-		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_FreeMode\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_Guides_Alliance\" } }\nstub.world.faction = \"Horde\""
+		before: "stub.addons = { { name = \"Polestar\" }, { name = \"Polestar_Guides\" }, { name = \"Polestar_Codex\" }, { name = \"Polestar_FreeMode\" }, { name = \"Polestar_Options\" }, { name = \"Polestar_Lookup\" }, { name = \"Polestar_Guides_Alliance\" } }\nstub.world.faction = \"Horde\""
 			.into(),
 		addons: vec![files()],
 		login: true,
@@ -1421,4 +1425,22 @@ emit(out)
 	);
 	assert_eq!((o["8870"]["kind"].clone(), o["8870"]["logArea"].clone()), (json!("event"), json!(false)), "filed under the Lunar Festival sort");
 	assert_eq!(o["176"]["kind"], "solo", "nothing marks it: solo");
+}
+
+// #6428: malformed or trailing non-numeric spawn tokens passed to decodeSpawns must not throw on nil / 10.
+#[test]
+fn decode_spawns_skips_non_numeric_coordinates_without_nil_arithmetic_error() {
+	let out = run(
+		r#"
+Polestar.Codex.Register("meta", { version = "1" })
+Polestar.Codex.Register("npc", "\n99901\t\tMalformed Spawn NPC\n", "\n99901\t10;11;H;;;;;1413,,500,bad,520,640;unknown,tag,foo,bar\n")
+local r = Polestar.Codex.Npc(99901)
+emit({ count = r and #r.spawns or -1, x = r and r.spawns[1] and r.spawns[1].x, y = r and r.spawns[1] and r.spawns[1].y })
+"#,
+		"",
+		None,
+	);
+	assert_eq!(out[0]["count"], 1, "valid pair decoded while malformed pairs are skipped: {}", out[0]);
+	assert_eq!(out[0]["x"], 52.0);
+	assert_eq!(out[0]["y"], 64.0);
 }

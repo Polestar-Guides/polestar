@@ -34,6 +34,9 @@ if Nav.journey then
 			H({ kind = "dropdown", key = "nav.routeStyle", label = L["Which way to walk"],
 				help = L["Fastest: the shortest walk, over hills and across fields. Balanced: roads that aren't much longer, and round hills. Roads: stays on roads even when they're longer; the safest way, not the quickest."],
 				choices = { { value = "fastest", label = L["Fastest"] }, { value = "balanced", label = L["Balanced"] }, { value = "roads", label = L["Roads"] } } }),
+			H({ kind = "toggle", key = "nav.arrowEndGoal", label = L["Point arrow at end goal"],
+				search = "end goal, direct arrow, ignore path, straight line",
+				help = L["On open ground, point straight at the goal or the next travel stop. Keep the route on the map and the ground."] }),
 		},
 	})
 	register({
@@ -41,6 +44,8 @@ if Nav.journey then
 		controls = {
 			H({ kind = "toggle", key = "nav.mapPlan", label = L["Shift-click a map to go there"],
 				help = L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] }),
+			H({ kind = "toggle", key = "nav.followBlizzard", label = L["Follow the game's waypoint"],
+				help = L["Follow the game's waypoint, whether you set it with Ctrl-click on the world map or another addon sets it. Clear it to return to the guide. With map clicks enabled, Ctrl-click the minimap for a temporary destination."] }),
 		},
 	})
 	register({
@@ -107,8 +112,12 @@ if Nav.handoff then
 		page = L["Integrations"], section = "Shortest Path Forever",
 		controls = {
 			{ kind = "toggle", key = "nav.spfHandoff", label = L["Hand guiding to Shortest Path Forever"],
-				help = L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."],
+				help = L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay."],
 				needs = Nav.handoff.Available },
+			{ kind = "toggle", key = "nav.spfYield", label = L["Step aside for Shortest Path Forever journeys"],
+				help = L["Hide Polestar's arrow, route lines and travel guidance during Shortest Path Forever journeys. Turn this off to see both arrows. Polestar still steps aside during corpse runs guided by Shortest Path Forever."],
+				needs = Nav.handoff.Available,
+				disabled = function() return ns.Get("nav.spfHandoff") end },
 		},
 	})
 end

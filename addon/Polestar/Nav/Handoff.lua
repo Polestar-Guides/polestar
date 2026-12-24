@@ -1,13 +1,14 @@
--- Shortest Path Forever beside Polestar: the two never guide at once.
+-- Shortest Path Forever beside Polestar: one guides at a time by default.
 -- Contract: docs/ARCHITECTURE.md, "Hand-off to Shortest Path Forever".
 --
 --   Hand-off (nav.spfHandoff on; an option, off by default): with it
 --   installed, it guides to Polestar's target and Polestar's own guidance
 --   steps aside.
---   Yield (the option off, the default): Polestar guides, and steps aside
---   the same way while Shortest Path Forever runs a journey that is not
+--   Yield (nav.spfHandoff off, nav.spfYield on by default): Polestar steps
+--   aside while Shortest Path Forever runs a journey that is not
 --   Polestar's (one the player started there, or another addon's); when that
---   journey ends Polestar guides again. Its API is never called in combat:
+--   journey ends Polestar guides again. With both options off, both guide
+--   except during corpse runs. Its API is never called in combat:
 --   news that comes then is looked at when combat ends.
 --
 -- Shortest Path Forever by Cillian Berragan (GPL-3.0-or-later,
@@ -29,7 +30,8 @@
 --   Handoff.ClickTaken() -> bool   a map click it planned a journey of its own
 --       for (Nav/Journey.lua leaves its Shift- and Alt-click to it)
 --
--- The target goes as one stop, owner "Polestar": its live map point, its
+-- The target goes as one stop, owner "Polestar": its live map point and
+-- that point's height when known (version 2 NavigateRoute), its
 -- label as the title, a stop kind (the goal's verb, a hand-set target's
 -- `stop`, else a flight master, inn, dock or portal it stands at), and for a
 -- kill, collect, use or click goal with a spawn area `hold` with `radius`,
@@ -56,7 +58,7 @@ local format, concat = string.format, table.concat
 local Handoff = {}
 Nav.handoff = Handoff
 
-ns.RegisterDefaults("nav", { spfHandoff = false })
+ns.RegisterDefaults("nav", { spfHandoff = false, spfYield = true })
 
 local OWNER = "Polestar"
 local PLACE = 15 -- yards: a target this close to a flight master, inn or portal stands at it
@@ -92,6 +94,8 @@ end
 -- hidden with its arrow (ns.ArrowHidden: its guidance is the arrow's, so it
 -- goes and comes back as turning the option off and on does).
 local function engaged()
+	-- (no settings read while it is not installed: api() would say nil)
+	if _G.ShortestPathForever == nil then return false end
 	return ns.Get("nav.spfHandoff") and not ns.ArrowHidden() and api() ~= nil or false
 end
 
@@ -106,7 +110,7 @@ local worldUp = false -- PLAYER_ENTERING_WORLD seen: nothing is sent before
 local subscribed = false
 local subscribeOwed = false -- Subscribe waits for combat's end
 local wasEngaged
-local yielding = false -- the option off: a journey not Polestar's runs in it, so Polestar steps aside
+local yielding = false -- Polestar has stepped aside for a journey it did not send
 local lookOwed = false -- news of its journeys came in combat: looked at when combat ends
 local leftoverDone, leftoverOwed = false, false -- a 0.2.4 journey's cancel (cancelLeftover): done, or owed to combat's end
 
@@ -135,7 +139,15 @@ local function setYielding(on)
 	if J and J.RefreshTomTom then J.RefreshTomTom() end
 end
 
--- With the option off: does Shortest Path Forever run a journey that is not
+local function dead()
+	if not UnitIsDeadOrGhost then return false end
+	local v = UnitIsDeadOrGhost("player")
+	local C = ns.Compat
+	if C and C.Readable then v = C.Readable(v) end
+	return v == true
+end
+
+-- Without hand-off, does Shortest Path Forever run a journey that is not
 -- Polestar's (Active, and no current stop of Polestar's)? Never asked in
 -- combat: the question waits for its end. While a leftover journey's cancel,
 -- or the cancel of Polestar's journey after the hand-off was turned off,
@@ -150,6 +162,12 @@ local function look()
 	if leftoverOwed or (live and pending and not unguided) then
 		lookOwed = true
 		setYielding(true)
+		return
+	end
+	-- Keep a single arrow for the run back to the body if it guides one.
+	if not ns.Get("nav.spfYield") and not dead() then
+		lookOwed = false
+		setYielding(false)
 		return
 	end
 	if inCombat() then
@@ -191,14 +209,6 @@ local function cancelLeftover()
 	if type(A.CurrentStop) ~= "function" then return end
 	local ok, stop = pcall(A.CurrentStop, OWNER)
 	if ok and stop ~= nil then pcall(A.Cancel, OWNER) end
-end
-
-local function dead()
-	if not UnitIsDeadOrGhost then return false end
-	local v = UnitIsDeadOrGhost("player")
-	local C = ns.Compat
-	if C and C.Readable then v = C.Readable(v) end
-	return v == true
 end
 
 local function positioned()
@@ -306,12 +316,27 @@ local function questsOf(goal, t)
 	return list
 end
 
+-- The Engine puts the selected spot's height on the waypoint. The guide's
+-- main point may be elsewhere, and GetTargetWorld can move a heightless
+-- dock waypoint to a boarding spot while we still send the original point.
+local function stopHeight(t)
+	local z = t.z
+	if t.spots then
+		local spot = type(t.spots) == "table" and t.spots[t.spot]
+		if type(spot) ~= "table" or spot.x ~= t.x or spot.y ~= t.y then return nil end
+		z = spot.z or z
+	end
+	if not (issecretvalue and issecretvalue(z)) and type(z) == "number" and z > -math.huge and z < math.huge then return z end
+end
+
 -- The target as one stop, or nil when it has no point Shortest Path Forever can take.
-local function stopOf(t)
+local function stopOf(t, A)
+	if Nav.IsBattlegroundMap and Nav.IsBattlegroundMap(t.map) then return nil end
 	local map, x, y = livePoint(t.map, t.x, t.y, t.f)
 	if not map then return nil end
 	local verb = t.kind ~= "manual" and t.kind or nil
 	local stop = { map = map, x = x, y = y, title = t.label, kind = t.stop or VERB_KIND[verb] or placeKind() }
+	if A.version == 2 and type(A.NavigateRoute) == "function" then stop.z = stopHeight(t) end
 	local area = tonumber(t.area)
 	if HELD[verb] and area and area > 0 then
 		local r = tonumber(t.r) or Nav.DEFAULT_RADIUS
@@ -338,7 +363,8 @@ end
 -- Everything the stop says, as one string: the same string is the same stop.
 local function keyOf(s)
 	local parts = {
-		format("%d:%.4f:%.4f", s.map, s.x, s.y), s.title or "", s.kind or "", s.hold and "hold" or "",
+		format("%d:%.4f:%.4f", s.map, s.x, s.y), s.z and format("%.17g", s.z) or "",
+		s.title or "", s.kind or "", s.hold and "hold" or "",
 		s.radius and format("%.1f", s.radius) or "", tostring(s.questID or ""), s.questIDs and concat(s.questIDs, ",") or "",
 	}
 	for _, sh in ipairs(s.shapes or {}) do
@@ -392,6 +418,11 @@ local function step(force)
 		return
 	end
 	if not worldUp or dead() then return end
+	-- Clearing a target or moving to an unsupported map can call Cancel too.
+	if inCombat() then
+		pending = true
+		return
+	end
 	local t = Nav.GetTarget()
 	if not t then
 		cancel(A)
@@ -399,14 +430,14 @@ local function step(force)
 		setRefused(false)
 		return
 	end
-	local s = stopOf(t)
+	local s = stopOf(t, A)
 	local key = s and keyOf(s) or t
 	if key == sentKey then
 		pending = false
 		return
 	end
 	if refused and key == refusedKey and not force then return end
-	if s and (inCombat() or not positioned()) then
+	if s and not positioned() then
 		pending = true
 		return
 	end
@@ -457,6 +488,11 @@ end
 -- Polestar's run (look)?
 local function heard()
 	if not engaged() then return look() end
+	if inCombat() then
+		lookOwed = true
+		return
+	end
+	lookOwed = false
 	local A = api()
 	if not A then return end
 	if live then
@@ -545,10 +581,13 @@ function Handoff:Refresh()
 	end
 end
 
-function Handoff:OnSettings()
+function Handoff:OnSettings(path)
 	local now = engaged()
 	if wasEngaged == nil then wasEngaged = now end
-	if now == wasEngaged then return end
+	if now == wasEngaged then
+		if not now and worldUp and (path == "nav.spfYield" or path == "nav" or path == "") then look() end
+		return
+	end
 	wasEngaged = now
 	if now then
 		sentKey, refusedKey, refused = nil, nil, false
@@ -580,10 +619,11 @@ ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function()
 end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 	if subscribeOwed then subscribe() end
+	-- The player may already have cleared the stop we owe a cancel for.
+	if (lookOwed or replacedKey) and engaged() then heard() end
 	if pending then sync() end
 	if leftoverOwed then cancelLeftover() end
 	if lookOwed then look() end
-	if replacedKey then heard() end
 end)
 -- Dead or a ghost, nothing is sent; alive again, the target goes as it is,
 -- and whether it guides is asked again.

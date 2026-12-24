@@ -3,23 +3,46 @@
 // Core/Init.lua every session): Polestar's files, the setup and login stages
 // with their slowest callbacks by file and line, the addons it loaded, and
 // the first 10 s in the world; /polestar perf login shows it to copy and
-// /polestar report carries it when the login was slow. The harness's debugprofilestop follows the
-// stub's game time, so here it reads os.clock, as the client's reads real
-// time; the stub's frames are 50 ms of game time each.
+// /polestar report carries it when the login was slow. Give the login callback a fixed
+// 30 ms so a slow test runner can't turn the quick login into a slow one.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
+test('login times record only readable successes before and after Compat loads', () => {
+	const [out] = runAddon({
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua'] }],
+		script: `
+local load = Polestar.LoadNoted
+local hidden = {}
+issecretvalue = nil
+local ok, loaded = load(function() return true end, "Polestar_ItemDB")
+assert(ok and loaded)
+function issecretvalue(value) return value == hidden end
+local _, result = load(function() return hidden end, "Polestar_Movers")
+assert(issecretvalue(result))
+local _, failed, reason = load(function() return nil, "DISABLED" end, "Polestar_Options")
+assert(not failed and reason == "DISABLED")
+issecretvalue = nil
+Polestar.Compat = { Readable = function(value) if value ~= hidden then return value end end }
+load(function() return hidden end, "Polestar_Movers")
+load(function() return true end, "Polestar_Options")
+local loads = Polestar.LoginStamps.loads
+emit({ #loads, loads[1].name, loads[2].name })`,
+	}).emitted;
+	assert.deepEqual(out, [2, 'Polestar_ItemDB', 'Polestar_Options']);
+});
+
 test('login times: files, setup, login, a load and the first 10 s in the world; the command shows them, the report when slow', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
-		before: 'debugprofilestop = function() return os.clock() * 1000 end',
+		before: 'stub.clock("frame")',
 		addons: ['Polestar'],
 		script: `
 local LT = Polestar.LoginTimes
 -- a slow login callback: it leads the login stage's slowest, by its file and line
-Polestar.OnLogin(function() local t = os.clock() while os.clock() - t < 0.03 do end end)
+Polestar.OnLogin(function() stub.spend(30) end)
 stub.login()
 assert(Polestar.Data.Pack("Polestar_FreeMode"))
 local watching = LT.Lines()
@@ -35,7 +58,7 @@ emit({ watching = watching[#watching], lines = LT.Lines(), copied = copied, quic
 	}).emitted;
 	const text = out.lines.join('\n');
 	assert.match(out.lines[0], /^Login: Polestar's files \d+ ms [+-]\d+\.\d MB · setup \d+ ms · login \d+ ms · in the world \d+ ms after the first file$/);
-	assert.match(out.lines[1], /^ {2}slowest login: \S+:\d+ [2-9]\d ms/, 'the 30 ms callback leads the login stage');
+	assert.match(out.lines[1], /^ {2}slowest login: \S+:\d+ 30 ms/, 'the 30 ms callback leads the login stage');
 	assert.match(text, /\n {2}loaded (.* )?Polestar_FreeMode \d+ ms [+-]\d+\.\d MB/);
 	assert.match(text, /\n {2}first 10 s in the world: \d+ frames, slowest 50 ms at \d+\.\d s, 0 over 50 ms, 0 over 100 ms · Lua \d+\.\d MB -> \d+\.\d MB$/);
 	assert.match(out.watching, /\(still watching\)$/);

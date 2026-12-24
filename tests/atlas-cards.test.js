@@ -164,6 +164,34 @@ emit({ rows = list, height = here:GetHeight(), lines = { aimed(here.Rows[1]), ai
 	assert.deepEqual(out.lines, [{ lit: false, line: false }, { lit: true, line: false }], 'the row at the target is lit, not underlined');
 });
 
+test("While you're here: the group finder's button stands left of the distance and count, never over them", () => {
+	const rows = run(`
+Polestar.GroupFinder = Polestar.GroupFinder or {}
+Polestar.GroupFinder.SuggestionWanted = function() return true end
+E.GetWhileHereList = function()
+	return {
+		{ step = 2, index = 1, here = "work", t = "kill", quest = 7, map = 1429, x = 0.49, y = 0.25, text = "Kill Lord Incendius", yards = 5 },
+		{ step = 2, index = 2, here = "work", t = "loot", quest = 8, map = 1429, x = 0.49, y = 0.25,
+			text = "Collect Shiny Junk", progress = { cur = 1, max = 4 }, yards = 60 },
+	}
+end
+GF.FillHere(E)
+draw()
+local list = {}
+for i = 1, 2 do
+	local r = parts.here.Rows[i]
+	local b = r.psFinder
+	local _, to, corner = b:GetPoint(1)
+	local dist = to
+	if to ~= r.Dist then local _, d = to:GetPoint(1) dist = d end
+	list[i] = { shown = b:IsShown(), corner = corner, onDist = to == r.Dist, leftOfDist = dist == r.Dist, text = r.Text:GetWidth(), row = r:GetWidth() }
+end
+emit(list)`);
+	assert.deepEqual(rows.map((r) => [r.shown, r.corner, r.leftOfDist]), [[true, 'LEFT', true], [true, 'LEFT', true]], JSON.stringify(rows));
+	assert.equal(rows[0].onDist, true, 'no count: right by the distance');
+	assert.equal(rows[1].onDist, false, 'a count: left of it too');
+});
+
 // In Classic the kit draws its frame 3 in from each frame's edge (the chat
 // rim's clear outer pixels, Theme.KitSeam). The cards above stand that much
 // closer, so 5 shows between the drawn frames as in the house look, and the
@@ -298,4 +326,42 @@ emit({ first = first, later = later, reopened = along:IsVisible(), stripAfter = 
 	assert.deepEqual(out.later, { strip: true, rows: false }, 'still folded on later layouts, not gone');
 	assert.equal(out.reopened, true, 'a click on the strip opens it');
 	assert.equal(out.stripAfter, false);
+});
+
+// The header's mark is the Polestar emblem for every guide; Free mode's running figure is its tab's (#6666).
+test('Free mode in front keeps the Polestar emblem in the header', () => {
+	const out = run(`
+local guide = E.GetGuide()
+E.GetGuide = function() return { id = "lookup/free/log", title = "Free mode", steps = guide.steps } end
+GF.Layout()
+local marks = {}
+for _, t in ipairs({ parts.nav.Menu:GetRegions() }) do
+	if t:GetObjectType() == "Texture" and t:IsShown() then marks[#marks + 1] = tostring(t:GetTexture()) end
+end
+emit({ glyph = Polestar.UI.GuideGlyph("lookup/free/log"), marks = marks })`);
+	assert.equal(out.glyph, 'icon-freemode', 'the tab still wears the running figure');
+	assert.ok(out.marks.some((m) => /emblem$/.test(m)), `the emblem: ${JSON.stringify(out.marks)}`);
+	assert.ok(!out.marks.some((m) => /icon-freemode$/.test(m)), `no running figure in the header: ${JSON.stringify(out.marks)}`);
+});
+
+// Santa hat on the header emblem during Feast of Winter Veil, like every other Polestar mark.
+test('the Atlas header emblem wears the Winter Veil hat only during the event', () => {
+	const out = run(`
+local T = Polestar.Theme
+local function hat()
+	GF.Layout()
+	local h = rawget(parts.nav.Menu, "Hat")
+	local found
+	for _, t in ipairs({ parts.nav.Menu:GetRegions() }) do
+		if tostring(t:GetTexture()):find("santa%-hat") then found = t end
+	end
+	return found ~= nil and found:IsShown() == true
+end
+T._winterVeil = true
+local on = hat()
+T._winterVeil = false
+local off = hat()
+emit({ on = on, off = off })`);
+	assert.equal(out.on, true, 'hat shown in Winter Veil');
+	assert.equal(out.off, false, 'no shown hat outside it');
 });

@@ -4,8 +4,8 @@
 // open, active or not, its current step's node kinds show on zone maps and the minimap: only the kinds the step names
 // (its areas' `nodes`), never every kind the skill could gather; never on a continent, nor on a view zoomed out past
 // the yards-per-unit limit; the minimap visits only the grid squares around the player and redraws only when its view
-// changes; the window's line under the areas says which spawns show, with the switch (nav.gatherNodes) that hides them
-// for every gathering tab and is kept over a reload; a crafting guide's material shows its spawns while it is gathered,
+// changes. The full window and Compact menu share a per-guide switch that survives a reload. The master setting
+// (nav.gatherNodes) covers every gathering tab. A crafting guide's material shows its spawns while it is gathered,
 // none while it is bought.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -137,6 +137,149 @@ end
 ${body}`;
 
 const run = (body, saved, who) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body, who) }).emitted[0];
+
+const SPAWN_MENU = `
+local GF = Polestar.UI.GuideFrame
+Polestar.Set("ui.shown", true)
+Polestar.Set("ui.compact", true)
+local function spawnRow()
+	Polestar.Widgets.HideMenu()
+	GF.OpenMenu(GF.menuButton)
+	for _, row in ipairs(PolestarMenu.rows) do
+		if row:IsShown() and row.Text:GetText() == "Show this guide's node spawns" then return row end
+	end
+end
+`;
+
+test('Compact gathering menu and full switch share the same pins on both maps', () => {
+	const out = run(`${SPAWN_MENU}
+open({ "test/mining" }, "test/mining")
+local function pins()
+	stub.advance(0.05)
+	stub.runMapFrame(WorldMapFrame, 0.05)
+	local rings = 0
+	for _, cover in ipairs(Polestar.Pins.FACE.covers) do
+		for _, t in ipairs({ cover:GetRegions() }) do
+			if t:IsShown() and tostring(t:GetTexture()):find("node%-ring") then rings = rings + 1 end
+		end
+	end
+	return { world = Nodes.stats.worldShown, rings = rings }
+end
+mapOn(1412, 1)
+local row = assert(spawnRow(), "missing Compact spawn switch")
+local r = { checked = row.Check:IsShown(), before = pins() }
+row:Click()
+r.hidden = pins()
+r.unchecked = not spawnRow().Check:IsShown()
+Polestar.Widgets.HideMenu()
+Polestar.Set("ui.compact", false); stub.advance(0.5)
+local full = GF.RegionFrame("get").psSpawns
+r.full = full.Text:GetText()
+r.duplicate = spawnRow() ~= nil
+Polestar.Widgets.HideMenu()
+full.psButton:Click()
+r.restored = pins()
+Polestar.Set("ui.compact", true); stub.advance(0.5)
+r.synced = spawnRow().Check:IsShown()
+Polestar.Set("nav.gatherNodes", false); stub.advance(0.1)
+row = spawnRow()
+r.disabled = row.psItem.disabled and not row.Check:IsShown() and row.psItem.tip
+row:Click()
+Polestar.Set("nav.gatherNodes", true); stub.advance(0.1)
+r.kept = spawnRow().Check:IsShown()
+emit(r)`);
+	assert.ok(out.checked && out.unchecked && out.synced);
+	assert.ok(out.before.world > 0 && out.before.rings > 0);
+	assert.deepEqual(out.hidden, { world: 0, rings: 0 });
+	assert.equal(out.full, 'Copper spawns hidden');
+	assert.equal(out.duplicate, false);
+	assert.deepEqual(out.restored, out.before);
+	assert.equal(out.disabled, 'Off in Settings');
+	assert.equal(out.kept, true);
+});
+
+test('the Compact menu offers spawns only for the active gathering step', () => {
+	const out = run(`${SPAWN_MENU}
+open({ "test/herbs", "test/level" }, "test/level")
+local r = { leveling = spawnRow() ~= nil }
+open({ "test/smithing" }, "test/smithing")
+r.gather = spawnRow() ~= nil
+Polestar.Materials.SetWay("test/smithing", 2835, "buy"); stub.advance(0.5)
+r.buy = spawnRow() ~= nil
+Polestar.Set("ui.compact", false)
+Polestar.Set("ui.minimal", true)
+open({ "test/skinning" }, "test/skinning")
+r.skin = spawnRow() ~= nil
+emit(r)`);
+	assert.deepEqual(out, { leveling: false, gather: true, buy: false, skin: true });
+});
+
+test('Compact changes only the selected gathering guide and respects Settings even with the menu open', () => {
+	const out = run(`${SPAWN_MENU}
+open({ "test/herbs", "test/mining" }, "test/mining")
+spawnRow():Click()
+stub.advance(0.3)
+local r = { herbsOnly = shown(), master = Polestar.Get("nav.gatherNodes") }
+E.SetGuide("test/herbs"); stub.advance(0.3)
+r.herbsChecked = spawnRow().Check:IsShown()
+Polestar.Widgets.HideMenu()
+E.SetGuide("test/mining"); stub.advance(0.3)
+local row = spawnRow()
+r.miningChecked = row.Check:IsShown()
+Polestar.Set("nav.gatherNodes", false)
+row:Click()
+Polestar.Set("nav.gatherNodes", true); stub.advance(0.3)
+r.kept = shown()
+spawnRow():Click()
+stub.advance(0.3)
+r.both = shown()
+emit(r)`);
+	assert.ok(out.master && out.herbsChecked && !out.miningChecked);
+	assert.ok(out.herbsOnly.includes('Peacebloom') && !out.herbsOnly.includes('Copper Vein'));
+	assert.deepEqual(out.kept, out.herbsOnly);
+	assert.ok(out.both.includes('Peacebloom') && out.both.includes('Copper Vein'));
+});
+
+test('Compact spawn row fits between its pin and check in every look, style and UI scale', () => {
+	const [count] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script: script(`${SPAWN_MENU}
+open({ "test/mining" }, "test/mining")
+local theme = Polestar.Theme
+theme._testShowHidden = true
+theme.LoadInstalledSkins()
+local function check(id, style, scale)
+	local label = id .. " " .. style .. " " .. scale
+	UIParent:SetScale(scale)
+	Polestar.Set("ui.skin", id)
+	Polestar.Set("ui.style", style)
+	stub.advance(0.5)
+	local row = assert(spawnRow(), label)
+	assert(theme.SkinId() == id and row.Check:IsShown() and row.Icon:IsShown(), label)
+	local _, _, _, left = row:GetPoint(1)
+	local _, _, _, right = row:GetPoint(2)
+	local width = PolestarMenu:GetWidth() + right - left
+	local x = select(4, row.Text:GetPoint(1))
+	assert(select(4, row.Icon:GetPoint(1)) + row.Icon:GetWidth() <= x, label)
+	assert(x + row.Text:GetUnboundedStringWidth() <= width + select(4, row.Check:GetPoint(1)) - row.Check:GetWidth(), label)
+	assert(not row.Text:IsTruncated() and row.Text:GetStringHeight() <= row:GetHeight(), label)
+	local bottom = 0
+	for _, r in ipairs(PolestarMenu.rows) do
+		if r:IsShown() then
+			local top = -select(5, r:GetPoint(1))
+			assert(top >= bottom, label)
+			bottom = top + r:GetHeight()
+		end
+	end
+	assert(bottom <= PolestarMenu:GetHeight(), label)
+	Polestar.Widgets.HideMenu()
+end
+for _, id in ipairs(theme.SKIN_ORDER) do
+	for _, style in ipairs({ "standard", "transparent" }) do
+		for _, scale in ipairs({ 0.64, 1, 1.5 }) do check(id, style, scale) end
+	end
+end
+emit(#theme.SKIN_ORDER)`) }).emitted;
+	assert.ok(count >= 34);
+});
 
 test('an open Mining tab in the background shows its Copper step\'s veins on the zone map and the minimap, none on the continent', () => {
 	const out = run(`open({ "test/mining", "test/level" }, "test/level")
@@ -522,4 +665,125 @@ w.setLevel(5)`);
 	assert.ok(out.picked.yd > 40, `the arrow leads to the rim veins, not 10 yards to the outline's corner: ${JSON.stringify(out.picked)}`);
 	assert.ok(out.picked.x > 50.5 && out.picked.x < 53 && out.picked.y > 92 && out.picked.y < 94.5, `to the nearest cluster of its veins (the rim patch): ${out.picked.x},${out.picked.y}`);
 	assert.equal(out.byVeins.state, 'arrived', `by the area's veins the arrow rests, though the client names Red Cloud Mesa: ${JSON.stringify(out.byVeins)}`);
+});
+
+test('NodeData stays unmaterialized at login and decodes kinds, maps and beasts identically on first read', () => {
+	const { emitted: [r] } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local D = Polestar.NodeData
+local before = {
+	kinds = rawget(D, "kinds") ~= nil,
+	maps = rawget(D, "maps") ~= nil,
+	beasts = rawget(D, "beasts") ~= nil,
+}
+local k = D.kinds
+local m = D.maps
+local b = D.beasts
+local mapCount, beastCount = 0, 0
+for _ in pairs(m) do mapCount = mapCount + 1 end
+for _ in pairs(b) do beastCount = beastCount + 1 end
+emit({
+	before = before,
+	kinds = #k,
+	firstKind = k[1][1],
+	maps = mapCount,
+	durotarFrame = m[1411] and m[1411]:sub(1, 2) or false,
+	beasts = beastCount,
+	wolf = b[69] and b[69][1] or false,
+})`,
+	});
+	assert.deepEqual(r.before, { kinds: false, maps: false, beasts: false });
+	assert.equal(r.kinds, 75);
+	assert.equal(r.firstKind, 'Chunk of Amber');
+	assert.equal(r.maps, 50);
+	assert.equal(r.durotarFrame, 'e;');
+	assert.equal(r.beasts, 346);
+	assert.equal(r.wolf, 'Timber Wolf');
+});
+
+// badwater37's report: fishing pools at the same spot (Oily Blackmouth School + Floating Debris off Ratchet,
+// Oily Blackmouth School + Firefin Snapper School + Floating Wreckage on the south Barrens coast) stacked
+// alphabetically, so generic Floating Wreckage could cover Firefin Snapper and hover always showed only the
+// first kind (Floating Debris off Ratchet, Firefin Snapper on shared coastal spots). Generic debris/wreckage
+// now draws underneath named fish schools, and hover lists every kind sharing the spot, the visible school first.
+test('shared fishing pool spawns draw fish schools over debris/wreckage and list every pool kind on hover (badwater37)', () => {
+	const spotA = enc(40) + enc(50); // Ratchet-style: Oily Blackmouth + Floating Debris
+	const spotB = enc(60) + enc(50); // South Barrens-style: Firefin Snapper + Floating Wreckage + Oily Blackmouth
+	const spotC = enc(75) + enc(50); // Firefin Snapper + Floating Wreckage only
+	const out = run(`Polestar.NodeData = {
+	kinds = {
+		{ "Firefin Snapper School", 356, 1, 0, 6359, "6359", 180657 },
+		{ "Floating Debris", 356, 1, 0, 6256, "", 180655 },
+		{ "Floating Wreckage", 356, 1, 0, 6256, "", 180662 },
+		{ "Oily Blackmouth School", 356, 1, 0, 6358, "6358", 180582 },
+	},
+	maps = {
+		[1412] = "l;1:${spotB}${spotC};2:${spotA};3:${spotB}${spotC};4:${spotA}${spotB}",
+	},
+	beasts = {},
+}
+Polestar.Compat.ItemIcon = function(id) return "item-" .. tostring(id) end
+open({ "test/fishing" }, "test/fishing")
+local shownN = mapOn(1412, 1)
+-- Collect the icons drawn at each spot (later texture = drawn on top).
+local canvas = WorldMapFrame:GetCanvas()
+local function findHost(f)
+	for _, r in ipairs({ f:GetRegions() }) do
+		if r:IsShown() and tostring(r:GetTexture() or ""):find("node%-shadow") then return f end
+	end
+	for _, c in ipairs({ f:GetChildren() }) do
+		local hit = findHost(c)
+		if hit then return hit end
+	end
+end
+local host = findHost(canvas)
+local drawn = {}
+for _, r in ipairs({ host:GetRegions() }) do
+	if r:IsShown() and r:GetDrawLayer() == "ARTWORK" then
+		local _, _, _, x, y = r:GetPoint(1)
+		drawn[#drawn + 1] = { x = x, y = -y, tex = r:GetTexture() }
+	end
+end
+local function topAt(pctX, pctY)
+	local tx, ty, best = pctX / 100 * 1002, pctY / 100 * 668, nil
+	for _, d in ipairs(drawn) do
+		local dx, dy = d.x - tx, d.y - ty
+		if dx * dx + dy * dy <= 4 then best = d.tex end
+	end
+	return best
+end
+-- Hover each spot and read GameTooltip.lines.
+canvas.IsMouseOver = function() return true end
+host.GetLeft = function() return 0 end
+host.GetTop = function() return 668 end
+host.GetEffectiveScale = function() return 1 end
+local curX, curY = 0, 0
+GetCursorPosition = function() return curX, curY end
+local function tipAt(pctX, pctY)
+	curX = pctX / 100 * 1002
+	curY = 668 - pctY / 100 * 668
+	stub.runMapFrame(WorldMapFrame, 0.2)
+	local copy = {}
+	for i, line in ipairs(GameTooltip.lines or {}) do copy[i] = line end
+	return copy
+end
+emit({
+	shown = shownN,
+	topA = topAt(40, 50),
+	topB = topAt(60, 50),
+	topC = topAt(75, 50),
+	tipA = tipAt(40, 50),
+	tipB = tipAt(60, 50),
+	tipC = tipAt(75, 50),
+})`);
+	assert.equal(out.shown, 7);
+	assert.equal(out.topA, 'item-6358', 'Oily Blackmouth icon sits on top of Floating Debris');
+	assert.equal(out.topB, 'item-6358', 'Oily Blackmouth icon sits on top of Firefin + Floating Wreckage');
+	assert.equal(out.topC, 'item-6359', 'Firefin Snapper icon sits on top of generic Floating Wreckage');
+	assert.deepEqual(out.tipA, ['Oily Blackmouth School', 'Floating Debris', 'Spawn point']);
+	assert.deepEqual(out.tipB, ['Oily Blackmouth School', 'Firefin Snapper School', 'Floating Wreckage', 'Spawn point']);
+	assert.deepEqual(out.tipC, ['Firefin Snapper School', 'Floating Wreckage', 'Spawn point']);
 });

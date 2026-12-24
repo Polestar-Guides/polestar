@@ -16,7 +16,7 @@ The handbook is [PACKS.md](PACKS.md).
 [The addon](#the-addon) · [TOC fields](#toc-fields) ·
 [Rules Polestar enforces](#rules-polestar-enforces) ·
 [Polestar's own extra packs](#polestars-own-extra-packs) ·
-[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Import strings](#import-strings) · [Versioning](#versioning)
+[Format 3](#format-3) · [Format 4](#format-4) · [Format 5](#format-5) · [Format 6](#format-6) · [Format 7](#format-7) · [Format 8](#format-8) · [Format 10](#format-10) · [Format 11](#format-11) · [Format 12](#format-12) · [Format 13](#format-13) · [Format 14](#format-14) · [Import strings](#import-strings) · [Versioning](#versioning)
 
 A community addon is an addon for World of Warcraft: Forever that depends
 on Polestar and registers guides with it. It is built from a pack: a folder
@@ -408,8 +408,9 @@ route at every along step, count `level 12.5` done at level 12 and offer every
 `next` option (it ignores keys it does not know), hence the format.
 
 `when` is a list of predicates, each a table with its kind `k`, `neg = true`
-to turn it around, and the kind's keys; a step applies while all of them
-hold:
+to turn it around where supported, and the kind's keys. A step applies while
+all of them hold. Compare `level`, `money`, `currency` and `pvprank` with
+`op` instead of negating them.
 
 | `k` | Keys | Holds when |
 |---|---|---|
@@ -432,6 +433,9 @@ hold:
 | `"buff"` | `spell` (format 11) | the player has the aura of that spell id, a buff or a debuff (`Compat.PlayerHasAura`); while the client refuses to say, neither `buff` nor `!buff` holds |
 | `"equipped"` | `item` (format 11) | the player wears the item (`Compat.IsItemEquipped`); while the client cannot say, neither `equipped` nor `!equipped` holds |
 | `"indoors"` | nothing more (format 11) | the player is indoors (`Compat.IsIndoors`); while the client cannot say, neither holds |
+| `"currency"` | `currency` (id), `op`, `n` (format 14) | the readable currency balance compares with the whole amount `n`, which may be zero |
+| `"pvprank"` | `op`, `n` (format 14) | the readable current PvP rank compares with `n` (0 to 14) |
+| `"party"` | nothing more, or `n` (format 14) | the player is in a party of `n` or more players, 2 without `n` (`Compat.PartySize`: the players of the group, the player among them; 0 alone or in a raid) |
 | `"group"` | `q` (format 5) | the player answered "do it" for that group quest (`CharState().groupQuests[q] == "do"`); unanswered, the step applies and is not done, so the route waits there; refused in `nextWhen` and `skipto` |
 
 ```lua
@@ -443,7 +447,9 @@ without its keys, refuses the guide. Polestar 0.2.6 reads every kind above
 but `"money"`, `"dungeon"`, `"upgrade"`, `"done"`, `"skill"`, `"cooldown"`, `"group"` and `"knows"`, which came after it: a guide with one, on a
 step or a `next` option, is written in format 5, so 0.2.6 says the pack needs
 Polestar 0.3.0 instead of refusing the guide ("bad when"). `"taxi"` came with
-Polestar 0.4.0 the same way (format 10). Once the route has moved past a step,
+Polestar 0.4.0 the same way (format 10). `"party"`, `"currency"` and
+`"pvprank"` came with 0.5.2 (format 14).
+Once the route has moved past a step,
 Polestar stores whether its `when` held (per character, guide and step) and
 reads that from then on.
 
@@ -650,7 +656,7 @@ Guide keys (the compiler writes them in this order):
 | `written` | no | format 3: `{ ["Back to {npc:3649}"] = "Back to Dendrite", ... }`, a text whose names its tokens' English in `names` would spell otherwise, with the author's words an English client reads |
 | `legsGrid`, `legs` | no | format 6 (read, no longer written): the navigation grid the legs were baked on, and `{ [<step>] = "<leg>" }`, one baked walk into each step ([Format 6](#format-6)); format 7 carries them in the race parts ([Format 7](#format-7)) |
 | `sections` | no | a profession guide's skill-range headings (`section <Profession> <from>-<to>`, GUIDE_FORMAT.md "Sections"): `{ { skill = "First Aid", skillLine = 129, from = 1, to = 40 }, ... }`, `skill` or `skillLine` (or both) and `from` < `to`; a step's `section` is its index. Polestar 0.3.7 and later start the guide at the range the player's skill is in, ask only for the materials still needed in it and show the range as a heading; older Polestar ignores them and plays the steps from the start, so they do not change the format |
-| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later show a character who opens the guide without those quests a note with a button to `from`, and rank the guide lower in "Suggested for you"; older Polestar ignores it, so it does not change the format |
+| `fresh` | no | written by the compiler, never by hand: `{ from = "<guide id>", share = <percent>, xp = <XP>, needs = { <quest ids> } }`, on a leveling guide that other leveling guides lead to, when at least 10% of its quest XP (`xp`, each quest it hands in once) hinges on quests earlier guides take: `share` that percentage, `from` the earlier guide holding most of it, `needs` up to 8 of those quests, most XP first ([GUIDE_FORMAT.md](GUIDE_FORMAT.md), "Fresh starts"). Polestar 0.4.0 and later rank the guide lower in "Suggested for you" for a character who has not done those quests (0.4.0 to 0.4.4 also showed them a note with a button to `from`); older Polestar ignores it, so it does not change the format |
 | `steps` | yes | list of steps, at least one |
 
 Step keys: `title` (optional), `note` (optional, player-facing), `image`
@@ -676,15 +682,15 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 
 | Verb `t` | Required | Optional |
 |---|---|---|
-| `accept` | `quest`, `title` | `npc`/`npcName`, `object`/`objName`, `item`/`itemName`, `minLevel`, `qlvl`, `limit`, `pre`, `preAll`, `closedBy`, `parent`, `crumbs`, `preTitles` |
+| `accept` | `quest`, `title` | `npc`/`npcName`, `object`/`objName`, `item`/`itemName`, `minLevel`, `qlvl`, `limit`, `pre`, `preAll`, `closedBy`, `parent`, `crumbs`, `preTitles`, `carriedTo` |
 | `turnin` | `quest`, `title` | `npc`/`npcName`, `object`/`objName`, `rewards = { choices = { { item, itemName, quality } }, items = { ... }, xp, money }`, `direct` |
 | `complete` | `quest`, `title` | `objs`, `startItem`, `startItemName`, `carriedTo` |
 | `abandon` | `quest`, `title` (format 5) | — |
 | `destroy` | `item`, `itemName` (format 5) | — |
-| `kill` | `target` | `title`, `npc`, `count`, `quest`, `oi`, `spread`, `fromNpcs`, `carriedTo`, `logLine` |
-| `collect` | `item`, `itemName` | `title`, `count`, `gather` (format 10), `quest`, `oi`, `spread`, `from`, `fromAlso`, `fromId`, `fromAlsoId`, `fromKind`, `fromRank`, `fromFaction`, `fromNpcs`, `fromNpcsAt`, `npc`, `npcName`, `candidates`, `carriedTo` |
+| `kill` | `target` | `title`, `npc`, `npcFaction`, `count`, `quest`, `oi`, `spread`, `fromNpcs`, `carriedTo`, `logLine` |
+| `collect` | `item`, `itemName` | `title`, `count`, `gather` (format 10), `quest`, `oi`, `spread`, `from`, `fromAlso`, `fromId`, `fromAlsoId`, `fromMore`, `fromKind`, `fromRank`, `fromFaction`, `fromNpcs`, `fromNpcsAt`, `npc`, `npcName`, `candidates`, `carriedTo` |
 | `goto` | `map`, `x`, `y` | `text`, `r`, `area` |
-| `talk` | `npc`, `npcName` | `gossip`, `logLine` (then no `npc`) |
+| `talk` | `npc`, `npcName` | `gossip`, `logLine` (then no `npc`), `quest`, `oi`, `carriedTo` |
 | `interact` | `object`, `objName` | `title`, `quest`, `oi`, `spread`, `carriedTo` |
 | `use` | `item`, `itemName` | `title`, `quest`, `oi`, `fromNpcs`, `carriedTo`, `lure` (`true`, with `optional`: a fishing step's lure row, shown only at the step's waters while the pole wears no lure) |
 | `sethome` | `location`, or `candidates` | `npc`, `npcName`, `area` |
@@ -707,6 +713,8 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `learn` | `spell`, `spellName` | `skillLine`, `makes` (the item the recipe makes; the profession window draws its icon), `npc`/`npcName`, `item`/`itemName`, `candidates` |
 | `craft` | `spell`, `spellName` | `item`/`itemName`, `count`, `untilSkill`, `yellow`, `grey`, `skillLine`, `reagents = { { item, itemName, count } }` |
 | `rep` | `faction`, `factionName`, `standing` (1 to 8) | — |
+| `currency` | `currency`, `amount`, `currencyName` (format 14) | `forItem` |
+| `pvprank` | `pvpRank` (1 to 14, format 14) | — |
 | `explore` | `map`, `x`, `y` | `text` |
 | `achieve` | `achievement`, `achievementName` | `criteria` |
 
@@ -749,7 +757,9 @@ The fields:
 | `spotsPacked` | format 8, Polestar's own pack: the same spots as one string instead of `spots` ([Format 8](#format-8)) |
 | `spread` | `true` with `spots`: an area objective, searched spot by spot |
 | `from`, `fromAlso`, `fromKind`, `fromRank`, `fromFaction` | a `collect`'s main source: name, a second source of the same kind dropping it at 50% or more, `"npc"` or `"object"`, rank (1 elite, 2 rare elite, 3 boss, 4 rare), faction `"A"`, `"H"` or `"AH"` |
+| `npcFaction` | a `kill`'s `npc` friendly to a side: `"A"`, `"H"` or `"AH"` (the data's NPC faction; none for a hostile NPC). The target button, its rows, the step key and clickable guide names search a kill target friendly to the character's side by its plain name, and every other kill target past a friendly namesake (#4433); a kill without it is taken as hostile. The compiler fills it in. Older Polestar ignores it in a pack; an import string carrying it needs a Polestar that reads it (older Import refuses keys it does not know: "holds a field Polestar does not read") |
 | `fromId`, `fromAlsoId` | the ids of `from` and `fromAlso` (of kind `fromKind`): Polestar names them in the client's language (`Polestar.Names`), keeping `from`/`fromAlso` where it has no name; older Polestar ignores them |
+| `fromMore` | how many other sources of the same kind drop it at 50% or more beside `from` and `fromAlso` (#5516): the goal reads "Kill A, B or 5 more"; older Polestar ignores it |
 | `npc`, `npcName` | a `collect` whose guide names the NPC who hands the item over (`npc <id>`), for an item nothing drops: the target button targets them first. The farm spot a `collect … nearest` goal settles on carries the same pair |
 | `fromNpcs` | a `collect`'s source creatures where the goal stands: `{ { npc, npcName } }`, the one its point belongs to first, then the other likely sources there, at most 5 (GUIDE_FORMAT.md, "What the compiler fills in"); with `fromNpcsAt`, the sources at its other spots follow, up to 32. On a `kill`, every creature its quest objective credits when the data lists several, its own first; on a `use`, the creatures its item works on, those the objective of the quest handing it over credits (Kodo Roundup's Aged, Dying and Ancient Kodos), at most 5 each. Newer Polestar gives them to the target button, named in the client's language by their ids, before the item's own droppers from the quest database, whose drop chances rank them over the whole world (a `kill`'s and a `use`'s from Polestar 0.3.7). Older Polestar ignores them, so it does not change the format |
 | `fromNpcsAt` | a `collect` whose spots hold sources its point's `fromNpcs` left out: per spot, in `spots` order, the 1-based places in `fromNpcs` of the sources spawning there, most spawns first, separated by `,`, spots by `;` (`"1,2;3,4;;5"`, empty for a spot with none). Polestar 0.3.7 and later name the mobs of the spot the arrow takes alone on the target button (Centaur Bounty's spots run through every centaur tribe's camps). Older Polestar ignores it in a pack; an import string carrying it needs 0.3.7 or later (older Import refuses keys it does not know) |
@@ -763,7 +773,7 @@ The fields:
 | `escortSecs`, `escortFail` | on an escort's `accept`: the median seconds players' completed runs of it took and the share of their runs that failed (`data/recorded/escorts.json`), for the escort's Do it / Skip question (GUIDE_FORMAT.md, "Escort quests"). Older Polestar ignores them |
 | `objs` | on a `complete`: its quest's objectives from the quest data, `{ { text, count } }`, which the guide window shows while the quest is not in the log (looked at ahead); in the log it shows the game's own lines. Older Polestar ignores it |
 | `startItem`, `startItemName` | on a `complete`: the item its quest hands over when taken (Tharnariun's Hope for Plagued Lands), id and name; while it is in the bags and usable the guide window starts the goal with "Use <item>:". Older Polestar ignores them |
-| `carriedTo` | on a `complete` or objective goal (`kill`, `collect`, `interact`, `use`, `talk` with `quest`): the id of the later guide of the chain that hands its quest in, this guide not (GUIDE_FORMAT.md, "Quests carried to a later guide"). The guide window says to keep the quest, the guide-end window lists it while it is still in the log, and "Clean up quest log" never calls it unneeded. Older Polestar ignores it |
+| `carriedTo` | on an `accept`, `complete` or objective goal (`kill`, `collect`, `interact`, `use`, `talk` with `quest`): the id of the later guide of the chain that hands its quest in, this guide not (GUIDE_FORMAT.md, "Quests carried to a later guide"). The guide window says to keep the quest, the guide-end window lists it while it is still in the log, and "Clean up quest log" never calls it unneeded. Older Polestar ignores it |
 | `logLine` | `true` on a `kill` or `talk` the compiler found aimed at one of the game's placeholder targets (a "[DNT] Kill Credit", Alterac Valley's "PvP Graveyard Credit Marker" or "Trigger Ichman", #2614): it carries no `npc`, and `target` (`npcName` on a `talk`) is the name the placeholder carries, else its objective's text, else the goal's note. The guide window reads the goal by its quest-log line, in the game's words, and by that name before the quest is in the log. Older Polestar shows the name with "Kill" |
 | `group` | format 2: the goal needs a group, shown under it in the guide window: `{ kind = "elite", rank = 1, lvl = 29 }` (rank 1 elite, 2 rare elite, 3 boss: "Elite: group advised"; `lvl`, when known, the elites' highest level, which also holds back the class-quest offer), `{ kind = "dungeon", name = "Dire Maul" }` ("Dungeon: Dire Maul"), `{ kind = "raid", name = "Molten Core" }` ("Raid: Molten Core"), `{ kind = "group", size = 3 }` ("Group of 3 advised"; without `size`, "Group advised"). The compiler derives it or takes the author's `group [N]` (GUIDE_FORMAT.md, "Group content"); Polestar shows nothing for a kind it does not know |
 
@@ -887,9 +897,12 @@ these changes, read by Polestar 0.3.0 and later:
   `Polestar.PartWants`): the guide menu lists it with its header alone, and
   its steps are read in when it is opened in a tab, and given back when no
   tab shows it. A look at the steps of many guides (the guide menu's facts
-  and quest search, the follow-up and closes indexes, the class-quest card)
-  reads a shelf guide in and gives it back (`Polestar.Guides.Peek`). Leveling
-  guides keep their steps as tables: the route's guides are read together.
+  and quest search, the class-quest card) reads a shelf guide in and gives it
+  back (`Polestar.Guides.Peek`); the quest-guides, follow-up and closes
+  indexes run its source and keep nothing of it (`Polestar.Guides.ReadSteps`),
+  and skip a source with none of the goals they read (no `quest =`, no
+  `"accept"` or `"turnin"`, no `closedBy`). Leveling guides keep their steps
+  as tables: the route's guides are read together.
 
 ## Format 10
 
@@ -1057,6 +1070,67 @@ a string `way` or `text` refuses the guide.
 { title = "Get 55 Chunk of Boar Meat", when = { { k = "way", way = "meat" } }, goals = { ... } }
 ```
 
+## Format 14
+
+Format 14 adds named loops, `party` conditions, and `currency` and `pvprank`
+goals and conditions to format 13. Packs and imports using any of these
+require Polestar 0.5.2 or later. Older versions refuse them as too new.
+
+The `party` predicate can appear on a step, a `skipto` or a `next` option.
+
+Write `{ k = "party" }` for any party or `{ k = "party", n = 3 }` for a
+party of at least three, counting the player. The default is two. Polestar
+refuses a guide unless each supplied `n` is a whole number from 2 to 5.
+
+`Compat.PartySize` reads `IsInGroup`, `IsInRaid` and `GetNumGroupMembers`.
+Alone or in a raid, the size is zero and `neg = true` holds. If the game
+hides the roster, neither form holds and the result is not saved. Guides
+using this condition check again on `GROUP_ROSTER_UPDATE` and `GROUP_LEFT`.
+A step passed while alone stays passed when a party forms later.
+
+```lua
+{ title = "Take the elite quest", when = { { k = "party", n = 3 } }, goals = { ... } }
+```
+
+A step may carry `loop = { to = "ridge", mode = "reset" }`. `to` names an
+earlier step's `label` in the same guide. `mode` is `"reset"` or `"keep"`.
+Ranges include both endpoints and must be disjoint. Packs and import
+payloads that use this step field require format 14. See "Repeating a
+section" in the guide authoring reference.
+
+`currency` goal: `{ t = "currency", currency = <id>, amount = <number>,
+currencyName = "<name>", forItem = <itemId> }`. `forItem` is optional. The
+goal follows the current balance until the linked item is acquired; after
+acquisition it stays complete even if the player spends the currency. Without
+`forItem`, the balance stays live until the route moves past the step; a
+passed step keeps a `currency` or `pvprank` goal done. If the client cannot
+provide a readable balance, the goal is a manual check-off.
+
+`pvprank` goal: `{ t = "pvprank", pvpRank = <rank> }`, where the target is
+1-14 (current rank 0 is valid progress). The guide window shows progress
+toward the target rank and the current Rank Points (RP) toward the next rank.
+Its tooltip shows total RP when available, the weekly rank ceiling and
+whether the weekly cap is reached. Those values are informational only: the
+goal completes when the current rank reaches the target. If rank is readable
+but RP or cap data is not, the rank goal still tracks; if rank cannot be
+read, the goal is a manual check-off.
+
+`currency` predicate: `{ k = "currency", currency = <id>, op = "<op>",
+n = <amount> }`. `pvprank` predicate: `{ k = "pvprank", op = "<op>",
+n = <rank> }`. Both accept `<`, `<=`, `>` and `>=`; an unreadable value
+does not satisfy the predicate. They are supported on steps, `skipto` and
+`next` conditions.
+
+```lua
+steps = {
+	{ title = "Save Honor", goals = {
+		{ t = "currency", currency = 1792, amount = 7000,
+			currencyName = "Honor Points" } } },
+	{ title = "Reach rank 4", goals = {
+		{ t = "pvprank", pvpRank = 4 } } },
+}
+```
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste under Polestar's
@@ -1075,8 +1149,8 @@ it.
 | `<checksum>` | the Adler-32 of the payload (the JSON below, as UTF-8 bytes), 8 hex digits |
 | `<body>` | the payload, compressed with zlib (RFC 1950) and written in base64 (`A`–`Z`, `a`–`z`, `0`–`9`, `+`, `/`, `=` padding) |
 
-Whitespace anywhere in a pasted string is dropped first (a chat window may
-wrap it). The payload is JSON:
+A paste can contain up to 100,000 bytes including whitespace. Polestar
+removes whitespace before checking the string length so chat can wrap it. The payload is JSON:
 
 ```json
 { "format": 3, "license": "CC-BY-4.0", "guide": { "id": "yendi/cozy-sleeping-bag", "title": "Cozy Sleeping Bag", "...": "...", "steps": [ ... ] }, "frames": { "1429": { "c": 0, "left": 1535.417, "right": -1935.417, "top": -7939.583, "bottom": -10254.166 } } }
@@ -1084,10 +1158,20 @@ wrap it). The payload is JSON:
 
 | Key | Required | Value |
 |---|---|---|
-| `format` | yes | the guide data's format (above): 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
+| `format` | yes | the guide data's format (above): 14 for a named `loop`, a `party` predicate, or a `currency` or `pvprank` goal or predicate, 13 when a guide uses a `way` goal or predicate, 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
 | `license` | yes | the licence of the guide, from the pack's `pack.json` |
-| `guide` | yes | one guide exactly as `RegisterGuide(def)` takes it, without `pack`: the keys above, numbers rounded as `Guides.lua` writes them, `preTitles` with the quest ids as the object's keys |
+| `guide` | yes | one guide as `RegisterGuide(def)` takes it, without `pack` and with the optional import field `loop` described below. Numbers are rounded as `Guides.lua` writes them, and `preTitles` has quest IDs as its keys. |
 | `frames` | no | `RegisterMapFrames`'s `era` table for the maps its goals use, by uiMapID. Polestar takes a frame only for a map the guide's goals or their smart targets stand on, and only where no one (Polestar, a community addon, an earlier import) has registered one |
+
+An imported guide can set `guide.loop` to `true` to repeat an ordered route.
+It must have at least two steps. Each step has one required, fixed-coordinate
+`goto` and may have notes. Use plain waypoint steps without conditions, jumps,
+alternate targets, or onward guide links. Each stop counts when the player
+arrives within its radius, checks it off, or skips it. After the last open
+stop, Polestar clears the lap's marks and points to the first stop again.
+When an update enables looping, each character starts a fresh lap the first
+time they use the updated guide. Omit `loop` or set it to `false` for ordinary
+completion.
 
 Polestar reads it as data only. The client's own decoders
 (`C_EncodingUtil.DecodeBase64` and `DecompressString`, the ones the walking
@@ -1141,8 +1225,9 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
   `equipped` and `indoors` when predicates) by 0.4.1 and later, format 12
-  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, and format 13
-  (the `way` goal and when predicate) by 0.4.5 and later.
+  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later, format 13
+  (the `way` goal and when predicate) by 0.4.5 and later, and format 14
+  (named loops, the `party` predicate, and the currency and PvP-rank goals and predicates) by 0.5.2 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

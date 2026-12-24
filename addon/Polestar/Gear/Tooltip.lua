@@ -1,5 +1,6 @@
 -- Gear lines on item tooltips (bags, loot, vendors, quest rewards, chat
--- links, dungeon loot: every item tooltip Polestar.Hooks sees):
+-- links, dungeon loot: every item tooltip Polestar.Hooks sees), and on a
+-- trainer's recipe for the item it makes (Hooks.TrainerLines):
 --   * is it an upgrade at this level, against what it would replace
 --     ("Polestar   +12.4% upgrade · Head"; with Forever Leveling BiS's gains,
 --     in its score points as its own tooltip shows them, and their share of
@@ -114,15 +115,17 @@ function Gear.TooltipLine(link)
 		right = right .. " " .. L["at level"] .. " " .. r.minLevel
 		cr, cg, cb = color("warning", 0.98, 0.75, 0.3)
 	end
+	-- A piece for one hand weighed against a worn two-hander: "Off Hand" read
+	-- as if an off hand were worn and being replaced. The game's own word for
+	-- what it is measured against, "Two-Hand", says it.
 	local slotName = r.slot and not r.empty and Gear.SlotName(r.slot)
+	local twoHand = r.twoHand and _G.INVTYPE_2HWEAPON
+	if type(twoHand) == "string" and twoHand ~= "" then slotName = twoHand end
 	if slotName then right = right .. " · " .. slotName end
 	return PREFIX, right, cr, cg, cb, true
 end
 
--- -> whether a line was added
-local function pickLine(id, out)
-	local c = Gear.ChoiceOf(id)
-	if not (c and c.pick and c.pick.upgrade) then return false end
+local function pickLine(c, out)
 	local lr, lg, lb = color("textDim", 0.69, 0.72, 0.8)
 	local q = c.quest.name or (L["Quest"] .. " " .. c.quest.id)
 	if c.isPick then
@@ -133,45 +136,33 @@ local function pickLine(id, out)
 		local name = ns.ItemDB.ItemName(c.pick.entry.id) or (L["Item"] .. " " .. c.pick.entry.id)
 		out[#out + 1] = { L["Reward pick"], name, lr, lg, lb, r, g, b }
 	end
-	return true
 end
 
--- A Hunter fights at range, so a melee weapon counts for its stats, not its
--- damage (#2229). Said once, under Polestar's score line, where it comes up:
--- a quest reward choice, or a weapon whose skill is under half its cap (a
--- staff a Hunter has just trained). Not while Forever Leveling BiS scores.
-local MELEE_INV = { [13] = true, [17] = true, [21] = true, [22] = true }
-
-local function hunterStatsLine(link, picked)
-	if Gear.GetPlayer().class ~= "HUNTER" or Gear.UsesFLB(2) then return nil end
-	local info = Gear.GetItemInfo(link)
-	if not (info and info.class == 2 and MELEE_INV[info.inv]) then return nil end
-	if not picked then
-		local rank, cap = ns.Compat.GetSkillRank(Gear.WEAPON_SKILL[info.subclass])
-		if not (rank and cap and rank * 2 < cap) then return nil end
-	end
-	local r, g, b = color("textMuted", 0.5, 0.54, 0.63)
-	return { L["Your ranged damage uses this weapon's stats, not its damage"], nil, r, g, b }
-end
-
-function Gear.TooltipLines(link)
-	local out = {}
+local EMPTY = {}
+function Gear.TooltipLines(link, recipe)
+	local out = EMPTY
 	if not Gear.IsEnabled() then return out end
-	local scored, scoreLine, picked = false, false, false
+	local scored = false
 	if ns.Get("gear.tooltip") then
 		local left, right, r, g, b, fromWeights = Gear.TooltipLine(link)
 		if left then
 			local lr, lg, lb = color("textDim", 0.69, 0.72, 0.8)
+			out = {}
 			out[#out + 1] = { left, right, lr, lg, lb, r, g, b }
-			scored, scoreLine = fromWeights, fromWeights
+			scored = fromWeights
 		end
 	end
-	if ns.Get("gear.pickTooltip") then
+	if not recipe and ns.Get("gear.pickTooltip") then
 		local id = Gear.ItemID(link)
-		if id and pickLine(id, out) then scored, picked = true, true end
+		if id then
+			local c = Gear.ChoiceOf(id)
+			if c and c.pick and c.pick.upgrade then
+				if out == EMPTY then out = {} end
+				pickLine(c, out)
+				scored = true
+			end
+		end
 	end
-	local why = scoreLine and hunterStatsLine(link, picked)
-	if why then table.insert(out, 2, why) end
 	local note = scored and Gear.ScoredFor()
 	if note then
 		local r, g, b = color("textMuted", 0.5, 0.54, 0.63)
@@ -180,11 +171,17 @@ function Gear.TooltipLines(link)
 	return out
 end
 
-ns.Hooks.ItemLines("Gear", function(tooltip, link, itemID)
+local function addLines(tooltip, link, itemID, recipe)
 	if type(link) ~= "string" then link = itemID and ("item:" .. itemID) or nil end
 	if not link then return end
 	local H = ns.Hooks
-	for _, l in ipairs(Gear.TooltipLines(link)) do
+	for _, l in ipairs(Gear.TooltipLines(link, recipe)) do
 		H.AddLine(tooltip, l[1], l[2], l[3], l[4], l[5], l[6], l[7], l[8])
 	end
+end
+
+ns.Hooks.ItemLines("Gear", addLines)
+-- A trainer offers a recipe, not a quest reward choice (#5145).
+ns.Hooks.TrainerLines("Gear", function(tooltip, link, itemID)
+	addLines(tooltip, link, itemID, true)
 end)
