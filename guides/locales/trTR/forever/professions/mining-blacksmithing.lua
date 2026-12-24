@@ -148,17 +148,17 @@ return {
 
 	-- Step 34: Get 20 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 20 {item:2836}"] = "",
+	["Get 20 {item:2836}"] = "20 {item:2836} edin",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 10 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 10 Coarse Grinding Stones, if yours are gone."] = "10 Coarse Grinding Stone için, seninkiler bittiyse.",
 
 	-- Step 35: Learn Coarse Grinding Stone
 	["Taught at 75, earlier in the guide."] = "Bunu rehberde daha önce, 75'te öğrendin.",
 
 	-- Step 36: Craft 10 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 10 Coarse Grinding Stones"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Coarse Grinding Stones"] = "10 Coarse Grinding Stone üret",
+	["Only if the ones made earlier are gone."] = "Yalnızca daha önce yaptıkların bittiyse.",
 
 	-- Step 37: Learn Patterned Bronze Bracers
 	-- {spell:2672} Patterned Bronze Bracers
@@ -204,13 +204,13 @@ return {
 
 	-- Step 50: Get 40 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 40 {item:2836}"] = "",
+	["Get 40 {item:2836}"] = "40 {item:2836} edin",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 20 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 20 Coarse Grinding Stones, if yours are gone."] = "20 Coarse Grinding Stone için, seninkiler bittiyse.",
 
 	-- Step 52: Craft 20 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 20 Coarse Grinding Stones"] = "",
+	["Craft 20 Coarse Grinding Stones"] = "20 Coarse Grinding Stone üret",
 
 	-- Step 53: Learn Patterned Bronze Bracers
 	["Taught at 95, earlier in the guide."] = "Rehberin önceki kısmında, 95'te öğrenildi.",
@@ -243,13 +243,13 @@ return {
 
 	-- Step 64: Get 60 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 60 {item:2836}"] = "",
+	["Get 60 {item:2836}"] = "60 {item:2836} edin",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 30 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 30 Coarse Grinding Stones, if yours are gone."] = "30 Coarse Grinding Stone için, seninkiler bittiyse.",
 
 	-- Step 66: Craft 30 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 30 Coarse Grinding Stones"] = "",
+	["Craft 30 Coarse Grinding Stones"] = "30 Coarse Grinding Stone üret",
 
 	-- Step 67: Learn Silvered Bronze Gauntlets
 	-- {spell:3333} Silvered Bronze Gauntlets
@@ -366,14 +366,14 @@ return {
 	-- {item:2838} Heavy Stone
 	["Get 90 {item:2838}"] = "90 {item:2838} edin",
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
-	["For 30 Heavy Grinding Stones, if yours are gone."] = "",
+	["For 30 Heavy Grinding Stones, if yours are gone."] = "30 Heavy Grinding Stone için, seninkiler bittiyse.",
 
 	-- Step 97: Learn Heavy Grinding Stone
 	["Taught at 100, earlier in the guide."] = "Bunu rehberde daha önce, 100'de öğrendin.",
 
 	-- Step 98: Craft 30 Heavy Grinding Stones
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
-	["Craft 30 Heavy Grinding Stones"] = "",
+	["Craft 30 Heavy Grinding Stones"] = "30 Heavy Grinding Stone üret",
 
 	-- Step 99: Learn Golden Scale Bracers
 	["Taught at 175, earlier in the guide."] = "Rehberin önceki kısmında, 175'te öğrenildi.",
@@ -822,13 +822,13 @@ return {
 
 	-- Step 231: Get 24 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 24 {item:7912}"] = "",
+	["Get 24 {item:7912}"] = "24 {item:7912} edin",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
-	["For 6 Solid Grinding Stones, if yours are gone."] = "",
+	["For 6 Solid Grinding Stones, if yours are gone."] = "6 Solid Grinding Stone için, seninkiler bittiyse.",
 
 	-- Step 233: Craft 6 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
-	["Craft 6 Solid Grinding Stones"] = "",
+	["Craft 6 Solid Grinding Stones"] = "6 Solid Grinding Stone üret",
 
 	-- Step 236: Craft 6 Heavy Mithril Axes until 215
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe

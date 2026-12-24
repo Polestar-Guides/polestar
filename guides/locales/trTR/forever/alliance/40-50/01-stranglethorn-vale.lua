@@ -196,9 +196,9 @@ return {
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, üst katta",
 	-- {npc:2496} Baron Revilgaz · {quest:1181} Goblin Sponsorship · {area:37} Lake Nazferiti
-	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "",
+	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "{npc:2496}: {quest:1181}, kuzey döngüsünde {area:37}'de",
 	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
-	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "",
+	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "{npc:2491}, handa: şişeleri 40-50/05'te {zone:1425} kıyısına vurur",
 	["Upstairs"] = "Üst kat",
 
 	-- Step 36: Bloodsail camp
@@ -216,7 +216,7 @@ return {
 
 	-- Step 38: Booty Bay
 	-- {area:35} Booty Bay
-	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "",
+	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "Rotanın buraya önceki ziyaretinde bunu kaçırdın: şimdi al. Gorilleri, kuzey döngüsünden dönerken {area:35}'in üstündeki tepelerde yaşar.",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "\"Sea Wolf\" MacKinley, en üst katta",
 
 	-- Step 39: Zul'Mamwe's Mystics and the Shadowmaw Panthers
@@ -224,22 +224,22 @@ return {
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "Zul'Mamwe Mystics ve Shadowmaw Panthers",
 	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "Yolu kuzeye, Zul'Mamwe harabelerine kadar izle: kuzey yarısındaki Skullsplitter Mystic'ler (39-40) {npc:739}'in fetişlerini taşır ve {area:35}'deki {npc:260873} için {quest:95384} düşürebilir (isteğe bağlı: fetişlerin tamamlanınca devam et). Dikkat: harabelerin güney yarısını Witch Doctor, Berserker ve Headhunter'lar (41-44) tutar: kuzeyde kal. Sonra kuzeybatıya, kıyıya doğru: Shadowmaw Panther'lar (37-38) harabelerin batısındaki ormanda, çoğu zaman gizlenerek dolaşır.",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}, Skullsplitter Mystics'ten",
 	-- {quest:95384} Partial Mystical Notes
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
-	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "",
+	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "{quest:95384}, Skullsplitter Mystic'lerden isteğe bağlı düşen eşya",
 
 	-- Step 40: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
-	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "",
+	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "Harabelerin doğusunda, yolun yanındaki {npc:2687}, {npc:737}'un kristalleri ve {npc:2496}'ın planları için gittiğin {area:37}'deki Venture Co. kampından ham petrol varilleri ister.",
 
 	-- Step 41: The north-west coast
 	["The north-west coast"] = "Kuzeybatı kıyısı",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
-	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "",
+	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "Kuzeybatı kıyısındaki koya doğru kuzeybatıya devam et. {npc:2624} murloc'ların arasında yüzer ve {item:4034}'ı düşürür.",
 
 	-- Step 42: Sin'Dall
 	-- {npc:729} Sin'Dall
@@ -250,7 +250,7 @@ return {
 	["Jungle Stalkers"] = "Jungle Stalkers",
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	-- was: ["The Jungle Stalkers roam the slopes west of the mine."] = "Jungle Stalkers madenin batısındaki yamaçlarda dolaşır."
-	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "",
+	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "Nesingwary'nin kampının güneyinde, Jungle Stalker'lar madenin batısındaki yamaçlarda dolaşır.",
 
 	-- Step 44: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
@@ -291,11 +291,11 @@ return {
 	-- Step 52: Lake Nazferiti
 	-- {area:37} Lake Nazferiti · {npc:4723} Foreman Cozzle · {item:5851} Cozzle's Key · {object:20691} Cozzle's Footlocker · {npc:2687} Gnaz Blunderflame
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "Kamptan güneye, {area:37}'ye git. Kıyıdaki kamplarda bulunan Venture Co. Geologist'ler Tumbled Crystal'ları taşır; aralarında Venture Co. Agent'lar (39) dolaşır. {item:5851} için doğu tarafındaki ana kampta {npc:4723}'yi (38) öldür, planlar için yakındaki {object:20691}'ı aç ve {npc:2687} için kampın çevresinden dört Drum of Crude Oil topla. Kıyıda kal: gölün güneyindeki ve doğusundaki ormanda gizlenmiş Shadowmaw Panther'lar dolaşır.",
 	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
-	["{item:5851}, from {npc:4723}"] = "",
+	["{item:5851}, from {npc:4723}"] = "{item:5851}, kaynak: {npc:4723}",
 	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
-	["{item:5852}, in {object:20691}"] = "",
+	["{item:5852}, in {object:20691}"] = "{item:5852}, {object:20691} içinde",
 
 	-- Step 53: Panther Mastery
 	-- {npc:728} Bhag'thera
@@ -320,13 +320,13 @@ return {
 
 	-- Step 61: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame
-	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "",
+	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "Güneye giderken Zul'Mamwe'nin doğusundaki {npc:2687}'e uğra.",
 
 	-- Step 62: Gorilla hills
 	["Gorilla hills"] = "Goril tepeleri",
 	-- {area:35} Booty Bay
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "",
+	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "Güneye, {area:35}'e dönerken Bloodsail kampının doğusundaki Mistvale tepelerine çık: sakatatları Elder Mistvale Gorilla'lar (40-41) düşürür.",
 
 	-- Step 63: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "Bloodsail korsanları: karşına çıktıkça bunları öldür",
@@ -335,16 +335,16 @@ return {
 
 	-- Step 64: Booty Bay
 	-- {area:35} Booty Bay · {npc:2496} Baron Revilgaz · {npc:2488} Deeg · {npc:2493} Dizzy One-Eye
-	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "",
+	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "Yolu güneye, {area:35}'e kadar izle: Shaky tünelin ağzındadır; {npc:2496}, {npc:2488}, {npc:2493} ve MacKinley üst kattadır.",
 	-- {quest:1182} Goblin Sponsorship · {area:439} Shimmering Flats
-	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "",
+	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "{quest:1182}: 40-50/04'te {area:439}'taki Pozzik için, elinde tut",
 	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
 	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "{npc:2486}'in Stranglethorn Fever görevi ({npc:1514}) 48. seviyedeki {area:35} durağını bekliyor: şimdilik alma.",
 	-- {area:35} Booty Bay
 	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "MacKinley'in Voodoo Dues görevi, Zanzil'in köyüyle birlikte 48. seviyedeki {area:35} durağını bekliyor: şimdilik alma.",
 
 	-- Step 65: Stoley's Debt
-	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "",
+	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "\"Sea Wolf\" MacKinley tam burada, en üst kattadır.",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "\"Sea Wolf\" MacKinley: {zone:1446}'teki Stoley için, görevi elinde tut",
 
@@ -431,11 +431,11 @@ return {
 
 	-- Step 87: Darkshire
 	-- {quest:1395} Supplies for Nethergarde · {zone:1435} Swamp of Sorrows · {area:1438} Nethergarde Keep
-	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "",
+	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "{quest:1395}, gerçek zamanlı 1 saatlik süreli bir sandıktır: {area:1438}'e giden {zone:1435} döngüsü 30 dakikadan kısa sürer, bu yüzden şimdi doğruca geçeceksen al (çıkış yapacak ya da başka yere sapacaksan alma).",
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}, uçuş ustasının yanında",
 	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
-	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
+	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "{npc:5464}: {quest:1395}, bataklıktan sonra {npc:5393}'a teslim edilir (1 saatlik sandık)",
 
 	-- Step 89: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "Parşömen, Biggs'in kuzeyindeki bataklıkta. Onun kuzeyindeki Swampwalkers, Khadgar'ın denemelerini düşürebilir.",
@@ -457,7 +457,7 @@ return {
 	-- Step 93: Misty Reed Strand
 	-- {item:6146} Sundried Driftwood
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
-	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "",
+	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "Silt Crawler'lar (40-41) doğu kıyısının kuzey ucunda toplanır; {item:6146}, kuzey sahili boyunca 83.5,13.8'den güneye 90.9,27.4'e kadar kıyıya vurur.\nDikkat: kıyının daha güneyindeki iri Monstrous Crawler'lar (43-44) seviyenin üstündedir: bacakları kuzey ucunda topla, odunları da kuzey sahili döngüsünde al.",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}, Silt Crawlers'dan",
@@ -466,7 +466,7 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["for {area:1438}, just south of the swamp"] = "bataklığın hemen güneyindeki {area:1438} için",
 	-- {quest:94929} Deliver the Second Shipment · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "{quest:94929}: {zone:2548}'deki {npc:257558} için (elinde tut)",
 
 	-- Step 95: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
@@ -487,15 +487,15 @@ return {
 
 	-- Step 97: Fly to Refuge Pointe
 	-- {area:320} Refuge Pointe
-	["Fly to {area:320}"] = "",
+	["Fly to {area:320}"] = "Şuraya uç: {area:320}",
 	-- {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {area:327} Faldir's Cove · {area:35} Booty Bay
-	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "",
+	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "41. seviyede, bineğinle {area:327} bölgesini taramak için kuzeye, {zone:1417}'taki {area:320}'e uç, sonra Hearthstone ile {area:35}'e dön.",
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "{area:1438} uçuş ustası",
 
 	-- Step 98: Faldir's Cove
 	-- {area:320} Refuge Pointe
-	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "",
+	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "{area:320}'ten kıyı boyunca güneybatıya, goblinlerin koyuna git; Lolo üstündeki kayalıklarda nöbet tutar.",
 
 	-- Step 99: Phizzlethorpe
 	["Phizzlethorpe"] = "Phizzlethorpe",
@@ -504,11 +504,11 @@ return {
 	-- Step 101: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: karşına çıktıkça bunları öldür",
-	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "İki batık, koyun batısındaki körfezdedir. Haritalar ve kayıtlar içlerindedir; mücevherler çevrelerindeki deniz tabanındadır. Tüm körfezde Daggerspine nagaları (38-40) yüzer.\nDikkat: haritalar ve kayıtlar batıkların derinindedir: nefes çubuğunu izle ve ikisinin arasında yüzeye çık; bir su altında nefes iksiri işi kolaylaştırır.",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}, su altında",
 	-- {item:4491} Goggles of Gem Hunting
-	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "Su altında. Mücevherleri mini haritada görmek için {item:4491} tak.",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "{npc:2596}, su altında",
 	-- {object:2709} Maiden's Folly Log
@@ -522,11 +522,11 @@ return {
 
 	-- Step 102: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
-	["For {npc:2487} in {area:35}, next via Hearthstone"] = "",
+	["For {npc:2487} in {area:35}, next via Hearthstone"] = "Sırada Hearthstone ile gideceğin {area:35}'deki {npc:2487} için",
 
 	-- Step 103: Booty Bay: Sunken Treasure
 	-- {area:35} Booty Bay · {quest:669} Sunken Treasure · {area:327} Faldir's Cove · {zone:1453} Stormwind
-	["Hearth back to {area:35} (your Hearthstone is still bound here), hand in Seahorn's {quest:669} upstairs (leave his follow-up back to {area:327}), then fly to {zone:1453}."] = "",
+	["Hearth back to {area:35} (your Hearthstone is still bound here), hand in Seahorn's {quest:669} upstairs (leave his follow-up back to {area:327}), then fly to {zone:1453}."] = "Hearthstone ile {area:35}'e dön (hâlâ burada bağlı), üst katta Seahorn'un {quest:669} görevini teslim et ({area:327}'a geri gönderen devam görevini alma), sonra {zone:1453}'e uç.",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487}, en üst katta",
 
@@ -540,7 +540,7 @@ return {
 
 	-- Step 107: Roetten Stonehammer
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
-	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
+	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "{npc:5637}, {object:32356}'ın yanındaki Reclaimers' salonundadır.",
 
 	-- Step 109: Ironforge
 	-- {zone:1453} Stormwind

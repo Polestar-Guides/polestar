@@ -167,7 +167,7 @@ return {
 	-- Step 24: The New Frontier, Darnassus
 	-- {quest:1123} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
 	-- was: ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "İsteğe bağlı: {quest:6762} görev zinciri, 55-57. seviye yedi görev boyunca 525 Cenarion itibarı verir; 60. seviyede tam. {npc:10878} seni {npc:3516}'e, o {npc:4217}'a, o da {zone:1450} bölgesinde {area:2361}'daki {quest:6762}'ya gönderir."
-	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "",
+	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "İsteğe bağlı: {quest:1123}'nın zinciri, 55-57. seviyedeki yedi görevde 525 Cenarion itibarı verir; 60'ta tam öder. {npc:10878} seni {npc:3516}'a, o {npc:4217}'a, o da {zone:1450}'daki {area:2361}'de bulunan {quest:1123}'ya gönderir.",
 
 	-- Step 29: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {area:2361} Nighthaven · {npc:13220} Layo Starstrike · {area:3077} Valor's Rest · {zone:1451} Silithus
@@ -187,7 +187,7 @@ return {
 	-- {faction:609} Cenarion Circle · {zone:1414} Kalimdor · {npc:10739} Mulgris Deepriver · {zone:1422} Western Plaguelands · {area:2100} Maraudon · {quest:1123} Rabine Saturna · {item:18501} Felvine Shard · {area:2577} Dire Maul
 	["The {faction:609}'s other quests are spread over {zone:1414} and the Plaguelands. Forever pays them in full at any level: The Wildlife Suffers Too ({npc:10739}, {zone:1422}, levels 54 and 56) 75 and 75, Corruption of Earth and Seed ({area:2100}, level 51) 150. Shards of the Felvine ({quest:1123}, level 60, the {item:18501} from Alzzin in {area:2577}) pays 150 and its Reliquary 100 at any level."] = "{faction:609}'ın diğer görevleri {zone:1414} ve Plaguelands bölgelerine dağılmıştır. Forever bunları her seviyede tam öder: The Wildlife Suffers Too ({npc:10739}, {zone:1422}, seviye 54 ve 56) 75 ve 75, Corruption of Earth and Seed ({area:2100}, seviye 51) 150. Shards of the Felvine ({quest:1123}, seviye 60, {area:2577}'daki Alzzin'den {item:18501}) 150, Reliquary görevi ise her seviyede 100 öder.",
 	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon · {area:2577} Dire Maul · {faction:609} Cenarion Circle
-	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "",
+	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "{zone:1422}, {area:2100} ve {area:2577} görevlerinin hepsi Forever'da her seviyede tam {faction:609} itibarı verir.",
 
 	-- Step 33: Encrypted Twilight Texts to Revered
 	-- {quest:8319} Encrypted Twilight Texts

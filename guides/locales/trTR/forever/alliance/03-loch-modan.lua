@@ -32,9 +32,9 @@ return {
 
 	-- Step 6: Mountaineer Rockgar
 	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "{npc:1342} hemen {area:925}'da durur: {zone:1440}'den sonraki {zone:1437} geçişin için {quest:455} görevini al.",
 	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
-	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "{npc:1342}: {zone:1440} rehberinin Wetlands Dun Algaz geçişinde yapılır",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "Tepeler boyunca doğuya, madene git: Miners' League sandıkları, tünellerinde Tunnel Rat kobold'larının arasında durur.",
@@ -81,7 +81,7 @@ return {
 
 	-- Step 17: Bingles' Missing Supplies
 	-- {npc:6577} Bingles Blastenheimer
-	["Stop by {npc:6577} on the east shore of the loch: his four toolboxes lie on the small islands just west in the water."] = "",
+	["Stop by {npc:6577} on the east shore of the loch: his four toolboxes lie on the small islands just west in the water."] = "Gölün doğu kıyısındaki {npc:6577}'a uğra: dört alet kutusu hemen batıdaki sudaki küçük adalardadır.",
 
 	-- Step 18: The Farstrider Lodge
 	-- {npc:1154} Marek Ironheart · {npc:1187} Daryl the Youngling
@@ -129,12 +129,12 @@ return {
 	-- Step 26: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "Thelsamar'ın güneyinde Ylva, bir trogg mağarasının ağzında ölü yatıyor. Sancağını al, yanında dik ve yeri savun: trogg'lar iki yandan dalgalar hâlinde gelir, ardından {npc:269185}.\nDikkat: Stonevault Cave Hunter'lar (36, elit) Ylva'nın hemen güneyindeki {zone:1418} geçidinde devriye gezer: sancağın kuzeyinde dur ve {npc:269185}'ı kuzeye, geçitten uzağa çek.",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
 	-- was: ["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: Ylva'nın yanına dik, sonra {npc:269185} gelene kadar yeri tut"
-	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: Ylva'nın kuzeyinde dik, sonra {npc:269185} gelene kadar yeri savun",
 	-- {npc:269185} Headsplitter
-	["{npc:269185}, pulled north away from the pass"] = "",
+	["{npc:269185}, pulled north away from the pass"] = "{npc:269185}, kuzeye, geçitten uzağa çekilerek",
 
 	-- Step 27: The tunnel post
 	["The tunnel post"] = "Tünel karakolu",
@@ -333,7 +333,7 @@ return {
 	-- {area:20} Moonbrook · {npc:392} Captain Grayson · {npc:391} Old Murk-Eye
 	["South-west from {area:20} to the lighthouse on the point: {npc:392} waits on its steps. {npc:391} walks the beach and the shallows north-east of it among the murlocs: pull him away from the Oracles."] = "{area:20}'tan güneybatıya, burundaki deniz fenerine git: {npc:392} fenerin basamaklarında bekler. {npc:391} fenerin kuzeydoğusundaki sahilde ve sığ sularda murloc'ların arasında dolaşır: onu Oracle'lardan uzağa çek.",
 	-- {npc:392} Captain Grayson · {npc:391} Old Murk-Eye
-	["{npc:392}: clear the murlocs along the beach while hunting {npc:391}"] = "",
+	["{npc:392}: clear the murlocs along the beach while hunting {npc:391}"] = "{npc:392}: {npc:391}'ı avlarken sahil boyunca murloc'ları temizle",
 	-- {item:3636} Scale of Old Murk-Eye · {npc:391} Old Murk-Eye
 	["{item:3636}: {npc:391}, on the beach north-east of the lighthouse"] = "{item:3636}: {npc:391}, deniz fenerinin kuzeydoğusundaki sahilde",
 
@@ -354,14 +354,14 @@ return {
 
 	-- Step 62: Gryan Stoutmantle
 	-- {npc:234} Gryan Stoutmantle
-	["Back north to {npc:234}."] = "",
+	["Back north to {npc:234}."] = "Kuzeye, {npc:234}'a dön.",
 
 	-- Step 63: The Deadmines quests
 	-- {area:1581} The Deadmines
-	["{area:1581} quests"] = "",
+	["{area:1581} quests"] = "{area:1581} görevleri",
 	-- {area:1581} The Deadmines · {npc:234} Gryan Stoutmantle · {npc:639} Edwin VanCleef · {npc:820} Scout Riell · {quest:214} Red Silk Bandanas
 	-- was: ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Kuzeye, {npc:234}'a dön. {area:1581} zindanı için seni sonra {npc:639}'in peşine gönderir; kulenin tepesinde yanındaki {npc:820} de {quest:214} ister. Henüz grubun yoksa şimdi grup ara."
-	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "",
+	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "{area:1581} için {npc:234} seni {npc:639}'ın peşine gönderir; kulenin tepesinde yanında duran {npc:820} da {quest:214} ister. Henüz grubun yoksa şimdi aramaya başla.",
 	-- {npc:820} Scout Riell
 	["{npc:820}, at the top of the tower"] = "{npc:820}, kulenin tepesinde",
 
@@ -409,7 +409,7 @@ return {
 
 	-- Step 72: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
-	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "{zone:1439}'un güney döngüleri için {area:442}'e dön: {zone:1453}'e uçmak {quest:92748} ve {quest:97914} görevlerini teslim eder, 20. seviye büyülerini öğretir ve gemiden önce {quest:3765} görevini aldırır. Bunun yerine Auberdine'deki Hearthstone'unu kullanmak istersen, {zone:1439}'a vardığında bu {zone:1453} adımları düşer.",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "{area:69} uçuş ustası",
 

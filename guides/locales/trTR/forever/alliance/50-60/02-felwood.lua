@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {zone:1457} Darnassus · {zone:1448} Felwood · {area:2255} Everlook · {zone:1444} Feralas
-	["Rut'theran and {zone:1457} deliveries first, then southern {zone:1448}, {area:2255} and {zone:1444}."] = "",
+	["Rut'theran and {zone:1457} deliveries first, then southern {zone:1448}, {area:2255} and {zone:1444}."] = "Önce Rut'theran ve {zone:1457} teslimatları, sonra güney {zone:1448}, {area:2255} ve {zone:1444}.",
 
 	-- Step 1: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}'e uç",
 	-- {area:541} Marshal's Refuge · {area:702} Rut'theran Village · {zone:1438} Teldrassil · {zone:1457} Darnassus · {zone:1448} Felwood
-	["From {area:541}, fly north to {area:702} to clear your {zone:1438} and {zone:1457} hand-ins before heading into {zone:1448}."] = "",
+	["From {area:541}, fly north to {area:702} to clear your {zone:1438} and {zone:1457} hand-ins before heading into {zone:1448}."] = "{zone:1448}'a gitmeden önce {zone:1438} ve {zone:1457} teslimlerini bitirmek için {area:541}'dan kuzeye, {area:702}'a uç.",
 
 	-- Step 2: Rut'theran Village
 	-- {npc:7916} Erelas Ambersky · {quest:3661} Favored of Elune? · {zone:1425} Hinterlands
@@ -22,13 +22,13 @@ return {
 
 	-- Step 3: Erelas Ambersky: Handle With Care
 	-- {npc:7916} Erelas Ambersky · {quest:3022} Handle With Care · {npc:7763} Curgle Cranklehop · {zone:1446} Tanaris
-	["{npc:7916}: {quest:3022}, from {npc:7763} in {zone:1446}"] = "",
+	["{npc:7916}: {quest:3022}, from {npc:7763} in {zone:1446}"] = "{npc:7916}: {quest:3022}, geldiği yer: {zone:1446}'teki {npc:7763}",
 
 	-- Step 4: Daryn Lightwind
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
 	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} üst katta, {npc:7916}'ın yukarısında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {quest:2943} Return to Troyas · {area:1116} Feathermoon Stronghold
-	["{quest:2943}: {area:1116}, later on this guide"] = "",
+	["{quest:2943}: {area:1116}, later on this guide"] = "{quest:2943}: {area:1116}, bu rehberin ilerisinde",
 
 	-- Step 7: Astarii Starseeker
 	-- {npc:4090} Astarii Starseeker · {quest:3378} Prayer to Elune · {zone:1427} Searing Gorge
@@ -40,7 +40,7 @@ return {
 	-- {npc:7740} Gracina Spiritmight · {quest:162} Rise of the Silithid · {area:976} Gadgetzan
 	["{npc:7740}: {quest:162}, from {area:976}"] = "{npc:7740}: {quest:162}, {area:976}'dan",
 	-- {npc:5594} Alchemist Pestlezugg · {area:976} Gadgetzan
-	["For {npc:5594} in {area:976}, on the next guide: keep it"] = "",
+	["For {npc:5594} in {area:976}, on the next guide: keep it"] = "Sonraki rehberde {area:976}'daki {npc:5594} için: elinde tut",
 
 	-- Step 9: Jenal
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
@@ -50,7 +50,7 @@ return {
 
 	-- Step 11: Arch Druid Fandral Staghelm: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil · {zone:1457} Darnassus
-	["Fandral stands at the top of the druids' building: take {quest:3764} now if you didn't have it at 47, collect twenty soil on the Un'Goro loop next guide, and hand it in on the next guide's {zone:1457} stop."] = "",
+	["Fandral stands at the top of the druids' building: take {quest:3764} now if you didn't have it at 47, collect twenty soil on the Un'Goro loop next guide, and hand it in on the next guide's {zone:1457} stop."] = "Fandral, druidlerin binasının tepesindedir: 47'de almadıysan {quest:3764} görevini şimdi al, sonraki rehberin Un'Goro döngüsünde yirmi toprak topla ve sonraki rehberin {zone:1457} durağında teslim et.",
 	-- {npc:3516} Arch Druid Fandral Staghelm
 	["{npc:3516}, upstairs"] = "{npc:3516}, üst katta",
 
@@ -74,9 +74,9 @@ return {
 
 	-- Step 18: Erelas Ambersky: Moontouched Wildkin
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky
-	["On the way from the portal to the flight master, take {quest:978} (from level 52) from {npc:7916}."] = "",
+	["On the way from the portal to the flight master, take {quest:978} (from level 52) from {npc:7916}."] = "Portaldan uçuş ustasına giderken {npc:7916}'den {quest:978} görevini al (52. seviyeden itibaren).",
 	-- {npc:7916} Erelas Ambersky · {zone:1452} Winterspring
-	["{npc:7916}: the wildkin feathers lie along {zone:1452}'s road, on the next guide; {npc:7916} takes them at the end of 03-winterspring: keep it"] = "",
+	["{npc:7916}: the wildkin feathers lie along {zone:1452}'s road, on the next guide; {npc:7916} takes them at the end of 03-winterspring: keep it"] = "{npc:7916}: wildkin tüyleri sonraki rehberde {zone:1452} yolu boyuncadır; {npc:7916} onları 03-winterspring'in sonunda alır: elinde tut",
 
 	-- Step 19: Fly to Astranaar
 	-- {area:415} Astranaar
@@ -86,7 +86,7 @@ return {
 
 	-- Step 20: Felwood
 	-- {area:415} Astranaar · {zone:1448} Felwood · {area:2479} Emerald Sanctuary · {zone:1440} Ashenvale
-	["From {area:415}, ride east along the road, then north into {zone:1448}: the {area:2479} is the druids' camp on the road just past the {zone:1440} border."] = "",
+	["From {area:415}, ride east along the road, then north into {zone:1448}: the {area:2479} is the druids' camp on the road just past the {zone:1440} border."] = "{area:415}'dan yol boyunca doğuya, sonra kuzeye, {zone:1448}'a git: {area:2479}, {zone:1440} sınırının hemen ötesindeki yolda druidlerin kampıdır.",
 	-- {area:2479} Emerald Sanctuary
 	["The {area:2479}"] = "{area:2479}",
 
@@ -128,14 +128,14 @@ return {
 
 	-- Step 27: Cursed Oozes
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze
-	["Cursed Oozes"] = "",
+	["Cursed Oozes"] = "Cursed Ooze'lar",
 	-- {area:1763} Jaedenar
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze
-	["Cursed Oozes roam the streams in the ruins south of {area:1763} on the way back to the Sanctuary: fill the Cursed Ooze Jar here."] = "",
+	["Cursed Oozes roam the streams in the ruins south of {area:1763} on the way back to the Sanctuary: fill the Cursed Ooze Jar here."] = "Cursed Ooze'lar, Sanctuary'ye dönerken {area:1763}'ın güneyindeki harabelerin derelerinde dolaşır: Cursed Ooze Jar'ı burada doldur.",
 
 	-- Step 28: The Emerald Sanctuary
 	-- {area:1763} Jaedenar · {npc:10920} Kelek Skykeeper
-	["Ride back south to the Sanctuary to hand in {area:1763} and {npc:10920}'s organs before dipping back into {area:1763}'s moonwell."] = "",
+	["Ride back south to the Sanctuary to hand in {area:1763} and {npc:10920}'s organs before dipping back into {area:1763}'s moonwell."] = "{area:1763}'ın ay kuyusuna yeniden girmeden önce {area:1763}'ı ve {npc:10920}'ın organlarını teslim etmek için güneye, Sanctuary'ye dön.",
 
 	-- Step 29: Jaedenar again
 	-- {area:1763} Jaedenar
@@ -150,16 +150,16 @@ return {
 	-- Step 31: Shatter Scar Vale
 	-- {quest:5156} Verifying the Corruption · {area:2479} Emerald Sanctuary · {zone:1448} Felwood · {npc:7136} Infernal Sentry
 	-- plural, as words: Entropic Beasts = {npc:9878} Entropic Beast
-	["Follow the road north to the cratered vale and walk to each crater, killing the Entropic Beasts and Horrors between them; hand {quest:5156} in at the {area:2479} on the next guide's {zone:1448} stop.\nCareful: an {npc:7136} (53, elite) stands among the craters: walk round it."] = "",
+	["Follow the road north to the cratered vale and walk to each crater, killing the Entropic Beasts and Horrors between them; hand {quest:5156} in at the {area:2479} on the next guide's {zone:1448} stop.\nCareful: an {npc:7136} (53, elite) stands among the craters: walk round it."] = "Yolu kuzeye, kraterli vadiye kadar izle ve aralarındaki Entropic Beast ve Horror'ları öldürerek her kratere yürü; {quest:5156} görevini sonraki rehberin {zone:1448} durağında {area:2479}'da teslim et.\nDikkat: kraterlerin arasında bir {npc:7136} (53, elit) durur: çevresinden dolaş.",
 	["First crater"] = "Birinci krater",
 	["Second crater"] = "İkinci krater",
 	["Third crater"] = "Üçüncü krater",
 
 	-- Step 32: Nafien
 	-- {area:1766} Shatter Scar Vale · {area:1769} Timbermaw Hold · {npc:15395} Nafien · {quest:8461} Deadwood of the North · {area:1762} Felpaw Village · {zone:1448} Felwood
-	["Continue north up the road from {area:1766} to the cave mouth of {area:1769}; {npc:15395} guards it. Take {quest:8461} now and work {area:1762} on the next guide's {zone:1448} return."] = "",
+	["Continue north up the road from {area:1766} to the cave mouth of {area:1769}; {npc:15395} guards it. Take {quest:8461} now and work {area:1762} on the next guide's {zone:1448} return."] = "{area:1766}'den yolu kuzeye, {area:1769}'un mağara ağzına kadar izlemeye devam et; orayı {npc:15395} korur. {quest:8461} görevini şimdi al ve {area:1762}'da sonraki rehberin {zone:1448} dönüşünde çalış.",
 	-- {zone:1448} Felwood
-	["Worked on 03-winterspring's {zone:1448} return: keep it"] = "",
+	["Worked on 03-winterspring's {zone:1448} return: keep it"] = "03-winterspring'in {zone:1448} dönüşünde yapılır: elinde tut",
 
 	-- Step 33: Into Winterspring
 	-- {zone:1452} Winterspring
@@ -172,32 +172,32 @@ return {
 	["Ride south to {npc:9298}'s camp beside the hot springs."] = "Güneye, kaplıcaların yanındaki {npc:9298}'ın kampına git.",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	-- was: ["Keep it: {npc:7775} in {zone:1444}, later in this guide, brews the elixir"] = "Elinde tut: bu rehberde daha sonra {zone:1444}'taki {npc:7775} iksiri hazırlar"
-	["Keep it: {npc:7775} in {zone:1444}, next in this guide, brews the elixir"] = "",
+	["Keep it: {npc:7775} in {zone:1444}, next in this guide, brews the elixir"] = "Elinde tut: iksiri, bu rehberde sıradaki {zone:1444}'ta bulunan {npc:7775} hazırlar",
 
 	-- Step 35: Everlook
 	-- {area:2255} Everlook · {area:1116} Feathermoon Stronghold
-	["Ride east along the road to {area:2255} to learn the flight path and fly south-west to {area:1116}."] = "",
+	["Ride east along the road to {area:2255} to learn the flight path and fly south-west to {area:1116}."] = "Uçuş noktasını öğrenmek için yol boyunca doğuya, {area:2255}'a git ve güneybatıya, {area:1116}'a uç.",
 
 	-- Step 36: Feathermoon Stronghold
 	-- {area:2255} Everlook · {area:1116} Feathermoon Stronghold
-	["From {area:2255}, fly south-west to {area:1116}."] = "",
+	["From {area:2255}, fly south-west to {area:1116}."] = "{area:2255}'tan güneybatıya, {area:1116}'a uç.",
 	-- {npc:11138} Maethrya
 	["{npc:11138}, the Alliance flight master"] = "{npc:11138}, Alliance uçuş ustası",
 
 	-- Step 37: Pratt McGrubben: Improved Quality
 	-- {npc:7852} Pratt McGrubben · {npc:7775} Gregan Brewspewer
 	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti
-	["{npc:7852}: Rage Scar Yetis (46-47) on your ride back south from {npc:7775}"] = "",
+	["{npc:7852}: Rage Scar Yetis (46-47) on your ride back south from {npc:7775}"] = "{npc:7852}: {npc:7775}'dan güneye dönerken Rage Scar Yeti'ler (46-47)",
 
 	-- Step 38: Feathermoon Stronghold
 	-- {quest:2879} The Stave of Equinex · {area:1114} Ruins of Ravenwind · {npc:7774} Shay Leafrunner
-	["{quest:2879}: the four flames and monolith stand in the {area:1114} beside {npc:7774}"] = "",
+	["{quest:2879}: the four flames and monolith stand in the {area:1114} beside {npc:7774}"] = "{quest:2879}: dört alev ve monolit, {npc:7774}'ın yanındaki {area:1114}'dadır",
 
 	-- Step 39: Feathermoon Stronghold: Jonespyre's Request
 	-- {npc:7879} Quintis Jonespyre · {area:1116} Feathermoon Stronghold
-	["{npc:7879} stands upstairs in {area:1116}'s keep."] = "",
+	["{npc:7879} stands upstairs in {area:1116}'s keep."] = "{npc:7879}, {area:1116}'un kalesinde, üst kattadır.",
 	-- {npc:7879} Quintis Jonespyre · {area:1116} Feathermoon Stronghold
-	["{npc:7879}, upstairs in {area:1116}"] = "",
+	["{npc:7879}, upstairs in {area:1116}"] = "{npc:7879}, {area:1116}'da, üst katta",
 
 	-- Step 40: Boat to The Forgotten Coast
 	-- {area:1108} The Forgotten Coast
@@ -238,21 +238,21 @@ return {
 
 	-- Step 47: The Stave of Equinex
 	-- {area:1114} Ruins of Ravenwind · {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze
-	["On the way into the {area:1114}: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the {object:144063} in the middle, turn it in, and take {quest:2942} for {npc:7764}."] = "",
+	["On the way into the {area:1114}: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the {object:144063} in the middle, turn it in, and take {quest:2942} for {npc:7764}."] = "{area:1114}'a girerken: harabelerin çevresindeki Flame of Byltan, Lahassa, Imbel ve Samha'dan dört Essence'ı topla, sonra asayı ortadaki {object:144063}'te doldur, teslim et ve {npc:7764} için {quest:2942} görevini al.",
 	-- {item:9258} Byltan Essence · {object:142185} Flame of Byltan
-	["{item:9258}, from {object:142185}"] = "",
+	["{item:9258}, from {object:142185}"] = "{item:9258}, kaynak: {object:142185}",
 	-- {item:9255} Lahassa Essence · {object:142186} Flame of Lahassa
-	["{item:9255}, from {object:142186}"] = "",
+	["{item:9255}, from {object:142186}"] = "{item:9255}, kaynak: {object:142186}",
 	-- {item:9256} Imbel Essence · {object:142187} Flame of Imbel
-	["{item:9256}, from {object:142187}"] = "",
+	["{item:9256}, from {object:142187}"] = "{item:9256}, kaynak: {object:142187}",
 	-- {item:9257} Samha Essence · {object:142188} Flame of Samha
-	["{item:9257}, from {object:142188}"] = "",
+	["{item:9257}, from {object:142188}"] = "{item:9257}, kaynak: {object:142188}",
 	-- {item:9263} Troyas' Stave · {object:144063} Equinex Monolith
-	["{item:9263} at the {object:144063}"] = "",
+	["{item:9263} at the {object:144063}"] = "{object:144063}'te {item:9263}",
 	-- {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["{object:144063}: {quest:2942}, back to {npc:7764} at {area:1116}"] = "",
+	["{object:144063}: {quest:2942}, back to {npc:7764} at {area:1116}"] = "{object:144063}: {quest:2942}, {area:1116}'daki {npc:7764}'a geri",
 	-- {item:9307} A Sparkling Stone · {object:144063} Equinex Monolith
-	["{item:9307}, from the {object:144063}"] = "",
+	["{item:9307}, from the {object:144063}"] = "{item:9307}, {object:144063}'ten",
 
 	-- Step 48: Shay Leafrunner
 	-- {npc:7774} Shay Leafrunner · {item:9189} Shay's Bell
@@ -270,21 +270,21 @@ return {
 	-- Step 51: Rage Scar Hold: Improved Quality
 	-- {npc:7775} Gregan Brewspewer · {area:1115} Rage Scar Hold
 	-- plural, as words: Rage Scar Yeti Hides = {item:18947} Rage Scar Yeti Hide · Rage Scar Yetis = {npc:5296} Rage Scar Yeti
-	["Ride south-east from {npc:7775}'s camp to {area:1115} (52.4,29.7) for ten Rage Scar Yeti Hides from the Rage Scar Yetis (46-47)."] = "",
+	["Ride south-east from {npc:7775}'s camp to {area:1115} (52.4,29.7) for ten Rage Scar Yeti Hides from the Rage Scar Yetis (46-47)."] = "{npc:7775}'ın kampından güneydoğuya, {area:1115}'a (52.4,29.7) git; on Rage Scar Yeti Hide için Rage Scar Yeti'leri (46-47) öldür.",
 
 	-- Step 52: Vale Screechers: Screecher Spirits
 	-- {quest:3520} Screecher Spirits
 	-- plural, as words: Vale Screechers = {npc:5307} Vale Screecher
-	["Vale Screechers: {quest:3520}"] = "",
+	["Vale Screechers: {quest:3520}"] = "Vale Screecher'lar: {quest:3520}",
 	-- {area:1108} The Forgotten Coast · {area:1114} Ruins of Ravenwind · {area:1105} Feral Scar Vale · {npc:8579} Yeh'kinya · {area:977} Steamwheedle Port
 	-- plural, as words: Vale Screechers = {npc:5307} Vale Screecher
-	["On the ride south back to the {area:1108} dock, Vale Screechers (41-43) glide over the open ground around the {area:1114} and {area:1105}. Kill one, release its spirit before looting, and speak to the friendly spirit that rises — three spirits in all for {npc:8579} in {area:977} on the next guide."] = "",
+	["On the ride south back to the {area:1108} dock, Vale Screechers (41-43) glide over the open ground around the {area:1114} and {area:1105}. Kill one, release its spirit before looting, and speak to the friendly spirit that rises — three spirits in all for {npc:8579} in {area:977} on the next guide."] = "Güneye, {area:1108} iskelesine dönerken Vale Screecher'lar (41-43) {area:1114} ve {area:1105} çevresindeki açık arazide süzülür. Birini öldür, ganimeti almadan önce ruhunu serbest bırak ve beliren dost ruhla konuş — sonraki rehberde {area:977}'taki {npc:8579} için toplam üç ruh.",
 
 	-- Step 53: Boat to Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold
 	["Boat to {area:1116}"] = "{area:1116}'a giden gemi",
 	-- {area:1108} The Forgotten Coast · {area:1116} Feathermoon Stronghold · {quest:2942} The Morrow Stone · {quest:7733} Improved Quality
-	["Ride south-west back to the {area:1108} dock and take the boat to {area:1116} to turn in {quest:2942} and {quest:7733}; the next guide flies straight out from Feathermoon."] = "",
+	["Ride south-west back to the {area:1108} dock and take the boat to {area:1116} to turn in {quest:2942} and {quest:7733}; the next guide flies straight out from Feathermoon."] = "Güneybatıya, {area:1108} iskelesine geri dön ve {quest:2942} ile {quest:7733} görevlerini teslim etmek için gemiyle {area:1116}'a geç; sonraki rehber doğruca Feathermoon'dan uçar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Below ground"] = "Yer altında",

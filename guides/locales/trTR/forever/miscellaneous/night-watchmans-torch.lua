@@ -8,11 +8,11 @@
 return {
 	-- Guide
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood · {item:280612} Night Watchman's Torch
-	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "",
+	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "{item:280612}'ı almak için geceleyin {zone:1431}'ta ölü {npc:271866}'ı bul.",
 
 	-- Step 1: The fallen Night Watch Guard
 	-- {npc:271866} Night Watch Guard
-	["The fallen {npc:271866}"] = "",
+	["The fallen {npc:271866}"] = "Ölü {npc:271866}",
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood
-	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "",
+	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "Ölü {npc:271866}, {zone:1431}'ta yalnızca geceleyin, her seferinde dokuz noktadan birinde belirir. Cesedini bulana kadar döngüyü izle; görev, meşale için orada teslim edilir.",
 }

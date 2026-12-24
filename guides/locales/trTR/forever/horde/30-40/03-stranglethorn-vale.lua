@@ -10,7 +10,7 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "{area:1637}'a uç",
 	-- {area:2408} Shadowprey Village · {area:1637} Orgrimmar
-	["Fly from {area:2408} to {area:1637}."] = "",
+	["Fly from {area:2408} to {area:1637}."] = "{area:2408}'dan {area:1637}'a uç.",
 
 	-- Step 2: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar
@@ -31,7 +31,7 @@ return {
 	["{zone:1454} trainers"] = "{zone:1454} eğitmenleri",
 	["Train while you are in the city."] = "Şehirdeyken eğitim al.",
 	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {area:720} Fray Island
-	["{npc:3354}, {object:172958}: for {area:720} in 30-40/04 (offered from level 30)"] = "",
+	["{npc:3354}, {object:172958}: for {area:720} in 30-40/04 (offered from level 30)"] = "{npc:3354}, {object:172958}: 30-40/04'te {area:720} için (30. seviyeden itibaren sunulur)",
 
 	-- Step 6: Fly to Ratchet
 	-- {area:392} Ratchet
@@ -51,7 +51,7 @@ return {
 	-- {quest:1111} Wharfmaster Dizzywig
 	["{quest:1111}, on the docks"] = "{quest:1111} görevi, rıhtımda",
 	-- {quest:1111} Wharfmaster Dizzywig · {quest:1112} Parts for Kravel · {area:2240} Mirage Raceway
-	["{quest:1111}: {quest:1112}, handed in on the {area:2240} stop in 30-40/04"] = "",
+	["{quest:1111}: {quest:1112}, handed in on the {area:2240} stop in 30-40/04"] = "{quest:1111}: {quest:1112}, 30-40/04'teki {area:2240} durağında teslim edilir",
 
 	-- Step 8: Boat to Booty Bay
 	-- {area:35} Booty Bay
@@ -59,11 +59,11 @@ return {
 
 	-- Step 9: Tokal
 	-- {npc:215643} Tokal · {object:56910} Salty Sailor Tavern · {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
-	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it inside the tavern, a few steps away."] = "",
+	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it inside the tavern, a few steps away."] = "Bibbly'nin bulman için gönderdiği {npc:215643}, {object:56910}'ın yanında bekler. Bir {item:4600} ister: birkaç adım ötede, tavernanın içindeki {npc:2832} satar.",
 	-- {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
 	["{item:4600}, from {npc:2832}"] = "{item:4600}, {npc:2832}'dan",
 	-- {npc:215643} Tokal · {quest:79242} No Honor Among Thieves · {zone:1417} Arathi Highlands
-	["{npc:215643}: {quest:79242}, on the eastern coast of {zone:1417} in 30-40/05"] = "",
+	["{npc:215643}: {quest:79242}, on the eastern coast of {zone:1417} in 30-40/05"] = "{npc:215643}: {quest:79242}, 30-40/05'te {zone:1417}'ın doğu kıyısında",
 
 	-- Step 10: Booty Bay
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:2858} Gringer
@@ -87,7 +87,7 @@ return {
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497}: Arathi için, rotanın ilerisinde",
 	-- {npc:5814} Innkeeper Thulbek
-	["{npc:5814}, by the flight master"] = "",
+	["{npc:5814}, by the flight master"] = "{npc:5814}, uçuş ustasının yanında",
 
 	-- Step 12: Nesingwary's camp
 	["Nesingwary's camp"] = "Nesingwary'nin kampı",
@@ -98,50 +98,50 @@ return {
 	-- {area:100} Nesingwary's Expedition
 	["{area:100}: kill these as you meet them"] = "{area:100}: bunları karşına çıktıkça öldür",
 	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk · Young Stranglethorn Tigers = {npc:681} Young Stranglethorn Tiger · Young Panthers = {npc:683} Young Panther · Stranglethorn Raptors = {npc:685} Stranglethorn Raptor
-	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults."] = "River Crocolisk'ler kampın altındaki nehir boyundadır. Young Stranglethorn Tiger'lar kampın batısında, Young Panther'lar doğusunda dolaşır. Stranglethorn Raptor'lar (33-34) kampın güneybatısındaki açıklıklarda avlanır. Dikkat: raptor yuvasında, yetişkinlere saldırdığında dövüşe katılan yavrular vardır.",
 
 	-- Step 14: Bloodscalp Tusks
 	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
 	["Bloodscalp Tusks"] = "Bloodscalp Tusks",
 	-- {item:4614} Pendant of Myzrael
-	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "",
+	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "Bu döngüde doğudaki dış Bloodscalp kamplarında çalış (kuzeybatı Zul'Kunda'nın içindeki 36-37. seviye Berserker'lardan uzak dur): her Bloodscalp bir diş düşürebilir; {item:4614} nadir düşer — düşerse oku.",
 
 	-- Step 15: Crystal in the Mountains
 	-- {item:4614} Pendant of Myzrael · {quest:635} Crystal in the Mountains
-	["If a {item:4614} dropped from the Bloodscalp trolls, read it to start {quest:635}."] = "",
+	["If a {item:4614} dropped from the Bloodscalp trolls, read it to start {quest:635}."] = "Bloodscalp trollerinden bir {item:4614} düştüyse {quest:635} görevini başlatmak için oku.",
 
 	-- Step 17: Stranglethorn Tigers and Panthers
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
-	["Stranglethorn Tigers and Panthers"] = "",
+	["Stranglethorn Tigers and Panthers"] = "Stranglethorn Tiger ve Panther'lar",
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
-	["Stranglethorn Tigers (32) roam the hills west of the camp and toward {area:37}; Panthers (32) roam the clearings west and south-west of the camp."] = "",
+	["Stranglethorn Tigers (32) roam the hills west of the camp and toward {area:37}; Panthers (32) roam the clearings west and south-west of the camp."] = "Stranglethorn Tiger'lar (32) kampın batısındaki tepelerde ve {area:37}'ye doğru, Panther'lar (32) kampın batı ve güneybatısındaki açıklıklarda dolaşır.",
 
 	-- Step 18: Nesingwary's camp
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "",
+	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "{npc:718} (Shadowmaw Panther'lar 38-40. seviyedeki sonraki Stranglethorn ziyaretini bekler)",
 
 	-- Step 19: Elder Stranglethorn Tigers
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
 	["Elder Stranglethorn Tigers"] = "Elder Stranglethorn Tiger'lar",
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
-	["The Elder Stranglethorn Tigers (34-35) roam the hills south-west of Nesingwary's camp."] = "",
+	["The Elder Stranglethorn Tigers (34-35) roam the hills south-west of Nesingwary's camp."] = "Elder Stranglethorn Tiger'lar (34-35) Nesingwary'nin kampının güneybatısındaki tepelerde dolaşır.",
 
 	-- Step 20: Lake Nazferiti: Venture Co. Geologists
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist
-	["{area:37}: Venture Co. Geologists"] = "",
+	["{area:37}: Venture Co. Geologists"] = "{area:37}: Venture Co. Geologist'ler",
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent
-	["East of the tigers, the Venture Co. Geologists (34-36) who carry Tumbled Crystals work the eastern shore of {area:37}. Stick to the outer eastern camps, well clear of the Venture Co. Agents (39) by the western house."] = "",
+	["East of the tigers, the Venture Co. Geologists (34-36) who carry Tumbled Crystals work the eastern shore of {area:37}. Stick to the outer eastern camps, well clear of the Venture Co. Agents (39) by the western house."] = "Kaplanların doğusunda, Tumbled Crystal taşıyan Venture Co. Geologist'ler (34-36) {area:37}'nin doğu kıyısında çalışır. Doğudaki dış kamplardan şaşma; batı evinin yanındaki Venture Co. Agent'lardan (39) iyice uzak dur.",
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
-	["Tumbled Crystals, eastern shore geologists"] = "",
+	["Tumbled Crystals, eastern shore geologists"] = "Tumbled Crystal'lar, doğu kıyısındaki jeologlar",
 
 	-- Step 21: Nesingwary's camp
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "",
+	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "Kuzeye, kampa dön. {npc:729} (37) ve Shadowmaw Panther'lar (37-38), 38-40. seviyedeki sonraki Stranglethorn ziyaretinde alınır.",
 
 	-- Step 22: Thoroughly Scavenged Supplies
 	-- {object:661516} Thoroughly Scavenged Supplies · {quest:97328} Anything of Value · {area:102} Ruins of Zul'Kunda
@@ -151,22 +151,22 @@ return {
 	-- Step 23: The Savage Coast: Crystal Spine Basilisks
 	-- {area:301} The Savage Coast
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["{area:301}: Crystal Spine Basilisks"] = "",
+	["{area:301}: Crystal Spine Basilisks"] = "{area:301}: Crystal Spine Basilisk'ler",
 	-- {area:301} The Savage Coast · {area:101} Kurzen's Compound
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "",
+	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "Crystal Spine Basilisk'ler (32-34) için malzemeleri geçip batıya, {area:301} kayalıklarına devam et: doğudaki {area:101}'tan uzakta, bu batı şeridinde kal.",
 
 	-- Step 24: Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {quest:189} Bloodscalp Ears · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "",
+	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "{npc:268992}, {area:102}'nın doğu kenarında tutulur; güneydeki Stolen Shipment'lar 24.3,12.2 civarındadır. Hem {quest:189} hem de onun {item:277957}'i için {npc:268992}'ın doğusunda, 26.3,13.4 civarındaki Bloodscalp Beastmaster, Mystic ve Scout'ları (34-35) öldür; daha içerideki Berserker ve Headhunter'lardan (36-37) uzakta, güney ve doğu kenarlarında kal. Anahtarın düşme şansı azdır (~%5): kulakların tamamlandığında hâlâ düşmediyse {npc:268992}'ı atlayıp devam edebilirsin.",
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
-	["Stolen Shipments, in the southern ruins"] = "",
+	["Stolen Shipments, in the southern ruins"] = "Stolen Shipment'lar, güney harabelerinde",
 	-- {quest:189} Bloodscalp Ears · {npc:268992} Zimmix Sputterspark
-	["{quest:189}, alongside {npc:268992}'s key"] = "",
+	["{quest:189}, alongside {npc:268992}'s key"] = "{quest:189}, {npc:268992}'ın anahtarıyla birlikte",
 	-- {item:277957} Primitive Key · {npc:268992} Zimmix Sputterspark
 	-- plural, as words: Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "",
+	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "{item:277957}, {npc:268992}'ın doğusundaki Bloodscalp Beastmaster ve Scout'lardan",
 
 	-- Step 25: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
@@ -178,15 +178,15 @@ return {
 
 	-- Step 26: The Vile Reef
 	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
-	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
-	["Underwater, outer western reef edge away from Gazban"] = "",
+	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "Zul'Kunda'dan {area:301} boyunca güneye git ve deniz tabanındaki {object:58}'dan {item:4094}'ı almak için {area:104}'in batı dış kenarına (23.5,22.5 ile 24.2,22.4 arası) yüz. Doğu harabelerinde devriye gezen Gazban'dan (40) iyice uzakta, batı dış tarafında kal.",
+	["Underwater, outer western reef edge away from Gazban"] = "Su altında, Gazban'dan uzakta, resifin batı dış kenarı",
 
 	-- Step 27: Grom'gol
 	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
-	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
+	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "Güneye, {area:35}'e uçmadan önce {npc:2497}'nın dişlerini ve {npc:2519}'in {area:104} tabletini teslim etmek ve çantalarını boşaltmak için güneydoğuya, {object:3202}'a dön.",
 	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
+	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "Lashtail Raptor'lar, Snapjaw Crocolisk'ler, Mosh'Ogg ogreleri, Kurzen Compound, Headhunting, Bloody Bone Necklace'lar, Shadowmaw Panther'lar, {npc:729} ve {zone:1435}, 38-40. seviyedeki Stranglethorn dönüşünde birlikte yapılır.",
 
 	-- Step 28: Fly to Booty Bay
 	-- {area:35} Booty Bay
@@ -207,7 +207,7 @@ return {
 
 	-- Step 30: Boat to Ratchet
 	-- {area:392} Ratchet
-	["Boat to {area:392}"] = "",
+	["Boat to {area:392}"] = "{area:392} gemisi",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["After {npc:729}, back here: the next guide takes the zeppelin to {zone:1454} from the tower on the west side of the camp."] = "{npc:729}'dan sonra buraya dön: sonraki rehberde, kampın batı tarafındaki kuleden {zone:1454} zeplinine biniyorsun.",

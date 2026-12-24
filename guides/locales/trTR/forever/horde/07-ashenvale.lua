@@ -10,7 +10,7 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["Fly to {area:2897}"] = "{area:2897} karakoluna uç",
 	-- {area:392} Ratchet · {area:378} Camp Taurajo · {area:2897} Zoram'gar Outpost
-	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "",
+	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "{area:392} uçuş ustasından (ya da Crossroads / {area:378} uçuş ustasından) {area:2897}'a uç.",
 
 	-- Step 2: Zoram'gar Outpost
 	-- {npc:12736} Je'neu Sancrea · {npc:12757} Karang Amakkar · {npc:12721} Mitsuwa
@@ -90,7 +90,7 @@ return {
 	-- Step 19: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners · {npc:12676} Sharptalon
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "Gece elfi {quest:6503} (23-24) kereste kampının güneybatısındaki ormanda pusudadır; {npc:12676}'un devriye yolunun ve daha güneydoğudaki Severed Sleeper'ların batısında kal, gizlenmiş gözcülere dikkat et.",
 
 	-- Step 20: Warsong lumber camp
 	-- {npc:12867} Kuray'bin
@@ -110,7 +110,7 @@ return {
 	["Felmusk satyrs"] = "Felmusk satyr'ları",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	-- was: ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "Splintertree'nin kuzeybatısında Felmusk satyr'ları ormanda kamp kurmuş. Her satyr boynuz düşürebilir. Dikkat: Felmusk Rogue ve Shadowstalker'lar gizlilik içinde dolaşır ve savaşa uyarı vermeden katılır."
-	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "",
+	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "Splintertree'nin kuzeybatısında, Felmusk satyr'ları (25-27) ormanda kamp kurmuş. Her satyr boynuz düşürebilir. Dikkat: Felmusk Rogue ve Shadowstalker'lar gizlenerek dolaşır ve uyarı vermeden dövüşlere katılır.",
 
 	-- Step 26: Shadumbra
 	-- {npc:12677} Shadumbra · {area:426} Raynewood Retreat
@@ -147,9 +147,9 @@ return {
 
 	-- Step 32: Ordanus
 	-- {area:426} Raynewood Retreat · {npc:4273} Keeper Ordanus · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "",
+	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "Grubunla: kuzeydoğuya, Splintertree'ye dönerken {npc:4273} (29) ve muhafızları için {area:426}'teki kuleye uğra. Braelyn, {zone:1443}'a girerken {area:460}'te kellesini alır.",
 	-- {item:5686} Ordanus' Head · {area:426} Raynewood Retreat
-	["{item:5686}, in the tower at {area:426}"] = "",
+	["{item:5686}, in the tower at {area:426}"] = "{item:5686}, {area:426}'teki kulede",
 
 	-- Step 33: Sharptalon
 	-- {npc:12676} Sharptalon
@@ -169,7 +169,7 @@ return {
 
 	-- Step 43: Skywatcher Plateau
 	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "Earthen Ring kampı ve üç görevi yukarıda, {zone:1456}'ın kuzeyindeki {area:17045}'dadır. {zone:1456}'tan bir asansörle in ve oku platonun kuzey ucuna dolanıp rampadan üstüne çıkana kadar izle.",
 	["North of Thunder Bluff"] = "Thunder Bluff'ın kuzeyi",
 
 	-- Step 45: The Earthen Ring
@@ -217,10 +217,10 @@ return {
 
 	-- Step 54: Cairne Bloodhoof
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057} stands in his tent on the central rise."] = "",
+	["{npc:3057} stands in his tent on the central rise."] = "{npc:3057}, orta yükseltideki çadırındadır.",
 	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
 	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "{area:1638}'taki {npc:3057} ile konuş: {quest:93739}"
-	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "{zone:1456}'taki {npc:3057} ile konuş: {quest:93739}",
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "{npc:3057} ile konuş",
 
@@ -264,17 +264,17 @@ return {
 
 	-- Step 63: Feegly the Exiled
 	-- {area:485} Great Lift · {npc:3421} Feegly the Exiled · {area:359} Bael Modan · {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox · {area:2157} Bael'dun Keep
-	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "",
+	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "{area:485} yolunun hemen doğusunda, {npc:3421}, {area:359}'ın güneyinde kamp kurmuş: {item:5038}'u, {area:2157} içindeki {object:3646}'tadır.",
 
 	-- Step 64: The Tear of the Moons
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
-	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "",
+	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "{area:2157}'in orta salonunda {npc:3414} (30), kasasının yanındadır. Önce yakındaki Officer'ları (26) ve Rifleman'ları (24-25) temizle, sonra Twinbraid ile tek başına dövüş ve kasayı aç.",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
-	["{item:5038}, from {object:3646}"] = "",
+	["{item:5038}, from {object:3646}"] = "{item:5038}, kaynak: {object:3646}",
 
 	-- Step 65: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift
-	["Back south to {npc:3421}, then head west to the {area:485}."] = "",
+	["Back south to {npc:3421}, then head west to the {area:485}."] = "Güneye, {npc:3421}'a dön, sonra batıya, {area:485}'e git.",
 
 	-- Step 66: Great Lift
 	-- {npc:12576} Grish Longrunner · {npc:10079} Brave Moonhorn · {area:485} Great Lift · {area:484} Freewind Post
@@ -407,7 +407,7 @@ return {
 
 	-- Step 90: Incendia Agave
 	-- {area:2237} Whitereach Post · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle · {npc:216463} Ailgrha Splittusk
-	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "",
+	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "Doğuya, {area:2237}'u yeniden geçerek: {item:12732}, {area:2097}'ın altındaki Grimtotem kamplarının kuzeybatı kenarı boyunca yerde yetişir. Doğuya ilerlemek yerine bu dört kuzeybatı bitkisinde kal ve yeniden çıkmalarını bekle.\nDikkat: Ravaging elementalleri (38-40) ve {npc:216463} (38, elit) kampların güney ve doğusunu, yaklaşık 36,35'ten itibaren tutar: agave'leri onların ötesine kadar izleme.",
 
 	-- Step 91: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
@@ -427,13 +427,13 @@ return {
 
 	-- Step 93: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "{zone:1456}'a uçmadan önce uçuş ustasının yanında {quest:1153} görevini teslim etmek için {area:378}'ya uç.",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "{area:484} uçuş ustası",
 
 	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master."] = "",
+	["{npc:3433} takes the ore sample beside the flight master."] = "{npc:3433}, cevher örneğini uçuş ustasının yanında alır.",
 
 	-- Step 95: Fly to Thunder Bluff
 	-- {area:378} Camp Taurajo
@@ -441,12 +441,12 @@ return {
 
 	-- Step 96: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "{area:1641}'daki {npc:3441}, {quest:1131}'in kaburgasını alır. Frostmaw, {zone:1417}'dan hemen önceki {zone:1456} durağını bekler.",
 
 	-- Step 97: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
 	-- was: ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "{npc:4046}, köprülerin karşısında doğudaki {area:1639} üzerinde durur. Sonraki görevi Arikara, seni {area:2097} zirvesine ve Whitereach'e geri gönderir: alma, rota oraya geri dönmez."
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "{npc:4046}, köprülerin doğusundaki {area:1639}'dadır. Sonraki görevi Arikara, {area:2097}'a ve Whitereach'e geri gider: bırak, rota oraya dönmez. Sonraki rehber {zone:1456}'tan uçar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237}: the {item:12732} grows on the ground among the Grimtotem camps below {area:2097}. Start with the three plants close together at the camps' north-western edge, where the arrow points, and stay on that side; the agave comes back while you work.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "Doğuya dönüp {area:2237} karakolunu geç: {item:12732}, {area:2097} zirvesinin altındaki Grimtotem kamplarının arasında yerde yetişir. Okun gösterdiği yerde, kampların kuzeybatı kenarında birbirine yakın üç bitkiyle başla ve o tarafta kal; sen çalışırken agave yeniden çıkar.\nDikkat: Ravaging elementaller (38-40) ve {npc:216463} (38, elit), yaklaşık 36,35'ten itibaren kampların güneyini ve doğusunu tutar: agave peşinde onları geçme.",

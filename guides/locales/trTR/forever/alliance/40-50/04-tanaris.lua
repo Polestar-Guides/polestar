@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1446} Tanaris
-	["{zone:1446} & South-west Azshara"] = "",
+	["{zone:1446} & South-west Azshara"] = "{zone:1446} ve güneybatı Azshara",
 
 	-- Step 2: Mirage Raceway
 	-- {area:2240} Mirage Raceway · {area:439} Shimmering Flats · {zone:1441} Thousand Needles · {npc:4454} Fizzle Brassbolts · {npc:4630} Pozzik · {npc:4709} Zamek · {quest:1137} News for Fizzle
@@ -16,11 +16,11 @@ return {
 	-- {npc:4454} Fizzle Brassbolts · {quest:1137} News for Fizzle · {zone:1418} Badlands
 	["{npc:4454}: {quest:1137}, from Martek in the {zone:1418}"] = "{npc:4454}: {quest:1137}, {zone:1418} bölgesindeki Martek'ten",
 	-- {npc:4630} Pozzik · {quest:1183} Goblin Sponsorship · {npc:2496} Baron Revilgaz · {area:35} Booty Bay
-	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "",
+	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "{npc:4630}: {quest:1183}, veren: {npc:2496}, yer: {area:35}",
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
 	["{npc:4706}, beside {npc:4630}"] = "{npc:4630}'in yanında {npc:4706}",
 	-- {npc:4706} Razzeric
-	["{npc:4706}: the shipping crate sits beside Goodsteel's crate outside Theramore, on the Un'Goro guide"] = "",
+	["{npc:4706}: the shipping crate sits beside Goodsteel's crate outside Theramore, on the Un'Goro guide"] = "{npc:4706}: nakliye sandığı, Un'Goro rehberinde, Theramore'un dışındaki Goodsteel'in sandığının yanındadır",
 
 	-- Step 4: Gadgetzan
 	-- {area:439} Shimmering Flats · {zone:1446} Tanaris · {area:976} Gadgetzan
@@ -28,21 +28,21 @@ return {
 	-- {quest:2864} Tran'rek
 	["{quest:2864}, north side of town"] = "{quest:2864}, kasabanın kuzey tarafında",
 	-- {npc:7564} Marin Noggenfogger · {area:980} Thistleshrub Valley · {npc:5955} Tooga
-	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {area:980} right beside {npc:5955}"] = "",
+	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {area:980} right beside {npc:5955}"] = "{npc:7564}: {area:980}'nin kuzey kenarında, {npc:5955}'nın hemen yanındaki Dew Collector'lar (47-48)",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}, by the water tower"] = "{npc:7407}, su kulesinin yanında",
 	-- {npc:7408} Spigot Operator Luglunket
 	["{npc:7408}, next to him"] = "{npc:7408}, hemen yanında",
 	-- {npc:14743} Jhordy Lapforge · {quest:97536} Gnomish Garbage
-	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "",
+	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "{npc:14743}: {quest:97536}, sandığı çölde beş ayrı yere boşalt",
 	-- {npc:7763} Curgle Cranklehop · {quest:2944} The Super Snapper FX · {zone:1425} Hinterlands
-	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "",
+	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "{npc:7763}: {quest:2944}, {zone:1425} kıyısında Gammerita'nın fotoğrafını çek",
 
 	-- Step 5: The Super Egg-O-Matic
 	-- {item:8564} Hippogryph Egg · {zone:1444} Feralas · {object:142071} Egg-O-Matic · {area:976} Gadgetzan
-	["Drop the {item:8564} from {zone:1444} into the {object:142071} in the middle of {area:976}."] = "",
+	["Drop the {item:8564} from {zone:1444} into the {object:142071} in the middle of {area:976}."] = "{zone:1444}'tan aldığın {item:8564}'ı {area:976}'ın ortasındaki {object:142071}'e bırak.",
 	-- {object:142071} Egg-O-Matic
-	["{object:142071}, in the middle of town"] = "",
+	["{object:142071}, in the middle of town"] = "{object:142071}, kasabanın ortasında",
 
 	-- Step 6: Gadgetzan
 	-- {area:978} Zul'Farrak · {quest:2864} Tran'rek · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod
@@ -51,9 +51,9 @@ return {
 	-- Step 7: Steamwheedle Port
 	["Ride east across the dunes to the goblin harbour on the north-east coast."] = "Kum tepelerini aşarak doğuya, kuzeydoğu kıyısındaki goblin limanına git.",
 	-- {npc:260405} Wharfmaster Steamfizzle
-	["{npc:260405}, on the pier"] = "",
+	["{npc:260405}, on the pier"] = "{npc:260405}, iskelede",
 	-- {npc:260857} Tazzik · {npc:220984} Fizbuz Mithril · {area:976} Gadgetzan
-	["{npc:260857}: for {npc:220984} in {area:976}"] = "",
+	["{npc:260857}: for {npc:220984} in {area:976}"] = "{npc:260857}: {area:976}'daki {npc:220984} için",
 	["The Wanted poster beside him"] = "Yanındaki Wanted ilanı",
 	-- {npc:7847} Caliph Scorpidsting · {area:976} Gadgetzan
 	["The same poster: {npc:7847} comes much later, after {area:976}"] = "Aynı ilan: {npc:7847} çok daha sonra, {area:976}'dan sonra gelir",
@@ -64,11 +64,11 @@ return {
 	-- {npc:7881} Stoley
 	["{npc:7881}, in the port's tavern; inside"] = "{npc:7881}, limanın meyhanesinde; içeride",
 	-- {npc:8579} Yeh'kinya · {zone:1444} Feralas · {zone:1448} Felwood
-	["{npc:8579}: the screechers live in {zone:1444}, on the {zone:1448} guide's {zone:1444} pass"] = "",
+	["{npc:8579}: the screechers live in {zone:1444}, on the {zone:1448} guide's {zone:1444} pass"] = "{npc:8579}: screecher'lar {zone:1444}'ta, {zone:1448} rehberinin {zone:1444} geçişinde",
 
 	-- Step 8: Gnomish Garbage
 	-- {area:976} Gadgetzan
-	["On the ride west back toward {area:976}, stop five times out in the open desert, away from town and away from earlier dump sites."] = "",
+	["On the ride west back toward {area:976}, stop five times out in the open desert, away from town and away from earlier dump sites."] = "Batıya, {area:976}'a dönerken açık çölde, kasabadan ve önceki boşaltma yerlerinden uzakta beş kez dur.",
 
 	-- Step 9: Noonshade Ruins: kill these as you meet them
 	-- {area:1937} Noonshade Ruins
@@ -79,7 +79,7 @@ return {
 
 	-- Step 10: Gadgetzan
 	-- {npc:220984} Fizbuz Mithril · {npc:260857} Tazzik · {area:977} Steamwheedle Port
-	["{npc:220984}: confront {npc:260857} back at {area:977}"] = "",
+	["{npc:220984}: confront {npc:260857} back at {area:977}"] = "{npc:220984}: {area:977}'taki {npc:260857} ile yüzleş",
 
 	-- Step 11: Waterspring Field
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting
@@ -100,7 +100,7 @@ return {
 	-- {area:35} Booty Bay · {zone:1425} Hinterlands
 	["\"Sea Wolf\" MacKinley in {area:35}: the route takes you there at the end of the {zone:1425} guide, keep it"] = "{area:35}'deki \"Sea Wolf\" MacKinley: rota seni oraya {zone:1425} rehberinin sonunda götürür, elinde tut",
 	-- {npc:260857} Tazzik · {zone:2548} Riverglades
-	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "",
+	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "{npc:260857}'in devam görevi {zone:2548}'e geri gönderir: atla.",
 
 	-- Step 14: Ship Schedules
 	-- {item:9250} Ship Schedule · {npc:7882} Security Chief Bilgewhizzle
@@ -145,29 +145,29 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm reveals the {quest:3161} mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby."] = "",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm reveals the {quest:3161} mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby."] = "Kazı kampı güneydeki {area:1938}'dadır. {npc:7771}'ın dedektör miğferi, kampın çevresindeki ve güneybatıda ogrelere doğru uzanan {quest:3161} tümseklerini gösterir: biri kazılınca sonraki yakında belirir.",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "{npc:7771}: {quest:3380}, Feathermoon'daki Angelas'tan",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {zone:1452} Winterspring
-	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "",
+	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "{npc:7771}: {item:10556}, {area:392}'tedir; onu burada teslim eden {zone:1452} rehberinin geçişindedir: elinde tut",
 
 	-- Step 26: Dunemaul Compound
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
-	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "",
+	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "Güneybatıya, ogre kampına git ve güney ucunda kal (Dunemaul Ogre'ler, 45-46); içerideki Brute'lar, Enforcer'lar ve Gor'marok Un'Goro rehberini bekler.",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}, herhangi bir Dunemaul ogre'undan düşer",
 
 	-- Step 27: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Thistleshrub Dew Collectors"] = "",
+	["Thistleshrub Dew Collectors"] = "Thistleshrub Dew Collector'lar",
 	-- {area:980} Thistleshrub Valley · {item:8428} Laden Dew Gland
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
+	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "Batıya, {area:980}'nin 28.2,62.9 civarındaki kuzey kenarına git ve bir {item:8428} çıkana kadar Thistleshrub Dew Collector'ları (47-48) dış kenardan tek tek çek; vadinin içindeki Rootshaper'ları (49-50) Un'Goro rehberine bırak.",
 
 	-- Step 28: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Küçük kaplumbağa {npc:5955}, {quest:3362}'nin batı kenarında birkaç nokta arasında dolaşıyor: onu bulana kadar ok bir noktadan diğerine geçer. Onu kenardan al ve Thistleshrub'lara (48-50) bulaşma."
-	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
+	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Küçük kaplumbağa {npc:5955}, {area:980}'nin batı kenarında birkaç nokta arasında gezer: ok, onu bulana kadar birinden ötekine geçer. Onu kenardan al ve Thistleshrub'lara (48-50) dokunma.",
 
 	-- Step 29: Tooga's escort
 	-- {npc:5955} Tooga
@@ -188,13 +188,13 @@ return {
 
 	-- Step 32: Gadgetzan
 	-- {quest:2641} Sprinkle's Secret Ingredient · {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "",
+	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "{quest:2641}: {zone:1425} gölündeki {item:8526}, sonraki rehber",
 
 	-- Step 33: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
-	["Fly to {area:3137}"] = "",
+	["Fly to {area:3137}"] = "Şuraya uç: {area:3137}",
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara
-	["Fly north directly to {area:3137} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
+	["Fly north directly to {area:3137} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "Eastern Kingdoms'a geçmeden önce güneybatı {zone:1447}'nın 45-48. seviye görevlerini bitirmek için doğrudan kuzeye, {area:3137}'a uç.",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "{area:976} uçuş ustası",
 
@@ -202,59 +202,59 @@ return {
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "{area:415}'a uç",
 	-- {area:415} Astranaar · {zone:1447} Azshara
-	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
+	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "Eastern Kingdoms'a geçmeden önce güneybatı {zone:1447}'nın 45-48. seviye görevlerini bitirmek için kuzeye, {area:415}'a uç.",
 
 	-- Step 35: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "{zone:1447}'ya giriş",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:3137} Talrendis Point · {area:1235} Shadowsong Shrine
-	["From {area:415}, ride east along the road past {area:2358} into {zone:1447}: {npc:11548} stands at the border, and {area:3137} and {area:1235} lie just inside {zone:1447}'s south-west corner."] = "",
+	["From {area:415}, ride east along the road past {area:2358} into {zone:1447}: {npc:11548} stands at the border, and {area:3137} and {area:1235} lie just inside {zone:1447}'s south-west corner."] = "{area:415}'dan yol boyunca doğuya, {area:2358}'u geçerek {zone:1447}'ya gir: {npc:11548} sınırdadır, {area:3137} ve {area:1235} da {zone:1447}'nın güneybatı köşesinin hemen içindedir.",
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "Yol boyunca doğuya, {area:1235}'a",
 
 	-- Step 36: Shadowsong Shrine
 	-- {npc:11548} Loh'atu · {zone:1440} Ashenvale · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
-	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "",
+	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "{npc:11548}, {zone:1440} sınırındadır; {area:1235} hemen doğuda, {area:3137}'un güneyindedir.",
 
 	-- Step 38: Highborne ghosts
-	["Highborne ghosts"] = "",
+	["Highborne ghosts"] = "Highborne hayaletleri",
 	-- {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Highborne Apparitions = {npc:6116} Highborne Apparition
-	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "",
+	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "Highborne Apparition'lar (45-46) ve Lichling'ler (46-47) {area:3137}'un hemen güneydoğusundaki {area:1235} harabelerinde dolaşır.",
 
 	-- Step 39: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "Mosshoof Runners",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner · Mosshoof Stags = {npc:8760} Mosshoof Stag
-	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "",
+	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "Mosshoof Runner'lar (45-47) satyr'lara giden yolda, {area:3137}'un kuzeydoğusundaki tepelerde otlar; daha kuzeydeki Mosshoof Stag'lerin (49-51) güneybatısında kal.",
 
 	-- Step 40: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}: bunları karşına çıktıkça öldür",
 	-- {npc:222478} Sentinel Keldara Sunblade
-	["The Haldarr satyrs (45-47) hold the camp north-east of the shrine. {npc:222478} is held inside the satyrs' camp: free her and walk her out."] = "",
+	["The Haldarr satyrs (45-47) hold the camp north-east of the shrine. {npc:222478} is held inside the satyrs' camp: free her and walk her out."] = "Haldarr satyr'ları (45-47) tapınağın kuzeydoğusundaki kampı tutar. {npc:222478} satyr'ların kampında tutsaktır: onu serbest bırak ve dışarı çıkar.",
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}, kampta",
 
 	-- Step 41: The western shore
 	["The western shore"] = "Batı kıyısı",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
-	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "",
+	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "Spitelash Warrior'lar (46-47) ve Screamer'lar (47-48), kuzeydeki yüksek seviyeli kamplardan uzakta, satyr'ların kuzeydoğusundaki güneybatı kıyısını tutar.",
 
 	-- Step 42: Talrendis Point
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1452} Winterspring
-	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "",
+	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "Güneybatıya, {area:3137}'a geri dön. Daha yüksek seviyeli {zone:1447} devam görevlerini (88809, 88821, 89013) {zone:1452} rehberindeki tek seferlik {zone:1447} geçişine bırak.",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
-	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "",
+	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "{npc:239822}: {quest:92345}, {zone:1448} rehberinde {zone:1457}'taki {npc:4217} için: elinde tut",
 
 	-- Step 44: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}'e uç",
 	-- {area:3137} Talrendis Point · {area:442} Auberdine · {area:150} Menethil Harbor · {area:271} Southshore · {area:348} Aerie Peak
-	["Fly west from {area:3137} to {area:442} for the boat to {area:150}, then on to {area:271} and {area:348}."] = "",
+	["Fly west from {area:3137} to {area:442} for the boat to {area:150}, then on to {area:271} and {area:348}."] = "{area:150} gemisi için {area:3137}'tan batıya, {area:442}'e uç, sonra {area:271} ve {area:348}'e devam et.",
 	-- {area:3137} Talrendis Point
-	["{area:3137} flight master"] = "",
+	["{area:3137} flight master"] = "{area:3137} uçuş ustası",
 
 	-- Step 45: Boat to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -280,33 +280,33 @@ return {
 
 	-- Step 49: Orphan Matron Aria
 	-- {area:271} Southshore · {npc:34365} Orphan Matron Aria · {area:279} Dalaran · {area:1438} Nethergarde Keep · {zone:1427} Searing Gorge · {quest:96609} A Taste of Home · {npc:29049} Arille Azuregaze · {zone:1447} Azshara
-	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "",
+	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "{area:271}'dan kuzeybatıya, sınırı geçip {area:279}'ın dışındaki {npc:34365}'ya git: mesajı, {zone:1427} rehberinin başladığı {area:1438}'e gider. {zone:1447}'daki Blood Elf'ler için surların hemen yanındaki {npc:29049}'dan {quest:96609} görevini al.",
 	-- {npc:34365} Orphan Matron Aria · {quest:96797} The Orphan · {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep
-	["{npc:34365}: {quest:96797}, for {npc:266524} at {area:1438}"] = "",
+	["{npc:34365}: {quest:96797}, for {npc:266524} at {area:1438}"] = "{npc:34365}: {quest:96797}, {area:1438}'teki {npc:266524} için",
 	-- {npc:29049} Arille Azuregaze · {quest:96609} A Taste of Home · {item:274966} Silvermoon Shimmerwine · {zone:1447} Azshara
-	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "",
+	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "{npc:29049}: {quest:96609}, 50-60/03-winterspring'de {zone:1447}'daki Blood Elf'lerden {item:274966}",
 
 	-- Step 50: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
 	-- was: ["No flight path to {area:348} yet: ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "Henüz {area:348} uçuş noktan yok: {area:271}'dan kuzeydoğuya çıkan yoldan {zone:1425} bölgesine git; {area:348} sınırın hemen ötesinde."
-	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "",
+	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "{area:271}'dan kuzeydoğuya, {zone:1425} yoluna çık; {area:348} sınırın hemen ötesindedir.",
 
 	-- Step 51: Aerie Peak
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
-	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "",
+	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "{npc:5635} tepede divan kurar, {quest:1450} kuşhaneyle ilgilenir, {npc:7884} içeridedir, {npc:270054} ise {area:349}'te bekler.",
 	-- {quest:1450} Gryphon Master Talonaxe
 	["{quest:1450}, inside"] = "{quest:1450}, içeride",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:2988} Witherbark Cages · {area:355} The Altar of Zul
-	["{quest:1450}: {quest:2988}, opens {area:355}"] = "",
+	["{quest:1450}: {quest:2988}, opens {area:355}"] = "{quest:1450}: {quest:2988}, {area:355}'u açar",
 	-- {npc:7884} Fraggar Thundermantle
 	["{npc:7884}, inside"] = "{npc:7884}, içeride",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:86620} Fledgling Rescue · {area:348} Aerie Peak
 	-- was: ["{npc:5636}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{npc:5636}: {quest:86620}; yumurtalar {area:348}'in hemen doğusundaki tepelerde"
-	["{quest:1450}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "",
+	["{quest:1450}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{quest:1450}: {quest:86620}, yumurtalar {area:348}'in hemen doğusundaki tepelerdedir",
 	-- {npc:270263} Farseer Maret Firetend · {quest:86616} Repurposed Totems · {area:355} The Altar of Zul
 	["{npc:270263}, just east of the aviary: {quest:86616}, from the {area:355}'s Soothsayers"] = "{npc:270263}, kuşhanenin hemen doğusunda: {quest:86616}, {area:355}'daki Soothsayer'lardan",
 	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {quest:86615} Treaty Obligations
-	["{npc:270054}, inside {area:349}: {quest:86615}"] = "",
+	["{npc:270054}, inside {area:349}: {quest:86615}"] = "{area:349}'in içindeki {npc:270054}: {quest:86615}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Class trainer"] = "Sınıf eğitmeni",

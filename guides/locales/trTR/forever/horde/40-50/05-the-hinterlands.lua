@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {area:16727} Powderfuse Port · {zone:1427} Searing Gorge · {zone:1425} The Hinterlands · {zone:1434} Stranglethorn Vale
-	["{area:16727} and {zone:1427} first, then the {zone:1425} and {zone:1434}."] = "",
+	["{area:16727} and {zone:1427} first, then the {zone:1425} and {zone:1434}."] = "Önce {area:16727} ve {zone:1427}, sonra {zone:1425} ve {zone:1434}.",
 
 	-- Step 1: Boat to Powderfuse Port
 	-- {area:16727} Powderfuse Port
@@ -16,29 +16,29 @@ return {
 
 	-- Step 2: Powderfuse Port: Overseas Delivery
 	-- {npc:255897} Friz Frazzlespark · {quest:95144} Overseas Delivery · {npc:7733} Innkeeper Fizzgrimble · {area:976} Gadgetzan
-	["{npc:255897}: {quest:95144}, from {npc:7733} in {area:976}"] = "",
+	["{npc:255897}: {quest:95144}, from {npc:7733} in {area:976}"] = "{npc:255897}: {quest:95144}, veren: {npc:7733}, yer: {area:976}",
 	-- {npc:255897} Friz Frazzlespark · {quest:95327} All's Well That Ends Well · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
-	["{npc:255897}: {quest:95327}, from {npc:3945} in {area:35}"] = "",
+	["{npc:255897}: {quest:95327}, from {npc:3945} in {area:35}"] = "{npc:255897}: {quest:95327}, veren: {npc:3945}, yer: {area:35}",
 
 	-- Step 3: Powderfuse Port: Eastsea pirates
 	-- {area:16727} Powderfuse Port
-	["{area:16727}: Eastsea pirates"] = "",
+	["{area:16727}: Eastsea pirates"] = "{area:16727}: Eastsea korsanları",
 	-- {npc:259961} Wharfmaster Whizzbuzz · {npc:257915} Eastsea Raider · {quest:95124} Admiral Lamora
-	["{npc:259961} on the north pier has the level 44-45 {npc:257915} and {quest:95124} finale ready now that you are on-level."] = "",
+	["{npc:259961} on the north pier has the level 44-45 {npc:257915} and {quest:95124} finale ready now that you are on-level."] = "Artık kendi seviyende olduğun için kuzey iskelesindeki {npc:259961}'ın 44-45. seviye {npc:257915} ve {quest:95124} finali hazır.",
 
 	-- Step 4: The pirates' second wave
 	["The pirates' second wave"] = "Korsanların ikinci dalgası",
 	-- {npc:259758} Gul'gash
-	["North along the coast from the port: the Eastsea raiders (44-45) and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Watch for {npc:259758} on these cliffs."] = "",
+	["North along the coast from the port: the Eastsea raiders (44-45) and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Watch for {npc:259758} on these cliffs."] = "Limandan kıyı boyunca kuzeye: Eastsea raider'ları (44-45) ve bombardier'ları, korsan kampının batısındaki yamaçlarda barut fıçılarının arasında mevzilenmiş. Bu kayalıklarda {npc:259758}'a dikkat et.",
 
 	-- Step 5: Powderfuse Port: Admiral Lamora
 	-- {npc:259961} Wharfmaster Whizzbuzz
-	["Back to {npc:259961} on the north pier."] = "",
+	["Back to {npc:259961} on the north pier."] = "Kuzey iskelesindeki {npc:259961}'a dön.",
 
 	-- Step 6: The pirates' ships
 	["The pirates' ships"] = "Korsan gemileri",
 	-- {quest:95124} Admiral Lamora
-	["Three ships lie moored below the pirates' camp, south to north. {quest:95124} (45) walks the middle ship's top deck; her loot chest is below deck."] = "",
+	["Three ships lie moored below the pirates' camp, south to north. {quest:95124} (45) walks the middle ship's top deck; her loot chest is below deck."] = "Korsan kampının altında, güneyden kuzeye üç gemi demirlidir. {quest:95124} (45) ortadaki geminin üst güvertesinde yürür; ganimet sandığı alt güvertededir.",
 	-- {item:268505} Remote Explosive Charge
 	["Plant a {item:268505} on the southern ship"] = "Güneydeki gemiye bir {item:268505} yerleştir",
 	-- {item:268505} Remote Explosive Charge
@@ -69,10 +69,10 @@ return {
 
 	-- Step 13: The Cauldron's slavers
 	-- {area:246} The Cauldron
-	["{area:246}'s slavers"] = "",
+	["{area:246}'s slavers"] = "{area:246}'ın köle tacirleri",
 	-- {area:1446} Thorium Point · {npc:228721} Lieutenant Skarresh
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster
-	["Ride south from {area:1446} into the Cauldron: stay south of {area:1446}'s ramp to keep clear of {npc:228721} (58-60). The Dark Iron Taskmasters and Slavers drive the slaves on the southern paths."] = "",
+	["Ride south from {area:1446} into the Cauldron: stay south of {area:1446}'s ramp to keep clear of {npc:228721} (58-60). The Dark Iron Taskmasters and Slavers drive the slaves on the southern paths."] = "{area:1446}'ten güneye, Cauldron'a in: {npc:228721}'ten (58-60) uzak durmak için {area:1446}'in rampasının güneyinde kal. Dark Iron Taskmaster ve Slaver'lar köleleri güney patikalarında çalıştırır.",
 
 	-- Step 14: Velarok Windblade
 	-- {npc:8479} Velarok Windblade · {area:1446} Thorium Point
@@ -81,17 +81,17 @@ return {
 	-- Step 17: Searing Gorge: Heavy War Golems (Cauldron rim)
 	-- {zone:1427} Searing Gorge
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["{zone:1427}: Heavy War Golems (Cauldron rim)"] = "",
+	["{zone:1427}: Heavy War Golems (Cauldron rim)"] = "{zone:1427}: Heavy War Golem'ler (Cauldron kenarı)",
 	-- {item:10511} Golem Oil · {npc:8283} Slave Master Blackheart · {npc:14621} Overseer Maltorius
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "",
+	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "Heavy War Golem'ler Cauldron'ın kenarında ve tabanında devriye gezer. {item:10511} da düşürürler.\nDikkat: tek tek çek. Kenarda {npc:8283}'a, aşağıda Dark Iron Sentry'lere, {npc:14621}'a ve Scald'a dikkat et.",
 
 	-- Step 18: Searing Gorge: Hearts of Flame
 	-- {zone:1427} Searing Gorge
-	["{zone:1427}: Hearts of Flame"] = "",
+	["{zone:1427}: Hearts of Flame"] = "{zone:1427}: Heart of Flame'ler",
 	-- {area:1443} Slag Pit
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental · Infernus Siege Giants = {npc:228722} Infernus Siege Giant
-	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "",
+	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "Cauldron'ın doğusundaki lav düzlüklerinde Magma ve Blazing Elemental'lar Heart of Flame düşürür.\nDikkat: devriye gezen Infernus Siege Giant'lara ve {area:1443}'teki elitlere dikkat et.",
 
 	-- Step 19: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
@@ -99,7 +99,7 @@ return {
 	-- {item:11818} Grimesilt Outhouse Key · {area:1443} Slag Pit
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Searing Lava Spiders = {npc:5858} Searing Lava Spider · Incendosaurs = {npc:9318} Incendosaur · Dark Iron Slavers = {npc:5844} Dark Iron Slaver
 	-- was: ["Heavy War Golems patrol the Cauldron below {npc:8479} and drop the oil; the Magma and Blazing Elementals drifting among them drop the hearts. The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it.\nThe Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.\n{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.\nCareful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time."] = "Heavy War Golem'ler {npc:8479}'in aşağısındaki Cauldron'da devriye gezer ve yağı düşürür; aralarında süzülen Magma ve Blazing Elemental'ler kalpleri düşürür. Dark Iron Taskmaster'lar ve Slaver'lar patikalarda köleleri çalıştırır; bir Slaver {item:11818} düşürebilir: sakla.\nSearing Lava Spider'lar kanyonun güneybatısındaki platolarda ve lav havuzlarında dolaşır.\n{area:1443}, Cauldron'un kuzeyinde açılır. Incendosaur'lar lav havuzlarında yüzer: onları kenara çek. Gizli planlar çukurun üst çıkıntısında duruyor.\nDikkat: Dark Iron Slaver'lar (45-46. seviye) çekildiklerinde 15 yard içindeki müttefiklerinden yardım çağırır, 15 yarda kadar uzaktan Net atar ve yakın dövüşte Rend kullanır. En büyük Incendosaur'lar ve Lava Spider'lar 49: onları birer birer çek."
-	["The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it.\nThe Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.\n{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.\nCareful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time."] = "",
+	["The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it.\nThe Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.\n{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.\nCareful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time."] = "Dark Iron Taskmaster ve Slaver'lar köleleri patikalarda çalıştırır; bir Slaver {item:11818} düşürebilir: sakla.\nSearing Lava Spider'lar geçidin güneybatısındaki platolarda ve lav havuzlarında dolaşır.\n{area:1443}, Cauldron'ın kuzeyinde açılır. Lav havuzlarında Incendosaur'lar yüzer: onları kenara çek. Gizli planlar çukurun üst çıkıntısındadır.\nDikkat: Dark Iron Slaver'lar (seviye 45-46) çekildiklerinde 15 yd içindeki yandaşlarından yardım çağırır, 15 yd'ye kadar Net atar ve yakın dövüşte Rend kullanır. En büyük Incendosaur ve Lava Spider'lar 49. seviyedir: tek tek çek.",
 	-- {item:11818} Grimesilt Outhouse Key
 	["{item:11818}, a rare drop"] = "{item:11818}, nadiren düşer",
 	["Below ground"] = "Yer altında",
@@ -114,11 +114,11 @@ return {
 	["The Steamsmiths' furnaces"] = "Steamsmith'lerin ocakları",
 	-- {area:1446} Thorium Point · {item:10551} Thorium Plated Dagger · {item:18959} Smithing Tuyere
 	-- plural, as words: Dark Iron Steamsmiths = {npc:5840} Dark Iron Steamsmith
-	["The Dark Iron Steamsmiths work the furnaces in the middle of the Cauldron, well south of {area:1446}'s ramp; half of them carry a {item:10551}, one in ten the {item:18959}. Slaves, Slavers and Taskmasters carry daggers too."] = "",
+	["The Dark Iron Steamsmiths work the furnaces in the middle of the Cauldron, well south of {area:1446}'s ramp; half of them carry a {item:10551}, one in ten the {item:18959}. Slaves, Slavers and Taskmasters carry daggers too."] = "Dark Iron Steamsmith'ler, {area:1446} rampasının iyice güneyinde, Cauldron'ın ortasındaki fırınlarda çalışır; yarısı bir {item:10551}, onda biri {item:18959} taşır. Slave, Slaver ve Taskmaster'lar da hançer taşır.",
 
 	-- Step 23: Velarok Windblade
 	-- {npc:8479} Velarok Windblade · {quest:3452} The Flame's Casing
-	["{npc:8479}: {quest:3452}, for your next crossing of the gorge at about 52-54"] = "",
+	["{npc:8479}: {quest:3452}, for your next crossing of the gorge at about 52-54"] = "{npc:8479}: {quest:3452}, yaklaşık 52-54. seviyede geçitten sonraki geçişin için",
 	-- {item:10552} Symbol of Ragnaros
 	["His next request needs the {item:10552} from elite cultists: leave it."] = "Sonraki isteği elit tarikatçılardan {item:10552} gerektiriyor: bunu alma.",
 
@@ -139,23 +139,23 @@ return {
 
 	-- Step 28: Tarren Mill: Alterac errands
 	-- {area:272} Tarren Mill
-	["{area:272}: Alterac errands"] = "",
+	["{area:272}: Alterac errands"] = "{area:272}: Alterac işleri",
 	-- {zone:1425} The Hinterlands · {npc:2306} Baron Vardus · {npc:2229} Krusk · {quest:507} Lord Aliden Perenolde · {zone:1416} Alterac Mountains
-	["Before riding east into the {zone:1425}, pick up {npc:2306} from the WANTED poster and {npc:2229}'s follow-up for {quest:507} in northern {zone:1416}."] = "",
+	["Before riding east into the {zone:1425}, pick up {npc:2306} from the WANTED poster and {npc:2229}'s follow-up for {quest:507} in northern {zone:1416}."] = "Doğuya, {zone:1425}'a gitmeden önce WANTED ilanından {npc:2306} görevini ve {npc:2229}'ın kuzey {zone:1416}'taki {quest:507} için verdiği devam görevini al.",
 	-- {npc:2229} Krusk · {quest:507} Lord Aliden Perenolde · {quest:506} Blackmoore's Legacy
-	["{npc:2229}: {quest:507} (when {quest:506} is done)"] = "",
+	["{npc:2229}: {quest:507} (when {quest:506} is done)"] = "{npc:2229}: {quest:507} ({quest:506} bitince)",
 
 	-- Step 29: Northern Alterac Mountains
 	-- {zone:1416} Alterac Mountains
-	["Northern {zone:1416}"] = "",
+	["Northern {zone:1416}"] = "Kuzey {zone:1416}",
 	-- {area:281} Ruins of Alterac · {area:280} Strahnbrad · {quest:507} Lord Aliden Perenolde · {npc:2317} Elysa · {npc:2306} Baron Vardus · {area:272} Tarren Mill
-	["Ride north past the {area:281} to the small Syndicate camp at {area:280}'s north-western ridge: kill {quest:507} (41), then talk to {npc:2317} beside him before hunting {npc:2306} (40) across the Syndicate camps to the east on your way back to {area:272}."] = "",
+	["Ride north past the {area:281} to the small Syndicate camp at {area:280}'s north-western ridge: kill {quest:507} (41), then talk to {npc:2317} beside him before hunting {npc:2306} (40) across the Syndicate camps to the east on your way back to {area:272}."] = "{area:281}'ı geçip kuzeye, {area:280}'ın kuzeybatı sırtındaki küçük Syndicate kampına git: {quest:507}'yi (41) öldür, sonra yanındaki {npc:2317} ile konuş; {area:272}'e dönerken doğudaki Syndicate kamplarında {npc:2306}'u (40) avla.",
 	-- {quest:508} Taretha's Gift · {npc:2229} Krusk · {area:272} Tarren Mill
-	["{quest:508}, back to {npc:2229} in {area:272}"] = "",
+	["{quest:508}, back to {npc:2229} in {area:272}"] = "{quest:508}, {area:272}'deki {npc:2229}'a geri",
 
 	-- Step 30: Tarren Mill: hand-ins
 	-- {area:272} Tarren Mill
-	["{area:272}: hand-ins"] = "",
+	["{area:272}: hand-ins"] = "{area:272}: teslimler",
 
 	-- Step 31: The Hinterlands
 	-- {npc:7801} Gilveradin Sunchaser
@@ -166,14 +166,14 @@ return {
 	["Ride north-east from {area:272} into the {zone:1425} and east along the road; {npc:7801} camps on the hill south of the elves' {area:350}."] = "{area:272}'den kuzeydoğuya, {zone:1425} bölgesine git, sonra yol boyunca doğuya ilerle; {npc:7801}, elflerin {area:350} köşkünün güneyindeki tepede kamp kurmuş.",
 
 	-- Step 33: Highvale records
-	["Highvale records"] = "",
+	["Highvale records"] = "Highvale kayıtları",
 	-- {area:350} Quel'Danil Lodge
-	["Burn the report, the notes and the records in the Highvale camps around {area:350}."] = "",
+	["Burn the report, the notes and the records in the Highvale camps around {area:350}."] = "{area:350} çevresindeki Highvale kamplarında raporu, notları ve kayıtları yak.",
 
 	-- Step 34: Highvale
 	["Highvale"] = "Highvale",
 	-- {npc:7780} Rin'ji · {area:350} Quel'Danil Lodge
-	["{npc:7780} is held inside {area:350}: lead him out and fight off the ambush on the way.\nCareful: Groups of about three elves ambush the escort, usually twice."] = "",
+	["{npc:7780} is held inside {area:350}: lead him out and fight off the ambush on the way.\nCareful: Groups of about three elves ambush the escort, usually twice."] = "{npc:7780}, {area:350}'un içinde tutuluyor: onu dışarı çıkar ve yoldaki pusuyu püskürt.\nDikkat: yaklaşık üçer elflik gruplar eskorta, genellikle iki kez, pusu kurar.",
 
 	-- Step 35: Violet Tragan
 	["East of the village, the violet flower grows in the hills."] = "Köyün doğusundaki tepelerde mor çiçek yetişir.",
@@ -183,7 +183,7 @@ return {
 	-- {zone:1425} The Hinterlands
 	["Follow the roads east across the {zone:1425} to the troll village on the eastern coast."] = "Yolları takip ederek {zone:1425} boyunca doğuya, doğu kıyısındaki trol köyüne git.",
 	-- {npc:270780} Qujo · {quest:98203} Witch Doctor Ti'ik · {area:1885} Hiri'watha
-	["{npc:270780}: {quest:98203}, in the cave south of {area:1885}"] = "",
+	["{npc:270780}: {quest:98203}, in the cave south of {area:1885}"] = "{npc:270780}: {quest:98203}, {area:1885}'nın güneyindeki mağarada",
 
 	-- Step 38: Revantusk Village
 	-- {quest:7849} Separation Anxiety · {quest:7845} Kidnapped Elder Torntusk! · {quest:7850} Dark Vessels · {area:354} Jintha'Alor · {npc:14736} Primal Torntusk · {npc:14731} Lard
@@ -194,7 +194,7 @@ return {
 	["{area:307}: kill these as you meet them"] = "{area:307}: karşına çıktıkça bunları öldür",
 	-- {npc:2491} Whiskey Slim · {area:307} The Overlook Cliffs
 	-- plural, as words: Saltwater Snapjaws = {npc:2505} Saltwater Snapjaw
-	["{npc:2491}'s bottles of port lie on the beaches north of the village, up to the {area:307}: pick them up as you go, and leave the Saltwater Snapjaws (49-50) until after your first Revantusk hand-ins."] = "",
+	["{npc:2491}'s bottles of port lie on the beaches north of the village, up to the {area:307}: pick them up as you go, and leave the Saltwater Snapjaws (49-50) until after your first Revantusk hand-ins."] = "{npc:2491}'in porto şişeleri köyün kuzeyindeki sahillerde, {area:307}'a kadar uzanır: giderken topla ve Saltwater Snapjaw'ları (49-50) ilk Revantusk teslimlerinden sonraya bırak.",
 	-- {object:2068} Pupellyverbos Port
 	["{object:2068}, on the beaches"] = "Sahillerde {object:2068}",
 	-- {item:8704} OOX-09/HL Distress Beacon
@@ -216,43 +216,43 @@ return {
 	-- {area:1917} Shaol'watha · {area:351} Skulk Rock · {item:9618} Wildkin Muisek Vessel · {npc:14738} Otho Moji'ko · {spell:7367} Infected Bite · {npc:2925} Silvermane Howler
 	-- plural, as words: Silvermane Stalkers = {npc:2926} Silvermane Stalker · Savage Owlbeasts = {npc:2929} Savage Owlbeast · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
 	-- was: ["West of the island, the Vilebranch scalpers hold the temples of {area:1884} and {area:1917}. Slagtree's tools lie at one of the temples.\nThe Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between the temples and {area:351}. The {item:9618} works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for {npc:14738}'s second message (ten).\nCareful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use {spell:7367}. When a {npc:2925} falls to 50% health or lower, it calls for help from anything within 25 yd."] = "Adanın batısında Vilebranch scalper'lar {area:1884} ve {area:1917} tapınaklarını tutuyor. Slagtree'nin aletleri tapınaklardan birinde duruyor.\nSilvermane Stalker'lar, Savage Owlbeast'ler ve Razorbeak Skylord'lar tapınaklarla {area:351} arasındaki tepeleri paylaşır. {item:9618} owlbeast'ler öldükten sonra üzerlerinde işe yarar; Skylord'ların Long Elegant Feather'ları da {npc:14738}'nun ikinci mesajı (on tane) için sayılır.\nDikkat: Silvermane Stalker'lar 47-48. seviye ve savaş dışındayken gizli kalır. Yakından {spell:7367} kullanırlar. Bir {npc:2925} canı %50 veya altına düşünce 25 yard içindeki her şeyden yardım çağırır."
-	["West of the island, the Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between {area:1917} and {area:351}. Slagtree's tools lie at the temple, the {item:9618} works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for {npc:14738}'s second message (ten).\nCareful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use {spell:7367}. When a {npc:2925} falls to 50% health or lower, it calls for help from anything within 25 yd."] = "",
+	["West of the island, the Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between {area:1917} and {area:351}. Slagtree's tools lie at the temple, the {item:9618} works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for {npc:14738}'s second message (ten).\nCareful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use {spell:7367}. When a {npc:2925} falls to 50% health or lower, it calls for help from anything within 25 yd."] = "Adanın batısında, Silvermane Stalker, Savage Owlbeast ve Razorbeak Skylord'lar {area:1917} ile {area:351} arasındaki tepeleri paylaşır. Slagtree'nin aletleri tapınaktadır; {item:9618}, ölen owlbeast'lerde çalışır; Skylord'ların Long Elegant Feather'ları {npc:14738}'nun ikinci mesajı için sayılır (on tane).\nDikkat: Silvermane Stalker'lar 47-48. seviyedir ve dövüş dışında gizlenir. Yakında {spell:7367} kullanırlar. Bir {npc:2925}'un canı %50'ye ya da altına inince 25 yd içindeki her şeyden yardım çağırır.",
 
 	-- Step 44: Shaol'watha: Vilebranch trolls
 	-- {area:1917} Shaol'watha
-	["{area:1917}: Vilebranch trolls"] = "",
+	["{area:1917}: Vilebranch trolls"] = "{area:1917}: Vilebranch trolleri",
 	-- {npc:14739} Mystic Yayo'jin · {area:1917} Shaol'watha · {area:351} Skulk Rock · {area:1884} Agol'watha
 	-- plural, as words: Vilebranch Scalpers = {npc:4466} Vilebranch Scalper
-	["Clear roughly half of {npc:14739}'s Vilebranch Scalpers and Soothsayers at {area:1917} along this temple loop before riding west to {area:351} (you finish the rest at {area:1884})."] = "",
+	["Clear roughly half of {npc:14739}'s Vilebranch Scalpers and Soothsayers at {area:1917} along this temple loop before riding west to {area:351} (you finish the rest at {area:1884})."] = "Batıya, {area:351}'a gitmeden önce bu tapınak döngüsünde {npc:14739}'in {area:1917}'daki Vilebranch Scalper ve Soothsayer'larının kabaca yarısını temizle (kalanını {area:1884}'da bitirirsin).",
 
 	-- Step 45: Skulk Rock
 	-- {item:8684} Hinterlands Honey Ripple · {area:351} Skulk Rock
 	-- was: ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "{item:8684} sandıkları, {area:351}'taki terk edilmiş Horde kampının çevresinde, ooze'ların arasında duruyor."
-	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351} and inside the cave behind it, among the oozes."] = "",
+	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351} and inside the cave behind it, among the oozes."] = "{item:8684} sandıkları, {area:351}'taki terk edilmiş Horde kampının çevresinde ve arkasındaki mağaranın içinde, ooze'ların arasındadır.",
 
 	-- Step 46: Wildkin Muisek
 	-- {area:1883} Valorwind Lake · {npc:14738} Otho Moji'ko · {area:3317} Revantusk Village
 	-- plural, as words: Long Elegant Feathers = {item:4589} Long Elegant Feather · Razorbeak Gryphons = {npc:2658} Razorbeak Gryphon · Trained Razorbeaks = {npc:2657} Trained Razorbeak · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
-	["Careful: Stealthed wolves and griffons roam the {area:1883} area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for {npc:14738}'s next quest at {area:3317}."] = "",
+	["Careful: Stealthed wolves and griffons roam the {area:1883} area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for {npc:14738}'s next quest at {area:3317}."] = "Dikkat: {area:1883} bölgesinde gizlenmiş kurtlar ve griffon'lar dolaşır. Long Elegant Feather'lar Razorbeak Gryphon, Trained Razorbeak ve Razorbeak Skylord'lardan düşer (yerdeki tüyleri boş ver) — {area:3317}'daki {npc:14738}'nun sonraki görevi için şimdi 10 tane topla.",
 
 	-- Step 47: Agol'watha: finish Vilebranch trolls
 	-- {area:1884} Agol'watha
-	["{area:1884}: finish Vilebranch trolls"] = "",
+	["{area:1884}: finish Vilebranch trolls"] = "{area:1884}: Vilebranch trollerini bitir",
 	-- {area:351} Skulk Rock · {area:1884} Agol'watha · {area:355} Altar of Zul
 	-- plural, as words: Vilebranch Scalpers = {npc:4466} Vilebranch Scalper
-	["West past {area:351} to {area:1884}: finish the remaining Vilebranch Scalpers and Soothsayers along this northern temple loop without heading down near the {area:355} elites."] = "",
+	["West past {area:351} to {area:1884}: finish the remaining Vilebranch Scalpers and Soothsayers along this northern temple loop without heading down near the {area:355} elites."] = "{area:351}'u geçip batıya, {area:1884}'ya: {area:355} elitlerinin yakınına inmeden bu kuzey tapınak döngüsünde kalan Vilebranch Scalper ve Soothsayer'ları bitir.",
 
 	-- Step 48: Silvermane Howlers
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	["Silvermane Howlers"] = "",
+	["Silvermane Howlers"] = "Silvermane Howler'lar",
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "",
+	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "Güneybatıda, Silvermane Howler'lar Witherbark köylerinin doğusundaki tepelerde dolaşır.",
 
 	-- Step 49: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} The Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	-- was: ["Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with Oglethorpe in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Sadece imdat işaretin varsa: robot {area:351}'un batısındaki nehrin kaynağında oturuyor. Onu doğuya, {area:307}'in ötesindeki kıyıya kadar eskort et; ödülü {area:35}'de Oglethorpe'un yanında bekliyor.\nDikkat: Eskort sırasında iki pusu çıkar: önce üç wildkin owlbeast, sonra üç trol. Her birinden önce robot durur ve tehlike sezdiğini duyurur. Yol boyunca ooze'lar, gizlenmiş kurtlar ve büyük bir kaplumbağa savaşa katılabilir; önceden temizlesen bile yeniden doğarlar."
-	["Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with {npc:7406} in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
+	["Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with {npc:7406} in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Yalnızca işaret vericisi varsa: robot, {area:351}'un batısında, nehrin başındadır. Ona doğuya, {area:307}'ın ötesindeki kıyıya kadar eşlik et; ödülü {area:35}'deki {npc:7406}'tadır.\nDikkat: eskort sırasında iki pusu kurulur: önce üç wildkin owlbeast, sonra üç trol. Her birinden önce robot durur ve tehlike sezdiğini söyler. Yoldaki ooze'lar, gizlenen kurtlar ve büyük bir kaplumbağa dövüşlere katılabilir; önceden temizlesen bile yeniden doğarlar.",
 
 	-- Step 50: Gilveradin Sunchaser's camp
 	-- {npc:6986} Dran Droffers · {zone:1454} Orgrimmar
@@ -273,10 +273,10 @@ return {
 	-- Step 54: Saltwater Snapjaws and Lard's lunch
 	-- {npc:14731} Lard
 	-- plural, as words: Saltwater Snapjaws = {npc:2505} Saltwater Snapjaw
-	["Saltwater Snapjaws and {npc:14731}'s lunch"] = "",
+	["Saltwater Snapjaws and {npc:14731}'s lunch"] = "Saltwater Snapjaw'lar ve {npc:14731}'ın öğle yemeği",
 	-- {area:3317} Revantusk Village · {npc:14731} Lard · {npc:14748} Vilebranch Kidnapper
 	-- plural, as words: Saltwater Snapjaws = {npc:2505} Saltwater Snapjaw
-	["Now at about 49, clear the Saltwater Snapjaws (49-50) along the shore north of {area:3317}, then swim out to the small island off the northern coast for {npc:14731}'s picnic basket (guarded by a level 49 {npc:14748})."] = "",
+	["Now at about 49, clear the Saltwater Snapjaws (49-50) along the shore north of {area:3317}, then swim out to the small island off the northern coast for {npc:14731}'s picnic basket (guarded by a level 49 {npc:14748})."] = "Artık yaklaşık 49. seviyede, {area:3317}'un kuzeyindeki kıyı boyunca Saltwater Snapjaw'ları (49-50) temizle, sonra {npc:14731}'ın piknik sepeti için kuzey kıyısının açığındaki küçük adaya yüz (49. seviye bir {npc:14748} korur).",
 	-- {npc:14731} Lard
 	["{npc:14731}, inside"] = "İçeride {npc:14731}",
 
@@ -288,7 +288,7 @@ return {
 	-- {area:353} Shadra'Alor
 	["South-west again, the exile hides by the ruins of {area:353}."] = "Yine güneybatıda, sürgün {area:353} harabelerinin yanında saklanıyor.",
 	-- {npc:1443} Fel'zerul · {area:75} Stonard
-	["for {npc:1443} in {area:75}, on the 50-60 Eastern Kingdoms sweep"] = "",
+	["for {npc:1443} in {area:75}, on the 50-60 Eastern Kingdoms sweep"] = "50-60 Eastern Kingdoms turunda {area:75}'daki {npc:1443} için",
 
 	-- Step 58: Grim Message
 	-- {item:15002} Nimboya's Pike
@@ -298,11 +298,11 @@ return {
 
 	-- Step 59: Venom Bottles
 	-- {object:142702} Venom Bottle · {npc:2216} Apothecary Lydon · {area:272} Tarren Mill · {zone:1425} The Hinterlands
-	["Pick up a {object:142702} from the tables in the western Witherbark village for {npc:2216} in {area:272} on your way out of the {zone:1425}."] = "",
+	["Pick up a {object:142702} from the tables in the western Witherbark village for {npc:2216} in {area:272} on your way out of the {zone:1425}."] = "{zone:1425}'tan çıkarken {area:272}'deki {npc:2216} için batı Witherbark köyündeki masalardan bir {object:142702} al.",
 
 	-- Step 60: Witch Doctor Ti'ik
 	-- {quest:98203} Witch Doctor Ti'ik
-	["South of Hiri'watha, {quest:98203} (49) holds a small cave west of the ruins; kill him for his head."] = "",
+	["South of Hiri'watha, {quest:98203} (49) holds a small cave west of the ruins; kill him for his head."] = "Hiri'watha'nın güneyinde, {quest:98203} (49) harabelerin batısındaki küçük bir mağarayı tutar; kellesi için onu öldür.",
 
 	-- Step 61: Aerie Peak
 	-- {area:348} Aerie Peak
@@ -316,7 +316,7 @@ return {
 
 	-- Step 64: Apothecary Lydon
 	-- {object:142702} Venom Bottle · {npc:2216} Apothecary Lydon · {area:272} Tarren Mill · {zone:1458} Undercity · {object:3202} Grom'gol · {item:9322} Undamaged Venom Sac
-	["Hand the {object:142702} to {npc:2216} in {area:272}, then fly to {zone:1458} for the {object:3202} zeppelin. Leave his timed follow-up ({item:9322}) alone."] = "",
+	["Hand the {object:142702} to {npc:2216} in {area:272}, then fly to {zone:1458} for the {object:3202} zeppelin. Leave his timed follow-up ({item:9322}) alone."] = "{object:142702}'ı {area:272}'deki {npc:2216}'a teslim et, sonra {object:3202} zeplini için {zone:1458}'ye uç. Süreli devam görevini ({item:9322}) alma.",
 
 	-- Step 65: Fly to Undercity
 	-- {area:1497} Undercity
@@ -326,29 +326,29 @@ return {
 
 	-- Step 67: Mirelle Tremayne
 	-- {object:36070} War Quarter · {area:16723} Sunnyglade · {npc:5819} Mirelle Tremayne
-	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819} if you still carry it."] = "",
+	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819} if you still carry it."] = "{object:36070}'da: hâlâ üzerindeyse {area:16723}'den aldığın demircilik kitabını {npc:5819}'e teslim et.",
 
 	-- Step 68: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter · {quest:2782} Rin'ji's Secret
-	["{npc:7825} stands in the {object:36082}: hand in {quest:2782} while it pays full experience."] = "",
+	["{npc:7825} stands in the {object:36082}: hand in {quest:2782} while it pays full experience."] = "{npc:7825}, {object:36082}'dadır: tam XP verirken {quest:2782} görevini teslim et.",
 
 	-- Step 69: Oran Snakewrithe: Lines of Communication
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter · {quest:2995} Lines of Communication
-	["{npc:7825} stands in the {object:36082}: hand in {quest:2995} from Highvale."] = "",
+	["{npc:7825} stands in the {object:36082}: hand in {quest:2995} from Highvale."] = "{npc:7825}, {object:36082}'dadır: Highvale'den {quest:2995} görevini teslim et.",
 
 	-- Step 70: Apothecary Zinge
 	-- {quest:864} Return to Apothecary Zinge
-	["In the Apothecarium, right beside Chemists Fuely and Cuely: hand in {quest:864} from Tanaris Field Sampling."] = "",
+	["In the Apothecarium, right beside Chemists Fuely and Cuely: hand in {quest:864} from Tanaris Field Sampling."] = "Apothecarium'da, Chemist Fuely ve Cuely'nin hemen yanında: Tanaris Field Sampling'den gelen {quest:864} görevini teslim et.",
 	-- {npc:5204} Apothecary Zinge
-	["{npc:5204}, the Apothecarium"] = "",
+	["{npc:5204}, the Apothecarium"] = "{npc:5204}, Apothecarium",
 
 	-- Step 71: Chemist Fuely
 	-- {npc:10136} Chemist Fuely · {zone:1449} Un'Goro Crater · {zone:1448} Felwood · {npc:8390} Chemist Cuely · {zone:1447} Azshara · {zone:1458} Undercity
-	["In the Apothecarium: {npc:10136} wants slime samples from {zone:1449} and {zone:1448}, and {npc:8390} beside him wants tide-pool samples from {zone:1447} — all gathered on the Kalimdor loop before your next {zone:1458} stop."] = "",
+	["In the Apothecarium: {npc:10136} wants slime samples from {zone:1449} and {zone:1448}, and {npc:8390} beside him wants tide-pool samples from {zone:1447} — all gathered on the Kalimdor loop before your next {zone:1458} stop."] = "Apothecarium'da: {npc:10136}, {zone:1449} ve {zone:1448}'dan slime örnekleri, yanındaki {npc:8390} da {zone:1447}'dan gelgit havuzu örnekleri ister — hepsi sonraki {zone:1458} durağından önce Kalimdor döngüsünde toplanır.",
 	-- {npc:10136} Chemist Fuely
-	["{npc:10136}: collect slime samples from oozes in Un'Goro"] = "",
+	["{npc:10136}: collect slime samples from oozes in Un'Goro"] = "{npc:10136}: Un'Goro'daki ooze'lardan slime örnekleri topla",
 	-- {npc:8390} Chemist Cuely · {quest:3568} Seeping Corruption · {zone:1447} Azshara
-	["{npc:8390}: {quest:3568} ({zone:1447} tide pools)"] = "",
+	["{npc:8390}: {quest:3568} ({zone:1447} tide pools)"] = "{npc:8390}: {quest:3568} ({zone:1447} gelgit havuzları)",
 
 	-- Step 72: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol
@@ -356,16 +356,16 @@ return {
 
 	-- Step 73: Grom'gol Base Camp
 	-- {area:117} Grom'gol Base Camp · {npc:2497} Nimboya · {object:2076} Bubbling Cauldron
-	["The zeppelin lands at {area:117}; {npc:2497} stands by the {object:2076}."] = "",
+	["The zeppelin lands at {area:117}; {npc:2497} stands by the {object:2076}."] = "Zeplin {area:117}'a iner; {npc:2497}, {object:2076}'ın yanındadır.",
 
 	-- Step 74: Speaking with Gan'zulah
 	-- {object:2076} Bubbling Cauldron · {quest:586} Speaking with Gan'zulah · {npc:1059} Ana'thek the Cruel
-	["the {object:2076}: {quest:586} ({npc:1059} 45)"] = "",
+	["the {object:2076}: {quest:586} ({npc:1059} 45)"] = "{object:2076}: {quest:586} ({npc:1059}, 45)",
 
 	-- Step 75: Zul'Mamwe
 	["Zul'Mamwe"] = "Zul'Mamwe",
 	-- {npc:1059} Ana'thek the Cruel · {npc:1060} Mogh the Undying
-	["Ride east to the Skullsplitter ruins east of the Venture Co. mine. {npc:1059} (45) walks the south-western ruins with two guards; pull the guards first. Watch for {npc:1060} (elite, 44) around 47.7,44.3."] = "",
+	["Ride east to the Skullsplitter ruins east of the Venture Co. mine. {npc:1059} (45) walks the south-western ruins with two guards; pull the guards first. Watch for {npc:1060} (elite, 44) around 47.7,44.3."] = "Doğuya, Venture Co. madeninin doğusundaki Skullsplitter harabelerine git. {npc:1059} (45), iki muhafızla güneybatı harabelerinde yürür; önce muhafızları çek. 47.7,44.3 civarındaki {npc:1060}'a (elit, 44) dikkat et.",
 
 	-- Step 76: Grom'gol Base Camp: Speaking with Gan'zulah
 	-- {object:3202} Grom'gol
@@ -373,7 +373,7 @@ return {
 	-- {object:2076} Bubbling Cauldron
 	["the {object:2076}"] = "{object:2076}",
 	-- {object:2076} Bubbling Cauldron
-	["the {object:2076}: Yenniku's fate"] = "",
+	["the {object:2076}: Yenniku's fate"] = "{object:2076}: Yenniku'nun akıbeti",
 	-- {npc:2519} Kin'weelay · {area:35} Booty Bay
 	["{npc:2519}: the basilisks bask beside the road south, on the ride to {area:35}"] = "{npc:2519}: baziliskler güneydeki yolun kenarında güneşleniyor, {area:35}'e giderken",
 
@@ -382,25 +382,25 @@ return {
 	["Ironjaw Basilisks"] = "Ironjaw Basilisk'ler",
 	-- {area:35} Booty Bay
 	-- plural, as words: Ironjaw Basilisks = {npc:1551} Ironjaw Basilisk
-	["Ride south along the road towards {area:35}; the Ironjaw Basilisks bask on the rocks east of it in the middle of the jungle."] = "",
+	["Ride south along the road towards {area:35}; the Ironjaw Basilisks bask on the rocks east of it in the middle of the jungle."] = "Yol boyunca güneye, {area:35}'e doğru git; Ironjaw Basilisk'ler ormanın ortasında, yolun doğusundaki kayalarda güneşlenir.",
 
 	-- Step 78: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	["Only if you escorted the {zone:1444} robot: {npc:7406} has his workshop on the upper ring of {area:35}."] = "",
+	["Only if you escorted the {zone:1444} robot: {npc:7406} has his workshop on the upper ring of {area:35}."] = "Yalnızca {zone:1444} robotuna eşlik ettiysen: {npc:7406}'un atölyesi {area:35}'in üst halkasındadır.",
 	-- {npc:7406} Oglethorpe Obnoticus
 	["{npc:7406}, inside"] = "İçeride {npc:7406}",
 
 	-- Step 79: Oglethorpe Obnoticus
 	-- {zone:1446} Tanaris · {npc:7406} Oglethorpe Obnoticus
-	["Only if you escorted the {zone:1446} robot: {npc:7406} takes it too."] = "",
+	["Only if you escorted the {zone:1446} robot: {npc:7406} takes it too."] = "Yalnızca {zone:1446} robotuna eşlik ettiysen: {npc:7406} onu da alır.",
 
 	-- Step 80: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
-	["Only if you escorted the {zone:1425} robot: {npc:7406} takes OOX-09/HL as well."] = "",
+	["Only if you escorted the {zone:1425} robot: {npc:7406} takes OOX-09/HL as well."] = "Yalnızca {zone:1425} robotuna eşlik ettiysen: {npc:7406}, OOX-09/HL'yi de alır.",
 
 	-- Step 81: Booty Bay
 	-- {area:35} Booty Bay · {npc:7406} Oglethorpe Obnoticus · {npc:2491} Whiskey Slim · {npc:2498} Crank Fizzlebub
-	["Continue south into {area:35}. {npc:7406} has his workshop on the upper ring of the bay; {npc:2491} and {npc:2498} sit in the inn."] = "",
+	["Continue south into {area:35}. {npc:7406} has his workshop on the upper ring of the bay; {npc:2491} and {npc:2498} sit in the inn."] = "Güneye, {area:35}'e devam et. {npc:7406}'un atölyesi koyun üst halkasındadır; {npc:2491} ve {npc:2498} handa oturur.",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley, on the top floor: Stoley's shipment from {zone:1446}"] = "En üst katta \"Sea Wolf\" MacKinley: {zone:1446} bölgesinden Stoley'nin sevkiyatı",
 	-- {npc:2487} Fleet Master Seahorn
@@ -410,9 +410,9 @@ return {
 
 	-- Step 82: Booty Bay: carried errands
 	-- {area:35} Booty Bay
-	["{area:35}: carried errands"] = "",
+	["{area:35}: carried errands"] = "{area:35}: üzerindeki işler",
 	-- {npc:2498} Crank Fizzlebub · {quest:1118} Back to Booty Bay
-	["{npc:2498}, inside the inn: {quest:1118}"] = "",
+	["{npc:2498}, inside the inn: {quest:1118}"] = "{npc:2498}, hanın içinde: {quest:1118}",
 
 	-- Step 83: The Bloodsail ships
 	["The Bloodsail ships"] = "Bloodsail gemileri",
@@ -421,11 +421,11 @@ return {
 
 	-- Step 85: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone."] = "Bunlar elit yaratıklardır: grup kurman önerilir, birlikte yapacak insanlar ara. {quest:8552} 2 kişilik bir grup ister. Yalnızsan atla.",
 
 	-- Step 90: King Mukla
 	-- {npc:1559} King Mukla · {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {item:4103} Shackle Key
-	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "",
+	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "{npc:1559} (seviye 51, elit), çevresinde gorilleriyle {area:297}'da, {npc:2634}'nun kısa bir yürüyüş güneydoğusundadır: grup kurman önerilir. Önce gorilleri temizle, sonra onu çek: {item:4103}'i taşır.",
 
 	-- Step 91: Fly to Grom'gol
 	-- {object:3202} Grom'gol
@@ -439,7 +439,7 @@ return {
 
 	-- Step 94: The Mind's Eye
 	-- {npc:818} Mai'Zoth
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:818} (level 47 elite) needs a group of 2. Skip it if you are alone.\nCareful: Two elite caster guards, around level 45, stand with {npc:818} and join the fight together with him."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:818} (level 47 elite) needs a group of 2. Skip it if you are alone.\nCareful: Two elite caster guards, around level 45, stand with {npc:818} and join the fight together with him."] = "Bunlar elit yaratıklardır: grup kurman önerilir, birlikte yapacak insanlar ara. {npc:818} (47. seviye elit) 2 kişilik bir grup ister. Yalnızsan atla.\nDikkat: yaklaşık 45. seviye iki elit büyücü muhafız {npc:818}'un yanında durur ve onunla birlikte dövüşe katılır.",
 
 	-- Step 96: Saving Yenniku
 	["while he is alive: the gem fills; don't kill him"] = "o hayattayken: taş dolar; onu öldürme",

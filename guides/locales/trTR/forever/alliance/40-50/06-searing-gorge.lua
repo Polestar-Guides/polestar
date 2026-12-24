@@ -10,7 +10,7 @@ return {
 	-- {zone:1455} Ironforge
 	["To {zone:1455}"] = "{zone:1455}'a",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {area:144} Thelsamar
-	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "",
+	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "Hearthstone'un {zone:1455}'da bağlı ({zone:1425} rehberi onu orada bağlar): hana dön ve gryphon ile kısa bir uçuşla {area:144}'a geç.",
 	-- {zone:1455} Ironforge
 	["{zone:1455} inn"] = "{zone:1455} hanı",
 
@@ -32,14 +32,14 @@ return {
 
 	-- Step 6: The Grimesilt outhouse
 	-- {quest:4450} Ledger from Tanaris · {item:11727} Goodsteel Ledger
-	["{quest:4450}: {item:11727} right beside the outhouse"] = "",
+	["{quest:4450}: {item:11727} right beside the outhouse"] = "{quest:4450}: tuvalet kulübesinin hemen yanındaki {item:11727}",
 
 	-- Step 7: Glassweb Spiders
 	-- plural, as words: Glassweb Spiders = {npc:5856} Glassweb Spider
-	["Glassweb Spiders"] = "",
+	["Glassweb Spiders"] = "Glassweb Spider'lar",
 	-- {area:247} Grimesilt Dig Site
 	-- plural, as words: Glassweb Spiders = {npc:5856} Glassweb Spider · Solid Crystal Leg Shafts = {item:11725} Solid Crystal Leg Shaft
-	["Sweep the south-eastern hills just outside the {area:247} for Glassweb Spiders (43-45) until you have 20 Solid Crystal Leg Shafts."] = "",
+	["Sweep the south-eastern hills just outside the {area:247} for Glassweb Spiders (43-45) until you have 20 Solid Crystal Leg Shafts."] = "20 Solid Crystal Leg Shaft tamamlanana kadar {area:247}'ın hemen dışındaki güneydoğu tepelerinde Glassweb Spider'ları (43-45) tara.",
 
 	-- Step 8: Dorius Stonetender
 	-- {area:247} Grimesilt Dig Site · {area:1959} Dustfire Valley · {object:175704} Singed Letter
@@ -70,33 +70,33 @@ return {
 
 	-- Step 18: Heavy War Golems: Cauldron rim
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems: Cauldron rim"] = "",
+	["Heavy War Golems: Cauldron rim"] = "Heavy War Golem'ler: Cauldron kenarı",
 	-- {item:10511} Golem Oil · {npc:8283} Slave Master Blackheart · {npc:14621} Overseer Maltorius
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "",
+	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "Heavy War Golem'ler Cauldron'ın kenarında ve tabanında devriye gezer. {item:10511} da düşürürler.\nDikkat: tek tek çek. Kenarda {npc:8283}'a, aşağıda Dark Iron Sentry'lere, {npc:14621}'a ve Scald'a dikkat et.",
 
 	-- Step 19: Magma and Blazing Elementals
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental
-	["Magma and Blazing Elementals"] = "",
+	["Magma and Blazing Elementals"] = "Magma ve Blazing Elemental'lar",
 	-- {area:1443} Slag Pit
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental · Infernus Siege Giants = {npc:228722} Infernus Siege Giant
-	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "",
+	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "Cauldron'ın doğusundaki lav düzlüklerinde Magma ve Blazing Elemental'lar Heart of Flame düşürür.\nDikkat: devriye gezen Infernus Siege Giant'lara ve {area:1443}'teki elitlere dikkat et.",
 
 	-- Step 21: Dark Iron Taskmasters
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster
 	["Dark Iron Taskmasters"] = "Dark Iron Taskmasters",
 	-- {area:1443} Slag Pit
-	["Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "",
+	["Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "Önce Cauldron çevresindeki açık çıkıntılarda Taskmaster'ları (46-47) tek tek çek; hâlâ birkaç tane gerekiyorsa asansörle (iskele arabaları) aşağıdaki {area:1443}'e in, orada dört tane daha var.",
 
 	-- Step 22: Dark Iron Slavers
 	-- plural, as words: Dark Iron Slavers = {npc:5844} Dark Iron Slaver
 	["Dark Iron Slavers"] = "Dark Iron Slavers",
-	["Careful: Slavers (44-45) can net you and call allies within 15 yards. A Taskmaster or Steamsmith may stand beside one: wait for a clean solo pull from the outer edges."] = "",
+	["Careful: Slavers (44-45) can net you and call allies within 15 yards. A Taskmaster or Steamsmith may stand beside one: wait for a clean solo pull from the outer edges."] = "Dikkat: Slaver'lar (44-45) seni ağla yakalayabilir ve 15 yd içindeki yandaşlarını çağırabilir. Yanlarında bir Taskmaster ya da Steamsmith durabilir: dış kenarlardan tek başına temiz bir çekiş bekle.",
 
 	-- Step 23: The furnaces and southern ridges
 	["The furnaces and southern ridges"] = "Ocaklar ve güney sırtları",
 	-- {item:18959} Smithing Tuyere · {item:11818} Grimesilt Outhouse Key
-	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the south-eastern ridge around 52.5,58.4 carry the Spyglass (keep clear of the level 48 elite Dark Iron Sentries by the four sentry towers and any patrolling siege giant). Keep the {item:11818} if a dwarf drops it."] = "",
+	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the south-eastern ridge around 52.5,58.4 carry the Spyglass (keep clear of the level 48 elite Dark Iron Sentries by the four sentry towers and any patrolling siege giant). Keep the {item:11818} if a dwarf drops it."] = "Fırınlardaki Steamsmith'ler {item:18959}'i, 52.5,58.4 civarındaki güneydoğu sırtındaki Lookout'lar Spyglass'ı taşır (dört nöbetçi kulesinin yanındaki 48. seviye elit Dark Iron Sentry'lerden ve devriye gezen siege giant'lardan uzak dur). Bir dwarf {item:11818} düşürürse sakla.",
 
 	-- Step 24: Thorium Plated Daggers
 	-- plural, as words: Thorium Plated Daggers = {item:10551} Thorium Plated Dagger
@@ -109,12 +109,12 @@ return {
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
 	["Searing Lava Spiders"] = "Searing Lava Spiders",
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
-	["Hunt Searing Lava Spiders on the lava plateaus.\nCareful: pull one at a time and watch for Smoldar and the Anvilrage elites."] = "",
+	["Hunt Searing Lava Spiders on the lava plateaus.\nCareful: pull one at a time and watch for Smoldar and the Anvilrage elites."] = "Lav platolarında Searing Lava Spider'ları avla.\nDikkat: tek tek çek; Smoldar'a ve Anvilrage elitlerine dikkat et.",
 
 	-- Step 27: Weathered Etching
 	-- {object:441061} Weathered Etching · {npc:7506} Bloodmage Lynnore · {area:1438} Nethergarde Keep · {npc:8282} Highlord Mastrogonde · {area:1442} Firewatch Ridge
 	-- plural, as words: Twilight Geomancers = {npc:5862} Twilight Geomancer
-	["Just west of the lava plateaus, examine the {object:441061} on the western slope: its note hands in to {npc:7506} on the road out of {area:1438} at the end of this guide.\nCareful: Twilight Geomancers (49-50, elite) and {npc:8282} (51, rare elite) hold {area:1442} just north-east of the etching: approach from the lava slope and pull back west if a patrol nears."] = "",
+	["Just west of the lava plateaus, examine the {object:441061} on the western slope: its note hands in to {npc:7506} on the road out of {area:1438} at the end of this guide.\nCareful: Twilight Geomancers (49-50, elite) and {npc:8282} (51, rare elite) hold {area:1442} just north-east of the etching: approach from the lava slope and pull back west if a patrol nears."] = "Lav platolarının hemen batısında, batı yamacındaki {object:441061}'i incele: notu, bu rehberin sonunda {area:1438}'den çıkan yoldaki {npc:7506}'a teslim edilir.\nDikkat: Twilight Geomancer'lar (49-50, elit) ve {npc:8282} (51, nadir elit) yazıtın hemen kuzeydoğusundaki {area:1442}'i tutar: lav yamacından yaklaş ve bir devriye yaklaşırsa batıya çekil.",
 
 	-- Step 30: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
@@ -168,7 +168,7 @@ return {
 
 	-- Step 44: Hall of Explorers
 	-- {npc:8256} Curator Thorius · {area:1443} Slag Pit
-	["{npc:8256} (skip Dwarven Justice back into the {area:1443})"] = "",
+	["{npc:8256} (skip Dwarven Justice back into the {area:1443})"] = "{npc:8256} ({area:1443}'e geri gönderen Dwarven Justice'i atla)",
 	-- {npc:9616} Laris Geardawdle · {zone:1448} Felwood
 	["{npc:9616}: the oozes are in {zone:1448}, keep it"] = "{npc:9616}: ooze'lar {zone:1448} bölgesinde, elinde tut",
 
@@ -178,11 +178,11 @@ return {
 
 	-- Step 46: Mystic Ward: Azshara class errands
 	-- {object:32362} Mystic Ward · {zone:1447} Azshara
-	["{object:32362}: {zone:1447} class errands"] = "",
+	["{object:32362}: {zone:1447} class errands"] = "{object:32362}: {zone:1447} sınıf işleri",
 	-- {npc:11406} High Priest Rohan · {zone:1447} Azshara
-	["{npc:11406}: for Ogtinc in {zone:1447}, keep it"] = "",
+	["{npc:11406}: for Ogtinc in {zone:1447}, keep it"] = "{npc:11406}: {zone:1447}'daki Ogtinc için, elinde tut",
 	-- {npc:7312} Dink · {npc:8395} Sanath Lim-yo · {zone:1447} Azshara
-	["{npc:7312}, the mage trainer: for {npc:8395} in {zone:1447}, keep it"] = "",
+	["{npc:7312}, the mage trainer: for {npc:8395} in {zone:1447}, keep it"] = "Mage eğitmeni {npc:7312}: {zone:1447}'daki {npc:8395} için, elinde tut",
 
 	-- Step 47: Class trainer
 	["Class trainer"] = "Sınıf eğitmeni",
@@ -195,33 +195,33 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["Fly to {area:1438}"] = "{area:1438}'e uç",
 	-- {zone:1455} Ironforge · {area:1438} Nethergarde Keep · {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows
-	["Fly straight down from {zone:1455} to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "",
+	["Fly straight down from {zone:1455} to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "Kalimdor yolunda, {zone:1419} teslimleri ve {zone:1435} için {zone:1455}'dan doğruca {area:1438}'e uç.",
 	-- {zone:1455} Ironforge
 	["{zone:1455} flight master"] = "{zone:1455} uçuş ustası",
 
 	-- Step 50: Lieutenant Connar
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil · {zone:1419} Blasted Lands
-	["{npc:266524} stands inside {area:1438} where the gryphon lands (leave his {area:1440} follow-up for the later {zone:1419} pass at 55+)."] = "",
+	["{npc:266524} stands inside {area:1438} where the gryphon lands (leave his {area:1440} follow-up for the later {zone:1419} pass at 55+)."] = "{npc:266524}, gryphon'un indiği {area:1438}'in içindedir ({area:1440} adlı devam görevini 55+ seviyedeki sonraki {zone:1419} geçişine bırak).",
 
 	-- Step 51: Bloodmage Lynnore
 	-- {area:1438} Nethergarde Keep · {zone:1435} Swamp of Sorrows · {npc:7506} Bloodmage Lynnore · {zone:1419} Blasted Lands
-	["On the ride north out of {area:1438} toward the {zone:1435}, stop by {npc:7506} at the camp beside the northern road (leave Chains That Bind for the later {zone:1419} pass)."] = "",
+	["On the ride north out of {area:1438} toward the {zone:1435}, stop by {npc:7506} at the camp beside the northern road (leave Chains That Bind for the later {zone:1419} pass)."] = "{area:1438}'den kuzeye, {zone:1435}'a çıkarken kuzey yolunun yanındaki kampta {npc:7506}'a uğra (Chains That Bind'ı sonraki {zone:1419} geçişine bırak).",
 
 	-- Step 52: Jarquia
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:9916} Jarquia · {item:11723} Goodsteel's Balanced Flameberge
-	["Ride north out of {zone:1419} and east to the {zone:1435} coast around 91.2,65.4: kill {npc:9916} (level 46) for {item:11723}."] = "",
+	["Ride north out of {zone:1419} and east to the {zone:1435} coast around 91.2,65.4: kill {npc:9916} (level 46) for {item:11723}."] = "{zone:1419}'tan kuzeye çık ve doğuya, {zone:1435}'un 91.2,65.4 civarındaki kıyısına git: {item:11723} için {npc:9916}'yı (seviye 46) öldür.",
 
 	-- Step 53: A Soggy Scroll
 	-- {zone:1435} Swamp of Sorrows · {object:2553} A Soggy Scroll
-	["Ride west across the {zone:1435} to the bridge at the western border (22.7,48.1): {object:2553} sits under the bridge."] = "",
+	["Ride west across the {zone:1435} to the bridge at the western border (22.7,48.1): {object:2553} sits under the bridge."] = "{zone:1435} boyunca batıya, batı sınırındaki köprüye (22.7,48.1) git: {object:2553} köprünün altındadır.",
 
 	-- Step 54: A Soggy Scroll
 	-- {quest:624} Cortello's Riddle · {object:2555} Musty Scroll · {zone:1445} Dustwallow Marsh
-	["{quest:624}: {object:2555} in {zone:1445}, next guide"] = "",
+	["{quest:624}: {object:2555} in {zone:1445}, next guide"] = "{quest:624}: {zone:1445}'taki {object:2555}, sonraki rehber",
 
 	-- Step 55: Darkshire
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire · {area:150} Menethil Harbor
-	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "",
+	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "{area:150} uçuşu için batıya, {zone:1430} üzerinden {area:42}'a git.",
 	-- {area:42} Darkshire
 	["{area:42} flight master"] = "{area:42} uçuş ustası",
 

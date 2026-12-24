@@ -26,7 +26,7 @@ return {
 	-- Step 3: Dressing the Part
 	-- {npc:2546} Fleet Master Firallon · {area:1757} Crimson Veil · {area:35} Booty Bay · {item:22746} Buccaneer's Uniform · {item:22742} Bloodsail Shirt
 	-- was: ["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "Neutral olunca Bloodsail tayfası sana saldırmayı bırakır. {npc:2546}, {area:35} kasabasının güneyinde demirli korsan gemisi {area:1757} üzerinde, orta güvertededir. Yüzerek git; görevi al ve hemen orada teslim et ve karşılığında {item:22746} setini al: {item:22742}, Sash, Pants ve Boots."
-	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "",
+	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "Neutral olunca Bloodsail tayfası sana saldırmayı bırakır. {npc:2546}, {area:35}'in güneyinde demirli korsan gemisi {area:1757}'in orta güvertesindedir. Oraya yüz ve {item:22746} için hemen orada teslim et: {item:22742}, Sash, Pants ve Boots.",
 	-- {npc:2546} Fleet Master Firallon · {item:22746} Buccaneer's Uniform
 	["{npc:2546}: the {item:22746}"] = "{npc:2546}: {item:22746}",
 

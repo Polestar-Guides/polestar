@@ -8,29 +8,29 @@
 return {
 	-- Guide
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {zone:1448} Felwood · {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {zone:1451} Silithus
-	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "",
+	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "{zone:2482}'dan hemen sonra, {area:2255}'ta: güneye, {zone:1451}'a uçmadan önce {zone:1448}, {zone:1452} ve {area:1769}.",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie · {zone:1452} Winterspring
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "",
+	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "{zone:2482}'dan {area:2255}'a dönünce: hanın içindeki {npc:11118}'nin, kasabanın güneydoğusundaki Ice Thistle Yeti'lerden toplanacak başka postaları da var; bu rehberin {zone:1452} döngüsünde alınır.",
 
 	-- Step 2: Witch Doctor Mau'ari
 	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {item:12334} Frostmaul Shards · {zone:1452} Winterspring
-	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "",
+	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "Hazır {area:2255}'tayken: {npc:11755}, bu rehberin {zone:1452} döngüsündeki {item:12334} için seni kasabada duran {npc:10307}'ye gönderir.",
 
 	-- Step 3: Fly to Bloodvenom Post
 	-- {area:1997} Bloodvenom Post
-	["Fly to {area:1997}"] = "",
+	["Fly to {area:1997}"] = "Şuraya uç: {area:1997}",
 	["Yugrek, the Horde flight master"] = "Yugrek, Horde uçuş ustası",
 
 	-- Step 4: Rakaiah
 	-- {npc:11019} Jessir Moonbow · {npc:9518} Rakaiah · {item:13140} Blood Red Key · {area:1763} Jaedenar · {area:1770} Shadow Hold · {npc:11020} Remains of Trey Lightforge
-	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "",
+	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "Yalnızca {npc:11019} seni {npc:9518}'ın peşine gönderdiyse ({item:13140} zinciri): güneye, {area:1763}'a git ve kampın arkasındaki mağara olan {area:1770}'a gir. Önce {npc:9518}'ı (56) öldür, sonra {npc:11020} onun görevini alır ve {npc:11019} için sonrakini verir.",
 
 	-- Step 6: Trull Failbane
 	-- {area:1997} Bloodvenom Post
-	["Back north to {area:1997}."] = "",
+	["Back north to {area:1997}."] = "Kuzeye, {area:1997}'a dön.",
 
 	-- Step 7: Bloodvenom Post
 	-- {npc:10306} Trull Failbane · {quest:4721} Wild Guardians · {area:2255} Everlook · {zone:1452} Winterspring
@@ -41,25 +41,25 @@ return {
 	-- {zone:1448} Felwood · {area:1767} Irontree Woods · {quest:5086} Toxic Horrors · {npc:14524} Vartrus the Ancient
 	-- plural, as words: Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
 	-- was: ["Ride north up the {zone:1448} road to {area:1767}; the {quest:5086} ooze between the trees, and most of them drop a droplet. The Irontree Wanderers and Stompers (52-53) there carry {npc:9116}'s {item:11173}, the Angerclaw bears and Felpaw wolves his {item:11172}.\nCareful: Ancient Irontree Walkers, level 59 elites, walk among the {quest:5086}, and {npc:14524} (63, elite) roams the woods: work the Horrors at the north tip of {area:1767}, one at a time."] = "{zone:1448} yolundan kuzeye, {area:1767}'a git; {quest:5086} ağaçların arasında süzülür ve çoğu bir damla düşürür. Oradaki Irontree Wanderer'lar ve Stomper'lar (52-53) {npc:9116} için {item:11173} taşır, Angerclaw ayıları ve Felpaw kurtları da onun {item:11172} eşyasını.\nDikkat: 59. seviye elit Ancient Irontree Walker'lar {quest:5086} arasında yürür, {npc:14524} (63, elit) de ormanda dolaşır: Horror'ları {area:1767}'un kuzey ucunda, tek tek avla."
-	["Ride north up the {zone:1448} road to {area:1767}; the {quest:5086} ooze between the trees, and most of them drop a droplet.\nCareful: Ancient Irontree Walkers, level 59 elites, walk among the {quest:5086}, and {npc:14524} (63, elite) roams the woods: work the Horrors at the north tip of {area:1767}, one at a time."] = "",
+	["Ride north up the {zone:1448} road to {area:1767}; the {quest:5086} ooze between the trees, and most of them drop a droplet.\nCareful: Ancient Irontree Walkers, level 59 elites, walk among the {quest:5086}, and {npc:14524} (63, elite) roams the woods: work the Horrors at the north tip of {area:1767}, one at a time."] = "{zone:1448} yolunu kuzeye, {area:1767}'a kadar izle; {quest:5086} ağaçların arasında sızar ve çoğu bir damlacık düşürür.\nDikkat: {quest:5086} arasında 59. seviye elit Ancient Irontree Walker'lar yürür ve ormanda {npc:14524} (63, elit) dolaşır: Horror'ları {area:1767}'un kuzey ucunda tek tek öldür.",
 
 	-- Step 9: Class trainer
 	["Class trainer"] = "Sınıf eğitmeni",
 
 	-- Step 11: Donova Snowden
 	-- {zone:1452} Winterspring · {npc:9298} Donova Snowden
-	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "",
+	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "Timbermaw tünelinden {zone:1452} çıkışına geç; {npc:9298}, hemen dışarıdaki kaplıcaların yanında kamp kurmuş.",
 	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "Un'Goro'daki Krakle'dan, daha önce ona götürmediysen",
 
 	-- Step 12: Donova Snowden: Meet at the Grave
 	-- {quest:3912} Meet at the Grave · {npc:9298} Donova Snowden · {area:976} Gadgetzan
-	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "",
+	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "Sonraki rehberde {area:976} mezarlığındaki Gaeriyan için {npc:9298}'den {quest:3912} görevini şimdi al.",
 	-- {npc:9298} Donova Snowden · {quest:3912} Meet at the Grave · {area:976} Gadgetzan
-	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "",
+	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "{npc:9298}: {quest:3912}, sonraki rehberde {area:976}'da",
 
 	-- Step 13: Donova Snowden: Strange Sources
 	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
-	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "",
+	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "{quest:4842}: {area:2256}, bu rehberin Frostwhisper geçişinde",
 
 	-- Step 14: Winterfall Runners
 	-- {area:1769} Timbermaw Hold · {area:2244} Winterfall Village · {npc:9298} Donova Snowden · {spell:5384} Feign Death
@@ -97,7 +97,7 @@ return {
 
 	-- Step 22: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
-	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "",
+	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "Yalnızca Umi'nin üçüncü şakası üzerindeyse: {npc:10978}, {area:2255}'un kuzeyindedir.",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "{npc:10978}'yi {item:12928} ile korkut",
 
@@ -122,12 +122,12 @@ return {
 
 	-- Step 28: Donova Snowden: turn in Strange Sources
 	-- {npc:9298} Donova Snowden · {quest:4842} Strange Sources
-	["{npc:9298}: turn in {quest:4842}"] = "",
+	["{npc:9298}: turn in {quest:4842}"] = "{npc:9298}: {quest:4842} görevini teslim et",
 
 	-- Step 29: High Chief Winterfall
 	-- {npc:9298} Donova Snowden · {quest:5121} High Chief Winterfall · {area:2244} Winterfall Village · {area:2255} Everlook · {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	-- was: ["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}, this guide's last stop."] = "Grupla yapılır, isteğe bağlı: {npc:9298} seni, muhafızlarıyla birlikte duran {quest:5121} (59, elit) için geri doğuya, {area:2255}'u geçip {area:2244}'in en arkasındaki mağaraya gönderir; Xandivious (62) de aynı mağarada: ona dokunma. High Chief, {npc:9298} için bir günlük taşır; Donova'nın sonraki görevi de bu rehberin son durağı olan {area:2479}'deki {npc:10920}'a gider."
-	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "",
+	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "Grup seçeneği: {npc:9298} seni, doğuda, {area:2255}'u yeniden geçince gelen {area:2244}'ın arkasındaki mağarada bulunan {quest:5121}'ın (59, elit, muhafızlarıyla) peşine gönderir; mağarayı Xandivious (62) da paylaşır: ona dokunma. High Chief, {npc:9298} için bir günlük taşır; Donova'nın sonraki işi {area:2479}'daki {npc:10920}'a gider.",
 	-- {quest:5121} High Chief Winterfall
 	["{quest:5121}, in the cave"] = "{quest:5121}, mağarada",
 	["the log he carries"] = "taşıdığı günlük",
@@ -142,7 +142,7 @@ return {
 
 	-- Step 31: Beads for Salfa
 	-- {item:21383} Winterfall Spirit Beads · {npc:11556} Salfa
-	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "",
+	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "İsteğe bağlı, tekrarlanabilir Timbermaw teslimi: furbolglardan beş {item:21383} topladıysan şimdi {npc:11556}'ya teslim et.",
 
 	-- Step 33: Trull Failbane
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post

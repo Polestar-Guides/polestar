@@ -158,7 +158,7 @@ return {
 	-- Step 38: Buy Recipe: Big Bear Steak · Ulthaan
 	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
 	-- was: ["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "{item:3734} satın al · {npc:3960} veya {npc:12246}"
-	["Buy {item:3734} · {npc:3960}"] = "",
+	["Buy {item:3734} · {npc:3960}"] = "{item:3734} satın al · {npc:3960}",
 
 	-- Step 39: Use Recipe: Big Bear Steak
 	-- {item:3734} Recipe: Big Bear Steak
@@ -280,7 +280,7 @@ return {
 
 	-- Step 71: Buy 28 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 28 {item:2692}"] = "",
+	["Buy 28 {item:2692}"] = "28 {item:2692} satın al",
 	-- {spell:3398} Hot Lion Chops
 	["For 28 {spell:3398}."] = "28 {spell:3398} için.",
 
@@ -291,7 +291,7 @@ return {
 	-- Step 73: Buy Recipe: Hot Lion Chops · Zargh
 	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
 	-- was: ["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "{item:3735} satın al · {npc:3489} veya {npc:12245}"
-	["Buy {item:3735} · {npc:3489}"] = "",
+	["Buy {item:3735} · {npc:3489}"] = "{item:3735} satın al · {npc:3489}",
 
 	-- Step 74: Use Recipe: Hot Lion Chops
 	-- {item:3735} Recipe: Hot Lion Chops
@@ -335,11 +335,11 @@ return {
 	-- Step 85: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
 	-- was: ["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "{item:12228} satın al · {npc:2810}, {npc:4897}, {npc:734} veya {npc:12245}"
-	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "{item:12228} satın al · {npc:2810}, {npc:4897} ya da {npc:734}",
 
 	-- Step 86: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist
-	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "{item:12228} satın al · {npc:2821}, {npc:4879} ya da {npc:1148}",
 
 	-- Step 87: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
@@ -425,7 +425,7 @@ return {
 
 	-- Step 105: Buy 172 Soothing Spices
 	-- {item:3713} Soothing Spices
-	["Buy 172 {item:3713}"] = "",
+	["Buy 172 {item:3713}"] = "172 {item:3713} satın al",
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
 	["For 86 Monster Omelets."] = "86 Monster Omelet için.",
 

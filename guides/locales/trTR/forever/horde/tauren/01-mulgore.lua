@@ -181,7 +181,7 @@ return {
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop · Adult Plainstriders = {npc:2956} Adult Plainstrider · Elder Plainstriders = {npc:2957} Elder Plainstrider · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["Prairie Wolves, Wiry Swoops and Adult Plainstriders roam the plains around the village; the plains just south of it, toward the well, hold them without the Elder Plainstriders (8-9) and Prairie Wolf Alphas (9-10) that roam farther out."] = "Prairie Wolf'lar, Wiry Swoop'lar ve Adult Plainstrider'lar köyün çevresindeki ovalarda dolaşır; köyün hemen güneyinde, kuyuya doğru uzanan ovalarda bunları, daha uzakta dolaşan Elder Plainstrider'lar (8-9) ve Prairie Wolf Alpha'lar (9-10) olmadan bulursun.",
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop
-	["Wiry Swoops south-east of the village"] = "",
+	["Wiry Swoops south-east of the village"] = "Köyün güneydoğusundaki Wiry Swoop'lar",
 	-- {object:2910} Well Stone
 	["{object:2910}, 170 yd east"] = "{object:2910}, 170 yd doğuda",
 
@@ -216,13 +216,13 @@ return {
 	-- Step 41: Dwarven Digging
 	-- {area:222} Bloodhoof Village · {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "",
+	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "{area:222}'dan batıya, {area:404}'a git: Prospector's Pick'leri dwarf'lar (seviye 7-9) taşır.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}, kazı alanındaki demirhanede",
 
 	-- Step 42: Sharing the Land
 	-- {area:818} Palemane Rock · {npc:272203} Perith Stormhoof
-	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "",
+	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "Kazı alanının güneyinde Palemane gnoll'ları (seviye 5-8) {area:818}'u tutar. {npc:272203} kamplarında tutsaktır: onu dışarı çıkar.",
 	-- {npc:2950} Palemane Skinner · {area:16677} Bristleback Retreat
 	["{npc:2950} walks around {area:16677}: look inside the circle on the map"] = "{npc:2950}, {area:16677} çevresinde dolaşır: haritadaki çemberin içine bak",
 	-- {npc:2951} Palemane Poacher
@@ -294,7 +294,7 @@ return {
 	-- {npc:2995} Tal · {npc:3057} Cairne Bloodhoof
 	["Ride a lift up to the mesas. {npc:2995} keeps the wind riders on the central rise; {npc:3057} stands in the great tent there."] = "Bir asansörle platolara çık. {npc:2995} orta tepede rüzgâr binicilerine bakar; {npc:3057} oradaki büyük çadırda durur.",
 	-- {npc:3057} Cairne Bloodhoof · {npc:3058} Arra'chea · {zone:1456} Thunder Bluff
-	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "",
+	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "{npc:3057}: {npc:3058}, {zone:1456}'ın doğusundaki ovalarda dolaşır",
 
 	-- Step 58: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
@@ -347,7 +347,7 @@ return {
 
 	-- Step 73: Arra'chea
 	-- {npc:3058} Arra'chea · {zone:1456} Thunder Bluff · {area:225} Red Rocks
-	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "",
+	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "Siyah bir kodo olan {npc:3058} (seviye 11), {area:225} ile kayalıklar arasında, {zone:1456}'ın doğusundaki ovalarda dolaşır: asansörle yukarı dönmeden önce boynuzu için onu öldür.",
 
 	-- Step 74: Clarice Foster
 	-- {npc:5543} Clarice Foster · {area:2197} Pools of Vision · {area:1640} Spirit Rise
@@ -357,7 +357,7 @@ return {
 
 	-- Step 75: Eyahn Eagletalon
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057}, in the great tent nearby"] = "",
+	["{npc:3057}, in the great tent nearby"] = "{npc:3057}, yakındaki büyük çadırda",
 
 	-- Step 76: Elder Rise
 	-- {npc:5769} Arch Druid Hamuul Runetotem · {npc:3448} Tonga Runetotem

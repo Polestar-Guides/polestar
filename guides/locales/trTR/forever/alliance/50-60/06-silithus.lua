@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {area:2255} Everlook · {zone:1451} Silithus · {area:493} Moonglade · {zone:1457} Darnassus
-	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "",
+	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "{area:2255} devam görevleri ve 60'a kadar {zone:1451}, bitiş {area:493} ve {zone:1457}'ta.",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
@@ -16,28 +16,28 @@ return {
 
 	-- Step 2: Everlook
 	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
-	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "Doğuya ve güneye gitmeden önce {npc:10307}'den {quest:969} görevini al.",
 
 	-- Step 3: Missing Mail
 	-- {item:258323} Missing Mail
-	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "Everlook'un doğusu: tepeler boyunca Ice Thistle yetilerinden {item:258323} al.",
 
 	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
 	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "Dört {item:12334} için {area:2255}'tan güneye, {area:2249}'un kuzey kenarı boyunca git; geçidin içindeki Frostmaul Giant ve Preserver'lardan (59-60, elit) uzak dur.",
 	-- {item:12334} Frostmaul Shards
-	["{item:12334}, northern lip of the gorge"] = "",
+	["{item:12334}, northern lip of the gorge"] = "{item:12334}, geçidin kuzey kenarında",
 
 	-- Step 5: Everlook hand-ins
 	-- {area:2255} Everlook
-	["{area:2255} hand-ins"] = "",
+	["{area:2255} hand-ins"] = "{area:2255} teslimleri",
 
 	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "{area:541}'e uç",
 	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "{area:2255}'tan doğruca {zone:1449}'deki {area:541}'a uç; {zone:1451}'a giriş yolu orasıdır.",
 	["Maethrya, the Alliance flight master"] = "Maethrya, Alliance uçuş ustası",
 
 	-- Step 7: Fly to Marshal's Refuge
@@ -116,7 +116,7 @@ return {
 
 	-- Step 22: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
-	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "{quest:6844}: bu rehberin sonunda {area:493}'daki {area:2361} için",
 
 	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
@@ -157,11 +157,11 @@ return {
 	-- {area:493} Moonglade
 	["Fly to {area:493}"] = "{area:493}'e uç",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
-	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "60'tan sonraki son teslimatların için kuzeye, {area:493}'a uç, sonra {zone:1457}'a geç.",
 
 	-- Step 33: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
-	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "{npc:11939}, {area:2361}'in güney tarafının yakınındadır; {npc:11801} köyün doğusundadır.",
 
 	-- Step 34: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
@@ -169,7 +169,7 @@ return {
 
 	-- Step 36: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
-	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "{quest:4902}: {zone:1457}'taki {npc:3516} için",
 
 	-- Step 40: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm

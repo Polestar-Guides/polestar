@@ -10,13 +10,13 @@ return {
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "{area:144}'a uç",
 	-- {area:144} Thelsamar · {zone:1432} Loch Modan
-	["Fly to {area:144} in {zone:1432}."] = "",
+	["Fly to {area:144} in {zone:1432}."] = "{zone:1432}'daki {area:144}'a uç.",
 
 	-- Step 2: To Thelsamar
 	-- {area:144} Thelsamar
 	["To {area:144}"] = "{area:144}'a",
 	-- {zone:1426} Dun Morogh · {zone:1432} Loch Modan · {area:144} Thelsamar
-	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "",
+	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "Yolu doğuya, {zone:1426} ve tünelden geçerek {zone:1432}'daki {area:144}'a kadar izle.",
 
 	-- Step 3: Thelsamar
 	-- {npc:1470} Ghak Healtouch
@@ -24,9 +24,9 @@ return {
 
 	-- Step 4: Prospector Ironband
 	-- {zone:1418} Badlands
-	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "",
+	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "Göl boyunca güneydoğuya, Ironband'in kazı alanına; {zone:1418} geçidine giden yolun tam üzerinde.",
 	-- {npc:1344} Prospector Ironband · {zone:1455} Ironforge
-	["{npc:1344}, from {zone:1455}"] = "",
+	["{npc:1344}, from {zone:1455}"] = "{npc:1344}, geldiği yer: {zone:1455}",
 
 	-- Step 5: Into Badlands
 	-- {zone:1418} Badlands
@@ -37,7 +37,7 @@ return {
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
 	["{npc:269577} of the Explorers' League camps at the foot of the pass. His artifacts drop from the Shadowforge diggers at {area:346} and the Stonevault Bonesnappers at {area:345}, and the helmet lies in the Shadowforge camp."] = "Explorers' League'den {npc:269577} geçidin eteğinde kamp kurmuş. Eserleri {area:346}'taki Shadowforge kazıcılarından ve {area:345}'deki Stonevault Bonesnappers'dan düşer; kask da Shadowforge kampında.",
 	-- {npc:269577} Dorgaron · {quest:97617} Safety Checks · {zone:1418} Badlands
-	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "",
+	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "{npc:269577}: {quest:97617}, {zone:1418}'den kuzeye çıkarken teslim edilir",
 
 	-- Step 8: Hammertoe's Digsite
 	-- {zone:1432} Loch Modan · {zone:1418} Badlands · {npc:2910} Prospector Ryedol · {npc:2860} Sigrun Ironhew
@@ -68,19 +68,19 @@ return {
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} ve {npc:2817}, {zone:1418} bölgesinin ortasındaki {area:1877}'de birlikte kamp kurmuş.",
 	-- {quest:1106} Martek the Exiled · {area:345} Agmond's End
 	-- plural, as words: Indurium Flakes = {item:5797} Indurium Flake
-	["{quest:1106}: Indurium Flakes at {area:345} next"] = "",
+	["{quest:1106}: Indurium Flakes at {area:345} next"] = "{quest:1106}: sırada {area:345}'deki Indurium Flake'ler",
 
 	-- Step 13: Agmond's End
 	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {npc:269577} Dorgaron · {item:278404} Pristine Mattock
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Indurium Flakes = {item:5797} Indurium Flake · Unstudied Artifacts = {item:278402} Unstudied Artifact
-	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "",
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "Hırpalanmış iskelet {area:345}'in dış kenarındadır: {quest:738} görevini teslim et ve {quest:739} görevini al. {quest:739} (42), Stonevault Bonesnapper'lar (39-41), Indurium Flake'ler, {npc:269577}'un kalan Unstudied Artifact'leri ve kampın ortasındaki {item:278404} için önce kuzeydeki kazı girişinde çalış.\nDikkat: Zaricotl (seviye 55-56, nadir) {area:345}'in üstündeki güney sırtında devriye gezer: önce kuzeydeki kazı girişinde çalış ve trogg'ları sırttan uzağa tek tek çek.",
 
 	-- Step 14: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["Buzzards east of {area:345}"] = "",
+	["Buzzards east of {area:345}"] = "{area:345}'in doğusundaki akbabalar",
 	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
 	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "Akbabalar {area:345}'in doğusundaki ovanın üzerinde döner. Dikkat: Dustbelcher Mauler, Shaman ve Wyrmhunter'lar (40-43) çok güneybatıda kamp kurmuş: onlara dokunma.\nDikkat: Dustbelcher Lord'lar 44-45. seviyedir. {spell:5242} ve {spell:1160} kullanır, canları %50'nin altına inince 15 yd içindeki yandaşlarından yardım çağırırlar. Yedisi {area:340}'ın yaklaşık 750 yd güneyindedir.",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}, hâlâ gerekiyorsa: {area:345}'in doğusundaki Buzzards bunu çok nadir düşürür",
 
@@ -113,9 +113,9 @@ return {
 
 	-- Step 20: Valley of Fangs
 	-- {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:2817} ve {npc:4618}, {area:1517} ile {area:345} arasındaki yolun üzerinde, {area:1877} içinde birlikte kamp kurmuş.",
 	-- {quest:1137} News for Fizzle · {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
-	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "",
+	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "{quest:1137}: {zone:1441}'daki {area:2240}'de {npc:4454} için, elinde tut",
 
 	-- Step 21: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -125,7 +125,7 @@ return {
 	-- {area:345} Agmond's End
 	["Head south to {area:345}."] = "Güneye, {area:345}'e git.",
 	-- {quest:727} To Ironforge for Yagyin's Digest · {npc:2786} Gerrig Bonegrip · {zone:1455} Ironforge
-	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "",
+	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "{quest:727}: {zone:1455}'daki {npc:2786} için, elinde tut",
 
 	-- Step 23: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -136,7 +136,7 @@ return {
 
 	-- Step 25: Dorgaron
 	-- {zone:1432} Loch Modan · {npc:269577} Dorgaron · {quest:97617} Safety Checks
-	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "",
+	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "Kuzeye, {zone:1432}'a çıkan geçidin dibine git: {npc:269577}, {quest:97617} görevini alır.",
 
 	-- Step 26: Into Loch Modan
 	-- {zone:1432} Loch Modan
@@ -144,10 +144,10 @@ return {
 
 	-- Step 27: Prospector Ironband
 	-- {zone:1432} Loch Modan · {quest:739} Murdaloc · {quest:704} Agmond's Fate · {zone:1418} Badlands
-	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "",
+	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "Geçitten {zone:1432}'a geç ve güney kıyısı boyunca doğuya, Ironband'in kazı alanına git: {quest:739} görevini teslim et ve sonraki {zone:1418} ziyaretin için {quest:704} görevini al.",
 	-- {npc:1344} Prospector Ironband · {area:1517} Uldaman · {zone:1418} Badlands
 	-- plural, as words: Carved Stone Urns = {item:4610} Carved Stone Urn
-	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "",
+	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "{npc:1344}: Carved Stone Urn'ler {area:1517} kazısındadır, sonraki {zone:1418} ziyaretinde (40-50/02)",
 
 	-- Step 28: To Stoutlager Inn
 	-- {area:2101} Stoutlager Inn

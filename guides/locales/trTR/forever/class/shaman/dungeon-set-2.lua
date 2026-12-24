@@ -12,17 +12,17 @@ return {
 
 	-- Step 1: Deliana
 	-- {area:2279} Stratholme · {npc:230319} Deliana · {object:171709} High Seat
-	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "",
+	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "Takas edilebilen parçaları satın alırsan ilk görevler tek başına yapılır. {area:2279} adımından itibaren grup zindanlarını ve elit dövüşlerini hesaba kat. {npc:230319}, King Magni'nin taht odası olan {object:171709} içinde durur.",
 	-- {item:16671} Bindings of Elements
-	["Bring {item:16671} and 20 gold. Check your bank first."] = "",
+	["Bring {item:16671} and 20 gold. Check your bank first."] = "{item:16671} ve 20 altın getir. Önce bankana bak.",
 	-- {item:16006} Delicate Arcanite Converter · {item:16203} Greater Eternal Essence · {item:13423} Stonescale Oil · {item:22014} Hallowed Brazier
-	["For Mux, pack a {item:16006}, 4 {item:16203}, 10 {item:13423} and 40 gold. Allow 40 gold for the rod and up to 134 gold for the {item:22014}."] = "",
+	["For Mux, pack a {item:16006}, 4 {item:16203}, 10 {item:13423} and 40 gold. Allow 40 gold for the rod and up to 134 gold for the {item:22014}."] = "Mux için bir {item:16006}, 4 {item:16203}, 10 {item:13423} ve 40 altın al. Çubuk için 40, {item:22014} için en fazla 134 altın ayır.",
 	-- {item:16671} Bindings of Elements
-	["Buy {item:16671} if you want to skip the run"] = "",
+	["Buy {item:16671} if you want to skip the run"] = "Zindana girmek istemiyorsan {item:16671} satın al",
 
 	-- Step 2: Mokvar
 	-- {area:2279} Stratholme · {npc:230317} Mokvar · {object:172957} Valley of Wisdom
-	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230317} stands in Grommash Hold, in the {object:172957}."] = "",
+	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230317} stands in Grommash Hold, in the {object:172957}."] = "Takas edilebilen parçaları satın alırsan ilk görevler tek başına yapılır. {area:2279} adımından itibaren grup zindanlarını ve elit dövüşlerini hesaba kat. {npc:230317}, Grommash Hold'da, {object:172957} içinde durur.",
 
 	-- Step 3: Winterspring Blood Samples
 	-- plural, as words: Winterspring Blood Samples = {item:21928} Winterspring Blood Sample
@@ -40,36 +40,36 @@ return {
 
 	-- Step 5: Stratholme: Bindings of Elements
 	-- {item:12382} Key to the City · {area:2625} Eastwall Gate
-	["The {item:12382} opens {area:2625}."] = "",
+	["The {item:12382} opens {area:2625}."] = "{area:2625} kapısını {item:12382} açar.",
 	-- {area:2279} Stratholme · {npc:10413} Crypt Beast · {item:16671} Bindings of Elements
-	["{area:2279} (service gate): kill {npc:10413} for {item:16671}, or buy it at auction"] = "",
-	["Check your bank first. Only fight in a group."] = "",
+	["{area:2279} (service gate): kill {npc:10413} for {item:16671}, or buy it at auction"] = "{area:2279} (servis kapısı): {item:16671} için {npc:10413} öldür ya da eşyayı Auction House'tan al",
+	["Check your bank first. Only fight in a group."] = "Önce bankana bak. Yalnızca grupla dövüş.",
 
 	-- Step 6: Back to Ironforge
 	-- {zone:1455} Ironforge
-	["Back to {zone:1455}"] = "",
+	["Back to {zone:1455}"] = "{zone:1455} bölgesine dön",
 	-- {area:2255} Everlook · {area:442} Auberdine · {area:150} Menethil Harbor · {zone:1455} Ironforge
-	["Fly from {area:2255} to {area:442}. Take the boat to {area:150}, then fly to {zone:1455}"] = "",
+	["Fly from {area:2255} to {area:442}. Take the boat to {area:150}, then fly to {zone:1455}"] = "Uçuş: {area:2255} - {area:442}. Gemiyle {area:150} limanına geç, sonra {zone:1455} bölgesine uç",
 
 	-- Step 7: Deliana: A Supernatural Device
-	["Bring the samples and 20 gold. Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "",
+	["Bring the samples and 20 gold. Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "Örnekleri ve 20 altını getir. Üzerindeki ya da bankandaki parçaları çantana koy. Saklamak istediğin yedekleri bankaya bırak.",
 
 	-- Step 9: Back to Orgrimmar
 	-- {zone:1454} Orgrimmar
-	["Back to {zone:1454}"] = "",
+	["Back to {zone:1454}"] = "{zone:1454} bölgesine dön",
 	-- {area:3425} Cenarion Hold · {zone:1454} Orgrimmar
-	["Take the flight from {area:3425} to {zone:1454}"] = "",
+	["Take the flight from {area:3425} to {zone:1454}"] = "Uçuşa bin: {area:3425} - {zone:1454}",
 
 	-- Step 11: Parts for Mux
-	["Parts for Mux"] = "",
+	["Parts for Mux"] = "Mux için parçalar",
 	-- {item:9061} Goblin Rocket Fuel
-	["Pack spare {item:9061} for the Distiller."] = "",
+	["Pack spare {item:9061} for the Distiller."] = "Distiller için yedek {item:9061} al.",
 	-- {item:16006} Delicate Arcanite Converter
-	["Get a {item:16006} from an engineer or at auction"] = "",
+	["Get a {item:16006} from an engineer or at auction"] = "Bir mühendisten ya da Auction House'tan {item:16006} edin",
 	-- {item:16203} Greater Eternal Essence
-	["Get 4 {item:16203} from an enchanter or at auction"] = "",
+	["Get 4 {item:16203} from an enchanter or at auction"] = "Enchanting bilen birinden ya da Auction House'tan 4 {item:16203} edin",
 	-- {item:13423} Stonescale Oil
-	["Get 10 {item:13423} from an alchemist or at auction"] = "",
+	["Get 10 {item:13423} from an alchemist or at auction"] = "Bir simyacıdan ya da Auction House'tan 10 {item:13423} edin",
 
 	-- Step 12: Mux Manascrambler
 	-- {area:976} Gadgetzan · {item:21946} Ectoplasmic Distiller · {item:22338} Volcanic Ash · {zone:1428} Burning Steppes
@@ -116,37 +116,37 @@ return {
 
 	-- Step 21: Deliana: Just Compensation
 	-- {item:16673} Cord of Elements · {item:16672} Gauntlets of Elements
-	["Check your bank for {item:16673} and {item:16672}. Bring them in your bags."] = "",
+	["Check your bank for {item:16673} and {item:16672}. Bring them in your bags."] = "Bankanda {item:16673} ve {item:16672} var mı bak. Onları çantanda getir.",
 	-- {npc:16016} Anthion Harmon · {item:12810} Enchanted Leather · {item:14342} Mooncloth
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar · Cured Rugged Hides = {item:15407} Cured Rugged Hide
-	["For {npc:16016}, bring 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides."] = "",
+	["For {npc:16016}, bring 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides."] = "{npc:16016} için 3 Dark Iron Bar, 20 {item:12810}, 3 {item:14342} ve 4 Cured Rugged Hide getir.",
 	-- {item:16673} Cord of Elements
-	["Buy {item:16673} if you want to skip the run"] = "",
+	["Buy {item:16673} if you want to skip the run"] = "Zindana girmek istemiyorsan {item:16673} satın al",
 	-- {item:16672} Gauntlets of Elements
-	["Buy {item:16672} if you want to skip the run"] = "",
+	["Buy {item:16672} if you want to skip the run"] = "Zindana girmek istemiyorsan {item:16672} satın al",
 
 	-- Step 22: Upper Blackrock Spire: Cord of Elements
 	-- {area:1583} Blackrock Spire · {item:16673} Cord of Elements
-	["Upper {area:1583}: {item:16673}"] = "",
+	["Upper {area:1583}: {item:16673}"] = "Yukarı {area:1583}: {item:16673}",
 	-- {area:254} Blackrock Mountain
-	["Inside {area:254}, take the high portal and go up."] = "",
+	["Inside {area:254}, take the high portal and go up."] = "{area:254} içinde üst portala gir ve yukarı çık.",
 	-- {area:1583} Blackrock Spire · {npc:10083} Rage Talon Flamescale · {item:16673} Cord of Elements
-	["Upper {area:1583} (high portal): kill {npc:10083} for {item:16673}, or buy it at auction"] = "",
+	["Upper {area:1583} (high portal): kill {npc:10083} for {item:16673}, or buy it at auction"] = "Yukarı {area:1583} (üst portal): {item:16673} için {npc:10083} öldür ya da eşyayı Auction House'tan al",
 
 	-- Step 23: Upper Blackrock Spire: Gauntlets of Elements
 	-- {area:1583} Blackrock Spire · {item:16672} Gauntlets of Elements
-	["Upper {area:1583}: {item:16672}"] = "",
+	["Upper {area:1583}: {item:16672}"] = "Yukarı {area:1583}: {item:16672}",
 	-- {area:1583} Blackrock Spire · {npc:9816} Pyroguard Emberseer · {item:16672} Gauntlets of Elements
-	["Upper {area:1583} (high portal): kill {npc:9816} for {item:16672}, or buy it at auction"] = "",
+	["Upper {area:1583} (high portal): kill {npc:9816} for {item:16672}, or buy it at auction"] = "Yukarı {area:1583} (üst portal): {item:16672} için {npc:9816} öldür ya da eşyayı Auction House'tan al",
 
 	-- Step 24: Deliana: exchange belt and gloves
 	-- {npc:230319} Deliana
-	["{npc:230319}: exchange belt and gloves"] = "",
-	["Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "",
+	["{npc:230319}: exchange belt and gloves"] = "{npc:230319}: kemeri ve eldivenleri takas et",
+	["Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "Üzerindeki ya da bankandaki parçaları çantana koy. Saklamak istediğin yedekleri bankaya bırak.",
 
 	-- Step 28: Mokvar: exchange belt and gloves
 	-- {npc:230317} Mokvar
-	["{npc:230317}: exchange belt and gloves"] = "",
+	["{npc:230317}: exchange belt and gloves"] = "{npc:230317}: kemeri ve eldivenleri takas et",
 
 	-- Step 29: Anthion Harmon
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme · {item:22115} Extra-Dimensional Ghost Revealer
@@ -160,33 +160,33 @@ return {
 	-- {area:2279} Stratholme
 	["{area:2279}: the Baron in 45 minutes"] = "{area:2279}: 45 dakikada Baron",
 	-- {item:12382} Key to the City · {area:2625} Eastwall Gate · {npc:250660} The Baron · {item:16668} Kilt of Elements
-	["The {item:12382} opens {area:2625}. The gate inside starts the clock. {npc:250660} also drops the {item:16668} you need later."] = "",
+	["The {item:12382} opens {area:2625}. The gate inside starts the clock. {npc:250660} also drops the {item:16668} you need later."] = "{area:2625} kapısını {item:12382} açar. İçerideki kapı süreyi başlatır. {npc:250660}, sonra gerekecek olan {item:16668} eşyasını da düşürür.",
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare
-	["{area:2279} service gate: reach {npc:10440} within 45 minutes. Pull him before time runs out."] = "",
+	["{area:2279} service gate: reach {npc:10440} within 45 minutes. Pull him before time runs out."] = "{area:2279} servis kapısı: 45 dakika içinde {npc:10440} yanına ulaş. Süre bitmeden onu çek.",
 	-- {npc:16031} Ysida Harmon
-	["Clear the ziggurats, Ramstein and the waves. Defeat the Baron and talk to {npc:16031} in his room."] = "",
+	["Clear the ziggurats, Ramstein and the waves. Defeat the Baron and talk to {npc:16031} in his room."] = "Zigguratları, Ramstein'ı ve dalgaları temizle. Baron'u yen ve odasında {npc:16031} ile konuş.",
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare · {npc:16031} Ysida Harmon
-	["{area:2279} service gate: pull {npc:10440} within 45 minutes and rescue {npc:16031}"] = "",
+	["{area:2279} service gate: pull {npc:10440} within 45 minutes and rescue {npc:16031}"] = "{area:2279} servis kapısı: 45 dakika içinde {npc:10440} ile dövüşe başla ve {npc:16031} için kurtarmayı tamamla",
 	-- {npc:16031} Ysida Harmon
 	-- was: ["{npc:16031}, in the Baron's room"] = "{npc:16031}, Baron'un odasında"
-	["Talk to {npc:16031} in the Baron's room"] = "",
+	["Talk to {npc:16031} in the Baron's room"] = "Baron'un odasında {npc:16031} ile konuş",
 	["she gives you her locket"] = "sana madalyonunu verir",
 
 	-- Step 32: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947} görevi 20 {item:12810} ister. Enchanting bilenler yapar, Auction House'ta da bulunur; {npc:14846} onu Darkmoon Faire'de satar, fuar sırayla {zone:1429}'ta ya da {zone:1412}'da kurulur: şu an nerede kuruluysa oraya git.",
 	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
-	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "{item:12810} ({npc:14846}, Darkmoon Faire)",
 
 	-- Step 34: Supplies for Anthion's Strange Request
 	-- {quest:8947} Anthion's Strange Request
-	["Supplies for {quest:8947}"] = "",
+	["Supplies for {quest:8947}"] = "{quest:8947} için malzemeler",
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar
-	["Bring 3 Dark Iron Bars from a miner or the auction house"] = "",
+	["Bring 3 Dark Iron Bars from a miner or the auction house"] = "Bir madenciden ya da Auction House'tan 3 Dark Iron Bar getir",
 	-- {item:14342} Mooncloth
-	["Bring 3 {item:14342} from a tailor or the auction house"] = "",
+	["Bring 3 {item:14342} from a tailor or the auction house"] = "Bir terziden ya da Auction House'tan 3 {item:14342} getir",
 	-- plural, as words: Cured Rugged Hides = {item:15407} Cured Rugged Hide
-	["Bring 4 Cured Rugged Hides from a leatherworker or the auction house"] = "",
+	["Bring 4 Cured Rugged Hides from a leatherworker or the auction house"] = "Bir dericiden ya da Auction House'tan 4 Cured Rugged Hide getir",
 
 	-- Step 35: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -197,71 +197,71 @@ return {
 	-- {npc:16016} Anthion Harmon · {item:21986} Banner of Provocation · {npc:16032} Falrin Treeshaper
 	["{npc:16016} sends his incomplete {item:21986} to {npc:16032} in the Athenaeum of Dire Maul West, a dungeon for a group of five."] = "{npc:16016} seni yarım kalmış {item:21986} ile, beş kişilik bir zindan olan Dire Maul West'teki Athenaeum'da bulunan {npc:16032}'a yollar.",
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune · Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Bring 4 Dark Runes and 8 Large Brilliant Shards to save a trip later."] = "",
+	["Bring 4 Dark Runes and 8 Large Brilliant Shards to save a trip later."] = "Sonradan yeniden yola çıkmamak için 4 Dark Rune ve 8 Large Brilliant Shard getir.",
 
 	-- Step 37: Dire Maul West: Falrin Treeshaper
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: {npc:16032}"] = "",
+	["Dire Maul West: {npc:16032}"] = "Dire Maul West: {npc:16032}",
 	-- {item:18249} Crescent Key
-	["Bring the {item:18249} from Pusillin in Dire Maul East or a rogue who can pick the lock."] = "",
+	["Bring the {item:18249} from Pusillin in Dire Maul East or a rogue who can pick the lock."] = "Dire Maul East'teki Pusillin'den {item:18249} getir ya da kilidi açabilen bir rogue bul.",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: find {npc:16032} in the Athenaeum"] = "",
+	["Dire Maul West: find {npc:16032} in the Athenaeum"] = "Dire Maul West: Athenaeum'da {npc:16032} bul",
 
 	-- Step 38: Dire Maul West: Falrin's Vendetta
 	-- {quest:8949} Falrin's Vendetta
-	["Dire Maul West: {quest:8949}"] = "",
+	["Dire Maul West: {quest:8949}"] = "Dire Maul West: {quest:8949}",
 	-- {quest:8949} Falrin's Vendetta
-	["Dire Maul West: accept {quest:8949} in the Athenaeum"] = "",
+	["Dire Maul West: accept {quest:8949} in the Athenaeum"] = "Dire Maul West: Athenaeum'da {quest:8949} görevini al",
 
 	-- Step 39: Dire Maul North: Ogre Warbeads
 	-- {item:21982} Ogre Warbeads
-	["Dire Maul North: {item:21982}"] = "",
-	["Spirestone ogres in Lower Blackrock Spire also drop the beads."] = "",
+	["Dire Maul North: {item:21982}"] = "Dire Maul North: {item:21982}",
+	["Spirestone ogres in Lower Blackrock Spire also drop the beads."] = "Lower Blackrock Spire'daki Spirestone ogreleri de boncukları düşürür.",
 	-- {item:21982} Ogre Warbeads
-	["Dire Maul North: kill Gordok ogres for 25 {item:21982}"] = "",
+	["Dire Maul North: kill Gordok ogres for 25 {item:21982}"] = "Dire Maul North: 25 {item:21982} için Gordok ogrelerini öldür",
 
 	-- Step 40: Dire Maul West: return to Falrin Treeshaper
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: return to {npc:16032}"] = "",
+	["Dire Maul West: return to {npc:16032}"] = "Dire Maul West: {npc:16032} yanına dön",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: give the beads to {npc:16032} in the Athenaeum"] = "",
+	["Dire Maul West: give the beads to {npc:16032} in the Athenaeum"] = "Dire Maul West: boncukları Athenaeum'da şu kişiye ver: {npc:16032}",
 
 	-- Step 41: Dire Maul West: The Instigator's Enchantment
 	-- {quest:8950} The Instigator's Enchantment
-	["Dire Maul West: {quest:8950}"] = "",
+	["Dire Maul West: {quest:8950}"] = "Dire Maul West: {quest:8950}",
 	-- {quest:8950} The Instigator's Enchantment · {npc:16032} Falrin Treeshaper
-	["Dire Maul West: accept {quest:8950} from {npc:16032}"] = "",
+	["Dire Maul West: accept {quest:8950} from {npc:16032}"] = "Dire Maul West: {quest:8950} görevini al, veren: {npc:16032}",
 	-- {item:22224} Jeering Spectre's Essence
 	-- plural, as words: Eldreth Seethers = {npc:11469} Eldreth Seether
-	["Dire Maul West: kill Eldreth Seethers for a {item:22224}"] = "",
+	["Dire Maul West: kill Eldreth Seethers for a {item:22224}"] = "Dire Maul West: bir {item:22224} için Eldreth Seether'ları öldür",
 
 	-- Step 42: Scholomance: Dark Runes
 	-- {area:2057} Scholomance
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune
-	["{area:2057}: Dark Runes"] = "",
+	["{area:2057}: Dark Runes"] = "{area:2057}: Dark Rune'lar",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune
-	["{area:2057} ({area:2298}): kill necromancers and summoners for 4 Dark Runes or buy them at auction"] = "",
+	["{area:2057} ({area:2298}): kill necromancers and summoners for 4 Dark Runes or buy them at auction"] = "{area:2057} ({area:2298}): 4 Dark Rune için necromancer'ları ve summoner'ları öldür ya da Auction House'tan satın al",
 
 	-- Step 43: Large Brilliant Shards
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Large Brilliant Shards"] = "",
+	["Large Brilliant Shards"] = "Large Brilliant Shard'lar",
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Get 8 Large Brilliant Shards from an enchanter or at auction"] = "",
+	["Get 8 Large Brilliant Shards from an enchanter or at auction"] = "Enchanting bilen birinden ya da Auction House'tan 8 Large Brilliant Shard edin",
 
 	-- Step 44: Dire Maul West: return to the Athenaeum
-	["Dire Maul West: return to the Athenaeum"] = "",
+	["Dire Maul West: return to the Athenaeum"] = "Dire Maul West: Athenaeum'a dön",
 	-- {npc:16032} Falrin Treeshaper
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Bring 8 Large Brilliant Shards to {npc:16032}"] = "",
+	["Bring 8 Large Brilliant Shards to {npc:16032}"] = "8 Large Brilliant Shard'ı şu kişiye götür: {npc:16032}",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: take the essence, runes and shards to {npc:16032}"] = "",
+	["Dire Maul West: take the essence, runes and shards to {npc:16032}"] = "Dire Maul West: özü, rünleri ve shard'ları şu kişiye götür: {npc:16032}",
 
 	-- Step 45: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths
 	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "{npc:16032}, {area:1584}'teki Ring of Law için {item:21986}'ı tamamlar.",
 	-- {quest:9015} The Challenge · {npc:16032} Falrin Treeshaper
-	["Dire Maul West: accept {quest:9015} from {npc:16032}"] = "",
+	["Dire Maul West: accept {quest:9015} from {npc:16032}"] = "Dire Maul West: {quest:9015} görevini al, veren: {npc:16032}",
 
 	-- Step 46: Blackrock Depths: the Ring of Law
 	-- {area:1584} Blackrock Depths
@@ -271,33 +271,33 @@ return {
 	-- {item:21986} Banner of Provocation
 	["{item:21986}, in the ring"] = "{item:21986}, arenanın içinde",
 	-- {area:1584} Blackrock Depths · {npc:16059} Theldren
-	["{area:1584} (lower portal): plant the banner during Grimstone's sentence in the Ring of Law and defeat {npc:16059}'s team"] = "",
+	["{area:1584} (lower portal): plant the banner during Grimstone's sentence in the Ring of Law and defeat {npc:16059}'s team"] = "{area:1584} (alt portal): Ring of Law'da Grimstone hükmünü okurken sancağı dik ve {npc:16059} takımını yen",
 	-- {item:22047} Top Piece of Lord Valthalak's Amulet · {npc:16059} Theldren
-	["Loot the {item:22047} from {npc:16059}"] = "",
+	["Loot the {item:22047} from {npc:16059}"] = "{npc:16059} cesedinden {item:22047} eşyasını al",
 
 	-- Step 47: Anthion Harmon: Anthion's Parting Words
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme
-	["The Ghost Revealer shows {npc:16016} on the bridge outside {area:2279}."] = "",
-	["Check your bank for boots, legs and shoulders. Bring them in your bags."] = "",
+	["The Ghost Revealer shows {npc:16016} on the bridge outside {area:2279}."] = "Ghost Revealer, {area:2279} dışındaki köprüde {npc:16016} hayaletini görünür kılar.",
+	["Check your bank for boots, legs and shoulders. Bring them in your bags."] = "Bankanda botlar, pantolon ve omuzluklar var mı bak. Onları çantanda getir.",
 
 	-- Step 48: Stratholme: Kilt of Elements
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare · {item:16668} Kilt of Elements
-	["{area:2279} (service gate): kill {npc:10440} for {item:16668}"] = "",
-	["Check your bank before you travel."] = "",
+	["{area:2279} (service gate): kill {npc:10440} for {item:16668}"] = "{area:2279} (servis kapısı): {item:16668} için {npc:10440} öldür",
+	["Check your bank before you travel."] = "Yola çıkmadan önce bankana bak.",
 
 	-- Step 49: Lower Blackrock Spire: Boots of Elements
 	-- {area:1583} Blackrock Spire · {item:16670} Boots of Elements
-	["Lower {area:1583}: {item:16670}"] = "",
+	["Lower {area:1583}: {item:16670}"] = "Aşağı {area:1583}: {item:16670}",
 	-- {area:254} Blackrock Mountain
-	["Inside {area:254}, take the high portal and go down."] = "",
+	["Inside {area:254}, take the high portal and go down."] = "{area:254} içinde üst portala gir ve aşağı in.",
 	-- {area:1583} Blackrock Spire · {npc:9196} Highlord Omokk · {item:16670} Boots of Elements
-	["Lower {area:1583} (high portal): kill {npc:9196} for {item:16670}"] = "",
+	["Lower {area:1583} (high portal): kill {npc:9196} for {item:16670}"] = "Aşağı {area:1583} (üst portal): {item:16670} için {npc:9196} öldür",
 
 	-- Step 50: Upper Blackrock Spire: Pauldrons of Elements
 	-- {area:1583} Blackrock Spire · {item:16669} Pauldrons of Elements
-	["Upper {area:1583}: {item:16669}"] = "",
+	["Upper {area:1583}: {item:16669}"] = "Yukarı {area:1583}: {item:16669}",
 	-- {area:1583} Blackrock Spire · {item:16669} Pauldrons of Elements
-	["Upper {area:1583} (high portal): kill Gyth for {item:16669}"] = "",
+	["Upper {area:1583} (high portal): kill Gyth for {item:16669}"] = "Upper {area:1583} (yüksek portal): {item:16669} için Gyth'i öldür",
 
 	-- Step 56: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:279415} Ash of Asharell · {npc:270451} Executor Asharell · {zone:1428} Burning Steppes · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
@@ -317,152 +317,152 @@ return {
 
 	-- Step 60: Blackrock Depths: Lord Incendius
 	-- {area:1584} Blackrock Depths · {npc:9017} Lord Incendius · {object:174825} Black Anvil
-	["{area:1584} (lower portal): kill {npc:9017} at the {object:174825}"] = "",
+	["{area:1584} (lower portal): kill {npc:9017} at the {object:174825}"] = "{area:1584} (alt portal): {object:174825} yanında {npc:9017} öldür",
 	-- {item:21987} Incendicite of Incendius
-	["Loot the {item:21987}"] = "",
+	["Loot the {item:21987}"] = "{item:21987} eşyasını al",
 
 	-- Step 61: Upper Blackrock Spire: Pyroguard Emberseer
 	-- {area:1583} Blackrock Spire · {npc:9816} Pyroguard Emberseer
-	["Upper {area:1583}: {npc:9816}"] = "",
+	["Upper {area:1583}: {npc:9816}"] = "Yukarı {area:1583}: {npc:9816}",
 	-- {area:1583} Blackrock Spire · {npc:9816} Pyroguard Emberseer
-	["Upper {area:1583} (high portal): kill {npc:9816}"] = "",
+	["Upper {area:1583} (high portal): kill {npc:9816}"] = "Yukarı {area:1583} (üst portal): {npc:9816} öldür",
 	-- {item:21988} Ember of Emberseer
-	["Loot the {item:21988}"] = "",
+	["Loot the {item:21988}"] = "{item:21988} eşyasını al",
 
 	-- Step 62: Executor Asharell
 	-- {npc:270451} Executor Asharell · {zone:1428} Burning Steppes · {item:279415} Ash of Asharell
 	["{npc:270451} (level 62 elite) stands in the south-east of the {zone:1428}: bring a group of five. He drops the {item:279415}, the quest's third piece."] = "{npc:270451} (62. seviye elit) {zone:1428}'in güneydoğusunda durur: beş kişilik bir grup getir. Görevin üçüncü parçası olan {item:279415}'i düşürür.",
 	-- {zone:1428} Burning Steppes · {npc:270451} Executor Asharell
-	["{zone:1428}: kill {npc:270451}"] = "",
+	["{zone:1428}: kill {npc:270451}"] = "{zone:1428}: {npc:270451} öldür",
 	-- {item:279415} Ash of Asharell
-	["Loot the {item:279415}"] = "",
+	["Loot the {item:279415}"] = "{item:279415} eşyasını al",
 
 	-- Step 63: Bodley: Components of Importance
 	-- {npc:16033} Bodley
 	["{npc:16033}'s next task depends on your class: the piece the summoning brazier needs."] = "{npc:16033}'nin sonraki görevi sınıfına bağlıdır: çağırma mangalının ihtiyaç duyduğu parça.",
 	-- {item:22014} Hallowed Brazier · {npc:16033} Bodley
-	["Bring the {item:22014} to {npc:16033}"] = "",
+	["Bring the {item:22014} to {npc:16033}"] = "{item:22014} eşyasını şu kişiye götür: {npc:16033}",
 
 	-- Step 65: Components of Importance: Soul Ashes of the Banished
 	-- {area:896} Purgation Isle · {zone:1424} Hillsbrad Foothills · {item:22229} Soul Ashes of the Banished
 	["At {area:896}, the island off the south coast of the {zone:1424}, the Condemned and Cursed undead (level 57-60 elites), thickest by the tower on the hill drop the {item:22229} (usually 5 to 15 kills; they stun, so a healer or dispeller helps). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one."] = "{zone:1424} bölgesinin güney kıyısı açığındaki {area:896} adasında, en yoğun olarak tepedeki kulenin yanında bulunan Condemned ve Cursed undead'ler (57-60. seviye elitler) {item:22229} düşürür (genelde 5 ile 15 öldürme; sersemletirler, bu yüzden bir healer ya da dispel yapabilen biri işe yarar). Elittirler: ekipmanın iyi değilse bir iki arkadaş getir. Yalnızca görev sendeyken düşer; grupta görevi olan herkes bir tane toplayabilir.",
 	-- {area:896} Purgation Isle · {item:22229} Soul Ashes of the Banished
-	["{area:896}: kill Condemned and Cursed undead for {item:22229}"] = "",
+	["{area:896}: kill Condemned and Cursed undead for {item:22229}"] = "{area:896}: {item:22229} için Condemned ve Cursed yaşayan ölülerini öldür",
 
 	-- Step 67: The Left Piece of Lord Valthalak's Amulet
 	-- {npc:16033} Bodley · {item:22049} Brazier of Beckoning
-	["{npc:16033} gives you a {item:22049}. Bring it back with the amulet piece."] = "",
+	["{npc:16033} gives you a {item:22049}. Bring it back with the amulet piece."] = "{npc:16033} sana bir {item:22049} verir. Onu tılsım parçasıyla birlikte geri getir.",
 
 	-- Step 68: Scholomance: Kormok
 	-- {npc:16033} Bodley · {item:22052} Brazier of Beckoning · {npc:16118} Kormok · {npc:10508} Ras Frostwhisper · {area:2057} Scholomance · {spell:27688} Bone Shield
 	-- was: ["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. Use the brazier there, kill {npc:16118} and loot the piece. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik grupla bir zindan koşusu. {npc:16033}'nin verdiği {item:22052}, {npc:16118}'u {area:2057}'taki {npc:10508}'ın odasına çağırır: önce odayı temizle. Mangalı orada kullan, {npc:16118}'u öldür ve parçayı topla. Sürekli iskelet dirilten elit bir ogre ruhudur: {spell:27688} etkisini dispel ya da purge et ve onu hızla indir. Grup ölürse ayakta kalır: yeniden çağırmadan geri gel. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister."
-	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik bir grup için zindan turu. {npc:16033}'nin {item:22052}'i, {area:2057}'daki {npc:10508}'ın odasına {npc:16118}'u çağırır: önce odayı temizle. O, sürekli iskelet kaldıran elit bir ogre ruhudur: {spell:27688}'ini dispel ya da purge ile kaldır ve onu hızla öldür. Grup ölürse ayakta kalır: yeniden çağırmadan geri dön. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister.",
 	-- {item:22052} Brazier of Beckoning · {npc:16118} Kormok
 	["{item:22052}: summons {npc:16118}"] = "{item:22052}: {npc:16118}'u çağırır",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:10508} Ras Frostwhisper · {npc:16118} Kormok
-	["{area:2057} ({area:2298}), {npc:10508}'s room: use the brazier and kill {npc:16118}"] = "",
+	["{area:2057} ({area:2298}), {npc:10508}'s room: use the brazier and kill {npc:16118}"] = "{area:2057} ({area:2298}), {npc:10508} odası: mangalı kullan ve {npc:16118} öldür",
 	-- {item:21984} Left Piece of Lord Valthalak's Amulet
-	["Loot the {item:21984}"] = "",
+	["Loot the {item:21984}"] = "{item:21984} eşyasını al",
 
 	-- Step 70: I See Alcaz Island In Your Future...
 	-- {npc:16033} Bodley · {item:21984} Left Piece of Lord Valthalak's Amulet
-	["{npc:16033} gives back the {item:21984} when you accept this quest. Keep it for the right piece."] = "",
+	["{npc:16033} gives back the {item:21984} when you accept this quest. Keep it for the right piece."] = "Bu görevi kabul ettiğinde {npc:16033} sana {item:21984} eşyasını geri verir. Onu sağ parça için sakla.",
 
 	-- Step 71: Bloodkelp
 	-- {area:2079} Alcaz Island · {zone:1445} Dustwallow Marsh · {npc:16072} Tidelord Rrurgaz
 	["The Strashaz naga of {area:2079}, off the north-east coast of {zone:1445}, carry it (level 59-61 elites, and {npc:16072} at 62): bring a friend or two. The Baskets of Bloodkelp on the island give 1 to 3 each without a fight. Swim over from the coast north of Theramore; elite hydras roam the water."] = "Bunu {zone:1445}'ın kuzeydoğu kıyısı açığındaki {area:2079} adasında yaşayan Strashaz naga'ları taşır (59-61. seviye elitler, {npc:16072} ise 62): bir iki arkadaş getir. Adadaki Baskets of Bloodkelp savaşmadan her biri 1 ila 3 tane verir. Theramore'un kuzeyindeki kıyıdan yüzerek geç; suda elit hidralar dolaşır.",
 	-- {area:2079} Alcaz Island · {item:22094} Bloodkelp
-	["{area:2079}: gather 20 {item:22094} from baskets or Strashaz naga"] = "",
+	["{area:2079}: gather 20 {item:22094} from baskets or Strashaz naga"] = "{area:2079}: sepetlerden ya da Strashaz nagalarından 20 {item:22094} topla",
 
 	-- Step 74: More Components of Importance: Druidical Remains
 	-- {area:2744} Hive'Regal · {zone:1451} Silithus · {item:22226} Druidical Remains
 	["At {area:2744}, the silithid hive in south-eastern {zone:1451}, the {area:2744} silithid (level 59-61 elites) drop the {item:22226} (players report anything from 5 to 50 kills). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one."] = "{zone:1451} bölgesinin güneydoğusundaki silithid kovanı {area:2744} içinde, {area:2744} silithid'leri (59-61. seviye elitler) {item:22226} düşürür (oyuncular 5 ile 50 arası öldürme bildiriyor). Elittirler: ekipmanın iyi değilse bir iki arkadaş getir. Yalnızca görev sendeyken düşer; grupta görevi olan herkes bir tane toplayabilir.",
 	-- {area:2744} Hive'Regal · {item:22226} Druidical Remains
-	["{area:2744}: kill silithid for the {item:22226}"] = "",
+	["{area:2744}: kill silithid for the {item:22226}"] = "{area:2744}: {item:22226} için silithid öldür",
 
 	-- Step 77: Lower Blackrock Spire: Mor Grayhoof
 	-- {area:1583} Blackrock Spire · {npc:16080} Mor Grayhoof
-	["Lower {area:1583}: {npc:16080}"] = "",
+	["Lower {area:1583}: {npc:16080}"] = "Aşağı {area:1583}: {npc:16080}",
 	-- {npc:16033} Bodley · {item:22049} Brazier of Beckoning · {npc:16080} Mor Grayhoof · {npc:9237} War Master Voone · {area:254} Blackrock Mountain
-	["A dungeon run for a group of five. {npc:16033}'s {item:22049} calls {npc:16080} to {npc:9237}'s room in Lower Blackrock Spire, in {area:254}: clear the room and Voone first. He is an elite druid spirit: interrupt his heals and step out of his storm. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22049} calls {npc:16080} to {npc:9237}'s room in Lower Blackrock Spire, in {area:254}: clear the room and Voone first. He is an elite druid spirit: interrupt his heals and step out of his storm. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik bir grup için zindan turu. {npc:16033}'nin {item:22049}'i, {area:254}'deki Lower Blackrock Spire'da {npc:9237}'un odasına {npc:16080}'u çağırır: önce odayı ve Voone'u temizle. O, elit bir druid ruhudur: iyileştirmelerini kes ve fırtınasından çık. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister.",
 	-- {item:22049} Brazier of Beckoning · {npc:16080} Mor Grayhoof
 	["{item:22049}: summons {npc:16080}"] = "{item:22049}: {npc:16080}'u çağırır",
 	-- {area:1583} Blackrock Spire · {npc:9237} War Master Voone · {npc:16080} Mor Grayhoof
-	["Lower {area:1583} (high portal), {npc:9237}'s room: use the brazier and kill {npc:16080}"] = "",
-	["Loot the right piece, use the left to join them"] = "",
+	["Lower {area:1583} (high portal), {npc:9237}'s room: use the brazier and kill {npc:16080}"] = "Aşağı {area:1583} (üst portal), {npc:9237} odası: mangalı kullan ve {npc:16080} öldür",
+	["Loot the right piece, use the left to join them"] = "Sağ parçayı al, birleştirmek için sol parçayı kullan",
 	-- {item:22048} Lord Valthalak's Amulet
-	["Loot the right piece, use the left to join them into {item:22048}"] = "",
+	["Loot the right piece, use the left to join them into {item:22048}"] = "Sağ parçayı al, ikisini {item:22048} olarak birleştirmek için sol parçayı kullan",
 
 	-- Step 79: Final Preparations
 	-- {item:13512} Flask of Supreme Power
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt
-	["Bring a {item:13512}. Scarshield Grunts only drop the bracers while you have this quest."] = "",
+	["Bring a {item:13512}. Scarshield Grunts only drop the bracers while you have this quest."] = "Bir {item:13512} getir. Scarshield Grunt'lar bileklikleri yalnızca bu görev sendeyken düşürür.",
 
 	-- Step 80: Blackrock Mountain: Scarshield Grunts
 	-- {area:254} Blackrock Mountain
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt
-	["{area:254}: Scarshield Grunts"] = "",
+	["{area:254}: Scarshield Grunts"] = "{area:254}: Scarshield Grunt'lar",
 	-- {area:1583} Blackrock Spire
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt · Blackrock Bracers = {item:22138} Blackrock Bracer
-	["Kill Scarshield Grunts outside the {area:1583} portal for 40 Blackrock Bracers"] = "",
+	["Kill Scarshield Grunts outside the {area:1583} portal for 40 Blackrock Bracers"] = "40 Blackrock Bracer için {area:1583} portalının dışındaki Scarshield Grunt'ları öldür",
 
 	-- Step 81: Flask of Supreme Power
 	-- {item:13512} Flask of Supreme Power
-	["Get a {item:13512} from an alchemist or at auction"] = "",
+	["Get a {item:13512} from an alchemist or at auction"] = "Bir simyacıdan ya da Auction House'tan {item:13512} edin",
 
 	-- Step 82: Bodley: Final Preparations hand-in
 	-- {npc:16033} Bodley · {quest:8994} Final Preparations
-	["{npc:16033}: {quest:8994} hand-in"] = "",
+	["{npc:16033}: {quest:8994} hand-in"] = "{npc:16033}: {quest:8994} teslimi",
 	-- {item:13512} Flask of Supreme Power · {npc:16033} Bodley
-	["Bring the {item:13512} to {npc:16033}"] = "",
+	["Bring the {item:13512} to {npc:16033}"] = "{item:13512} eşyasını şu kişiye götür: {npc:16033}",
 
 	-- Step 84: Upper Blackrock Spire: Lord Valthalak
 	-- {area:1583} Blackrock Spire · {npc:16042} Lord Valthalak
 	["Upper {area:1583}: {npc:16042}"] = "Upper {area:1583}: {npc:16042}",
-	["Kill Valthalak's shades quickly. In his last phase he hits the whole room hard."] = "",
+	["Kill Valthalak's shades quickly. In his last phase he hits the whole room hard."] = "Valthalak'ın gölgelerini hızla öldür. Son aşamasında tüm odaya ağır hasar verir.",
 	-- {npc:10430} The Beast
-	["Clear the room and kill {npc:10430} first. Use the completed amulet on Valthalak's corpse and speak to his spirit."] = "",
+	["Clear the room and kill {npc:10430} first. Use the completed amulet on Valthalak's corpse and speak to his spirit."] = "Önce odayı temizle ve {npc:10430} öldür. Tamamlanan tılsımı Valthalak'ın cesedinde kullan ve ruhuyla konuş.",
 	-- {npc:10363} General Drakkisath · {item:16666} Vest of Elements
-	["If you continue to {npc:10363}, look for {item:16666} for your last exchange."] = "",
+	["If you continue to {npc:10363}, look for {item:16666} for your last exchange."] = "{npc:10363} ile devam edeceksen son takasın için {item:16666} aramaya başla.",
 	-- {item:22056} Brazier of Beckoning · {npc:10430} The Beast
 	["{item:22056}, in {npc:10430}'s room"] = "{item:22056}, {npc:10430}'in odasında",
 	-- {area:1583} Blackrock Spire · {npc:10430} The Beast · {npc:16042} Lord Valthalak
-	["Upper {area:1583} (high portal), {npc:10430}'s room: use the brazier and kill {npc:16042}"] = "",
+	["Upper {area:1583} (high portal), {npc:10430}'s room: use the brazier and kill {npc:16042}"] = "Yukarı {area:1583} (üst portal), {npc:10430} odası: mangalı kullan ve {npc:16042} öldür",
 	-- {item:22048} Lord Valthalak's Amulet
 	["{item:22048}, on his corpse"] = "{item:22048}, cesedinin üzerinde",
 	-- {npc:16073} Spirit of Lord Valthalak
-	["Use the amulet on the corpse, then give it to the {npc:16073}"] = "",
+	["Use the amulet on the corpse, then give it to the {npc:16073}"] = "Tılsımı cesette kullan, sonra şu kişiye ver: {npc:16073}",
 	-- {quest:8996} Return to Bodley · {npc:16073} Spirit of Lord Valthalak
-	["Accept {quest:8996} from the {npc:16073}"] = "",
+	["Accept {quest:8996} from the {npc:16073}"] = "{quest:8996} görevini al, veren: {npc:16073}",
 
 	-- Step 85: Bodley: Back to the Beginning
 	-- {npc:16033} Bodley · {item:22056} Brazier of Beckoning
 	-- was: ["Hand {npc:16033} the {item:22056}."] = "{item:22056} mangalını {npc:16033}'ye ver."
-	["Give {npc:16033} the {item:22056}."] = "",
+	["Give {npc:16033} the {item:22056}."] = "{item:22056} eşyasını şu kişiye ver: {npc:16033}.",
 
 	-- Step 86: Deliana: Saving the Best for Last
 	-- {item:16667} Coif of Elements · {item:16666} Vest of Elements
-	["Check your bank for {item:16667} and {item:16666}. Bring them in your bags."] = "",
+	["Check your bank for {item:16667} and {item:16666}. Bring them in your bags."] = "Bankanda {item:16667} ve {item:16666} var mı bak. Onları çantanda getir.",
 
 	-- Step 87: Scholomance: Coif of Elements
 	-- {item:13704} Skeleton Key
-	["One {item:13704} opens the gate for your group."] = "",
+	["One {item:13704} opens the gate for your group."] = "Tek bir {item:13704} kapıyı tüm grubun için açar.",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:1853} Darkmaster Gandling · {item:16667} Coif of Elements
-	["{area:2057} ({area:2298}): kill {npc:1853} for {item:16667}"] = "",
+	["{area:2057} ({area:2298}): kill {npc:1853} for {item:16667}"] = "{area:2057} ({area:2298}): {item:16667} için {npc:1853} öldür",
 
 	-- Step 88: Upper Blackrock Spire: Vest of Elements
 	-- {area:1583} Blackrock Spire · {item:16666} Vest of Elements
-	["Upper {area:1583}: {item:16666}"] = "",
+	["Upper {area:1583}: {item:16666}"] = "Yukarı {area:1583}: {item:16666}",
 	-- {area:1583} Blackrock Spire · {npc:10363} General Drakkisath · {item:16666} Vest of Elements
-	["Upper {area:1583} (high portal): kill {npc:10363} for {item:16666}"] = "",
+	["Upper {area:1583} (high portal): kill {npc:10363} for {item:16666}"] = "Yukarı {area:1583} (üst portal): {item:16666} için {npc:10363} öldür",
 
 	-- Step 89: Deliana: exchange helm and chest
 	-- {npc:230319} Deliana
-	["{npc:230319}: exchange helm and chest"] = "",
+	["{npc:230319}: exchange helm and chest"] = "{npc:230319}: miğferi ve göğüslüğü takas et",
 
 	-- Step 93: Mokvar: exchange helm and chest
 	-- {npc:230317} Mokvar
-	["{npc:230317}: exchange helm and chest"] = "",
+	["{npc:230317}: exchange helm and chest"] = "{npc:230317}: miğferi ve göğüslüğü takas et",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["40 Blackrock Bracers from the Blackrock orcs of {area:1583} (the Scarshield Grunts in the mountain's halls outside the portal, level 53-54 elites, drop them most often; Upper {area:1583}'s orcs better than Lower's), only while you have the quest, and a {item:13512} (alchemists make it at an alchemy lab; or the auction house)."] = "{area:1583}'daki Blackrock orc'larından 40 Blackrock Bracer (en sık portalın dışındaki dağ salonlarında bulunan Scarshield Grunt'lar, 53-54. seviye elitler düşürür; Upper {area:1583} orc'ları Lower'dakilerden daha iyi düşürür), yalnızca görev sendeyken; ve bir {item:13512} (Alchemy bilenler bir simya laboratuvarında yapar; ya da Auction House).",
