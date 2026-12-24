@@ -28,6 +28,25 @@
 // An overlay with several AreaIDs (Kharanos / Steelgrill's Depot) is revealed
 // by discovering any one of them, so it is one goal.
 //
+// Forever's Legacy Explorer challenge is achievements under the hood:
+// Explorer (62382) -> Explore Azeroth (62053) -> Explore Kalimdor (62355) /
+// Explore Eastern Kingdoms (62353) -> one "Explore <zone>" achievement per
+// zone map (Explore Silithus 856, ...). Each is a CriteriaTree of type-43
+// criteria ("explore this map overlay"), whose Asset is a WorldMapOverlay ID
+// of the zone's old map art (Silithus 1021-1027); an overlay's several AreaIDs
+// are alternatives. Forever redrew some maps, so the new art's overlays are
+// not the counted ones: each new overlay takes the criterion sharing one of
+// its areas, else the one whose old overlay sits on the same spot (texture
+// offset within TEXTURE_MATCH px; Ruins of Lordaeron is criterion
+// "Undercity", Timbermaw Hold criterion "Blackmaw Hold"). A new overlay no
+// criterion counts drops out (Hive'Ashi, Skywatcher Plateau, New Avalon, ...),
+// and a criterion's other areas join its overlay as alternatives
+// (Twilight Base Camp / Cenarion Hold / The Swarming Pillar). A zone with no
+// such achievement (Zephras Isle) keeps all its overlays. Columns:
+//   Achievement   ID, Title_lang, Criteria_tree
+//   CriteriaTree  ID, Parent, CriteriaID, OrderIndex
+//   Criteria      ID, Type, Asset
+//
 // Zones on no continent are left out (battlegrounds, instances), except the
 // `islands` named by the caller: zone maps that are a world of their own
 // (Zephras Isle, parented to Azeroth); each is its own "continent".
@@ -36,11 +55,13 @@ const { loadTables } = require('../professions/tables');
 const { BUILD } = require('../maps/overlays');
 const DISCOVERY_POINTS = require('../../../data/exploration-points.json');
 
-const TABLES = ['WorldMapOverlay', 'UiMapXMapArt', 'UiMap', 'AreaTable'];
+const TABLES = ['WorldMapOverlay', 'UiMapXMapArt', 'UiMap', 'AreaTable', 'Achievement', 'CriteriaTree', 'Criteria'];
 const CANVAS_W = 1002;
 const CANVAS_H = 668;
 const UIMAP_CONTINENT = 2;
 const UIMAP_ZONE = 3;
+const CRITERIA_EXPLORE_OVERLAY = 43;
+const TEXTURE_MATCH = 3;
 
 function num(v) {
 	const n = Number(v);
@@ -81,7 +102,9 @@ function overlayCentre(o) {
 }
 
 // Keep the overlay centre for tour ordering, and use the recorded point for
-// the player's waypoint. This keeps existing exploration steps in order.
+// the player's waypoint. This keeps existing exploration steps in order. An
+// override with tourAtPoint orders the tour by its recorded point too, for a
+// spot far from the area's map art (The Uplands is discovered well west of it).
 function recordedPoint(o, map, override) {
 	const { x, y } = override;
 	const rect = hitRect(o);
@@ -91,17 +114,97 @@ function recordedPoint(o, map, override) {
 	// The hit rect belongs to the map art. A reported discovery can be just beyond it.
 	const tx = num(o.OffsetX), ty = num(o.OffsetY);
 	const insideTexture = px >= tx && px <= tx + num(o.TextureWidth) && py >= ty && py <= ty + num(o.TextureHeight);
-	const observedOutside = override.outsideHitRect === true && override.source && insideTexture;
+	// The area itself can reach past its map art too (Forever's Land's End Beach runs up
+	// Tanaris's east coast, its art only covers the south tip): an observation there says
+	// so with outsideTexture as well.
+	const observedOutside = override.outsideHitRect === true && override.source && (insideTexture || override.outsideTexture === true);
 	if (!(x > 0 && x < 100 && y > 0 && y < 100) || !(insideHitRect || observedOutside)) {
 		throw new Error(`exploration point for map ${map}, overlay ${o.ID}: ${x},${y} is outside the usable hit rect`);
 	}
 	return { x, y };
 }
 
-// -> { [uiMapID]: [{ overlay, x, y, areas: [{ id, name, level }] }] } for the
-// zone maps of the continents and the islands (uiMapIDs; battlegrounds and
-// cities without overlays drop out), each list in overlay ID order.
-function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { islands = [], discoveryPoints = DISCOVERY_POINTS } = {}) {
+function overlayAreas(o, areas) {
+	return [0, 1, 2, 3]
+		.map((i) => num(o[`AreaID_${i}`]))
+		.filter((id) => id && areas.has(id))
+		.map((id) => {
+			const a = areas.get(id);
+			return { id, name: String(a.AreaName_lang).trim(), level: num(a.ExplorationLevel) };
+		});
+}
+
+// The "Explore <zone>" achievement of each zone name -> { id, title,
+// criteria: [{ index, id, overlay, areas }] } in CriteriaTree order (OrderIndex,
+// then ID, depth first). id is the Criteria ID, the criteriaID that
+// GetAchievementCriteriaInfo returns: the guides name a criterion by it. The
+// client lists the criteria in an order of its own (Explore Swamp of Sorrows'
+// 10th is Misty Valley there, Sorrowmurk here), so index only keys this file.
+function exploreAchievements({ Achievement, CriteriaTree, Criteria, WorldMapOverlay }, areas) {
+	const kids = new Map();
+	for (const t of CriteriaTree) {
+		const p = num(t.Parent);
+		if (!kids.has(p)) kids.set(p, []);
+		kids.get(p).push(t);
+	}
+	for (const list of kids.values()) list.sort((a, b) => num(a.OrderIndex) - num(b.OrderIndex) || num(a.ID) - num(b.ID));
+	const leaves = (id) => (kids.get(id) || []).flatMap((t) => [...(num(t.CriteriaID) ? [num(t.CriteriaID)] : []), ...leaves(num(t.ID))]);
+	const criteria = new Map(Criteria.map((c) => [num(c.ID), c]));
+	const overlays = new Map(WorldMapOverlay.map((o) => [num(o.ID), o]));
+	const out = new Map();
+	for (const a of Achievement) {
+		const m = /^Explore (.+)$/.exec(String(a.Title_lang).trim());
+		if (!m) continue;
+		const list = leaves(num(a.Criteria_tree)).map((id) => criteria.get(id));
+		if (!list.length || !list.every((c) => c && num(c.Type) === CRITERIA_EXPLORE_OVERLAY)) continue;
+		if (out.has(m[1])) throw new Error(`exploration: two "Explore ${m[1]}" achievements (${out.get(m[1]).id}, ${a.ID})`);
+		out.set(m[1], {
+			id: num(a.ID),
+			title: String(a.Title_lang).trim(),
+			criteria: list.map((c, i) => {
+				const o = overlays.get(num(c.Asset));
+				if (!o) throw new Error(`exploration: achievement ${a.ID} criterion ${c.ID}: no WorldMapOverlay ${c.Asset}`);
+				return { index: i + 1, id: num(c.ID), overlay: o, areas: overlayAreas(o, areas) };
+			}),
+		});
+	}
+	return out;
+}
+
+// Keep the zone's overlays its Explore achievement counts, each with its
+// criterion and the criterion's other areas (see the top of this file).
+function countedOverlays(list, ach, overlays, zone) {
+	const near = (a, b) => Math.abs(num(a.OffsetX) - num(b.OffsetX)) <= TEXTURE_MATCH && Math.abs(num(a.OffsetY) - num(b.OffsetY)) <= TEXTURE_MATCH;
+	const taken = new Map();
+	const out = [];
+	for (const e of list) {
+		const ids = new Set(e.areas.map((a) => a.id));
+		let hits = ach.criteria.filter((c) => c.areas.some((a) => ids.has(a.id)));
+		if (!hits.length) hits = ach.criteria.filter((c) => near(c.overlay, overlays.get(e.overlay)));
+		if (hits.length > 1) throw new Error(`exploration: ${zone} overlay ${e.overlay} matches ${hits.length} criteria of achievement ${ach.id}`);
+		if (!hits.length) continue;
+		const c = hits[0];
+		if (taken.has(c.index)) throw new Error(`exploration: ${zone} overlays ${taken.get(c.index)} and ${e.overlay} match the same criterion of achievement ${ach.id}`);
+		taken.set(c.index, e.overlay);
+		const extra = c.areas.filter((a) => !ids.has(a.id));
+		out.push({ ...e, areas: [...e.areas, ...extra], criterion: { achievement: ach.id, id: c.id } });
+	}
+	const missed = ach.criteria.filter((c) => !taken.has(c.index));
+	if (missed.length) {
+		const names = missed.map((c) => c.areas.map((a) => a.name).join(' / ') || `overlay ${c.overlay.ID}`);
+		throw new Error(`exploration: ${zone}: no map overlay for criteria ${names.join(', ')} of achievement ${ach.id}`);
+	}
+	return out;
+}
+
+// -> { [uiMapID]: [{ overlay, x, y, areas: [{ id, name, level }], criterion? }] }
+// for the zone maps of the continents and the islands (uiMapIDs;
+// battlegrounds and cities without overlays drop out), each list in overlay
+// ID order. criterion = { achievement, id } when the zone has an Explore
+// achievement; then only its counted overlays are listed. The achievement
+// tables are optional (the test fixtures leave them out).
+function extractAreas(tables, { islands = [], discoveryPoints = DISCOVERY_POINTS } = {}) {
+	const { WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable } = tables;
 	const maps = new Map(UiMap.map((m) => [num(m.ID), m]));
 	const island = new Set(islands.map(num));
 	const continentZone = (id) => {
@@ -121,20 +224,26 @@ function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { isl
 	const areas = new Map(AreaTable.map((a) => [num(a.ID), a]));
 	const out = {};
 	for (const o of WorldMapOverlay.slice().sort((a, b) => num(a.ID) - num(b.ID))) {
-		const list = [0, 1, 2, 3]
-			.map((i) => num(o[`AreaID_${i}`]))
-			.filter((id) => id && areas.has(id))
-			.map((id) => {
-				const a = areas.get(id);
-				return { id, name: String(a.AreaName_lang).trim(), level: num(a.ExplorationLevel) };
-			});
+		const list = overlayAreas(o, areas);
 		if (!list.length) continue;
 		for (const map of mapsOfArt.get(num(o.UiMapArtID)) || []) {
 			if (!continentZone(map)) continue;
 			const entry = { overlay: num(o.ID), ...overlayCentre(o), areas: list };
 			const override = discoveryPoints[map]?.[o.ID];
-			if (override) entry.discoveryPoint = recordedPoint(o, map, override);
+			if (override) {
+				entry.discoveryPoint = recordedPoint(o, map, override);
+				if (override.tourAtPoint === true) entry.tourAtPoint = true;
+			}
 			(out[map] = out[map] || []).push(entry);
+		}
+	}
+	if (tables.Achievement && tables.CriteriaTree && tables.Criteria) {
+		const achs = exploreAchievements(tables, areas);
+		const overlays = new Map(WorldMapOverlay.map((o) => [num(o.ID), o]));
+		for (const map of Object.keys(out)) {
+			const zone = String(maps.get(Number(map)).Name_lang).trim();
+			const ach = achs.get(zone);
+			if (ach) out[map] = countedOverlays(out[map], ach, overlays, zone);
 		}
 	}
 	return out;
@@ -161,4 +270,4 @@ async function loadAreas({ sourcesDir, build = BUILD, offline = false, fetchImpl
 	};
 }
 
-module.exports = { extractAreas, overlayCentre, continentOf, loadAreas, TABLES, CANVAS_W, CANVAS_H };
+module.exports = { extractAreas, exploreAchievements, overlayCentre, continentOf, loadAreas, TABLES, CANVAS_W, CANVAS_H };
