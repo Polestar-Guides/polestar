@@ -1,11 +1,10 @@
 -- What to press on a loot roll (#7345): Need or Greed. Words only
 -- (UI/PartyLoot.lua shows them under the roll): nothing is rolled for you.
 --
---   Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | "later"), detail | nil
---       need: an upgrade, its gain as detail ("+40%", nil into an empty slot)
---       greed: no upgrade, worn already, never for the class, or an upgrade
---           the game offers no Need on (canNeed false)
---       later: an upgrade for a later level, which is the detail ("level 40")
+--   Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why | nil
+--       One answer and a few plain words. Need: an upgrade. Greed: no
+--       upgrade, worn already, never for the class, for a later level, or one
+--       the game offers no Need on (canNeed false).
 --       nil: nothing useful to say. What nobody wears, an item a quest in the
 --           log hands over (Quests/Party.lua says those), one with no score,
 --           one the character may still learn to use, gear.rollAdvice off; and
@@ -20,7 +19,7 @@ local ADDON, ns = ...
 local Gear = ns.Gear
 local L = ns.L
 
-local ipairs, tonumber, type = ipairs, tonumber, type
+local ipairs, type = ipairs, type
 local NEVER = { class = true, armor = true, weapon = true }
 local FISHING_POLE = 20
 
@@ -57,23 +56,24 @@ function Gear.RollAdvice(link, canNeed)
 	if not usable then
 		-- Fishing poles and profession tools (no reason) are not gear to wear.
 		if info.class == 2 and info.subclass == FISHING_POLE then return nil end
-		return NEVER[reason or ""] and "greed" or nil
+		if not NEVER[reason or ""] then return nil end
+		return "greed", L["You can't use it"]
 	end
 	local slots = Gear.SLOTS_OF[info.inv]
 	if worn(link, slots) then
 		-- A second ring, trinket or one-hander can still be worn.
-		return #slots < 2 and "greed" or nil
+		if #slots > 1 then return nil end
+		return "greed", L["You have one"]
 	end
 	local r = Gear.CompareToEquipped(link)
 	if not r or r.pending or not r.usable or not r.delta then return nil end
 
 	if Gear.IsUpgrade(link) or Gear.FillsEmptySlot(link) then
-		if canNeed == false then return "greed" end
-		return "need", not r.empty and r.pct and Gear.GainText(r.pct) or nil
+		if canNeed == false then return "greed", L["Need isn't offered"] end
+		return "need", L["Upgrade for you"]
 	end
-	if (minLevel or 0) > (Gear.GetPlayer().level or 0) and r.delta >= Gear.FLB_GAIN
-		and (not r.pct or r.pct >= (tonumber(ns.Get("gear.minUpgrade")) or 0)) then
-		return "later", (L["level %d"]):format(minLevel)
+	if (minLevel or 0) > (Gear.GetPlayer().level or 0) and r.delta >= Gear.FLB_GAIN then
+		return "greed", (L["Not until level %d"]):format(minLevel)
 	end
-	return "greed"
+	return "greed", L["Not an upgrade"]
 end

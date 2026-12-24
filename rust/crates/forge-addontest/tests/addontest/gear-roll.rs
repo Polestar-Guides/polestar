@@ -30,8 +30,20 @@ local function short(link) return type(link) == "string" and link:match("item:%d
 function C_Item.GetItemInfo(link) return rawInfo(short(link)) end
 function C_Item.GetItemInfoInstant(link) return rawInstant(short(link)) end
 local function roll(id, item, ms) onRoll[id] = item; stub.fire("START_LOOT_ROLL", id, ms or 60000) end
-local function plain() local out = {}; for i, l in ipairs(PL.Lines()) do out[i] = (l:gsub("|cff%x%x%x%x%x%x", ""):gsub("|r", "")) end return out end
-local function say(item) roll(1, item); local out = plain()[1] or false; stub.fire("CANCEL_LOOT_ROLL", 1); return out end
+local function bare(t) return (t:gsub("|cff%x%x%x%x%x%x", ""):gsub("|r", "")) end
+-- A card as drawn: the chip, the item, the words of why.
+local function cards()
+	local out = {}
+	for _, c in ipairs(PL.Frame() and PL.Frame():IsShown() and PL.Frame().cards or {}) do
+		if c:IsShown() then
+			local parts = { c.Chip:IsShown() and c.Chip.Text:GetText() or "-", c.Name:GetText() }
+			if c.Why:IsShown() then parts[#parts + 1] = bare(c.Why:GetText()) end
+			out[#out + 1] = table.concat(parts, " | ")
+		end
+	end
+	return out
+end
+local function say(item) roll(1, item); local out = cards()[1] or false; stub.fire("CANCEL_LOOT_ROLL", 1); return out end
 local function shown() local f = PL.Frame(); return f and f:IsShown() or false end
 g.equip(1, "item:9001")
 G.RefreshPlayer()
@@ -81,18 +93,26 @@ g.equip(11, \"item:9050\")
 emit(say(9050))
 canNeed = true
 roll(1, 9002)
-emit(PL.Lines()[1])
-emit({ T.Hex(\"success\"), T.Hex(\"warning\") })",
+local c, legible = PL.Frame().cards[1], { T.Legible(0x1e / 255, 1, 0) }
+local function same(fs, r, g, b) local x, y, z = fs:GetTextColor(); return math.abs(x - r) + math.abs(y - g) + math.abs(z - b) < 0.01 end
+emit({ need = same(c.Chip.Text, T.Color(\"success\")), name = same(c.Name, unpack(legible)) })",
 	);
 	assert_eq!(
 		out[0],
-		json!(["Need  Better Helm  +25%", "Need  Cloak", "Greed  Cloth Cap", false, "Later  Later Helm  level 40", false, "Greed  Worn Helm"]),
+		json!([
+			"Need | Better Helm | Upgrade for you",
+			"Need | Cloak | Upgrade for you",
+			"Greed | Cloth Cap | Not an upgrade",
+			false,
+			"Greed | Later Helm | Not until level 40",
+			false,
+			"Greed | Worn Helm | You have one"
+		]),
 		"plate at 30 has no score, and neither has the unscored helm"
 	);
-	assert_eq!(out[1], "Greed  Better Helm", "the game offers no Need");
+	assert_eq!(out[1], "Greed | Better Helm | Need isn't offered", "the game offers no Need");
 	assert_eq!(out[2], false);
-	let green = out[4][0].as_str().unwrap();
-	assert_eq!(out[3], format!("|c{green}Need|r  |cff1eff00Better Helm|r  |c{green}+25%|r").as_str(), "the item in its quality's colour");
+	assert_eq!(out[3], json!({ "need": true, "name": true }), "Need in the gain's green, the item in its quality's colour");
 }
 
 #[test]
@@ -105,7 +125,7 @@ G.RefreshPlayer()
 emit({ say(9002), say(9004) })",
 	);
 	assert_eq!(out[0], json!([false, false]));
-	assert_eq!(out[1], json!(["Greed  Better Helm", false]));
+	assert_eq!(out[1], json!(["Greed | Better Helm | You can't use it", false]));
 }
 
 #[test]
@@ -121,21 +141,21 @@ fn rolls_stand_together_each_goes_with_its_own_and_a_score_on_its_way_is_said_on
 		"PENDING = true
 G.Invalidate(\"items\")
 roll(1, 9002); roll(2, 9004)
-emit(plain())
+emit(cards())
 PENDING = false
 G.Invalidate(\"items\")
-emit(plain())
+emit(cards())
 stub.fire(\"CANCEL_LOOT_ROLL\", 1)
-emit(plain())
+emit(cards())
 roll(3, 9040, 5000)
 stub.advance(6.5)
-emit(plain())
+emit(cards())
 stub.advance(60)
-emit({ #plain(), shown() })",
+emit({ #cards(), shown() })",
 	);
-	let cap = "Greed  Cloth Cap";
+	let cap = "Greed | Cloth Cap | Not an upgrade";
 	assert_eq!(out[0], json!([cap]));
-	assert_eq!(out[1], json!(["Need  Better Helm  +25%", cap]));
+	assert_eq!(out[1], json!(["Need | Better Helm | Upgrade for you", cap]));
 	assert_eq!(out[2], json!([cap]));
 	assert_eq!(out[3], json!([cap]), "the cloak's time ran out");
 	assert_eq!(out[4], json!([0, false]));
@@ -146,9 +166,9 @@ fn the_setting_and_gear_advice_turn_it_off_and_on_even_mid_roll() {
 	let out = run(
 		true,
 		"roll(1, 9002)
-emit({ #plain(), shown() })
+emit({ #cards(), shown() })
 Polestar.Set(\"gear.rollAdvice\", false)
-emit({ #plain(), shown(), say(9004) })
+emit({ #cards(), shown(), say(9004) })
 Polestar.Set(\"gear.rollAdvice\", true)
 emit(say(9004) ~= false)
 Polestar.Set(\"gear.enabled\", false)

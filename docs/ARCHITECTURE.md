@@ -8657,23 +8657,23 @@ Polestar.Gear.SellPrice(link) -> copper | nil
 ### Need or Greed on a loot roll — Gear/Roll.lua
 
 ```lua
-Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | "later"), detail | nil
-Polestar.UI.PartyLoot.AdviceFor(link, canNeed) -> the whole line | nil
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why | nil
+Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why } | nil   -- what the card says; Cards(): those shown
+Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
 ```
 
-- `UI/PartyLoot.lua` shows one short line under the roll, "Need  Militia Helm
-  +25%": the word and the gain in one colour, the item in its quality's. It
-  stands above the lines on what a party member still needs, on
-  `START_LOOT_ROLL` with `gear.rollAdvice` on (`gear.enabled` too, not in
-  Lite mode), party sync or not. Several rolls keep a line each, until
-  `CANCEL_LOOT_ROLL` or the roll's time runs out. Words only: nothing rolls,
-  passes or confirms.
+- `UI/PartyLoot.lua` shows a card per roll under the game's roll window
+  (`UI/LootCard.lua`; docs/DESIGN.md, "The Loot Roll Card"), above the lines
+  on what a party member still needs, on `START_LOOT_ROLL` with
+  `gear.rollAdvice` on (`gear.enabled` too, not in Lite mode), party sync or
+  not, until `CANCEL_LOOT_ROLL` or the roll's time runs out. It only shows:
+  nothing rolls, passes or confirms.
 - **Need** on an upgrade by ForeverLevelingBiS (`Gear.IsUpgrade`, so
   `gear.minUpgrade` counts) or a piece for an empty slot.
 - **Greed** on what is no upgrade, what is worn already, what the class can
-  never wear, and what the game offers no Need on (`GetLootRollItemInfo`).
-- **Later** on an upgrade for a later level, with the level.
-- No line where there is nothing useful to say: an item without a score,
+  never wear, an upgrade for a later level, and what the game offers no Need
+  on (`GetLootRollItemInfo`).
+- No card where there is nothing useful to say: an item without a score,
   anything wearable without ForeverLevelingBiS, one whose skill the character
   may still learn, items nobody wears, profession tools, fishing poles and
   items a quest in the log hands over. While item data or a score is on its
