@@ -263,7 +263,7 @@ end
 function Backend.Scratch(job, saved)
 	if job and (job._nav3d or isNav3D(job.map)) then
 		local B = ns.Nav3DBackend
-		return type(B) == "table" and B.Scratch and B.Scratch(saved) or nil
+		return type(B) == "table" and B.Scratch and B.Scratch(saved, job.repeatGoal) or nil
 	end
 	return S_Scratch(saved)
 end
@@ -300,6 +300,7 @@ end
 
 local function runNav3DJob(B, job)
 	job._nav3d = true
+	if job.repeatGoal then ns.Nav3DScratch.Acquire() end
 	if job.prefetch then
 		if B.RunPrefetch then B.RunPrefetch(job)
 		elseif B.PrefetchStep then while not B.PrefetchStep(job) do Path.Checkpoint() end

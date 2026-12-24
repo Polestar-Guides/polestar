@@ -104,8 +104,8 @@ function Backend.Spare(keep)
 	Scratch.Spare(keep)
 end
 
-function Backend.Scratch(saved)
-	return Scratch.Swap(saved)
+function Backend.Scratch(saved, lazy)
+	return Scratch.Swap(saved, lazy)
 end
 
 function Backend.Release()
@@ -311,6 +311,7 @@ local function solvePair(st, sTile, sPoly, sx, sy, sz, sRescued, gTile, gPoly, g
 		triedLocal = true
 		status, res, cost, exp =
 			Local.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, localOpts, state.costOnly, nil, state)
+		if localOpts.goalSkips then opts.goalSkips = localOpts.goalSkips end
 		state.expansions = (state.expansions or 0) + (exp or 0)
 		if status == "unsafe" or status == "budget" then
 			return status, nil, status == "unsafe" and "no safe walking route" or status
@@ -430,6 +431,7 @@ local function solvePair(st, sTile, sPoly, sx, sy, sz, sRescued, gTile, gPoly, g
 		local safe = {}
 		for k, v in pairs(opts) do safe[k] = v end
 		safe.style, safe.noCrowdDrop = "balanced", true
+		safe.goalSearch = nil -- the live walk's own search keeps the saved field
 		local alt = Backend.NewFind(st.map, from, to, safe)
 		local result, line, price = solvePair(st, sTile, sPoly, sx, sy, sz, sRescued,
 			gTile, gPoly, gx, gy, gz, from, to, safe, alt, strict, directOnly)

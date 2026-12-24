@@ -251,7 +251,7 @@ end
 -- against the segments within DBL_ALONG yards along the path on either
 -- side, so a path of a few hundred points costs a few thousand distance
 -- checks, once, when it comes in. A point with no height is never marked.
-function Follow.Mark(xs, ys, zs, left, n, S)
+function Follow.Mark(xs, ys, zs, left, n, S, pause)
 	local dbl = S.dbl
 	if not dbl then
 		dbl = {}
@@ -262,6 +262,7 @@ function Follow.Mark(xs, ys, zs, left, n, S)
 	local r2 = DBL_ACROSS * DBL_ACROSS
 	local a = 1 -- the first segment within DBL_ALONG behind point i
 	for i = 1, n do
+		if pause and i % 8 == 0 then pause() end
 		local zi, marked = zs[i], false
 		local ai = start - left[i]
 		while a < n and ai - (start - left[a + 1]) > DBL_ALONG do a = a + 1 end
@@ -404,7 +405,7 @@ local function followsHeight(xs, ys, zs, i, j)
 	return true
 end
 
-function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at)
+function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at, pause)
 	if n < 3 or not sight then return n end
 	-- A fresh path's doubled-back marks come after it is smoothed (Follow.Mark, on the smoothed points): the last
 	-- path's are not this one's, so every step of FLOOR_STEP indoors is a floor here.
@@ -434,6 +435,11 @@ function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at)
 		end
 		local best, j = i + 1, last
 		while j > i + 1 and reads < SMOOTH_READS do
+			if pause then
+				pause()
+				-- The live follower can run on the old walk while this one waits.
+				grade, marks = hill and FLOOR_GRADE or 0, nil
+			end
 			reads = reads + 1
 			if followsHeight(xs, ys, zs, i, j) and sight(x1, y1, xs[j], ys[j], zs[j], z1) then best = j break end
 			local nj = i + floor((j - i) * SMOOTH_STEP)
