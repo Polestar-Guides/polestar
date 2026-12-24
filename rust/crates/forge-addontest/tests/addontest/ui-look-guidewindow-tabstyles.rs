@@ -1,7 +1,7 @@
 //! The guide window's tab styles (addon/Polestar/UI/GuideFrameTabStyles.lua and addon/Polestar/UI/TabStyles,
 //! guideWindow.tabStyle): each of
 //! underline, switcher, edge and strip draws its own tabs and hides the others, a change of style reaches the
-//! live window at once and back, six tabs is the limit in every style, and none has a × to hide the window (nor has
+//! live window at once and back, eight tabs is the limit in every style, and none has a × to hide the window (nor has
 //! "…" since #3073: `/polestar show` was the only way back from a window hidden from its own menu).
 //! Against the real Core + Theme + UI manifests and the fake Engine (tests/lua/stub_ui.lua).
 
@@ -16,8 +16,8 @@ local nav = P.nav
 local W = Polestar.Widgets
 local STYLES = { "underline", "switcher", "edge", "strip" }
 local THREE = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }
-local SIX = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 },
-	{ uistub.elwynn, 4 }, { uistub.tailoring, 3 }, { uistub.stormwindRep, 3 } }
+local EIGHT = { { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 },
+	{ uistub.elwynn, 4 }, { uistub.tailoring, 3 }, { uistub.stormwindRep, 3 }, { uistub.elwynn, 5 }, { uistub.tailoring, 4 } }
 local function style(s)
 	Polestar.Set("guideWindow.tabStyle", s)
 	stub.advance(1)
@@ -168,10 +168,10 @@ fn a_change_of_style_reaches_the_live_window_and_back() {
 }
 
 #[test]
-fn six_tabs_is_the_limit_in_every_style() {
+fn eight_tabs_is_the_limit_in_every_style() {
 	let out = run(r#"
 		local out = {}
-		for _, list in ipairs({ THREE, SIX }) do
+		for _, list in ipairs({ THREE, EIGHT }) do
 			uistub.openTabs(list, 1)
 			stub.advance(1)
 			local r = {}
@@ -189,19 +189,19 @@ fn six_tabs_is_the_limit_in_every_style() {
 		end
 		emit(out)"#);
 	let three = &out[0];
-	let six = &out[1];
+	let eight = &out[1];
 	for s in ["edge", "strip"] {
 		assert_eq!(three[s][0], "Open a guide in a new tab", "{s}: room for more");
 		assert_eq!(three[s][1], true);
-		assert_eq!(six[s][0], "Six tabs is the limit", "{s}: full at six");
-		assert_eq!(six[s][1], false, "{s}: + is off at six");
-		assert_eq!(six[s][2], 6, "{s}: all six drawn");
+		assert_eq!(eight[s][0], "Eight tabs is the limit", "{s}: full at eight");
+		assert_eq!(eight[s][1], false, "{s}: + is off at eight");
+		assert_eq!(eight[s][2], 8, "{s}: all eight drawn");
 	}
 	assert_eq!(three["underline"][0], "Open a guide in a new tab");
-	assert_eq!(six["underline"][0], "Six tabs is the limit");
-	assert_eq!(six["underline"][1], false, "underline: + is off at six");
-	assert_eq!(three["switcher"], json!([false, true, "3"]), "switcher: the menu's new-tab item is on below six");
-	assert_eq!(six["switcher"], json!(["Six tabs is the limit", false, "6"]), "switcher: off at six, with the limit's tip");
+	assert_eq!(eight["underline"][0], "Eight tabs is the limit");
+	assert_eq!(eight["underline"][1], false, "underline: + is off at eight");
+	assert_eq!(three["switcher"], json!([false, true, "3"]), "switcher: the menu's new-tab item is on below eight");
+	assert_eq!(eight["switcher"], json!(["Eight tabs is the limit", false, "8"]), "switcher: off at eight, with the limit's tip");
 }
 
 // No style has a × to hide the window, and "…" has no Hide window in any style (#3073: a window hidden from its own
@@ -219,7 +219,7 @@ fn no_style_has_a_window_close_and_the_menu_sits_at_the_bar_s_right() {
 			return items or {}
 		end
 		local out = {}
-		for _, list in ipairs({ THREE, SIX }) do
+		for _, list in ipairs({ THREE, EIGHT }) do
 			uistub.openTabs(list, 1)
 			stub.advance(1)
 			for _, w in ipairs({ 300, 420 }) do
@@ -248,7 +248,7 @@ fn no_style_has_a_window_close_and_the_menu_sits_at_the_bar_s_right() {
 		assert_eq!(row["gap"].as_f64(), Some(8.0), "{name}: \"…\" at the bar's right inset, no gap: {row}");
 		if name.as_str().unwrap().starts_with("switcher") {
 			assert_eq!(row["clear"], true, "{name}: the switcher stops short of \"…\": {row}");
-			let tabs: u64 = if name.as_str().unwrap().contains(" 6 tabs") { 6 } else { 3 };
+			let tabs: u64 = if name.as_str().unwrap().contains(" 8 tabs") { 8 } else { 3 };
 			assert_eq!(row["closeTab"].as_u64(), Some(tabs), "{name}: a Close tab per open guide");
 		}
 	}

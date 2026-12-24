@@ -287,7 +287,7 @@ function DT.PickUp(key)
 		return gid
 	end
 	if reason == "tabs" then
-		ns.Print(L["Six tabs is the limit. Close one to open another."])
+		ns.Print(L["Eight tabs is the limit. Close one to open another."])
 	elseif reason == "nothing" then
 		ns.Print(L["Nothing to pick up"])
 	else

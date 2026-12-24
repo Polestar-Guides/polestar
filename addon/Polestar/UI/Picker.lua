@@ -864,12 +864,12 @@ end
 -- While a guide loads from here (`loading`), the menu draws nothing: the tab or guide change draws it again
 -- (TABS_CHANGED, GUIDE_CHANGED), and the menu closes right after. Fitz's 0.4.4 probe: "Open in new tab" took 312 ms,
 -- the menu's draw of every card for TABS_CHANGED a fifth of the click's Lua memory in the harness. A draw asked
--- meanwhile is made once the load is done if the menu stays open (six tabs open, the leave question asked).
+-- meanwhile is made once the load is done if the menu stays open (every tab taken, the leave question asked).
 local loading = false
 local function openGuide(E, id, inNewTab, asked)
 	if inNewTab and E.OpenTab then
 		if not E.OpenTab(id) then
-			ns.Print(L["Six tabs is the limit. Close one to open another."])
+			ns.Print(L["Eight tabs is the limit. Close one to open another."])
 			return
 		end
 	elseif E.SetGuide then

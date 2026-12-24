@@ -30,7 +30,7 @@ Polestar.RegisterGuide({ id = "test/cook", pack = "test", title = "Cooking", cat
 Polestar.RegisterGuide({ id = "test/cook2", pack = "test", title = "Cooking 2", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
 	{ goals = { { t = "level", level = 50 } } },
 } })
-for i = 1, 6 do
+for i = 1, 8 do
 	Polestar.RegisterGuide({ id = "test/f" .. i, pack = "test", title = "Filler " .. i, category = "Exploration", minLevel = 1, maxLevel = 60, steps = {
 		{ goals = { { t = "level", level = 60 } } },
 	} })
@@ -218,13 +218,13 @@ fn nil_savedvariables_reopen_one_suggested_tab() {
 }
 
 #[test]
-fn at_most_six_tabs_setguide_replaces_the_active_tab_and_never_duplicates_one() {
+fn at_most_eight_tabs_setguide_replaces_the_active_tab_and_never_duplicates_one() {
 	let out = run(
 		"",
 		None,
 		r#"
 			local opened = {}
-			for i = 1, 6 do opened[i] = E.OpenTab("test/f" .. i) or false end
+			for i = 1, 8 do opened[i] = E.OpenTab("test/f" .. i) or false end
 			local full = ids()
 			E.SelectTab(2)
 			E.SetGuide("test/warrior")
@@ -234,10 +234,10 @@ fn at_most_six_tabs_setguide_replaces_the_active_tab_and_never_duplicates_one() 
 			emit({ opened = opened, full = full, replaced = replaced, selected = selected })
 		"#,
 	);
-	assert_eq!(out["opened"], json!([2, 3, 4, 5, 6, false]));
-	assert_eq!(out["full"], json!({ "tabs": ["test/lvl", "test/f1", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 6 }));
-	assert_eq!(out["replaced"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 2 }));
-	assert_eq!(out["selected"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5"], "active": 5 }));
+	assert_eq!(out["opened"], json!([2, 3, 4, 5, 6, 7, 8, false]));
+	assert_eq!(out["full"], json!({ "tabs": ["test/lvl", "test/f1", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6", "test/f7"], "active": 8 }));
+	assert_eq!(out["replaced"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6", "test/f7"], "active": 2 }));
+	assert_eq!(out["selected"], json!({ "tabs": ["test/lvl", "test/warrior", "test/f2", "test/f3", "test/f4", "test/f5", "test/f6", "test/f7"], "active": 5 }));
 }
 
 #[test]

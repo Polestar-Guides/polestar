@@ -299,12 +299,12 @@ emit({before=before, after=tabIds(), ids=ids(Polestar.Guides.Get('lookup/carried
 }
 
 #[test]
-fn six_existing_tabs_are_preserved_when_start_cannot_open_a_route() {
+fn eight_existing_tabs_are_preserved_when_start_cannot_open_a_route() {
 	let out = run(
 		"w.onQuest(7101, {})",
 		None,
 		r#"
-for i=1,6 do openOther('test/' .. i) end
+for i=1,8 do openOther('test/' .. i) end
 local before, active = tabIds(), E.GetGuide().id
 local id, why = H.Start(); settle()
 emit({before=before, after=tabIds(), id=id or false, why=why, active=E.GetGuide().id, prior=active})
@@ -313,7 +313,7 @@ emit({before=before, after=tabIds(), id=id or false, why=why, active=E.GetGuide(
 	assert_eq!(out["id"], false);
 	assert_eq!(out["why"], "tabs");
 	assert_eq!(out["before"], out["after"]);
-	assert_eq!(out["before"].as_array().unwrap().len(), 6);
+	assert_eq!(out["before"].as_array().unwrap().len(), 8);
 	assert_eq!(out["active"], out["prior"]);
 }
 
