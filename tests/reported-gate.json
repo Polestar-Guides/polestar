@@ -2327,6 +2327,11 @@
 		"7123": { "tests": [
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_smart.rs", "test": "learn_uses_the_recipes_teachers_even_within_the_apprentice_cap_7123" },
 			{ "node": "tests/profession-trainers.test.js", "test": "Mining guides keep Junior trainers for Apprentice and leave them out of smelting lessons (#7123)" }
+		] },
+		"7258": { "tests": [
+			{ "node": "tests/lookup-quest-bring-placed.test.js", "test": "a key only one mob drops leads to that mob before the chest it opens (#7258)" },
+			{ "node": "tests/lookup-quest-bring-placed.test.js", "test": "the target button and the account macro name the mob that has the key (#7258)" },
+			{ "node": "tests/lookup-quest-bring-placed.test.js", "test": "the Winterspring guide's step says who has the key: a data/guide-fixes.json record (#7258)" }
 		] }
 	},
 	"seedDrift": {

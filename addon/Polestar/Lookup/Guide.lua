@@ -633,6 +633,26 @@ local function spawnSpots(goal, spawns)
 	if spread then goal.spread = true end
 	return goal
 end
+
+-- The goal for something a quest needs in the bags that it does not give (`b`
+-- of the Codex's `bring`). One that a single mob or object gives, and nothing
+-- else, leads there: Slithering Looters' chest, Sesspira's Hoard, opens with
+-- the key Lady Sesspira carries, and the arrow stopped at the locked chest.
+-- Anything had in several ways (Thorium Bars: smelted, bought) stays without a
+-- place, since a drop would be only one of them.
+local function bringGoal(q, b, from, direct)
+	local goal = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+	local item = Codex().Item(b.item)
+	local sources = item and item.sources or {}
+	if #sources ~= 1 or not (sources[1].type == "drop" or sources[1].type == "object") then return goal end
+	local s, _, spawns, dropper, spotId, spotKind = itemSpot(b.item, from, nil, direct, goal.count)
+	if not s then return goal end
+	goal.group = eliteGroup(dropper)
+	-- The target button and list name a collect's mobs from its sources: no quest objective lists this one.
+	if spotKind == "npc" and dropper then goal.fromNpcs = { { npc = spotId, npcName = dropper.name } } end
+	return spawnSpots(at(itemFrom(goal, b.item, spotId, spotKind), s), spawns)
+end
+
 -- spawnSpots for other guides built from the Codex: a hand-in guide's errand
 -- from a seller who walks a circuit (#3744: Tawny Grisette's 24 places on
 -- the Undercity's Trade Quarter ring, Dungeons/Handin.lua).
@@ -972,7 +992,7 @@ local function questStep(q, from, isTarget, opts)
 	-- arrow does not lead to the lava lake without them.
 	for _, b in ipairs(type(q.bring) == "table" and q.bring or {}) do
 		if type(b.item) == "number" then
-			goals[#goals + 1] = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+			goals[#goals + 1] = bringGoal(q, b, giver and giver.spawn or from, direct)
 		end
 	end
 	local here = giver and giver.spawn or from
