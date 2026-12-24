@@ -9,7 +9,7 @@ return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Сначала {zone:1446} (сдача заданий в {area:976}), затем в Ун'Горо. Для персонажей 49-50 уровня, но большинство заданий здесь 51-53 уровня: намеренно, ради опыта. Этот первый визит ограничен восточной половиной кратера, где звери 48-52 уровня, так что выманивайте их по одному; пилоны, кости и улей подождут следующего визита в Ун'Горо примерно на 54 уровне."
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Сначала — {zone:1446} (место сдачи заданий — {area:976}), затем — Ун'Горо. Маршрут рассчитан на персонажей 49–50-го уровня, но большинство местных заданий — 51–53-го: они выбраны ради опыта. В первый раз держитесь восточной половины кратера. Звери здесь 48–52-го уровня, поэтому выманивайте их по одному. Западный пилон, кости и улей оставьте до следующего посещения Ун'Горо, примерно на 54-м уровне.",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -22,21 +22,21 @@ return {
 
 	-- Step 4: Sully McCleary
 	-- {npc:260146} Sully McCleary
-	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "",
+	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "{npc:260146} стоит в Тераморе. Поговорите с ним в доках, следуйте за ним на запад до дороги к башне и подслушайте разговор у Башни магов. Следующее элитное задание «Тайная тюрьма» пропустите.",
 
 	-- Step 5: Sully McCleary: Follow-up
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: Follow-up"] = "",
+	["{npc:260146}: Follow-up"] = "{npc:260146}: продолжение",
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "",
+	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "{npc:260146}: шаг для тех, кто сдал задание 95194 до начала этого гайда",
 
 	-- Step 6: Overdue Package
 	-- {object:174728} Damaged Crate · {item:11724} Overdue Package · {npc:4706} Razzeric · {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate
-	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "",
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "Выезжайте из Терамора по дороге на запад. Совсем рядом, в точке 54.0,55.8, стоит {object:174728}. Внутри — {item:11724} для Сталлина. Рядом, в точке 54.1,56.5, стоит {object:20727}. Заберите содержимое: {item:5862}. Получатель — {npc:4706}.",
 
 	-- Step 7: Bloodfen Burrow
 	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
-	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "Продолжайте путь на юго-запад. Ваша цель — {area:498} (31.1,66.0), где лежит {object:2555}. Третью часть оставьте на потом: она ведет обратно в зону «{zone:1425}».",
 
 	-- Step 8: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
@@ -45,34 +45,34 @@ return {
 
 	-- Step 9: Mirage Raceway
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4706} Razzeric · {item:5862} Seaforium Booster
-	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "",
+	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "Отправная точка — {area:976}. Езжайте минуту на север до области «{area:439}». Там вас ждет {npc:4706}; предмет для сдачи — {item:5862}. Затем сразу возвращайтесь в город {area:976}.",
 	-- {npc:4706} Razzeric · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "",
+	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "{npc:4706}: примите {quest:1188}. Вернитесь в город {area:976}; задание принимает {npc:4708}.",
 
 	-- Step 10: Mirage Raceway: Safety First
 	-- {npc:4706} Razzeric
-	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "",
+	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "{npc:4706}: этот шаг для тех, кто сдал задание 1187 ещё до начала гайда.",
 
 	-- Step 13: Gadgetzan
 	-- {area:976} Gadgetzan
-	["The flight lands in {area:976}."] = "",
+	["The flight lands in {area:976}."] = "Место посадки — {area:976}.",
 
 	-- Step 14: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Поливалка",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "",
+	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "Передайте Поливалке находку из озера в зоне {zone:1425}: {item:8526}.",
 
 	-- Step 15: Delivery for Marin
 	-- {npc:7564} Marin Noggenfogger
-	["Take Sprinkle's delivery right beside her to {npc:7564}."] = "",
+	["Take Sprinkle's delivery right beside her to {npc:7564}."] = "Передайте посылку Поливалки. Получатель — {npc:7564}, он стоит рядом с ней.",
 
 	-- Step 17: Gadgetzan: desert quests
 	-- {area:976} Gadgetzan
-	["{area:976}: desert quests"] = "",
+	["{area:976}: desert quests"] = "{area:976}: задания в пустыне",
 	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {npc:11758} Andi Lynn · {npc:7763} Curgle Cranklehop
-	["Before riding out into the desert, grab the remaining {area:976} quests from {npc:7876}, {npc:11758} and {npc:7763}."] = "",
+	["Before riding out into the desert, grab the remaining {area:976} quests from {npc:7876}, {npc:11758} and {npc:7763}."] = "Прежде чем ехать в пустыню, возьмите оставшиеся задания в городе {area:976}. Их дают {npc:7876}, {npc:11758} и {npc:7763}.",
 	-- {npc:7763} Curgle Cranklehop · {quest:3022} Handle With Care · {area:702} Rut'theran Village · {zone:1448} Felwood
-	["{npc:7763}: {quest:3022}, for {area:702} on the {zone:1448} guide"] = "",
+	["{npc:7763}: {quest:3022}, for {area:702} on the {zone:1448} guide"] = "{npc:7763}: примите {quest:3022}. Место сдачи — {area:702}, туда вы попадёте по гайду «{zone:1448}».",
 
 	-- Step 18: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -87,10 +87,10 @@ return {
 
 	-- Step 20: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
-	["{quest:3362}: kill these as you meet them"] = "",
+	["{quest:3362}: kill these as you meet them"] = "{quest:3362}: убивайте этих врагов по пути",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "Езжайте на запад в долину, где выполняется задание «{quest:3362}». Убивайте корявых терновых кустобрюхов и терновых корнеплетов.\nОсторожно: кустобрюхи много бродят, и в бой легко втянуть лишних врагов.",
 
 	-- Step 21: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -106,7 +106,7 @@ return {
 
 	-- Step 23: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
-	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "",
+	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "Сохраните для сдачи. Получатель — {npc:7740}, город — {zone:1457}. В гайде «{zone:1448}» будет остановка «{zone:1457}».",
 
 	-- Step 25: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
@@ -122,16 +122,16 @@ return {
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}, если с равазавра выпала чешуя",
 	-- {area:1943} Ironstone Plateau
 	-- was: ["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 56"] = "Шкуры носят гориллы на плато ({area:1943}): сохраните для второго визита в Ун'Горо, около 56-го уровня"
-	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "",
+	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "Шкуры добываются с горилл в местности {area:1943}. Оставьте задание до второго визита в Ун'Горо, примерно на 54-м уровне.",
 
 	-- Step 28: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates and the raft"] = "Самки Лар'корви и плот",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Самки Лар'корви не бродят по округе. Ориентир — {npc:9619}: западнее найдите гнездо с яйцами равазавров, убейте равазавров вокруг и наступите на яйца. Самка выйдет и нападёт. Убейте двух самок и соберите две железы. Там же, на берегу озера, лежит разбитый плот, а рядом в воде — небольшая сумка. Сохраните компас, карту и ключ: их ждёт {npc:8737}. С любого зверя в кратере может выпасть {item:11116}: щёлкните по дневнику правой кнопкой мыши.",
 	-- {item:11107} A Small Pack
-	["{item:11107}, underwater"] = "",
+	["{item:11107}, underwater"] = "{item:11107} — под водой",
 
 	-- Step 29: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -150,7 +150,7 @@ return {
 	["{npc:9117}, at the back of the cave; below ground"] = "{npc:9117} – в глубине пещеры; под землей",
 	-- {npc:9272} Spark Nilminer · {npc:9271} Hol'anyee Marshal · {npc:9270} Williden Marshal · {npc:9618} Karna Remtravel
 	-- was: ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "У NPC {npc:9272}, {npc:9271}, {npc:9270} и {npc:9618} есть задания на мобов 51-55 уровня: оставьте их на следующий визит в Ун'Горо, около 56-го уровня."
-	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "",
+	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "{npc:9272}, {npc:9271}, {npc:9270} и {npc:9618} дают задания, которые придётся выполнять среди врагов 51–55-го уровня. Оставьте их до следующего визита в Ун'Горо, примерно на 54-м уровне.",
 
 	-- Step 31: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
@@ -163,9 +163,9 @@ return {
 
 	-- Step 32: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil
-	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
+	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "Если на 47-м уровне вы взяли задание Фэндрала, собирайте почву для задания «{quest:3764}» с существ и из куч земли в восточной части джунглей.",
 	-- {quest:3764} Un'Goro Soil
-	["{quest:3764}, from creatures and dirt piles"] = "",
+	["{quest:3764}, from creatures and dirt piles"] = "{quest:3764}: собирайте почву с существ и из куч земли",
 
 	-- Step 33: Lakkari Tar Pits
 	-- plural, as words: Tar Lords = {npc:6519} Tar Lord
@@ -175,26 +175,26 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, под землей",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Northern Pylon"] = "",
+	["{npc:9117}, below ground: Northern Pylon"] = "{npc:9117}, под землёй: «Северный пилон»",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Eastern Pylon"] = "",
-	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
+	["{npc:9117}, below ground: Eastern Pylon"] = "{npc:9117}, под землёй: «Восточный пилон»",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "Оставьте задание «Западный пилон» (4288) до второго визита в Ун'Горо, примерно на 54-м уровне: вокруг пилона бродят старые звери 53–55-го уровня.",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "Для NPC {npc:7775} (зона {zone:1444}): сохраните",
 
 	-- Step 35: Northern Pylon
 	["Northern Pylon"] = "Северный пилон",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
-	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "Отправляйтесь на восток вдоль северного хребта. Начальная точка — {area:541}, цель — {object:164955}. Нажмите на пилон, держась подальше от жутедактилей (50–52).",
 
 	-- Step 36: Eastern Pylon
 	["Eastern Pylon"] = "Восточный пилон",
 	-- {object:164957} Eastern Crystal Pylon
-	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "Двигайтесь на юго-восток по восточному краю кратера над джунглями. Ваша цель — {object:164957}.",
 
 	-- Step 37: Marshal's Refuge
 	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
-	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "Возвращайтесь: место назначения — {area:541}, в пещере вас ждёт {npc:9117}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Archesonus stands beside King Magni in the {object:171709}."] = "Аркессон стоит рядом с королем Магни ({object:171709}).",

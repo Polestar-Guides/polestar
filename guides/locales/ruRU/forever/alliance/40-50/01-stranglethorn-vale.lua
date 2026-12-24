@@ -17,7 +17,7 @@ return {
 	-- {quest:1260} Morgan Stern
 	["{quest:1260}, inside"] = "{quest:1260}, внутри",
 	-- {npc:4964} Commander Samaul · {area:514} Foothold Citadel
-	["{npc:4964}, on the top floor of {area:514}"] = "",
+	["{npc:4964}, on the top floor of {area:514}"] = "{area:514}, верхний этаж: {npc:4964}.",
 	-- {npc:271167} Guard Jameson · {quest:98233} Sword in the Slime
 	["{npc:271167}: {quest:98233}, from the oozes on the way back east"] = "{npc:271167}: {quest:98233}, со слизнюков по пути обратно на восток",
 	-- {item:3713} Soothing Spices
@@ -27,7 +27,7 @@ return {
 	-- {area:503} Sentry Point · {quest:1265} The Missing Diplomat · {npc:4967} Archmage Tervosh
 	-- plural, as words: Mudrock Burrowers = {npc:4398} Mudrock Burrower
 	-- was: ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\n{npc:4967} waits at the foot of the tower: once you have looked around, hand the quest in to him there, not in Theramore."] = "Идите по дороге на северо-запад из Терамора к сторожевой башне ({area:503}). По болоту вокруг нее бродят глинистые землеглоты.\n{npc:4967} ждет у подножия башни: осмотревшись, сдайте задание ему прямо там, а не в Тераморе."
-	["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "",
+	["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "Из Терамора идите по дороге на северо-запад до сторожевой башни в локации {area:503}. В болоте вокруг башни бродят грязноскальные землегрызы.\nЕсли вы ещё не выполнили {quest:1265}, осмотритесь: после этого у подножия башни вас будет ждать {npc:4967}. Сдайте ему задание здесь, а не в Тераморе, и сразу возьмите следующее.",
 	-- {npc:4967} Archmage Tervosh
 	["{npc:4967}, at the tower"] = "{npc:4967}, у башни",
 
@@ -49,7 +49,7 @@ return {
 
 	-- Step 6: Darkmist Cavern
 	-- plural, as words: Darkmist Lurkers = {npc:4377} Darkmist Lurker
-	["The Darkmist spiders nest around the cavern in the north-west of the marsh; every spider drops eyes.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "",
+	["The Darkmist spiders nest around the cavern in the north-west of the marsh; every spider drops eyes.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "Пауки Мглистой пещеры гнездятся вокруг пещеры на северо-западе болота. Глаза выпадают со всех пауков.\nОсторожно: скрытни Мглистой пещеры передвигаются незаметно, а в бою применяют яд. Пауки стоят тесно, и в бой часто вступают лишние. Чтобы снизить этот риск, выманивайте их по одному с края.",
 
 	-- Step 7: Mudcrush Durtfeet
 	["Head south to the giant's hut in the middle of the marsh."] = "Идите на юг к хижине великана в середине болота.",
@@ -69,11 +69,11 @@ return {
 	["Follow the road east back to Theramore. The officers are in {area:514}."] = "Идите по дороге на восток назад в Терамор. Офицеры – в здании {area:514}.",
 	["On the top floor"] = "На верхнем этаже",
 	-- {npc:4948} Adjutant Tesoran
-	["{npc:4948}, on the top floor"] = "",
+	["{npc:4948}, on the top floor"] = "{npc:4948} — на верхнем этаже.",
 	-- {npc:4794} Morgan Stern
 	["{npc:4794}, inside"] = "{npc:4794}, внутри",
 	-- {npc:4794} Morgan Stern · {zone:1435} Swamp of Sorrows
-	["{npc:4794}: the crawlers are on the {zone:1435} shore, keep it"] = "",
+	["{npc:4794}: the crawlers are on the {zone:1435} shore, keep it"] = "{npc:4794}: оставьте задание в журнале. Ползуны водятся на побережье зоны {zone:1435}.",
 
 	-- Step 11: Mirefin murlocs
 	["Mirefin murlocs"] = "Мурлоки из племени Болотного Плавника",
@@ -90,32 +90,32 @@ return {
 
 	-- Step 15: Foothold Citadel
 	-- {npc:4944} Captain Garran Vimes · {area:514} Foothold Citadel
-	["Back east along the road to Theramore: {npc:4944} takes the deserters' news on the top floor of {area:514}, and the flight master stands by its gate."] = "",
+	["Back east along the road to Theramore: {npc:4944} takes the deserters' news on the top floor of {area:514}, and the flight master stands by its gate."] = "Вернитесь по дороге на восток в Терамор. Вас ждёт {npc:4944}: передайте вести от дезертиров. Место — {area:514}, верхний этаж; у ворот стоит распорядитель полетов.",
 	-- {npc:4944} Captain Garran Vimes
-	["{npc:4944}, on the top floor"] = "",
+	["{npc:4944}, on the top floor"] = "{npc:4944} — на верхнем этаже",
 
 	-- Step 16: Fly to Ratchet
 	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "",
+	["Fly to {area:392}"] = "Летите: пункт назначения — {area:392}",
 	["Theramore flight master"] = "Распорядитель полетов: Терамор",
 
 	-- Step 18: Fly to Ratchet
 	-- {npc:6236} Klannoc Macleod · {area:720} Fray Island · {area:392} Ratchet · {area:150} Menethil Harbor
-	["{npc:6236}'s Affray first: {area:720} lies just south of {area:392}. The boat to {area:150} leaves from Theramore afterwards."] = "",
+	["{npc:6236}'s Affray first: {area:720} lies just south of {area:392}. The boat to {area:150} leaves from Theramore afterwards."] = "Сначала пройдите «Побоище», которое предлагает {npc:6236}. Вам нужен {area:720}; чуть севернее находится {area:392}. Затем садитесь в Тераморе на корабль до порта {area:150}.",
 
 	-- Step 20: The Affray
 	-- {area:720} Fray Island · {area:391} Merchant Coast · {area:392} Ratchet · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
 	-- was: ["On the ride north to {area:392}, {area:720} lies off the {area:391} south of the town: wade over the sand bar shallows. {npc:6236} sends four challengers and then {npc:6238} (level 33) at you, one at a time."] = "По пути на север в {area:392}: {area:720} лежит у берега ({area:391}) к югу от города, перейдите вброд по отмели. {npc:6236} по одному выпускает против вас четырех соперников, а затем – {npc:6238} (33-й уровень)."
-	["{area:720} lies off the {area:391} just south of {area:392}: wade over the sand bar shallows. {npc:6236} sends four challengers and then {npc:6238} (level 33) at you, one at a time."] = "",
+	["{area:720} lies off the {area:391} just south of {area:392}: wade over the sand bar shallows. {npc:6236} sends four challengers and then {npc:6238} (level 33) at you, one at a time."] = "{area:720} находится у берега. Ориентиры на суше: {area:391} напротив острова и {area:392} чуть севернее. Перейдите вброд по песчаной отмели. {npc:6236} выставит против вас четырёх бойцов по одному, а затем выйдет {npc:6238} (уровень 33).",
 	-- {npc:6238} Big Will
 	["Defeat the challengers and {npc:6238}"] = "Победите соперников и NPC {npc:6238}",
 	-- {npc:6236} Klannoc Macleod
 	["{npc:6236} offers The Windwatcher next (1791): the Whirlwind weapon chain, with an elite at the end, is in the Warrior class guide Whirlwind Weapon."] = "Затем {npc:6236} предлагает задание «Ветростраж» (1791): цепочка оружия Вихря с элитным противником в конце описана в классовом гайде воина «Оружие Смерча».",
 
 	-- Step 21: Fly to Theramore
-	["Fly to Theramore"] = "",
+	["Fly to Theramore"] = "Летите в Терамор",
 	-- {area:150} Menethil Harbor
-	["Back to Theramore for the boat to {area:150}."] = "",
+	["Back to Theramore for the boat to {area:150}."] = "Вернитесь в Терамор и сядьте на корабль. Пункт назначения — {area:150}.",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "Распорядитель полетов: {area:392}",
 
@@ -132,37 +132,37 @@ return {
 	-- Step 25: Riding at 40
 	["Riding at 40"] = "Верховая езда на 40-м уровне",
 	-- {quest:97170} Learning to Ride · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {npc:384} Katie Hunter
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97170}, as you train, then the mount quest at the stables beside the trainer. {npc:4732} teaches Humans at {area:88} in eastern {zone:1429}, beside {npc:384}'s horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "На 40-м уровне за 100 золотых можно научиться верховой езде. Первый транспорт бесплатный: при обучении примите у учителя задание {quest:97170}, а затем возьмите задание на транспорт в стойлах рядом. Людей обучает {npc:4732}. Место — {area:88}, восточная часть зоны {zone:1429}; рядом стоят лошади, которых держит {npc:384}. Возможно, в Forever любая раса может учиться у любого учителя верховой езды (не подтверждено), но первый бесплатный транспорт дают только учитель и стойла вашей расы. Все расцветки перечислены в разделе «Коллекции → Транспорт · Уровень 40».",
 	-- {quest:97170} Learning to Ride
-	["{quest:97170}: take it as you train"] = "",
+	["{quest:97170}: take it as you train"] = "{quest:97170}: примите при обучении",
 	-- {npc:384} Katie Hunter
 	["{npc:384}: other colours, 20g"] = "{npc:384}: другие цвета, 20 з.",
 
 	-- Step 26: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170}: задание принимает {npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "",
+	["{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest."] = "После обучения {npc:384} примет задание {quest:97170} и предложит следующее, за которое вы бесплатно получите первую лошадь.",
 
 	-- Step 27: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "Ваша бесплатная лошадь",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:5404} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse)."] = "{npc:384} даёт задание {quest:97045}. Поговорите с каждой выставленной лошадью, затем вернитесь к хозяйке ({npc:384}) и выберите понравившуюся в награду. Первый транспорт бесплатный, по одному на персонажа. Если вам нужен {npc:5404}, пропустите это задание. Вместо него вам предложит {quest:97045} другой конюх — {npc:1460}. Место — {area:150} (см. «Коллекции → Транспорт · Уровень 40 → Лошадь»).",
+	["pick your horse"] = "Выберите лошадь",
 
 	-- Step 28: Riding at 40
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {quest:97018} Learning to Ride · {area:279} Dalaran
-	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from {npc:265756}, the stablemaster and riding trainer at the {area:17684} in {area:16638} on Zephras Isle, who gives your first Galestrider through his quests, {quest:97018} and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of {area:279} about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders."] = "На 40-м уровне за 100 золотых можно научиться верховой езде. Первого буренога вы получите бесплатно. Неборождённых обучает {npc:265756}, смотритель стойл и учитель верховой езды. На острове Зефрис вам нужен {area:16638}, а там — {area:17684}. Выполните у учителя {quest:97018}, а затем задание на транспорт, чтобы получить первого буренога. Остальные расцветки учитель продаёт. Летающий корабль на остров отправляется примерно каждые пять минут с северной стороны города {area:279}. Список буреногов — в разделе «Коллекции → Транспорт · Уровень 40».",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["Riding and Galestriders: {npc:265756}, at the {area:17684} in {area:16638} on Zephras Isle."] = "Верховая езда и буреноги: {npc:265756}, {area:17684} ({area:16638}) на острове Зефрис.",
 	-- {area:279} Dalaran
-	["Skyboat to Zephras Isle: the north side of {area:279}, about every five minutes."] = "",
+	["Skyboat to Zephras Isle: the north side of {area:279}, about every five minutes."] = "Летающий корабль на остров Зефрис отправляется с северной стороны города {area:279} примерно каждые пять минут.",
 
 	-- Step 29: Boat to Booty Bay
 	-- {area:35} Booty Bay
 	["Boat to {area:35}"] = "Корабль: {area:35}",
 	-- {area:35} Booty Bay · {area:392} Ratchet · {zone:1413} Barrens
-	["The boat to {area:35} leaves from {area:392}'s dock, below the flight master. Without the {area:392} flight path: follow the road west out of the marsh into the {zone:1413} and north up the coast to {area:392}, and learn it there."] = "",
+	["The boat to {area:35} leaves from {area:392}'s dock, below the flight master. Without the {area:392} flight path: follow the road west out of the marsh into the {zone:1413} and north up the coast to {area:392}, and learn it there."] = "Корабль до порта {area:35} отправляется с пристани в порту {area:392}, ниже распорядителя полетов. Если маршрут полета ещё не открыт (пункт назначения — {area:392}), идите по дороге на запад из болот в зону {zone:1413}, затем на север вдоль берега до порта {area:392} и откройте маршрут там.",
 
 	-- Step 30: Boat to Booty Bay
 	-- {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
@@ -180,27 +180,27 @@ return {
 	-- {npc:770} Corporal Kaleb · {area:99} Rebel Camp
 	["for {npc:770} at the {area:99}, on the northern loop"] = "для NPC {npc:770} ({area:99}), на северном круге",
 	-- {npc:2494} Privateer Bloads · {area:35} Booty Bay
-	["{npc:2494}' Akiris by the Bundle waits for the level-48 {area:35} stop (its naga are 43-44): leave it for now."] = "",
+	["{npc:2494}' Akiris by the Bundle waits for the level-48 {area:35} stop (its naga are 43-44): leave it for now."] = "{npc:2494} предлагает «Связку акириса». Пока не берите: вернётесь за ней на 48-м уровне, когда остановитесь в порту {area:35}. Наги для задания — 43–44-го уровня.",
 	-- {npc:737} Kebok
-	["{npc:737}, upstairs: the Skullsplitter trolls, on the northern loop"] = "",
+	["{npc:737}, upstairs: the Skullsplitter trolls, on the northern loop"] = "{npc:737} наверху: тролли из племени Дробителей Черепов на северном круге маршрута",
 	-- {npc:737} Kebok · {area:37} Lake Nazferiti
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
-	["{npc:737}: the Tumbled Crystals, at {area:37} on the northern loop"] = "",
+	["{npc:737}: the Tumbled Crystals, at {area:37} on the northern loop"] = "{npc:737}: обкатанные кристаллы на северном круге маршрута, ориентир — {area:37}",
 	-- {npc:2498} Crank Fizzlebub
-	["{npc:2498}'s Zanzil's Secret waits for the same stop (Zanzil's village is 43-44): leave it for now."] = "",
+	["{npc:2498}'s Zanzil's Secret waits for the same stop (Zanzil's village is 43-44): leave it for now."] = "{npc:2498} предлагает «Тайну Занзила». Оставьте задание до того же захода: в деревне Занзила враги 43–44-го уровня.",
 
 	-- Step 34: Kebok
 	-- {npc:737} Kebok
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
-	["Already have all eight Tumbled Crystals? Hand them to {npc:737} now."] = "",
+	["Already have all eight Tumbled Crystals? Hand them to {npc:737} now."] = "Уже собрали все восемь обкатанных кристаллов? Тогда сдайте их сейчас: вас ждёт {npc:737}.",
 
 	-- Step 35: Booty Bay
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}, наверху",
 	-- {npc:2496} Baron Revilgaz · {quest:1181} Goblin Sponsorship · {area:37} Lake Nazferiti
-	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "",
+	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "{npc:2496}: {quest:1181} на северном круге маршрута, ориентир — {area:37}",
 	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
-	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "",
+	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "{npc:2491} в таверне: его бутылки прибило к берегу зоны {zone:1425}, куда вы попадёте на этапе 40-50/05",
 	["Upstairs"] = "Наверху",
 
 	-- Step 36: Bloodsail camp
@@ -210,38 +210,38 @@ return {
 
 	-- Step 37: Booty Bay
 	-- {quest:597} The Bloodsail Buccaneers · {area:35} Booty Bay · {area:43} Wild Shore
-	["Seahorn's next task, {quest:597}, waits for the level-48 {area:35} stop with the {area:43} camp (41-43): leave it for now."] = "",
+	["Seahorn's next task, {quest:597}, waits for the level-48 {area:35} stop with the {area:43} camp (41-43): leave it for now."] = "Следующее задание Морского Рога, {quest:597}, пока не берите. Вернитесь за ним на 48-м уровне, когда снова посетите порт {area:35} и лагерь в районе {area:43} (41–43).",
 	-- {npc:2488} Deeg
-	["{npc:2488}, on the top floor"] = "",
+	["{npc:2488}, on the top floor"] = "{npc:2488} — на верхнем этаже",
 	-- {npc:2624} Gazban
 	["{npc:2624} swims off the north-west coast, on the northern loop"] = "{npc:2624} плавает у северо-западного побережья, на северном круге",
 
 	-- Step 38: Booty Bay
 	-- {area:35} Booty Bay
-	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "",
-	["\"Sea Wolf\" MacKinley, on the top floor"] = "",
+	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "В прошлый заход по маршруту вы пропустили это задание. Примите его сейчас. Нужные гориллы обитают на холмах над портом {area:35}, по пути обратно с северного круга.",
+	["\"Sea Wolf\" MacKinley, on the top floor"] = "«Морской волк» Маккинли, верхний этаж",
 
 	-- Step 39: Zul'Mamwe's Mystics and the Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "Мистики Зул'Мамве и тенебрюхие пантеры",
 	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "Идите по дороге на север к руинам Зул'Мамве. В северной половине руин у мистиков из племени Дробителей Черепов (39–40) есть фетиши, которые просит {npc:739}. С мистиков также может выпасть {quest:95384}; задание принимает {npc:260873} в порту {area:35}. Это необязательно: собрав фетиши, можете идти дальше. Осторожно: южную половину руин занимают знахари, берсерки и охотники за головами (41–44). Держитесь северной половины. Затем идите на северо-запад к побережью: в джунглях к западу от руин рыщут тенебрюхие пантеры (37–38), часто в незаметности.",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466} – с мистиков из племени Дробителей Черепов",
 	-- {quest:95384} Partial Mystical Notes
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
-	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "",
+	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "{quest:95384} может выпасть с мистиков из племени Дробителей Черепов (необязательно)",
 
 	-- Step 40: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
-	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "",
+	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "К востоку от руин у дороги стоит {npc:2687}. Ему нужны бочки сырой нефти из лагеря Торговой компании у озера ({area:37}). Вы всё равно идёте туда за кристаллами, которые просит {npc:737}, и чертежами, которые ждёт {npc:2496}.",
 
 	-- Step 41: The north-west coast
 	["The north-west coast"] = "Северо-западное побережье",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
-	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "",
+	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "Продолжайте путь на северо-запад к заливу на северо-западном побережье. Среди мурлоков плавает {npc:2624}; с него падает {item:4034}.",
 
 	-- Step 42: Sin'Dall
 	-- {npc:729} Sin'Dall
@@ -252,7 +252,7 @@ return {
 	["Jungle Stalkers"] = "Тропические ловцы",
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	-- was: ["The Jungle Stalkers roam the slopes west of the mine."] = "Охотники джунглей бродят по склонам к западу от шахты."
-	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "",
+	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "К югу от лагеря Эрнестуэя, на склонах к западу от рудника, бродят тропические ловцы.",
 
 	-- Step 44: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
@@ -260,7 +260,7 @@ return {
 
 	-- Step 45: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
-	["{npc:717}, beside the other hunters"] = "",
+	["{npc:717}, beside the other hunters"] = "{npc:717} — рядом с другими охотниками",
 
 	-- Step 48: Arbor Tarantula
 	-- {npc:217588} Arbor Tarantula · {area:99} Rebel Camp · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
@@ -285,7 +285,7 @@ return {
 	["{item:216616}, from the Subchiefs (or the Elites)"] = "{item:216616} – с помощников (или с элитных бойцов)",
 	-- {item:216617} Kurzen Fighter's Uniform
 	-- was: ["{item:216617}, in the supply crate"] = "{item:216617} – в ящике с припасами"
-	["{item:216617}, in the supply crate deep in the cave"] = "",
+	["{item:216617}, in the supply crate deep in the cave"] = "{item:216617} — в ящике с припасами в глубине пещеры",
 	-- {npc:218230} Wendel Mathers
 	["{npc:218230}, back at his cage on the way out"] = "{npc:218230} – снова у своей клетки на выходе",
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
@@ -294,63 +294,63 @@ return {
 	-- Step 52: Lake Nazferiti
 	-- {area:37} Lake Nazferiti · {npc:4723} Foreman Cozzle · {item:5851} Cozzle's Key · {object:20691} Cozzle's Footlocker · {npc:2687} Gnaz Blunderflame
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "От лагеря идите на юг. Ваша цель — {area:37}. У геологов Торговой компании в прибрежных лагерях есть обкатанные кристаллы; среди геологов ходят агенты Торговой компании (39). В основном лагере на восточном берегу ваша цель — {npc:4723} (38). Убейте его: с него падает {item:5851}. Рядом находится {object:20691}: заберите оттуда чертежи. Соберите вокруг лагеря четыре бочки сырой нефти, которые просит {npc:2687}. Держитесь берега: в джунглях к югу и востоку от озера рыщут тенебрюхие пантеры в незаметности.",
 	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
-	["{item:5851}, from {npc:4723}"] = "",
+	["{item:5851}, from {npc:4723}"] = "{item:5851} — добыча с {npc:4723}",
 	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
 	["{item:5852}, in {object:20691}"] = "{item:5852}, в объекте {object:20691}",
 
 	-- Step 53: Panther Mastery
 	-- {npc:728} Bhag'thera
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Это элитные противники: поищите игроков для группы. {npc:728} — элита 40-го уровня. Большинство классов справляются в одиночку на 42-м уровне, но вам может понадобиться помощь. Если вы без группы, пропустите этот бой: по маршруту вы доберёте опыт на других противниках.",
 
 	-- Step 54: Ruins of Zul'Mamwe: kill these as you meet them
 	-- {area:103} Ruins of Zul'Mamwe
 	["{area:103}: kill these as you meet them"] = "{area:103}: убивайте их по пути",
 	-- {area:310} Crystalvein Mine
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["The Skullsplitter trolls hold the ruins just east of the mine; any of them can drop tusks, their panthers always do.\nFollow the road north-east to the Venture Co. camp at the {area:310}; the miners, surveyors and foremen drop the crystals.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "",
+	["The Skullsplitter trolls hold the ruins just east of the mine; any of them can drop tusks, their panthers always do.\nFollow the road north-east to the Venture Co. camp at the {area:310}; the miners, surveyors and foremen drop the crystals.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "Руины сразу к востоку от шахты заняли тролли из клана Дробителей Черепов. Клыки могут выпасть с любого из них, а с их пантер выпадают всегда.\nИдите по дороге на северо-восток к лагерю Торговой компании у шахты ({area:310}). Кристаллы выпадают с шахтёров, геодезистов и штейгеров.\nОсторожно: вокруг лагеря бродят тенебрюхие пантеры в незаметности и тигрицы Тернистой долины.",
 	-- {item:1524} Skullsplitter Tusk
-	["{item:1524}, from the trolls of the ruins"] = "",
+	["{item:1524}, from the trolls of the ruins"] = "{item:1524} — с троллей в руинах",
 
 	-- Step 55: Raptor Mastery
 	-- {npc:730} Tethis
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back."] = "Это элитные противники: поищите игроков для группы. {npc:730} — элита 43-го уровня. Большинство классов справляются в одиночку на 45-м уровне, но вам может понадобиться помощь. Если вы без группы, пропустите этот бой: по маршруту вы доберёте опыт на других противниках.",
 
 	-- Step 59: Big Game Hunter
 	-- {npc:731} King Bangalash
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone: the route has you grind the XP back.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "Это элитные противники: поищите игроков для группы. {npc:731} — элита 43-го уровня. Большинство классов справляются в одиночку на 45-м уровне, но вам может понадобиться помощь. Если вы без группы, пропустите этот бой: по маршруту вы доберёте опыт на других противниках.\nОсторожно: рядом бродят тигры и тенебрюхие пантеры в незаметности. Убейте их до боя с ним. Вступая в бой, {npc:731} зовёт на помощь существ в радиусе 20 м.",
 
 	-- Step 61: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame
-	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "",
+	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "По пути на юг остановитесь к востоку от Зул'Мамве: там вас ждёт {npc:2687}.",
 
 	-- Step 62: Gorilla hills
 	["Gorilla hills"] = "Холмы горилл",
 	-- {area:35} Booty Bay
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "",
+	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "На обратном пути на юг (ориентир — {area:35}) поднимитесь на холмы Мглистой долины к востоку от лагеря пиратов Кровавого Паруса. Потроха выпадают со старых горилл Мглистой долины (40–41).",
 
 	-- Step 63: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "Пираты Кровавого Паруса: убивайте их по пути",
 	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
 	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "С каждого пирата Кровавого Паруса падает нюхательный табак, а у одного из них – глаз, который нужен NPC {npc:2493}: добывайте их с налетчиков и магов (39-41) в лагере Кровавого Паруса на пляже чуть к северу от города, где вы нашли письмо. Лагерь к югу от города ({area:43}; чернокнижники и головорезы 41-43) оставьте до визита на 48-м уровне."
-	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "",
+	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "Нюхательный табак выпадает с каждого пирата Кровавого Паруса, а у одного из них есть глаз, который потерял {npc:2493}. Добывайте их с налётчиков и магов (39–41) в лагере на пляже сразу к северу от города, где вы нашли письмо. Лагерь к югу от города ({area:43}), где обитают чернокнижники и сорвиголовы (41–43), оставьте до возвращения на 48-м уровне.\nОсторожно: у берега рядом с лагерем плавает Потрошила, редкий кроколиск 44-го уровня. Не заходите в воду.",
 
 	-- Step 64: Booty Bay
 	-- {area:35} Booty Bay · {npc:2496} Baron Revilgaz · {npc:2488} Deeg · {npc:2493} Dizzy One-Eye
-	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "",
+	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "Идите по дороге на юг до города ({area:35}). Трусишка стоит у входа в туннель, а {npc:2496}, {npc:2488}, {npc:2493} и Маккинли — наверху.",
 	-- {quest:1182} Goblin Sponsorship · {area:439} Shimmering Flats
-	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "",
+	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "{quest:1182}: оставьте в журнале. Задание примет Поззик (место — {area:439}, раздел 40-50/04).",
 	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
 	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "Задание «Странглторнская лихорадка» от NPC {npc:2486} ({npc:1514}) подождет до остановки в {area:35} на 48-м уровне: пока оставьте его.",
 	-- {area:35} Booty Bay
-	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "",
+	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "Пока оставьте задание Маккинли «Должники вуду»: деревня Занзила и следующая остановка в городе ({area:35}) запланированы на 48-й уровень.",
 
 	-- Step 65: Stoley's Debt
-	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "",
+	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "«Морской волк» Маккинли стоит прямо здесь, на верхнем этаже.",
 	-- {zone:1446} Tanaris
-	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "",
+	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "«Морской волк» Маккинли: оставьте задание для Столи (зона — {zone:1446})",
 
 	-- Step 66: Booty Bay
 	-- {npc:737} Kebok
@@ -360,7 +360,7 @@ return {
 
 	-- Step 67: Kebok
 	-- {area:37} Lake Nazferiti
-	["The crystals gathered at {area:37}"] = "",
+	["The crystals gathered at {area:37}"] = "Кристаллы, собранные у озера ({area:37})",
 
 	-- Step 69: Fly to Stormwind
 	-- {area:35} Booty Bay
@@ -370,7 +370,7 @@ return {
 	-- {npc:1141} Angus Stern · {object:2169} Blue Recluse · {npc:5384} Brohann Caskbelly · {object:28027} Dwarven District
 	["{npc:1141} cooks in the {object:2169}; {npc:5384} is in the {object:28027}."] = "{npc:1141} готовит в здании {object:2169}; {npc:5384} – {object:28027}.",
 	-- {npc:5694} High Sorcerer Andromath · {npc:5464} Watchmaster Sorigal · {area:42} Darkshire
-	["{npc:5694}: for {npc:5464} in {area:42}, on the way to the swamp"] = "",
+	["{npc:5694}: for {npc:5464} in {area:42}, on the way to the swamp"] = "Задание даёт {npc:5694}, принимает {npc:5464}. Место сдачи — {area:42}, по дороге на болото.",
 
 	-- Step 71: Stormwind
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
@@ -399,23 +399,23 @@ return {
 
 	-- Step 80: Riding at 40
 	-- {quest:97074} Learning to Ride · {npc:4753} Jartsam · {zone:1457} Darnassus · {npc:4730} Lelanai · {area:17203} Stormwind Harbor · {area:442} Auberdine · {area:702} Rut'theran Village · {npc:4732} Randal Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97074}, as you train, then the mount quest at the stables beside the trainer. {npc:4753} teaches Night Elves in {zone:1457}, beside {npc:4730}'s sabers: the boat from {area:17203} to {area:442}, then the flight to {area:702}. Forever may let any race learn from any riding trainer (unconfirmed), such as {npc:4732} at {area:88} in {zone:1429}, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "На 40-м уровне за 100 золотых можно освоить верховую езду, а первый транспорт получить бесплатно. Во время обучения возьмите у учителя задание {quest:97074}, а затем — задание на транспорт в стойлах рядом с учителем. Ночных эльфов обучает {npc:4753} в городе {zone:1457}, рядом с саблезубами, которых держит {npc:4730}. Маршрут: корабль {area:17203} → {area:442}, затем перелёт до деревни ({area:702}). Возможно, на Forever персонаж любой расы может обучиться у любого учителя верховой езды, например у такого учителя, как {npc:4732} (место — {area:88}, зона — {zone:1429}), но это не подтверждено. Бесплатный первый транспорт дают только учитель и стойла вашей расы. Все расцветки перечислены в разделе «Коллекции → Транспорт · Уровень 40».",
 	-- {quest:97074} Learning to Ride
-	["{quest:97074}: take it as you train"] = "",
+	["{quest:97074}: take it as you train"] = "{quest:97074}: возьмите во время обучения",
 	-- {npc:4730} Lelanai
 	["{npc:4730}: other colours, 20g"] = "{npc:4730}: другие цвета, 20 з.",
 
 	-- Step 81: Learning to Ride to Lelanai
 	-- {quest:97074} Learning to Ride · {npc:4730} Lelanai
-	["{quest:97074} to {npc:4730}"] = "",
+	["{quest:97074} to {npc:4730}"] = "{quest:97074} принимает {npc:4730}",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride
-	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "",
+	["{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest."] = "После обучения {npc:4730} примет задание {quest:97074}, а за следующее задание бесплатно даст вам первого саблезуба.",
 
 	-- Step 82: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "Ваш бесплатный саблезуб",
 	-- {npc:4730} Lelanai · {quest:95511} Your First Feline Friend
-	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:4730} даёт задание {quest:95511}. Поговорите с каждым из выставленных саблезубов, затем вернитесь туда, где стоит {npc:4730}, и выберите в награду того, который вам понравился. Первый транспорт бесплатный — один на персонажа.",
+	["pick your saber"] = "Выберите саблезуба",
 
 	-- Step 84: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -435,22 +435,22 @@ return {
 
 	-- Step 87: Darkshire
 	-- {quest:1395} Supplies for Nethergarde · {zone:1435} Swamp of Sorrows · {area:1438} Nethergarde Keep
-	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "",
+	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "{quest:1395}: на доставку ящика даётся 1 час реального времени. Маршрут через болото ({zone:1435}) до крепости ({area:1438}) занимает меньше 30 минут. Возьмите задание, если отправляетесь прямо сейчас. Если планируете выйти из игры или отклониться от маршрута, пока не берите его.",
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}, у распорядителя полетов",
 	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
-	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
+	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "{npc:5464} даёт задание {quest:1395}. После болота его примет {npc:5393} (на доставку ящика — 1 час).",
 
 	-- Step 89: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "Свиток лежит на болоте к северу от Биггса. С тинобродов к северу от него могут выпасть рассуждения Кадгара.",
 
 	-- Step 90: Amaryllis Webb
 	-- {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends · {zone:1417} Arathi Highlands
-	["{npc:217412}: {quest:93176}, from the {zone:1417} guide"] = "",
+	["{npc:217412}: {quest:93176}, from the {zone:1417} guide"] = "{npc:217412}: {quest:93176} из гайда по зоне «{zone:1417}»",
 
 	-- Step 91: Watcher Biggs
 	-- {npc:5476} Watcher Biggs
-	["{npc:5476} stands by the road junction in the west of the swamp."] = "",
+	["{npc:5476} stands by the road junction in the west of the swamp."] = "{npc:5476} стоит у развилки в западной части болота.",
 
 	-- Step 92: The sunken temple
 	["The sunken temple"] = "Затонувший храм",
@@ -461,76 +461,76 @@ return {
 	-- Step 93: Misty Reed Strand
 	-- {item:6146} Sundried Driftwood
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
-	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "",
+	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "На северной оконечности восточного берега много иловых крабов (40–41). На северный пляж выносит {item:6146}: ищите от 83.5,13.8 к югу до 90.9,27.4.\nОсторожно: дальше к югу на берегу водятся крупные чудовищные крабы (43–44), они выше вас уровнем. Добудьте лапки на северной оконечности берега и соберите плавник, обходя северный пляж.",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938} – с иловых крабов",
 
 	-- Step 94: Watcher Biggs
 	-- {area:1438} Nethergarde Keep
-	["for {area:1438}, just south of the swamp"] = "",
+	["for {area:1438}, just south of the swamp"] = "Место сдачи — {area:1438}, сразу к югу от болота",
 	-- {quest:94929} Deliver the Second Shipment · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "{quest:94929}: оставьте в журнале. Задание примет {npc:257558} (зона — {zone:2548}).",
 
 	-- Step 95: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
-	["Into the {zone:1419}"] = "",
+	["Into the {zone:1419}"] = "Переход в зону «{zone:1419}»",
 	-- {zone:1419} Blasted Lands · {area:75} Stonard · {area:1438} Nethergarde Keep · {npc:5982} Black Slayer
 	-- plural, as words: Starving Snickerfangs = {npc:5984} Starving Snickerfang
-	["Follow the road south-east from Biggs to the pass into the {zone:1419}, keeping clear of {area:75}, the Horde town to the north-east.\nDown the pass, the road bends east to {area:1438}. Careful: {npc:5982} vultures (46) and Starving Snickerfangs (45) hunt in the dry hills south of the road: stay on it and keep moving."] = "",
+	["Follow the road south-east from Biggs to the pass into the {zone:1419}, keeping clear of {area:75}, the Horde town to the north-east.\nDown the pass, the road bends east to {area:1438}. Careful: {npc:5982} vultures (46) and Starving Snickerfangs (45) hunt in the dry hills south of the road: stay on it and keep moving."] = "От Биггса идите по дороге на юго-восток к перевалу в зону «{zone:1419}». Держитесь подальше от города Орды на северо-востоке ({area:75}).\nПосле спуска с перевала дорога поворачивает на восток к крепости ({area:1438}). Осторожно: в сухих холмах к югу от дороги охотятся стервятники ({npc:5982}, 46) и голодные хохотуны (45). Не сходите с дороги и не останавливайтесь.",
 	-- {zone:1419} Blasted Lands
-	["The pass to the {zone:1419}"] = "",
+	["The pass to the {zone:1419}"] = "Перевал в зону «{zone:1419}»",
 	-- {area:1438} Nethergarde Keep
-	["The road to {area:1438}"] = "",
+	["The road to {area:1438}"] = "Дорога к крепости ({area:1438})",
 
 	-- Step 96: Nethergarde Keep
 	-- {npc:5385} Watcher Mahar Ba · {npc:5393} Quartermaster Lungertz
-	["{npc:5385} is upstairs in the keep and {npc:5393} inside it; the gryphon master stands south of the keep."] = "",
+	["{npc:5385} is upstairs in the keep and {npc:5393} inside it; the gryphon master stands south of the keep."] = "{npc:5385} находится наверху в крепости, {npc:5393} — тоже внутри, а распорядитель грифонов стоит к югу от крепости.",
 	-- {npc:5385} Watcher Mahar Ba
 	["{npc:5385}, upstairs"] = "{npc:5385}, наверху",
 
 	-- Step 97: Fly to Refuge Pointe
 	-- {area:320} Refuge Pointe
-	["Fly to {area:320}"] = "",
+	["Fly to {area:320}"] = "Летите в пункт назначения: {area:320}",
 	-- {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {area:327} Faldir's Cove · {area:35} Booty Bay
-	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "",
+	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "Летите на север: пункт назначения — {area:320}, зона — {zone:1417}. На 41-м уровне выполните задания верхом в локации {area:327}, затем вернитесь камнем возвращения: пункт назначения — {area:35}.",
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "Распорядитель полетов: {area:1438}",
 
 	-- Step 98: Faldir's Cove
 	-- {area:320} Refuge Pointe
-	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "",
+	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "Отправляйтесь от точки {area:320} на юго-запад вдоль берега до бухты гоблинов. Лоло стоит на страже на скалах над бухтой.",
 
 	-- Step 99: Phizzlethorpe
 	["Phizzlethorpe"] = "Физзлторп",
-	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "",
+	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "Сопроводите профессора вверх по холму до пещеры над бухтой и охраняйте его, пока он работает. Там на него нападут из засады два элементаля воды 40-го уровня с невосприимчивостью к магии льда. Держите их у входа, подальше от профессора: если бой пойдёт внутри пещеры, он бросит работу и вступит в бой, а элементали будут появляться снова и снова.",
 
 	-- Step 101: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: убивайте их по пути",
-	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Два затонувших корабля лежат в заливе к западу от бухты. Карты и судовые журналы находятся внутри, а самоцветы — на дне вокруг кораблей. По всему заливу плавают наги из клана Пронзающего Гребня (38–40).\nОсторожно: за картами и журналами придётся заплывать далеко внутрь. Следите за запасом воздуха и всплывайте перед заплывом на второй корабль. С зельем подводного дыхания будет проще.",
 	-- {npc:2595} Daggerspine Raider
-	["{npc:2595}, underwater"] = "",
+	["{npc:2595}, underwater"] = "{npc:2595} — под водой",
 	-- {item:4491} Goggles of Gem Hunting
-	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "Под водой. Наденьте {item:4491}, чтобы видеть самоцветы на мини-карте.",
 	-- {npc:2596} Daggerspine Sorceress
-	["{npc:2596}, underwater"] = "",
+	["{npc:2596}, underwater"] = "{npc:2596} — под водой",
 	-- {object:2709} Maiden's Folly Log
-	["{object:2709}; underwater"] = "",
+	["{object:2709}; underwater"] = "{object:2709} — под водой",
 	-- {object:2707} Maiden's Folly Charts
-	["{object:2707}; underwater"] = "",
+	["{object:2707}; underwater"] = "{object:2707} — под водой",
 	-- {object:2710} Spirit of Silverpine Log
-	["{object:2710}; underwater"] = "",
+	["{object:2710}; underwater"] = "{object:2710} — под водой",
 	-- {object:2708} Spirit of Silverpine Charts
-	["{object:2708}; underwater"] = "",
+	["{object:2708}; underwater"] = "{object:2708} — под водой",
 
 	-- Step 102: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
-	["For {npc:2487} in {area:35}, next via Hearthstone"] = "",
+	["For {npc:2487} in {area:35}, next via Hearthstone"] = "Получатель — {npc:2487}. Следующая остановка — {area:35}, используйте камень возвращения.",
 
 	-- Step 103: Booty Bay: Sunken Treasure
 	-- {area:35} Booty Bay · {quest:669} Sunken Treasure · {area:327} Faldir's Cove · {zone:1453} Stormwind
-	["Hearth back to {area:35} (your Hearthstone is still bound here), hand in Seahorn's {quest:669} upstairs (leave his follow-up back to {area:327}), then fly to {zone:1453}."] = "",
+	["Hearth back to {area:35} (your Hearthstone is still bound here), hand in Seahorn's {quest:669} upstairs (leave his follow-up back to {area:327}), then fly to {zone:1453}."] = "Вернитесь камнем возвращения: пункт назначения — {area:35}, он по-прежнему привязан здесь. Поднимитесь наверх и сдайте Морскому Рогу задание {quest:669}. Не берите продолжение, которое ведёт обратно в локацию {area:327}. Затем летите в город {zone:1453}.",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487} – верхний этаж",
 
@@ -544,7 +544,7 @@ return {
 
 	-- Step 107: Roetten Stonehammer
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
-	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
+	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "{npc:5637} стоит в зале Лиги Возрождения, рядом с которым находится {object:32356}.",
 
 	-- Step 109: Ironforge
 	-- {zone:1453} Stormwind
@@ -552,43 +552,43 @@ return {
 
 	-- Step 111: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "На 40-м уровне за 100 золотых можно обучиться верховой езде. Первый транспорт бесплатный: во время обучения возьмите у учителя задание {quest:97018}, а затем в стойлах рядом с ним — задание на транспорт. {npc:4772} обучает дворфов в локации {area:803}, к востоку от посёлка {area:131}, по дороге в зону {zone:1432}, рядом с баранами, которыми заведует {npc:1261}. Возможно, на Forever персонаж любой расы может обучиться у любого учителя верховой езды, но это не подтверждено. Бесплатный первый транспорт дают только у учителя и в стойлах вашей расы. Все расцветки перечислены в разделе «Коллекции → Транспорт · Уровень 40».",
 	-- {quest:97018} Learning to Ride
-	["{quest:97018}: take it as you train"] = "",
+	["{quest:97018}: take it as you train"] = "{quest:97018}: возьмите во время обучения",
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: другие цвета, 20 з.",
 
 	-- Step 112: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
-	["{quest:97018} to {npc:1261}"] = "",
+	["{quest:97018} to {npc:1261}"] = "Сдайте {quest:97018}. Получатель — {npc:1261}.",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
-	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "",
+	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "После обучения {npc:1261} примет задание {quest:97018}, а за следующее бесплатно даст вам первого барана.",
 
 	-- Step 113: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "Ваш бесплатный баран",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
-	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:1261} даёт задание {quest:97017}. Поговорите с каждым из выставленных баранов, затем вернитесь за наградой: {npc:1261} предложит выбрать понравившегося барана. Первый транспорт бесплатный, один на персонажа.",
+	["pick your ram"] = "Выберите барана",
 
 	-- Step 115: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
-	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "",
+	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "На 40-м уровне за 100 золотых можно обучиться верховой езде. Первый транспорт бесплатный: во время обучения возьмите у учителя задание {quest:97188}, а затем в стойлах рядом с ним — задание на транспорт. {npc:7954} обучает гномов в поселении {area:189}, чуть восточнее посёлка {area:131}. Рядом стоят механодолгоноги, которыми заведует {npc:7955}. Возможно, на Forever персонаж любой расы может обучиться у любого учителя верховой езды, но это не подтверждено. Бесплатный первый транспорт дают только за задания у учителя и в стойлах вашей расы. Все расцветки перечислены в разделе «Коллекции → Транспорт · Уровень 40».",
 	-- {quest:97188} Learning to Ride
-	["{quest:97188}: take it as you train"] = "",
+	["{quest:97188}: take it as you train"] = "{quest:97188}: возьмите во время обучения",
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: другие цвета, 20 з.",
 
 	-- Step 116: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
-	["{quest:97188} to {npc:7955}"] = "",
+	["{quest:97188} to {npc:7955}"] = "Сдайте {quest:97188}. Получатель — {npc:7955}.",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
-	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "",
+	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "После обучения {npc:7955} примет задание {quest:97188}, а за следующее бесплатно даст вам первого механодолгонога.",
 
 	-- Step 117: Your free mechanostrider
-	["Your free mechanostrider"] = "",
+	["Your free mechanostrider"] = "Ваш бесплатный механодолгоног",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
-	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "",
-	["pick your mechanostrider"] = "",
+	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7955} даёт задание {quest:97046}. Поговорите с каждым из выставленных механодолгоногов, затем вернитесь за наградой: {npc:7955} предложит выбрать понравившегося механодолгонога. Первый транспорт бесплатный, один на персонажа.",
+	["pick your mechanostrider"] = "Выберите механодолгонога",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley: keep it, for the level-48 {area:35} stop, with Zanzil's village"] = "«Морской Волк» Маккинли: оставьте его до остановки в {area:35} на 48-м уровне, вместе с деревней Занзила",

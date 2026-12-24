@@ -17,10 +17,10 @@ return {
 	["{npc:7953}, riding trainer"] = "{npc:7953}, учитель верховой езды",
 
 	-- Step 2: Your free raptor
-	["Your free raptor"] = "",
+	["Your free raptor"] = "Ваш бесплатный ящер",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride · {quest:96989} Your First Riding Raptor
-	["{npc:7952} takes {quest:97200} and offers {quest:96989}: talk to each raptor beside him, then go back to {npc:7952} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your raptor"] = "",
+	["{npc:7952} takes {quest:97200} and offers {quest:96989}: talk to each raptor beside him, then go back to {npc:7952} and pick the one you like as your reward. It's one free mount per character."] = "{npc:7952} принимает задание «{quest:97200}» и даёт следующее — «{quest:96989}». Поговорите с каждым ящером рядом с ним и вернитесь. {npc:7952} предложит выбрать в награду понравившегося ящера. Бесплатно можно получить только одного на персонажа.",
+	["pick your raptor"] = "Выберите ящера",
 
 	-- Step 3: Raptor Riding for other races
 	-- {spell:10861} Raptor Riding

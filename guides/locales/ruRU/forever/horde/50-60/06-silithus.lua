@@ -14,8 +14,8 @@ return {
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "Обратно из {zone:2482}",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
-	["Yugrek, the Horde flight master"] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Если вы прибыли прямо из зоны {zone:2482}, летите по маршруту {area:2255} — {area:976}. Там вас ждут {npc:9299}, Поливалка и Пестычинс. Затем отправляйтесь в лагерь {area:541} и дальше в зону {zone:1451}.",
+	["Yugrek, the Horde flight master"] = "Югрек, распорядитель полетов Орды",
 
 	-- Step 2: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
@@ -23,20 +23,20 @@ return {
 
 	-- Step 3: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
-	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "",
+	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} уже знаком с вами. Увидеть его можно только в облике призрака: выпейте {item:11243}. Ищите его в расщелине среди скал строго к северу от кладбища, что чуть восточнее города {area:976}.",
 
 	-- Step 4: Gaeriyan
 	-- {area:976} Gadgetzan · {object:148504} A Conspicuous Gravestone · {npc:8737} Linken
-	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
+	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Ожив на кладбище чуть восточнее города {area:976}, найдите прямо рядом с собой {object:148504} и осмотрите его, прежде чем ехать в город. Владелец меча — {npc:8737}. Сохраните меч: в Ун'Горо его ждёт {npc:8737}.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} сдается {npc:8737}у в Ун'Горо: сохраните задание.",
 
 	-- Step 5: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Поливалка",
 	-- {area:976} Gadgetzan
-	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "",
+	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "Только если у вас есть задание на третий розыгрыш Уми: Поливалка стоит в городе {area:976}.",
 	-- {item:12928} Umi's Mechanical Yeti
-	["Scare Sprinkle with {item:12928}"] = "",
+	["Scare Sprinkle with {item:12928}"] = "Напугайте Поливалку: используйте {item:12928}",
 
 	-- Step 6: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -57,19 +57,19 @@ return {
 
 	-- Step 11: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
-	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "",
+	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "Точка приземления — {area:541}. {npc:8737} стоит у пещеры в нескольких шагах от распорядителя полетов, а {npc:9117} — внутри.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, под землей",
 	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
-	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "{npc:8737} предложит следующее поручение на севере: там, в зоне {zone:1448}, вас ждёт {npc:9116}. Это в стороне от заключительного южного маршрута — пропустите поручение.",
 
 	-- Step 12: Quixxil
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "Только если у вас есть задание на третий розыгрыш Уми: ваша цель — {npc:10977}. Используйте {item:12928}, чтобы его напугать.",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
-	["Use {item:12928} on {npc:10977}"] = "",
+	["Use {item:12928} on {npc:10977}"] = "Используйте {item:12928}, цель — {npc:10977}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Scare {npc:10977} with {item:12928}"] = "",
+	["Scare {npc:10977} with {item:12928}"] = "Цель розыгрыша — {npc:10977}. Напугайте его: используйте {item:12928}",
 
 	-- Step 13: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus · {npc:13220} Layo Starstrike
@@ -82,13 +82,13 @@ return {
 	-- Step 16: Cenarion Hold
 	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg · {npc:15306} Bor Wildmane · {quest:8318} Secret Communication · {npc:15181} Commander Mar'alith · {quest:8304} Dearest Natalia
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text
-	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "",
+	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "Отправная точка — {area:3077}. Езжайте на запад к крепости в центре пустыни. {npc:15189} стоит наверху: войдите в здание и поднимитесь, стрелка не различает этажи. Сразу возьмите два задания: {npc:15306} даёт «{quest:8318}», а {npc:15181} — «{quest:8304}». Так вы сможете собирать зашифрованные сумеречные послания по ходу зачистки сумеречных лагерей.",
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}, в западной части крепости",
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Для поваров с навыком «{skill:185}» 285 или выше: хозяйка таверны {npc:15174} хочет узнать, как в культе Сумеречного Молота готовят песчаных червей. Поваренная книга лежит на заставе к западу от крепости. Вы попадёте туда позже по гайду.",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -99,7 +99,7 @@ return {
 	-- Step 19: Twilight Base Camp
 	-- plural, as words: Dust Stormers = {npc:11744} Dust Stormer · Desert Rumblers = {npc:11746} Desert Rumbler · Whirling Invaders = {npc:14455} Whirling Invader
 	-- was: ["The glowing tablet fragments lie around the Twilight camp in the far north-west; the Dust Stormers and Desert Rumblers there drop them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "Светящиеся осколки табличек лежат вокруг лагеря Сумеречного Молота на дальнем северо-западе; они падают и с пылевихрей и пустынных грохотунов. Осторожно: самые крупные грохотуны и вертящиеся захватчики – 58-го уровня: выманивайте по одному."
-	["The glowing tablet fragments lie on the ground around the Twilight camp in the far north-west: pick them up. The Dust Stormers and Desert Rumblers there may carry them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "",
+	["The glowing tablet fragments lie on the ground around the Twilight camp in the far north-west: pick them up. The Dust Stormers and Desert Rumblers there may carry them too. Careful: the biggest Rumblers and the Whirling Invaders are 58: pull them one at a time."] = "На дальнем северо-западе соберите светящиеся фрагменты таблички с земли вокруг сумеречного лагеря. Они также могут выпасть с местных пылевых буревиков и пустынных грохотунов. Осторожно: самые крупные грохотуны и кружащиеся захватчики — 58-го уровня. Выманивайте их по одному.",
 
 	-- Step 20: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
@@ -110,9 +110,9 @@ return {
 	-- plural, as words: Hive'Ashi Ambushers = {npc:13301} Hive'Ashi Ambusher
 	["Back to Southwind and climb the tower. Stirring the hive at the top brings out Hive'Ashi Ambushers; one carries the {item:17346}."] = "Вернитесь в Южный Ветер и поднимитесь на башню. Если потревожить улей наверху, вылезут душители из улья Аши; у одного из них – {item:17346}.",
 	-- {quest:8308} Brann Bronzebeard's Lost Letter · {area:2742} Hive'Ashi
-	["{quest:8308}: now and then a {area:2742} silithid carries one; right-click it if it drops"] = "",
+	["{quest:8308}: now and then a {area:2742} silithid carries one; right-click it if it drops"] = "{quest:8308}: письмо иногда выпадает с силитидов в локации «{area:2742}». Если выпадет, щёлкните по нему правой кнопкой мыши.",
 	-- {npc:15170} Rutgar Glyphshaper
-	["for {npc:15170} at Bronzebeard's Encampment, later in this guide"] = "",
+	["for {npc:15170} at Bronzebeard's Encampment, later in this guide"] = "Получатель — {npc:15170} в лагере Бронзоборода. Вы попадёте туда позже по гайду.",
 
 	-- Step 23: Hermit Ortell
 	-- {area:3447} Ortell's Hideout
@@ -152,7 +152,7 @@ return {
 
 	-- Step 30: Sandy Cookbook
 	-- {object:180503} Sandy Cookbook · {npc:15174} Calandrath
-	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "",
+	["The {object:180503} lies in the outpost, and its torn page goes back to {npc:15174}."] = "На заставе лежит {object:180503}. Вырванную страницу ждёт {npc:15174}.",
 
 	-- Step 31: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg · {npc:15190} Noggle Ficklespragg
@@ -160,39 +160,39 @@ return {
 
 	-- Step 32: Calandrath
 	-- {npc:15174} Calandrath · {object:180503} Sandy Cookbook
-	["{npc:15174}, the innkeeper, takes the {object:180503}'s torn page."] = "",
+	["{npc:15174}, the innkeeper, takes the {object:180503}'s torn page."] = "Хозяйка таверны {npc:15174} примет вырванную страницу из книги «{object:180503}».",
 
 	-- Step 33: Wanted: Deathclasp
 	-- {npc:15196} Deathclasp
-	["Wanted: {npc:15196}"] = "",
+	["Wanted: {npc:15196}"] = "Разыскивается: {npc:15196}",
 	-- {npc:15196} Deathclasp · {npc:15190} Noggle Ficklespragg · {npc:15182} Vish Kozus
-	["{npc:15196}, Terror of the Sands, is a level 59 elite scorpid patrolling the mountains by {npc:15190}'s satchel, at your level: a group choice. The wanted poster stands in the middle of the Hold; {npc:15182} pays out."] = "",
+	["{npc:15196}, Terror of the Sands, is a level 59 elite scorpid patrolling the mountains by {npc:15190}'s satchel, at your level: a group choice. The wanted poster stands in the middle of the Hold; {npc:15182} pays out."] = "{npc:15196}, Ужас Песков, — элитный скорпид 59-го уровня. Он патрулирует горы возле сумки, которую потерял {npc:15190}. На вашем уровне за него лучше браться группой. Объявление о розыске находится в центре крепости. Награду выдаёт {npc:15182}.",
 
 	-- Step 34: Hermit Ortell
 	-- {area:3447} Ortell's Hideout · {area:2738} Southwind Village
-	["Ride south-east to {area:3447}, in the mountains south of {area:2738}."] = "",
+	["Ride south-east to {area:3447}, in the mountains south of {area:2738}."] = "Езжайте на юго-восток. Ваша цель — {area:3447} в горах к югу от локации «{area:2738}».",
 
 	-- Step 35: Noggle's Lost Satchel
 	-- {npc:15196} Deathclasp
 	-- was: ["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. Deathclasp, an elite scorpid, patrols near it: grab it while he is away."] = "Сумка лежит в горах на дальнем юге, за Лагерем Бронзоборода. Рядом патрулирует Смертехват, элитный скорпид: хватайте сумку, пока его нет."
-	["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. {npc:15196}, an elite scorpid, patrols near it: grab it while he is away."] = "",
+	["The satchel lies in the mountains of the far south, past Bronzebeard's Encampment. {npc:15196}, an elite scorpid, patrols near it: grab it while he is away."] = "Сумка лежит в горах на крайнем юге, за лагерем Бронзоборода. Рядом патрулирует элитный скорпид {npc:15196}. Заберите сумку, когда он отойдёт.",
 
 	-- Step 36: Deathclasp
 	-- {npc:15196} Deathclasp
-	["With your group: {npc:15196} walks the mountains around the satchel. Pull him away from the other scorpids."] = "",
+	["With your group: {npc:15196} walks the mountains around the satchel. Pull him away from the other scorpids."] = "Если вы в группе: {npc:15196} бродит в горах возле сумки. Выманите его подальше от остальных скорпидов.",
 
 	-- Step 37: Dearest Natalia
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper
-	["{npc:15171} and {npc:15170} camp at Bronzebeard's Encampment, just north of the satchel's mountains. Question them: go through each one's whole conversation; there is no need to fight them."] = "",
+	["{npc:15171} and {npc:15170} camp at Bronzebeard's Encampment, just north of the satchel's mountains. Question them: go through each one's whole conversation; there is no need to fight them."] = "{npc:15171} и {npc:15170} стоят в лагере Бронзоборода, чуть севернее гор, где лежит сумка. Расспросите обоих: пройдите диалог с каждым до конца. Драться с ними не нужно.",
 	-- {npc:15170} Rutgar Glyphshaper
-	["{npc:15170}, if Brann's letter dropped for you"] = "",
+	["{npc:15170}, if Brann's letter dropped for you"] = "{npc:15170}, если вам выпало письмо Бранна",
 
 	-- Step 38: Twilight Base Camp
 	-- {npc:15306} Bor Wildmane · {area:2739} Twilight Base Camp · {area:3425} Cenarion Hold
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text · Twilight Avengers = {npc:11880} Twilight Avenger
-	["Collect twenty Encrypted Twilight Texts, ten for {npc:15306} and ten for Ortell. The {area:2739} holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of {area:3425}. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "",
+	["Collect twenty Encrypted Twilight Texts, ten for {npc:15306} and ten for Ortell. The {area:2739} holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of {area:3425}. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "Соберите двадцать зашифрованных сумеречных посланий: десять заберёт {npc:15306}, ещё десять — Ортелл. В локации «{area:2739}» только элементали. Послания выпадают с культистов Сумеречного Молота: в передовом лагере на дальнем юго-западе, на посту на западе и на заставе к западу от локации «{area:3425}». Убивайте сумеречных мстителей и геолордов, а разорителей огня и призывателей камня (59–60) не трогайте.",
 	-- {npc:15306} Bor Wildmane
-	["ten for each quest: {npc:15306} takes his ten before Ortell"] = "",
+	["ten for each quest: {npc:15306} takes his ten before Ortell"] = "По десять на каждое задание: сначала свои десять заберёт {npc:15306}, затем — Ортелл.",
 
 	-- Step 39: Twilight Base Camp
 	["The spare texts from the cultists"] = "Лишние тексты с культистов",
@@ -207,26 +207,26 @@ return {
 
 	-- Step 41: Vish Kozus
 	-- {npc:15182} Vish Kozus · {npc:15196} Deathclasp
-	["{npc:15182}, Captain of the Guard, pays out for {npc:15196}'s pincer."] = "",
+	["{npc:15182}, Captain of the Guard, pays out for {npc:15196}'s pincer."] = "Капитан стражи {npc:15182} выдаёт награду за клешню скорпида по имени {npc:15196}.",
 
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Езжайте на северо-восток сюда: {area:3077}; из края {zone:1451} вы уйдете через перевал рядом.",
 	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
-	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "Пропустите следующее поручение, которое даёт {npc:13220}: оно ведёт на север к Умберу в зону «{area:493}», в сторону от заключительного южного маршрута.",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
 	-- was: ["Through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "Через перевал и на восток вдоль северных скал сюда: {area:541}. {npc:9997} стоит рядом с распорядителем полетов."
-	["You missed this on the Un'Goro guide's loop: through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "",
+	["You missed this on the Un'Goro guide's loop: through the pass and east along the northern cliffs to {area:541}. {npc:9997} stands beside the flight master."] = "Вы пропустили этот шаг на круговом маршруте гайда по Ун'Горо. Пройдите через перевал и езжайте на восток вдоль северных скал. Цель — {area:541}. {npc:9997} стоит рядом с распорядителем полетов.",
 
 	-- Step 46: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
-	["You missed this on the Un'Goro guide's loop: {npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "",
+	["You missed this on the Un'Goro guide's loop: {npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "Вы пропустили этот шаг на круговом маршруте гайда по Ун'Горо. Гоблин {npc:10302} сидит чуть восточнее пилона в локации «{area:543}».",
 
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
-	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "",
+	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "Лавовое жерло находится почти у вершины в локации «{area:537}», к востоку от места, где сидит {npc:10302}.",
 
 	-- Step 49: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
@@ -234,17 +234,17 @@ return {
 
 	-- Step 50: Pawn Captures Queen
 	-- {item:11833} Gorishi Queen Lure · {area:540} Slithering Scar · {npc:10041} Gorishi Hive Queen
-	["Use the {item:11833} where the arrow points, inside the Gorishi hive of the {area:540}, to call the {npc:10041} (level 56)."] = "",
+	["Use the {item:11833} where the arrow points, inside the Gorishi hive of the {area:540}, to call the {npc:10041} (level 56)."] = "В локации «{area:540}» войдите в улей Гориши. Там, куда указывает стрелка, используйте предмет «{item:11833}»: появится {npc:10041} (56-й уровень).",
 
 	-- Step 51: Torwa Pathfinder
 	-- {quest:4301} The Mighty U'cha · {area:541} Marshal's Refuge
-	["{quest:4301}: his north-east cave is on your way back here from {area:541}"] = "",
+	["{quest:4301}: his north-east cave is on your way back here from {area:541}"] = "{quest:4301}: его пещера на северо-востоке будет по пути, когда поедете сюда обратно из локации «{area:541}».",
 	-- {npc:9684} Lar'korwi
-	["Keep the bait for {npc:9684}'s lair, next (he is level 56)."] = "",
+	["Keep the bait for {npc:9684}'s lair, next (he is level 56)."] = "Сохраните приманку: дальше будет логово, где обитает {npc:9684} (56-й уровень).",
 
 	-- Step 52: Lar'korwi
 	-- {item:11568} Torwa's Pouch · {npc:9684} Lar'korwi
-	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "",
+	["{item:11568} holds the meat and the pheromone mixture. {npc:9684} is level 56 and hits hard."] = "Откройте предмет «{item:11568}»: внутри мясо и смесь феромонов. {npc:9684} — 56-го уровня и сильно бьёт.",
 
 	-- Step 53: Ringo
 	-- {npc:9999} Ringo
@@ -254,20 +254,20 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Сопроводите NPC {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "Пункт назначения — {area:541}. По дороге {npc:9999} теряет сознание; привести его в чувство поможет {item:11804}.",
 
 	-- Step 56: The Mighty U'cha
 	-- {area:541} Marshal's Refuge · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
-	["From {area:541} ride east to the cave in the crater's north-east corner: {npc:9622} (55) sits at its back among his gorillas, well under you now. Then south down the crater's east side to {npc:9619}."] = "",
+	["From {area:541} ride east to the cave in the crater's north-east corner: {npc:9622} (55) sits at its back among his gorillas, well under you now. Then south down the crater's east side to {npc:9619}."] = "Отправная точка — {area:541}. Езжайте на восток к пещере в северо-восточном углу кратера. В глубине среди своих горилл сидит {npc:9622} (55-й уровень), теперь уже намного ниже вас уровнем. Затем езжайте на юг вдоль восточного края кратера. Вас ждёт {npc:9619}.",
 
 	-- Step 58: Tanaris
 	-- {npc:9619} Torwa Pathfinder · {area:541} Marshal's Refuge · {area:976} Gadgetzan
-	["{npc:9619}'s corner has no flight master: ride north to {area:541} and fly to {area:976}."] = "",
+	["{npc:9619}'s corner has no flight master: ride north to {area:541} and fly to {area:976}."] = "Там, где стоит {npc:9619}, нет распорядителя полетов. Езжайте на север до точки «{area:541}» и летите оттуда рейсом до точки «{area:976}».",
 
 	-- Step 59: Gadgetzan
 	-- {quest:2741} The Super Egg-O-Matic · {area:976} Gadgetzan
 	-- was: ["Fly to {area:976}. Still carrying {quest:2741}? The machine stands in the middle of town."] = "Летите сюда: {area:976}. Задание {quest:2741} еще при вас? Машина стоит в центре города."
-	["Still carrying {quest:2741}? The machine stands in the middle of {area:976}."] = "",
+	["Still carrying {quest:2741}? The machine stands in the middle of {area:976}."] = "В журнале заданий ещё есть «{quest:2741}»? Автомат стоит в центре города «{area:976}».",
 
 	-- Step 62: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
@@ -277,21 +277,21 @@ return {
 	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 64: Paladin trainer
-	["Paladin trainer"] = "",
+	["Paladin trainer"] = "Учитель паладинов",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{npc:246344} – здесь: {zone:1456}; в городе {zone:1454} нет учителя паладинов",
 
 	-- Step 67: Fly to Everlook: Are We There, Yeti?
 	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
-	["Fly to {area:2255}: {quest:5163}"] = "",
+	["Fly to {area:2255}: {quest:5163}"] = "Пункт перелёта — {area:2255}: {quest:5163}",
 	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "Только если вы пронесли третий розыгрыш Юми через зону «{zone:1451}»: летите на север до точки «{area:2255}». Задание примет {npc:10305}.",
 
 	-- Step 69: Fly to Moonglade: A Reliquary of Purity
 	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
-	["Fly to {area:493}: {quest:5527}"] = "",
+	["Fly to {area:493}: {quest:5527}"] = "Пункт перелёта — {area:493}: {quest:5527}",
 	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
-	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "Только если вы взяли задание «{quest:5527}» после посещения подземелья «{area:2577}»: летите на север до точки «{area:493}». Реликварий ждёт {npc:11801}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "Рваный свиток лежит у входа сюда: {area:2261} – склеп к югу от места {area:2260}.",

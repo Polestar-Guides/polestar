@@ -14,10 +14,10 @@ return {
 	["{npc:4773}, riding trainer"] = "{npc:4773}, учитель верховой езды",
 
 	-- Step 2: Your free skeletal horse
-	["Your free skeletal horse"] = "",
+	["Your free skeletal horse"] = "Ваш бесплатный конь-скелет",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride · {quest:96997} A Steed in Death as They Were in Life
-	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your skeletal horse"] = "",
+	["{npc:4731} takes {quest:97203} and offers {quest:96997}: talk to each skeletal horse at the stable, then go back to {npc:4731} and pick the one you like as your reward. It's one free mount per character."] = "{npc:4731} принимает задание «{quest:97203}» и даёт следующее — «{quest:96997}». Поговорите с каждым конём-скелетом у конюшни и вернитесь. {npc:4731} предложит выбрать в награду понравившегося коня. Бесплатно можно получить только одного на персонажа.",
+	["pick your skeletal horse"] = "Выберите коня-скелета",
 
 	-- Step 3: Undead Horsemanship for other races
 	-- {spell:10906} Undead Horsemanship

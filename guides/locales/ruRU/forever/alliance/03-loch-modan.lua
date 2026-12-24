@@ -32,9 +32,9 @@ return {
 
 	-- Step 6: Mountaineer Rockgar
 	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "{npc:1342} стоит прямо у станции ({area:925}). Возьмите задание «{quest:455}» на проход по зоне «{zone:1437}» после зоны «{zone:1440}».",
 	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
-	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "{npc:1342}: выполняйте задание при проходе через Дун Альгаз в Болотине по гайду «{zone:1440}».",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "На восток вдоль холмов к шахте: ящики Лиги шахтёров лежат в её туннелях среди кобольдов племени Туннельных Крыс.",
@@ -81,7 +81,7 @@ return {
 
 	-- Step 17: Bingles' Missing Supplies
 	-- {npc:6577} Bingles Blastenheimer
-	["Stop by {npc:6577} on the east shore of the loch: his four toolboxes lie on the small islands just west in the water."] = "",
+	["Stop by {npc:6577} on the east shore of the loch: his four toolboxes lie on the small islands just west in the water."] = "На восточном берегу озера вас ждёт {npc:6577}. Загляните к нему: четыре его ящика с инструментами лежат на островках чуть западнее.",
 
 	-- Step 18: The Farstrider Lodge
 	-- {npc:1154} Marek Ironheart · {npc:1187} Daryl the Youngling
@@ -129,11 +129,11 @@ return {
 	-- Step 26: Mountaineer Ylva
 	-- {npc:269185} Headsplitter · {zone:1418} Badlands
 	-- plural, as words: Stonevault Cave Hunters = {npc:4856} Stonevault Cave Hunter
-	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "",
+	["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) patrol the {zone:1418} pass just south of Ylva: stand north of the banner and pull {npc:269185} north away from the pass."] = "К югу от Телсамара у входа в пещеру троггов лежит мёртвая Ильва. Возьмите её знамя, установите рядом с ней и держите позицию: трогги пойдут волнами с обеих сторон, а затем появится {npc:269185}.\nОсторожно: чуть южнее Ильвы проход в зону «{zone:1418}» патрулируют пещерные охотники из племени Каменного Свода (36, элита). Встаньте к северу от знамени. Когда появится {npc:269185}, отведите его на север, подальше от прохода.",
 	-- {item:253247} Banner of Ironforge · {npc:269185} Headsplitter
-	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "",
+	["{item:253247}: raise it north of Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: установите знамя к северу от Ильвы и держите позицию, пока не появится {npc:269185}.",
 	-- {npc:269185} Headsplitter
-	["{npc:269185}, pulled north away from the pass"] = "",
+	["{npc:269185}, pulled north away from the pass"] = "{npc:269185}: отведите его на север, подальше от прохода.",
 
 	-- Step 27: The tunnel post
 	["The tunnel post"] = "Пост у туннеля",
@@ -276,7 +276,7 @@ return {
 	["{zone:1453}'s gate"] = "Ворота {zone:1453}",
 	-- {npc:234} Gryan Stoutmantle · {zone:1436} Westfall · {area:87} Goldshire · {zone:1453} Stormwind · {npc:466} General Marcus Jonathan · {object:2096} Trade District · {area:69} Lakeshire · {area:1617} Valley of Heroes
 	-- was: ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Никакого Братства Справедливости от Вайли (оно начинается с письма {npc:234} в {zone:1436}): пропустите {zone:1436}. На север по дороге от {area:87} к {zone:1453}: {npc:466} сидит на коне на дальнем конце моста снаружи главных ворот. Затем грифоны в {object:2096}, назад к {area:69}."
-	["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}.\nIf {npc:466} isn't at the arrow, he is walking his horse along the {area:1617} nearby: look along the avenue or wait a moment."] = "",
+	["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}.\nIf {npc:466} isn't at the arrow, he is walking his horse along the {area:1617} nearby: look along the avenue or wait a moment."] = "Если Уайли не дал задание «Братство Справедливости» (цепочку начинает письмом {npc:234} в зоне «{zone:1436}»), пропустите зону «{zone:1436}». Отправляйтесь на север по дороге: {area:87} → {zone:1453}. На дальнем конце моста перед главными воротами верхом на коне сидит {npc:466}. Затем найдите грифонов (район: {object:2096}) и летите обратно, пункт назначения — {area:69}.\nЕсли у стрелки вас не ждёт {npc:466}, он едет верхом неподалёку (ориентир — {area:1617}). Поищите его вдоль аллеи или немного подождите.",
 	-- {npc:466} General Marcus Jonathan
 	["{npc:466}, outside the main gate"] = "{npc:466}, снаружи главных ворот",
 
@@ -299,7 +299,7 @@ return {
 	-- Step 53: Stormwind
 	-- {npc:332} Master Mathias Shaw · {object:2100} Old Town · {npc:466} General Marcus Jonathan · {object:2096} Trade District · {area:1617} Valley of Heroes
 	-- was: ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332} наверху в здании СИ:7 в {object:2100}: лестницу поначалу трудно заметить. {npc:466} сидит на коне на дальнем конце моста снаружи главных ворот, затем назад к грифонам в {object:2096}."
-	["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}.\nIf {npc:466} isn't at the arrow, he is walking his horse along the {area:1617} nearby: look along the avenue or wait a moment."] = "",
+	["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}.\nIf {npc:466} isn't at the arrow, he is walking his horse along the {area:1617} nearby: look along the avenue or wait a moment."] = "{npc:332} находится наверху в здании ШРУ (район: {object:2100}). Лестницу не сразу заметно. На дальнем конце моста перед главными воротами верхом на коне сидит {npc:466}. Затем вернитесь к грифонам (район: {object:2096}).\nЕсли у стрелки вас не ждёт {npc:466}, он едет верхом неподалёку (ориентир — {area:1617}). Поищите его вдоль аллеи или немного подождите.",
 	-- {npc:332} Master Mathias Shaw
 	["{npc:332}, SI:7; upstairs"] = "{npc:332}, СИ:7; наверху",
 
@@ -334,7 +334,7 @@ return {
 	-- {area:20} Moonbrook · {npc:392} Captain Grayson · {npc:391} Old Murk-Eye
 	["South-west from {area:20} to the lighthouse on the point: {npc:392} waits on its steps. {npc:391} walks the beach and the shallows north-east of it among the murlocs: pull him away from the Oracles."] = "На юго-запад от {area:20} к маяку на мысе: {npc:392} ждёт на его ступенях. {npc:391} ходит по пляжу и отмелям северо-восточнее него среди мурлоков: оттащите его от оракулов.",
 	-- {npc:392} Captain Grayson · {npc:391} Old Murk-Eye
-	["{npc:392}: clear the murlocs along the beach while hunting {npc:391}"] = "",
+	["{npc:392}: clear the murlocs along the beach while hunting {npc:391}"] = "{npc:392}: зачищайте берег от мурлоков, пока идёт охота. Ваша цель — {npc:391}.",
 	-- {item:3636} Scale of Old Murk-Eye · {npc:391} Old Murk-Eye
 	["{item:3636}: {npc:391}, on the beach north-east of the lighthouse"] = "{item:3636}: {npc:391}, на пляже северо-восточнее маяка",
 
@@ -355,14 +355,14 @@ return {
 
 	-- Step 62: Gryan Stoutmantle
 	-- {npc:234} Gryan Stoutmantle
-	["Back north to {npc:234}."] = "",
+	["Back north to {npc:234}."] = "Возвращайтесь на север, где вас ждёт {npc:234}.",
 
 	-- Step 63: The Deadmines quests
 	-- {area:1581} The Deadmines
 	["{area:1581} quests"] = "Задания {area:1581}",
 	-- {area:1581} The Deadmines · {npc:234} Gryan Stoutmantle · {npc:639} Edwin VanCleef · {npc:820} Scout Riell · {quest:214} Red Silk Bandanas
 	-- was: ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Назад на север к NPC {npc:234}. Для подземелья {area:1581} он затем отправит вас за NPC {npc:639}, а {npc:820}, рядом с ним на вершине башни, дает задание «{quest:214}». Поищите группу сейчас, если у вас ее еще нет."
-	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "",
+	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Перед походом в подземелье «{area:1581}» возьмите два задания. Первое даёт {npc:234}, цель — {npc:639}. Рядом с ним на вершине башни стоит {npc:820} и даёт задание «{quest:214}». Если группы ещё нет, начните искать её сейчас.",
 	-- {npc:820} Scout Riell
 	["{npc:820}, at the top of the tower"] = "{npc:820}, на вершине башни",
 
@@ -410,7 +410,7 @@ return {
 
 	-- Step 72: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
-	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "Возвращайтесь на южные маршруты зоны «{zone:1439}», пункт назначения — {area:442}. Если полетите в город {zone:1453}, то перед посадкой на корабль сможете сдать задания «{quest:92748}» и «{quest:97914}», выучить заклинания 20-го уровня и взять задание «{quest:3765}». Если предпочитаете использовать камень возвращения в Аубердин, шаги для города {zone:1453} исчезнут, как только вы окажетесь в зоне «{zone:1439}».",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Распорядитель полетов: {area:69}",
 
@@ -450,7 +450,7 @@ return {
 
 	-- Step 80: Argos Nightwhisper
 	-- {npc:4984} Argos Nightwhisper · {npc:8997} Gershala Nightwhisper · {area:442} Auberdine
-	["On the way to the harbour: {npc:4984}'s message goes to {npc:8997} in {area:442}, beside Terenthis, where the boat lands."] = "",
+	["On the way to the harbour: {npc:4984}'s message goes to {npc:8997} in {area:442}, beside Terenthis, where the boat lands."] = "По пути в гавань заберите послание. Отправитель — {npc:4984}, получатель — {npc:8997}. Место прибытия корабля — {area:442}; получатель стоит там рядом с Терентисом.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Назад на север к NPC {npc:234}. Для подземелья {area:1581} он затем отправит вас за NPC {npc:639}, а {npc:820}, рядом с ним на вершине башни, дает задание «{quest:214}». Поищите группу сейчас, если у вас ее еще нет.",

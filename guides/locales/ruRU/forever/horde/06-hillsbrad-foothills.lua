@@ -8,19 +8,19 @@
 return {
 	-- Step 1: Tarren Mill
 	-- {area:272} Tarren Mill
-	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "",
+	["{area:272} is the base for this guide, with a return here between each loop. Everyone stands around the town square."] = "{area:272} — ваша база в этом гайде. Возвращайтесь сюда после каждого круга. Все нужные NPC стоят вокруг городской площади.",
 	-- {item:7768} Empty Red Waterskin · {object:107045} Spring Well
 	["Fill the {item:7768} at the {object:107045} beside the inn"] = "Наполните {item:7768} у колодца рядом с таверной: {object:107045}",
-	["The WANTED poster by the inn"] = "",
+	["The WANTED poster by the inn"] = "Объявление «Разыскивается» у таверны",
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside"] = "{npc:2229}, внутри",
 
 	-- Step 2: Serge Hinott
 	-- {quest:2479} Hinott's Assistance · {npc:2391} Serge Hinott · {area:272} Tarren Mill
-	["After returning Mission: Possible But Not Probable to Shenthul, bring {quest:2479} to {npc:2391} in {area:272}. Stay beside him until the brewing objective completes, then hand in the follow-up to learn Poisons. Finish it even if the Zanzil poison has already been removed; removing the debuff alone does not teach the skill."] = "",
+	["After returning Mission: Possible But Not Probable to Shenthul, bring {quest:2479} to {npc:2391} in {area:272}. Stay beside him until the brewing objective completes, then hand in the follow-up to learn Poisons. Finish it even if the Zanzil poison has already been removed; removing the debuff alone does not teach the skill."] = "Сдайте Шентулу задание «Миссия выполнима, но с трудом», затем отнесите {quest:2479} в поселение {area:272}. Вас ждёт {npc:2391}. Не отходите от него, пока не зачтётся приготовление зелья. Затем сдайте следующее задание, чтобы изучить навык «Яды». Сделайте это, даже если яд Занзила уже снят: само по себе снятие эффекта не даёт навыка.",
 	-- {npc:2391} Serge Hinott
 	["{npc:2391}: Poisons"] = "{npc:2391}: Яды",
-	["Poison chain unfinished? Resume your current stage in the Class guide Poisons (Horde); completed quests do not need restarting. Arrange a group for Gallywix, finish the Hinott follow-up, then return to this leveling guide."] = "",
+	["Poison chain unfinished? Resume your current stage in the Class guide Poisons (Horde); completed quests do not need restarting. Arrange a group for Gallywix, finish the Hinott follow-up, then return to this leveling guide."] = "Не закончили цепочку на яды? Откройте классовый гайд «Яды (Орда)» и продолжайте с текущего этапа. Уже выполненные задания начинать заново не нужно. Соберите группу на Галливикса, завершите следующее задание Хинотта и вернитесь к этому гайду по прокачке.",
 
 	-- Step 3: Bears, creepers and lions
 	["Bears, creepers and lions"] = "Медведи, ползуны и львы",
@@ -34,7 +34,7 @@ return {
 	["The farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451} tends the field south of the farms. Careful: Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "Фермы к востоку от городка {area:287}. {npc:232} работает на поле у северного фермерского дома, {npc:2403} – на поле юго-восточнее; батраки и фермеры повсюду. {npc:2451} ухаживает за полем к югу от ферм. Осторожно: стражи Кирин-Тора (55) стоят к северу от ферм, на дороге к Альтераку: держитесь полей.",
 
 	-- Step 5: Mountain Lion Blood
-	["Careful: When one lion is attacked, nearby lions come to its aid, and the Vicious Black Bears sharing those fields can also join the fight."] = "",
+	["Careful: When one lion is attacked, nearby lions come to its aid, and the Vicious Black Bears sharing those fields can also join the fight."] = "Осторожно: если напасть на одного льва, ближайшие львы придут ему на помощь. В бой могут вступить и злобные чёрные медведи, которые бродят по тем же полям.",
 
 	-- Step 6: Tarren Mill
 	-- {npc:2216} Apothecary Lydon
@@ -48,14 +48,14 @@ return {
 	-- {npc:2238} Tog'thar · {area:275} Durnholde Keep · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key · {area:272} Tarren Mill
 	["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Друлл и {npc:2238} прикованы в постройках внутреннего двора ({area:275}). Для их замков нужны ключи: {npc:2427} носит {item:3467}, а {npc:2428} — {item:3499}, оба в крепости. Убейте их, затем откройте оба замка.\nИз места {area:272} идите на юго-восток в холмы по пути к месту {area:275}. Лагеря на пути занимают разбойники и сторожа Синдиката.",
 	-- {npc:2261} Syndicate Watchman
-	["{npc:2261} walks around here: look inside the circle on the map"] = "",
+	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} ходит по округе. Ищите внутри круга на карте.",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
-	["{item:3467}, from {npc:2427}"] = "",
+	["{item:3467}, from {npc:2427}"] = "{npc:2427} — добыча: {item:3467}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
-	["{item:3499}, from {npc:2428}"] = "",
+	["{item:3499}, from {npc:2428}"] = "{npc:2428} — добыча: {item:3499}",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain, beside the jailors"] = "",
-	["Drull's ball and chain, on the way back west"] = "",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "{npc:2238}: кандалы с ядром рядом с тюремщиками",
+	["Drull's ball and chain, on the way back west"] = "Кандалы Друлла с ядром — на обратном пути на запад",
 
 	-- Step 9: Stanley
 	-- {npc:2274} Stanley · {npc:232} Farmer Ray · {area:286} Hillsbrad Fields
@@ -66,12 +66,12 @@ return {
 	["{area:286}: kill these as you meet them"] = "{area:286}: убивайте их по пути",
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
-	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "",
+	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "Держитесь восточных полей к северу от дороги, подальше от ратуши поселения {area:287}: там стоит {npc:2335} (30).\nОсторожно: если убегающий крестьянин доберётся до ратуши, он может привести много врагов, в том числе пехотинцев из поселения {area:287}. Не давайте крестьянам убежать: замедляйте их, обездвиживайте или используйте похожие эффекты. К северу от ферм, на дороге в Альтерак, стоят стражи Кирин-Тора (55). Не уходите с полей.",
 
 	-- Step 11: Tarren Mill
 	-- {quest:528} Battle of Hillsbrad
 	-- was: ["Darthalia's next {quest:528} and Lydon's Elixir of Agony are for the next visit, at about 30."] = "Следующее задание Дарталии {quest:528} и Эликсир агонии Лидона – на следующий визит, примерно на 30-м уровне."
-	["Darthalia's next {quest:528}, Samsa's Souvenirs of Death and Lydon's Elixir of Agony are for the next visit, at about 30."] = "",
+	["Darthalia's next {quest:528}, Samsa's Souvenirs of Death and Lydon's Elixir of Agony are for the next visit, at about 30."] = "Следующее задание Дарталии {quest:528}, «Сувениры смерти» Самсы и «Эликсир агонии» Лидона оставьте до следующего визита, примерно на 30-м уровне.",
 
 	-- Step 12: The Sepulcher
 	-- {area:272} Tarren Mill · {area:228} The Sepulcher · {npc:2121} Shadow Priest Allister
@@ -95,7 +95,7 @@ return {
 	-- {area:236} Shadowfang Keep · {area:228} The Sepulcher · {area:204} Pyrewood Village · {npc:4444} Deathstalker Vincent · {quest:1098} Deathstalkers in Shadowfang · {npc:3886} Razorclaw the Butcher · {npc:3887} Baron Silverlaine · {npc:4278} Commander Springvale · {npc:4279} Odo the Blindwatcher · {npc:4274} Fenrus the Devourer · {npc:3927} Wolf Master Nandos · {npc:4275} Archmage Arugal · {npc:1938} Dalar Dawnweaver
 	["{area:236} is a dungeon for a group of five, about levels 20 to 30, and a full run takes about an hour. Follow the road south from the {area:228}: the keep stands on the hill above {area:204}, its gate at the top of the path.\nInside: Rethilgore first; the Deathstalker freed from the cells after him opens the courtyard door, and {npc:4444} lies just inside the courtyard, to the right: hand {quest:1098} in to him there. Then {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} and {npc:3927}; {npc:4275} at the top drops his head for {npc:1938}."] = "{area:236} – подземелье для группы из пяти игроков, примерно 20-30-й уровень; полное прохождение занимает около часа. Идите по дороге на юг от места {area:228}: замок стоит на холме над местом {area:204}, ворота – в конце тропы.\nВнутри: сначала Ретилгор; освобожденный после него из камер следопыт смерти открывает дверь во двор, а {npc:4444} лежит сразу за ней во дворе, справа: сдайте ему там задание {quest:1098}. Затем {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} и {npc:3927}; с NPC {npc:4275} наверху падает его голова для NPC {npc:1938}.",
 	-- {npc:4444} Deathstalker Vincent
-	["{npc:4444}, inside the courtyard"] = "",
+	["{npc:4444}, inside the courtyard"] = "{npc:4444} — во внутреннем дворе",
 	-- {quest:1014} Arugal Must Die · {item:5442} Head of Arugal
 	["{quest:1014}: the {item:5442}"] = "{quest:1014}: {item:5442}",
 
@@ -107,7 +107,7 @@ return {
 	-- {area:1497} Undercity
 	["Fly to the {area:1497}"] = "Летите сюда: {area:1497}",
 	-- {npc:2226} Karos Razok · {area:1497} Undercity
-	["Fly on from {npc:2226}, the bat handler just east of the crypt, to the {area:1497}."] = "",
+	["Fly on from {npc:2226}, the bat handler just east of the crypt, to the {area:1497}."] = "Чуть восточнее склепа стоит {npc:2226}, укротитель летучих мышей. Летите дальше, пункт назначения — {area:1497}.",
 
 	-- Step 20: Aelthalyste
 	-- {npc:4606} Aelthalyste · {object:36070} War Quarter
@@ -137,7 +137,7 @@ return {
 
 	-- Step 26: Archibald
 	-- {npc:11870} Archibald · {object:36070} War Quarter
-	["While you're here: learn Polearms from {npc:11870} ({object:36070}, 1 gold); two-handers level a Warrior fastest."] = "",
+	["While you're here: learn Polearms from {npc:11870} ({object:36070}, 1 gold); two-handers level a Warrior fastest."] = "Пока вы здесь, освойте древковое оружие. Учитель — {npc:11870} ({object:36070}, 1 золотой). С двуручным оружием воин прокачивается быстрее всего.",
 
 	-- Step 27: Archibald
 	-- {spell:202} Two-Handed Swords · {npc:11870} Archibald · {object:36070} War Quarter
@@ -145,7 +145,7 @@ return {
 
 	-- Step 28: Archibald
 	-- {npc:11870} Archibald · {object:36070} War Quarter
-	["While you're here: learn Polearms from {npc:11870} ({object:36070}, 1 gold); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "",
+	["While you're here: learn Polearms from {npc:11870} ({object:36070}, 1 gold); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Пока вы здесь, освойте древковое оружие. Учитель — {npc:11870} ({object:36070}, 1 золотой). Для охотника оружие ближнего боя ценно прежде всего прибавкой к характеристикам, а у двуручного она самая большая.",
 
 	-- Step 29: Archibald
 	-- {npc:11870} Archibald · {object:36070} War Quarter
@@ -153,22 +153,22 @@ return {
 
 	-- Step 30: Trial of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "В поселении {area:2361} вас ждет {npc:11802}. Поднимитесь на верхний этаж его дома: стрелка не различает этажи.",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
 	["{item:15885}: use a half at the {area:2362}"] = "{item:15885}: используйте половинку здесь: {area:2362}",
 
 	-- Step 31: Aquatic Form
 	-- {quest:31} Aquatic Form · {npc:11802} Dendrite Starblaze · {npc:11798} Bunthen Plainswind · {area:2361} Nighthaven · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise
-	["Take {quest:31} from {npc:11802}, who stands upstairs in his building. Then {npc:11798} in {area:2361} flies druids to {area:1638}: {npc:3033} is on {area:1639}."] = "",
+	["Take {quest:31} from {npc:11802}, who stands upstairs in his building. Then {npc:11798} in {area:2361} flies druids to {area:1638}: {npc:3033} is on {area:1639}."] = "На верхнем этаже своего дома стоит {npc:11802}. Возьмите задание {quest:31}. Затем отправляйтесь в поселение {area:2361}: оттуда {npc:11798} отправляет друидов в полёт. Пункт назначения — {area:1638}. Вас ждёт {npc:3033}, место встречи — {area:1639}.",
 	-- {npc:11798} Bunthen Plainswind · {area:2361} Nighthaven
 	["{npc:11798} in {area:2361} flies druids there"] = "{npc:11798} ({area:2361}) отправляет туда друидов по воздуху",
 
 	-- Step 32: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
-	["Fly to {area:378}"] = "",
+	["Fly to {area:378}"] = "Летите в пункт назначения: {area:378}.",
 	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {area:378} Camp Taurajo
 	-- was: ["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts."] = "Обучитесь у NPC {npc:3033}. Перед вылетом возьмите два задания у NPC {npc:3024} и {npc:4721}, недалеко к востоку от распорядителя ветрокрылов: их выполняют по пути в следующих гайдах. Затем летите на Перекресток, где начинается следующий гайд."
-	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "",
+	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "Ваш учитель — {npc:3033}. Пройдите обучение. Перед вылетом пройдите немного на восток от распорядителя виверн: там {npc:3024} и {npc:4721} дадут два задания, которыми вы займётесь по пути в следующих гайдах. Затем летите прямым рейсом. Пункт назначения — {area:378}, там начинается следующий гайд.",
 	-- {npc:3024} Tah Winterhoof · {quest:97538} Pigments for Paints · {area:464} Mirkfallon Lake
 	["{npc:3024}: {quest:97538}, the Mirkweed in {area:464} by Sun Rock"] = "{npc:3024}: {quest:97538}, мирквид у места {area:464} рядом с Солнечным Утесом",
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {zone:1440} Ashenvale

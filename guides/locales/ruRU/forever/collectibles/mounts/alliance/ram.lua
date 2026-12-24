@@ -17,10 +17,10 @@ return {
 	["{npc:4772}, riding trainer"] = "{npc:4772}, учитель верховой езды",
 
 	-- Step 2: Your free ram
-	["Your free ram"] = "",
+	["Your free ram"] = "Ваш бесплатный баран",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride · {quest:97017} Your First Riding Ram
-	["{npc:1261} takes {quest:97018} and offers {quest:97017}: talk to each ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your ram"] = "",
+	["{npc:1261} takes {quest:97018} and offers {quest:97017}: talk to each ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward. It's one free mount per character."] = "{npc:1261} принимает {quest:97018} и предлагает {quest:97017}. Поговорите с каждым бараном на ферме. Затем вернитесь туда, где вас ждёт {npc:1261}, и выберите в награду понравившегося барана. Каждому персонажу полагается только один бесплатный транспорт.",
+	["pick your ram"] = "Выберите барана",
 
 	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding

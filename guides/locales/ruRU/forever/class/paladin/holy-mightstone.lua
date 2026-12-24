@@ -34,8 +34,8 @@ return {
 	["Minion's Scourgestones"] = "Камни приспешника Плети",
 	-- {zone:1422} Western Plaguelands · {item:12840} Minion's Scourgestone · {area:197} Sorrow Hill · {area:3197} Chillwind Camp · {area:196} Uther's Tomb · {spell:120} Cone of Cold · {spell:1449} Arcane Explosion
 	-- plural, as words: Flesh Golems = {npc:1805} Flesh Golem · Skeletal Guardians = {npc:10390} Skeletal Guardian · Dark Summoners = {npc:8551} Dark Summoner
-	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "",
-	["Scourgestones drop only while you wear it"] = "",
+	["Kill the Scourge of the {zone:1422} with the Commission on: skeletons, ghouls and cultists (level 50-58) drop a {item:12840} about two kills in five. {area:197}, just east of {area:3197} around {area:196}, is the closest farm. Avoid the Flesh Golems that patrol the fields; Skeletal Guardians cast {spell:120} and {spell:1449} up close, Dark Summoners run for help at low health."] = "Наденьте жетон и убивайте нежить Плети в зоне «{zone:1422}»: со скелетов, вурдалаков и сектантов 50–58-го уровня выпадает {item:12840} примерно в двух случаях из пяти. Ближайшее место — {area:197}, чуть восточнее локации «{area:3197}», около локации «{area:196}». Обходите големов из плоти, патрулирующих поля. Скелеты-стражи вблизи применяют заклинания «{spell:120}» и «{spell:1449}», а тёмные призыватели при низком запасе здоровья бегут за подмогой.",
+	["Scourgestones drop only while you wear it"] = "Камни Плети выпадают, только пока жетон надет.",
 	-- {item:12840} Minion's Scourgestone
 	["{item:12840} x20"] = "",
 

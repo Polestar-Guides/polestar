@@ -26,33 +26,33 @@ return {
 
 	-- Step 4: Nijel's Point
 	-- {quest:94841} Lost Shipping Crate · {npc:255897} Friz Frazzlespark · {zone:2548} Riverglades
-	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "",
+	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "Возьмите {quest:94841} рядом с распорядителем полетов и оставьте в журнале. Задание принимает {npc:255897} в зоне {zone:2548}.",
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace · {npc:11863} Azore Aldamort
-	["{npc:5638}, if the first {zone:1443} visit didn't take it: the wreck lies below {npc:11863}'s tower"] = "",
+	["{npc:5638}, if the first {zone:1443} visit didn't take it: the wreck lies below {npc:11863}'s tower"] = "{npc:5638} даст задание, если вы не взяли его в первый раз в зоне {zone:1443}. Обломки корабля лежат ниже башни, где стоит {npc:11863}.",
 	-- {npc:5396} Captain Pentigast · {zone:1443} Desolace
-	["{npc:5396}, if the first {zone:1443} visit didn't give it"] = "",
+	["{npc:5396}, if the first {zone:1443} visit didn't give it"] = "{npc:5396} даст задание, если вы не получили его в первый раз в зоне {zone:1443}.",
 
 	-- Step 5: Kreldig Ungor: The Karnitol Shipwreck
 	-- {npc:5638} Kreldig Ungor · {area:608} Nijel's Point · {item:6245} Karnitol's Satchel
 	-- plural, as words: Slitherblade Tidehunters = {npc:4716} Slitherblade Tidehunter
-	["{npc:5638} stands in the middle of {area:608}: {item:6245} drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional)."] = "",
+	["{npc:5638} stands in the middle of {area:608}: {item:6245} drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional)."] = "{npc:5638} стоит в центре локации {area:608}. На северо-западном побережье с волноловов и морских ведьм из клана Скользящего Плавника иногда выпадает {item:6245} (необязательно).",
 	-- {npc:5638} Kreldig Ungor · {area:598} Sar'theris Strand
-	["{npc:5638}: optional drop on {area:598}"] = "",
+	["{npc:5638}: optional drop on {area:598}"] = "{npc:5638}: предмет для необязательного задания выпадает в локации {area:598}.",
 
 	-- Step 6: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:2405} Ethel Rethor · {zone:1443} Desolace
 	["{npc:11863}'s tower stands on the hill at the ruins of {area:2405}, west across the north of {zone:1443}."] = "Башня NPC {npc:11863} стоит на холме у руин ({area:2405}), на западе, через север зоны {zone:1443}.",
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
-	["{npc:11863}, if the first {zone:1443} visit didn't take the sceptre back to him"] = "",
+	["{npc:11863}, if the first {zone:1443} visit didn't take the sceptre back to him"] = "{npc:11863} ждёт скипетр, если вы не вернули его в первый раз в зоне {zone:1443}.",
 
 	-- Step 7: Azore Aldamort
 	-- {zone:1443} Desolace · {area:2405} Ethel Rethor · {npc:11863} Azore Aldamort
 	-- was: ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "Идите по дороге на запад через север зоны {zone:1443} к руинам: {area:2405}. Там на холме стоит башня NPC {npc:11863}, по пути к обломкам корабля."
-	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "",
+	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "Езжайте по дороге на запад через север зоны {zone:1443} до руин в локации {area:2405}. Там, по пути к побережью, на холме стоит башня, где находится {npc:11863}.",
 	-- {npc:11863} Azore Aldamort · {quest:93464} The Visiting Mage · {zone:1435} Swamp of Sorrows
 	["{npc:11863}: {quest:93464}, from Magtoor in the {zone:1435}"] = "{npc:11863}: {quest:93464}, от Магтура ({zone:1435})",
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
-	["{npc:11863}, if the first {zone:1443} visit didn't give it"] = "",
+	["{npc:11863}, if the first {zone:1443} visit didn't give it"] = "{npc:11863} даст задание, если вы не получили его в первый раз в зоне {zone:1443}.",
 
 	-- Step 8: Karnitol's Chest
 	-- {npc:11863} Azore Aldamort
@@ -62,16 +62,16 @@ return {
 	-- {object:177787} Rackmore's Log · {object:35251} Karnitol's Chest · {zone:1443} Desolace
 	["{object:177787} lies beside {object:35251}, if you didn't take it on your first {zone:1443} visit. His silver key drops from the Drysnap crabs around the wreck; the golden one comes from the Slitherblade naga on the north-west coast, next."] = "{object:177787} лежат рядом с объектом {object:35251}, если вы не взяли их при первом посещении зоны {zone:1443}. Его серебряный ключ падает с крабов Сухого Щелчка вокруг обломков корабля; золотой – с наг Скользящего Клинка на северо-западном побережье, далее.",
 	-- {object:177787} Rackmore's Log · {zone:1443} Desolace
-	["{object:177787}, if the first {zone:1443} visit didn't take it"] = "",
+	["{object:177787}, if the first {zone:1443} visit didn't take it"] = "{object:177787}: возьмите задание, если не взяли его в первый раз в зоне {zone:1443}.",
 	["Underwater"] = "Под водой",
 
 	-- Step 10: Sar'theris Strand: kill these as you meet them
 	-- {area:598} Sar'theris Strand
 	["{area:598}: kill these as you meet them"] = "{area:598}: убивайте их, когда встретите",
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle · {item:15766} Gem of the Serpent · {object:177673} Serpent Statue · {npc:12369} Lord Kragaru · {quest:6027} Book of the Ancients
-	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "",
+	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "К северу от башни, где стоит {npc:11863}, наги из клана Скользящего Плавника занимают северо-западное побережье: они и на берегу, и в воде. С волноловов и морских ведьм иногда выпадает сумка для книг Карнитола. Если выпадет, заберите её, но это необязательно. Золотой ключ Ракмора может выпасть с любой наги. От самой северной оконечности побережья плывите в локацию {area:2406}. Используйте {item:15766} на объекте {object:177673}. Появится {npc:12369} (38). Убейте его для задания {quest:6027}.",
 	-- {item:6245} Karnitol's Satchel
-	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "",
+	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "{item:6245} выпадает с морских ведьм и волноловов из клана Скользящего Плавника.",
 	-- {item:15881} Rackmore's Golden Key
 	["{item:15881}, from the Slitherblade naga"] = "{item:15881}, с наг Скользящего Клинка",
 	-- {item:15766} Gem of the Serpent · {object:177673} Serpent Statue
@@ -85,23 +85,23 @@ return {
 	-- {area:2407} Kormek's Hut
 	["Follow the road south to {area:2407}."] = "Идите по дороге на юг: {area:2407}.",
 	-- {npc:11438} Bibbly F'utzbuckle · {zone:1443} Desolace
-	["{npc:11438}, if the first {zone:1443} visit didn't give it"] = "",
+	["{npc:11438}, if the first {zone:1443} visit didn't give it"] = "{npc:11438} даст задание, если вы не получили его в первый раз в зоне {zone:1443}.",
 
 	-- Step 14: Maraudine centaurs
 	["Maraudine centaurs"] = "Кентавры из племени Мародин",
 	-- {area:607} Valley of Spears · {npc:11863} Azore Aldamort
-	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "",
+	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "{area:607} находится к юго-западу от башни, где стоит {npc:11863}. Долину занимают кентавры из племени Мародин. Тотемы выпадают с любых из них.",
 
 	-- Step 15: Melizza Brimbuzzle
 	-- {npc:11863} Azore Aldamort · {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle · {area:596} Kodo Graveyard
 	-- was: ["{npc:12277} is held in the centaur camp west of the graveyard. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277} в плену в лагере кентавров к западу от кладбища. Освободите ее и сохраните ей жизнь на обратном пути; она остановится у кладбища.\nОсторожно: во время сопровождения нападают шесть кентавров, и заранее их не зачистить: они появляются только во время сопровождения и нападают вместе. В записях игроков 14 из 30 взявших его проваливали хотя бы раз. Возьмите друга или пропустите, если вы один. Зачистка обычных кентавров на пути перед началом помогает."
-	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "",
+	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "От башни, где стоит {npc:11863}, идите на юг в локацию {area:607}. В лагере кентавров к западу от локации {area:596} в плену {npc:12277}. Освободите её и защитите на пути из лагеря. Она остановится у кладбища.\nОсторожно: при сопровождении нападут шесть кентавров. Убить их заранее нельзя: они появляются только во время сопровождения и вступают в бой вместе. Судя по записям игроков, 14 из 30 взявших задание хотя бы раз его провалили. Позовите друга или пропустите задание, если вы одни. Обычных кентавров на пути лучше убить заранее.",
 	-- {npc:12277} Melizza Brimbuzzle
 	["escort {npc:12277} back toward the graveyard"] = "сопроводите NPC {npc:12277} обратно к кладбищу",
 
 	-- Step 16: Kodo Graveyard
 	-- {npc:6019} Hornizz Brimbuzzle · {area:596} Kodo Graveyard · {npc:12277} Melizza Brimbuzzle · {object:176751} Kodo Bones
-	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "",
+	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "{npc:6019} стоит на краю локации {area:596}, восточнее того места, где останавливается {npc:12277}. Среди скелетов лежат {object:176751}.\nОсторожно: по дороге мимо кладбища ходит защитник Орды Рексар (62, элита) с медведицей Мишей. Он нападает на игроков Альянса. Когда увидите его, отойдите подальше от дороги и дайте ему пройти.",
 
 	-- Step 17: Flesh Picker
 	-- {npc:217590} Flesh Picker · {area:596} Kodo Graveyard · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
@@ -116,15 +116,15 @@ return {
 
 	-- Step 20: Gelkis Village
 	-- {area:606} Gelkis Village · {area:602} Mannoroc Coven · {npc:5397} Uthek the Wise · {quest:1382} Strange Alliance · {zone:1443} Desolace
-	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes {quest:1382} from the first {zone:1443} visit."] = "",
+	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes {quest:1382} from the first {zone:1443} visit."] = "Езжайте на юго-запад: по пути в локацию {area:602} вас ждёт {area:606}. Там {npc:5397} принимает {quest:1382}, взятое в первый раз в зоне {zone:1443}.",
 
 	-- Step 21: Mannoroc Coven
 	-- {area:602} Mannoroc Coven · {item:6252} Doomwarder Blood · {npc:5760} Lord Azrethoc
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Felhound Brains = {item:6250} Felhound Brain · Nether Maidens = {npc:4679} Nether Maiden · Nether Wings = {item:6251} Nether Wing · Doomwarder Captains = {npc:4680} Doomwarder Captain
-	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "",
+	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "Идите на юго-восток в локацию {area:602}. На северной окраине с пожирателей маны (37–38) и охотников на магов (38–39) выпадают мозги гончих Скверны. На северо-западе с дев Пустоты (37–38) выпадают крылья Пустоты, а на южной оконечности с капитанов тюремщиков судеб (38) выпадает {item:6252}.\nОсторожно: рядом с капитанами стоят колдуньи Пустоты (39–40), а в центре поля среди охотников на магов бродит {npc:5760} (40, элита). Выманивайте противников к себе. Большинство здесь ходит дозором, и легко зацепить лишних.",
 	-- {item:6250} Felhound Brain
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter
-	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "",
+	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "{item:6250} выпадает с пожирателей маны и охотников на магов.",
 	-- {item:6251} Nether Wing
 	-- plural, as words: Nether Maidens = {npc:4679} Nether Maiden
 	["{item:6251}, from the Nether Maidens"] = "{item:6251}, с Дев Пустоты",
@@ -137,16 +137,16 @@ return {
 	["The {area:2657}"] = "{area:2657}",
 	-- {area:2657} Valley of Bones
 	-- plural, as words: Undead Ravagers = {npc:11561} Undead Ravager · Magram Necromancers = {npc:253272} Magram Necromancer
-	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "",
+	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "С южной оконечности поля идите на восток до западной окраины локации {area:2657}. Здесь среди костей бродят опустошители-нежить. Выманивайте их к себе на западную окраину, подальше от некромантов племени Маграм (42–43) на северо-востоке и элитных противников 45-го уровня дальше к востоку.",
 
 	-- Step 23: The ghost magnets
 	["The ghost magnets"] = "Призрачные магниты",
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre
-	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "",
+	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "Призраки племени Маграм появляются на восточной стороне полей. Рядом бродят некроханы и трупоеды (45, элита). Держитесь всей группой.",
 
 	-- Step 26: Nijel's Point
 	-- {area:608} Nijel's Point · {npc:5396} Captain Pentigast · {npc:5638} Kreldig Ungor · {npc:1182} Brother Anton
-	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "",
+	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "Вернитесь в локацию {area:608}: сюда привязан ваш камень возвращения. На южной окраине стоит {npc:5396}, в центре — {npc:5638}, на севере — {npc:1182}.",
 	-- {npc:5637} Roetten Stonehammer · {zone:1455} Ironforge
 	["for {npc:5637} in {zone:1455}: keep it"] = "для NPC {npc:5637} ({zone:1455}): сохраните",
 	-- {npc:3980} Raleigh the Devout · {area:271} Southshore

@@ -54,7 +54,7 @@ return {
 	-- {npc:1661} Novice Elreth
 	["{npc:1661}, inside"] = "{npc:1661}, внутри",
 	-- {npc:244808} Aramis Hammerhand · {spell:635} Holy Light · {npc:259377} Injured Deathguard
-	["{npc:244808}: {spell:635}, once five {npc:259377} are healed"] = "",
+	["{npc:244808}: {spell:635}, once five {npc:259377} are healed"] = "{npc:244808}: {spell:635}, после исцеления пяти целей «{npc:259377}».",
 	-- {npc:1569} Shadow Priest Sarvis
 	["{npc:1569}, inside"] = "{npc:1569}, внутри",
 	-- {npc:244808} Aramis Hammerhand
@@ -81,11 +81,11 @@ return {
 	-- Step 11: Night Web's Hollow
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
-	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "",
+	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Идите на запад к пещере. Молодые ночные кругопряды сидят снаружи, а внутри вас ждут ночные кругопряды и коконы с пленниками ({npc:271961}).\nОсторожно: на низком уровне можно быстро погибнуть, если в пещере на вас нападут сразу несколько ночных кругопрядов.",
 	["Below ground"] = "Под землей",
-	["attack the cocoons inside the cave to free them; below ground"] = "",
+	["attack the cocoons inside the cave to free them; below ground"] = "Разбивайте коконы под землёй, внутри пещеры, чтобы освободить пленников.",
 	-- {npc:271961} Webbed Forsaken
-	["Free the {npc:271961}"] = "",
+	["Free the {npc:271961}"] = "Освободите пленников: {npc:271961}.",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "Ферма Алого ордена",
@@ -101,7 +101,7 @@ return {
 
 	-- Step 16: Meven Korgal
 	-- {npc:1667} Meven Korgal
-	["{npc:1667} stands at the south end of the Scarlet farm.\nCareful: He is flanked by two Scarlet guards, one a convert and the other an initiate, who may join the fight."] = "",
+	["{npc:1667} stands at the south end of the Scarlet farm.\nCareful: He is flanked by two Scarlet guards, one a convert and the other an initiate, who may join the fight."] = "{npc:1667} стоит на южном краю фермы Алого ордена.\nОсторожно: по бокам от него стоят два стражника Алого ордена — новообращённый и посвящённый. Они могут вступить в бой.",
 
 	-- Step 18: Dark Cleric Duesten
 	-- {npc:2123} Dark Cleric Duesten · {npc:2129} Dark Cleric Beryl · {area:159} Brill · {spell:613} Lesser Heal
@@ -128,13 +128,13 @@ return {
 
 	-- Step 22: Gordo
 	-- {npc:10666} Gordo · {area:166} Cold Hearth Manor · {area:159} Brill · {item:12737} Gloom Weed
-	["{npc:10666}, the big abomination, walks the road from here east past {area:166} almost to {area:159}, and back: if he isn't at the arrow, follow the road east until you meet him. The {item:12737} grows along the road around him."] = "",
+	["{npc:10666}, the big abomination, walks the road from here east past {area:166} almost to {area:159}, and back: if he isn't at the arrow, follow the road east until you meet him. The {item:12737} grows along the road around him."] = "{npc:10666} — большое поганище. Отсюда он ходит по дороге на восток и обратно, минуя {area:166} и почти доходя до посёлка {area:159}. Если у стрелки его нет, идите по дороге на восток, пока не встретите его. Вдоль дороги рядом с ним растёт {item:12737}.",
 
 	-- Step 23: Deathguard Dillinger
 	-- {npc:1496} Deathguard Dillinger · {npc:1742} Deathguard Bartholomew · {area:159} Brill
 	["{npc:1496} and {npc:1742} stand at the west end of {area:159}, where the road from Solliden comes in."] = "{npc:1496} и {npc:1742} стоят на западной окраине места {area:159}, где входит дорога от фермы Соллиден.",
 	-- {npc:1742} Deathguard Bartholomew
-	["{npc:1742}, beside Dillinger"] = "",
+	["{npc:1742}, beside Dillinger"] = "{npc:1742}, рядом с Диллинджером",
 
 	-- Step 24: Junior Apothecary Holland
 	-- {area:159} Brill
@@ -145,7 +145,7 @@ return {
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "Сухие ветки",
 	-- {area:159} Brill · {npc:36} Harvest Golem
-	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "Сухие ветки лежат на земле у западной окраины посёлка {area:159}. Держитесь северо-западной петли маршрута и не приближайтесь к югу: там бродит {npc:36}.",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -235,7 +235,7 @@ return {
 
 	-- Step 41: Carolai Anise
 	-- {npc:2132} Carolai Anise · {area:159} Brill
-	["From level 7 {npc:2132}, beside Johaan in the apothecary's house, offers her elixir quest; below 7 it waits for the next {area:159} visit."] = "",
+	["From level 7 {npc:2132}, beside Johaan in the apothecary's house, offers her elixir quest; below 7 it waits for the next {area:159} visit."] = "С 7-го уровня {npc:2132} даёт задание на эликсир. Она стоит рядом с Юханом в доме аптекаря. Если вы ещё не достигли 7-го уровня, возьмите задание, когда в следующий раз придёте в посёлок {area:159}.",
 	-- {npc:2132} Carolai Anise
 	["{npc:2132}, beside Johaan; inside"] = "{npc:2132}, рядом с Йоханом; внутри",
 
@@ -250,13 +250,13 @@ return {
 	["{npc:265944}, at the inn's north end: Camping 101 asks you to learn it"] = "{npc:265944}, в северной части таверны: задание «Основы походной жизни» требует его изучить",
 
 	-- Step 45: The cellar stairs
-	["The cellar stairs"] = "",
+	["The cellar stairs"] = "Лестница в подвал",
 	-- {npc:1931} Captured Scarlet Zealot
-	["The {npc:1931} is in the cellar under the inn's north end. The stairs down start at the west side of that end: go down them, then turn east to him."] = "",
+	["The {npc:1931} is in the cellar under the inn's north end. The stairs down start at the west side of that end: go down them, then turn east to him."] = "{npc:1931} находится в подвале под северной частью таверны. С западной стороны этой части спуститесь по лестнице и поверните к нему на восток.",
 
 	-- Step 46: Gallows' End Tavern
 	-- {npc:2128} Cain Firesong · {npc:2129} Dark Cleric Beryl · {npc:2127} Rupert Boch · {npc:2130} Marion Call · {npc:2131} Austil de Mon
-	["Back up from the cellar: {npc:2128} (mages), {npc:2129} (priests), {npc:2127} (warlocks) and {npc:2130} (rogues) are upstairs, {npc:2131} (warriors) on the ground floor; take the stairs inside, the arrow cannot tell the floors apart."] = "",
+	["Back up from the cellar: {npc:2128} (mages), {npc:2129} (priests), {npc:2127} (warlocks) and {npc:2130} (rogues) are upstairs, {npc:2131} (warriors) on the ground floor; take the stairs inside, the arrow cannot tell the floors apart."] = "Поднимитесь из подвала. На втором этаже вас ждут {npc:2128} (маги), {npc:2129} (жрецы), {npc:2127} (чернокнижники) и {npc:2130} (разбойники), а на первом — {npc:2131} (воины). Пользуйтесь лестницей внутри: стрелка не различает этажи.",
 	-- {npc:1931} Captured Scarlet Zealot
 	["The {npc:1931}, in the inn's cellar"] = "{npc:1931}, в подвале таверны",
 	-- {area:159} Brill · {npc:2131} Austil de Mon · {npc:246152} Shari Stilwell
@@ -272,7 +272,7 @@ return {
 	-- {npc:1500} Coleman Farthing · {npc:1521} Gretchen Dedmar
 	["{npc:1500} and {npc:1521}"] = "{npc:1500} и {npc:1521}",
 	-- {npc:1500} Coleman Farthing · {npc:1521} Gretchen Dedmar · {area:159} Brill
-	["Still in the inn: from level 7 {npc:1500} on the ground floor and {npc:1521} upstairs offer their quests; below 7 they wait for the next {area:159} visit."] = "",
+	["Still in the inn: from level 7 {npc:1500} on the ground floor and {npc:1521} upstairs offer their quests; below 7 they wait for the next {area:159} visit."] = "Не выходите из таверны: с 7-го уровня задания дают {npc:1500} на первом этаже и {npc:1521} на втором. Если вы ещё не достигли 7-го уровня, возьмите их, когда в следующий раз придёте в посёлок {area:159}.",
 	-- {npc:1500} Coleman Farthing
 	["{npc:1500}, in the inn"] = "{npc:1500}, в таверне",
 	-- {npc:1521} Gretchen Dedmar
@@ -309,7 +309,7 @@ return {
 
 	-- Step 56: Gordo
 	-- {npc:10666} Gordo · {area:159} Brill · {area:166} Cold Hearth Manor
-	["{npc:10666} walks the long road west of {area:159}, past {area:166}, and back: the arrow follows his road west until you meet him."] = "",
+	["{npc:10666} walks the long road west of {area:159}, past {area:166}, and back: the arrow follows his road west until you meet him."] = "{npc:10666} ходит туда и обратно по длинной дороге к западу от посёлка {area:159}, проходя мимо поместья ({area:166}). Стрелка ведёт на запад по этой дороге, пока вы его не встретите.",
 	-- {npc:10666} Gordo
 	["Ask {npc:10666} for his report"] = "Спросите отчет у персонажа {npc:10666}",
 
@@ -317,7 +317,7 @@ return {
 	-- {npc:6784} Calvin Montague · {area:156} Solliden Farmstead
 	["{npc:6784} stands by the farmhouse at the {area:156}, on the way to the Crusader's Outpost."] = "{npc:6784} стоит у дома фермы ({area:156}), по пути к заставе Алого ордена.",
 	-- {npc:6784} Calvin Montague · {npc:5688} Innkeeper Renee
-	["{npc:6784}, by the farmhouse: talk to him for the duel; he offers it once {npc:5688} has his letter"] = "",
+	["{npc:6784}, by the farmhouse: talk to him for the duel; he offers it once {npc:5688} has his letter"] = "{npc:6784} стоит у фермерского дома. Поговорите с ним, чтобы начать поединок. Он предложит его, когда {npc:5688} получит его письмо.",
 	-- {npc:6784} Calvin Montague
 	["Beat {npc:6784} in the duel"] = "Победите на дуэли: {npc:6784}",
 
@@ -327,7 +327,7 @@ return {
 	-- plural, as words: Scarlet Warriors = {npc:1535} Scarlet Warrior
 	["Scarlet Warriors guard the outpost north-west of the pumpkin fields. {npc:275954} is held inside: talk to him and stay with him until he is out.\nCareful: Scarlet Warriors are level 6-7 and not elite. Once their health falls to 15% they run off to bring help, so more of them may join the fight."] = "Воины из Алого ордена охраняют заставу к северо-западу от тыквенных полей. {npc:275954} в плену внутри: поговорите с ним и оставайтесь рядом, пока он не выберется.\nОсторожно: воины Алого ордена 6-7-го уровня, не элита. При 15% здоровья они убегают за подмогой, так что к бою могут присоединиться другие.",
 	-- {npc:275954} Bareth Dawnstone
-	["{npc:275954}, on the top floor"] = "",
+	["{npc:275954}, on the top floor"] = "{npc:275954}, на верхнем этаже",
 	-- {npc:275954} Bareth Dawnstone
 	["Escort {npc:275954} out of the outpost"] = "Выведите {npc:275954} с заставы",
 
@@ -349,7 +349,7 @@ return {
 	-- {area:159} Brill · {npc:3549} Shelene Rhobart · {quest:5482} Doom Weed · {area:164} Garren's Haunt · {npc:1753} Maggot Eye · {area:157} Agamand Mills
 	-- plural, as words: Greater Duskbats = {npc:1553} Greater Duskbat · Vampiric Duskbats = {npc:1554} Vampiric Duskbat · Rot Hide Graverobbers = {npc:1941} Rot Hide Graverobber · Rot Hide Mongrels = {npc:1675} Rot Hide Mongrel
 	-- was: ["Greater Duskbats (6-7) fly over the fields around {area:159} and along the road north: Gretchen wants their pelts, {npc:3549} their wings. The Vampiric Duskbats (8-9) farther out drop them too, but hit harder.\nThe {quest:5482} grows in the graveyard fields just north of {area:159}, where the Rot Hide Graverobbers dig; all the Rot Hides drop the ichor.\nThe Rot Hide Mongrels hold the hills further north, around {area:164}. Leave {npc:1753} (level 11) in his hut for now: the guide comes back for him at the end.\nThe Vile Fin murlocs line the north shore: they all drop the scales, and the Minor Oracles and Muckdwellers the skins for {npc:3549}. Straight north of {area:159} the shore holds Puddlejumpers and Minor Oracles (7-9) with no Muckdwellers (9-10) close by."] = "Большие сумеречницы (6-7) летают над полями вокруг места {area:159} и вдоль дороги на север: Гретхен нужны их шкурки, {npc:3549} – их крылья. Сумеречницы-вампиры (8-9) подальше тоже их роняют, но бьют сильнее.\n{quest:5482} растет на кладбищенских полях чуть к северу от места {area:159}, где роются грабители могил из стаи Гнилошкуров; лимфа падает со всех Гнилошкуров.\nПолукровки из стаи Гнилошкуров занимают холмы дальше к северу, вокруг места {area:164}. {npc:1753} (11-й уровень) пока оставьте в его хижине: гайд вернется к нему в конце.\nМурлоки из племени Злобного Плавника занимают северный берег: чешуя падает со всех, а кожа для {npc:3549} – с младших оракулов и илистых жителей. Прямо к северу от места {area:159} на берегу прыгуны и младшие оракулы (7-9), а илистых жителей (9-10) рядом нет."
-	["Greater Duskbats (6-7) fly over the fields around {area:159} and along the road north: Gretchen wants their pelts, {npc:3549} their wings. The Vampiric Duskbats (8-9) farther out drop them too, but hit harder.\nThe {quest:5482} grows in the graveyard fields just north of {area:159}, where the Rot Hide Graverobbers dig; all the Rot Hides drop the ichor.\nThe Rot Hide Mongrels hold the hills further north, around {area:164}. Leave {npc:1753} (level 11) in his hut for now: the guide comes back for him after {area:157}.\nThe Vile Fin murlocs line the north shore: they all drop the scales, and the Minor Oracles and Muckdwellers the skins for {npc:3549}. Straight north of {area:159} the shore holds Puddlejumpers and Minor Oracles (7-9) with no Muckdwellers (9-10) close by."] = "",
+	["Greater Duskbats (6-7) fly over the fields around {area:159} and along the road north: Gretchen wants their pelts, {npc:3549} their wings. The Vampiric Duskbats (8-9) farther out drop them too, but hit harder.\nThe {quest:5482} grows in the graveyard fields just north of {area:159}, where the Rot Hide Graverobbers dig; all the Rot Hides drop the ichor.\nThe Rot Hide Mongrels hold the hills further north, around {area:164}. Leave {npc:1753} (level 11) in his hut for now: the guide comes back for him after {area:157}.\nThe Vile Fin murlocs line the north shore: they all drop the scales, and the Minor Oracles and Muckdwellers the skins for {npc:3549}. Straight north of {area:159} the shore holds Puddlejumpers and Minor Oracles (7-9) with no Muckdwellers (9-10) close by."] = "Большие сумеречницы (6–7) летают над полями вокруг посёлка {area:159} и вдоль дороги на север. Гретхен нужны их шкуры, а {npc:3549} просит крылья. И то и другое выпадает и с сумеречниц-кровососов (8–9), но они водятся дальше и бьют сильнее.\n{quest:5482} растёт на кладбищенских полях сразу к северу от посёлка {area:159}, там, где копают грабители могил из стаи Гнилошкуров. Сукровица выпадает со всех гнилошкуров.\nГнилотворы из стаи Гнилошкуров обитают на холмах дальше к северу. Ориентир — {area:164}. В хижине стоит {npc:1753} (уровень 11). Пока не трогайте его: по гайду вы вернётесь за ним после зоны {area:157}.\nНа северном берегу обитают мурлоки из племени Злобного Плавника. Чешуя выпадает со всех, а шкуры, которые просит {npc:3549}, — с малых оракулов и грязекопов. Прямо к северу от посёлка {area:159} на берегу есть прыгуны и малые оракулы (7–9), а грязекопов (9–10) поблизости нет.",
 	-- {npc:1675} Rot Hide Mongrel · {area:164} Garren's Haunt
 	["{npc:1675} walks around {area:164}: look inside the circle on the map"] = "{npc:1675} ходит по месту {area:164}: ищите внутри круга на карте",
 
@@ -357,7 +357,7 @@ return {
 	-- {npc:2128} Cain Firesong · {npc:2129} Dark Cleric Beryl · {npc:2127} Rupert Boch · {npc:2130} Marion Call
 	["{npc:2128} (mages), {npc:2129} (priests), {npc:2127} (warlocks) and {npc:2130} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "{npc:2128} (маги), {npc:2129} (жрецы), {npc:2127} (чернокнижники) и {npc:2130} (разбойники) стоят наверху в таверне: поднимитесь по лестнице внутри, Стрелка не различает этажи.",
 	-- {npc:246152} Shari Stilwell · {quest:91282} A Second Home · {quest:96899} Bandarion Keep
-	["{npc:246152}, the Paladin trainer: {quest:91282}, to {quest:96899}"] = "",
+	["{npc:246152}, the Paladin trainer: {quest:91282}, to {quest:96899}"] = "{npc:246152}, учитель паладинов: задание {quest:91282} ведёт к заданию {quest:96899}.",
 	-- {npc:1499} Magistrate Sevren
 	["{npc:1499}, inside"] = "{npc:1499}, внутри",
 	-- {npc:2129} Dark Cleric Beryl · {item:16607} Acolyte's Sacrificial Robes
@@ -365,7 +365,7 @@ return {
 
 	-- Step 63: Deathguard Terrence
 	-- {npc:1738} Deathguard Terrence · {quest:96895} The Argent Emissary · {npc:267009} Hadric Harlson · {area:159} Brill · {area:157} Agamand Mills
-	["From level 10 {npc:1738} offers {quest:96895}: {npc:267009} waits at Linnea's camp, the next stop. Below 10 it waits for the {area:159} visit after {area:157}."] = "",
+	["From level 10 {npc:1738} offers {quest:96895}: {npc:267009} waits at Linnea's camp, the next stop. Below 10 it waits for the {area:159} visit after {area:157}."] = "С 10-го уровня {npc:1738} даёт задание {quest:96895}. На следующей остановке, в лагере Линнеи, вас ждёт {npc:267009}. Если ваш уровень ниже 10-го, возьмите задание, когда вернётесь в посёлок {area:159} после посещения мельниц ({area:157}).",
 
 	-- Step 64: Deathguard Linnea's camp
 	-- {area:159} Brill
@@ -373,11 +373,11 @@ return {
 
 	-- Step 65: Hadric Harlson
 	-- {npc:267009} Hadric Harlson
-	["{npc:267009} stands at the camp beside Linnea."] = "",
+	["{npc:267009} stands at the camp beside Linnea."] = "{npc:267009} стоит в лагере рядом с Линнеей.",
 
 	-- Step 66: Magistrate Sevren
 	-- {area:159} Brill · {area:157} Agamand Mills · {npc:1753} Maggot Eye · {npc:1515} Executor Zygand
-	["Back up the road to {area:159}, on the way north-west to {area:157}. The Wanted poster for {npc:1753} stands beside {npc:1515}, in front of the inn."] = "",
+	["Back up the road to {area:159}, on the way north-west to {area:157}. The Wanted poster for {npc:1753} stands beside {npc:1515}, in front of the inn."] = "Возвращайтесь по дороге в посёлок {area:159}. Он по пути на северо-запад, в зону {area:157}. Перед таверной, там, где стоит {npc:1515}, найдите объявление «Разыскивается: {npc:1753}».",
 	["The Wanted poster beside Zygand"] = "Плакат «Разыскивается» рядом с Зигандом",
 
 	-- Step 67: Agamand Mills
@@ -385,16 +385,16 @@ return {
 	-- plural, as words: Cracked Skull Soldiers = {npc:1523} Cracked Skull Soldier · Darkeye Bonecasters = {npc:1522} Darkeye Bonecaster
 	["Follow the road north-west to {area:157}. {npc:1657} walks the graveyard south of the mills; Nissa, Gregor and {npc:1656} haunt the mills themselves. Rattlecage and Cracked Skull Soldiers drop the ribs, Darkeye Bonecasters the skulls, and any of them may drop {item:2839}.\nCareful: Rotting undead and Darkeye Bonecasters near the Agamands can join a fight as adds."] = "Идите по дороге на северо-запад сюда: {area:157}. {npc:1657} бродит по кладбищу к югу от мельниц; Нисса, Грегор и {npc:1656} обитают на самих мельницах. Ребра падают с костетрясов-солдат и костеголовых солдат, черепа – с мрачнооких скелетов-заклинателей, а {item:2839} может упасть с любого.\nОсторожно: гниющая нежить и мрачноокие скелеты-заклинатели рядом с Агамандами могут вмешаться в бой.",
 	-- {npc:1655} Nissa Agamand
-	["{npc:1655}; upstairs"] = "",
+	["{npc:1655}; upstairs"] = "{npc:1655}, наверху",
 	-- {item:2839} A Letter to Yvette
 	["{item:2839}, a rare drop"] = "{item:2839}, редкая добыча",
 	["Only if the letter dropped"] = "Только если выпало письмо",
 
 	-- Step 68: Maggot Eye
 	-- {area:159} Brill · {area:164} Garren's Haunt · {npc:1753} Maggot Eye
-	["On the way back to {area:159}, {area:164} is the Rot Hide camp on the hill east of the mills, south of the shore. {npc:1753} stands in the hut.\nCareful: {npc:1753} is level 11 and gnoll guards stand outside the hut and can join the fight: clear them one at a time first. If you slip past them and fight him inside, he fights alone."] = "",
+	["On the way back to {area:159}, {area:164} is the Rot Hide camp on the hill east of the mills, south of the shore. {npc:1753} stands in the hut.\nCareful: {npc:1753} is level 11 and gnoll guards stand outside the hut and can join the fight: clear them one at a time first. If you slip past them and fight him inside, he fights alone."] = "На обратном пути в посёлок {area:159} зайдите в лагерь Гнилошкуров ({area:164}). Он на холме к востоку от мельниц и к югу от берега. {npc:1753} стоит в хижине.\nОсторожно: {npc:1753} — противник 11-го уровня. Гноллы у хижины могут вступить в бой: сначала убейте их по одному. Если проберётесь мимо и начнёте бой внутри, он будет сражаться один.",
 	-- {item:3635} Maggot Eye's Paw
-	["{item:3635}; inside"] = "",
+	["{item:3635}; inside"] = "{item:3635}, внутри",
 
 	-- Step 69: Brill
 	-- {npc:1560} Yvette Farthing
@@ -404,13 +404,13 @@ return {
 	-- {npc:5724} Ageron Kargal · {npc:5675} Carendin Halgar · {zone:1458} Undercity
 	["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}: его принимает {npc:5675} (город {zone:1458})",
 	-- {npc:1499} Magistrate Sevren · {area:158} Agamand Family Crypt
-	["{npc:1499}: {area:158}, on the way to Leonid"] = "",
+	["{npc:1499}: {area:158}, on the way to Leonid"] = "{npc:1499}: {area:158}, по пути к Леониду",
 	-- {npc:1738} Deathguard Terrence · {area:159} Brill
-	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "",
+	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "{npc:1738}, если в прошлый раз, когда вы заходили в посёлок {area:159}, ваш уровень был ниже 10-го",
 
 	-- Step 70: Ulag the Cleaver
 	-- {npc:6390} Ulag the Cleaver
-	["{npc:6390} waits in the mausoleum on the hill just north of town, and the gate's trigger lets him out."] = "",
+	["{npc:6390} waits in the mausoleum on the hill just north of town, and the gate's trigger lets him out."] = "{npc:6390} ждёт в мавзолее на холме сразу к северу от города. Чтобы выпустить его, задействуйте механизм у ворот.",
 
 	-- Step 71: Carendin Halgar
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {area:1497} Undercity · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter
@@ -433,7 +433,7 @@ return {
 	-- {area:159} Brill · {npc:1662} Captain Perrine
 	["Follow the road south-west from {area:159} to the Scarlet Crusade camp. {npc:1662} stands at its south end; every Scarlet there can drop a ring."] = "Идите по дороге на юго-запад от места {area:159} к лагерю Алого ордена. {npc:1662} стоит в его южной части; кольцо может упасть с любого воина Алого ордена.",
 	-- {npc:1537} Scarlet Zealot
-	["{npc:1537} walks around here: look inside the circle on the map"] = "",
+	["{npc:1537} walks around here: look inside the circle on the map"] = "{npc:1537} ходит где-то здесь. Ищите в пределах круга на карте.",
 
 	-- Step 75: Perrine's Chest
 	-- {object:37098} Perrine's Chest · {npc:1662} Captain Perrine
@@ -461,7 +461,7 @@ return {
 	-- {area:159} Brill · {npc:2128} Cain Firesong · {npc:2129} Dark Cleric Beryl · {npc:2127} Rupert Boch · {npc:2130} Marion Call
 	["Back up the road to {area:159}. {npc:2128} (mages), {npc:2129} (priests), {npc:2127} (warlocks) and {npc:2130} (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart."] = "Назад по дороге сюда: {area:159}. {npc:2128} (маги), {npc:2129} (жрецы), {npc:2127} (чернокнижники) и {npc:2130} (разбойники) стоят наверху в таверне: поднимитесь по лестнице внутри, Стрелка не различает этажи.",
 	-- {npc:1518} Apothecary Johaan · {area:228} Sepulcher
-	["{npc:1518}: for Renferrel at the {area:228}"] = "",
+	["{npc:1518}: for Renferrel at the {area:228}"] = "{npc:1518}: для Ренферрела в зоне {area:228}",
 	-- {npc:2211} Captured Mountaineer
 	["The {npc:2211}, in the inn's cellar"] = "{npc:2211}, в подвале таверны",
 
@@ -472,12 +472,12 @@ return {
 	-- Step 83: The Family Crypt
 	-- {area:157} Agamand Mills · {npc:1658} Captain Dargol
 	-- plural, as words: Rotting Ancestors = {npc:1530} Rotting Ancestor
-	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "",
+	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "По пути на северо-запад к Леониду, мимо мельниц ({area:157}), войдите в семейную усыпальницу к северу от них. По пути вглубь убивайте стенающих и гниющих предков (9–11). Внутри вас ждёт {npc:1658} (13): победите его и заберите череп.",
 
 	-- Step 84: Leonid Barthalomew the Revered
 	-- {area:159} Brill · {area:157} Agamand Mills · {area:16616} Whispering Forest · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {area:16881} Shadowvale
 	-- was: ["West from {area:164} past {area:157} to the {area:16616}. Leonid stands just north of {npc:246389}'s camp.\n{npc:246389} and {npc:259190} camp at the forest's edge just south of Leonid. Every class can take both quests once {quest:96896} is handed in (level 10). They send you into the cellar under {area:16881}, the next stop."] = "На запад от места {area:164} мимо места {area:157} сюда: {area:16616}. Леонид стоит чуть к северу от лагеря {npc:246389}.\n{npc:246389} и {npc:259190} стоят лагерем на опушке леса чуть к югу от Леонида. Когда задание {quest:96896} сдано (10-й уровень), любой класс может взять оба задания. Они отправят вас в подвал под местом {area:16881} – это следующая остановка."
-	["North-west from {area:159} past {area:157} to the {area:16616}. Leonid stands just north of {npc:246389}'s camp.\n{npc:246389} and {npc:259190} camp at the forest's edge just south of Leonid. Every class can take both quests once {quest:96896} is handed in (level 10). They send you into the cellar under {area:16881}, the next stop."] = "",
+	["North-west from {area:159} past {area:157} to the {area:16616}. Leonid stands just north of {npc:246389}'s camp.\n{npc:246389} and {npc:259190} camp at the forest's edge just south of Leonid. Every class can take both quests once {quest:96896} is handed in (level 10). They send you into the cellar under {area:16881}, the next stop."] = "От посёлка {area:159} идите на северо-запад мимо мельниц ({area:157}). Ваша цель — {area:16616}. Леонид стоит чуть севернее лагеря, где расположилась {npc:246389}.\n{npc:246389} и {npc:259190} разбили лагерь на опушке чуть южнее Леонида. После сдачи задания {quest:96896} (уровень 10) оба задания доступны любому классу. По ним вам нужно в подвал под поселением {area:16881} — это следующая остановка.",
 	-- {npc:246378} Danitha Morr
 	["Listen to Leonid and {npc:246378}, then talk to him again"] = "Выслушайте Леонида и персонажа {npc:246378}, затем снова поговорите с ним",
 
@@ -485,13 +485,13 @@ return {
 	-- {quest:96899} Bandarion Keep
 	["Paladin: {quest:96899}"] = "Паладин: {quest:96899}",
 	-- {npc:246349} Breton Samuels
-	["{npc:246349} waits at the keep's gate beside Leonid."] = "",
+	["{npc:246349} waits at the keep's gate beside Leonid."] = "{npc:246349} ждёт у ворот крепости рядом с Леонидом.",
 
 	-- Step 86: Paladin: Murlocs at the Gates
 	-- {quest:91285} Murlocs at the Gates
 	["Paladin: {quest:91285}"] = "Паладин: {quest:91285}",
 	-- {area:16881} Shadowvale
-	["The Vile Fin murlocs lurk on the bluffs just east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "",
+	["The Vile Fin murlocs lurk on the bluffs just east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Мурлоки из племени Злобного Плавника прячутся на утёсах сразу к востоку от крепости и в лагерях вокруг озера на юго-западе, по пути вниз в поселение {area:16881}.",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers"] = "Налетчики из племени Злобного Плавника",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
@@ -500,24 +500,24 @@ return {
 	-- Step 87: Shadowvale
 	-- {area:16881} Shadowvale · {area:16616} Whispering Forest
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
-	["{area:16881} is the hollow at the west edge of the glades, south-west of the {area:16616}. Go down into the big basement under the ruined house (only a floor and a few pillars left, not the two-storey house): the bottles lie on its floor among the Shadowvale Lurchers and Mystics."] = "",
-	["the basement under the ruined house"] = "",
+	["{area:16881} is the hollow at the west edge of the glades, south-west of the {area:16616}. Go down into the big basement under the ruined house (only a floor and a few pillars left, not the two-storey house): the bottles lie on its floor among the Shadowvale Lurchers and Mystics."] = "{area:16881} — низина на западной окраине лесов. К северо-востоку от неё — {area:16616}. Спуститесь в большой подвал под разрушенным домом (от него остались только пол и несколько колонн; не путайте с двухэтажным домом). Бутылки лежат на полу подвала среди тенедольских плетунов и мистиков.",
+	["the basement under the ruined house"] = "подвал под разрушенным домом",
 	-- {item:286269} Glowing Crystal Fragment
-	["the {item:286269}, at the basement's south end"] = "",
+	["the {item:286269}, at the basement's south end"] = "{item:286269} — в южном конце подвала",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
-	["the Shadowvale Lurchers and Mystics drop the bones; below ground"] = "",
+	["the Shadowvale Lurchers and Mystics drop the bones; below ground"] = "кости выпадают из тенедольских плетунов и мистиков под землёй",
 
 	-- Step 88: Hilda the Breaker and Ephram Barbaro
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190}"] = "{npc:246389} и {npc:259190}",
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
-	["Back up to the forest's edge south of the keep's gate: {npc:246389} and {npc:259190} take the bones and the crystal."] = "",
+	["Back up to the forest's edge south of the keep's gate: {npc:246389} and {npc:259190} take the bones and the crystal."] = "Поднимитесь обратно на опушку к югу от ворот крепости. Там кости и кристалл примут {npc:246389} и {npc:259190}.",
 
 	-- Step 89: Paladin: Bandarion Keep
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker · {npc:246349} Breton Samuels · {npc:246393} Jorin Croge · {npc:246394} Ander Solliden · {npc:246378} Danitha Morr
-	["{npc:259190} and {npc:246389} at the forest's edge, {npc:246349} at the gate, {npc:246393} and {npc:246394} nearby, {npc:246378} inside."] = "",
+	["{npc:259190} and {npc:246389} at the forest's edge, {npc:246349} at the gate, {npc:246393} and {npc:246394} nearby, {npc:246378} inside."] = "На опушке — {npc:259190} и {npc:246389}, у ворот — {npc:246349}, неподалёку — {npc:246393} и {npc:246394}, внутри крепости — {npc:246378}.",
 	-- {npc:246378} Danitha Morr
-	["{npc:246378}, inside the keep"] = "",
+	["{npc:246378}, inside the keep"] = "{npc:246378} — внутри крепости",
 
 	-- Step 90: Brill
 	-- {npc:2132} Carolai Anise
@@ -526,9 +526,9 @@ return {
 	-- Step 91: The Undercity
 	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {zone:1421} Silverpine Forest · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
 	-- was: ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661} – под местом {area:153}, рядом с башнями дирижаблей. {npc:5675} – здесь: {object:36082}: используйте предмет {item:6284} на круге призыва рядом с ним и одолейте демона Бездны. {npc:4606} – здесь: {object:36070}. {npc:4568} – тоже здесь: {object:36082}."
-	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "",
+	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "По пути на юг в зону {zone:1421} у башен дирижаблей будут {area:153}, а под ними — {object:1661}. Местонахождение {npc:5675} — {object:36082}: используйте {item:6284} на круге призыва рядом с ним и победите демона Бездны. Местонахождение {npc:4606} — {object:36070}. {npc:4568} тоже находится здесь: {object:36082}.",
 	-- {area:1497} Undercity · {zone:1421} Silverpine Forest
-	["The next guide walks south from the {area:1497} into {zone:1421}."] = "",
+	["The next guide walks south from the {area:1497} into {zone:1421}."] = "В следующем гайде вы пойдёте пешком на юг. Начало маршрута — {area:1497}, цель — {zone:1421}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {area:159}."] = "Назад сюда: {area:159}.",

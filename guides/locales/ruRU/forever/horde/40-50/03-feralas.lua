@@ -23,17 +23,17 @@ return {
 	["{npc:6986}, the Drag"] = "{npc:6986}, Волок",
 	-- {zone:1425} Hinterlands
 	-- was: ["for the {zone:1425}, around level 50"] = "для края {zone:1425}, примерно на 50-м уровне"
-	["for the {zone:1425}, around level 49"] = "",
+	["for the {zone:1425}, around level 49"] = "Для поездки в {zone:1425}, примерно на 49-м уровне",
 
 	-- Step 2: Zilzibin Drumlore
 	-- {npc:7010} Zilzibin Drumlore · {quest:7731} Stinglasher
-	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "",
+	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "{npc:7010}, Волок (если вы уже выполнили «{quest:7731}», наверстайте этот шаг)",
 
 	-- Step 4: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
-	["Fly to {area:1638}"] = "",
+	["Fly to {area:1638}"] = "Летите в {area:1638}",
 	-- {area:1638} Thunder Bluff · {area:1099} Camp Mojache
-	["Your trainer is in {area:1638}, on the way to {area:1099}."] = "",
+	["Your trainer is in {area:1638}, on the way to {area:1099}."] = "По пути в {area:1099} загляните к своему учителю в {area:1638}.",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "Распорядитель полетов: {zone:1454}",
 
@@ -45,20 +45,20 @@ return {
 
 	-- Step 8: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
-	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "",
+	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "В деревне вас ждут {npc:4500}, {npc:4502}, {npc:4883} и {npc:4501} (под землёй). Возьмите их задания: в этот раз вы поохотитесь на ящеров Кровавой Топи и посетите {area:511}.",
 	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
-	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "",
+	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "{npc:4883}: «{quest:98192}». Ящеры Кровавой Топи встретятся по пути на юг, к Шестермуту.",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}, под землей",
 
 	-- Step 9: Bloodfen raptors
-	["Bloodfen raptors"] = "",
+	["Bloodfen raptors"] = "Ящеры Кровавой Топи",
 	-- {object:2555} Musty Scroll · {area:498} Bloodfen Burrow
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "",
+	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "Езжайте на юго-запад, в сторону свитка «{object:2555}» и Шестермута. Острозубы и кнутохвосты Кровавой Топи (39–40) бродят по болоту вокруг {area:498}.",
 	-- {item:279601} Intact Raptor Hide
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "",
+	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "{item:279601} — добыча с острозубов и кнутохвостов Кровавой Топи",
 
 	-- Step 10: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
@@ -66,7 +66,7 @@ return {
 
 	-- Step 11: The Musty Scroll
 	-- {object:2555} Musty Scroll
-	["Ride south-west to the {object:2555}."] = "",
+	["Ride south-west to the {object:2555}."] = "Езжайте на юго-запад, туда, где лежит {object:2555}.",
 	-- {object:2555} Musty Scroll
 	["the {object:2555}"] = "{object:2555}",
 	-- {area:498} Bloodfen Burrow
@@ -102,44 +102,44 @@ return {
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "Яйца Ониксии лежат в драконьих пещерах на юго-востоке ({area:511}) под охраной чешуйчатых губителей; разбейте пять.",
 
 	-- Step 18: Muckshell crabs
-	["Muckshell crabs"] = "",
+	["Muckshell crabs"] = "Крабы-грязнопанцирники",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
-	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "",
+	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "На обратном пути от драконьих пещер на север поищите на мелководье сразу за пещерами грязнопанцирных остроклешней и клешневиков (41–44). Их там много. Примерно с каждого двадцатого выпадает изукрашенная подвеска для задания «Марг говорит».",
 
 	-- Step 19: Gizmorium Shipping Crate
 	-- {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate · {area:2240} Mirage Raceway
-	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "",
+	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "Чуть севернее берега с грязнопанцирниками найдите ящик «{object:20727}». Внутри — {item:5862} для Раззерика. Сдадите в следующем гайде, место — {area:2240}.",
 
 	-- Step 20: Deadmire
 	-- {area:496} Brackenwall Village · {quest:1205} Deadmire · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
-	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "",
+	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "На обратном пути на северо-запад в деревню «{area:496}» убейте цель в центральной части болота: {quest:1205} (45). Задание примет {npc:3441} в городе {zone:1456} по гайду 40-50/06.",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
-	["{npc:4791}: the {item:5942}"] = "",
+	["{npc:4791}: the {item:5942}"] = "{npc:4791}: {item:5942}",
 	-- {npc:4047} Zor Lonetree · {zone:1454} Orgrimmar · {zone:1447} Azshara
-	["for {npc:4047} in {zone:1454}, on the {zone:1447} guide's {zone:1454} stop"] = "",
+	["for {npc:4047} in {zone:1454}, on the {zone:1447} guide's {zone:1454} stop"] = "Получатель — {npc:4047}, город — {zone:1454}. Сдайте, когда по гайду «{zone:1447}» вернётесь в {zone:1454}.",
 	-- {quest:3128} Natural Materials · {zone:1444} Feralas
-	["Keep {quest:3128} and Improved Quality: {zone:1444}' sprites, hippogryphs, Zorbin's coast and the Rage Scar yetis come on your {zone:1444} loop at about 51, with the Muisek chain."] = "",
+	["Keep {quest:3128} and Improved Quality: {zone:1444}' sprites, hippogryphs, Zorbin's coast and the Rage Scar yetis come on your {zone:1444} loop at about 51, with the Muisek chain."] = "Оставьте «{quest:3128}» и «Борьбу за качество»: летучие хамелеоны, гиппогрифы, побережье у Зорбина и йети Бешеного Оврага будут на маршруте по зоне «{zone:1444}», когда примерно на 51-м уровне вы вернётесь в {zone:1444} с цепочкой заданий на муйеков.",
 
 	-- Step 22: Challenge Overlord Mok'Morokk
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "Это элитные противники. Поищите напарников: для задания «{quest:1173}» нужна группа из 3 человек. Если вы одни, пропустите его: по маршруту вы доберёте опыт на обычных противниках.\n{npc:4500} — элитный противник, лучше идти группой. Бейте его, пока не сдастся. Доклад примет {npc:4501}.",
 
 	-- Step 23: Camp Mojache
 	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:1101} The Writhing Deep · {area:976} Gadgetzan
-	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "",
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "Вернитесь камнем в {area:1099}: он всё ещё привязан туда после гайда «{zone:1444} и {zone:1446}». Если камень пока недоступен, летите из деревни «{area:496}». Посылку примет {npc:8115}. Затем зачистите зону «{area:1101}» чуть юго-восточнее лагеря: по гайду «{zone:1446}» вы полетите прямо в {area:976}.",
 	-- {zone:1425} Hinterlands
 	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "для совухов ({zone:1425}), примерно на 48-м уровне"
-	["for the {zone:1425} owlbeasts, around level 49"] = "",
+	["for the {zone:1425} owlbeasts, around level 49"] = "Для охоты на совухов в зоне «{zone:1425}», примерно на 49-м уровне",
 
 	-- Step 24: The Writhing Deep
 	-- {area:1099} Camp Mojache · {quest:7731} Stinglasher
-	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "",
+	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "Ходы улья Цуккаш уходят в холмы чуть юго-восточнее лагеря «{area:1099}». В самой дальней камере ждёт {quest:7731} (47). Зачистите улей вокруг него, полностью восстановите здоровье и выманите его одного.",
 
 	-- Step 26: Hadoken Swiftstrider: Zukk'ash Report
 	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
-	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "",
+	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "{npc:7875} даёт задание. Получатель — {npc:7010}, город — {zone:1454}, гайд 40-50/06.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "Назад на восток мимо места {area:75}: артефакты Атал'ай лежат в воде и на берегах (задание: {quest:1424}).",
