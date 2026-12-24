@@ -96,6 +96,75 @@ function run(script) {
 	}).emitted[0];
 }
 
+// Two named stops on the same long, straight segment. A small detour misses
+// the first radius without straying far enough to request a different path.
+function splitWalk(start = 'start(1)') {
+	return `
+	Polestar.Set("nav.travel", true)
+	PolestarNavChokepoints = { [0] = {
+		{ wx = 0, wy = -100, kind = "pass", r = 6, name = "First" },
+		{ wx = 0, wy = -230, kind = "gate", r = 12, name = "Second" },
+	} }
+	${start}
+	stub.advance(0.3)
+	local function at(x, y)
+		nav.place(x, -y)
+		N.Sample()
+		local _, d = N.Sample()
+		local leg = N.travel.CurrentLeg()
+		return -leg.to.wy, d
+	end
+`;
+}
+
+test('rejoining past a missed stop advances to the next stop on the same segment', () => {
+	const result = run(splitWalk() + `
+		local first = at(0, 60)
+		local beside = at(7, 100)
+		local outside = at(7, 120)
+		local nextStop, remaining = at(0, 135)
+		local held = at(0, 180)
+		local last = at(0, 229)
+		emit({first, beside, outside, nextStop, remaining, held, last, calls(), #Polestar.Errors()})
+	`);
+	assert.deepEqual(result, [100, 100, 100, 230, 95, 230, 600, 1, 0]);
+});
+
+test('a nearby parallel track, an indoor detour and a return before the stop cannot pass it', () => {
+	const result = run(splitWalk() + `
+		local before = at(0, 80)
+		local parallel = at(3, 140)
+		nav.indoors = true
+		local inside = at(0, 145)
+		nav.indoors = false
+		local back = at(0, 80)
+		local reached = at(0, 99)
+		emit({before, parallel, inside, back, reached})
+	`);
+	assert.deepEqual(result, [100, 100, 100, 100, 230]);
+});
+
+test('a missed pass waits for a connected floor and a clear way back to the line', () => {
+	const result = run(splitWalk(`
+		nav.place(0, 0)
+		target(0, -600)
+		N.Sample()
+		local j = fake.last()
+		j.callback({{map=0,x=0,y=0,z=10}, {map=0,x=0,y=-300,z=10}, {map=0,x=0,y=-600,z=10}}, 100, j)
+	`) + `
+		local floor, clear = 40, false
+		function nav.Compat.GetPlayerUnitPosition() return nav.player.wx, nav.player.wy, floor, 0 end
+		function Polestar_NavEngine.Sight() return clear end
+		local above = at(0, 150)
+		floor = 10
+		local wall = at(3, 160)
+		clear = true
+		local back = at(3, 170)
+		emit({above, wall, back, #Polestar.Errors()})
+	`);
+	assert.deepEqual(result, [100, 100, 230, 0]);
+});
+
 // The second stray, from (120, -300) (60 yd off the walk from (60, -200)), sampled after each of the waits, from 0.2 s after the last ask.
 const SECOND = (cpu, waits) => `
 	start(5)
