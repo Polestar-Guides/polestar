@@ -60,12 +60,12 @@ return {
 
 	-- Step 10: Hand in the green Sealed Apprentice Crate · Marcy Baker, Three Corners, Redridge
 	-- {item:248770} Sealed Apprentice Crate · {npc:256390} Marcy Baker · {area:1002} Three Corners
-	["Hand in the green {item:248770} · {npc:256390}, {area:1002}, Redridge"] = "",
-	["Merchant's Favor and silver (twice a white crate); crates give no reputation."] = "",
+	["Hand in the green {item:248770} · {npc:256390}, {area:1002}, Redridge"] = "Yeşil {item:248770}'i teslim et · {npc:256390}, {area:1002}, Redridge",
+	["Merchant's Favor and silver (twice a white crate); crates give no reputation."] = "Merchant's Favor ve gümüş (beyaz sandığın iki katı); sandıklar itibar vermez.",
 
 	-- Step 11: Hand in the green Sealed Apprentice Crate · Dokimi, outside the Crossroads, The Barrens
 	-- {item:248770} Sealed Apprentice Crate · {npc:256386} Dokimi · {zone:1413} The Barrens
-	["Hand in the green {item:248770} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
+	["Hand in the green {item:248770} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "Yeşil {item:248770}'i teslim et · {npc:256386}, Crossroads'un dışında, {zone:1413}",
 
 	-- Step 12: Get a Sealed Journeyman's Writ
 	-- {item:262888} Sealed Journeyman's Writ
@@ -97,8 +97,8 @@ return {
 
 	-- Step 16: Bring your writ to the Battered Trunk · Duskwood
 	-- {object:642320} Battered Trunk · {zone:1431} Duskwood
-	["Bring your writ to the {object:642320} · {zone:1431}"] = "",
-	["No quest mark: hand in your writ here."] = "",
+	["Bring your writ to the {object:642320} · {zone:1431}"] = "Writ'ini {object:642320}'a götür · {zone:1431}",
+	["No quest mark: hand in your writ here."] = "Görev işareti yoktur: writ'ini burada teslim et.",
 	-- {item:15869} Silver Skeleton Key
 	["{item:15869}, 75 reputation"] = "{item:15869}, 75 itibar",
 
@@ -346,16 +346,16 @@ return {
 
 	-- Step 55: Get a Sealed Expert's Writ
 	-- {item:262889} Sealed Expert's Writ
-	["Get a {item:262889}"] = "",
-	["Expert writs pay 125 reputation each (about 48 writs from Friendly to Honored). Mobs drop them from mid-level zones, or buy writs on the Auction House. Journeyman writs (75) and crate returns (50) also keep counting."] = "",
+	["Get a {item:262889}"] = "Bir {item:262889} edin",
+	["Expert writs pay 125 reputation each (about 48 writs from Friendly to Honored). Mobs drop them from mid-level zones, or buy writs on the Auction House. Journeyman writs (75) and crate returns (50) also keep counting."] = "Expert writ'ler tanesi 125 itibar verir (Friendly'den Honored'a yaklaşık 48 writ). Orta seviye bölgelerdeki yaratıklar düşürür ya da Auction House'tan satın al. Journeyman writ'leri (75) ve sandık iadeleri (50) de saymaya devam eder.",
 
 	-- Step 56: Open the Sealed Expert's Writ
 	-- {item:262889} Sealed Expert's Writ
-	["Open the {item:262889}"] = "",
-	["Inside is one Expert Craftsman's Writ for a crafted item."] = "",
+	["Open the {item:262889}"] = "{item:262889}'i aç",
+	["Inside is one Expert Craftsman's Writ for a crafted item."] = "İçinde, üretilen bir eşya için bir Expert Craftsman's Writ vardır.",
 
 	-- Step 57: Start the quest on your Expert Craftsman's Writ
-	["Start the quest on your Expert Craftsman's Writ"] = "",
+	["Start the quest on your Expert Craftsman's Writ"] = "Expert Craftsman's Writ'indeki görevi başlat",
 
 	-- Step 58: Bring your writ to Furious Shadowforge Digger · Badlands
 	-- {npc:257429} Furious Shadowforge Digger · {zone:1418} Badlands
@@ -503,7 +503,7 @@ return {
 	-- {npc:11802} Dendrite Starblaze · {zone:1450} Moonglade
 	["Bring your writ to {npc:11802} · {zone:1450}"] = "Writ'ini şu kişiye götür: {npc:11802} · {zone:1450}",
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} stands upstairs in {area:2361}. No quest mark: right-click them."] = "",
+	["{npc:11802} stands upstairs in {area:2361}. No quest mark: right-click them."] = "{npc:11802}, {area:2361}'de üst kattadır. Görev işareti yoktur: sağ tıkla.",
 	-- {item:5633} Great Rage Potion
 	["{item:5633}, 125 reputation"] = "{item:5633}, 125 itibar",
 
@@ -698,16 +698,16 @@ return {
 
 	-- Step 112: Get a Sealed Artisan's Writ
 	-- {item:262890} Sealed Artisan's Writ
-	["Get a {item:262890}"] = "",
-	["Artisan writs pay 200 reputation each (about 60 writs from Honored to Revered, or 105 from Revered to Exalted). Mobs in level 50-60 zones drop them, or buy writs on the Auction House. Journeyman (75), Expert (125) and crate returns (50) also keep counting."] = "",
+	["Get a {item:262890}"] = "Bir {item:262890} edin",
+	["Artisan writs pay 200 reputation each (about 60 writs from Honored to Revered, or 105 from Revered to Exalted). Mobs in level 50-60 zones drop them, or buy writs on the Auction House. Journeyman (75), Expert (125) and crate returns (50) also keep counting."] = "Artisan writ'ler tanesi 200 itibar verir (Honored'dan Revered'e yaklaşık 60, Revered'den Exalted'a 105 writ). 50-60. seviye bölgelerdeki yaratıklar düşürür ya da Auction House'tan satın al. Journeyman (75), Expert (125) ve sandık iadeleri (50) de saymaya devam eder.",
 
 	-- Step 113: Open the Sealed Artisan's Writ
 	-- {item:262890} Sealed Artisan's Writ
-	["Open the {item:262890}"] = "",
-	["Inside is one Artisan Craftsman's Writ for a crafted item."] = "",
+	["Open the {item:262890}"] = "{item:262890}'i aç",
+	["Inside is one Artisan Craftsman's Writ for a crafted item."] = "İçinde, üretilen bir eşya için bir Artisan Craftsman's Writ vardır.",
 
 	-- Step 114: Start the quest on your Artisan Craftsman's Writ
-	["Start the quest on your Artisan Craftsman's Writ"] = "",
+	["Start the quest on your Artisan Craftsman's Writ"] = "Artisan Craftsman's Writ'indeki görevi başlat",
 
 	-- Step 115: Get the Potion of Demon Slaying for your writ
 	-- {item:9224} Potion of Demon Slaying
@@ -809,7 +809,7 @@ return {
 
 	-- Step 130: Bring your writ to the An Old Tombstone · Western Plaguelands
 	-- {object:642497} An Old Tombstone · {zone:1422} Western Plaguelands
-	["Bring your writ to the {object:642497} · {zone:1422}"] = "",
+	["Bring your writ to the {object:642497} · {zone:1422}"] = "Writ'ini {object:642497}'a götür · {zone:1422}",
 	-- {item:14141} Ghostweave Vest
 	["{item:14141}, 200 reputation"] = "{item:14141}, 200 itibar",
 
@@ -876,7 +876,7 @@ return {
 
 	-- Step 142: Reach Exalted
 	["Reach Exalted"] = "Exalted'a ulaş",
-	["21,000 more: about 105 Artisan writs, 168 Expert writs, 280 Journeyman writs or 420 crate returns."] = "",
+	["21,000 more: about 105 Artisan writs, 168 Expert writs, 280 Journeyman writs or 420 crate returns."] = "21.000 daha: yaklaşık 105 Artisan writ, 168 Expert writ, 280 Journeyman writ ya da 420 sandık iadesi.",
 
 	-- Step 143: Buy your camp's tabard · Tamelyn Aldridge, Three Corners, Redridge
 	-- {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners

@@ -49,11 +49,11 @@ return {
 
 	-- Step 8: Neeka Bloodscar: message from Stonard
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
-	["{quest:1418}: message from {area:75}"] = "",
+	["{quest:1418}: message from {area:75}"] = "{quest:1418}: {area:75}'dan mesaj",
 	-- {area:75} Stonard · {quest:1418} Neeka Bloodscar · {area:340} Kargath
-	["If you carry Helgrum's message from {area:75}, hand it in to {quest:1418} on {area:340}'s upper level."] = "",
+	["If you carry Helgrum's message from {area:75}, hand it in to {quest:1418} on {area:340}'s upper level."] = "Helgrum'un {area:75}'dan gönderdiği mesaj üzerindeyse {area:340}'ın üst katındaki {quest:1418}'a teslim et.",
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
-	["{quest:1418}: from Helgrum in {area:75}"] = "",
+	["{quest:1418}: from Helgrum in {area:75}"] = "{quest:1418}: {area:75}'daki Helgrum'dan",
 
 	-- Step 9: Kargath
 	-- {area:340} Kargath · {quest:1418} Neeka Bloodscar
@@ -63,40 +63,40 @@ return {
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}, içeride",
 	-- {npc:269647} Mus'hale · {area:1878} The Dustbowl
-	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "",
+	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "{npc:269647}: {area:1878}'daki Dustbelcher ogreleri",
 
 	-- Step 10: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Lesser Rock Elementals",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
+	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Küçük elementaller (37-38), daha doğudaki büyük Rock Elemental'lardan uzakta, {area:340} ile {npc:2921}'un kampı arasındaki batı düzlüklerinde (15.1,37.6 ile 17.5,38.8 arası) süzülür. Bölgedeki her kaya elementali {npc:6868}'in Rock Elemental Shard'larını düşürebilir.",
 
 	-- Step 12: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418}: bunları karşına çıktıkça öldür",
 	-- {area:1878} The Dustbowl · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Starving Buzzards = {npc:2829} Starving Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
+	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "Crag Coyote'lar (35-36) ve Starving Buzzard'lar (35-39) {area:1878}'un güneydoğusundaki orta ovalarda ve {area:1877}'ın kuzeydoğusundaki doğu tepelerinde dolaşır. Çakallar hem çene kemiği hem diş, akbabalar taşlık ve kanat düşürür. Dikkat: {zone:1418}'in daha uzaklarında Malevolent Mirage'lar (42, elit) ve Zaricotl (55, nadir akbaba) dolaşır: görürsen uzak dur.",
 
 	-- Step 13: Supplies and Studies
 	-- {area:1878} The Dustbowl · {area:1879} Mirage Flats · {item:278515} Mus'hale's Stolen Supplies
 	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
-	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "",
-	["Small rock rubbing"] = "",
-	["Large rock rubbing"] = "",
+	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "{area:1879}'ın yakınındaki {area:1878}'da, {item:278515} için Dustbelcher Ogre ve Brute'ları öldür. İki Etched Stone da kampın güneyindedir; küçüğü doğuda, büyüğü batıda.",
+	["Small rock rubbing"] = "Küçük kaya kalıbı",
+	["Large rock rubbing"] = "Büyük kaya kalıbı",
 
 	-- Step 14: Valley of Fangs: Barbecued Buzzard Wings
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:340} Kargath
 	-- plural, as words: Buzzard Wings = {item:3404} Buzzard Wing
-	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "",
+	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "{area:340}'a teslime gitmeden önce Buzzard Wing'lerini teslim etmek için {area:1877}'taki {npc:2817}'a uğra.",
 
 	-- Step 15: Kargath: coyotes and ogres
 	-- {area:340} Kargath
-	["{area:340}: coyotes and ogres"] = "",
+	["{area:340}: coyotes and ogres"] = "{area:340}: çakallar ve ogreler",
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar · {npc:6868} Jarkal Mossmeld · {npc:269647} Mus'hale
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
-	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "",
+	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "Rock Elemental'lara ve Stonevault trogg'larına geçmeden önce {npc:5394} ({area:340}'ın üst katında), {npc:6868} ve {npc:269647} için batıya, {area:340}'a dön.",
 	-- {npc:5394} Neeka Bloodscar
 	["{npc:5394}, upstairs"] = "{npc:5394}, üst katta",
 
@@ -106,7 +106,7 @@ return {
 	-- {area:345} Agmond's End
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Malevolent Mirages = {npc:269756} Malevolent Mirage
 	-- was: ["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Every rock elemental can drop {npc:6868}'s Rock Elemental Shards. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "Havzanın güneydoğusunda, daha büyük Rock Elemental'lar (39) {area:345}'in batısındaki yamaçlarda duruyor; her biri bir slab düşürüyor. Her kaya elementali {npc:6868}'in Rock Elemental Shard'larını düşürebilir. Dikkat: Malevolent Mirage'lar (42, elit) bu yamaçlarda da süzülüyor."
-	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "",
+	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "Havzanın güneydoğusunda, daha büyük Rock Elemental'lar (39) {area:345}'in batısındaki yamaçlardadır; her biri bir levha düşürür. Dikkat: Malevolent Mirage'lar (42, elit) bu yamaçlarda da dolaşır.",
 
 	-- Step 17: Agmond's End
 	-- {area:345} Agmond's End · {area:1517} Uldaman
@@ -116,11 +116,11 @@ return {
 	["Stonevault troggs"] = "Stonevault troggları",
 	-- {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
-	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "",
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "Stonevault Bonesnapper'lar (39-40), Anathemus'tan (45, nadir) uzakta, {area:345}'in kuzeyindeki güney kanyonu boyunca kazı yapar.",
 
 	-- Step 19: Valley of Fangs
 	-- {area:1877} Valley of Fangs · {npc:4618} Martek the Exiled
-	["Back north to the {area:1877} for {npc:4618}."] = "",
+	["Back north to the {area:1877} for {npc:4618}."] = "{npc:4618} için kuzeye, {area:1877}'a dön.",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "{area:484}'tan {zone:1446} bölgesine giderken, 43. seviye civarında {area:2240}'deki Fizzle için",
 
@@ -136,11 +136,11 @@ return {
 
 	-- Step 22: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus · {quest:711} Study of the Elements: Rock · {area:340} Kargath · {object:3202} Grom'gol
-	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "",
+	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "{quest:711} için havzayı kuzeybatıya, {npc:2921}'un kampına geç, sonra batıya, {area:340}'a dön: sonraki rehber {area:340}'tan {object:3202}'a uçar.",
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {object:3202} Grom'gol
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	-- was: ["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it."] = "{npc:2921}'un sıradaki araştırması, güneybatıdaki derin vadilerde bulunan Greater Rock Elemental'lardan (42-44) bilezik istiyor; senin çok üstündeler: alma."
-	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "",
+	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "{npc:2921}'un sonraki araştırması, güneybatı vadilerindeki, senin epey üstünde olan Greater Rock Elemental'lardan (42-44) bileklik ister: bırak. Sonraki rehber {area:340}'tan {object:3202}'a uçar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Batıya, {area:340}'a dön. {npc:5394}, {area:340}'ın üst katında, uçuş ustasının çok yukarısında duruyor: rampalardan yukarı çık, ok katları birbirinden ayırt edemiyor.",

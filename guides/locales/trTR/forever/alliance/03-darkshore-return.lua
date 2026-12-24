@@ -9,7 +9,7 @@ return {
 	-- Step 1: Auberdine
 	-- {npc:3649} Thundris Windweaver · {npc:3702} Alanndarian Nightsong · {npc:2913} Archaeologist Hollee · {npc:3693} Terenthis · {npc:3694} Sentinel Selarin · {quest:990} Trek to Ashenvale · {npc:3692} Volcor
 	-- was: ["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702} by the moonwell, {npc:2913}), then down the main street: the WANTED poster outside the inn, {npc:3693} at its east end, where the road leaves south. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "Rıhtımdan (Hearthstone kullandıysan handan) önce köyün kuzey ucuna çık ({npc:3649}, ay kuyusunun yanında {npc:3702}, {npc:2913}), sonra ana caddeden aşağı in: hanın önündeki WANTED afişi, ardından caddenin doğu ucunda, yolun güneye ayrıldığı yerde {npc:3693}. {npc:3694} ({quest:990}) {npc:3693}'in yanında her seferinde yalnızca birkaç dakika durur: biri {npc:3692}'un eskort görevini teslim ettikten kısa süre sonra gelir ve yaklaşık 5 dakika sonra yine gider. Orada değilse bekleme: {npc:3692}'un eskortunu {npc:3693}'e kendin teslim ettiğinde rehber onun görevini yeniden önerir. Katman (layer) değiştirmek de onu bulmanı sağlayabilir."
-	["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702}, {npc:2913}), then down the main street to the inn and the WANTED poster, and east to {npc:3693}. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "",
+	["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702}, {npc:2913}), then down the main street to the inn and the WANTED poster, and east to {npc:3693}. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "İskeleden (ya da Hearthstone'unu kullandıysan handan) önce köyün kuzey ucuna çık ({npc:3649}, {npc:3702}, {npc:2913}), sonra ana caddeden hana ve WANTED ilanına in, ardından doğuya, {npc:3693}'a git. {npc:3694} ({quest:990}), {npc:3693}'ın yanında yalnızca birkaç dakikalığına bulunur: biri {npc:3692} eskortunu teslim ettikten kısa süre sonra gelir ve yaklaşık 5 dakika sonra yine gider. Orada değilse bekleme: {npc:3692} eskortunu {npc:3693}'a kendin teslim ettiğinde rehber onun görevini yeniden sunar. Katman (layer) değiştirmek de onu bulmanı sağlayabilir.",
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston
 	["{npc:3649}, north end of the village: {npc:1646}'s reply"] = "{npc:3649}, köyün kuzey ucu: {npc:1646}'un cevabı",
 	["The WANTED poster"] = "WANTED afişi",
@@ -18,9 +18,9 @@ return {
 
 	-- Step 2: Gershala Nightwhisper
 	-- {npc:8997} Gershala Nightwhisper · {npc:3693} Terenthis
-	["{npc:8997} stands a short walk west of {npc:3693}."] = "",
+	["{npc:8997} stands a short walk west of {npc:3693}."] = "{npc:8997}, {npc:3693}'ın kısa bir yürüyüş batısında durur.",
 	-- {npc:8997} Gershala Nightwhisper · {zone:1453} Stormwind
-	["{npc:8997}: Argos's message from {zone:1453}"] = "",
+	["{npc:8997}: Argos's message from {zone:1453}"] = "{npc:8997}: Argos'un {zone:1453}'den gönderdiği mesaj",
 
 	-- Step 3: Lunar Fungus and Earthroot
 	-- {item:15851} Lunar Fungus · {item:2449} Earthroot

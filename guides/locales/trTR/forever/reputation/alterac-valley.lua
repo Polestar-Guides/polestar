@@ -31,11 +31,11 @@ return {
 	-- {area:2959} Dun Baldar
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2959} in the north. Before the gates open, take the quests in the town: they are done during the battle."] = "Kapıda, herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir; kuzeydeki {area:2959} kasabasında başlarsın. Kapılar açılmadan önce kasabadaki görevleri al: savaş sırasında tamamlanırlar.",
 	-- {zone:1459} Alterac Valley · {quest:7121} The Quartermaster
-	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7121}, 10"] = "",
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7121}, 10"] = "{zone:1459} savaş alanının içinde (herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir): {quest:7121}, 10",
 	-- {zone:1459} Alterac Valley
-	["Inside the {zone:1459} battleground"] = "",
+	["Inside the {zone:1459} battleground"] = "{zone:1459} savaş alanının içinde",
 	-- {zone:1459} Alterac Valley · {quest:7223} Armor Scraps
-	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "",
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "{zone:1459} savaş alanının içinde (herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir): 20 {quest:7223}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7282} Brotherly Love
 	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7282}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7301} Fallen Sky Lords
@@ -49,11 +49,11 @@ return {
 	-- {area:3058} Icewing Cavern · {area:2959} Dun Baldar · {item:17849} Stormpike Banner
 	["{area:3058} lies southwest of {area:2959}. The {item:17849} stands at the back of the cave, past the yetis and harpies."] = "{area:3058} mağarası {area:2959} kasabasının güneybatısındadır. {item:17849} mağaranın en arkasında, yetileri ve harpileri geçince durur.",
 	-- {item:17849} Stormpike Banner · {zone:1459} Alterac Valley
-	["{item:17849} (inside the {zone:1459} battleground)"] = "",
+	["{item:17849} (inside the {zone:1459} battleground)"] = "{item:17849} ({zone:1459} savaş alanının içinde)",
 
 	-- Step 5: The battle (Alterac Valley battleground)
 	-- {zone:1459} Alterac Valley
-	["The battle ({zone:1459} battleground)"] = "",
+	["The battle ({zone:1459} battleground)"] = "Savaş ({zone:1459} savaş alanı)",
 	-- {npc:11946} Drek'Thar · {quest:7223} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2963} Coldtooth Mine · {npc:13154} Commander Louis Philips · {area:2962} Tower Point · {npc:13597} Frostwolf Explosives Expert · {area:2961} Frostwolf Village · {quest:7301} Fallen Sky Lords · {npc:11947} Captain Galvangar
 	["Most of this happens on the way to {npc:11946}. Loot {quest:7223} from Horde players and guards you kill. Assault the {area:3301} or any Horde graveyard, burn a Horde tower (click its banner), and take {area:2963}. {npc:13154} stands at {area:2962}; the {npc:13597} at {area:2961}. {quest:7301} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11947} 125 and {npc:11946} about 300."] = "Bunların çoğu {npc:11946} yolunda olur. Öldürdüğün Horde oyuncularından ve muhafızlardan {quest:7223} topla. {area:3301} mezarlığına ya da herhangi bir Horde mezarlığına saldır, bir Horde kulesini yak (sancağına tıkla) ve {area:2963} madenini ele geçir. {npc:13154} {area:2962} kulesinde durur; {npc:13597} ise {area:2961} köyünde. {quest:7301} görevi üç kanat komutanının nereye indiğini bulmanı ister. Classic'te her kule, mezarlık ya da maden 12 itibar, {npc:11947} 125, {npc:11946} ise yaklaşık 300 itibar veriyordu.",
 	["assault a graveyard"] = "bir mezarlığa saldır",
@@ -67,14 +67,14 @@ return {
 
 	-- Step 6: Back in Dun Baldar (Alterac Valley battleground)
 	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
-	["Back in {area:2959} ({zone:1459} battleground)"] = "",
+	["Back in {area:2959} ({zone:1459} battleground)"] = "{area:2959}'a dönünce ({zone:1459} savaş alanı)",
 
 	-- Step 7: Back at the gate
 	["Back at the gate"] = "Yeniden kapıda",
 	-- {npc:15351} Alliance Brigadier General · {npc:13841} Lieutenant Haggerdin · {quest:8375} Remember Alterac Valley! · {zone:1459} Alterac Valley
 	["Your first Alterac Valley Marks of Honor go to the {npc:15351} beside {npc:13841}: 150 the first time ({quest:8375}), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1459} marks: hand in or spend them before you reach that."] = "İlk Alterac Valley Mark of Honor'larını {npc:13841}'in yanındaki {npc:15351} adlı NPC'ye teslim et: ilk seferde 150 itibar ({quest:8375}), sonra her 3 mark için 100. Forever'ın PvP ekipmanı da onurun yanında Mark of Honor ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:1459} mark'ı taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
 	-- {zone:1459} Alterac Valley
-	["Queue for the {zone:1459} battleground: earn 3 Alterac Valley Marks of Honor"] = "",
+	["Queue for the {zone:1459} battleground: earn 3 Alterac Valley Marks of Honor"] = "{zone:1459} savaş alanı için sıraya gir: 3 Alterac Valley Mark of Honor kazan",
 
 	-- Step 8: Stormpike Guard to Friendly
 	-- {faction:730} Stormpike Guard
@@ -132,9 +132,9 @@ return {
 	-- {area:2961} Frostwolf Village
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2961} in the south. Before the gates open, take the quests in the village: they are done during the battle."] = "Kapıda, herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir; güneydeki {area:2961} köyünde başlarsın. Kapılar açılmadan önce köydeki görevleri al: savaş sırasında tamamlanırlar.",
 	-- {zone:1459} Alterac Valley · {quest:7123} Speak with our Quartermaster
-	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7123}, 10"] = "",
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7123}, 10"] = "{zone:1459} savaş alanının içinde (herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir): {quest:7123}, 10",
 	-- {zone:1459} Alterac Valley · {item:17422} Armor Scraps
-	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "",
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "{zone:1459} savaş alanının içinde (herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir): 20 {item:17422}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7281} Brotherly Love
 	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7281}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7302} Fallen Sky Lords
@@ -148,7 +148,7 @@ return {
 	-- {area:3337} Wildpaw Cavern · {area:2978} Frostwolf Keep · {item:17850} Frostwolf Banner
 	["{area:3337} lies south of {area:2978}. The {item:17850} stands at the back of the cave, past the gnolls."] = "{area:3337} mağarası {area:2978} kalesinin güneyindedir. {item:17850} mağaranın en arkasında, gnoll'ları geçince durur.",
 	-- {item:17850} Frostwolf Banner · {zone:1459} Alterac Valley
-	["{item:17850} (inside the {zone:1459} battleground)"] = "",
+	["{item:17850} (inside the {zone:1459} battleground)"] = "{item:17850} ({zone:1459} savaş alanının içinde)",
 
 	-- Step 17: The battle (Alterac Valley battleground)
 	-- {npc:11948} Vanndar Stormpike · {item:17422} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2957} Irondeep Mine · {npc:13320} Commander Karl Philips · {area:3304} Icewing Bunker · {npc:13598} Stormpike Explosives Expert · {area:2959} Dun Baldar · {quest:7302} Fallen Sky Lords · {npc:11949} Captain Balinda Stonehearth
@@ -164,7 +164,7 @@ return {
 
 	-- Step 18: Back in Frostwolf Village (Alterac Valley battleground)
 	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
-	["Back in {area:2961} ({zone:1459} battleground)"] = "",
+	["Back in {area:2961} ({zone:1459} battleground)"] = "{area:2961}'a dönünce ({zone:1459} savaş alanı)",
 
 	-- Step 19: Back at the gate
 	-- {npc:15350} Horde Warbringer · {quest:8369} Invaders of Alterac Valley · {zone:1459} Alterac Valley

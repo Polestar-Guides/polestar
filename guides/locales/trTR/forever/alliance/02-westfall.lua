@@ -63,7 +63,7 @@ return {
 
 	-- Step 14: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
+	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "{npc:6122}, {zone:1453}'in {object:2101} bölümündeki {object:2164}'in mahzenindedir. {npc:6122}'ın arkasındaki merdivenlerden in ve parlayan mor çağırma çemberi için en alttaki koridoru soldaki yan merdivenlere kadar izle.",
 	-- {npc:5676} Summoned Voidwalker · {item:6928} Bloodstone Choker
 	["{npc:5676}: use the {item:6928} at the circle"] = "{npc:5676}: çemberde {item:6928} eşyasını kullan",
 
@@ -92,7 +92,7 @@ return {
 	["Young Goretusks root in the fields along the road south from Saldean's to {area:108}: take their snouts on the way."] = "Young Goretusk'lar Saldean'ların çiftliğinden {area:108}'e giden yol boyunca tarlalarda eşelenir: yolda burunlarını topla.",
 	-- {item:731} Goretusk Snout · {area:107} Saldean's Farm
 	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
-	["{item:731}: Young Goretusks east of {area:107}"] = "",
+	["{item:731}: Young Goretusks east of {area:107}"] = "{item:731}: {area:107}'ın doğusundaki Young Goretusk'lar",
 
 	-- Step 21: Sentinel Hill's tower and Thor
 	-- {area:108} Sentinel Hill · {npc:523} Thor
@@ -139,7 +139,7 @@ return {
 	-- {npc:491} Quartermaster Lewis · {zone:1453} Stormwind
 	["{npc:491}, inside: back from {zone:1453}"] = "{npc:491}, içeride: {zone:1453}'den dönüşte",
 	-- {npc:8931} Innkeeper Heather · {npc:878} Scout Galiaan
-	["{npc:8931}, beside {npc:878}: the walks back from the farms"] = "",
+	["{npc:8931}, beside {npc:878}: the walks back from the farms"] = "{npc:8931}, {npc:878}'ın yanında: çiftliklerden dönüş yürüyüşleri",
 	-- {npc:253092} Alba Fairmoon · {npc:878} Scout Galiaan
 	["{npc:253092}, beside {npc:878}"] = "{npc:253092}, {npc:878}'ın yanında",
 
@@ -210,7 +210,7 @@ return {
 	["On the way south from the {area:916} to {area:107}: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for {quest:9}, and they drop everything else here too: the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. {npc:573}, a level 20 rare, walks these fields: leave it alone."] = "{area:916} çiftliğinden güneye, {area:107} çiftliğine giderken: Harvest Watcher'lar (14-15. seviye) yolun batısındaki tarlalarda çalışır. Onlara odaklan: {quest:9} görevi için sayılan tek mekanik yaratıklar onlar ve buradaki diğer her şeyi de düşürürler: isospring'ler, gyrostabilizer'lar, {item:732} ve bazen bir {item:255155}. Harvest Golem'ler parçaların bazılarını düşürür ama sayılmaz; Harvest Reaper'lar (17) ise çok yüksek seviye. 20. seviye nadir yaratık {npc:573} bu tarlalarda dolaşır: ona bulaşma.",
 	-- {area:107} Saldean's Farm · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher
-	["Harvest Watchers, by {area:107} away from {npc:573}"] = "",
+	["Harvest Watchers, by {area:107} away from {npc:573}"] = "Harvest Watcher'lar, {area:107}'ın yanında, {npc:573}'den uzakta",
 	-- {item:814} Flask of Oil · {npc:392} Captain Grayson · {area:115} Westfall Lighthouse
 	["{item:814}: keep five for {npc:392} at the {area:115}, later on the route"] = "{item:814}: rotanın ilerisinde {area:115}'taki {npc:392} için beş tane sakla",
 
@@ -278,7 +278,7 @@ return {
 	-- {quest:2998} Tome of Divinity
 	["Right-click the {quest:2998} he gives you"] = "Sana verdiği {quest:2998} eşyasına sağ tıkla",
 	-- {item:2589} Linen Cloth · {zone:1436} Westfall · {object:2096} Trade District
-	["{item:2589}: you have it from {zone:1436}'s Defias; if not, buy it at the Auction House in the {object:2096}"] = "",
+	["{item:2589}: you have it from {zone:1436}'s Defias; if not, buy it at the Auction House in the {object:2096}"] = "{item:2589}: {zone:1436}'daki Defias'lardan sende vardır; yoksa {object:2096} içindeki Auction House'tan satın al",
 	-- {npc:6172} Henze Faulk · {area:86} Stone Cairn Lake
 	["{npc:6172}, by {area:86} in Elwynn, on the road to Redridge"] = "{npc:6172}, Elwynn'de {area:86} gölünün yanında, Redridge yolunda",
 
@@ -294,7 +294,7 @@ return {
 	["Shaman training"] = "Shaman eğitimi",
 	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge · {npc:258098} Eldrun Stormbreaker
 	-- was: ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}'e git. Orada Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a geç, {npc:258098} ile eğitim al, sonra gemi için tramla geri dön."
-	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {area:1537}, learn the {area:1537} flight path from {npc:1573} in the {object:32372}, train with {npc:258098}, then ride the tram back for the boat."] = "",
+	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {area:1537}, learn the {area:1537} flight path from {npc:1573} in the {object:32372}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}'e git. Orada shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {area:1537}'a geç, {object:32372}'taki {npc:1573}'dan {area:1537} uçuş noktasını öğren, {npc:258098} ile eğitim al, sonra gemi için tramvayla geri dön.",
 	-- {npc:1573} Gryth Thurden · {object:32372} Great Forge
 	["{npc:1573}, in the {object:32372}"] = "{npc:1573}, {object:32372} içinde",
 
@@ -306,7 +306,7 @@ return {
 	-- {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall
 	["{npc:265003} and {npc:264943}"] = "{npc:265003} ve {npc:264943}",
 	-- {area:16919} Hall of Thanes · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge · {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall · {object:171709} High Seat
-	["For your {area:16919} run: learn the {area:1537} flight path from {npc:1573} in the {object:32372} on the way across town. {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "",
+	["For your {area:16919} run: learn the {area:1537} flight path from {npc:1573} in the {object:32372} on the way across town. {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "{area:16919} için: şehri geçerken {object:32372}'taki {npc:1573}'dan {area:1537} uçuş noktasını öğren. {npc:265003} ve {npc:264943}, şehrin batı tarafında, {object:171709}'in batısında, birbirinden birkaç adım uzakta durur. Zindanın kapısı biraz daha batıdadır.",
 
 	-- Step 59: Hall of Thanes
 	-- {area:16919} Hall of Thanes · {zone:1455} Ironforge · {npc:264943} Afadra Dunwall · {npc:261319} Durgen Dirgehammer · {object:147516} Dark Iron · {npc:265002} Ghostly Attendant · {npc:261306} Faldrim Anvilmar · {item:281030} Treaty of Understanding
@@ -349,9 +349,9 @@ return {
 	-- {npc:7232} Borgus Steelhand · {object:28027} Dwarven District · {area:442} Auberdine
 	["{npc:7232}, {object:28027}: for his brother in {area:442}"] = "{npc:7232}, {object:28027}: {area:442}'deki kardeşi için",
 	-- {npc:268568} Roy Lewells
-	["{npc:268568}, in the Park: wrapped reading material for the Royal Library"] = "",
+	["{npc:268568}, in the Park: wrapped reading material for the Royal Library"] = "{npc:268568}, Park'ta: Royal Library için paketlenmiş okuma malzemesi",
 	-- {npc:2504} Donyal Tovald · {object:2117} Stormwind Keep
-	["{npc:2504}, in {object:2117}'s Royal Library"] = "",
+	["{npc:2504}, in {object:2117}'s Royal Library"] = "{npc:2504}, {object:2117}'teki Royal Library'de",
 
 	-- Step 68: Gelman Stonehand
 	["talk to the trainer"] = "eğitmenle konuş",

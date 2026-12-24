@@ -297,7 +297,7 @@ return {
 	-- {area:1583} Blackrock Spire · {item:16669} Pauldrons of Elements
 	["Upper {area:1583}: {item:16669}"] = "Yukarı {area:1583}: {item:16669}",
 	-- {area:1583} Blackrock Spire · {item:16669} Pauldrons of Elements
-	["Upper {area:1583} (high portal): kill Gyth for {item:16669}"] = "",
+	["Upper {area:1583} (high portal): kill Gyth for {item:16669}"] = "Upper {area:1583} (yüksek portal): {item:16669} için Gyth'i öldür",
 
 	-- Step 56: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:279415} Ash of Asharell · {npc:270451} Executor Asharell · {zone:1428} Burning Steppes · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
@@ -356,7 +356,7 @@ return {
 	-- Step 68: Scholomance: Kormok
 	-- {npc:16033} Bodley · {item:22052} Brazier of Beckoning · {npc:16118} Kormok · {npc:10508} Ras Frostwhisper · {area:2057} Scholomance · {spell:27688} Bone Shield
 	-- was: ["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. Use the brazier there, kill {npc:16118} and loot the piece. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik grupla bir zindan koşusu. {npc:16033}'nin verdiği {item:22052}, {npc:16118}'u {area:2057}'taki {npc:10508}'ın odasına çağırır: önce odayı temizle. Mangalı orada kullan, {npc:16118}'u öldür ve parçayı topla. Sürekli iskelet dirilten elit bir ogre ruhudur: {spell:27688} etkisini dispel ya da purge et ve onu hızla indir. Grup ölürse ayakta kalır: yeniden çağırmadan geri gel. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister."
-	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik bir grup için zindan turu. {npc:16033}'nin {item:22052}'i, {area:2057}'daki {npc:10508}'ın odasına {npc:16118}'u çağırır: önce odayı temizle. O, sürekli iskelet kaldıran elit bir ogre ruhudur: {spell:27688}'ini dispel ya da purge ile kaldır ve onu hızla öldür. Grup ölürse ayakta kalır: yeniden çağırmadan geri dön. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister.",
 	-- {item:22052} Brazier of Beckoning · {npc:16118} Kormok
 	["{item:22052}: summons {npc:16118}"] = "{item:22052}: {npc:16118}'u çağırır",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:10508} Ras Frostwhisper · {npc:16118} Kormok
@@ -384,7 +384,7 @@ return {
 	-- {area:1583} Blackrock Spire · {npc:16080} Mor Grayhoof
 	["Lower {area:1583}: {npc:16080}"] = "Aşağı {area:1583}: {npc:16080}",
 	-- {npc:16033} Bodley · {item:22049} Brazier of Beckoning · {npc:16080} Mor Grayhoof · {npc:9237} War Master Voone · {area:254} Blackrock Mountain
-	["A dungeon run for a group of five. {npc:16033}'s {item:22049} calls {npc:16080} to {npc:9237}'s room in Lower Blackrock Spire, in {area:254}: clear the room and Voone first. He is an elite druid spirit: interrupt his heals and step out of his storm. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22049} calls {npc:16080} to {npc:9237}'s room in Lower Blackrock Spire, in {area:254}: clear the room and Voone first. He is an elite druid spirit: interrupt his heals and step out of his storm. Keep the brazier: {npc:16033} wants it back with the piece."] = "Beş kişilik bir grup için zindan turu. {npc:16033}'nin {item:22049}'i, {area:254}'deki Lower Blackrock Spire'da {npc:9237}'un odasına {npc:16080}'u çağırır: önce odayı ve Voone'u temizle. O, elit bir druid ruhudur: iyileştirmelerini kes ve fırtınasından çık. Mangalı sakla: {npc:16033} onu parçayla birlikte geri ister.",
 	-- {item:22049} Brazier of Beckoning · {npc:16080} Mor Grayhoof
 	["{item:22049}: summons {npc:16080}"] = "{item:22049}: {npc:16080}'u çağırır",
 	-- {area:1583} Blackrock Spire · {npc:9237} War Master Voone · {npc:16080} Mor Grayhoof

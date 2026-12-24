@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1446} Tanaris · {npc:7847} Caliph Scorpidsting · {npc:5955} Tooga
-	["{area:976} and southern {zone:1446} at 46-47: {npc:7847}, {npc:5955}'s escort and the Centipaar hives."] = "",
+	["{area:976} and southern {zone:1446} at 46-47: {npc:7847}, {npc:5955}'s escort and the Centipaar hives."] = "46-47. seviyede {area:976} ve güney {zone:1446}: {npc:7847}, {npc:5955}'nın eskortu ve Centipaar kovanları.",
 
 	-- Step 1: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}'a uç",
 	-- {area:1099} Camp Mojache · {area:976} Gadgetzan
-	["Coming from {area:1099}: fly straight to {area:976}."] = "",
+	["Coming from {area:1099}: fly straight to {area:976}."] = "{area:1099}'den geliyorsan: doğruca {area:976}'a uç.",
 	-- {area:1099} Camp Mojache
 	["{area:1099} flight master"] = "{area:1099} uçuş ustası",
 
@@ -26,11 +26,11 @@ return {
 
 	-- Step 4: Gadgetzan
 	-- {quest:2864} Tran'rek · {area:979} Sandsorrow Watch · {area:980} Thistleshrub Valley · {quest:5863} The Dunemaul Compound · {area:976} Gadgetzan
-	["The flight lands beside {quest:2864}. Take the town's quests before riding west to {area:979} ({area:980} and {quest:5863} wait for your 50+ return to {area:976} right before Un'Goro)."] = "",
+	["The flight lands beside {quest:2864}. Take the town's quests before riding west to {area:979} ({area:980} and {quest:5863} wait for your 50+ return to {area:976} right before Un'Goro)."] = "Uçuş {quest:2864}'in yanına iner. Batıya, {area:979}'a gitmeden önce kasabanın görevlerini al ({area:980} ve {quest:5863}, Un'Goro'dan hemen önceki 50+ {area:976} dönüşünü bekler).",
 	-- {npc:11756} Quinn · {quest:97534} Gritty Business · {item:278191} Desert Debris
-	["{npc:11756}: {quest:97534}, {item:278191} lies along the western loop"] = "",
+	["{npc:11756}: {quest:97534}, {item:278191} lies along the western loop"] = "{npc:11756}: {quest:97534}, {item:278191} batı döngüsü boyuncadır",
 	-- {npc:7733} Innkeeper Fizzgrimble · {quest:95144} Overseas Delivery · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
-	["{npc:7733}: {quest:95144}, for {npc:255897} at {area:16727} on the next guide"] = "",
+	["{npc:7733}: {quest:95144}, for {npc:255897} at {area:16727} on the next guide"] = "{npc:7733}: {quest:95144}, sonraki rehberde {area:16727}'taki {npc:255897} için",
 
 	-- Step 7: Gadgetzan
 	-- {area:978} Zul'Farrak · {area:979} Sandsorrow Watch · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod · {quest:2864} Tran'rek
@@ -52,39 +52,39 @@ return {
 
 	-- Step 11: Mirage Raceway: Razzeric's Tweaking
 	-- {area:2240} Mirage Raceway · {item:5862} Seaforium Booster · {zone:1445} Dustwallow Marsh · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["Quick ride just north across the border to {area:2240} to hand in the {item:5862} from {zone:1445} and take {quest:1188} back to {npc:4708} in {area:976}."] = "",
+	["Quick ride just north across the border to {area:2240} to hand in the {item:5862} from {zone:1445} and take {quest:1188} back to {npc:4708} in {area:976}."] = "{zone:1445}'tan aldığın {item:5862}'ı teslim etmek ve {area:976}'daki {npc:4708}'e geri götüreceğin {quest:1188} görevini almak için hemen kuzeye, sınırın ötesindeki {area:2240}'e kısaca git.",
 
 	-- Step 12: Mirage Raceway: Safety First
 	-- {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["{quest:1188}, for {npc:4708} in {area:976}"] = "",
+	["{quest:1188}, for {npc:4708} in {area:976}"] = "{quest:1188}, {area:976}'daki {npc:4708} için",
 
 	-- Step 14: Senior Surveyor Fizzledowser
 	-- {area:976} Gadgetzan
-	["Back east to Fizzledowser on the west side of {area:976}."] = "",
+	["Back east to Fizzledowser on the west side of {area:976}."] = "Doğuya, {area:976}'ın batı tarafındaki Fizzledowser'a dön.",
 
 	-- Step 15: Steamwheedle Port
 	-- {area:977} Steamwheedle Port · {quest:97530} Dunemaul Dues · {area:1336} Lost Rigger Cove · {area:985} Waterspring Field · {area:976} Gadgetzan
-	["Ride east to {area:977} to pick up the wanted posters and {quest:97530} before sweeping {area:1336} and {area:985} in one loop back to {area:976}."] = "",
+	["Ride east to {area:977} to pick up the wanted posters and {quest:97530} before sweeping {area:1336} and {area:985} in one loop back to {area:976}."] = "{area:1336} ve {area:985}'ı {area:976}'a dönen tek bir döngüde taramadan önce aranıyor ilanlarını ve {quest:97530} görevini almak için doğuya, {area:977}'a git.",
 	-- {npc:7882} Security Chief Bilgewhizzle · {quest:97530} Dunemaul Dues
-	["{npc:7882}, inside: {quest:97530}"] = "",
+	["{npc:7882}, inside: {quest:97530}"] = "{npc:7882}, içeride: {quest:97530}",
 
 	-- Step 17: Andre Firebeard
 	-- {area:1336} Lost Rigger Cove · {npc:7883} Andre Firebeard · {npc:7882} Security Chief Bilgewhizzle · {npc:5955} Tooga · {area:977} Steamwheedle Port
-	["Ride south to the docks of {area:1336} for {npc:7883} (45). Keep his head for {npc:7882} when {npc:5955}'s escort walks you right back into {area:977}.\nCareful: Two or three pirates stand with {npc:7883} (45): pull his guards away from him first."] = "",
+	["Ride south to the docks of {area:1336} for {npc:7883} (45). Keep his head for {npc:7882} when {npc:5955}'s escort walks you right back into {area:977}.\nCareful: Two or three pirates stand with {npc:7883} (45): pull his guards away from him first."] = "{npc:7883} (45) için güneye, {area:1336} iskelelerine git. Kellesini, {npc:5955}'nın eskortu seni {area:977}'a geri götürdüğünde {npc:7882} için sakla.\nDikkat: {npc:7883}'ın (45) yanında iki üç korsan durur: önce muhafızlarını ondan uzağa çek.",
 
 	-- Step 18: Caliph Scorpidsting
 	-- {area:985} Waterspring Field · {npc:7847} Caliph Scorpidsting
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["Ride north-west to the eastern Wastewander camp at {area:985} for {npc:7847} (46).\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages."] = "",
+	["Ride north-west to the eastern Wastewander camp at {area:985} for {npc:7847} (46).\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages."] = "{npc:7847} (46) için kuzeybatıya, {area:985}'daki doğu Wastewander kampına git.\nDikkat: nereye giderse gitsin gizlenmiş iki Wastewander Rogue onunla dolaşır. Onu shadow mage'lerden uzağa, kulelere doğru çek.",
 
 	-- Step 19: Chief Engineer Bilgewhizzle: Caliph Scorpidsting
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting · {area:982} Noxious Lair
-	["Ride west back into {area:976} to hand in {npc:7847} before heading south-west to the {area:982}."] = "",
+	["Ride west back into {area:976} to hand in {npc:7847} before heading south-west to the {area:982}."] = "Güneybatıya, {area:982}'e gitmeden önce {npc:7847} görevini teslim etmek için batıya, {area:976}'a dön.",
 
 	-- Step 20: Noxious Lair
 	-- {area:976} Gadgetzan · {npc:4196} Silithid Swarm
 	-- plural, as words: Centipaar Swarmers = {npc:5457} Centipaar Swarmer
-	["Ride south-west from {area:976} to the Centipaar hives; work the Wasps (45-48) and Tunnelers (47-48) at the eastern edge and leave the level 49-50 Sandreavers alone.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "",
+	["Ride south-west from {area:976} to the Centipaar hives; work the Wasps (45-48) and Tunnelers (47-48) at the eastern edge and leave the level 49-50 Sandreavers alone.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "{area:976}'dan güneybatıya, Centipaar kovanlarına git; doğu kenarındaki Wasp (45-48) ve Tunneler'ları (47-48) öldür, 49-50. seviye Sandreaver'lara dokunma.\nDikkat: Centipaar Swarmer'lar hem dövüşte hem dövüş dışında {npc:4196} kullanır; bu da büyülerini kesen küçük ek yaratıklar getirir.",
 
 	-- Step 21: Gadgetzan: Noxious Lair Investigation
 	-- {npc:5594} Alchemist Pestlezugg
@@ -110,31 +110,31 @@ return {
 	-- {quest:3161} Gahz'ridian
 	["{quest:3161} ornaments"] = "{quest:3161} süs eşyaları",
 	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
-	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "",
+	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "{quest:3161} tümsekleri {area:1938} çevresinde ve {area:983}'ın kuzeyindedir: biri kazılınca sonraki yakında belirir; {npc:11756}'in {item:278191}'i de batıda, çöl tabanı boyuncadır.",
 
 	-- Step 27: Dunemaul Dues
 	-- {area:983} Dunemaul Compound · {item:278186} Brilliantly Polished Bangle · {npc:12046} Gor'marok the Ravager · {quest:5863} The Dunemaul Compound
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
-	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "",
+	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "Bilgewhizzle'ın {item:278186}'ı için {area:983}'ın kuzeybatı kenarı boyunca Dunemaul Enforcer'ları (45-47) öldür; {npc:12046}'ı (49) ve {quest:5863} görevini (5863) 50+ seviyedeki dönüşüne bırak.",
 	-- {item:278186} Brilliantly Polished Bangle
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
-	["{item:278186}, from Dunemaul Enforcers"] = "",
+	["{item:278186}, from Dunemaul Enforcers"] = "{item:278186}, Dunemaul Enforcer'lardan",
 
 	-- Step 28: Thistleshrub Valley: kill these as you meet them
 	-- {area:980} Thistleshrub Valley
 	-- was: ["{quest:3362}: kill these as you meet them"] = "{quest:3362}: bunları karşına çıktıkça öldür"
-	["{area:980}: kill these as you meet them"] = "",
+	["{area:980}: kill these as you meet them"] = "{area:980}: bunları karşılaştıkça öldür",
 	-- {zone:1446} Tanaris · {quest:2864} Tran'rek · {area:1938} Broken Pillar
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	-- was: ["West of the compound the cactus creatures fill the valley; only the Dew Collectors (47-48) carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "Yerleşkenin batısında vadi kaktüs yaratıklarıyla dolu; sadece Dew Collector'lar (47-48) çiy bezi taşır. {zone:1446} bölgesindeki çoğu yaratık nadiren OOX-17/TN imdat işaretini düşürebilir: görürsen sakla.\nDikkat: Bölgedeki diğer thistleshrub yaratıkları 48-50. seviye ve çok dolaşır, bu yüzden kolayca fazladan yaratık çekebilirsin: Dew Collector'ları vadinin kenarında kes; {quest:2864}'in istediği Gnarled Thistleshrub ve Rootshaper'ları (49-50) yaklaşık 51. seviyede {area:1938} üzerinden Un'Goro'ya giderken yapmaya bırak."
-	["West of the compound the cactus creatures fill the valley; work the Dew Collectors (47-48) along the northern edge, clear of the level 49-50 Rootshapers further inside. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's northern edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "",
+	["West of the compound the cactus creatures fill the valley; work the Dew Collectors (47-48) along the northern edge, clear of the level 49-50 Rootshapers further inside. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's northern edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "Kampın batısında vadiyi kaktüs yaratıkları doldurur; daha içerideki 49-50. seviye Rootshaper'lardan uzakta, kuzey kenarı boyunca Dew Collector'ları (47-48) öldür. {zone:1446}'teki yaratıkların çoğu, nadiren, OOX-17/TN'in işaret vericisini düşürebilir: görürsen sakla.\nDikkat: bölgedeki öteki thistleshrub yaratıkları 48-50. seviyedir ve çok dolaşır, bu yüzden kolayca fazladan yaratık çekebilirsin: Dew Collector'ları vadinin kuzey kenarında öldür; {quest:2864}'in Gnarled Thistleshrub ve Rootshaper'larını (49-50) yaklaşık 51. seviyede Un'Goro'ya girerkenki {area:1938} yolculuğuna bırak.",
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}, nadiren düşer",
 
 	-- Step 29: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["{npc:5955}, a little turtle, wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "Küçük bir kaplumbağa olan {npc:5955}, {quest:3362} vadisinin batı kenarında birkaç nokta arasında dolaşır: onu bulana kadar ok bir noktadan diğerine geçer. Thistleshrub'lara (48-50) dokunma."
-	["{npc:5955}, a little turtle, wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "",
+	["{npc:5955}, a little turtle, wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone."] = "Küçük bir kaplumbağa olan {npc:5955}, {area:980}'nin batı kenarında birkaç nokta arasında gezer: ok, onu bulana kadar birinden ötekine geçer. Thistleshrub'lara (48-50) dokunma.",
 
 	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
@@ -146,7 +146,7 @@ return {
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}, onun yanında: Oasis",
 	-- {npc:7882} Security Chief Bilgewhizzle · {npc:7883} Andre Firebeard
-	["{npc:7882}, inside: {npc:7883}"] = "",
+	["{npc:7882}, inside: {npc:7883}"] = "{npc:7882}, içeride: {npc:7883}",
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}, içeride",
 
@@ -165,7 +165,7 @@ return {
 	-- Step 35: Gadgetzan
 	-- {quest:2864} Tran'rek · {area:980} Thistleshrub Valley · {area:1938} Broken Pillar
 	-- was: ["Keep {quest:2864}'s {quest:3362}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "{quest:2864}'in verdiği {quest:3362} görevini elinde tut: Rootshaper'ları (49-50), yaklaşık 51. seviyede Un'Goro'ya giderken {area:1938} civarında karşına çıkar."
-	["Keep {quest:2864}'s {area:980}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "",
+	["Keep {quest:2864}'s {area:980}: its Rootshapers (49-50) come at the {area:1938}, on the way into Un'Goro at about 51."] = "{quest:2864}'in {area:980} görevini elinde tut: Rootshaper'ları (49-50) yaklaşık 51. seviyede, Un'Goro'ya girerken {area:1938}'da gelir.",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["the {item:8526} grows in the {zone:1425}, around level 48"] = "{item:8526} {zone:1425} bölgesinde yetişir, 48. seviye civarında",
 
@@ -199,7 +199,7 @@ return {
 	["for {npc:7010} in {zone:1454}, around level 50"] = "{zone:1454}'daki {npc:7010} için, 50. seviye civarında",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
 	-- was: ["{item:4306}: {npc:8661}, for {quest:4449} at the {area:247} in the {zone:1427}"] = "{item:4306}: {npc:8661}; {zone:1427} bölgesindeki {area:247} kazı alanında {quest:4449} görevi için"
-	["{item:4306}: {npc:8661}, for Caught! at the {area:247} in the {zone:1427} (next guide)"] = "",
+	["{item:4306}: {npc:8661}, for Caught! at the {area:247} in the {zone:1427} (next guide)"] = "{item:4306}: {zone:1427}'daki {area:247}'ta Caught! görevi için {npc:8661} (sonraki rehber)",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east to Fizzledowser on the west side of {area:976}; {npc:7771} is south from there."] = "Doğuya, {area:976} kasabasının batı tarafındaki Fizzledowser'a dön; {npc:7771} oradan güneyde.",

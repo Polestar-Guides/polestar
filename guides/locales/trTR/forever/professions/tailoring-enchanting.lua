@@ -266,7 +266,7 @@ return {
 	-- Step 62: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "23 Bolt of Mageweave üret · bunları 185'teki bacaklıklar için sakla",
 	-- {item:4338} Mageweave Cloth
-	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "Beceri için fazladan her top 5 {item:4338} daha ister.",
 
 	-- Step 63: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust

@@ -56,10 +56,10 @@ return {
 	-- Step 10: Pick the Waterlogged Footlockers until 150 · Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
 	-- plural, as words: Waterlogged Footlockers = {object:179487} Waterlogged Footlocker
-	["Pick the Waterlogged Footlockers until 150 · {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "",
-	["Underwater in the lake; deeper ones work from 110."] = "",
+	["Pick the Waterlogged Footlockers until 150 · {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "150 olana kadar Waterlogged Footlocker'ları aç · {area:68}, Redridge · {spell:1804}: Büyü kitabı (varsayılan tuş P)",
+	["Underwater in the lake; deeper ones work from 110."] = "Gölde su altında; daha derindekiler 110'dan itibaren açılır.",
 	-- {area:68} Lake Everstill
-	["{area:68}, Redridge"] = "",
+	["{area:68}, Redridge"] = "{area:68}, Redridge",
 
 	-- Step 11: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale · {spell:1804} Pick Lock

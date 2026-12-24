@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {object:1661} The Undercity · {zone:1424} Hillsbrad Foothills · {zone:1416} Alterac Mountains · {zone:1417} Arathi Highlands
-	["{object:1661}, {zone:1424}, {zone:1416} and {zone:1417}."] = "",
+	["{object:1661}, {zone:1424}, {zone:1416} and {zone:1417}."] = "{object:1661}, {zone:1424}, {zone:1416} ve {zone:1417}.",
 
 	-- Step 1: Zeppelin to Undercity
 	-- {zone:1458} Undercity
 	["Zeppelin to {zone:1458}"] = "{zone:1458}'ye zeplin",
 	-- {zone:1458} Undercity · {zone:1454} Orgrimmar
-	["Take the {zone:1458} zeppelin from the tower outside {zone:1454}."] = "",
+	["Take the {zone:1458} zeppelin from the tower outside {zone:1454}."] = "{zone:1454}'ın dışındaki kuleden {zone:1458} zeplinine bin.",
 
 	-- Step 2: Undercity trainers
 	-- {zone:1458} Undercity
@@ -30,17 +30,17 @@ return {
 
 	-- Step 4: Undercity errands
 	-- {zone:1458} Undercity
-	["{zone:1458} errands"] = "",
+	["{zone:1458} errands"] = "{zone:1458} işleri",
 	-- {npc:2227} Sharlindra · {npc:5819} Mirelle Tremayne · {object:36070} War Quarter · {npc:4486} Genavie Callow · {area:272} Tarren Mill
-	["{npc:2227} stands in the Apothecarium (outer ring); {npc:5819} stands in the {object:36070}; {npc:4486} stands right beside the bat handler on the way to fly to {area:272}."] = "",
+	["{npc:2227} stands in the Apothecarium (outer ring); {npc:5819} stands in the {object:36070}; {npc:4486} stands right beside the bat handler on the way to fly to {area:272}."] = "{npc:2227} Apothecarium'dadır (dış halka); {npc:5819} {object:36070}'dadır; {npc:4486}, {area:272}'e uçmaya giderken yarasa ustasının hemen yanındadır.",
 	-- {npc:2227} Sharlindra · {quest:495} The Crown of Will · {npc:2278} Melisara · {area:272} Tarren Mill
-	["{npc:2227}: {quest:495}, for {npc:2278} in {area:272}"] = "",
+	["{npc:2227}: {quest:495}, for {npc:2278} in {area:272}"] = "{npc:2227}: {quest:495}, {area:272}'deki {npc:2278} için",
 	-- {npc:4486} Genavie Callow · {quest:1164} To Steal From Thieves · {area:315} Dabyrie's Farmstead
-	["{npc:4486}: {quest:1164}, worked at {area:315} in Arathi"] = "",
+	["{npc:4486}: {quest:1164}, worked at {area:315} in Arathi"] = "{npc:4486}: {quest:1164}, Arathi'deki {area:315}'da yapılır",
 
 	-- Step 5: Mirelle Tremayne
 	-- {object:36070} War Quarter · {npc:5819} Mirelle Tremayne · {area:16723} Sunnyglade · {zone:2548} Riverglades
-	["In the {object:36070}: {npc:5819} sends you to {area:16723} in the {zone:2548} for her family's blacksmithing book (40-50/01b)."] = "",
+	["In the {object:36070}: {npc:5819} sends you to {area:16723} in the {zone:2548} for her family's blacksmithing book (40-50/01b)."] = "{object:36070}'da: {npc:5819}, ailesinin demircilik kitabı için seni {zone:2548}'teki {area:16723}'e gönderir (40-50/01b).",
 
 	-- Step 6: Fly to Tarren Mill
 	-- {area:272} Tarren Mill
@@ -50,9 +50,9 @@ return {
 
 	-- Step 7: Tarren Mill
 	-- {npc:2278} Melisara · {npc:2229} Krusk · {npc:2410} Magus Wordeen Voidglare · {npc:2770} Tallow
-	["{npc:2278} stands outside in town; {npc:2229} and {npc:2410} are inside the inn, {npc:2770} just outside it."] = "",
+	["{npc:2278} stands outside in town; {npc:2229} and {npc:2410} are inside the inn, {npc:2770} just outside it."] = "{npc:2278} kasabada, dışarıdadır; {npc:2229} ve {npc:2410} hanın içinde, {npc:2770} hemen dışındadır.",
 	-- {npc:2229} Krusk
-	["{npc:2229}, inside (catch-up if not done on 30-40/01)"] = "",
+	["{npc:2229}, inside (catch-up if not done on 30-40/01)"] = "{npc:2229}, içeride (30-40/01'de yapılmadıysa eksikleri tamamlama)",
 	-- {npc:2410} Magus Wordeen Voidglare
 	["{npc:2410}, inside"] = "{npc:2410}, içeride",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:93680} Key to the City · {item:279469} Grimy Key
@@ -62,29 +62,29 @@ return {
 
 	-- Step 8: Southshore Stout
 	-- {item:3703} Southshore Stout · {npc:2333} Henchman Valik
-	["{item:3703}, for {npc:2333} (only if Infiltration is still open)"] = "",
+	["{item:3703}, for {npc:2333} (only if Infiltration is still open)"] = "{npc:2333} için {item:3703} (yalnızca Infiltration hâlâ açıksa)",
 
 	-- Step 9: Henchman Valik
 	-- {quest:535} Valik · {area:272} Tarren Mill · {item:3601} Syndicate Missive
-	["Only if Infiltration is still open: {quest:535} waits north of {area:272} by the Syndicate camp and trades the stout for a {item:3601}; with a missive already in your bags the guide passes {quest:535}."] = "",
+	["Only if Infiltration is still open: {quest:535} waits north of {area:272} by the Syndicate camp and trades the stout for a {item:3601}; with a missive already in your bags the guide passes {quest:535}."] = "Yalnızca Infiltration hâlâ açıksa: {quest:535}, {area:272}'in kuzeyinde, Syndicate kampının yanında bekler ve birayı bir {item:3601} ile takas eder; çantanda zaten bir mektup varsa rehber {quest:535} adımını geçer.",
 
 	-- Step 10: Syndicate missives
 	["Syndicate missives"] = "Syndicate missive'leri",
 	-- {quest:535} Valik
 	-- plural, as words: Syndicate Footpads = {npc:2240} Syndicate Footpad
-	["Only if Infiltration is still open and {quest:535}'s missive didn't come your way: the Syndicate Footpads and Thieves (32-34) west of the road carry missives too."] = "",
+	["Only if Infiltration is still open and {quest:535}'s missive didn't come your way: the Syndicate Footpads and Thieves (32-34) west of the road carry missives too."] = "Yalnızca Infiltration hâlâ açıksa ve {quest:535}'in mektubu eline geçmediyse: yolun batısındaki Syndicate Footpad ve Thief'ler (32-34) de mektup taşır.",
 
 	-- Step 11: Novice Thaivand
 	-- {npc:2429} Novice Thaivand · {area:272} Tarren Mill · {quest:552} Helcular's Revenge · {item:3708} Helcular's Rod
-	["{npc:2429} stands outside in {area:272} and offers the second half of {quest:552} once {item:3708} is handed in."] = "",
+	["{npc:2429} stands outside in {area:272} and offers the second half of {quest:552} once {item:3708} is handed in."] = "{npc:2429}, {area:272}'de dışarıdadır ve {item:3708} teslim edilince {quest:552} görevinin ikinci yarısını sunar.",
 	-- {npc:2429} Novice Thaivand · {quest:552} Helcular's Revenge
-	["{npc:2429}: {quest:552} (at 37+, the yetis are well below you)"] = "",
+	["{npc:2429}: {quest:552} (at 37+, the yetis are well below you)"] = "{npc:2429}: {quest:552} (37+ seviyede yetiler senin epey altındadır)",
 
 	-- Step 12: Foothill Caverns: Flames of Azel and Veraz
 	-- {area:277} Foothill Caverns
-	["{area:277}: Flames of Azel and Veraz"] = "",
+	["{area:277}: Flames of Azel and Veraz"] = "{area:277}: Flame of Azel ve Flame of Veraz",
 	-- {area:279} Dalaran · {area:277} Foothill Caverns · {item:3708} Helcular's Rod · {object:1768} Flame of Azel · {object:1769} Flame of Veraz
-	["On the way west towards the {area:279} crater, dip into {area:277} to charge {item:3708} at the {object:1768} and {object:1769} (the yetis here are 30-32, well under you now)."] = "",
+	["On the way west towards the {area:279} crater, dip into {area:277} to charge {item:3708} at the {object:1768} and {object:1769} (the yetis here are 30-32, well under you now)."] = "Batıya, {area:279} kraterine giderken {area:277}'a gir ve {item:3708}'u {object:1768} ile {object:1769}'da doldur (buradaki yetiler 30-32. seviyedir, artık senin epey altında).",
 
 	-- Step 13: Alterac Mountains
 	-- {npc:246848} Kirin Tor Guard
@@ -94,30 +94,30 @@ return {
 
 	-- Step 14: The Dalaran crater: Prison Break In
 	-- {area:279} Dalaran · {quest:544} Prison Break In
-	["The {area:279} crater: {quest:544}"] = "",
+	["The {area:279} crater: {quest:544}"] = "{area:279} krateri: {quest:544}",
 	-- {area:279} Dalaran · {npc:2411} Ricter · {npc:2412} Alina · {npc:2413} Dermot · {npc:2414} Kegan Darkmar
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard · Kirin Tor Enforcers = {npc:276215} Kirin Tor Enforcer
-	["From the south, walk up into the camp below the violet dome of {area:279}. {npc:2411}, {npc:2412} and {npc:2413} (33-34) stand together in the camp, {npc:2414} (35) a little west of them; each carries one Bloodstone piece.\nCareful: Kirin Tor Guards (55) attack the Horde on sight, and one of them patrols the road that comes down into the camp from the north-east and walks right up to the traitors. Watch for him, let him walk back up the road, then pull the traitors. Arcane Sentries (55, elite) and Kirin Tor Enforcers (55) stand around the violet dome itself: keep to the southern camp below the rim."] = "",
+	["From the south, walk up into the camp below the violet dome of {area:279}. {npc:2411}, {npc:2412} and {npc:2413} (33-34) stand together in the camp, {npc:2414} (35) a little west of them; each carries one Bloodstone piece.\nCareful: Kirin Tor Guards (55) attack the Horde on sight, and one of them patrols the road that comes down into the camp from the north-east and walks right up to the traitors. Watch for him, let him walk back up the road, then pull the traitors. Arcane Sentries (55, elite) and Kirin Tor Enforcers (55) stand around the violet dome itself: keep to the southern camp below the rim."] = "Güneyden, {area:279}'ın mor kubbesinin altındaki kampa yürü. {npc:2411}, {npc:2412} ve {npc:2413} (33-34) kampta birlikte, {npc:2414} (35) biraz batılarında durur; her birinde bir Bloodstone parçası vardır.\nDikkat: Kirin Tor Guard'lar (55) Horde'a gördükleri yerde saldırır; biri, kuzeydoğudan kampa inen yolda devriye gezer ve hainlerin dibine kadar yürür. Ona dikkat et, yoldan geri çıkmasını bekle, sonra hainleri çek. Mor kubbenin çevresinde Arcane Sentry'ler (55, elit) ve Kirin Tor Enforcer'lar (55) durur: kenarın altındaki güney kampında kal.",
 	-- {npc:2411} Ricter
-	["{npc:2411}, pulled from the southern camp clear of the dome's Arcane Sentries"] = "",
+	["{npc:2411}, pulled from the southern camp clear of the dome's Arcane Sentries"] = "{npc:2411}, kubbenin Arcane Sentry'lerinden uzağa, güney kampından çekilerek",
 	-- {item:279469} Grimy Key
 	["{item:279469}: an object to loot, by the traitors"] = "{item:279469}: hainlerin yanında toplanacak bir nesne",
 
 	-- Step 16: Tarren Mill: Infiltration
 	-- {area:272} Tarren Mill
-	["{area:272}: Infiltration"] = "",
+	["{area:272}: Infiltration"] = "{area:272}: Infiltration",
 	-- {item:3601} Syndicate Missive · {npc:2229} Krusk
-	["Only if Infiltration was still open: hand the {item:3601} to {npc:2229} inside the inn."] = "",
+	["Only if Infiltration was still open: hand the {item:3601} to {npc:2229} inside the inn."] = "Yalnızca Infiltration hâlâ açıksa: {item:3601}'i hanın içindeki {npc:2229}'a teslim et.",
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside"] = "{npc:2229}, içeride",
 
 	-- Step 17: Tarren Mill
 	-- {area:272} Tarren Mill · {quest:544} Prison Break In · {quest:93680} Key to the City · {quest:503} Gol'dir · {quest:545} Dalaran Patrols · {quest:557} Bracers of Binding
-	["Back east along the foothills to {area:272}: hand in {quest:544} and {quest:93680} inside the inn, and take {quest:503}, {quest:545} and {quest:557}."] = "",
+	["Back east along the foothills to {area:272}: hand in {quest:544} and {quest:93680} inside the inn, and take {quest:503}, {quest:545} and {quest:557}."] = "Foothills boyunca doğuya, {area:272}'e dön: hanın içinde {quest:544} ve {quest:93680} görevlerini teslim et, {quest:503}, {quest:545} ve {quest:557} görevlerini al.",
 	-- {npc:2229} Krusk
-	["{npc:2229}, inside (offered once Infiltration is handed in)"] = "",
+	["{npc:2229}, inside (offered once Infiltration is handed in)"] = "{npc:2229}, içeride (Infiltration teslim edilince sunulur)",
 	-- {npc:2437} Keeper Bel'varil · {quest:556} Stone Tokens
-	["{npc:2437}, inside (offered once {quest:556} is handed in)"] = "",
+	["{npc:2437}, inside (offered once {quest:556} is handed in)"] = "{npc:2437}, içeride ({quest:556} teslim edilince sunulur)",
 
 	-- Step 19: Gol'dir
 	-- {quest:535} Valik · {area:280} Strahnbrad · {npc:2431} Jailor Borhuin · {item:3704} Rusted Iron Key · {quest:503} Gol'dir
@@ -140,13 +140,13 @@ return {
 	-- Step 21: Flame of Uzel
 	-- {area:279} Dalaran · {area:1683} Growless Cave · {item:3708} Helcular's Rod · {object:1770} Flame of Uzel
 	-- plural, as words: Giant Yetis = {npc:2251} Giant Yeti
-	["East from the {area:279} ruins into the {area:1683} (Mountain and Giant Yetis 32-34, well under you now) to charge {item:3708} at the {object:1770} inside."] = "",
+	["East from the {area:279} ruins into the {area:1683} (Mountain and Giant Yetis 32-34, well under you now) to charge {item:3708} at the {object:1770} inside."] = "{area:279} harabelerinden doğuya, {area:1683}'e gir (Mountain ve Giant Yeti'ler 32-34, artık senin epey altında) ve içerideki {object:1770}'de {item:3708}'u doldur.",
 
 	-- Step 22: Frostmaw
 	-- {area:1683} Growless Cave · {quest:1136} Frostmaw · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
-	["Inside the same {area:1683}: kill {quest:1136} (37) for {npc:3441} in {zone:1456}."] = "",
+	["Inside the same {area:1683}: kill {quest:1136} (37) for {npc:3441} in {zone:1456}."] = "Aynı {area:1683} içinde: {zone:1456}'taki {npc:3441} için {quest:1136}'u (37) öldür.",
 	-- {item:5811} Frostmaw's Mane · {area:1683} Growless Cave
-	["{item:5811}, inside {area:1683}"] = "",
+	["{item:5811}, inside {area:1683}"] = "{item:5811}, {area:1683} içinde",
 
 	-- Step 23: Back to Tarren Mill
 	-- {area:272} Tarren Mill
@@ -163,9 +163,9 @@ return {
 
 	-- Step 25: Helcular's Grave
 	-- {area:272} Tarren Mill · {area:271} Southshore · {object:1767} Helcular's Grave · {area:1057} Thoradin's Wall
-	["Head south-west from {area:272} towards the graveyard on the north-east edge of {area:271}. Approach the cemetery wall from the north-east well clear of {area:271}'s level 55 guards, click {object:1767}, and head straight back north-east towards {area:1057}."] = "",
+	["Head south-west from {area:272} towards the graveyard on the north-east edge of {area:271}. Approach the cemetery wall from the north-east well clear of {area:271}'s level 55 guards, click {object:1767}, and head straight back north-east towards {area:1057}."] = "{area:272}'den güneybatıya, {area:271}'un kuzeydoğu kenarındaki mezarlığa git. Mezarlık duvarına kuzeydoğudan, {area:271}'un 55. seviye muhafızlarından iyice uzakta yaklaş, {object:1767}'a tıkla ve doğruca kuzeydoğuya, {area:1057}'a geri dön.",
 	-- {object:1767} Helcular's Grave · {area:271} Southshore
-	["{object:1767}, north-east edge of {area:271} cemetery"] = "",
+	["{object:1767}, north-east edge of {area:271} cemetery"] = "{object:1767}, {area:271} mezarlığının kuzeydoğu kenarında",
 
 	-- Step 26: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall
@@ -175,7 +175,7 @@ return {
 	["Boulderfist camp"] = "Boulderfist kampı",
 	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:313} Northfold Manor · {item:213422} Illegible Recipe · {npc:217300} Skonk
 	-- plural, as words: Boulderfist Ogres = {npc:2562} Boulderfist Ogre
-	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an {item:213422} for {npc:217300}: take it if one drops, never farm for it."] = "",
+	["Head east out of {area:272} through {area:1057} and follow the road east. The Boulderfist Ogres and Enforcers (32-34) camp north of the road, south of {area:313}; the Enforcers stay in the cave there. Any Boulderfist ogre can drop an {item:213422} for {npc:217300}: take it if one drops, never farm for it."] = "{area:272}'den doğuya, {area:1057}'dan geç ve yolu doğuya izle. Boulderfist Ogre ve Enforcer'lar (32-34) yolun kuzeyinde, {area:313}'ın güneyinde kamp kurmuş; Enforcer'lar oradaki mağarada kalır. Her Boulderfist ogresi {npc:217300} için bir {item:213422} düşürebilir: düşerse al, onun için asla kasma.",
 	["Below ground"] = "Yer altında",
 
 	-- Step 28: The Shards of Myzrael
@@ -188,11 +188,11 @@ return {
 	-- {npc:2851} Urda · {npc:15126} Rutherford Twing · {quest:8263} Defiler's Basic Care Package · {zone:1461} Arathi Basin
 	["The orc stronghold at the eastern end of the road. {npc:2851}, the wind rider master, stands by the gate.\n{npc:15126} offers the {quest:8263} only once you are Friendly with the Defilers ({zone:1461}): skip it if he doesn't offer it."] = "Yolun doğu ucundaki ork kalesi. Wind rider ustası {npc:2851} kapının yanında duruyor.\n{npc:15126}, {quest:8263} görevini yalnızca Defilers ({zone:1461}) ile Friendly olduğunda veriyor: vermezse atla.",
 	-- {npc:2792} Gor'mul
-	["{npc:2792}, by the gate (if not already done)"] = "",
+	["{npc:2792}, by the gate (if not already done)"] = "{npc:2792}, kapının yanında (henüz yapılmadıysa)",
 	-- {npc:2706} Tor'gan · {area:287} Hillsbrad
-	["{npc:2706} (if not already done in {area:287} 29-31)"] = "",
+	["{npc:2706} (if not already done in {area:287} 29-31)"] = "{npc:2706} ({area:287} 29-31'de henüz yapılmadıysa)",
 	-- {npc:2706} Tor'gan · {quest:672} Raising Spirits
-	["{npc:2706} (if {quest:672} is already handed in)"] = "",
+	["{npc:2706} (if {quest:672} is already handed in)"] = "{npc:2706} ({quest:672} zaten teslim edildiyse)",
 	-- {npc:12920} Doctor Gregory Victor · {skill:129} First Aid
 	["{npc:12920}, at the south gate. If {npc:12920} offers nothing, another player may be running his {skill:129} quest Triage: he can be busy for a few minutes. Wait, then talk to him again."] = "{npc:12920}, güney kapısında. {npc:12920} hiçbir şey vermiyorsa başka bir oyuncu onun {skill:129} görevi Triage'ı yapıyor olabilir: birkaç dakika meşgul kalabilir. Bekle, sonra onunla tekrar konuş.",
 
@@ -220,13 +220,13 @@ return {
 
 	-- Step 35: Skonk
 	-- {item:213422} Illegible Recipe · {npc:217300} Skonk · {area:317} Witherbark Village
-	["Only if an {item:213422} dropped from the Boulderfist ogres: {npc:217300} stands on the hill south-west of {area:317} and opens an optional follow-up for the loop ahead."] = "",
+	["Only if an {item:213422} dropped from the Boulderfist ogres: {npc:217300} stands on the hill south-west of {area:317} and opens an optional follow-up for the loop ahead."] = "Yalnızca Boulderfist ogrelerinden bir {item:213422} düştüyse: {npc:217300}, {area:317}'ın güneybatısındaki tepededir ve önündeki döngü için isteğe bağlı bir devam görevi açar.",
 	-- {npc:217300} Skonk · {item:213526} Hybrid Haunch · {item:213527} Smuggler's Spice Blend · {area:327} Faldir's Cove
-	["{npc:217300}: {item:213526} north of West Binding and {item:213527} at {area:327}"] = "",
+	["{npc:217300}: {item:213526} north of West Binding and {item:213527} at {area:327}"] = "{npc:217300}: West Binding'in kuzeyinde {item:213526} ve {area:327}'da {item:213527}",
 
 	-- Step 36: Skonk: A Quick Grocery Run
 	-- {item:213422} Illegible Recipe · {npc:217300} Skonk
-	["If you already handed the {item:213422} to {npc:217300}, pick up his optional shopping list for the loop ahead."] = "",
+	["If you already handed the {item:213422} to {npc:217300}, pick up his optional shopping list for the loop ahead."] = "{item:213422}'yi {npc:217300}'a zaten teslim ettiysen önündeki döngü için isteğe bağlı alışveriş listesini al.",
 
 	-- Step 37: Highland raptors and Plains Creepers
 	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
@@ -244,7 +244,7 @@ return {
 	-- {npc:12920} Doctor Gregory Victor
 	["{npc:12920}, at the south gate"] = "{npc:12920}, güney kapısında",
 	-- {npc:2706} Tor'gan · {area:313} Northfold Manor
-	["{npc:2706}: {area:313} sits right beside the western circle on the loop ahead"] = "",
+	["{npc:2706}: {area:313} sits right beside the western circle on the loop ahead"] = "{npc:2706}: {area:313}, önündeki döngüde batı çemberinin hemen yanındadır",
 
 	-- Step 39: The Stone of Outer Binding
 	-- {object:2690} Stone of Outer Binding
@@ -257,28 +257,28 @@ return {
 
 	-- Step 41: Wild Gryphon
 	-- {area:1057} Thoradin's Wall · {npc:2347} Wild Gryphon · {npc:217300} Skonk · {item:213526} Hybrid Haunch
-	["Optional: just north of the western circle on the ridge above {area:1057}, kill a {npc:2347} (40) for {npc:217300}'s {item:213526}."] = "",
+	["Optional: just north of the western circle on the ridge above {area:1057}, kill a {npc:2347} (40) for {npc:217300}'s {item:213526}."] = "İsteğe bağlı: batı çemberinin hemen kuzeyinde, {area:1057}'un üstündeki sırtta, {npc:217300}'un {item:213526}'i için bir {npc:2347} (40) öldür.",
 	-- {item:213526} Hybrid Haunch · {npc:2347} Wild Gryphon
 	["{item:213526}, from {npc:2347}"] = "{item:213526}, kaynak: {npc:2347}",
 
 	-- Step 42: Northfold Manor
 	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
 	-- plural, as words: Bloodstone Amulets = {item:4495} Bloodstone Amulet
-	["Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold {area:313}: loot ten Bloodstone Amulets for {npc:2706} before heading south to the inner circle."] = "",
+	["Just east of the western circle, Syndicate Highwaymen and Mercenaries (30-33) hold {area:313}: loot ten Bloodstone Amulets for {npc:2706} before heading south to the inner circle."] = "Batı çemberinin hemen doğusunda, {area:313}'ı Syndicate Highwayman ve Mercenary'ler (30-33) tutar: güneye, iç çembere gitmeden önce {npc:2706} için on Bloodstone Amulet topla.",
 	-- {item:4495} Bloodstone Amulet
-	["{item:4495}, from Northfold Manor Syndicate"] = "",
+	["{item:4495}, from Northfold Manor Syndicate"] = "{item:4495}, Northfold Manor Syndicate'lerinden",
 
 	-- Step 43: The Stone of Inner Binding
 	-- {object:2702} Stone of Inner Binding
 	["The {object:2702}"] = "{object:2702}",
 	-- {area:313} Northfold Manor
-	["The inner circle lies south of {area:313}, east of Stromgarde."] = "",
+	["The inner circle lies south of {area:313}, east of Stromgarde."] = "İç çember, {area:313}'ın güneyinde, Stromgarde'ın doğusundadır.",
 	-- {area:321} Hammerfall
 	["The stone's next task needs Fozruk, a level 42 elite who roams west of {area:321}: leave it."] = "Taşın sıradaki görevi, {area:321}'un batısında dolaşan 42. seviye elit Fozruk'u gerektiriyor: alma.",
 
 	-- Step 44: Boulderfist Hall
 	-- {area:316} Boulderfist Hall
-	["South-east to {area:316}: the Brutes camp outside and the Magus stand among them. Pull them one at a time."] = "",
+	["South-east to {area:316}: the Brutes camp outside and the Magus stand among them. Pull them one at a time."] = "Güneydoğuya, {area:316}'a: Brute'lar dışarıda kamp kurmuş, Magus'lar aralarındadır. Onları tek tek çek.",
 
 	-- Step 45: Fleshstalker raptors
 	["Fleshstalker raptors"] = "Fleshstalker raptorları",
@@ -290,17 +290,17 @@ return {
 	["Go'shek Farm"] = "Go'shek Farm",
 	-- {npc:2733} Apothecary Jorell · {npc:217300} Skonk · {area:321} Hammerfall · {item:278462} Packaged Tonics
 	-- was: ["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of the raptors' plain on the way back to {area:321}; the case of {item:278462} is inside."] = "{npc:2733}'in laboratuvar kulübesi, {area:321}'a dönüş yolunda raptor ovasının kuzeydoğusundaki Go'shek Farm'da; {item:278462} kutusu içeride."
-	["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of {npc:217300} on the way back to {area:321}; the case of {item:278462} is inside."] = "",
+	["{npc:2733}'s lab shack stands at Go'shek Farm, north-east of {npc:217300} on the way back to {area:321}; the case of {item:278462} is inside."] = "{npc:2733}'in laboratuvar kulübesi Go'shek Farm'dadır; {area:321}'a dönerken {npc:217300}'un kuzeydoğusunda kalır. {item:278462} sandığı içeridedir.",
 
 	-- Step 47: Dabyrie's Farmstead
 	-- {area:321} Hammerfall · {npc:4480} Kenata Dabyrie · {npc:4481} Marcel Dabyrie · {npc:4479} Fardel Dabyrie · {area:315} Dabyrie's Farmstead · {npc:4486} Genavie Callow · {zone:1458} Undercity
-	["Just north of Go'shek Farm along the road back to {area:321}, kill {npc:4480} (35), {npc:4481} (34) and {npc:4479} (33) at {area:315} for {npc:4486} in the {zone:1458}."] = "",
+	["Just north of Go'shek Farm along the road back to {area:321}, kill {npc:4480} (35), {npc:4481} (34) and {npc:4479} (33) at {area:315} for {npc:4486} in the {zone:1458}."] = "{area:321}'a dönen yol boyunca Go'shek Farm'ın hemen kuzeyinde, {zone:1458}'deki {npc:4486} için {area:315}'da {npc:4480} (35), {npc:4481} (34) ve {npc:4479}'yi (33) öldür.",
 
 	-- Step 48: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "{area:321} kasabasına geri dön",
 	-- {area:321} Hammerfall · {npc:4486} Genavie Callow · {zone:1458} Undercity
-	["Back north-east to {area:321}. Keep the Dabyrie heads for {npc:4486} on your next {zone:1458} stop (40-50/02)."] = "",
+	["Back north-east to {area:321}. Keep the Dabyrie heads for {npc:4486} on your next {zone:1458} stop (40-50/02)."] = "Kuzeydoğuya, {area:321}'a dön. Dabyrie kellelerini sonraki {zone:1458} durağındaki {npc:4486} için sakla (40-50/02).",
 	-- {npc:2706} Tor'gan · {quest:671} Foul Magics · {area:313} Northfold Manor
 	["{npc:2706}: {quest:671} from {area:313}"] = "{npc:2706}: {quest:671}, geldiği yer: {area:313}",
 	-- {npc:2792} Gor'mul
@@ -308,9 +308,9 @@ return {
 
 	-- Step 49: No Honor Among Thieves
 	-- {npc:215655} Illari Duskfeather · {object:423569} Dropped Pouch · {item:212347} Illari's Key · {object:418855} Illari's Loot Cache
-	["South-east of Hammerfall on the eastern coast, speak with {npc:215655} (40) by the small farm to fight her for her {object:423569} and {item:212347}, then open {object:418855} right beside her."] = "",
+	["South-east of Hammerfall on the eastern coast, speak with {npc:215655} (40) by the small farm to fight her for her {object:423569} and {item:212347}, then open {object:418855} right beside her."] = "Hammerfall'un güneydoğusunda, doğu kıyısında, küçük çiftliğin yanındaki {npc:215655} (40) ile konuşup {object:423569} ve {item:212347} için onunla dövüş, sonra hemen yanındaki {object:418855}'i aç.",
 	-- {item:212347} Illari's Key · {npc:215655} Illari Duskfeather · {object:423569} Dropped Pouch
-	["{item:212347}, from {npc:215655}'s {object:423569}"] = "",
+	["{item:212347}, from {npc:215655}'s {object:423569}"] = "{item:212347}, {npc:215655}'ın {object:423569} kesesinden",
 
 	-- Step 50: Boulderfist quests for a group
 	["Boulderfist quests for a group"] = "Grup için Boulderfist görevleri",
@@ -321,29 +321,29 @@ return {
 
 	-- Step 51: Stromgarde: Sigil of Strom
 	-- {quest:639} Sigil of Strom
-	["Stromgarde: {quest:639}"] = "",
-	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi)."] = "",
+	["Stromgarde: {quest:639}"] = "Stromgarde: {quest:639}",
+	["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi)."] = "İç çemberin batısı, Stromgarde harabeleri: doğu yarısını Syndicate tutar (Sigil, Conjuror, Prowler ve Magus'larından düşer).",
 
 	-- Step 52: Stromgarde: Boulderfist
-	["Stromgarde: Boulderfist"] = "",
+	["Stromgarde: Boulderfist"] = "Stromgarde: Boulderfist",
 	-- {area:325} Tower of Arathor · {npc:2773} Or'Kalar
 	-- plural, as words: Boulderfist Lords = {npc:2571} Boulderfist Lord
-	["In Stromgarde's western ogre quarter by the {area:325}: kill Boulderfist Lords and Magi (38-40, elite) and {npc:2773} in one of the roofless houses beside the tower. Skip solo."] = "",
+	["In Stromgarde's western ogre quarter by the {area:325}: kill Boulderfist Lords and Magi (38-40, elite) and {npc:2773} in one of the roofless houses beside the tower. Skip solo."] = "Stromgarde'ın batısındaki ogre mahallesinde, {area:325}'un yanında: Boulderfist Lord ve Magus'ları (38-40, elit) ve kulenin yanındaki çatısız evlerden birinde {npc:2773}'ı öldür. Yalnızsan atla.",
 
 	-- Step 53: Faldir's Cove
 	-- {npc:2766} Lolo the Lookout
 	["Head south to the goblins' cove on the southern coast. {npc:2766} keeps watch on the cliff above it."] = "Güneye, güney kıyısındaki goblin koyuna git. {npc:2766} koyun üstündeki uçurumda nöbet tutuyor.",
 	-- {npc:2779} Prince Nazjak
-	["Deep Sea Salvage and Drowned Sorrows (level 39-41 naga and {npc:2779} around the wrecks) are skipped here so the route stays on-level without grinding."] = "",
+	["Deep Sea Salvage and Drowned Sorrows (level 39-41 naga and {npc:2779} around the wrecks) are skipped here so the route stays on-level without grinding."] = "Deep Sea Salvage ve Drowned Sorrows (batıkların çevresindeki 39-41. seviye nagalar ve {npc:2779}), rota kasmadan kendi seviyende kalsın diye burada atlanır.",
 
 	-- Step 54: Professor Phizzlethorpe
 	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "Profesöre tepeden yukarı, koyun üstündeki mağaraya kadar eşlik et ve o çalışırken onu koru. Orada iki 40. seviye su elementali ona pusu kurar ve Frost hasarına bağışıklar. Onları ondan uzakta, mağara ağzında tut: dövüş mağaranın içinde olursa çalışmak yerine savaşa katılır ve daha fazla elemental gelmeye devam eder.",
 
 	-- Step 56: The Drowned Reef: Elven Gems
 	-- {item:4493} Elven Gems · {npc:2779} Prince Nazjak
-	["Swim past the wrecks to gather ten {item:4493} on the sea floor.\nCareful: watch for {npc:2779} on patrol."] = "",
+	["Swim past the wrecks to gather ten {item:4493} on the sea floor.\nCareful: watch for {npc:2779} on patrol."] = "Deniz tabanındaki on {item:4493} için batıkların ötesine yüz.\nDikkat: devriye gezen {npc:2779}'a dikkat et.",
 	-- {item:4491} Goggles of Gem Hunting
-	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "Su altında. Mücevherleri mini haritada görmek için {item:4491} tak.",
 
 	-- Step 57: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
@@ -353,25 +353,25 @@ return {
 
 	-- Step 58: The Drowned Reef: Smuggler's Spice Blend
 	-- {npc:2779} Prince Nazjak · {npc:217300} Skonk · {item:213527} Smuggler's Spice Blend
-	["Optional: approach from the western reef edge clear of {npc:2779}'s patrol, then swim down among the sunken wrecks for {npc:217300}'s {item:213527}. Careful: watch your breath while diving in the wrecks."] = "",
+	["Optional: approach from the western reef edge clear of {npc:2779}'s patrol, then swim down among the sunken wrecks for {npc:217300}'s {item:213527}. Careful: watch your breath while diving in the wrecks."] = "İsteğe bağlı: resifin batı kenarından, {npc:2779}'ın devriye yolundan uzakta yaklaş, sonra {npc:217300}'un {item:213527}'i için batıkların arasına dal. Dikkat: batıklara dalarken nefesine dikkat et.",
 
 	-- Step 59: Skonk: Taste Testing
 	-- {area:327} Faldir's Cove · {npc:217300} Skonk · {area:880} Thandol Span
-	["Optional: head north-east out of {area:327} to {npc:217300}'s hill to hand in his ingredients and taste his stew before heading south-west to the {area:880}."] = "",
+	["Optional: head north-east out of {area:327} to {npc:217300}'s hill to hand in his ingredients and taste his stew before heading south-west to the {area:880}."] = "İsteğe bağlı: güneybatıya, {area:880}'a gitmeden önce malzemelerini teslim etmek ve yahnisini tatmak için {area:327}'dan kuzeydoğuya, {npc:217300}'un tepesine git.",
 
 	-- Step 61: Back to Hammerfall: Sigil of Strom
 	-- {area:321} Hammerfall · {quest:639} Sigil of Strom
-	["Back to {area:321}: {quest:639}"] = "",
+	["Back to {area:321}: {quest:639}"] = "{area:321}'a dön: {quest:639}",
 	-- {area:321} Hammerfall · {area:880} Thandol Span
 	["Only if you ran Stromgarde with a group: back to {area:321} for its hand-ins, then on to the {area:880}."] = "Yalnızca Stromgarde'ı bir grupla yaptıysan: teslimler için {area:321}'a dön, sonra {area:880} köprüsüne devam et.",
 
 	-- Step 62: Back to Hammerfall: Call to Arms
 	-- {area:321} Hammerfall · {quest:679} Call to Arms
-	["Back to {area:321}: {quest:679}"] = "",
+	["Back to {area:321}: {quest:679}"] = "{area:321}'a dön: {quest:679}",
 
 	-- Step 63: Back to Hammerfall: The Real Threat
 	-- {area:321} Hammerfall · {quest:680} The Real Threat
-	["Back to {area:321}: {quest:680}"] = "",
+	["Back to {area:321}: {quest:680}"] = "{area:321}'a dön: {quest:680}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east along the foothills to {area:272}: everything from the first loop is handed in inside the inn."] = "Tepelerin eteği boyunca doğuya, {area:272}'e dön: ilk turdaki her şey hanın içinde teslim ediliyor.",

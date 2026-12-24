@@ -29,11 +29,11 @@ return {
 
 	-- Step 4: Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "{area:1116}, {area:1108} açığındaki {area:1120}'dedir: kıyıdaki iskeleden kalkan gemi oraya geçer. Kuzey avlusundan ({npc:7852}, {npc:7941}, han, uçuş ustası) güneye, {npc:3936} ve {npc:7877}'a kadar dolaş; sonra doğuya, {npc:7880} (binasının üst katında: içeriden yukarı çık, ok katları ayırt edemez), {npc:7764} ve {npc:7900} yanına git.",
 	-- {npc:7941} Mardrack Greenwell
-	["{npc:7941}, by the vendor stall"] = "",
+	["{npc:7941}, by the vendor stall"] = "{npc:7941}, satıcı tezgâhının yanında",
 	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
-	["{npc:7877}, beside {npc:3936}"] = "",
+	["{npc:7877}, beside {npc:3936}"] = "{npc:7877}, {npc:3936}'ın yanında",
 	-- {npc:7880} Ginro Hearthkindle
 	["{npc:7880}, upstairs"] = "{npc:7880}, üst katta",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
@@ -65,9 +65,9 @@ return {
 	-- Step 12: Hippogryph nests
 	["Hippogryph nests"] = "Hipogrif yuvaları",
 	-- {area:2522} Ruins of Isildien · {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "",
+	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "Güneydoğuya, {area:2522}'e doğru git: hippogryph yuvaları 56.6,75.9 civarındaki tepelerdedir. {area:976}'daki Egg-O-Matic için bir {item:8564} al; aldıktan sonra Frayfeather hippogryph'lerine (44-46) dokunma.",
 	-- {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "",
+	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "{item:8564}, {area:976}'daki Egg-O-Matic için",
 
 	-- Step 13: Gordunni ogres
 	["Gordunni ogres"] = "Gordunni ogre'ları",
@@ -80,7 +80,7 @@ return {
 
 	-- Step 15: Feathermoon Stronghold
 	-- {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold · {npc:7900} Angelas Moonbreeze · {npc:7880} Ginro Hearthkindle · {npc:7852} Pratt McGrubben
-	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
+	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "{area:1108}'a geri dön ve gemiyle {area:1116}'a geç. {npc:7900}, {npc:7880}'ın binasının yanındadır; {npc:7880} binasının üst katındadır: içeriden yukarı çık, ok katları ayırt edemez. {npc:7852}, çıkış yolunda, uçuş ustasının yanındadır.",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, üst katta",
 
@@ -121,7 +121,7 @@ return {
 
 	-- Step 23: Thalanaar
 	-- {area:489} Thalanaar · {zone:1441} Thousand Needles · {zone:2652} Shen'dralas
-	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "",
+	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "Paketi teslim etmek ve {zone:2652}'dan geldiysen uçuş noktasını öğrenmek için kuzeydoğuya, {zone:1441} sınırındaki {area:489}'a git.",
 	-- {npc:4048} Falfindel Waywarder · {area:489} Thalanaar
 	["{npc:4048} walks around {area:489}: look inside the circle on the map"] = "{npc:4048}, {area:489} çevresinde dolaşıyor: haritadaki dairenin içine bak",
 
@@ -141,13 +141,13 @@ return {
 	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Robot, {area:1105} vadisinin kuzey tarafında, harabelerin hemen kuzeybatısındaki küçük bir mağarada duruyor. Ona, Feathermoon gemisinin kalktığı {area:1108} kıyısındaki iskeleye kadar eskortluk et; ödülünü {area:35}'deki {npc:7406} verir, {zone:1425} rehberinin {area:35} durağında.\nDikkat: Eskort sırasında üç pusu çıkar ve robot her birinden önce seni uyarır. İlki 3 yeti; robot mağaradan çıkıp yola doğru tırmandıktan hemen sonra. İkincisi 3 goril; uçurum boyunca uzanan patikada. Üçüncüsü, biri büyücü olan yaklaşık 4 gnoll; rotanın iskeleye doğru saptığı yerde.",
 
 	-- Step 28: Fly to Feathermoon
-	["Fly to Feathermoon"] = "",
+	["Fly to Feathermoon"] = "Feathermoon'a uç",
 
 	-- Step 29: Feathermoon Stronghold
 	-- {npc:7880} Ginro Hearthkindle
 	["{npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:7880} kendi binasının üst katında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:3936} Shandris Feathermoon · {quest:4267} Rise of the Silithid · {zone:1457} Darnassus
-	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "",
+	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "{npc:3936}: {quest:4267}, {zone:1457}'taki Tyrande için",
 
 	-- Step 30: Angelas Moonbreeze
 	-- {npc:7900} Angelas Moonbreeze · {area:1116} Feathermoon Stronghold · {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {zone:1446} Tanaris
@@ -159,13 +159,13 @@ return {
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}'e uç",
 	-- {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "{npc:7764}'ın yanıtı ve Tyrande'nin teslimleri için kuzeye, {area:702} ve {zone:1457}'a uç, sonra Hearthstone ile doğruca {area:1116}'a dön.",
 
 	-- Step 32: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}'e uç",
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "{area:702} ve {zone:1457} gemisi için kuzeye, {area:442}'e uç ({npc:7764}'ın yanıtı ve Tyrande'nin teslimleri), sonra Hearthstone ile doğruca {area:1116}'a dön.",
 
 	-- Step 33: Teldrassil
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {npc:3838} Vesprystus
@@ -177,10 +177,10 @@ return {
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
 	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} üst katta, {npc:7916}'ın yukarısında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands
-	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "",
+	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "{npc:7916}: tüyler {zone:1425}'tadır, sonra",
 	["the book on her table"] = "masasındaki kitap",
 	-- {npc:7763} Curgle Cranklehop · {area:976} Gadgetzan
-	["{npc:7763} in {area:976}: keep it"] = "",
+	["{npc:7763} in {area:976}: keep it"] = "{area:976}'daki {npc:7763}: elinde tut",
 
 	-- Step 36: Temple of the Moon
 	["Temple of the Moon"] = "Temple of the Moon",
@@ -189,7 +189,7 @@ return {
 
 	-- Step 37: Sentinel Dalia Sunblade
 	-- {npc:8396} Sentinel Dalia Sunblade · {npc:239822} Commander Truesong · {area:3137} Talrendis Point · {zone:1447} Azshara
-	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "",
+	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "{npc:8396}, Temple of the Moon'dadır: teslimatı, sonraki rehberde {zone:1447}'daki {area:3137}'ta bulunan {npc:239822}'a gider.",
 
 	-- Step 41: Cenarion Enclave
 	-- {npc:3516} Arch Druid Fandral Staghelm
@@ -204,20 +204,20 @@ return {
 
 	-- Step 44: To Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold
-	["To {area:1116}"] = "",
+	["To {area:1116}"] = "Hedef: {area:1116}",
 	-- {area:1116} Feathermoon Stronghold · {area:1121} Isle of Dread · {area:489} Thalanaar · {zone:1446} Tanaris
-	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "",
+	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "Hearthstone'un {area:1116}'da bağlı: {area:1121} için hana dön, sonra doğuya, {area:489}'a ve {zone:1446}'e uç.",
 
 	-- Step 45: Isle of Dread
 	-- {area:1120} Sardor Isle · {area:1121} Isle of Dread · {npc:8136} Lord Shalzaru
 	-- plural, as words: Hatecrest Serpent Guards = {npc:5333} Hatecrest Serpent Guard
-	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "",
+	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "{area:1120}'den güneye, {area:1121}'e yüz. Orayı Hatecrest Serpent Guard ve Sorceress'ler tutar; {npc:8136} (seviye 47) güney ucundaki mağarada bekler. Önce muhafızlarını çek.",
 	-- {item:9248} Mysterious Relic
 	["{item:9248}; below ground"] = "{item:9248}; yerin altında",
 
 	-- Step 46: Feathermoon Stronghold
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
-	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
+	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "Kuzeye, {area:1120}'e geri yüz: {npc:7877} ve {npc:7878} girişin yakınındadır.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Coming from the south: {npc:7877} and {npc:7878} first, then {npc:7900} beside {npc:7880}'s building, then the stairs. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "Güneyden geliyorsan: önce {npc:7877} ve {npc:7878}, sonra {npc:7880}'ın binasının yanındaki {npc:7900}, ardından merdivenler. {npc:7880} kendi binasının üst katında duruyor: içeriden yukarı çık, ok katları ayırt edemez. {npc:7852} çıkış yolunda, uçuş ustasının yanında.",

@@ -9,14 +9,14 @@ return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
 	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Önce {area:976}, ardından {zone:1451}, Un'Goro ve {zone:1446}'e dönüş."
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "Önce {area:976}, sonra {zone:1451}, Un'Goro ve {zone:1446} ile {zone:1454}'a dönüş.",
 
 	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "{zone:2482}'dan dönüş",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {area:541} Marshal's Refuge · {zone:1451} Silithus
 	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "{zone:2482}'dan dönüşte: {npc:9299}, {npc:7583} ve Pestlezugg için {area:2255}'tan {area:976}'a uç, ardından {area:541}'a ve {zone:1451} bölgesine devam et."
-	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Doğruca {zone:2482}'dan geldiysen: {npc:9299}, Sprinkle ve Pestlezugg için {area:2255}'tan {area:976}'a, sonra {area:541} ve {zone:1451}'a uç.",
 	["Yugrek, the Horde flight master"] = "Yugrek, Horde uçuş ustası",
 
 	-- Step 2: Gaeriyan
@@ -29,16 +29,16 @@ return {
 
 	-- Step 4: Gaeriyan
 	-- {area:976} Gadgetzan · {object:148504} A Conspicuous Gravestone · {npc:8737} Linken
-	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
+	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "{area:976}'ın hemen doğusundaki mezarlıkta yeniden canlanınca kasabaya gitmeden önce hemen yanındaki {object:148504}'u kullan. {npc:8737}'in kılıcı Un'Goro'daki {npc:8737}'e geri gider: elinde tut.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} görevi Un'Goro'daki {npc:8737}'e geri gider: elinde tut.",
 
 	-- Step 5: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Sprinkle",
 	-- {area:976} Gadgetzan
-	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "",
+	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "Yalnızca Umi'nin üçüncü şakası üzerindeyse: Sprinkle {area:976}'dadır.",
 	-- {item:12928} Umi's Mechanical Yeti
-	["Scare Sprinkle with {item:12928}"] = "",
+	["Scare Sprinkle with {item:12928}"] = "Sprinkle'ı {item:12928} ile korkut",
 
 	-- Step 6: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -63,11 +63,11 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, yerin altında",
 	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
-	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "{npc:8737}'in sonraki işi, bu son güney rotasının dışında kalan kuzeydeki {zone:1448}'da bulunan {npc:9116}'e gider: bırak.",
 
 	-- Step 12: Quixxil
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "Yalnızca Umi'nin üçüncü şakası üzerindeyse: {npc:10977}'ı {item:12928} ile korkut.",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "{npc:10977} üzerinde {item:12928}'yi kullan",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -84,14 +84,14 @@ return {
 	-- Step 16: Cenarion Hold
 	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg · {npc:15306} Bor Wildmane · {quest:8318} Secret Communication · {npc:15181} Commander Mar'alith · {quest:8304} Dearest Natalia
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text
-	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "",
+	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "{area:3077}'ten batıya, çölün ortasındaki surlarla çevrili kaleye git. {npc:15189}, binasının üst katındadır: içeriden yukarı çık, ok katları ayırt edemez. Twilight kamplarını temizlerken Encrypted Twilight Text'ler kendiliğinden düşsün diye {npc:15306}'ın {quest:8318} ve {npc:15181}'in {quest:8304} görevlerini şimdi al.",
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}, Hold'un batı yakasında",
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
 	-- was: ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "{skill:185} beceri seviyesi 285 veya üstü olan aşçılar: az önce Hearthstone'unu bağladığın hancı {npc:15174}, Twilight's Hammer'ın kum solucanı tarifi hakkında haber istiyor; yemek kitabı Hold'un batısındaki karakolda, bu rehberin daha sonra gideceği yerde."
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "285 ya da daha yüksek {skill:185} becerisi olan aşçılar: hancı {npc:15174}, Twilight's Hammer'ın kum solucanı tarifinden haber ister; yemek kitabı, bu rehberin sonradan gittiği, Hold'un batısındaki karakoldadır.",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -214,7 +214,7 @@ return {
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Kuzeydoğuya, {area:3077}'e git; {zone:1451} bölgesinden yanındaki geçitten çıkarsın.",
 	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
-	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "{npc:13220}'ın sonraki işi seni, bu son güney rotasının dışında kalan kuzeydeki {area:493}'da bulunan Umber'a gönderir: bırak.",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -284,13 +284,13 @@ return {
 	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
 	["Fly to {area:2255}: {quest:5163}"] = "Şuraya uç: {area:2255}: {quest:5163}",
 	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "Yalnızca Umi'nin üçüncü şakasını {zone:1451} boyunca taşıdıysan: onu {npc:10305}'a teslim etmek için kuzeye, {area:2255}'a uç.",
 
 	-- Step 69: Fly to Moonglade: A Reliquary of Purity
 	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
 	["Fly to {area:493}: {quest:5527}"] = "Şuraya uç: {area:493}: {quest:5527}",
 	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
-	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "Yalnızca {area:2577}'u ziyaret ettikten sonra {quest:5527} görevini aldıysan: kutsal emaneti {npc:11801}'ya geri götürmek için kuzeye, {area:493}'a uç.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Yeniden canlanınca {area:976}'ın hemen doğusundaki mezarlıkta bulunan {object:148504}'a git ve onu kullan: görevi o alır. {npc:8737}'in kılıcı Un'Goro'da {npc:8737}'e geri gider: elinde tut.",

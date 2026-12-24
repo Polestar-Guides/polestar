@@ -51,7 +51,7 @@ return {
 
 	-- Step 9: Gelinda Coppergleam
 	-- {area:16737} Bristle Hills · {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
-	["East from the {area:16737} on the way back to {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "",
+	["East from the {area:16737} on the way back to {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "{area:16744}'a dönerken {area:16737}'ten doğuya: maden arayıcısı {npc:262399}, Cinderscale dragonkin'lerin çukurunun yanında kamp kurmuş.",
 
 	-- Step 10: The Cinderscale hollow
 	["The Cinderscale hollow"] = "Cinderscale çukuru",
@@ -81,9 +81,9 @@ return {
 	-- Step 17: Meadowsbrook: Jumbo Crawfish Shells
 	-- {area:16735} Meadowsbrook
 	-- plural, as words: Jumbo Crawfish Shells = {item:266157} Jumbo Crawfish Shell
-	["{area:16735}: Jumbo Crawfish Shells"] = "",
+	["{area:16735}: Jumbo Crawfish Shells"] = "{area:16735}: Jumbo Crawfish Shell'ler",
 	-- {npc:258588} Jumbo Crawfish · {npc:263380} Ghostmaw
-	["Look for {npc:258588} along the riverbanks.\nCareful: {npc:263380} (42, elite) patrols the river. Wait for him to pass before pulling."] = "",
+	["Look for {npc:258588} along the riverbanks.\nCareful: {npc:263380} (42, elite) patrols the river. Wait for him to pass before pulling."] = "Nehir kıyıları boyunca {npc:258588} ara.\nDikkat: {npc:263380} (42, elit) nehirde devriye gezer. Çekmeden önce geçmesini bekle.",
 
 	-- Step 19: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
@@ -115,9 +115,9 @@ return {
 	-- {npc:257558} Demar Brant
 	["{npc:257558}, in the keep"] = "{npc:257558}, kalede",
 	-- {npc:257558} Demar Brant · {quest:95315} The Riverglades Report · {zone:1417} Arathi Highlands
-	["{npc:257558}: {quest:95315}, from {zone:1417}"] = "",
+	["{npc:257558}: {quest:95315}, from {zone:1417}"] = "{npc:257558}: {quest:95315}, geldiği yer: {zone:1417}",
 	-- {npc:257558} Demar Brant · {quest:94929} Deliver the Second Shipment · {zone:1435} Swamp of Sorrows
-	["{npc:257558}: {quest:94929}, from {zone:1435}"] = "",
+	["{npc:257558}: {quest:94929}, from {zone:1435}"] = "{npc:257558}: {quest:94929}, geldiği yer: {zone:1435}",
 	-- {quest:94877} Saving Sunnyglade
 	["{quest:94877}: for later in this guide"] = "{quest:94877}: bu rehberin ilerisi için",
 	-- {npc:257591} Ashe Amberhall · {quest:94881} Curious Trinkets
@@ -206,7 +206,7 @@ return {
 
 	-- Step 41: Sunnyglade
 	-- {area:16724} Farholde Keep · {area:16729} Terral's Watch · {area:16723} Sunnyglade · {area:16743} Rog'mar · {npc:258697} Farmer Elbrim · {npc:256831} Apprentice Claire · {npc:259158} Fuzzle
-	["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. Stop at {npc:258697}'s farm on the north-eastern edge first, then drop into {npc:256831}'s cave at the town's eastern edge (the entrance is at 50.0,46.0), and grab {npc:259158} from his cage on the way into the cultists."] = "",
+	["North from {area:16724}, past {area:16729} and across the river, to {area:16723}, the farm town the Twilight cult holds; keep clear of {area:16743}, the Horde's fort east of the town. Stop at {npc:258697}'s farm on the north-eastern edge first, then drop into {npc:256831}'s cave at the town's eastern edge (the entrance is at 50.0,46.0), and grab {npc:259158} from his cage on the way into the cultists."] = "{area:16724}'ten kuzeye, {area:16729}'u ve nehri geçerek Twilight tarikatının tuttuğu çiftlik kasabası {area:16723}'e git; kasabanın doğusundaki Horde kalesi {area:16743}'dan uzak dur. Önce kuzeydoğu kenarındaki {npc:258697}'ın çiftliğine uğra, sonra kasabanın doğu kenarındaki {npc:256831}'in mağarasına in (girişi 50.0,46.0) ve tarikatçılara giderken {npc:259158}'ı kafesinden al.",
 	["the way in: she is below the town"] = "giriş: Claire kasabanın altında",
 	["Claire's cave"] = "Claire'in mağarası",
 	-- {npc:259158} Fuzzle · {quest:94961} Biting the Hand
@@ -222,9 +222,9 @@ return {
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{item:266148}, from the Twilight Raiders: one for each grave"] = "{item:266148}, Twilight Raiders'dan: her mezar için bir tane",
 	-- {quest:94885} Field Marshal's Log · {area:16723} Sunnyglade
-	["{quest:94885}, from the {area:16723} cultists"] = "",
+	["{quest:94885}, from the {area:16723} cultists"] = "{quest:94885}, {area:16723} tarikatçılarından",
 	-- {quest:94885} Field Marshal's Log · {npc:257558} Demar Brant · {area:16724} Farholde Keep
-	["{quest:94885}: for {npc:257558} in {area:16724}"] = "",
+	["{quest:94885}: for {npc:257558} in {area:16724}"] = "{quest:94885}: {area:16724}'teki {npc:257558} için",
 
 	-- Step 43: Loose Soil
 	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "Gevşek toprak kuzeydoğuda, Elbrim'in çiftliğinin batısındadır; her mezara bir hatıra konur.",
@@ -289,7 +289,7 @@ return {
 	-- {quest:95329} Out in the Field · {npc:259352} Watcher Cornelius · {area:16729} Terral's Watch
 	["{quest:95329}: for {npc:259352} at {area:16729}, keep it"] = "{quest:95329}: {area:16729}'taki {npc:259352} için, görevi elinde tut",
 	-- {quest:94887} Saving Marshal Ryan
-	["{quest:94887}: for the Western Front later in this guide"] = "",
+	["{quest:94887}: for the Western Front later in this guide"] = "{quest:94887}: bu rehberin ilerisindeki Western Front için",
 	-- {quest:94886} The Western Front
 	["{quest:94886}: for later in this guide"] = "{quest:94886}: bu rehberin ilerisi için",
 	-- {npc:263613} Brother Lowley · {item:4338} Mageweave Cloth · {area:16723} Sunnyglade
@@ -315,7 +315,7 @@ return {
 
 	-- Step 58: Ombassa
 	-- {npc:263315} Ombassa · {item:271779} Tallstrider Call
-	["{npc:263315} only appears when called with the {item:271779} at the clearing."] = "",
+	["{npc:263315} only appears when called with the {item:271779} at the clearing."] = "{npc:263315} yalnızca açıklıkta {item:271779} ile çağrıldığında belirir.",
 
 	-- Step 59: Sleebo Fizzlespout
 	-- {npc:263367} Sleebo Fizzlespout
@@ -326,7 +326,7 @@ return {
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:263120} Gray Dawnbright · {npc:255894} Innkeeper Zizplink · {npc:259962} Fimbo Greasemitz · {npc:260487} Gritta Chumwater · {npc:260565} Kor'gar · {npc:260560} Krikshank
 	["East down the road to {area:16727}, the goblins' harbour. {npc:255897} keeps a stall at the west end of the docks. {npc:263120}, {npc:255894} and {npc:259962} are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from {npc:260487}, the degreaser and the old poison from {npc:260565} and {npc:260560}, by {npc:255897}'s stall."] = "Yol boyunca doğuya, goblinlerin limanı {area:16727}'a in. {npc:255897} rıhtımın batı ucunda bir tezgâh işletir. {npc:263120}, {npc:255894} ve {npc:259962} handa. Zizplink'in içkisi için limandaki tüccarların sattığı üç şey gerekir: balık yemini {npc:260487} satar, yağ çözücüyü ve eski zehri de {npc:255897}'ın tezgâhının yanındaki {npc:260565} ile {npc:260560} satar.",
 	-- {npc:255897} Friz Frazzlespark · {quest:94841} Lost Shipping Crate · {area:608} Nijel's Point
-	["{npc:255897}: {quest:94841}, from {area:608}"] = "",
+	["{npc:255897}: {quest:94841}, from {area:608}"] = "{npc:255897}: {quest:94841}, geldiği yer: {area:608}",
 	-- {quest:95059} Frazzlespark's Crate · {npc:257558} Demar Brant · {area:16724} Farholde Keep
 	["{quest:95059}: for {npc:257558} in {area:16724}, keep it"] = "{quest:95059}: {area:16724}'teki {npc:257558} için, görevi elinde tut",
 	-- {item:271657} Fresh Chum · {npc:260487} Gritta Chumwater
@@ -352,19 +352,19 @@ return {
 	-- Step 63: The murlocs, south-west
 	["The murlocs, south-west"] = "Murloc'lar, güneybatıda",
 	-- {npc:257001} Old Rot-Chum · {quest:95260} Terrors From the Deep · {npc:260231} Argo Brinewhistle
-	["South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of {npc:257001} (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "",
+	["South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of {npc:257001} (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "Limandan kıyı boyunca güneybatıya: tuzlu su murloc'ları sahilin bu kuzey bölümünde kamp kurmuş — 77,73 civarında güneydoğuda devriye gezen {npc:257001}'dan (42, elit) uzakta, bu döngüde kal. Yolda, patikanın yanına boyalı bir post gerilmiştir: iskeledeki {npc:260231} için {quest:95260} görevini başlatır.",
 
 	-- Step 64: The sand crawlers, south-west
-	["The sand crawlers, south-west"] = "",
+	["The sand crawlers, south-west"] = "Kum yengeçleri, güneybatıda",
 	-- {npc:259962} Fimbo Greasemitz · {npc:257001} Old Rot-Chum · {item:271650} Crawler Spittle
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler
-	["Work the sand crawlers along this stretch of the south-west beach for {npc:259962}'s meat before heading back to port — watch for {npc:257001} to the south and save {item:271650} for the Shore Crawlers east of the docks."] = "",
+	["Work the sand crawlers along this stretch of the south-west beach for {npc:259962}'s meat before heading back to port — watch for {npc:257001} to the south and save {item:271650} for the Shore Crawlers east of the docks."] = "Limana dönmeden önce {npc:259962}'in etleri için güneybatı sahilinin bu bölümündeki kum yengeçlerini öldür — güneydeki {npc:257001}'a dikkat et ve {item:271650}'ı iskelenin doğusundaki Shore Crawler'lara bırak.",
 
 	-- Step 66: Back through the port
 	["Back through the port"] = "Limandan geri geç",
 	-- {npc:259962} Fimbo Greasemitz · {npc:260235} Trapclaw
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler
-	["Back north along the shore: hand in the murlocs, the hide, and {npc:259962}'s Taste of the Sea on the docks on your way east to the Shore Crawlers and {npc:260235}."] = "",
+	["Back north along the shore: hand in the murlocs, the hide, and {npc:259962}'s Taste of the Sea on the docks on your way east to the Shore Crawlers and {npc:260235}."] = "Kıyı boyunca kuzeye dön: doğuya, Shore Crawler'lara ve {npc:260235}'ya giderken murloc'ları, postu ve {npc:259962}'in Taste of the Sea görevini iskelede teslim et.",
 	-- {quest:95261} It Takes Guts
 	["{quest:95261}: the beasts' entrails come as you go; the mushrooms are for later"] = "{quest:95261}: hayvan bağırsakları yol boyunca gelir; mantarlar sonrası için",
 
@@ -373,19 +373,19 @@ return {
 	["{item:268632} as you go"] = "{item:268632}, yol boyunca",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler · Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Shore Crawlers, Young Paletusks and Plains Prowlers.\nCareful: watch for {npc:257001}, Komuk and {npc:263380} while hunting."] = "",
+	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Shore Crawlers, Young Paletusks and Plains Prowlers.\nCareful: watch for {npc:257001}, Komuk and {npc:263380} while hunting."] = "{zone:2548}'deki hayvanların çoğu {npc:260231} için {item:268632} düşürür; Shore Crawler, Young Paletusk ve Plains Prowler'lar da dahil.\nDikkat: avlanırken {npc:257001}, Komuk ve {npc:263380}'a dikkat et.",
 
 	-- Step 68: Shore Crawlers: Crawler Spittle
 	-- {item:271650} Crawler Spittle
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler
-	["Shore Crawlers: {item:271650}"] = "",
+	["Shore Crawlers: {item:271650}"] = "Shore Crawler'lar: {item:271650}",
 	-- {item:271650} Crawler Spittle · {npc:255894} Innkeeper Zizplink · {npc:260231} Argo Brinewhistle · {npc:259758} Gul'gash
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler
-	["Shore Crawlers along the coast drop {item:271650} for {npc:255894}. Their entrails count for {npc:260231} too.\nCareful: {npc:259758} (49, rare elite) roams the coast north of the docks."] = "",
+	["Shore Crawlers along the coast drop {item:271650} for {npc:255894}. Their entrails count for {npc:260231} too.\nCareful: {npc:259758} (49, rare elite) roams the coast north of the docks."] = "Kıyıdaki Shore Crawler'lar {npc:255894} için {item:271650} düşürür. Sakatatları {npc:260231} için de sayılır.\nDikkat: {npc:259758} (49, nadir elit) iskelenin kuzeyindeki kıyıda dolaşır.",
 
 	-- Step 69: Trapclaw
 	-- {npc:260235} Trapclaw · {npc:259758} Gul'gash
-	["East of the docks among the outer shore rocks: {npc:260235}, a big crab, scuttles along this stretch away from the town guards. {npc:259758}, a rare elite of level 49, roams the coast north to the pirates' camp: if you see him, keep well away."] = "",
+	["East of the docks among the outer shore rocks: {npc:260235}, a big crab, scuttles along this stretch away from the town guards. {npc:259758}, a rare elite of level 49, roams the coast north to the pirates' camp: if you see him, keep well away."] = "İskelenin doğusunda, dıştaki kıyı kayalıklarının arasında: büyük bir yengeç olan {npc:260235}, kasaba muhafızlarından uzakta bu bölümde gezinir. 49. seviye nadir elit {npc:259758}, korsan kampına kadar kuzeydeki kıyıda dolaşır: görürsen iyice uzak dur.",
 
 	-- Step 70: The Eastsea pirates
 	["The Eastsea pirates"] = "Eastsea korsanları",
@@ -408,8 +408,8 @@ return {
 	["Rotflesh Mushrooms"] = "Rotflesh Mushrooms",
 	-- {area:17847} Twilight Hollow
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
-	["North-west up the ridge from the port: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "",
-	["cave mouth"] = "",
+	["North-west up the ridge from the port: enter {area:17847} through the cave mouth on the east side, where the Rotflesh Mushrooms grow among the rocks. The Mature Paletusks on the ridge give entrails too."] = "Limandan kuzeybatıya, sırta çık: doğu tarafındaki mağara ağzından {area:17847}'a gir; Rotflesh Mushroom'lar orada kayaların arasında yetişir. Sırttaki Mature Paletusk'lar da sakatat verir.",
+	["cave mouth"] = "mağara ağzı",
 
 	-- Step 74: Bolder'ok
 	-- {area:16726} Bolder'ok · {npc:259057} Dunston Willis
@@ -430,12 +430,12 @@ return {
 	["Finish the {item:268632}"] = "{item:268632} toplamayı bitir",
 	-- {item:268632} Beast Entrails · {npc:259758} Gul'gash
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Finish gathering {item:268632} on the way back to port. Young Paletusks and Plains Prowlers roam the mushroom ridge.\nCareful: give Komuk, the port bruisers and {npc:259758} room."] = "",
+	["Finish gathering {item:268632} on the way back to port. Young Paletusks and Plains Prowlers roam the mushroom ridge.\nCareful: give Komuk, the port bruisers and {npc:259758} room."] = "Limana dönerken {item:268632} toplamayı bitir. Mantarlı sırtta Young Paletusk ve Plains Prowler'lar dolaşır.\nDikkat: Komuk'a, liman fedailerine ve {npc:259758}'a mesafe bırak.",
 
 	-- Step 78: Powderfuse Port
 	["Down to the port."] = "Limana in.",
 	-- {quest:95267} The Monster Surfaces · {npc:257001} Old Rot-Chum
-	["{quest:95267}: a level 42 threshadon in the shallows south-west of the port; keep clear of {npc:257001}, the elite"] = "",
+	["{quest:95267}: a level 42 threshadon in the shallows south-west of the port; keep clear of {npc:257001}, the elite"] = "{quest:95267}: limanın güneybatısındaki sığ sularda 42. seviye bir threshadon; elit {npc:257001}'dan uzak dur",
 
 	-- Step 79: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
@@ -495,7 +495,7 @@ return {
 	["The ogre mine"] = "Ogre madeni",
 	-- plural, as words: Twilight Subjugators = {npc:260996} Twilight Subjugator · Twilight Enforcers = {npc:256800} Twilight Enforcer
 	-- was: ["North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "Kampların kuzeyinde tarikat, Twilight Subjugators'ın gözetiminde ogre madencileri bir madende çalıştırır.\nDikkat: Elit Twilight Enforcers (45. seviye) kamplardaki devriyeleri sırasında maden ağzının önünden geçer. İçeri girmeden önce birinin geçmesini bekle ve madencileri ve Subjugators'ı dışarıya, kendine çek."
-	["North of the camps the cult works ogre miners (42-43) in a mine, driven by the Twilight Subjugators (41-42). Do the mine first before the tougher Twilight camps.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "",
+	["North of the camps the cult works ogre miners (42-43) in a mine, driven by the Twilight Subjugators (41-42). Do the mine first before the tougher Twilight camps.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you."] = "Kampların kuzeyinde tarikat, Twilight Subjugator'ların (41-42) yönettiği ogre madencileri (42-43) bir madende çalıştırır. Daha zorlu Twilight kamplarından önce madeni yap.\nDikkat: Twilight Enforcer'lar (elit, seviye 45) kampların arasından geçerken madenin ağzının önünden yürür. Girmeden önce birinin geçmesini bekle; madencileri ve Subjugator'ları dışarı, kendine çek.",
 
 	-- Step 96: Marshal Ryan
 	-- {npc:257250} Marshal Ryan · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
@@ -509,9 +509,9 @@ return {
 	["The Twilight camps"] = "Twilight kampları",
 	-- {npc:258652} Twilight Thrall · {npc:257591} Ashe Amberhall · {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg
 	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["The cult's camps fill the valley north and west of Riftan. Work the eastern and southern camp edges first so you stay clear of the patrolling elites. Free the captive Farholde Scouts in the southern camp, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: stay south of them."] = "",
+	["The cult's camps fill the valley north and west of Riftan. Work the eastern and southern camp edges first so you stay clear of the patrolling elites. Free the captive Farholde Scouts in the southern camp, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: stay south of them."] = "Tarikatın kampları Riftan'ın kuzey ve batısındaki vadiyi doldurur. Devriye gezen elitlerden uzak kalmak için önce doğu ve güney kamp kenarlarında çalış. Güney kampındaki tutsak Farholde Scout'ları serbest bırak ve {npc:257591} için bir {npc:258652} öldür: ruhunu onun ruh taşı alır. Twilight Enforcer'lar (elit, seviye 45) kamplarda devriye gezer: her çekişten önce nereye yürüdüklerine bak. Vadinin başındaki kaleyi {npc:256881} ve {npc:256891} (elit, 46) tutar: güneylerinde kal.",
 	-- plural, as words: Farholde Scouts = {npc:256904} Farholde Scout
-	["free five captive Farholde Scouts in the southern camp"] = "",
+	["free five captive Farholde Scouts in the southern camp"] = "güney kampında beş tutsak Farholde Scout'u serbest bırak",
 	-- {npc:258652} Twilight Thrall
 	["kill a {npc:258652}"] = "bir {npc:258652} öldür",
 
@@ -524,7 +524,7 @@ return {
 	-- Step 101: The pirates' second wave
 	["The pirates' second wave"] = "Korsanların ikinci dalgası",
 	-- {area:16727} Powderfuse Port · {npc:259758} Gul'gash
-	["Ride east across the plains to the Eastsea pirates' cliffs north of {area:16727}: the Eastsea raiders (44-45) and bombardiers (43-44) have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Pull them one at a time. {npc:259758}, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away."] = "",
+	["Ride east across the plains to the Eastsea pirates' cliffs north of {area:16727}: the Eastsea raiders (44-45) and bombardiers (43-44) have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Pull them one at a time. {npc:259758}, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away."] = "Ovalardan doğuya, {area:16727}'un kuzeyindeki Eastsea korsanlarının kayalıklarına git: Eastsea raider'ları (44-45) ve bombardier'ları (43-44), korsan kampının batısındaki yamaçlarda barut fıçılarının arasında mevzilenmiş. Onları tek tek çek. 49. seviye nadir elit {npc:259758} bu kayalıklarda ve aşağıdaki sahilde dolaşır: görürsen iyice uzak dur.",
 
 	-- Step 102: Captain Bentcoin
 	-- {npc:260390} Captain Bentcoin · {npc:260391} Captain Haynes
@@ -532,13 +532,13 @@ return {
 
 	-- Step 103: Powderfuse Port
 	-- {npc:259961} Wharfmaster Whizzbuzz · {npc:255897} Friz Frazzlespark · {zone:1446} Tanaris
-	["Back to the port. Take {npc:259961}'s ship jobs, and {npc:255897}'s deliveries for Feathermoon and {zone:1446}."] = "",
+	["Back to the port. Take {npc:259961}'s ship jobs, and {npc:255897}'s deliveries for Feathermoon and {zone:1446}."] = "Limana dön. {npc:259961}'ın gemi işlerini ve {npc:255897}'ın Feathermoon ile {zone:1446} teslimatlarını al.",
 	-- {quest:95219} From Port to Port · {area:1116} Feathermoon Stronghold
-	["{quest:95219}: for {area:1116}, keep it"] = "",
+	["{quest:95219}: for {area:1116}, keep it"] = "{quest:95219}: {area:1116} için, elinde tut",
 	-- {quest:95295} I Know a Guy · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
-	["{quest:95295}: for {npc:3945} in {area:35} on 40-50/05, keep it"] = "",
+	["{quest:95295}: for {npc:3945} in {area:35} on 40-50/05, keep it"] = "{quest:95295}: 40-50/05'te {area:35}'deki {npc:3945} için, elinde tut",
 	-- {quest:95296} Shipping and Handling · {area:977} Steamwheedle Port · {zone:1446} Tanaris
-	["{quest:95296}: for {area:977} in {zone:1446}, keep it"] = "",
+	["{quest:95296}: for {area:977} in {zone:1446}, keep it"] = "{quest:95296}: {zone:1446}'teki {area:977} için, elinde tut",
 
 	-- Step 104: The pirates' ships
 	["The pirates' ships"] = "Korsan gemileri",
@@ -554,11 +554,11 @@ return {
 
 	-- Step 105: Powderfuse Port
 	-- {area:16724} Farholde Keep · {area:144} Thelsamar · {zone:1418} Badlands
-	["Down to the port to hand in Whizzbuzz's ship jobs, then ride back to {area:16724} (keep your Hearthstone at {area:144} for the {zone:1418} guide)."] = "",
+	["Down to the port to hand in Whizzbuzz's ship jobs, then ride back to {area:16724} (keep your Hearthstone at {area:144} for the {zone:1418} guide)."] = "Whizzbuzz'ın gemi işlerini teslim etmek için limana in, sonra {area:16724}'e geri dön (Hearthstone'un {zone:1418} rehberi için {area:144}'da bağlı kalsın).",
 
 	-- Step 106: Farholde Keep
 	-- {area:16724} Farholde Keep · {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
-	["Back to {area:16724}: turn in to {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "",
+	["Back to {area:16724}: turn in to {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "{area:16724}'e dön: girerken {npc:260070}'a, sonra kaledeki {npc:257558} ve {npc:257591}'a teslim et.",
 
 	-- Step 108: Demar Brant
 	-- {quest:94893} Delivering Closure · {npc:278088} Abigail Lawson · {zone:1453} Stormwind

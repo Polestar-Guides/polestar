@@ -24,11 +24,11 @@ return {
 	-- Step 3: Tranquil Gardens Cemetery
 	-- {npc:511} Insane Ghoul · {area:121} Tranquil Gardens Cemetery · {area:42} Darkshire · {quest:101} The Totem of Infliction
 	-- plural, as words: Skeletal Warriors = {npc:48} Skeletal Warrior · Skeleton Fingers = {item:2378} Skeleton Finger
-	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for {quest:101}."] = "",
+	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for {quest:101}."] = "{npc:511} (26), {area:42}'ın güneyindeki {area:121}'nin yanındaki küçük mezar odasında saklanır; cam içeridedir. Dışarıdaki Skeletal Warrior, Mage ve Horror'lar (20-24) {quest:101} için Skeleton Finger düşürür.",
 	-- {item:1946} Mary's Looking Glass
 	["{item:1946}; inside"] = "{item:1946}; içeride",
 	-- {item:2378} Skeleton Finger
-	["{item:2378}, from the Tranquil Gardens skeletons"] = "",
+	["{item:2378}, from the Tranquil Gardens skeletons"] = "{item:2378}, Tranquil Gardens iskeletlerinden",
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}: {zone:1431} yaratıklarından nadiren düşer",
 
@@ -48,10 +48,10 @@ return {
 	["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
 	-- {npc:311} Sven Yorgen · {area:94} Raven Hill · {quest:57} The Night Watch · {npc:522} Mor'Ladim
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Ghoul Fangs = {item:1129} Ghoul Fang · Skeletal Fiends = {npc:531} Skeletal Fiend · Skeletal Horrors = {npc:202} Skeletal Horror
-	["On the way west to {npc:311}: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of {area:94} for {quest:57}. {npc:522} (35, elite) wanders the western graves: keep away from him."] = "",
+	["On the way west to {npc:311}: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of {area:94} for {quest:57}. {npc:522} (35, elite) wanders the western graves: keep away from him."] = "Batıya, {npc:311}'a giderken: Flesh Eater'lar (24-25) Ghoul Fang'lar için mezarlığın doğu kenarında, Skeletal Fiend'ler ve Skeletal Horror'lar (23-25) {quest:57} için {area:94}'in kuzeyindeki güney yarısında dolaşır. {npc:522} (35, elit) batıdaki mezarlarda gezer: ondan uzak dur.",
 	-- {item:1129} Ghoul Fang
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater
-	["{item:1129}, from the Flesh Eaters on the eastern edge"] = "",
+	["{item:1129}, from the Flesh Eaters on the eastern edge"] = "{item:1129}, doğu kenarındaki Flesh Eater'lardan",
 
 	-- Step 8: Gooey Spider Legs
 	-- plural, as words: Gooey Spider Legs = {item:2251} Gooey Spider Leg
@@ -121,7 +121,7 @@ return {
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:948} Rotted One · {spell:3428} Summon Flesh Eating Worms · {npc:503} Lord Malathrom · {npc:771} Commander Felstrom · {npc:1200} Morbent Fel
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader
 	-- was: ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}'nin kuzey yarısındaki her ghoul kaburga düşürebilir: Flesh Eaters ve Bone Chewers (24-27) daha kolay ölür; Plague Spreaders ve Brain Eaters (27-29) da düşürür. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nDikkat: {npc:948} ölürken {spell:3428} büyüsünü yapar, bu da ek yaratıklar getirir.\nDikkat: İkisi de nadir yaratık olan {npc:503} (31) ve {npc:771} (32) mezarlığın kuzeyinde ve batısında dolaşır, {npc:1200} (32, elit) de batı ucundaki evde durur: onlara bulaşma."
-	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "",
+	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}'nin kuzeydoğu kenarındaki her ghoul bir kaburga düşürebilir: Flesh Eater'lar ve Bone Chewer'lar (24-27) daha kolaydır; Plague Spreader'lar (27-28) da aynı kenarda dolaşır. Elit {npc:522} güneydeki mezarlarda gezer: ondan uzak dur.\nDikkat: bir {npc:948} ölürken {spell:3428} kullanır; bu da ek yaratık getirir.\nDikkat: ikisi de nadir olan {npc:503} (31) ve {npc:771} (32) mezarlığın kuzeyinde ve batısında dolaşır, {npc:1200} (32, elit) ise batı kenarındaki evden ayrılmaz: onlara dokunma.",
 	-- {npc:604} Plague Spreader · {quest:58} The Night Watch
 	["{npc:604}, for {quest:58}"] = "{npc:604}, {quest:58} görevi için",
 
@@ -134,7 +134,7 @@ return {
 	["Skeletal Raiders"] = "Skeletal Raiders",
 	-- {area:492} Raven Hill Cemetery · {npc:311} Sven Yorgen · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Skeletal Raiders = {npc:1110} Skeletal Raider
-	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "",
+	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "28. seviyeden itibaren: {npc:311}'un kampının hemen doğusunda, {area:492}'nin kuzey mezarlarındaki Skeletal Raider, Healer ve Warder'ları öldür.\nDikkat: Warder'lar 28-29. seviyedir ve iskeletler birbirine yakın durur: tek tek çek.\nDikkat: elit {npc:522} (35) güneydeki mezarlarda, {npc:771} (32, nadir) batı kısmında dolaşır: ikisine de dikkat et.",
 	-- {npc:1110} Skeletal Raider
 	["{npc:1110} (northern graves)"] = "{npc:1110} (kuzey mezarları)",
 	-- {npc:787} Skeletal Healer
@@ -170,15 +170,15 @@ return {
 
 	-- Step 32: Brother Paxton: Rethban Ore
 	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "{zone:1453}'e geçmeden önce kuzeye, {area:24}'e kısaca uğrayıp {quest:347}'yi {npc:951}'a ver.",
 	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
 	["{npc:951}, inside {area:24}"] = "{npc:951}, {area:24} içinde",
 	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "{quest:346}, {zone:1453}'in {object:2098} bölümünde",
 
 	-- Step 33: Brother Paxton: Return to Kristoff
 	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "{quest:346}: 347 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 34: Caretaker Folsom
 	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
@@ -224,7 +224,7 @@ return {
 
 	-- Step 43: Master Mathias Shaw
 	-- {object:2100} Old Town
-	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "Mathias Shaw, {object:2100}'daki SI:7'de, Rogue eğitmeninin hemen yanındadır.",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Poisons ve {item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil

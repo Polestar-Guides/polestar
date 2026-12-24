@@ -9,7 +9,7 @@ return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Önce {zone:1446} ({area:976} teslimleri), sonra Un'Goro. 49-50. seviye karakterler için, ama buradaki görevlerin çoğu 51-53. seviye: bu kasıtlı, verdikleri XP için. Bu ilk ziyaret kraterin doğu yarısında kalır; oradaki hayvanlar 48-52 seviyesinde, o yüzden onları tek tek çek; pylon'lar, kemikler ve kovan yaklaşık 54. seviyedeki sonraki Un'Goro ziyaretine kalıyor."
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Önce {zone:1446} ({area:976} teslimleri), sonra Un'Goro. 49-50. seviye karakterler için; ama buradaki görevlerin çoğu 51-53. seviye: verdikleri XP için bilerek seçildi. Bu ilk ziyaret, hayvanların 48-52. seviye olduğu doğu yarısında kalır, bu yüzden onları tek tek çek; batı pilonu, kemikler ve kovan, 54. seviye civarındaki sonraki Un'Goro ziyaretini bekler.",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -22,21 +22,21 @@ return {
 
 	-- Step 4: Sully McCleary
 	-- {npc:260146} Sully McCleary
-	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "",
+	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "{npc:260146}, Theramore'un içindedir: onunla iskelede konuş, batıya, kule yoluna kadar takip et ve Mage Tower'da konuşmaları dinle (elit devam görevi The Secret Prison'ı atla).",
 
 	-- Step 5: Sully McCleary: Follow-up
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: Follow-up"] = "",
+	["{npc:260146}: Follow-up"] = "{npc:260146}: Devam görevi",
 	-- {npc:260146} Sully McCleary
 	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "{npc:260146}: 95194 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 6: Overdue Package
 	-- {object:174728} Damaged Crate · {item:11724} Overdue Package · {npc:4706} Razzeric · {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate
-	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "",
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "Theramore'dan yol boyunca hemen batıya, Goodsteel'in {item:11724} görevi için 54.0,55.8'deki {object:174728}'e git ve hemen yanındaki, 54.1,56.5'teki {object:20727}'ten {npc:4706}'in {item:5862}'ını al.",
 
 	-- Step 7: Bloodfen Burrow
 	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
-	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "{object:2555} için güneybatıya, {area:498}'a (31.1,66.0) devam et ({zone:1425}'a geri gönderen üçüncü bölümü alma).",
 
 	-- Step 8: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
@@ -45,9 +45,9 @@ return {
 
 	-- Step 9: Mirage Raceway
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4706} Razzeric · {item:5862} Seaforium Booster
-	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "",
+	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "{npc:4706}'in {item:5862}'ını teslim etmek için {area:976}'dan bir dakika kuzeye, {area:439}'a çık, sonra doğruca {area:976}'a geri dön.",
 	-- {npc:4706} Razzeric · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "",
+	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "{npc:4706}: {quest:1188}, {area:976}'daki {npc:4708} için",
 
 	-- Step 10: Mirage Raceway: Safety First
 	-- {npc:4706} Razzeric
@@ -58,21 +58,21 @@ return {
 	["The flight lands in {area:976}."] = "Uçuş {area:976}'da iner.",
 
 	-- Step 14: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Sprinkle",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "",
+	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "{zone:1425} gölünden aldığın {item:8526}'ı Sprinkle'a teslim et.",
 
 	-- Step 15: Delivery for Marin
 	-- {npc:7564} Marin Noggenfogger
-	["Take Sprinkle's delivery right beside her to {npc:7564}."] = "",
+	["Take Sprinkle's delivery right beside her to {npc:7564}."] = "Sprinkle'ın teslimatını hemen yanındaki {npc:7564}'a götür.",
 
 	-- Step 17: Gadgetzan: desert quests
 	-- {area:976} Gadgetzan
-	["{area:976}: desert quests"] = "",
+	["{area:976}: desert quests"] = "{area:976}: çöl görevleri",
 	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {npc:11758} Andi Lynn · {npc:7763} Curgle Cranklehop
-	["Before riding out into the desert, grab the remaining {area:976} quests from {npc:7876}, {npc:11758} and {npc:7763}."] = "",
+	["Before riding out into the desert, grab the remaining {area:976} quests from {npc:7876}, {npc:11758} and {npc:7763}."] = "Çöle çıkmadan önce kalan {area:976} görevlerini {npc:7876}, {npc:11758} ve {npc:7763}'tan al.",
 	-- {npc:7763} Curgle Cranklehop · {quest:3022} Handle With Care · {area:702} Rut'theran Village · {zone:1448} Felwood
-	["{npc:7763}: {quest:3022}, for {area:702} on the {zone:1448} guide"] = "",
+	["{npc:7763}: {quest:3022}, for {area:702} on the {zone:1448} guide"] = "{npc:7763}: {quest:3022}, {zone:1448} rehberinde {area:702} için",
 
 	-- Step 18: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -90,7 +90,7 @@ return {
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}: bunları karşına çıktıkça öldür",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "Gnarled Thistleshrub ve Rootshaper'lar için batıya, {quest:3362}'ye gir.\nDikkat: thistleshrub'lar çok dolaşır, bu yüzden kolayca fazladan yaratık çekebilirsin.",
 
 	-- Step 21: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -161,9 +161,9 @@ return {
 
 	-- Step 32: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil
-	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
+	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "Fandral'ın görevini 47'de aldıysan doğu ormanının çevresindeki yaratıklardan ve toprak yığınlarından {quest:3764} topla.",
 	-- {quest:3764} Un'Goro Soil
-	["{quest:3764}, from creatures and dirt piles"] = "",
+	["{quest:3764}, from creatures and dirt piles"] = "{quest:3764}, yaratıklardan ve toprak yığınlarından",
 
 	-- Step 33: Lakkari Tar Pits
 	-- plural, as words: Tar Lords = {npc:6519} Tar Lord
@@ -173,26 +173,26 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, yerin altında",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Northern Pylon"] = "",
+	["{npc:9117}, below ground: Northern Pylon"] = "{npc:9117}, yer altında: Northern Pylon",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Eastern Pylon"] = "",
-	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
+	["{npc:9117}, below ground: Eastern Pylon"] = "{npc:9117}, yer altında: Eastern Pylon",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "The Western Pylon'u (4288) 54. seviye civarındaki ikinci Un'Goro ziyaretine bırak: çevresindeki yaşlı hayvanlar 53-55. seviyedir.",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "{zone:1444}'taki {npc:7775} için: elinde tut",
 
 	-- Step 35: Northern Pylon
 	["Northern Pylon"] = "Northern Pylon",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
-	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "{area:541}'dan kuzey sırtı boyunca doğuya, {object:164955}'a git. Tıklarken Pterrordax'lara (50-52) mesafe bırak.",
 
 	-- Step 36: Eastern Pylon
 	["Eastern Pylon"] = "Doğu pylon'u",
 	-- {object:164957} Eastern Crystal Pylon
-	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "Doğu kenarını ormanın üstünden güneydoğuya, {object:164957}'a kadar izle.",
 
 	-- Step 37: Marshal's Refuge
 	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
-	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "{area:541}'daki mağarada bulunan {npc:9117}'ye geri dön.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Fly to {area:392}"] = "{area:392}'e uç",

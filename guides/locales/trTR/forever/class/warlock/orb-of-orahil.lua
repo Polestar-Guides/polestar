@@ -62,16 +62,16 @@ return {
 
 	-- Step 10: Return to Menara Voidrender
 	-- {npc:6266} Menara Voidrender
-	["Return to {npc:6266}"] = "",
+	["Return to {npc:6266}"] = "{npc:6266}'a dön",
 	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "Arındırılmış küreyle {area:392}'in üstündeki kulede bulunan {npc:6266}'a dön.",
 
 	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
 	-- {item:15108} Orb of Dar'Orahil
 	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Temizlenmiş küreyle {area:392}'in üstündeki kulede bulunan {npc:6266}'a dön. Felhound yolundaysan son görevini kabul et ve o {item:15108}'i tamamlarken yanında bekle (ona saldırma: görev günlüğü bunu öldürme olarak gösterir), sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç."
-	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Felhound yolunda, son görevini kabul et ve {item:15108}'ı tamamlarken yanında bekle (ona saldırma: görev günlüğü buna öldürme der), sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç.",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "{npc:6266} küreyi yaparken yanında bekle",
 

@@ -25,9 +25,9 @@ return {
 
 	-- Step 3: Buy Flint and Tinder
 	-- {item:4471} Flint and Tinder
-	["Buy {item:4471}"] = "",
+	["Buy {item:4471}"] = "{item:4471} satın al",
 	-- plural, as words: Basic Campfire Kits = {item:279981} Basic Campfire Kit
-	["A tool in your bags for Basic Campfire Kits."] = "",
+	["A tool in your bags for Basic Campfire Kits."] = "Basic Campfire Kit'ler için çantanda bulunması gereken bir alet.",
 
 	-- Step 4: Craft 5 Basic Campfire Kits
 	-- plural, as words: Basic Campfire Kits = {item:279981} Basic Campfire Kit
@@ -84,7 +84,7 @@ return {
 	-- Step 15: Get 1 Strange Dust
 	-- {item:10940} Strange Dust
 	["Get 1 {item:10940}"] = "1 {item:10940} edin",
-	["Limited stock: vendor, disenchanting or Auction House."] = "",
+	["Limited stock: vendor, disenchanting or Auction House."] = "Sınırlı stok: satıcı, disenchant ya da Auction House.",
 
 	-- Step 16: Craft 1 Enchanted Lute
 	-- {item:279976} Enchanted Lute
@@ -104,7 +104,7 @@ return {
 	-- {item:4361} Copper Tube
 	["Get 1 {item:4361}"] = "1 {item:4361} edin",
 	-- {skill:202} Engineering
-	["Limited stock: vendors, {skill:202} 50, Auction House."] = "",
+	["Limited stock: vendors, {skill:202} 50, Auction House."] = "Sınırlı stok: satıcılar, {skill:202} 50, Auction House.",
 
 	-- Step 20: Craft 1 Reagent Bot
 	-- {item:279950} Reagent Bot
@@ -126,7 +126,7 @@ return {
 
 	-- Step 24: Learn Faction Banner
 	-- {spell:1263425} Faction Banner
-	["Learn {spell:1263425}"] = "",
+	["Learn {spell:1263425}"] = "{spell:1263425} öğren",
 	-- {skill:197} Tailoring
 	["A camp item: needs {skill:197} skill 20."] = "Bir kamp eşyası: {skill:197} beceri seviyesinin 20 olması gerekir.",
 
@@ -252,7 +252,7 @@ return {
 
 	-- Step 56: Place your Faction Banner by the campfire
 	-- {item:279973} Faction Banner
-	["Place your {item:279973} by the campfire"] = "",
+	["Place your {item:279973} by the campfire"] = "{item:279973}'ını kamp ateşinin yanına yerleştir",
 
 	-- Step 57: Place your Faction Banner by the campfire
 	-- {item:279972} Faction Banner

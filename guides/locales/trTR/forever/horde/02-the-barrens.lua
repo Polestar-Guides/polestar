@@ -24,11 +24,11 @@ return {
 
 	-- Step 5: Far Watch Post
 	-- {area:814} Southfury River · {area:379} Far Watch Post · {zone:1413} The Barrens · {npc:3337} Kargal Battlescar · {quest:809} Ak'Zeloth · {npc:5810} Uzzek · {quest:924} The Demon Seed · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire
-	["Back west to the road and over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together. Orcs and Trolls: after taking {quest:924} from {quest:809}, grab a {item:4986} beside him (30-minute timer) for the {object:3525} north of the Crossroads."] = "",
+	["Back west to the road and over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together. Orcs and Trolls: after taking {quest:924} from {quest:809}, grab a {item:4986} beside him (30-minute timer) for the {object:3525} north of the Crossroads."] = "Batıya, yola geri dön ve {area:814} köprüsünü geç: {area:379} hemen üstünde, {zone:1413} tarafındadır. {npc:3337}, {quest:809} ve {npc:5810} birlikte durur. Orc'lar ve Trol'ler: {quest:809}'tan {quest:924} görevini aldıktan sonra Crossroads'un kuzeyindeki {object:3525} için yanındaki {item:4986}'u al (30 dakikalık süre).",
 	-- {quest:809} Ak'Zeloth · {npc:3337} Kargal Battlescar · {npc:3216} Neeru Fireblade · {zone:1454} Orgrimmar
 	["{quest:809}, beside {npc:3337}: from {npc:3216} in {zone:1454}"] = "{quest:809}, {npc:3337}'ın yanında: {zone:1454}'daki {npc:3216}'den",
 	-- {quest:809} Ak'Zeloth · {item:4986} Flawed Power Stone
-	["{quest:809}: grab a {item:4986} beside him"] = "",
+	["{quest:809}: grab a {item:4986} beside him"] = "{quest:809}: yanındaki {item:4986}'u al",
 
 	-- Step 6: Far Watch Post
 	-- {zone:1454} Orgrimmar · {zone:1411} Durotar · {area:814} Southfury River · {npc:5810} Uzzek · {area:379} Far Watch Post
@@ -56,9 +56,9 @@ return {
 
 	-- Step 10: The Demon Seed
 	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed
-	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "",
+	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "{item:4986}'un etkinken Crossroads'tan kuzeye, {area:384}'e çık: Burning Blade tarikatçılarının (10-14) arasından dövüşerek tepedeki {object:3525}'a ulaş ve {object:3524}'i yok et.",
 	-- {object:3525} Altar of Fire · {area:384} Dreadmist Peak
-	["{object:3525}, on {area:384}"] = "",
+	["{object:3525}, on {area:384}"] = "{object:3525}, {area:384} üzerinde",
 
 	-- Step 11: Thun'grim Firegaze
 	-- {npc:5878} Thun'grim Firegaze · {area:392} Ratchet
@@ -84,7 +84,7 @@ return {
 
 	-- Step 15: Far Watch Post: The Demon Seed
 	-- {quest:924} The Demon Seed · {npc:3521} Ak'Zeloth · {area:379} Far Watch Post
-	["Just east of the Razormane camp, hand {quest:924} back to {npc:3521} at {area:379}."] = "",
+	["Just east of the Razormane camp, hand {quest:924} back to {npc:3521} at {area:379}."] = "Razormane kampının hemen doğusunda, {quest:924} görevini {area:379}'taki {npc:3521}'a geri teslim et.",
 
 	-- Step 17: Telf Joolam
 	-- {npc:5900} Telf Joolam · {item:6636} Fire Sapta · {npc:5893} Minor Manifestation of Fire · {item:6655} Glowing Ember
@@ -206,7 +206,7 @@ return {
 	-- plural, as words: Razormane Flesheaters = {npc:267308} Razormane Flesheater
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:267307} (level 20 elite) needs a group of 3 and sits deep in the cave under {area:1699}, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone."] = "Bunlar elit yaratıklar: grup kurman önerilir, birlikte yapacak oyuncular ara. {npc:267307} (20. seviye elit) 3 kişilik bir grup ister ve Razormane Flesheaters ve Berserkers'ın (18-19, elit) ötesinde, {area:1699} altındaki mağaranın derinliklerinde bekler. Yalnızsan atla.",
 	-- {area:1699} Thorn Hill
-	["{area:1699} cave"] = "",
+	["{area:1699} cave"] = "{area:1699} mağarası",
 
 	-- Step 45: The Crossroads
 	-- {npc:3338} Sergra Darkthorn · {npc:3429} Thork · {npc:3449} Darsok Swiftdagger · {npc:3432} Mankrik · {npc:3448} Tonga Runetotem · {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis · {area:383} Dry Hills · {quest:853} Apothecary Zamah · {zone:1456} Thunder Bluff
@@ -277,7 +277,7 @@ return {
 	-- {item:15877} Shrine Bauble · {object:177785} Bauble Container
 	["{item:15877}, from a {object:177785} in the lake"] = "{item:15877}, göldeki bir {object:177785}'dan",
 	-- {area:2362} Shrine of Remulos · {npc:11799} Tajarri
-	["At the {area:2362} terrace, beside {npc:11799}"] = "",
+	["At the {area:2362} terrace, beside {npc:11799}"] = "{area:2362} terasında, {npc:11799}'nin yanında",
 	-- {npc:11799} Tajarri · {area:2362} Shrine of Remulos
 	["{npc:11799}, at the {area:2362}"] = "{npc:11799}, {area:2362} tapınağında",
 	-- {quest:30} Trial of the Sea Lion · {area:382} Sludge Fen · {area:287} Hillsbrad
@@ -304,7 +304,7 @@ return {
 	-- Step 63: Ratchet
 	-- {npc:3292} Brewmaster Drohn · {npc:3682} Vrang Wildgore · {area:378} Camp Taurajo
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["{npc:3292}: tusks and kidneys below {npc:3682}'s camp, horn from Stormsnouts near {area:378}"] = "",
+	["{npc:3292}: tusks and kidneys below {npc:3682}'s camp, horn from Stormsnouts near {area:378}"] = "{npc:3292}: dişler ve böbrekler {npc:3682}'un kampının altında, boynuz {area:378} yakınındaki Stormsnout'lardan",
 
 	-- Step 64: Ratchet
 	-- {npc:3442} Sputtervalve · {quest:1483} Ziz Fizziks · {area:1076} Webwinder Path
@@ -357,7 +357,7 @@ return {
 
 	-- Step 77: Wenikee Boltbucket
 	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "Crossroads'tan {area:382}'e doğru yol boyunca kuzeye: {npc:9316}, yolun yanındaki kampındadır.",
 
 	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
@@ -382,16 +382,16 @@ return {
 
 	-- Step 83: Wenikee Boltbucket
 	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
-	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "Madenden batıya, {npc:9316}'ın kampına, sonra {npc:261366} ve {quest:876} için batıya, {area:383}'a doğru.",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "Elinde tut: {quest:3923}, {zone:1454}'ın {object:172958} kesimindedir; 20. seviyedeki {zone:1454} gezisinde",
 
 	-- Step 84: Chen's Empty Keg: lions and plainstriders
 	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
+	["{quest:821}: lions and plainstriders"] = "{quest:821}: aslanlar ve plainstrider'lar",
 	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "Savannah Prowler'lar (14-15) ve Ornery Plainstrider'lar (16-17), {area:383}'a giderken {npc:9316}'ın batısındaki ovalarda dolaşır: dişleri ve böbrekleri burada topla.",
 
 	-- Step 85: Walton
 	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
@@ -408,7 +408,7 @@ return {
 	-- Step 88: The Barrens: kill these as you meet them
 	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
 	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "Kuzeye, {area:383} tepelerine: batıdaki tepelerde Witchwing harpilerine {quest:876} önderlik eder.\nDikkat: İçeri giden yol, gizlenmiş Harpy Ambushers'ın ve devriye gezen elit bir harpinin yanından geçer."
-	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "{npc:261366}'dan {area:383} sırtı boyunca batıya: {quest:876} (seviye 20), batıdaki tepelerde Witchwing harpilerine önderlik eder.\nDikkat: içeri giden yol, gizlenmiş Harpy Ambusher'ların ve devriye gezen elit bir harpinin yanından geçer.",
 	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
 	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
 	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "{quest:865}, hâlâ açıksa: Sunscale Scytheclaws, {npc:3682}'un kampının aşağısında aslanların arasında dolaşır",
@@ -447,10 +447,10 @@ return {
 	-- Step 96: Chen's Empty Keg: Stormsnouts
 	-- {quest:821} Chen's Empty Keg
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["{quest:821}: Stormsnouts"] = "",
+	["{quest:821}: Stormsnouts"] = "{quest:821}: Stormsnout'lar",
 	-- {area:1700} Agama'gor · {area:378} Camp Taurajo · {item:4895} Thunder Lizard Horn
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["Stormsnouts (18-19) roam the plains just west of {area:1700} and north of {area:378}: kill them for the {item:4895} on the way back north to the Crossroads."] = "",
+	["Stormsnouts (18-19) roam the plains just west of {area:1700} and north of {area:378}: kill them for the {item:4895} on the way back north to the Crossroads."] = "Stormsnout'lar (18-19) {area:1700}'un hemen batısındaki ve {area:378}'nun kuzeyindeki ovalarda dolaşır: kuzeye, Crossroads'a dönerken {item:4895} için onları öldür.",
 
 	-- Step 97: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran · {item:5075} Blood Shard · {npc:3430} Mangletooth · {area:378} Camp Taurajo
@@ -467,7 +467,7 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "{area:1637}'a uç",
 	-- {area:1637} Orgrimmar · {area:385} Northwatch Hold · {area:392} Ratchet
-	["Train your level 20 ranks in {area:1637} before {area:385}: fly from the Crossroads flight master, then fly on to {area:392}."] = "",
+	["Train your level 20 ranks in {area:1637} before {area:385}: fly from the Crossroads flight master, then fly on to {area:392}."] = "{area:385}'dan önce 20. seviye büyülerini {area:1637}'da öğren: Crossroads uçuş ustasından uç, sonra {area:392}'e uç.",
 
 	-- Step 99: Orgrimmar
 	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
@@ -501,7 +501,7 @@ return {
 
 	-- Step 105: Fly to Ratchet
 	-- {area:392} Ratchet · {area:385} Northwatch Hold
-	["Fly to {area:392} for your hand-ins and {area:385}."] = "",
+	["Fly to {area:392} for your hand-ins and {area:385}."] = "Teslimlerin ve {area:385} için {area:392}'e uç.",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454} uçuş ustası",
 
@@ -511,14 +511,14 @@ return {
 
 	-- Step 108: Fly to Ratchet
 	-- {npc:2995} Tal · {area:392} Ratchet · {area:385} Northwatch Hold
-	["Fly from {npc:2995} on the central rise to {area:392} for your hand-ins and {area:385}."] = "",
+	["Fly from {npc:2995} on the central rise to {area:392} for your hand-ins and {area:385}."] = "Teslimlerin ve {area:385} için orta yükseltideki {npc:2995}'dan {area:392}'e uç.",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456} uçuş ustası",
 
 	-- Step 110: The Great Cat Spirit
 	-- {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {area:392} Ratchet
 	-- was: ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "Crossroads'tan {area:1638}'a uç ve 20. seviye rank'lerini öğren: {npc:3033} {area:1639} üzerindedir. Aynı gezide {zone:1450}'de {spell:499} ve {spell:526} gelir, sonra {npc:11798} seni buraya geri, oradan da {area:392}'e uçurur."
-	["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you fly on to {area:392}."] = "",
+	["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you fly on to {area:392}."] = "Crossroads'tan {area:1638}'a uç ve 20. seviye büyülerini öğren: {npc:3033}, {area:1639}'dadır. {spell:499} ve {spell:526} aynı yolculukta {zone:1450}'da gelir, sonra {npc:11798} seni buraya geri uçurur ve {area:392}'e uçarsın.",
 
 	-- Step 111: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
@@ -541,18 +541,18 @@ return {
 
 	-- Step 119: Ratchet
 	-- {npc:3446} Mebok Mizzyrix · {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
-	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "",
+	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "{npc:3446}: bu rehberin sonunda {area:1076} boyunca {object:19541}",
 
 	-- Step 120: Brewmaster Drohn
 	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet · {zone:1413} The Barrens
-	["{npc:3292} stands beside the inn in {area:392}. Keep his next keg errand for the southern {zone:1413} in the next {zone:1413} guide."] = "",
+	["{npc:3292} stands beside the inn in {area:392}. Keep his next keg errand for the southern {zone:1413} in the next {zone:1413} guide."] = "{npc:3292}, {area:392}'teki hanın yanındadır. Sonraki fıçı işini, sonraki {zone:1413} rehberinde güney {zone:1413} için sakla.",
 	-- {npc:3292} Brewmaster Drohn · {item:4896} Kodo Liver · {item:4897} Thunderhawk Saliva Gland · {zone:1413} The Barrens
 	-- plural, as words: Lightning Glands = {item:4898} Lightning Gland
-	["{npc:3292}: Lightning Glands, {item:4896} and {item:4897} in southern {zone:1413}, next {zone:1413} guide"] = "",
+	["{npc:3292}: Lightning Glands, {item:4896} and {item:4897} in southern {zone:1413}, next {zone:1413} guide"] = "{npc:3292}: sonraki {zone:1413} rehberinde, güney {zone:1413}'ta Lightning Gland'ler, {item:4896} ve {item:4897}",
 
 	-- Step 121: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet · {area:385} Northwatch Hold
-	["{npc:5901} waits on the hill south of {area:392}, on the way down to {area:385}."] = "",
+	["{npc:5901} waits on the hill south of {area:392}, on the way down to {area:385}."] = "{npc:5901}, {area:385}'a inerken {area:392}'in güneyindeki tepede bekler.",
 
 	-- Step 122: Northwatch Hold: kill these as you meet them
 	-- {area:385} Northwatch Hold
@@ -576,7 +576,7 @@ return {
 	-- Step 127: Ishamuhale
 	-- {area:392} Ratchet · {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree
 	-- was: ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "Büyük bir Sunscale raptor'u olan {quest:882}, yalnızca taze bir leşe gelir: bir zhevra'dan {item:10338} topla, sonra onu {area:392}'in kuzeybatısında, Crossroads yolunun kuzeyindeki {object:147538} yanında kullan ve geldiğinde hazır ol."
-	["Head west from {area:392} toward the Crossroads. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "",
+	["Head west from {area:392} toward the Crossroads. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "{area:392}'ten batıya, Crossroads'a doğru git. Büyük bir Sunscale raptoru olan {quest:882} yalnızca taze bir ava gelir: bir zhevra'dan {item:10338} al, {area:392}'in kuzeybatısında, yolun kuzeyindeki {object:147538}'ye bırak ve geldiğinde hazır ol.",
 	-- {item:10338} Fresh Zhevra Carcass
 	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
 	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}, herhangi bir zhevra'dan; ağacın çevresinde Zhevra Chargers otlar",
@@ -585,7 +585,7 @@ return {
 
 	-- Step 128: The Crossroads
 	-- {object:147538} Dead Tree
-	["Continue west from the {object:147538} into the Crossroads (or use your hearthstone if it is ready)."] = "",
+	["Continue west from the {object:147538} into the Crossroads (or use your hearthstone if it is ready)."] = "{object:147538}'den batıya, Crossroads'a devam et (ya da hazırsa Hearthstone'unu kullan).",
 
 	-- Step 129: Gazrog
 	-- {npc:3464} Gazrog
@@ -676,9 +676,9 @@ return {
 	-- Step 151: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3429} Thork · {npc:3428} Korran
 	-- was: ["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3428} west of the north gate."] = "{area:458} yolundan kuzeye, Crossroads'a: güney kapısında {npc:3448}, hanın yanında {npc:3432}, kuzey kapısının batısında {npc:3428}."
-	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3429} on the tower platform, {npc:3428} west of the north gate."] = "",
+	["North up the {area:458} to the Crossroads: {npc:3448} at the south gate, {npc:3432} by the inn, {npc:3429} on the tower platform, {npc:3428} west of the north gate."] = "{area:458}'dan kuzeye, Crossroads'a: {npc:3448} güney kapısında, {npc:3432} hanın yanında, {npc:3429} kule platformunda, {npc:3428} kuzey kapısının batısındadır.",
 	-- {npc:3429} Thork · {area:1703} Mor'shan Rampart
-	["{npc:3429}, on the tower: Kadrak at the {area:1703}, next guide"] = "",
+	["{npc:3429}, on the tower: Kadrak at the {area:1703}, next guide"] = "{npc:3429}, kulede: {area:1703}'taki Kadrak, sonraki rehber",
 	-- {npc:3428} Korran · {quest:868} Egg Hunt · {zone:1413} The Barrens · {area:378} Camp Taurajo
 	["{npc:3428}, west of the north gate: keep {quest:868}, its eggs lie on the next {zone:1413} guide's walk south from {area:378}, at about 25"] = "{npc:3428}, kuzey kapısının batısında: {quest:868} görevini elinde tut, yumurtaları bir sonraki {zone:1413} rehberinde {area:378}'dan güneye yürüyüşte, yaklaşık 25. seviyede",
 
@@ -728,17 +728,17 @@ return {
 	["{area:1076}: kill these as you meet them"] = "{area:1076}: karşılaştıkça bunları öldür",
 	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "{area:2539}'den yolu kuzeye izle: {npc:11858} ve Grimtotem Brute'ları yolun dönemecini tutar, Deepmoss Creeper'lar patikanın iki yanındaki ağlarda pusudadır. Giderken {npc:3446} için ağların arasından {object:19541} topla.",
 	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
-	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
+	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "{object:19541}, Besseleth'ten uzakta, doğu {area:1076} boyunca",
 
 	-- Step 162: Webwinder Path: Deepmoss Venomspitters
 	-- {area:1076} Webwinder Path
 	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
-	["{area:1076}: Deepmoss Venomspitters"] = "",
+	["{area:1076}: Deepmoss Venomspitters"] = "{area:1076}: Deepmoss Venomspitter'lar",
 	-- {area:1076} Webwinder Path
 	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
-	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "",
+	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "Güneybatı ağındaki Besseleth'ten (21, elit) uzakta, doğu {area:1076} boyunca Deepmoss Venomspitter'ları öldür.",
 
 	-- Step 163: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag

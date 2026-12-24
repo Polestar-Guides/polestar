@@ -7,85 +7,85 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["Windshapers Reputation"] = "",
+	["Windshapers Reputation"] = "Windshapers itibarı",
 	-- {npc:276171} Oura Stormspinner · {area:17045} Skywatcher Plateau · {zone:2521} Zephras Isle
-	["Cloth donations at {npc:276171} on {area:17045} and the optional {zone:2521} quest hubs, all paying full reputation at any level in Forever."] = "",
+	["Cloth donations at {npc:276171} on {area:17045} and the optional {zone:2521} quest hubs, all paying full reputation at any level in Forever."] = "{area:17045}'daki {npc:276171}'a kumaş bağışları ve isteğe bağlı {zone:2521} görev merkezleri; hepsi Forever'da her seviyede tam itibar verir.",
 	-- {faction:2778} Windshapers
-	["Exalted with the {faction:2778} (Horde Skyborne faction)"] = "",
+	["Exalted with the {faction:2778} (Horde Skyborne faction)"] = "{faction:2778} ile Exalted (Horde Skyborne topluluğu)",
 	-- {faction:2778} Windshapers · {zone:2521} Zephras Isle
-	["About 2,500 {faction:2778} reputation from optional {zone:2521} quests (open to all Horde races)"] = "",
+	["About 2,500 {faction:2778} reputation from optional {zone:2521} quests (open to all Horde races)"] = "İsteğe bağlı {zone:2521} görevlerinden yaklaşık 2.500 {faction:2778} itibarı (bütün Horde ırklarına açık)",
 
 	-- Step 1: Oura Stormspinner, the cloth quartermaster
 	-- {npc:276171} Oura Stormspinner
-	["{npc:276171}, the cloth quartermaster"] = "",
+	["{npc:276171}, the cloth quartermaster"] = "{npc:276171}, kumaş levazımcısı",
 	-- {npc:276171} Oura Stormspinner · {faction:2778} Windshapers · {area:17045} Skywatcher Plateau · {zone:1412} Mulgore · {zone:1456} Thunder Bluff · {item:14047} Runecloth · {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:2521} Zephras Isle
-	["{npc:276171} takes cloth for the {faction:2778}; she stands on {area:17045} in northern {zone:1412}, north-west of {zone:1456}. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, Additional Runecloth pays 50 for every 20 {item:14047}, as often as you like. The Auction House is the quickest source of cloth. {faction:2778} is not linked to the four classic Horde cities, so {zone:1454}, {zone:1456}, {zone:1458} and Darkspear gains do not spill over to it. Forever pays low-level quests in full at any level, so the optional {zone:2521} hubs after Wool pay full reputation whenever you visit (about 2,500 reputation in all), followed by Silk, Mageweave, {item:14047} and Additional Runecloth to Exalted. Legacy Diplomat adds up to 10% to every gain."] = "",
+	["{npc:276171} takes cloth for the {faction:2778}; she stands on {area:17045} in northern {zone:1412}, north-west of {zone:1456}. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, Additional Runecloth pays 50 for every 20 {item:14047}, as often as you like. The Auction House is the quickest source of cloth. {faction:2778} is not linked to the four classic Horde cities, so {zone:1454}, {zone:1456}, {zone:1458} and Darkspear gains do not spill over to it. Forever pays low-level quests in full at any level, so the optional {zone:2521} hubs after Wool pay full reputation whenever you visit (about 2,500 reputation in all), followed by Silk, Mageweave, {item:14047} and Additional Runecloth to Exalted. Legacy Diplomat adds up to 10% to every gain."] = "{npc:276171}, {faction:2778} için kumaş alır; kuzey {zone:1412}'da, {zone:1456}'ın kuzeybatısındaki {area:17045}'dadır. İlk kez verilen her 60'lık Wool, Silk, Mageweave ve {item:14047} bağışı bir kereliğine 150 itibar verir; {item:14047} bağışından sonra Additional Runecloth, istediğin kadar, her 20 {item:14047} için 50 verir. En hızlı kumaş kaynağı Auction House'tur. {faction:2778}, dört klasik Horde şehrine bağlı değildir; bu yüzden {zone:1454}, {zone:1456}, {zone:1458} ve Darkspear kazançları ona yansımaz. Forever düşük seviyeli görevleri her seviyede tam öder, bu yüzden Wool'dan sonraki isteğe bağlı {zone:2521} görev merkezleri ne zaman gidersen git tam itibar verir (toplam yaklaşık 2.500 itibar); ardından Silk, Mageweave, {item:14047} ve Exalted'a kadar Additional Runecloth gelir. Legacy Diplomat her kazanca en çok %10 ekler.",
 	-- {item:2592} Wool Cloth · {zone:1440} Ashenvale · {zone:1413} Barrens · {area:287} Hillsbrad
-	["{item:2592}: Thistlefur furbolgs in {zone:1440}, or humanoids in the {zone:1413} and {area:287}"] = "",
+	["{item:2592}: Thistlefur furbolgs in {zone:1440}, or humanoids in the {zone:1413} and {area:287}"] = "{item:2592}: {zone:1440}'daki Thistlefur furbolgları ya da {zone:1413} ve {area:287}'taki insansılar",
 
 	-- Step 2: Skyboat from Thunder Bluff (optional Zephras Isle hubs)
 	-- {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle
-	["Skyboat from {zone:1456} (optional {zone:2521} hubs)"] = "",
+	["Skyboat from {zone:1456} (optional {zone:2521} hubs)"] = "{zone:1456}'tan gök gemisi (isteğe bağlı {zone:2521} görev merkezleri)",
 	-- {zone:2521} Zephras Isle · {faction:2778} Windshapers · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["Optional: {zone:2521} is the Skyborne starting island, open to every Horde race, and its quests pay about 2,500 {faction:2778} reputation in full at any level. A skyboat leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Skip this step and the hubs below if you prefer to climb with cloth alone."] = "",
+	["Optional: {zone:2521} is the Skyborne starting island, open to every Horde race, and its quests pay about 2,500 {faction:2778} reputation in full at any level. A skyboat leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Skip this step and the hubs below if you prefer to climb with cloth alone."] = "İsteğe bağlı: {zone:2521}, her Horde ırkına açık Skyborne başlangıç adasıdır ve görevleri her seviyede tam olarak yaklaşık 2.500 {faction:2778} itibarı verir. {zone:1456}'ın kuzeyinde, {area:17045}'nun güneyindeki kayalıklardan yaklaşık beş dakikada bir gök gemisi kalkar. Yalnızca kumaşla yükselmek istiyorsan bu adımı ve aşağıdaki merkezleri atla.",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "{zone:2521}'a gök gemisi",
 
 	-- Step 3: Thendal Grove
 	-- {zone:2521} Zephras Isle · {faction:2778} Windshapers · {npc:251362} Ailee Farheart · {npc:251361} Rorian the Dayseeker · {npc:251368} Elatrell Featherlight
-	["Optional: the north end of {zone:2521}, about 550 {faction:2778} reputation in 25 minutes. {npc:251362}, {npc:251361} and {npc:251368} stand in the grove. Forever pays these low-level quests in full at any level. Skip this step to skip the hub."] = "",
+	["Optional: the north end of {zone:2521}, about 550 {faction:2778} reputation in 25 minutes. {npc:251362}, {npc:251361} and {npc:251368} stand in the grove. Forever pays these low-level quests in full at any level. Skip this step to skip the hub."] = "İsteğe bağlı: {zone:2521}'ın kuzey ucu, 25 dakikada yaklaşık 550 {faction:2778} itibarı. {npc:251362}, {npc:251361} ve {npc:251368} korudadır. Forever bu düşük seviyeli görevleri her seviyede tam öder. Bu merkezi atlamak için bu adımı atla.",
 	-- {npc:257554} Halaan Hawk-Eye
-	["{npc:257554}, top of the watchtower: +10"] = "",
+	["{npc:257554}, top of the watchtower: +10"] = "{npc:257554}, gözetleme kulesinin tepesinde: +10",
 	-- {npc:257554} Halaan Hawk-Eye
 	["Listen to {npc:257554}"] = "{npc:257554}'ı dinle",
 
 	-- Step 4: Thendal Grove: meadow and windstones
 	-- {area:16622} Thendal Grove
-	["{area:16622}: meadow and windstones"] = "",
+	["{area:16622}: meadow and windstones"] = "{area:16622}: çayır ve rüzgâr taşları",
 	-- {npc:250873} Juvenile Vuldren · {npc:249363} Yala Windwatcher · {npc:251143} Roiling Winds
 	-- plural, as words: Al'Aketh Converts = {npc:251160} Al'Aketh Convert
-	["{npc:250873} and Pesky Cirrusflies roam south-east of the grove; {npc:249363} stands east of it, with {npc:251143} and Al'Aketh Converts just north of her."] = "",
+	["{npc:250873} and Pesky Cirrusflies roam south-east of the grove; {npc:249363} stands east of it, with {npc:251143} and Al'Aketh Converts just north of her."] = "{npc:250873} ve Pesky Cirrusfly'lar korunun güneydoğusunda dolaşır; {npc:249363} korunun doğusundadır, {npc:251143} ve Al'Aketh Convert'ler de onun hemen kuzeyindedir.",
 	-- plural, as words: Raw Windstones = {object:613286} Raw Windstone
-	["Raw Windstones, south of the grove"] = "",
+	["Raw Windstones, south of the grove"] = "Korunun güneyindeki Raw Windstone'lar",
 
 	-- Step 5: Thendal Grove: the Ursera den and Hanaa Nightwind
 	-- {area:16622} Thendal Grove · {npc:252095} Hanaa Nightwind
-	["{area:16622}: the Ursera den and {npc:252095}"] = "",
+	["{area:16622}: the Ursera den and {npc:252095}"] = "{area:16622}: Ursera ini ve {npc:252095}",
 	-- {npc:251115} Urs'anah · {npc:252095} Hanaa Nightwind · {area:16624} Shen'dar Village
-	["The Ursera den lies west of the grove; {npc:251115} waits at the back. {npc:252095} camps south-west on the road to {area:16624}, with the Al'Aketh thugs just beyond her."] = "",
+	["The Ursera den lies west of the grove; {npc:251115} waits at the back. {npc:252095} camps south-west on the road to {area:16624}, with the Al'Aketh thugs just beyond her."] = "Ursera ini korunun batısındadır; {npc:251115} en arkada bekler. {npc:252095}, güneybatıda, {area:16624}'a giden yolda kamp kurmuş; Al'Aketh haydutları onun hemen ötesindedir.",
 	-- {npc:251523} Constable Aonda · {area:16624} Shen'dar Village
-	["to {npc:251523} in {area:16624}"] = "",
+	["to {npc:251523} in {area:16624}"] = "{area:16624}'daki {npc:251523}'ya",
 
 	-- Step 7: Shen'dar Village
 	-- {zone:2521} Zephras Isle · {faction:2778} Windshapers · {npc:251523} Constable Aonda · {npc:251902} Illaya Amberwind · {area:16624} Shen'dar Village
-	["Optional: central {zone:2521}, about 850 {faction:2778} reputation in 30 minutes. {npc:251523} and {npc:251902} stand in the middle of {area:16624}. Forever pays these quests in full at any level. Skip this step to skip the hub."] = "",
+	["Optional: central {zone:2521}, about 850 {faction:2778} reputation in 30 minutes. {npc:251523} and {npc:251902} stand in the middle of {area:16624}. Forever pays these quests in full at any level. Skip this step to skip the hub."] = "İsteğe bağlı: {zone:2521}'ın ortası, 30 dakikada yaklaşık 850 {faction:2778} itibarı. {npc:251523} ve {npc:251902}, {area:16624}'ın ortasındadır. Forever bu görevleri her seviyede tam öder. Bu merkezi atlamak için bu adımı atla.",
 	-- {quest:93318} WANTED: Vulgara the Insatiable
-	["Bounty Board: {quest:93318}, +50"] = "",
+	["Bounty Board: {quest:93318}, +50"] = "Bounty Board: {quest:93318}, +50",
 
 	-- Step 8: Shen'dar Highlands: bandits and wildlife
 	-- {area:16623} Shen'dar Highlands
-	["{area:16623}: bandits and wildlife"] = "",
+	["{area:16623}: bandits and wildlife"] = "{area:16623}: haydutlar ve yaban hayvanları",
 	-- plural, as words: Prideclaws = {npc:251245} Prideclaw · High Order Apprentices = {npc:257521} High Order Apprentice · Highlands Bandits = {npc:251918} Highlands Bandit
-	["Galestriders and Prideclaws roam around the village; High Order Apprentices and Highlands Bandits camp north-east of it (Badwind Bennic at the far end)."] = "",
+	["Galestriders and Prideclaws roam around the village; High Order Apprentices and Highlands Bandits camp north-east of it (Badwind Bennic at the far end)."] = "Galestrider ve Prideclaw'lar köyün çevresinde dolaşır; High Order Apprentice ve Highlands Bandit'ler kuzeydoğusunda kamp kurmuş (Badwind Bennic en uçtadır).",
 
 	-- Step 9: Falaath Village and the Western Watch
 	-- {quest:92529} Falaath Village
-	["{quest:92529} and the Western Watch"] = "",
+	["{quest:92529} and the Western Watch"] = "{quest:92529} ve batı gözetleme kulesi",
 	-- {npc:257065} Missionary Jasaan · {quest:92529} Falaath Village · {npc:252155} Peacekeeper Vaaniel
-	["{npc:257065} waits at the edge of {quest:92529}, south of Shen'dar; {npc:252155} holds the watchtower south-west of it. Hippogryph nests sit on the western cliffs."] = "",
+	["{npc:257065} waits at the edge of {quest:92529}, south of Shen'dar; {npc:252155} holds the watchtower south-west of it. Hippogryph nests sit on the western cliffs."] = "{npc:257065}, Shen'dar'ın güneyindeki {quest:92529}'ın kenarında bekler; {npc:252155}, köyün güneybatısındaki gözetleme kulesini tutar. Hippogryph yuvaları batı kayalıklarındadır.",
 	["Search the wardrobe"] = "Gardırobu ara",
 	-- {item:257942} Vulgara's Head
-	["{item:257942}, south of village"] = "",
+	["{item:257942}, south of village"] = "{item:257942}, köyün güneyinde",
 
 	-- Step 10: Shen'dar Village: hand in and Fendaal
 	-- {area:16624} Shen'dar Village
-	["{area:16624}: hand in and Fendaal"] = "",
+	["{area:16624}: hand in and Fendaal"] = "{area:16624}: teslimler ve Fendaal",
 	-- {area:16624} Shen'dar Village · {npc:273017} Fendaal Windstone · {area:16638} Valanaar
-	["Hand everything in at {area:16624}, then meet {npc:273017} on the road south-east to {area:16638}."] = "",
+	["Hand everything in at {area:16624}, then meet {npc:273017} on the road south-east to {area:16638}."] = "Her şeyi {area:16624}'da teslim et, sonra güneydoğuya, {area:16638}'a giden yolda {npc:273017} ile buluş.",
 
 	-- Step 11: Valanaar: Shen'dar hand-ins
 	-- {area:16638} Valanaar
-	["{area:16638}: Shen'dar hand-ins"] = "",
+	["{area:16638}: Shen'dar hand-ins"] = "{area:16638}: Shen'dar teslimleri",
 	-- {npc:252476} Talaanis Shadowsong
 	["{npc:252476}, upstairs"] = "{npc:252476}, üst katta",
 	-- {npc:252383} Valennia Stormfist
@@ -93,36 +93,36 @@ return {
 
 	-- Step 12: Valanaar and the Windshapers chain
 	-- {area:16638} Valanaar · {faction:2778} Windshapers
-	["{area:16638} and the {faction:2778} chain"] = "",
+	["{area:16638} and the {faction:2778} chain"] = "{area:16638} ve {faction:2778} zinciri",
 	-- {area:16638} Valanaar · {area:16626} Gustberry Lowlands · {area:16629} Shrine of Akir · {faction:2778} Windshapers · {area:16624} Shen'dar Village · {quest:92579} To Valanaar
-	["Optional: {area:16638}, the {area:16626} and the {area:16629}, about 1,150 {faction:2778} reputation in 35 minutes. Continues from {area:16624}'s {quest:92579} (92579). Skip this step to skip the hub."] = "",
+	["Optional: {area:16638}, the {area:16626} and the {area:16629}, about 1,150 {faction:2778} reputation in 35 minutes. Continues from {area:16624}'s {quest:92579} (92579). Skip this step to skip the hub."] = "İsteğe bağlı: {area:16638}, {area:16626} ve {area:16629}, 35 dakikada yaklaşık 1.150 {faction:2778} itibarı. {area:16624}'ın {quest:92579} görevinden (92579) devam eder. Bu merkezi atlamak için bu adımı atla.",
 	-- {npc:251968} Ayessa Dawnsinger
 	["talk to {npc:251968}"] = "{npc:251968} ile konuş",
 
 	-- Step 13: The Broken Construct and Belathaan Brightwish
 	-- {quest:93735} The Broken Construct · {npc:256247} Belathaan Brightwish
-	["{quest:93735} and {npc:256247}"] = "",
+	["{quest:93735} and {npc:256247}"] = "{quest:93735} ve {npc:256247}",
 	-- {npc:256083} Riaani Nightwind · {area:16638} Valanaar · {item:260880} Air Construct Core · {item:260881} Crystallized Lightning · {item:260883} Enchanted Gyrozephyr · {area:16625} Windsong Lake · {npc:256247} Belathaan Brightwish
-	["{npc:256083} stands north-west of {area:16638}: collect the {item:260880} in the lowlands, {item:260881} in the cave north-west of {npc:256083} and the {item:260883} underwater near {area:16625}. {npc:256247} waits on the road north of {area:16638}."] = "",
+	["{npc:256083} stands north-west of {area:16638}: collect the {item:260880} in the lowlands, {item:260881} in the cave north-west of {npc:256083} and the {item:260883} underwater near {area:16625}. {npc:256247} waits on the road north of {area:16638}."] = "{npc:256083}, {area:16638}'ın kuzeybatısındadır: ovalarda {item:260880}'u, {npc:256083}'ın kuzeybatısındaki mağarada {item:260881}'i ve {area:16625}'in yakınında su altında {item:260883}'ı topla. {npc:256247}, {area:16638}'ın kuzeyindeki yolda bekler.",
 	-- {npc:256083} Riaani Nightwind
 	["Listen to {npc:256083}"] = "{npc:256083}'i dinle",
 
 	-- Step 14: Eastern Watchtower and the Turncoat
-	["Eastern Watchtower and the Turncoat"] = "",
+	["Eastern Watchtower and the Turncoat"] = "Doğu gözetleme kulesi ve Turncoat",
 	-- {npc:252378} Yorana Windyreed · {area:16638} Valanaar · {npc:273017} Fendaal Windstone
-	["{npc:252378} holds the watchtower north of {area:16638}; the Al'Aketh camp sits just west of it. The dead cultist lies in the secluded house north-west of {area:16638}, just past {npc:273017}."] = "",
-	["Windstone Charms"] = "",
+	["{npc:252378} holds the watchtower north of {area:16638}; the Al'Aketh camp sits just west of it. The dead cultist lies in the secluded house north-west of {area:16638}, just past {npc:273017}."] = "{npc:252378}, {area:16638}'ın kuzeyindeki gözetleme kulesini tutar; Al'Aketh kampı hemen batısındadır. Ölü tarikatçı, {area:16638}'ın kuzeybatısındaki ıssız evdedir, {npc:273017}'u geçince hemen oradadır.",
+	["Windstone Charms"] = "Windstone Charm'lar",
 	["Search the dead cultist"] = "Ölü tarikatçının üstünü ara",
 
 	-- Step 15: Desperate Times and the Shrine of Akir
 	-- {quest:92640} Desperate Times · {area:16629} Shrine of Akir
-	["{quest:92640} and the {area:16629}"] = "",
+	["{quest:92640} and the {area:16629}"] = "{quest:92640} ve {area:16629}",
 	-- {quest:92640} Desperate Times · {npc:251968} Ayessa Dawnsinger · {npc:252475} Elaadrin Evengale · {area:16625} Windsong Lake · {quest:93736} Unwelcome Spirits · {area:16630} Rohashi Spires
 	-- plural, as words: Wind Hollows = {npc:251676} Wind Hollow · Wind Hollow Essences = {item:262357} Wind Hollow Essence
-	["For {quest:92640}, speak to both {npc:251968} and {npc:252475} ({npc:252475}'s name is red, but he still speaks with you). Wind Hollows east of {area:16625} drop the Wind Hollow Essences for {quest:93736}. Take the Portal to {area:16630} inside the inner sanctum to confront Lorthuna."] = "",
-	["Meet Valennia at the gate"] = "",
+	["For {quest:92640}, speak to both {npc:251968} and {npc:252475} ({npc:252475}'s name is red, but he still speaks with you). Wind Hollows east of {area:16625} drop the Wind Hollow Essences for {quest:93736}. Take the Portal to {area:16630} inside the inner sanctum to confront Lorthuna."] = "{quest:92640} için hem {npc:251968} hem {npc:252475} ile konuş ({npc:252475} adı kırmızıdır ama yine de seninle konuşur). {area:16625}'in doğusundaki Wind Hollow'lar {quest:93736} için Wind Hollow Essence düşürür. Lorthuna ile yüzleşmek için iç tapınaktaki portaldan {area:16630}'a geç.",
+	["Meet Valennia at the gate"] = "Valennia ile kapıda buluş",
 	-- {npc:252383} Valennia Stormfist
-	["{npc:252383}, inside the sanctum"] = "",
+	["{npc:252383}, inside the sanctum"] = "{npc:252383}, tapınağın içinde",
 	-- {area:16630} Rohashi Spires
 	["Portal to {area:16630}"] = "Portal to {area:16630}",
 	-- {npc:251968} Ayessa Dawnsinger · {area:16638} Valanaar
@@ -130,36 +130,36 @@ return {
 
 	-- Step 16: A Donation of Silk
 	-- {npc:276171} Oura Stormspinner · {area:17045} Skywatcher Plateau · {zone:1412} Mulgore · {area:16638} Valanaar · {zone:2521} Zephras Isle · {item:4306} Silk Cloth · {area:287} Hillsbrad · {zone:1440} Ashenvale
-	["Return to {npc:276171} on {area:17045} in northern {zone:1412} (take the skycutter from the south-west dock in {area:16638} if you are on {zone:2521}). {item:4306} drops from humanoids level 23 to 40: Syndicate in {area:287} and Alterac, Stranglethorn's trolls, Dustwallow and {zone:1440} humanoids."] = "",
+	["Return to {npc:276171} on {area:17045} in northern {zone:1412} (take the skycutter from the south-west dock in {area:16638} if you are on {zone:2521}). {item:4306} drops from humanoids level 23 to 40: Syndicate in {area:287} and Alterac, Stranglethorn's trolls, Dustwallow and {zone:1440} humanoids."] = "Kuzey {zone:1412}'da, {area:17045}'daki {npc:276171}'a dön ({zone:2521}'daysan {area:16638}'daki güneybatı rıhtımından skycutter'a bin). {item:4306}, 23-40. seviye insansılardan düşer: {area:287} ve Alterac'taki Syndicate, Stranglethorn'un trolleri, Dustwallow ve {zone:1440} insansıları.",
 
 	-- Step 17: A Donation of Mageweave
 	-- {item:4338} Mageweave Cloth · {zone:1448} Felwood · {zone:1446} Tanaris · {zone:1444} Feralas
-	["{item:4338} drops from humanoids level 35 to 50: Jadefire satyrs in southern {zone:1448}, Dunemaul ogres in {zone:1446}, Gordunni ogres in {zone:1444}."] = "",
+	["{item:4338} drops from humanoids level 35 to 50: Jadefire satyrs in southern {zone:1448}, Dunemaul ogres in {zone:1446}, Gordunni ogres in {zone:1444}."] = "{item:4338}, 35-50. seviye insansılardan düşer: güney {zone:1448}'daki Jadefire satyr'ları, {zone:1446}'taki Dunemaul ogreleri, {zone:1444}'taki Gordunni ogreleri.",
 
 	-- Step 18: A Donation of Runecloth
-	["A Donation of Runecloth"] = "",
+	["A Donation of Runecloth"] = "A Donation of Runecloth",
 	-- {item:14047} Runecloth · {area:2577} Dire Maul · {zone:1451} Silithus
-	["{item:14047} drops from humanoids level 50 and up: Scarlet Crusade and Scourge cultists in the Plaguelands, Gordok ogres outside {area:2577}, Twilight camps in {zone:1451}. Keep any {item:14047} past the first 60 for Additional Runecloth."] = "",
+	["{item:14047} drops from humanoids level 50 and up: Scarlet Crusade and Scourge cultists in the Plaguelands, Gordok ogres outside {area:2577}, Twilight camps in {zone:1451}. Keep any {item:14047} past the first 60 for Additional Runecloth."] = "{item:14047}, 50. seviye ve üstü insansılardan düşer: Plaguelands'deki Scarlet Crusade ve Scourge tarikatçıları, {area:2577}'un dışındaki Gordok ogreleri, {zone:1451}'taki Twilight kampları. İlk 60'tan fazla {item:14047}'u Additional Runecloth için sakla.",
 	-- {npc:276171} Oura Stormspinner
-	["{npc:276171}: A Donation of Runecloth, +150"] = "",
+	["{npc:276171}: A Donation of Runecloth, +150"] = "{npc:276171}: A Donation of Runecloth, +150",
 
 	-- Step 19: Additional Runecloth to Honored
 	-- {item:14047} Runecloth
-	["Additional {item:14047} to Honored"] = "",
+	["Additional {item:14047} to Honored"] = "Honored'a kadar Additional {item:14047}",
 	-- {item:14047} Runecloth · {zone:2521} Zephras Isle
-	["Additional {item:14047}: 50 reputation for 20 {item:14047}, as often as you like. Horde Skyborne start at Friendly 100 of 6,000, so after the four first donations (600) Honored is 5,300 away: 106 turn-ins, 2,120 {item:14047} (minus your {zone:2521} quests). Orc, Undead, Tauren and Troll characters start at Neutral 0: after the four donations Friendly is 2,400 away (48 turn-ins, 960 {item:14047}) and Honored is 8,400 away (168 turn-ins, 3,360 {item:14047}); doing the optional {zone:2521} hubs above takes about 50 turn-ins (1,000 {item:14047}) off. Hand in all your {item:14047} at once."] = "",
+	["Additional {item:14047}: 50 reputation for 20 {item:14047}, as often as you like. Horde Skyborne start at Friendly 100 of 6,000, so after the four first donations (600) Honored is 5,300 away: 106 turn-ins, 2,120 {item:14047} (minus your {zone:2521} quests). Orc, Undead, Tauren and Troll characters start at Neutral 0: after the four donations Friendly is 2,400 away (48 turn-ins, 960 {item:14047}) and Honored is 8,400 away (168 turn-ins, 3,360 {item:14047}); doing the optional {zone:2521} hubs above takes about 50 turn-ins (1,000 {item:14047}) off. Hand in all your {item:14047} at once."] = "Additional {item:14047}: istediğin kadar, 20 {item:14047} için 50 itibar. Horde Skyborne'ları Friendly 100/6.000'den başlar, yani ilk dört bağıştan (600) sonra Honored'a 5.300 kalır: 106 teslim, 2.120 {item:14047} ({zone:2521} görevlerin düşülür). Orc, Undead, Tauren ve Troll karakterler Neutral 0'dan başlar: dört bağıştan sonra Friendly'ye 2.400 (48 teslim, 960 {item:14047}), Honored'a 8.400 (168 teslim, 3.360 {item:14047}) kalır; yukarıdaki isteğe bağlı {zone:2521} merkezlerini yapmak yaklaşık 50 teslim (1.000 {item:14047}) eksiltir. Bütün {item:14047}'unu bir seferde teslim et.",
 	-- {npc:276171} Oura Stormspinner · {item:14047} Runecloth
-	["{npc:276171}: Additional {item:14047}, +50"] = "",
+	["{npc:276171}: Additional {item:14047}, +50"] = "{npc:276171}: Additional {item:14047}, +50",
 
 	-- Step 20: Additional Runecloth to Revered
 	-- {item:14047} Runecloth
-	["Additional {item:14047} to Revered"] = "",
+	["Additional {item:14047} to Revered"] = "Revered'e kadar Additional {item:14047}",
 	-- {item:14047} Runecloth
-	["Honored to Revered is 12,000 reputation: 240 turn-ins, 4,800 {item:14047}."] = "",
+	["Honored to Revered is 12,000 reputation: 240 turn-ins, 4,800 {item:14047}."] = "Honored'dan Revered'e 12.000 itibardır: 240 teslim, 4.800 {item:14047}.",
 
 	-- Step 21: Additional Runecloth to Exalted
 	-- {item:14047} Runecloth
-	["Additional {item:14047} to Exalted"] = "",
+	["Additional {item:14047} to Exalted"] = "Exalted'a kadar Additional {item:14047}",
 	-- {item:14047} Runecloth · {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar · {zone:2521} Zephras Isle
-	["Revered to Exalted is 21,000 reputation: 420 turn-ins, 8,400 {item:14047}. {npc:265756} at the {area:17684} in {area:16638} on {zone:2521} sells Galestriders (20g) and Swift Galestriders (200g); see the Galestrider and Swift Galestrider guides for riding requirements."] = "",
+	["Revered to Exalted is 21,000 reputation: 420 turn-ins, 8,400 {item:14047}. {npc:265756} at the {area:17684} in {area:16638} on {zone:2521} sells Galestriders (20g) and Swift Galestriders (200g); see the Galestrider and Swift Galestrider guides for riding requirements."] = "Revered'den Exalted'a 21.000 itibardır: 420 teslim, 8.400 {item:14047}. {zone:2521}'daki {area:16638}'da bulunan {area:17684}'taki {npc:265756}, Galestrider (20 altın) ve Swift Galestrider (200 altın) satar; binicilik koşulları için Galestrider ve Swift Galestrider rehberlerine bak.",
 }

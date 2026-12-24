@@ -18,38 +18,38 @@ return {
 	-- Step 1: Pick your clan
 	["Pick your clan"] = "Klanını seç",
 	-- {zone:1443} Desolace
-	["The Gelkis (south-west {zone:1443}) and the Magram (south-east) are at war: every on-level kill of one clan gives the other 20 reputation (4 once the mob is grey to you) and still costs the killed clan 100, and every quest of one clan costs the other five times what it pays (Buying Friendship: 3,000 for yours, 15,000 off the other), so you can only climb with one. Both start Neutral. Forever's quests pay in full at any level and are worth far more than kills. Pick which clan you want to side with below."] = "",
+	["The Gelkis (south-west {zone:1443}) and the Magram (south-east) are at war: every on-level kill of one clan gives the other 20 reputation (4 once the mob is grey to you) and still costs the killed clan 100, and every quest of one clan costs the other five times what it pays (Buying Friendship: 3,000 for yours, 15,000 off the other), so you can only climb with one. Both start Neutral. Forever's quests pay in full at any level and are worth far more than kills. Pick which clan you want to side with below."] = "Gelkis (güneybatı {zone:1443}) ile Magram (güneydoğu) savaştadır: bir klandan kendi seviyende öldürdüğün her yaratık öteki klanla 20 itibar kazandırır (yaratık sana gri olunca 4) ve öldürülen klandan yine 100 götürür; bir klanın her görevi de ötekinden, verdiğinin beş katını götürür (Buying Friendship: seninkine 3.000, ötekinden 15.000 eksi), bu yüzden yalnızca biriyle yükselebilirsin. İkisi de Neutral başlar. Forever'ın görevleri her seviyede tam öder ve öldürmelerden çok daha değerlidir. Hangi klanın tarafını tutacağını aşağıdan seç.",
 	-- {area:606} Gelkis Village · {zone:1443} Desolace
-	["{area:606} in south-west {zone:1443}"] = "",
-	["Side with the Gelkis Clan"] = "",
+	["{area:606} in south-west {zone:1443}"] = "Güneybatı {zone:1443}'daki {area:606}",
+	["Side with the Gelkis Clan"] = "Gelkis klanının tarafını tut",
 	-- {area:604} Magram Village · {zone:1443} Desolace
-	["{area:604} in south-east {zone:1443}"] = "",
-	["Side with the Magram Clan"] = "",
+	["{area:604} in south-east {zone:1443}"] = "Güneydoğu {zone:1443}'daki {area:604}",
+	["Side with the Magram Clan"] = "Magram klanının tarafını tut",
 
 	-- Step 2: Gelkis: opening quests
-	["Gelkis: opening quests"] = "",
+	["Gelkis: opening quests"] = "Gelkis: açılış görevleri",
 	-- {npc:5396} Captain Pentigast · {area:608} Nijel's Point · {quest:1382} Strange Alliance · {quest:93224} Carved Centaur Totems · {npc:5412} Gurda Wildmane · {area:2408} Shadowprey Village · {quest:1368} Gelkis Alliance · {quest:93227} Buying Friendship: Gelkis
-	["Alliance: {npc:5396} at {area:608} offers {quest:1382} (Gelkis) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1368} and {quest:93224}. {quest:93227} (3,000) unlocks once you bring the totems back."] = "",
+	["Alliance: {npc:5396} at {area:608} offers {quest:1382} (Gelkis) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1368} and {quest:93224}. {quest:93227} (3,000) unlocks once you bring the totems back."] = "Alliance: {area:608}'taki {npc:5396}, {quest:1382} (Gelkis) ve {quest:93224} görevlerini sunar. Horde: {area:2408}'daki {npc:5412}, {quest:1368} ve {quest:93224} görevlerini sunar. Totemleri geri getirince {quest:93227} (3.000) açılır.",
 	-- {quest:1382} Strange Alliance
 	["{quest:1382}: Gelkis"] = "{quest:1382}: Gelkis",
 
 	-- Step 3: Magram: opening quests
-	["Magram: opening quests"] = "",
+	["Magram: opening quests"] = "Magram: açılış görevleri",
 	-- {npc:5396} Captain Pentigast · {area:608} Nijel's Point · {quest:1385} Brutal Politics · {quest:93224} Carved Centaur Totems · {npc:5412} Gurda Wildmane · {area:2408} Shadowprey Village · {quest:1367} Magram Alliance · {quest:93226} Buying Friendship: Magram
-	["Alliance: {npc:5396} at {area:608} offers {quest:1385} (Magram) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1367} and {quest:93224}. {quest:93226} (3,000) unlocks once you bring the totems back."] = "",
+	["Alliance: {npc:5396} at {area:608} offers {quest:1385} (Magram) and {quest:93224}. Horde: {npc:5412} at {area:2408} offers {quest:1367} and {quest:93224}. {quest:93226} (3,000) unlocks once you bring the totems back."] = "Alliance: {area:608}'taki {npc:5396}, {quest:1385} (Magram) ve {quest:93224} görevlerini sunar. Horde: {area:2408}'daki {npc:5412}, {quest:1367} ve {quest:93224} görevlerini sunar. Totemleri geri getirince {quest:93226} (3.000) açılır.",
 	-- {quest:1385} Brutal Politics
-	["{quest:1385}: Magram"] = "",
+	["{quest:1385}: Magram"] = "{quest:1385}: Magram",
 
 	-- Step 4: Carved Centaur Totems
 	-- {area:608} Nijel's Point
 	-- was: ["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back, then take your clan's Buying Friendship (Gelkis below; the Magram's instead for the Magram)."] = "{area:608} kampının güneyinde, doğu yolu boyunca uzanan kamplardaki Kolkar kentaurları (seviye 30-33) totemleri düşürür; Magram ve Maraudine de düşürür. Beş tane geri getir, sonra klanının Buying Friendship görevini al (aşağıda Gelkis; Magram için bunun yerine Magram'ınkini)."
-	["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back to unlock your clan's Buying Friendship quest."] = "",
+	["The Kolkar centaurs (level 30-33) in the camps along the eastern road, south of {area:608}, drop the totems, and so do the Magram and the Maraudine. Bring five back to unlock your clan's Buying Friendship quest."] = "Totemleri, {area:608}'in güneyinde, doğu yolu boyunca uzanan kamplardaki Kolkar centaur'ları (seviye 30-33) düşürür; Magram ve Maraudine'ler de düşürür. Klanının Buying Friendship görevini açmak için beş tane getir.",
 	-- {item:254432} Carved Centaur Totem
 	["{item:254432}: Kolkar centaurs"] = "{item:254432}: Kolkar kentaurları",
 
 	-- Step 7: Gelkis or Magram
 	["Gelkis or Magram"] = "Gelkis ya da Magram",
-	["No clan's quests in your log: the guide goes on with the Gelkis. For the Magram, pick the Magram option in Step 1 or take their quests."] = "",
+	["No clan's quests in your log: the guide goes on with the Gelkis. For the Magram, pick the Magram option in Step 1 or take their quests."] = "Günlüğünde hiçbir klanın görevi yok: rehber Gelkis ile devam eder. Magram için 1. adımda Magram seçeneğini seç ya da onların görevlerini al.",
 
 	-- Step 8: Gelkis: the choice quest
 	["Gelkis: the choice quest"] = "Gelkis: seçim görevi",
@@ -73,7 +73,7 @@ return {
 	-- {area:604} Magram Village
 	["Gelkis: {area:604}"] = "Gelkis: {area:604}",
 	-- {area:604} Magram Village
-	["The Sacks of Meat lie about {area:604}, in the south-east. Every on-level Magram you kill on the way pays the Gelkis 20 (4 once grey, still costing Magram 100)."] = "",
+	["The Sacks of Meat lie about {area:604}, in the south-east. Every on-level Magram you kill on the way pays the Gelkis 20 (4 once grey, still costing Magram 100)."] = "Sack of Meat'ler güneydoğudaki {area:604} çevresinde yerdedir. Yolda kendi seviyende öldürdüğün her Magram, Gelkis ile 20 kazandırır (gri olunca 4; Magram'dan yine 100 götürür).",
 	-- {item:6069} Crudely Dried Meat
 	["{item:6069}: Sacks of Meat"] = "{item:6069}: Sacks of Meat",
 	-- {npc:4640} Magram Wrangler
@@ -137,7 +137,7 @@ return {
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verisine göre: {npc:5397} sana asasını ve bir {item:6071} verir. Bunları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ritüel alanına götür ve {item:255945} üzerindeki laneti kaldır. Sonra yine doğuya, {npc:253177}'a git."
-	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verilerinden: {npc:5397} sana asasını ve bir {item:256057} verir. Onları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ayin alanına götür ve {item:255945}'daki laneti kaldır. Sonra yine doğuya, {npc:253177}'a.",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "{item:255945} lanetini göletin yanında kaldır",
 
@@ -170,9 +170,9 @@ return {
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "Görev verisine göre: {area:16675} bölgesindeki Magram kampına gir, sonra güneybatıya, 45. seviye elit Outcast Necrokhan'ların nöbet tuttuğu {area:16676} kampına geç. Oradaki bir çadırda, sürgünlerin tuttuğu bir Gelkis olan {npc:254040} onu oradan çıkarmanı ister: saklanma yerinden uzaklaşana kadar ona eskortluk et, sonra {npc:253177}'a haber ver.",
 	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
-	["Escort {npc:254040} out of the {area:16676}"] = "",
+	["Escort {npc:254040} out of the {area:16676}"] = "{npc:254040}'e {area:16676}'dan çıkana kadar eşlik et",
 	-- {area:16676} Outcast Hideaway
-	["investigate the {area:16676}"] = "",
+	["investigate the {area:16676}"] = "{area:16676}'ı araştır",
 
 	-- Step 24: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -212,7 +212,7 @@ return {
 	["Magram: {quest:1369}"] = "Magram: {quest:1369}",
 	-- {area:606} Gelkis Village
 	-- was: ["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every Gelkis you kill on the way pays the Magram 20."] = "Tears of Theradras, güneybatıdaki {area:606} köyünün arkasındaki mağarada bulunan kristallerdir. Yolda öldürdüğün her Gelkis Magram'a 20 kazandırır."
-	["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every on-level Gelkis you kill on the way pays the Magram 20 (4 once grey, still costing Gelkis 100)."] = "",
+	["The Tears of Theradras are crystals in the cave behind {area:606}, in the south-west. Every on-level Gelkis you kill on the way pays the Magram 20 (4 once grey, still costing Gelkis 100)."] = "Tears of Theradras, güneybatıdaki {area:606}'ın arkasındaki mağarada bulunan kristallerdir. Yolda kendi seviyende öldürdüğün her Gelkis, Magram ile 20 kazandırır (gri olunca 4; Gelkis'ten yine 100 götürür).",
 	-- {quest:1369} Broken Tears · {object:22246} Tear of Theradras
 	["{quest:1369}: the {object:22246} crystals"] = "{quest:1369}: {object:22246} kristalleri",
 	-- {npc:4648} Gelkis Stamper
@@ -234,7 +234,7 @@ return {
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "Friendly'den Honored'a 6.000; klanın görevlerinden sonra bunun yaklaşık 3.000'indesin ({quest:1371} ile 4.000), yani 2.000-3.000 kaldı. {npc:253139}'ın {quest:92811} görevi 750 karşılığında 5 {quest:93224} alır, tekrar tekrar; bunları {zone:1443} bölgesinin batısındaki Maraudine kentaurları (seviye 36-40) düşürür ve totemler ruha bağlanmaz, bu yüzden diğer kaynak Auction House. Gelkis öldürmeleri tanesi 20 ekler, ama Forever'ın öldürme verisi bunları Friendly'nin sonunda, Honored'a 1 kala durdurur. Friendly'de köyde tanesi 1.000 olan iki üretim siparişi var: Mirda 3 Greater Shadow Protection Potion, Grolkar 2 Massive Iron Axe (Blacksmithing) ister. {npc:5398}'un {quest:92743} görevi (1.000) üretim siparişi değildir: {zone:1418} bölgesindeki bir mezar mahzeninden bir {item:254392} ister ve Forever'ın görev sayfaları bunu zincirinde {quest:92841} görevinden önceye koyar, bu yüzden Honored'a ulaşmadan önce getir. Legacy Diplomat %10'a kadar ekler.",
 	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
-	["{item:254392}, in a crypt in the {zone:1418}"] = "",
+	["{item:254392}, in a crypt in the {zone:1418}"] = "{item:254392}, {zone:1418}'taki bir mezar odasında",
 
 	-- Step 33: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -272,7 +272,7 @@ return {
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Görev verisine göre: {npc:253136}'un {item:254870} asası, karakolunun hemen doğusundaki tepeye yatırdığı iki iskeleti diriltir; Nascent Undead Ravager'lar da Well Cursed Bones verir.",
 	-- {npc:253136} Orgrul
-	["on the hill just east of {npc:253136}'s post"] = "",
+	["on the hill just east of {npc:253136}'s post"] = "{npc:253136}'un karakolunun hemen doğusundaki tepede",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "Well Cursed Bones: Nascent Undead Ravager'lar",
 

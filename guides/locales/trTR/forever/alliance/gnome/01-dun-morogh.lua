@@ -228,7 +228,7 @@ return {
 	["Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to {area:131} and the depot: kill them on the walk back."] = "Crag Boars ve Young Black Bears, Rumbleshot'ın kampından kuzeydoğuya, {area:131}'a ve depoya kadar uzanan tarlalarda dolaşır: dönüş yolunda öldür.",
 	-- {item:2886} Crag Boar Rib · {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Large Crag Boars = {npc:1126} Large Crag Boar
-	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "",
+	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "{item:2886}: {area:131}'un kuzeybatısındaki Crag Boar ve Large Crag Boar'lar",
 
 	-- Step 38: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
@@ -451,7 +451,7 @@ return {
 	["{item:3173}: Elder Black Bears"] = "{item:3173}: Elder Black Bears",
 	-- {item:3174} Spider Ichor · {area:144} Thelsamar
 	-- plural, as words: Forest Lurkers = {npc:1195} Forest Lurker
-	["{item:3174}: Forest Lurkers west of {area:144}"] = "",
+	["{item:3174}: Forest Lurkers west of {area:144}"] = "{item:3174}: {area:144}'ın batısındaki Forest Lurker'lar",
 	-- {npc:5413} Furen Longbeard · {zone:1453} Stormwind
 	["{npc:5413} in {zone:1453} takes it"] = "{zone:1453}'deki {npc:5413} teslim alır",
 

@@ -52,7 +52,7 @@ return {
 	-- {item:2318} Light Leather
 	["Get 25 {item:2318}"] = "25 {item:2318} edin",
 	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}; your 35 count too."] = "",
+	["For 20 {spell:3756}; your 35 count too."] = "20 {spell:3756} için; 35 tanen de sayılır.",
 
 	-- Step 12: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves

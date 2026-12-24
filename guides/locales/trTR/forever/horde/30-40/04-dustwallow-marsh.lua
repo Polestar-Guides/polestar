@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Ratchet
 	-- {area:392} Ratchet · {area:35} Booty Bay · {item:3713} Soothing Spices · {quest:1361} Regthar Deathgate · {area:287} Hillsbrad · {area:976} Gadgetzan · {area:439} Shimmering Flats
-	["You arrive in {area:392} on the boat from {area:35}. Buy three {item:3713} from a vendor here if you do not already carry them, then fly west to the Crossroads for {quest:1361} (if you took his errand in {area:287}) and south to {area:976} for the southern {area:439}."] = "",
+	["You arrive in {area:392} on the boat from {area:35}. Buy three {item:3713} from a vendor here if you do not already carry them, then fly west to the Crossroads for {quest:1361} (if you took his errand in {area:287}) and south to {area:976} for the southern {area:439}."] = "{area:35}'den gelen gemiyle {area:392}'e varırsın. Üzerinde yoksa buradaki bir satıcıdan üç {item:3713} satın al, sonra {quest:1361} için ({area:287}'da görevini aldıysan) batıya, Crossroads'a, ardından güney {area:439} için güneye, {area:976}'a uç.",
 	-- {item:3713} Soothing Spices
 	["{item:3713}, for \"Swamp Eye\" Jarl"] = "{item:3713}, \"Swamp Eye\" Jarl için",
 
@@ -19,33 +19,33 @@ return {
 
 	-- Step 3: Regthar Deathgate
 	-- {quest:1361} Regthar Deathgate
-	["{quest:1361} camps just west of the Crossroads along the road."] = "",
+	["{quest:1361} camps just west of the Crossroads along the road."] = "{quest:1361}, Crossroads'un hemen batısında, yol kenarında kamp kurmuş.",
 	-- {quest:1361} Regthar Deathgate · {npc:5395} Felgur Twocuts · {zone:1443} Desolace
-	["{quest:1361}: for {npc:5395} in {zone:1443}, later in this guide"] = "",
+	["{quest:1361}: for {npc:5395} in {zone:1443}, later in this guide"] = "{quest:1361}: bu rehberin ilerisinde {zone:1443}'daki {npc:5395} için",
 
 	-- Step 4: Regthar Deathgate: The Kolkar of Desolace
 	-- {quest:1361} Regthar Deathgate
-	["{quest:1361}: catch-up if 1361 was handed in before this guide"] = "",
+	["{quest:1361}: catch-up if 1361 was handed in before this guide"] = "{quest:1361}: 1361 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 5: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}'a uç",
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4452} Kravel Koalbeard · {zone:1445} Dustwallow Marsh
-	["Fly south to {area:976} to finish the southern {area:439} and {npc:4452}'s parts at level before {zone:1445}."] = "",
+	["Fly south to {area:976} to finish the southern {area:439} and {npc:4452}'s parts at level before {zone:1445}."] = "{zone:1445}'tan önce güney {area:439} görevlerini ve {npc:4452}'ın parçalarını kendi seviyende bitirmek için güneye, {area:976}'a uç.",
 
 	-- Step 6: The southern flats
 	["The southern flats"] = "Güney düzlükleri",
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:5935} Ironeye the Invincible
 	-- plural, as words: Saltstone Crystalhides = {npc:4151} Saltstone Crystalhide
-	["Head north out of {area:976} onto the southern end of the {area:439}: Saltstone Crystalhides (32-33) and Gazers (34-35) roam here. Stay clear of {npc:5935} (37, rare) further south-east."] = "",
+	["Head north out of {area:976} onto the southern end of the {area:439}: Saltstone Crystalhides (32-33) and Gazers (34-35) roam here. Stay clear of {npc:5935} (37, rare) further south-east."] = "{area:976}'dan kuzeye, {area:439}'ın güney ucuna çık: burada Saltstone Crystalhide (32-33) ve Gazer'lar (34-35) dolaşır. Daha güneydoğudaki {npc:5935}'dan (37, nadir) uzak dur.",
 
 	-- Step 7: The Rustmaul Dig Site
 	-- {item:5877} Cracked Silithid Carapace · {npc:4132} Silithid Ravager
-	["West of the basilisks, the silithid swarm the dig site: Searchers and Hive Drones walk among the mounds; the Invaders (34-35) stay inside the hive cave. The first silithid you kill drops a {item:5877}: open it.\nCareful: Hive Drones call for help when they fall to 20% health, and the {npc:4132} (36-37, rare) walks the dig: take the Searchers and Drones (32-34) outside first, then pull the Invaders (34-35) one at a time from the cave mouth."] = "",
+	["West of the basilisks, the silithid swarm the dig site: Searchers and Hive Drones walk among the mounds; the Invaders (34-35) stay inside the hive cave. The first silithid you kill drops a {item:5877}: open it.\nCareful: Hive Drones call for help when they fall to 20% health, and the {npc:4132} (36-37, rare) walks the dig: take the Searchers and Drones (32-34) outside first, then pull the Invaders (34-35) one at a time from the cave mouth."] = "Basilisklerin batısında, silithid'ler kazı alanında kaynaşır: Searcher ve Hive Drone'lar tümseklerin arasında dolaşır; Invader'lar (34-35) kovan mağarasının içinde kalır. Öldürdüğün ilk silithid bir {item:5877} düşürür: aç.\nDikkat: Hive Drone'lar canı %20'ye inince yardım çağırır ve {npc:4132} (36-37, nadir) kazı alanında dolaşır: önce dışarıdaki Searcher ve Drone'ları (32-34) öldür, sonra Invader'ları (34-35) mağara ağzından tek tek çek.",
 
 	-- Step 8: Parts of the Swarm
 	-- {npc:3428} Korran
-	["Keep killing silithid along the southern edge of the dig site for the heart, talons and carapaces (handed to {npc:3428} at the Crossroads on the exit leg)."] = "",
+	["Keep killing silithid along the southern edge of the dig site for the heart, talons and carapaces (handed to {npc:3428} at the Crossroads on the exit leg)."] = "Kalp, pençeler ve kabuklar için (çıkış yolunda Crossroads'taki {npc:3428}'a teslim edilir) kazı alanının güney kenarı boyunca silithid öldürmeye devam et.",
 
 	-- Step 9: Moktar Krin
 	-- {npc:4483} Moktar Krin
@@ -53,13 +53,13 @@ return {
 
 	-- Step 10: Mirage Raceway
 	-- {area:2240} Mirage Raceway · {npc:4629} Trackmaster Zherin · {npc:4452} Kravel Koalbeard · {npc:4454} Fizzle Brassbolts
-	["East to {area:2240} for {npc:4629}, {npc:4452} and {npc:4454}."] = "",
+	["East to {area:2240} for {npc:4629}, {npc:4452} and {npc:4454}."] = "{npc:4629}, {npc:4452} ve {npc:4454} için doğuya, {area:2240}'e.",
 	-- {npc:4454} Fizzle Brassbolts · {npc:4452} Kravel Koalbeard
-	["{npc:4454}, right beside {npc:4452}"] = "",
+	["{npc:4454}, right beside {npc:4452}"] = "{npc:4454}, {npc:4452}'ın hemen yanında",
 	-- {npc:4454} Fizzle Brassbolts · {quest:1106} Martek the Exiled · {zone:1418} Badlands
-	["{npc:4454}: {quest:1106}, in the {zone:1418}"] = "",
+	["{npc:4454}: {quest:1106}, in the {zone:1418}"] = "{npc:4454}: {quest:1106}, {zone:1418}'de",
 	-- {npc:4452} Kravel Koalbeard · {quest:1115} The Rumormonger · {area:35} Booty Bay
-	["{npc:4452}: {quest:1115}, for Krazek in {area:35}"] = "",
+	["{npc:4452}: {quest:1115}, for Krazek in {area:35}"] = "{npc:4452}: {quest:1115}, {area:35}'deki Krazek için",
 
 	-- Step 11: Mirage Raceway: Delivery to the Gnomes
 	-- {npc:4452} Kravel Koalbeard
@@ -69,7 +69,7 @@ return {
 	-- {area:378} Camp Taurajo
 	["Fly to {area:378}"] = "{area:378}'ya uç",
 	-- {area:976} Gadgetzan · {area:378} Camp Taurajo · {zone:1445} Dustwallow Marsh
-	["Head south to {area:976} and fly to {area:378} for {zone:1445}."] = "",
+	["Head south to {area:976} and fly to {area:378} for {zone:1445}."] = "Güneye, {area:976}'a git ve {zone:1445} için {area:378}'ya uç.",
 
 	-- Step 14: Shady Rest Inn
 	-- {area:378} Camp Taurajo · {area:403} Shady Rest Inn
@@ -84,7 +84,7 @@ return {
 	["Mirefin murlocs"] = "Mirefin murloc'ları",
 	-- {area:502} Witch Hill · {npc:14230} Burgle Eye
 	-- plural, as words: Mirefin Puddlejumpers = {npc:4358} Mirefin Puddlejumper · Mirefin Warriors = {npc:4360} Mirefin Warrior
-	["Hunt Mirefin Puddlejumpers along the shore past {area:502}.\nCareful: watch for {npc:14230} and the higher-level Mirefin Warriors."] = "",
+	["Hunt Mirefin Puddlejumpers along the shore past {area:502}.\nCareful: watch for {npc:14230} and the higher-level Mirefin Warriors."] = "{area:502}'i geçip kıyı boyunca Mirefin Puddlejumper'ları avla.\nDikkat: {npc:14230}'a ve daha yüksek seviyeli Mirefin Warrior'lara dikkat et.",
 
 	-- Step 18: Swamp Eye Jarl
 	["Swamp Eye Jarl"] = "Swamp Eye Jarl",
@@ -97,32 +97,32 @@ return {
 
 	-- Step 19: Brackenwall Village: Darkfang spiders
 	-- {area:496} Brackenwall Village
-	["{area:496}: Darkfang spiders"] = "",
+	["{area:496}: Darkfang spiders"] = "{area:496}: Darkfang örümcekleri",
 	-- plural, as words: Darkfang Spiders = {npc:4413} Darkfang Spider · Darkfang Venomspitters = {npc:4414} Darkfang Venomspitter
-	["Head west across the marsh to the northern woods (42.7,13.9 to 42.9,14.2): work the Darkfang Spiders (35-36) here clear of the higher Darkfang Venomspitters and Creepers."] = "",
+	["Head west across the marsh to the northern woods (42.7,13.9 to 42.9,14.2): work the Darkfang Spiders (35-36) here clear of the higher Darkfang Venomspitters and Creepers."] = "Bataklığın karşısına, batıya, kuzey ormanına (42.7,13.9 ile 42.9,14.2 arası) git: daha yüksek seviyeli Darkfang Venomspitter ve Creeper'lardan uzakta, buradaki Darkfang Spider'ları (35-36) öldür.",
 	-- plural, as words: Giant Darkfang Spiders = {npc:4415} Giant Darkfang Spider
 	["Every Darkfang spider drops them: Lurkers, Spiders, Venomspitters and the Giant Darkfang Spiders"] = "Her Darkfang örümceği bunları düşürüyor: Lurker'lar, Spider'lar, Venomspitter'lar ve Giant Darkfang Spider'lar",
 
 	-- Step 20: Brackenwall Village: Theramore Infiltrators
 	-- {area:496} Brackenwall Village
 	-- plural, as words: Theramore Infiltrators = {npc:4834} Theramore Infiltrator
-	["{area:496}: Theramore Infiltrators"] = "",
+	["{area:496}: Theramore Infiltrators"] = "{area:496}: Theramore Infiltrator'lar",
 	-- {area:497} Swamplight Manor
 	-- plural, as words: Theramore Infiltrators = {npc:4834} Theramore Infiltrator
-	["Just west of {area:497} (42.1,26.0 to 44.0,27.3), kill the stealthed Theramore Infiltrators (35-36) hiding among the trees clear of the higher spiders."] = "",
+	["Just west of {area:497} (42.1,26.0 to 44.0,27.3), kill the stealthed Theramore Infiltrators (35-36) hiding among the trees clear of the higher spiders."] = "{area:497}'ın hemen batısında (42.1,26.0 ile 44.0,27.3 arası), daha yüksek seviyeli örümceklerden uzakta, ağaçların arasında gizlenmiş Theramore Infiltrator'ları (35-36) öldür.",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4503} Mudcrush Durtfeet
-	["{npc:4503}, at the south edge of the village"] = "",
+	["{npc:4503}, at the south edge of the village"] = "{npc:4503}, köyün güney kenarında",
 	-- {npc:4791} Nazeer Bloodpike · {item:5882} Captain's Documents
-	["{npc:4791}: {item:5882} at the outer east Theramore dock pilings"] = "",
+	["{npc:4791}: {item:5882} at the outer east Theramore dock pilings"] = "{npc:4791}: {item:5882}, Theramore iskelesinin doğudaki dış kazıklarında",
 
 	-- Step 22: Darkmist Spiders
 	-- plural, as words: Darkmist Spiders = {npc:4376} Darkmist Spider
-	["Darkmist Spiders"] = "",
+	["Darkmist Spiders"] = "Darkmist Spider'lar",
 	-- {npc:4380} Darkmist Widow
 	-- plural, as words: Darkmist Spiders = {npc:4376} Darkmist Spider
-	["Hunt Darkmist Spiders north-west of Brackenwall.\nCareful: watch for {npc:4380} (40, rare) and the higher-level Silkspinners near the cavern."] = "",
+	["Hunt Darkmist Spiders north-west of Brackenwall.\nCareful: watch for {npc:4380} (40, rare) and the higher-level Silkspinners near the cavern."] = "Brackenwall'un kuzeybatısında Darkmist Spider'ları avla.\nDikkat: {npc:4380}'a (40, nadir) ve mağaranın yakınındaki daha yüksek seviyeli Silkspinner'lara dikkat et.",
 
 	-- Step 23: Questioning Reethe
 	-- {npc:4983} Ogron · {area:2302} Quagmire · {npc:5045} Private Hallan
@@ -140,21 +140,21 @@ return {
 	-- Step 25: The Theramore Docks
 	-- {area:513} Theramore Isle · {object:20925} Captain's Footlocker
 	-- plural, as words: Coral Sharks = {npc:5434} Coral Shark · Young Murk Threshers = {npc:4388} Young Murk Thresher
-	["Swim well south-east around {area:513} and come in from open water on the outer east side of the dock pilings (71.8,51.2); stay off the piers because Theramore's guards are level 53-57 and a death here is a long run back from the spirit healer. Keep clear of the deep-water Coral Sharks (46-47, elite) further east, grab the {object:20925} off the sea floor and swim straight back out east, watching for Young Murk Threshers (39-41)."] = "",
-	["Underwater, outer east dock pilings"] = "",
+	["Swim well south-east around {area:513} and come in from open water on the outer east side of the dock pilings (71.8,51.2); stay off the piers because Theramore's guards are level 53-57 and a death here is a long run back from the spirit healer. Keep clear of the deep-water Coral Sharks (46-47, elite) further east, grab the {object:20925} off the sea floor and swim straight back out east, watching for Young Murk Threshers (39-41)."] = "{area:513}'in güneydoğusundan geniş bir yay çizerek yüz ve açık denizden iskele kazıklarının doğu dış tarafına (71.8,51.2) gel; iskelelere çıkma, çünkü Theramore'un muhafızları 53-57. seviyedir ve burada ölürsen spirit healer'dan uzun bir geri koşu gerekir. Daha doğudaki derin su Coral Shark'larından (46-47, elit) uzak dur, deniz tabanından {object:20925}'ı al ve Young Murk Thresher'lara (39-41) dikkat ederek doğruca doğuya geri yüz.",
+	["Underwater, outer east dock pilings"] = "Su altında, iskelenin doğudaki dış kazıkları",
 
 	-- Step 26: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {npc:4926} Krog
-	["Head back west to Brackenwall with the head and documents: {npc:4791} and {npc:4926} wait in the village."] = "",
+	["Head back west to Brackenwall with the head and documents: {npc:4791} and {npc:4926} wait in the village."] = "Kelle ve belgelerle batıya, Brackenwall'a dön: {npc:4791} ve {npc:4926} köyde bekler.",
 	-- {npc:2519} Kin'weelay · {object:3202} Grom'gol · {zone:1434} Stranglethorn Vale · {zone:1435} Swamp of Sorrows
 	["For {npc:2519} at {object:3202}, in the {zone:1434} & {zone:1435} guide"] = "{zone:1434} ve {zone:1435} rehberinde {object:3202}'daki {npc:2519} için",
 	-- {npc:4926} Krog · {quest:1276} The Black Shield · {npc:4943} Mosarn · {zone:1456} Thunder Bluff
-	["{npc:4926}: {quest:1276}, for {npc:4943} in {zone:1456} on the exit leg"] = "",
+	["{npc:4926}: {quest:1276}, for {npc:4943} in {zone:1456} on the exit leg"] = "{npc:4926}: {quest:1276}, çıkış yolunda {zone:1456}'taki {npc:4943} için",
 
 	-- Step 27: Stinky Ignatz
 	["Stinky Ignatz"] = "Stinky Ignatz",
 	-- {area:502} Witch Hill · {area:497} Swamplight Manor · {npc:3446} Mebok Mizzyrix · {area:392} Ratchet
-	["Head east from Brackenwall to the foot of {area:502} north-west of {area:497}: Stinky Ignatz offers his escort from level 36. Escort him while he gathers Bogbean Leaves south of the hill; {npc:3446} in {area:392} takes it on the exit leg."] = "",
+	["Head east from Brackenwall to the foot of {area:502} north-west of {area:497}: Stinky Ignatz offers his escort from level 36. Escort him while he gathers Bogbean Leaves south of the hill; {npc:3446} in {area:392} takes it on the exit leg."] = "Brackenwall'dan doğuya, {area:497}'ın kuzeybatısındaki {area:502}'in dibine git: Stinky Ignatz eskortunu 36. seviyeden itibaren sunar. Tepenin güneyinde Bogbean Leaf toplarken ona eşlik et; çıkış yolunda {area:392}'teki {npc:3446} görevi alır.",
 
 	-- Step 28: Fly to Shadowprey Village
 	-- {area:2408} Shadowprey Village
@@ -164,176 +164,176 @@ return {
 
 	-- Step 29: Ethel Rethor
 	-- {area:598} Sar'theris Strand · {npc:11863} Azore Aldamort · {area:2405} Ethel Rethor · {zone:1435} Swamp of Sorrows
-	["On the way south from {area:598} toward Shadowprey, dip inland to {npc:11863}'s tower at {area:2405} to deliver Magtoor's message from the {zone:1435}."] = "",
+	["On the way south from {area:598} toward Shadowprey, dip inland to {npc:11863}'s tower at {area:2405} to deliver Magtoor's message from the {zone:1435}."] = "{area:598}'dan güneye, Shadowprey'e giderken Magtoor'un {zone:1435}'tan gönderdiği mesajı ulaştırmak için içeriye, {area:2405}'daki {npc:11863}'ın kulesine uğra.",
 	-- {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru
-	["{npc:11863}'s {item:15803} ({npc:12369} 38) is skipped here so the route stays on-level without grinding."] = "",
+	["{npc:11863}'s {item:15803} ({npc:12369} 38) is skipped here so the route stays on-level without grinding."] = "{npc:11863}'ın {item:15803} görevi ({npc:12369}, 38), rota kasmadan kendi seviyende kalsın diye burada atlanır.",
 
 	-- Step 30: Shadowprey Village
 	-- {npc:12340} Drulzegar Skraghook
-	["{npc:12340} stands in the village. Bind your Hearthstone at the inn: it brings you back here at the end of the visit."] = "",
+	["{npc:12340} stands in the village. Bind your Hearthstone at the inn: it brings you back here at the end of the visit."] = "{npc:12340} köydedir. Hearthstone'unu handa bağla: ziyaretin sonunda seni buraya geri getirir.",
 	-- {npc:12340} Drulzegar Skraghook
-	["{npc:12340}: the Slitherblade of Sar'theris Strand"] = "",
+	["{npc:12340}: the Slitherblade of Sar'theris Strand"] = "{npc:12340}: Sar'theris Strand'deki Slitherblade'ler",
 	-- {npc:11624} Taiga Wisemane · {item:14547} Hand of Iruxos · {npc:11876} Demon Spirit
-	["{npc:11624}'s {item:14547} ({npc:11876} 37) is skipped here so the route stays on-level without grinding."] = "",
+	["{npc:11624}'s {item:14547} ({npc:11876} 37) is skipped here so the route stays on-level without grinding."] = "{npc:11624}'in {item:14547} görevi ({npc:11876}, 37), rota kasmadan kendi seviyende kalsın diye burada atlanır.",
 
 	-- Step 31: Aka'rai
 	-- {npc:268705} Aka'rai · {area:2408} Shadowprey Village · {area:603} Sargeron
 	-- was: ["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603}, past {area:599} later on this visit."] = "{npc:268705}, doğuya giderken {area:2408} köyünden çıkan patikanın yanında duruyor: onun Hatefury satirleri, bu ziyaretin ilerisinde {area:599} kalesini geçince {area:603} harabelerinde."
-	["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603} on the northern loop."] = "",
+	["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603} on the northern loop."] = "{npc:268705}, doğuya giderken {area:2408}'dan çıkan patikanın yanındadır: istediği Hatefury satyr'ları kuzey döngüsündeki {area:603}'dadır.",
 
 	-- Step 32: Melizza Brimbuzzle
 	-- {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle
 	-- was: ["{npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277}, vadinin batı ucundaki Maraudine kampında tutsak; onu serbest bırak ve vadinin doğusuna kadar eskort et.\nDikkat: Eskort sırasında altı sentor saldırıyor ve bunları önceden temizleyemezsin: yalnızca eskort sırasında ortaya çıkıyor ve birlikte geliyorlar. Oyuncu kayıtlarında görevi alan 30 kişiden 14'ü en az bir kez başarısız oldu. Bir arkadaş getir ya da yalnızsan atla. Başlamadan önce yoldaki normal sentorları temizlemek işe yarıyor."
-	["North-east into the {area:607}. {npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "",
+	["North-east into the {area:607}. {npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "Kuzeydoğuya, {area:607}'a gir. {npc:12277}, vadinin batı ucundaki Maraudine kampında tutuluyor; onu serbest bırak ve vadinin doğusuna çıkana kadar eşlik et.\nDikkat: eskort sırasında altı centaur saldırır ve onları önceden temizleyemezsin: yalnızca eskort sırasında, birbirine bağlı olarak belirirler. Oyuncu kayıtlarında görevi alan 30 kişiden 14'ü en az bir kez başarısız oldu. Bir arkadaşını getir ya da yalnızsan atla. Başlamadan önce yoldaki normal centaur'ları temizlemek işe yarar.",
 
 	-- Step 33: Hornizz Brimbuzzle
 	-- {npc:6019} Hornizz Brimbuzzle · {area:596} Kodo Graveyard
 	["{npc:6019} waits at the goblin camp on the west side of the {area:596}."] = "{npc:6019}, {area:596} mezarlığının batı tarafındaki goblin kampında bekliyor.",
 	-- {npc:6019} Hornizz Brimbuzzle
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre
-	["{npc:6019}'s Ghost-o-plasm Round Up (Magrami Spectres 38-39 near level 45 Necrokhans) is skipped here to stay on-level without grinding."] = "",
+	["{npc:6019}'s Ghost-o-plasm Round Up (Magrami Spectres 38-39 near level 45 Necrokhans) is skipped here to stay on-level without grinding."] = "{npc:6019}'ın Ghost-o-plasm Round Up görevi (45. seviye Necrokhan'ların yanındaki Magrami Spectre'lar, 38-39), kasmadan kendi seviyende kalman için burada atlanır.",
 
 	-- Step 34: Felgur Twocuts: The Kolkar of Desolace
 	-- {npc:5395} Felgur Twocuts · {quest:1362} The Kolkar of Desolace · {quest:1365} Khan Dez'hepah
-	["{npc:5395}: {quest:1362} (hand in before taking {quest:1365})"] = "",
+	["{npc:5395}: {quest:1362} (hand in before taking {quest:1365})"] = "{npc:5395}: {quest:1362} ({quest:1365} görevini almadan önce teslim et)",
 
 	-- Step 35: Nataka Longhorn: Family Tree
 	-- {npc:11259} Nataka Longhorn · {area:597} Ghost Walker Post · {npc:10537} Cliffwatcher Longhorn · {quest:5361} Family Tree
-	["{npc:11259} stands up on the rise at {area:597}: hand her {npc:10537}'s {quest:5361} if you took it at 32+."] = "",
+	["{npc:11259} stands up on the rise at {area:597}: hand her {npc:10537}'s {quest:5361} if you took it at 32+."] = "{npc:11259}, {area:597}'taki yükseltinin üstündedir: 32+ seviyede aldıysan {npc:10537}'un {quest:5361} görevini teslim et.",
 	-- {npc:11259} Nataka Longhorn · {quest:5361} Family Tree · {area:484} Freewind Post
 	["{npc:11259}: {quest:5361} from {area:484}"] = "{npc:11259}: {quest:5361}, geldiği yer: {area:484}",
 
 	-- Step 36: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {npc:5412} Gurda Wildmane
-	["East along the road to {area:597}. {npc:11259} stands up on the rise; {npc:5395} and {npc:5412} stand side by side in the post."] = "",
+	["East along the road to {area:597}. {npc:11259} stands up on the rise; {npc:5395} and {npc:5412} stand side by side in the post."] = "Yol boyunca doğuya, {area:597}'a. {npc:11259} yükseltinin üstündedir; {npc:5395} ve {npc:5412} kampta yan yana durur.",
 	-- {npc:11259} Nataka Longhorn · {quest:5386} Catch of the Day
-	["{npc:11259}: {quest:5386}, picked up on the Shadowprey stop"] = "",
+	["{npc:11259}: {quest:5386}, picked up on the Shadowprey stop"] = "{npc:11259}: {quest:5386}, Shadowprey durağında alınır",
 	-- {npc:5395} Felgur Twocuts · {quest:1365} Khan Dez'hepah · {area:609} Kolkar Village
-	["{npc:5395}: {quest:1365} at {area:609}, next"] = "",
+	["{npc:5395}: {quest:1365} at {area:609}, next"] = "{npc:5395}: sırada {area:609}'daki {quest:1365}",
 	-- {npc:5412} Gurda Wildmane
-	["{npc:5412}: totems drop from the Magram centaurs on the southern loop"] = "",
+	["{npc:5412}: totems drop from the Magram centaurs on the southern loop"] = "{npc:5412}: totemler güney döngüsündeki Magram centaur'larından düşer",
 
 	-- Step 37: Scrabblescrew's Camp
 	-- {area:597} Ghost Walker Post · {npc:11596} Smeed Scrabblescrew · {quest:5561} Kodo Roundup · {area:596} Kodo Graveyard
-	["Just south-east of {area:597} along the road: {npc:11596}'s {quest:5561} pairs cleanly with the {area:596} stop on the southern loop."] = "",
+	["Just south-east of {area:597} along the road: {npc:11596}'s {quest:5561} pairs cleanly with the {area:596} stop on the southern loop."] = "Yol boyunca {area:597}'un hemen güneydoğusunda: {npc:11596}'nun {quest:5561} görevi, güney döngüsündeki {area:596} durağıyla iyi eşleşir.",
 
 	-- Step 38: Ghost Walker Post: The Corrupter
 	-- {npc:4498} Maurin Bonesplitter · {zone:1443} Desolace · {area:598} Sar'theris Strand
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["If you did not take {npc:4498}'s next Corrupter quest on the earlier {zone:1443} visit, pick it up now for the Slitherblade Oracles along {area:598}."] = "",
+	["If you did not take {npc:4498}'s next Corrupter quest on the earlier {zone:1443} visit, pick it up now for the Slitherblade Oracles along {area:598}."] = "{npc:4498}'ın Corrupter zincirindeki sonraki görevini önceki {zone:1443} ziyaretinde almadıysan, {area:598} boyunca Slitherblade Oracle'lar için şimdi al.",
 	-- {npc:4498} Maurin Bonesplitter · {item:6442} Oracle Crystal
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["{npc:4498}: {item:6442} from Slitherblade Oracles"] = "",
+	["{npc:4498}: {item:6442} from Slitherblade Oracles"] = "{npc:4498}: Slitherblade Oracle'lardan {item:6442}",
 
 	-- Step 39: Kormek's Hut
 	-- {area:2407} Kormek's Hut · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {area:596} Kodo Graveyard
-	["North-east up the road to {area:2407}: {npc:11438} stands outside the hut. His ten {object:176751} lie in the {area:596}, picked up on the way back on the southern loop."] = "",
+	["North-east up the road to {area:2407}: {npc:11438} stands outside the hut. His ten {object:176751} lie in the {area:596}, picked up on the way back on the southern loop."] = "Yolu kuzeydoğuya, {area:2407}'a kadar izle: {npc:11438} kulübenin dışındadır. İstediği on {object:176751}, {area:596}'dadır; güney döngüsünde dönerken alınır.",
 
 	-- Step 40: Sargeron
 	-- {area:2407} Kormek's Hut · {area:603} Sargeron
 	-- was: ["East from the fortress to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "Kaleden doğuya, kuzeydoğudaki Hatefury satirlerinin harabeleri {area:603}'a git (32-33, artık senin çok altında): her türden iki tane."
-	["North-east from {area:2407} to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "",
+	["North-east from {area:2407} to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "{area:2407}'tan kuzeydoğuya, kuzeydoğudaki Hatefury satyr'larının harabesi {area:603}'a (32-33, artık senin epey altında): her türden ikişer tane.",
 
 	-- Step 41: Khan Dez'hepah
 	-- {area:609} Kolkar Village · {quest:1365} Khan Dez'hepah
 	-- plural, as words: Kolkar Battle Lords = {npc:4636} Kolkar Battle Lord
-	["South to {area:609}. {quest:1365} (35) walks among the tents on the east side with Kolkar Battle Lords (32-33): clear around him, then pull him alone."] = "",
+	["South to {area:609}. {quest:1365} (35) walks among the tents on the east side with Kolkar Battle Lords (32-33): clear around him, then pull him alone."] = "Güneye, {area:609}'a. {quest:1365} (35) doğu taraftaki çadırların arasında Kolkar Battle Lord'larla (32-33) dolaşır: çevresini temizle, sonra onu tek başına çek.",
 
 	-- Step 42: Sar'theris Strand
 	-- {area:598} Sar'theris Strand
 	-- plural, as words: Slitherblade Myrmidons = {npc:4714} Slitherblade Myrmidon · Deepstrider Searchers = {npc:4687} Deepstrider Searcher
-	["West to the coast at {area:598}: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water)."] = "",
+	["West to the coast at {area:598}: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water)."] = "Batıya, {area:598}'daki kıyıya: sahil boyunca Slitherblade Myrmidon, Naga ve Sorceress'leri (34-36) öldür (su kenarındaki Deepstrider Searcher'ların iç tarafında kal).",
 
 	-- Step 43: Sar'theris Strand: Oracle Crystal
 	-- {item:6442} Oracle Crystal · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["Slitherblade Oracles (34-35) around the northern cove drop the {item:6442} for {npc:4498}."] = "",
+	["Slitherblade Oracles (34-35) around the northern cove drop the {item:6442} for {npc:4498}."] = "Kuzey koyunun çevresindeki Slitherblade Oracle'lar (34-35) {npc:4498} için {item:6442} düşürür.",
 	-- {item:6442} Oracle Crystal
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["{item:6442}, from Slitherblade Oracles"] = "",
+	["{item:6442}, from Slitherblade Oracles"] = "{item:6442}, Slitherblade Oracle'lardan",
 
 	-- Step 44: Shadowprey Village
 	-- {npc:268705} Aka'rai · {npc:12340} Drulzegar Skraghook · {npc:11317} Jinar'Zillen · {item:13546} Bloodbelly Fish · {npc:11259} Nataka Longhorn
-	["South down the coast to Shadowprey: {npc:268705} first on the path into the village; {npc:12340} takes the naga; {npc:11317} on the piers gives you two {item:13546} for {npc:11259} (either buy them from him or trade shellfish from the traps off the pier)."] = "",
+	["South down the coast to Shadowprey: {npc:268705} first on the path into the village; {npc:12340} takes the naga; {npc:11317} on the piers gives you two {item:13546} for {npc:11259} (either buy them from him or trade shellfish from the traps off the pier)."] = "Kıyıdan güneye, Shadowprey'e: önce köye giren patikadaki {npc:268705}; {npc:12340} nagaları alır; iskeledeki {npc:11317}, {npc:11259} için sana iki {item:13546} verir (ya ondan satın al ya da iskelenin açığındaki tuzaklardan çıkan kabuklularla takas et).",
 	-- {npc:11317} Jinar'Zillen
-	["{npc:11317}, on the Shadowprey pier"] = "",
+	["{npc:11317}, on the Shadowprey pier"] = "{npc:11317}, Shadowprey iskelesinde",
 
 	-- Step 45: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {area:596} Kodo Graveyard
-	["East along the road to {area:597} to hand in {npc:11259} and {npc:5395}'s quests before looping south to the {area:596}."] = "",
+	["East along the road to {area:597} to hand in {npc:11259} and {npc:5395}'s quests before looping south to the {area:596}."] = "Güneye, {area:596}'a dönmeden önce {npc:11259} ve {npc:5395}'un görevlerini teslim etmek için yol boyunca doğuya, {area:597}'a.",
 	-- {npc:5395} Felgur Twocuts · {quest:1366} Centaur Bounty
-	["{npc:5395}: {quest:1366}, from the Magram centaurs next"] = "",
+	["{npc:5395}: {quest:1366}, from the Magram centaurs next"] = "{npc:5395}: sırada Magram centaur'larından {quest:1366}",
 
 	-- Step 47: Ghost Walker Post: The Corrupter
 	-- {item:6442} Oracle Crystal · {npc:4498} Maurin Bonesplitter · {npc:5641} Takata Steelblade
-	["If you already handed the {item:6442} to {npc:4498}, take his follow-up for {npc:5641} beside him."] = "",
+	["If you already handed the {item:6442} to {npc:4498}, take his follow-up for {npc:5641} beside him."] = "{item:6442}'ı {npc:4498}'a zaten teslim ettiysen, yanındaki {npc:5641} için verdiği devam görevini al.",
 
 	-- Step 48: Kodo Graveyard: Bone Collector
 	-- {area:596} Kodo Graveyard · {object:176751} Kodo Bones
-	["South-west to the {area:596}: pick up ten {object:176751} from the skeletons (leave the glowing Kodo Skulls alone)."] = "",
+	["South-west to the {area:596}: pick up ten {object:176751} from the skeletons (leave the glowing Kodo Skulls alone)."] = "Güneybatıya, {area:596}'a: iskeletlerden on {object:176751} topla (parlayan Kodo Skull'lara dokunma).",
 	-- {object:176751} Kodo Bones
-	["{object:176751} on the ground"] = "",
+	["{object:176751} on the ground"] = "Yerdeki {object:176751}",
 
 	-- Step 49: Kodo Graveyard: Kodo Roundup
 	-- {npc:4702} Ancient Kodo · {npc:11596} Smeed Scrabblescrew · {item:13892} Kodo Kombobulator · {npc:11521} Kodo Apparition
 	-- plural, as words: Carrion Horrors = {npc:4695} Carrion Horror
-	["Tame an Aged, Dying or {npc:4702} along the graveyard's northern edge (away from the level 35-37 Carrion Horrors further south) with {npc:11596}'s {item:13892} and walk the tamed kodo back to {npc:11596}. At his camp, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: leave the kodo skulls on the ground alone: opening one raises a {npc:11521} (37-38) that hits hard."] = "",
+	["Tame an Aged, Dying or {npc:4702} along the graveyard's northern edge (away from the level 35-37 Carrion Horrors further south) with {npc:11596}'s {item:13892} and walk the tamed kodo back to {npc:11596}. At his camp, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: leave the kodo skulls on the ground alone: opening one raises a {npc:11521} (37-38) that hits hard."] = "Mezarlığın kuzey kenarında (daha güneydeki 35-37. seviye Carrion Horror'lardan uzakta) {npc:11596}'nun {item:13892}'ı ile bir Aged, Dying ya da {npc:4702} evcilleştir ve evcil kodoyu {npc:11596}'ya geri götür. Kampında kodoyla konuş: bu onu sayar ve sonrakini evcilleştirmeni sağlar. Beş kodo, birer birer. Dikkat: yerdeki kodo kafataslarına dokunma: birini açmak, sert vuran bir {npc:11521} (37-38) çıkarır.",
 	-- {npc:4702} Ancient Kodo
-	["on an Aged, Dying or {npc:4702} at the graveyard's northern edge; don't kill it"] = "",
+	["on an Aged, Dying or {npc:4702} at the graveyard's northern edge; don't kill it"] = "mezarlığın kuzey kenarındaki bir Aged, Dying ya da {npc:4702} üzerinde; öldürme",
 	-- {npc:11596} Smeed Scrabblescrew
-	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "",
+	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "{npc:11596}'nun kampında her evcil kodoyla konuş (5 kodo, birer birer)",
 
 	-- Step 51: Kormek's Hut
 	-- {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["Short walk north-east to {npc:11438} at {area:2407}."] = "",
+	["Short walk north-east to {npc:11438} at {area:2407}."] = "Kuzeydoğuya kısa bir yürüyüşle {area:2407}'taki {npc:11438}'a.",
 
 	-- Step 52: Bodyguard for Hire
 	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:2407} Kormek's Hut · {area:609} Kolkar Village · {area:2617} Scrabblescrew's Camp
-	["{npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (just west of {area:2407} around 60.3,38.2) before heading south past {area:609} to {area:2617}. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop."] = "",
+	["{npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (just west of {area:2407} around 60.3,38.2) before heading south past {area:609} to {area:2617}. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop."] = "{npc:11625}'ın kervanı {zone:1443}'ta yaklaşık bir saatlik bir tur atar ve {quest:5821} görevini yalnızca güneye, {area:609}'ı geçerek {area:2617}'na gitmeden önce kuzey kampında ({area:2407}'ın hemen batısı, 60.3,38.2 civarı) durakladığında sunar. Kervan orada bekliyorsa eskorta katıl; yoksa sonraki turu beklemek yerine bu eskortu atla.",
 
 	-- Step 53: Valley of Spears
 	-- {area:596} Kodo Graveyard · {area:607} Valley of Spears · {quest:93225} Carved Centaur Totems · {npc:5402} Khan Hratha
 	-- plural, as words: Maraudine Wranglers = {npc:4655} Maraudine Wrangler · Centaur Ears = {item:6067} Centaur Ear · Rock Worms = {npc:11788} Rock Worm
-	["West past the {area:596}, work the Maraudine Wranglers and Scouts (36-38) strictly along the eastern edge of the {area:607} (34.5,56.7 to 35.3,53.6) for {quest:93225} and Centaur Ears, well clear of the dense deeper camps, {npc:5402} and the Rock Worms (41-42, elite) further north-west."] = "",
+	["West past the {area:596}, work the Maraudine Wranglers and Scouts (36-38) strictly along the eastern edge of the {area:607} (34.5,56.7 to 35.3,53.6) for {quest:93225} and Centaur Ears, well clear of the dense deeper camps, {npc:5402} and the Rock Worms (41-42, elite) further north-west."] = "Batıya, {area:596}'ı geç; {quest:93225} ve Centaur Ear'lar için yalnızca {area:607}'ın doğu kenarı boyunca (34.5,56.7 ile 35.3,53.6 arası) Maraudine Wrangler ve Scout'ları (36-38) öldür; içerideki sık kamplardan, {npc:5402}'dan ve daha kuzeybatıdaki Rock Worm'lardan (41-42, elit) iyice uzak dur.",
 	-- {item:254432} Carved Centaur Totem
-	["{item:254432}, eastern edge Wranglers & Scouts"] = "",
+	["{item:254432}, eastern edge Wranglers & Scouts"] = "{item:254432}, doğu kenarındaki Wrangler ve Scout'lar",
 	-- {item:6067} Centaur Ear
-	["{item:6067}, eastern edge Wranglers & Scouts"] = "",
+	["{item:6067}, eastern edge Wranglers & Scouts"] = "{item:6067}, doğu kenarındaki Wrangler ve Scout'lar",
 
 	-- Step 54: Ghost Walker Post
 	-- {area:597} Ghost Walker Post
-	["Back east to {area:597} to hand in the ears and totems before hearthing to Shadowprey."] = "",
+	["Back east to {area:597} to hand in the ears and totems before hearthing to Shadowprey."] = "Hearthstone ile Shadowprey'e dönmeden önce kulakları ve totemleri teslim etmek için doğuya, {area:597}'a dön.",
 
 	-- Step 55: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {area:1639} Elder Rise
-	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise), {npc:3441} on {area:1641} and Druid training on {area:1639}."] = "",
+	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise), {npc:3441} on {area:1641} and Druid training on {area:1639}."] = "Hearthstone ile {area:2408}'a dön (buraya gelince bağladın) ve {npc:4926}'un {object:20992} teslimi ({npc:4943} alt yükseltidedir), {area:1641}'daki {npc:3441} ve {area:1639}'daki Druid eğitimi için {area:1638}'a uç.",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408} uçuş ustası",
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1205} Deadmire · {zone:1445} Dustwallow Marsh
-	["{npc:3441}, {area:1641}: {quest:1205} in {zone:1445}, killed on 40-50/03"] = "",
+	["{npc:3441}, {area:1641}: {quest:1205} in {zone:1445}, killed on 40-50/03"] = "{npc:3441}, {area:1641}: {zone:1445}'taki {quest:1205}, 40-50/03'te öldürülür",
 
 	-- Step 56: Melor Stonehoof: Frostmaw
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1136} Frostmaw · {area:1683} Growless Cave · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} also offers {quest:1136}, killed inside {area:1683} in {zone:1416} in the next guide."] = "",
+	["{npc:3441} on {area:1641} also offers {quest:1136}, killed inside {area:1683} in {zone:1416} in the next guide."] = "{area:1641}'daki {npc:3441}, sonraki rehberde {zone:1416}'taki {area:1683}'in içinde öldürülen {quest:1136} görevini de sunar.",
 	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416} next guide"] = "",
+	["{npc:3441}: {quest:1136}, in {zone:1416} next guide"] = "{npc:3441}: {quest:1136}, sonraki rehberde {zone:1416}'ta",
 
 	-- Step 57: Crossroads
-	["Crossroads"] = "",
+	["Crossroads"] = "Crossroads",
 	-- {zone:1456} Thunder Bluff · {npc:3428} Korran
-	["Fly east from {zone:1456} to the Crossroads: {npc:3428} stands beside the flight master."] = "",
+	["Fly east from {zone:1456} to the Crossroads: {npc:3428} stands beside the flight master."] = "{zone:1456}'tan doğuya, Crossroads'a uç: {npc:3428}, uçuş ustasının yanındadır.",
 	-- {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
-	["for {npc:4485} in {zone:1454}, next"] = "",
+	["for {npc:4485} in {zone:1454}, next"] = "sırada {zone:1454}'daki {npc:4485} için",
 
 	-- Step 58: Fly to Ratchet for Fray Island
 	-- {area:392} Ratchet · {area:720} Fray Island
-	["Fly to {area:392} for {area:720}"] = "",
+	["Fly to {area:392} for {area:720}"] = "{area:720} için {area:392}'e uç",
 	-- {area:392} Ratchet · {area:720} Fray Island · {spell:2458} Berserker Stance
-	["Fly to {area:392} for {area:720} and {spell:2458}."] = "",
+	["Fly to {area:392} for {area:720} and {spell:2458}."] = "{area:720} ve {spell:2458} için {area:392}'e uç.",
 
 	-- Step 59: Ratchet
 	-- {area:392} Ratchet · {npc:3446} Mebok Mizzyrix
-	["Fly to {area:392}: {npc:3446} stands below Gazlowe's house towards the docks."] = "",
+	["Fly to {area:392}: {npc:3446} stands below Gazlowe's house towards the docks."] = "{area:392}'e uç: {npc:3446}, Gazlowe'un evinin altında, iskeleye doğrudur.",
 
 	-- Step 60: The Affray
 	-- {area:392} Ratchet · {area:720} Fray Island · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
@@ -343,7 +343,7 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "{area:1637}'a uç",
 	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}."] = "",
+	["Fly to {area:1637}."] = "{area:1637}'a uç.",
 
 	-- Step 62: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
@@ -360,7 +360,7 @@ return {
 	["Train while you are in the city; everyone else trains in the {zone:1458}, next."] = "Şehirdeyken eğitim al; diğer herkes eğitimini sıradaki {zone:1458} şehrinde alıyor.",
 	-- {object:3202} Grom'gol
 	-- was: ["The next guide takes the {zone:1458} zeppelin from the tower outside the main gate."] = "Sonraki rehberde, ana kapının dışındaki kuleden {zone:1458} zeplinine biniyorsun."
-	["The next guide takes the {object:3202} zeppelin from the tower outside the main gate."] = "",
+	["The next guide takes the {object:3202} zeppelin from the tower outside the main gate."] = "Sonraki rehber, ana kapının dışındaki kuleden {object:3202} zeplinine biner.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north along the coast to {area:392}'s flight master."] = "Kıyı boyunca kuzeye, {area:392}'teki uçuş ustasına dön.",

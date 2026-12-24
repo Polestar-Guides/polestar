@@ -102,27 +102,27 @@ return {
 
 	-- Step 15: Grund and Gozwin
 	-- {area:77} Anvilmar · {npc:2756} Grund Drokda · {npc:8416} Felix Whindlebolt
-	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "",
+	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "Kuzeye, {area:77}'a git. {npc:2756}, kapıda {npc:8416}'un yanındadır.",
 	-- {npc:2756} Grund Drokda
 	["{npc:2756}, inside"] = "{npc:2756}, içeride",
 
 	-- Step 16: Call of Earth
 	-- {npc:257446} Teo Hammerstorm · {area:77} Anvilmar · {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
 	-- plural, as words: Iceclaw Bear Pendants = {item:264356} Iceclaw Bear Pendant
-	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "",
+	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "{area:77}'ın içinde Iceclaw Bear Pendant'ları {npc:257446}'a ver. Vadinin güneyinden batıya tırmanan, molozlarla işaretli patikadan sırttaki Spirit Stone'a çık. {item:6635}, taşın yanındaki {npc:5891}'ı görünür kılar.",
 	-- {item:6635} Earth Sapta
 	["{item:6635}, beside the Spirit Stone"] = "{item:6635}, Spirit Stone'un yanında",
 
 	-- Step 17: Gozwin's camp
-	["Gozwin's camp"] = "",
+	["Gozwin's camp"] = "Gozwin'in kampı",
 	-- {area:77} Anvilmar · {npc:269075} Snow Leopard Prowler · {npc:2756} Grund Drokda
-	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "",
+	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "Gozwin'in kampı {area:77}'ın kuzeybatısındaki tepelerdedir. Çevresinde {npc:269075} (seviye 6) dolaşır. {npc:2756}'ya dönmeden önce günlüğü al ve bu avcıyı öldür.",
 	-- {item:277976} Gozwin's Mechanic's Log
 	["{item:277976}, in the camp"] = "{item:277976}, kampta",
 
 	-- Step 18: Teo Hammerstorm
 	-- {item:6656} Rough Quartz · {npc:257446} Teo Hammerstorm · {area:77} Anvilmar
-	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "",
+	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "{item:6656}'ı {area:77}'ın içindeki {npc:257446}'a götür.",
 	-- {npc:257446} Teo Hammerstorm · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:257446}: {npc:5873} and your {item:5175}"] = "{npc:257446}: {npc:5873} ve sana ait {item:5175}",
 
@@ -258,7 +258,7 @@ return {
 	["Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to {area:131} and the depot: kill them on the walk back."] = "Crag Boars ve Young Black Bears, Rumbleshot'ın kampından kuzeydoğuya, {area:131}'a ve depoya kadar uzanan tarlalarda dolaşır: dönüş yolunda öldür.",
 	-- {item:2886} Crag Boar Rib · {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Large Crag Boars = {npc:1126} Large Crag Boar
-	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "",
+	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "{item:2886}: {area:131}'un kuzeybatısındaki Crag Boar ve Large Crag Boar'lar",
 
 	-- Step 42: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
@@ -503,7 +503,7 @@ return {
 	["{item:3173}: Elder Black Bears"] = "{item:3173}: Elder Black Bears",
 	-- {item:3174} Spider Ichor · {area:144} Thelsamar
 	-- plural, as words: Forest Lurkers = {npc:1195} Forest Lurker
-	["{item:3174}: Forest Lurkers west of {area:144}"] = "",
+	["{item:3174}: Forest Lurkers west of {area:144}"] = "{item:3174}: {area:144}'ın batısındaki Forest Lurker'lar",
 	-- {npc:5413} Furen Longbeard · {zone:1453} Stormwind
 	["{npc:5413} in {zone:1453} takes it"] = "{zone:1453}'deki {npc:5413} teslim alır",
 

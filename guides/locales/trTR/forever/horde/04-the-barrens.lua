@@ -11,7 +11,7 @@ return {
 	["Fly to {area:1638}"] = "{area:1638}'a uç",
 	-- {area:1638} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
 	-- was: ["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks, and {npc:3419} takes Lydon's toxin."] = "{area:1638}'a uç (uçuş noktası yoksa ok {area:378} ve {zone:1412} üzerinden gider): oradaki yaşlılardan ikisi bu rehberin ve sonraki rehberin yürüyüşlerinde yapılan görevler verir, {npc:3419} da Lydon'un toksinini alır."
-	["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks."] = "",
+	["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks."] = "{area:1638}'a uç (uçuş noktası yoksa ok {area:378} ve {zone:1412} üzerinden gider): iki yaşlısı, bu rehberin ve sonraki rehberin yürüyüşlerinde yapılan görevler verir.",
 
 	-- Step 2: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
@@ -45,16 +45,16 @@ return {
 	-- Step 6: Field of Giants
 	-- {quest:884} Owatanka · {npc:3387} Jorn Skyseer
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "Silithid Swarmer'lar tümsekleri savunur ve büyüleri kesen birçok küçük ek yaratık salar; Thorns gibi hasar kalkanları bu yaratıkları tek vuruşta öldürür. Güneye giderken thunder lizard'ların arasında {quest:884} (24) ile karşılaşırsan Tailspike'ı {npc:3387} için bir görev başlatır.",
 	-- {item:5102} Owatanka's Tailspike
-	["{item:5102}, if you meet him"] = "",
+	["{item:5102}, if you meet him"] = "{item:5102}, onunla karşılaşırsan",
 
 	-- Step 7: Barrens Kodos
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo
-	["Barrens Kodos"] = "",
+	["Barrens Kodos"] = "Barrens Kodo'lar",
 	-- {area:390} Field of Giants · {item:4896} Kodo Liver
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo · Greater Barrens Kodos = {npc:3235} Greater Barrens Kodo
-	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "",
+	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "Barrens Kodo'lar (19-20) ve Greater Barrens Kodo'lar (24-25) {area:390}'ın hemen doğusunda otlar: {item:4896} için bir iki tanesini öldür.",
 
 	-- Step 9: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -83,9 +83,9 @@ return {
 	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {npc:3387} Jorn Skyseer · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
 	-- was: ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Gann'ın batısında {area:1701} Razormane'lerin elindedir. {npc:3436} doğu tarafında, {npc:3434} güneyde, {npc:3435} batı ucunda. Lok (25) ve Warfrenzy'ler (24-25) senden birkaç seviye yüksektir; nadir bir elit olan {npc:5859} bazen sırtta dolaşır: ona bulaşma. Pathfinder ve Stalker'lar Backstabber'ı, Seer'lar Wand'ı, Warfrenzy'ler War Shield'ı düşürür. Nadir, kırmızı bir rüzgâr yılanı olan {quest:885} sırtın üstünde uçar: tüyü bir görev başlatır.\nDikkat: Razormane Stalker'lar gizlilik içinde dolaşır ve {spell:1752} ile vurur, bu yüzden bir savaşa hiç uyarı vermeden katılabilirler."
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Gann'ın batısında {area:1701}'i Razormane tutar. {npc:3436} doğu tarafında, {npc:3434} güneyde, {npc:3435} batı ucundadır. Lok (25) ve Warfrenzy'ler (24-25) senin seviyene yakındır; nadir bir elit olan {npc:5859} bazen sırtta yürür: ona dokunma. Backstabber'ı Pathfinder ve Stalker'lar, Wand'ı Seer'lar, War Shield'ı Warfrenzy'ler düşürür. Kızıl bir wind serpent olan {quest:885} (25) bazen sırtın üzerinde uçar: karşılaşırsan tüyü {npc:3387} için bir görev başlatır.\nDikkat: Razormane Stalker'lar gizlenerek dolaşır ve {spell:1752} ile vurur, bu yüzden uyarı vermeden bir dövüşe katılabilirler.",
 	-- {item:5103} Washte Pawne's Feather
-	["{item:5103}, if you meet it"] = "",
+	["{item:5103}, if you meet it"] = "{item:5103}, onunla karşılaşırsan",
 
 	-- Step 14: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
@@ -97,16 +97,16 @@ return {
 	-- Step 15: Chen's Empty Keg: Stormhides and Thunderhawks
 	-- {quest:822} Chen's Empty Keg
 	-- plural, as words: Stormhides = {npc:3238} Stormhide
-	["{quest:822}: Stormhides and Thunderhawks"] = "",
+	["{quest:822}: Stormhides and Thunderhawks"] = "{quest:822}: Stormhide ve Thunderhawk'lar",
 	-- {area:1701} Blackthorn Ridge · {npc:3341} Gann Stonespire · {item:4897} Thunderhawk Saliva Gland
 	-- plural, as words: Stormhides = {npc:3238} Stormhide · Greater Thunderhawks = {npc:3249} Greater Thunderhawk · Lightning Glands = {item:4898} Lightning Gland
-	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "",
+	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "Stormhide'lar (22-23) ve Greater Thunderhawk'lar (23-24) {area:1701} ile {npc:3341} arasındaki aynı ovayı paylaşır: Lightning Gland'leri ve {item:4897}'ı burada tamamla.",
 
 	-- Step 16: Sulhasa
 	-- {quest:98093} Field to Clear · {npc:14242} Sulhasa · {area:359} Bael Modan
-	["Hand {quest:98093} back to {npc:14242} in her tree on the way south to {area:359}."] = "",
+	["Hand {quest:98093} back to {npc:14242} in her tree on the way south to {area:359}."] = "Güneye, {area:359}'a giderken {quest:98093} görevini ağacındaki {npc:14242}'ya geri teslim et.",
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
-	["{npc:14242}, in the tree just east of {npc:3341}"] = "",
+	["{npc:14242}, in the tree just east of {npc:3341}"] = "{npc:14242}, {npc:3341}'ın hemen doğusundaki ağaçta",
 
 	-- Step 17: Bael Modan
 	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
@@ -118,7 +118,7 @@ return {
 	["Bael'dun fortress"] = "Bael'dun kalesi",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
-	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "",
+	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Bael'dun kalesinin batıdaki dış surlarında kal; oradaki Bael'dun Soldier'lar (23-24) ve Rifleman'lar (24-25) üç eşyayı da düşürür. {npc:3414} (30) ve Officer'larının durduğu orta salondan ve alt kattan uzak dur.\nDikkat: Rifleman'lar (seviye 24-25) 5-30 yd'den Shoot kullanır, bu yüzden yakındakiler uzaktan dövüşe katılabilir.",
 
 	-- Step 21: The flying machine
 	["The flying machine"] = "Uçan makine",
@@ -165,11 +165,11 @@ return {
 
 	-- Step 34: Brewmaster Drohn
 	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet
-	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "",
+	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "{npc:3292}, uçuş ustasının kısa bir yürüyüş batısında, {area:392}'teki hanın yanındadır.",
 
 	-- Step 35: Mebok Mizzyrix: Deepmoss Spider Eggs
 	-- {npc:3446} Mebok Mizzyrix · {npc:3442} Sputtervalve
-	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "",
+	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "{npc:3446}, {npc:3442}'dan birkaç adım uzakta, WANTED ilanının yanındadır.",
 
 	-- Step 36: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix
@@ -244,9 +244,9 @@ return {
 
 	-- Step 48: Braelyn Firehand: Ordanus
 	-- {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat
-	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "",
+	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "{npc:4273} (29), birlikte çekilen birkaç 25-27. seviye Cenarion muhafızıyla {area:426}'teki kulenin tepesindedir: grup kurman önerilir. Yalnızsan atla.",
 	-- {npc:4198} Braelyn Firehand · {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
-	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "",
+	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "{npc:4198}: {npc:4273}, {zone:1440}'deki {area:426}'te bekler, sonraki rehber",
 
 	-- Step 49: The Charred Vale: kill these as you meet them
 	-- {area:465} The Charred Vale
@@ -289,20 +289,20 @@ return {
 
 	-- Step 56: Fly to Ratchet
 	-- {area:378} Camp Taurajo · {area:392} Ratchet · {quest:873} Isha Awak
-	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "",
+	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "Yol boyunca doğuya, Crossroads'a git (ya da Hearthstone ile {area:378}'ya dön) ve {area:392}'e uç: {quest:873} (27) artık senin seviyende.",
 
 	-- Step 57: Merchant Coast
 	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
-	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "",
+	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "{quest:874}, {area:392} uçuş ustasının güneyindeki kıyıda kamp kurmuş.",
 
 	-- Step 58: Isha Awak
 	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
 	-- was: ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "Büyük bir threshadon olan {quest:873}, {npc:3388}'in doğusunda, {area:391} kıyısının açıklarındaki sığ sularda yüzer."
-	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "",
+	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "Büyük bir threshadon olan {quest:873} (seviye 27), {npc:3388}'in doğusunda, {area:391} açığındaki sığ sularda yüzer.",
 
 	-- Step 59: The Tidus Stair
 	-- {area:2897} Zoram'gar Outpost · {area:392} Ratchet
-	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "",
+	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "Sonraki rehber {area:392} uçuş ustasından {area:2897}'a uçar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks, and {npc:3419} takes Lydon's toxin."] = "{area:1638}'a uç (uçuş noktası yoksa ok {area:378} ve {zone:1412} üzerinden gider): oradaki yaşlılardan ikisi bu rehberin ve sonraki rehberin yürüyüşlerinde yapılan görevler verir, {npc:3419} da Lydon'un toksinini alır.",

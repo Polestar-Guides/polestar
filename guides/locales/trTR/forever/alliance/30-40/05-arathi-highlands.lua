@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {zone:1435} Swamp of Sorrows · {area:271} Southshore
-	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "",
+	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "Önce {zone:1435}, sonra kuzeye {area:271}, Alterac ve Arathi. 37-39. seviye karakterler için.",
 
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}'a uç",
 	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
-	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "{npc:6790}, Scarlet Raven Tavern: {zone:1435}'tan dönüş yolu",
 
 	-- Step 3: Watcher Biggs
 	-- {npc:5476} Watcher Biggs · {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends
@@ -27,7 +27,7 @@ return {
 	-- plural, as words: Sorrow Spinners = {npc:858} Sorrow Spinner · Swamp Jaguars = {npc:767} Swamp Jaguar
 	["Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road."] = "Genç crocolisk'ler, Sorrow Spinners ve Swamp Jaguars yolun çevresindeki bataklıkta dolaşır.",
 	-- {npc:767} Swamp Jaguar · {npc:5476} Watcher Biggs · {npc:14448} Molt Thorn
-	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "",
+	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "{npc:767}, {npc:5476}'ın çevresinde, {npc:14448}'dan (42) uzakta",
 
 	-- Step 6: Father Tuttle
 	-- {npc:255597} Father Tuttle · {area:657} Harborage
@@ -113,7 +113,7 @@ return {
 
 	-- Step 21: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {object:28027} Dwarven District · {area:2257} Deeprun Tram
-	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "",
+	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "{npc:1416}, {object:28027}'taki demirci ocağında, {area:2257}'ın hemen yanında çalışır.",
 
 	-- Step 22: Tram to Ironforge
 	-- {zone:1455} Ironforge
@@ -121,9 +121,9 @@ return {
 
 	-- Step 23: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {item:4521} Alterac Granite · {area:271} Southshore
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road north out of {area:271}."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road north out of {area:271}."] = "{npc:2790}, Commons'ta, {object:32362} girişinin yakınındadır: {item:4521} görevi {area:271}'dan kuzeye giden yolun üzerindedir.",
 	-- {npc:2790} Grand Mason Marblesten · {item:4521} Alterac Granite · {area:271} Southshore
-	["{npc:2790}: {item:4521}, on the road north out of {area:271}"] = "",
+	["{npc:2790}: {item:4521}, on the road north out of {area:271}"] = "{npc:2790}: {item:4521}, {area:271}'dan kuzeye giden yolda",
 
 	-- Step 24: Fly to Southshore
 	-- {area:271} Southshore
@@ -133,15 +133,15 @@ return {
 
 	-- Step 25: Southshore
 	-- {area:271} Southshore · {npc:2382} Darren Malvew · {npc:2711} Phin Odelic · {npc:2263} Marshal Redpath · {npc:2276} Magistrate Henry Maleb · {npc:247264} Emissary Jacques
-	["Off the flight, sweep {area:271}: {npc:2382} east of the inn, {npc:2711} outside the inn, {npc:2263} at the inn, then {npc:2276} and {npc:247264} at the town hall on the west side."] = "",
+	["Off the flight, sweep {area:271}: {npc:2382} east of the inn, {npc:2711} outside the inn, {npc:2263} at the inn, then {npc:2276} and {npc:247264} at the town hall on the west side."] = "Uçuştan inince {area:271}'u dolaş: hanın doğusunda {npc:2382}, hanın dışında {npc:2711}, handa {npc:2263}, sonra batı tarafındaki belediye binasında {npc:2276} ve {npc:247264}.",
 	-- {npc:2382} Darren Malvew
-	["{npc:2382}: mountain lions north of town"] = "",
+	["{npc:2382}: mountain lions north of town"] = "{npc:2382}: kasabanın kuzeyindeki dağ aslanları",
 	-- {npc:2711} Phin Odelic · {npc:2712} Quae
-	["{npc:2711}: his trail leads to {npc:2712} in Arathi"] = "",
+	["{npc:2711}: his trail leads to {npc:2712} in Arathi"] = "{npc:2711}: izi Arathi'deki {npc:2712}'ya götürür",
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}, inside: the Syndicate camp is on the way to Arathi"] = "",
+	["{npc:2276}, inside: the Syndicate camp is on the way to Arathi"] = "{npc:2276}, içeride: Syndicate kampı Arathi yolunun üzerindedir",
 	-- {npc:247264} Emissary Jacques
-	["{npc:247264}, beside the town hall"] = "",
+	["{npc:247264}, beside the town hall"] = "{npc:247264}, belediye binasının yanında",
 
 	-- Step 26: Shadowy Assassin
 	-- {npc:2434} Shadowy Assassin · {area:271} Southshore · {npc:2276} Magistrate Henry Maleb
@@ -157,13 +157,13 @@ return {
 	-- Step 29: Syndicate camp
 	-- {area:271} Southshore · {area:272} Tarren Mill · {area:280} Strahnbrad · {zone:1416} Alterac Mountains
 	-- plural, as words: Syndicate Wizards = {npc:2319} Syndicate Wizard
-	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "",
+	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "{area:271}'dan kuzeye, {area:272}'in (Horde) batısındaki Alterac sınırında bulunan Syndicate kampına git: Maleb'in istediği Syndicate'ler buradaki Footpad ve Thief'lerdir, belgeler de kamptadır. Sonra teslim etmek için {area:271}'a geri in ve {zone:1416}'ı taramadan önce {area:280} mühür yüzükleri görevini al.\nDikkat: çadırların arasında birkaç Syndicate Wizard (34-35) durur ve uzaktan büyü yapar: onları tek tek çek.",
 
 	-- Step 30: Southshore: Syndicate hand-in
 	-- {area:271} Southshore
-	["{area:271}: Syndicate hand-in"] = "",
+	["{area:271}: Syndicate hand-in"] = "{area:271}: Syndicate teslimi",
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs · {zone:1416} Alterac Mountains
-	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "",
+	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "Güneye, {area:271}'a dön: belediye binasındaki {npc:2276} ve {npc:2277}, Syndicate kampının görevlerini alır ve seni kuzeye, {zone:1416}'a gönderir.",
 	-- {npc:2276} Magistrate Henry Maleb · {area:280} Strahnbrad
 	["{npc:2276}: the signet rings are in {area:280}"] = "{npc:2276}: mühür yüzükleri {area:280} köyünde",
 	-- {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
@@ -171,7 +171,7 @@ return {
 
 	-- Step 32: Alterac Granite
 	-- {area:1677} Gavin's Naze · {area:271} Southshore · {object:2714} Alterac Granite · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "",
+	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "{area:1677}'in hemen güneybatısında, {area:271}'dan yukarı çıkarken: {zone:1455}'daki {npc:2790} için beş parça {object:2714} topla.",
 
 	-- Step 33: Gavin's Naze
 	-- {area:271} Southshore · {area:280} Strahnbrad
@@ -198,7 +198,7 @@ return {
 	-- {npc:2306} Baron Vardus · {area:280} Strahnbrad
 	["Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.\nCareful: {npc:2306} (40) turns up in one spot at a time: the cellar of {area:280}'s inn, or one of the Syndicate tent camps north of the village. Leave him be."] = "Dikkat: Syndicate Spies ve Assassins gizlenmiş olabilir. Assassins ayrıca seni zehirler.\nDikkat: {npc:2306} (40) her seferinde tek bir yerde ortaya çıkar: {area:280} hanının mahzeninde ya da köyün kuzeyindeki Syndicate çadır kamplarından birinde. Ona bulaşma.",
 	-- {item:3505} Alterac Signet Ring · {area:280} Strahnbrad
-	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "",
+	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "{item:3505}, {area:280}'daki Syndicate Sentry'lerden, Narillasanz'dan (44) uzakta",
 
 	-- Step 37: Crushridge ogres
 	["Crushridge ogres"] = "Crushridge ogre'ları",
@@ -215,13 +215,13 @@ return {
 	-- Step 40: Image of Archmage Modera
 	-- {area:16544} City of Dalaran · {npc:269127} Image of Archmage Modera · {quest:92458} Heart of Disruption · {item:277507} Dalaran Sewer Key
 	-- was: ["For your City of Dalaran run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "Sıradaki City of Dalaran zindan turun için: {npc:269127} şehirdeki arcane kalıntılarının azaltılmasını ve bozulmanın kalbinden bir zerre istiyor. {quest:92458} görevi, ızgarayı açan {item:277507}'i verir."
-	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "",
+	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "Sıradaki {area:16544} için: {npc:269127}, şehirdeki gizemli kalıntıların azaltılmasını ve bozulmanın kalbinden bir zerre ister. {quest:92458}, ızgarayı açan {item:277507}'i verir.",
 
 	-- Step 41: City of Dalaran
 	-- {area:16544} City of Dalaran · {quest:92457} Starving Arcane · {item:251961} Arcane Mote · {quest:92458} Heart of Disruption
 	-- plural, as words: Seeking Remnants = {npc:247003} Seeking Remnant · Saturated Remnants = {npc:247001} Saturated Remnant
 	-- was: ["The City of Dalaran is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "City of Dalaran, yaklaşık 28-33. seviyedeki beş kişilik bir grup için bir zindan: senin seviyende hızlı geçer. Girişi, şehrin batı duvarındaki, göl kenarında, Modera'nın kampına 30 yarda uzaklıktaki kanalizasyon ızgarası.\nİçeride: Seeking Remnants, Saturated Remnants ve Mana Echoes, Modera'nın {quest:92457} görevi için; {quest:92458} için gereken {item:251961} de içeride düşer."
-	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "",
+	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "{area:16544}, yaklaşık 28-33. seviye beş kişilik bir grup için bir zindandır: senin seviyende çabuk biter. Girişi, şehrin göl kenarındaki batı duvarında, Modera'nın kampından 30 yd uzaktaki kanalizasyon ızgarasıdır.\nİçeride: Seeking Remnant'lar, Saturated Remnant'lar ve Mana Echo'lar Modera'nın {quest:92457} görevi içindir; {quest:92458} için gereken {item:251961} da içeride düşer.",
 	-- {quest:92457} Starving Arcane
 	["{quest:92457}: the remnants and echoes, inside"] = "{quest:92457}: kalıntılar ve yankılar, içeride",
 	-- {quest:92458} Heart of Disruption · {item:251961} Arcane Mote
@@ -232,7 +232,7 @@ return {
 
 	-- Step 45: Southshore: Alterac hand-in
 	-- {area:271} Southshore
-	["{area:271}: Alterac hand-in"] = "",
+	["{area:271}: Alterac hand-in"] = "{area:271}: Alterac teslimi",
 	-- {npc:1440} Milton Sheaf · {zone:1453} Stormwind
 	["For {npc:1440} in {zone:1453}: keep it"] = "{zone:1453}'deki {npc:1440} için: görevi elinde tut",
 
@@ -244,15 +244,15 @@ return {
 
 	-- Step 47: Arathi Highlands
 	-- {area:271} Southshore · {area:1057} Thoradin's Wall · {zone:1417} Arathi Highlands · {area:320} Refuge Pointe
-	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "",
+	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "{area:271}'dan yolu doğuya, {area:1057} üzerinden {zone:1417}'a, {area:320}'e kadar izle.",
 
 	-- Step 48: Refuge Pointe
 	-- {area:1057} Thoradin's Wall · {area:320} Refuge Pointe
-	["From {area:1057}, follow the road east to {area:320}."] = "",
+	["From {area:1057}, follow the road east to {area:320}."] = "{area:1057}'dan yolu doğuya, {area:320}'e kadar izle.",
 	-- {npc:2700} Captain Nials · {npc:1075} Rhag Garmason · {zone:1437} Wetlands
 	["{npc:2700}: {npc:1075}'s plea, from the {zone:1437}"] = "{npc:2700}: {zone:1437} bölgesinden gelen {npc:1075}'un ricası",
 	-- {npc:2700} Captain Nials · {quest:95315} The Riverglades Report · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "{npc:2700}: {quest:95315}, {zone:2548}'deki {npc:257558} için (elinde tut)",
 
 	-- Step 49: Northfold Manor
 	-- {area:320} Refuge Pointe
@@ -284,14 +284,14 @@ return {
 	["The shards lie at the far end of {area:318}."] = "Parçalar {area:318}'un en uç kısmında.",
 	["Below ground"] = "Yer altında",
 	-- {quest:651} Stones of Binding
-	["{quest:651}: three elemental keys across the Highlands"] = "",
+	["{quest:651}: three elemental keys across the Highlands"] = "{quest:651}: Highlands'in dört bir yanında üç element anahtarı",
 
 	-- Step 54: Witherbark Village
 	-- {area:318} Drywhisker Gorge · {area:314} Go'Shek Farm · {area:317} Witherbark Village · {item:5040} Shadow Hunter Knife · {npc:2605} Zalas Witherbark
 	-- plural, as words: Witherbark Goliaths = {npc:218032} Witherbark Goliath
-	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "",
+	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "{area:318}'dan güneye, {area:314}'ı geçerek Axe Thrower ve Witch Doctor'lar (32-34, diş ve kese düşme oranı yüksek) için önce {area:317}'ın kuzey kulübelerine, sonra {item:5040} için güneydeki mağaraya git. Dikkat: güney ucunda Witherbark Goliath'lar (35, elit) ve {npc:2605} (40, nadir) dolaşır: Shadow Hunter'ları tek tek dışarı çek.",
 	-- {item:4503} Witherbark Tusk
-	["{item:4503}, from the northern village"] = "",
+	["{item:4503}, from the northern village"] = "{item:4503}, köyün kuzeyinden",
 	-- {item:5040} Shadow Hunter Knife
 	["{item:5040}; below ground"] = "{item:5040}; yer altında",
 
@@ -305,7 +305,7 @@ return {
 
 	-- Step 57: Circle of Outer Binding
 	-- plural, as words: Thundering Exiles = {npc:2762} Thundering Exile
-	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "",
+	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "Taşa tıklamadan önce Thundering Exile'ları (38-39) ortadaki taştan uzağa tek tek çek.",
 
 	-- Step 58: Quae and Kinelory
 	-- {npc:2712} Quae · {npc:2713} Kinelory
@@ -324,7 +324,7 @@ return {
 	-- Step 61: Stones of Binding
 	-- {npc:2712} Quae · {object:2691} Stone of East Binding · {area:314} Go'Shek Farm
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
-	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "",
+	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "{npc:2712}'nın kampından biraz kuzeydoğuya, {area:314}'ın kuzeyindeki kristal tepesinin yanındaki {object:2691}'e git. Tıklamadan önce ortadaki taşın çevresindeki Cresting Exile'ları (38-39) tek tek temizle.",
 
 	-- Step 62: Refuge Pointe
 	-- {area:320} Refuge Pointe
@@ -335,18 +335,18 @@ return {
 	-- Step 63: Circle of West Binding
 	-- {object:2689} Stone of West Binding · {object:2702} Stone of Inner Binding · {area:320} Refuge Pointe
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile
-	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "",
+	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "{object:2689} çevresindeki Burning Exile'ları (38-39) tek tek temizle, sonra üç anahtarı da {area:320}'in batısındaki {object:2702}'de teslim et.",
 
 	-- Step 64: Kor'gresh Coldrage
 	-- {npc:2793} Kor'gresh Coldrage
 	-- was: ["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster, one or two over you here: clear the cave mouth first, then pull him alone at full health."] = "Tepelerin arasından güneydoğuya: bir ogre büyücüsü olan {npc:2793}, Witherbark vadisinin güney ucundaki mağarayı tutuyor.\nDikkat: {npc:2793} 39. seviye bir büyücü, burada senden bir iki seviye yüksek: önce mağara ağzını temizle, sonra canın tamken onu tek başına çek."
-	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "",
+	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "Tepelerin arasından güneydoğuya: bir ogre mage olan {npc:2793}, Witherbark vadisinin güney ucundaki mağarayı tutar.\nDikkat: {npc:2793} 39. seviye bir büyücüdür: önce mağaranın ağzını temizle, sonra onu canın tamken tek başına çek.",
 	-- {item:4525} Trelane's Wand of Invocation
 	["{item:4525}; below ground"] = "{item:4525}; yer altında",
 
 	-- Step 65: Foggy MacKreel
 	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe · {npc:2789} Skuerto
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "",
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "{npc:2793}'ın mağarasından güneybatıya, {area:880}'a git: {npc:2696}, köprünün kırık bir bölümünde durur. Kuzey ucundan ona atlamak için hız artışı gerekir: Sprint, {spell:783}, {spell:5118}, {spell:519} ya da her sınıf için {item:2459}. Hiçbiri yoksa bu adımı atla: ıskalanan bir atlayış 5-10 dakikaya mal olur. {quest:647}, 15 dakika içinde {area:271}'daki {npc:2705}'a ulaşmalı: doğruca {area:320}'e dön, uçuş ustasına giderken {npc:2793}'ın değneğini {npc:2789}'ya teslim et ve {area:271}'a uç.",
 
 	-- Step 67: Fly to Southshore
 	-- {area:320} Refuge Pointe
@@ -354,21 +354,21 @@ return {
 
 	-- Step 68: Southshore
 	-- {area:271} Southshore · {npc:2711} Phin Odelic
-	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "",
+	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "Uçuştan inince Bilger için doğruca {area:271} hanına, sonra dışarıdaki {npc:2711}'e git.",
 	-- {npc:2705} Brewmeister Bilger
 	["{npc:2705}, below ground"] = "{npc:2705}, yer altında",
 
 	-- Step 70: Ironforge
 	-- {npc:1356} Prospector Stormpike · {quest:525} Further Mysteries · {npc:2276} Magistrate Henry Maleb · {area:271} Southshore
-	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "",
+	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "{npc:1356}: {quest:525}, {area:271}'daki {npc:2276} için (40-50/02-badlands, elinde tut)",
 	-- {npc:1356} Prospector Stormpike · {npc:1344} Prospector Ironband · {zone:1432} Loch Modan
-	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "",
+	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "{npc:1356}: {zone:1432}'daki {npc:1344} için (30-40/06-badlands)",
 
 	-- Step 71: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "{npc:2790}, Commons'ta, {object:32362} girişinin yakınındadır.",
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
-	["For {npc:2784}, next door in the {object:171709}"] = "",
+	["For {npc:2784}, next door in the {object:171709}"] = "Yan taraftaki {object:171709}'teki {npc:2784} için",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A group stop: two level 40 water elementals ambush {npc:2768}'s escort, and the Daggerspine naga in the reef are 38-40, with Sorceresses among them. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.\nSouth along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "Bir grup durağı: {npc:2768}'un eskortunda iki 40. seviye su elementali pusu kurar; resifteki Daggerspine naga'ları da 38-40 ve aralarında Sorceresses var. Grup kurman önerilir, birlikte yapacak oyuncular ara. Yalnızsan atla.\nBatı kıyısı boyunca güneye, goblinlerin koyuna git; Lolo koyun üstündeki kayalarda nöbet tutar.",

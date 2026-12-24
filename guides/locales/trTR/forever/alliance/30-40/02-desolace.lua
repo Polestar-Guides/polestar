@@ -8,53 +8,53 @@
 return {
 	-- Step 1: Forest Song
 	-- {zone:1413} Barrens · {area:2358} Forest Song · {zone:1440} Ashenvale · {npc:3848} Kayneth Stillwind · {npc:221269} Maseara Autumnmoon
-	["Head north from the {zone:1413} border to {area:2358}, in eastern {zone:1440}: {npc:3848} stands at the western edge of the camp and {npc:221269} beside him."] = "",
+	["Head north from the {zone:1413} border to {area:2358}, in eastern {zone:1440}: {npc:3848} stands at the western edge of the camp and {npc:221269} beside him."] = "{zone:1413} sınırından kuzeye, doğu {zone:1440}'deki {area:2358}'a git: {npc:3848} kampın batı kenarında, {npc:221269} onun yanındadır.",
 	-- {npc:3848} Kayneth Stillwind · {quest:1012} Insane Druids · {area:432} Dor'Danil Barrow Den
-	["{npc:3848}: {quest:1012}, at {area:432} just south"] = "",
+	["{npc:3848}: {quest:1012}, at {area:432} just south"] = "{npc:3848}: {quest:1012}, hemen güneydeki {area:432}'de",
 
 	-- Step 2: Maseara Autumnmoon
 	-- {npc:221269} Maseara Autumnmoon · {quest:98418} Shared Fury · {area:429} Xavian
-	["{npc:221269}: {quest:98418}, at {area:429} just west"] = "",
+	["{npc:221269}: {quest:98418}, at {area:429} just west"] = "{npc:221269}: {quest:98418}, hemen batıdaki {area:429}'da",
 
 	-- Step 3: Talrendis Point
 	-- {zone:1447} Azshara · {area:3137} Talrendis Point · {zone:1440} Ashenvale
-	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading west: it saves a long trip across {zone:1440} on the {zone:1447} visit at 46+."] = "",
+	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading west: it saves a long trip across {zone:1440} on the {zone:1447} visit at 46+."] = "Batıya gitmeden önce {area:3137} uçuş noktası için yolu köprünün ötesine, doğudaki {zone:1447}'ya kadar izle: 46+ seviyedeki {zone:1447} ziyaretinde {zone:1440}'yi boydan boya geçmekten kurtarır.",
 
 	-- Step 4: Xavian: Branch of Cenarius & Shared Fury
 	-- {area:429} Xavian · {npc:3920} Anilia · {npc:4619} Geltharis · {item:5461} Branch of Cenarius
-	["West into the satyr camp of {area:429}: {npc:3920} stands at its centre. {npc:4619} (32) holds the {item:5461} in the north of the camp, right among the {area:429} satyrs (28-30)."] = "",
+	["West into the satyr camp of {area:429}: {npc:3920} stands at its centre. {npc:4619} (32) holds the {item:5461} in the north of the camp, right among the {area:429} satyrs (28-30)."] = "Batıya, {area:429}'daki satyr kampına gir: {npc:3920} ortasında durur. {npc:4619} (32), {item:5461}'u kampın kuzeyinde, {area:429} satyr'larının (28-30) tam arasında tutar.",
 	-- {item:5461} Branch of Cenarius · {npc:4619} Geltharis
 	["{item:5461}, from {npc:4619}"] = "{item:5461}, kaynak: {npc:4619}",
 
 	-- Step 5: Xavian satyrs
 	-- {area:429} Xavian
-	["{area:429} satyrs"] = "",
+	["{area:429} satyrs"] = "{area:429} satyr'ları",
 
 	-- Step 6: Dor'Danil Barrow Den
 	-- {area:429} Xavian · {area:432} Dor'Danil Barrow Den
-	["South from {area:429} to {area:432}: the three corrupted druids (32) hold the caverns inside."] = "",
+	["South from {area:429} to {area:432}: the three corrupted druids (32) hold the caverns inside."] = "{area:429}'dan güneye, {area:432}'e git: içerideki mağaraları üç yozlaşmış druid (32) tutar.",
 
 	-- Step 7: Forest Song: turn-ins
 	-- {area:2358} Forest Song
-	["{area:2358}: turn-ins"] = "",
+	["{area:2358}: turn-ins"] = "{area:2358}: teslimler",
 
 	-- Step 8: Maseara Autumnmoon: turn-in
 	-- {npc:221269} Maseara Autumnmoon
-	["{npc:221269}: turn-in"] = "",
+	["{npc:221269}: turn-in"] = "{npc:221269}: teslim",
 
 	-- Step 9: Illiyana
 	-- {area:415} Astranaar · {npc:3901} Illiyana · {area:420} Silverwind Refuge · {item:5461} Branch of Cenarius · {quest:1032} Satyr Slaying!
-	["Follow the road west past {area:415} to {npc:3901}'s camp west of {area:420} to hand in the {item:5461} and take {quest:1032}."] = "",
+	["Follow the road west past {area:415} to {npc:3901}'s camp west of {area:420} to hand in the {item:5461} and take {quest:1032}."] = "Yolu batıya, {area:415}'ı geçerek {area:420}'nin batısındaki {npc:3901}'nın kampına kadar izle; {item:5461}'u teslim et ve {quest:1032} görevini al.",
 	-- {quest:1032} Satyr Slaying! · {area:428} Night Run
-	["{quest:1032}: Felmusk satyrs at {area:428} along the road east"] = "",
+	["{quest:1032}: Felmusk satyrs at {area:428} along the road east"] = "{quest:1032}: yol boyunca doğuda, {area:428}'daki Felmusk satyr'ları",
 
 	-- Step 10: Night Run: Satyr Slaying!
 	-- {area:428} Night Run · {item:5481} Satyr Horns · {npc:3901} Illiyana
-	["Head back east to {area:428} south of the road for sixteen {item:5481} from the Felmusk satyrs (25-27), then return to {npc:3901}."] = "",
+	["Head back east to {area:428} south of the road for sixteen {item:5481} from the Felmusk satyrs (25-27), then return to {npc:3901}."] = "Doğuya, yolun güneyindeki {area:428}'a dön ve Felmusk satyr'larından (25-27) on altı {item:5481} topla, sonra {npc:3901}'ya dön.",
 
 	-- Step 11: Delgren the Purifier: The Tower of Althalaxx
 	-- {area:413} Maestra's Post · {quest:981} The Tower of Althalaxx · {npc:3663} Delgren the Purifier
-	["Quick stop north-west at {area:413} to hand {quest:981} back to {npc:3663}."] = "",
+	["Quick stop north-west at {area:413} to hand {quest:981} back to {npc:3663}."] = "Kuzeybatıya, {area:413}'a kısaca uğrayıp {quest:981} görevini {npc:3663}'a teslim et.",
 
 	-- Step 12: Heartswood
 	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
@@ -86,7 +86,7 @@ return {
 	-- {npc:5396} Captain Pentigast · {npc:5752} Corporal Melkins
 	["{npc:5396}, beside {npc:5752}"] = "{npc:5396}, {npc:5752}'in yanında",
 	-- {npc:5396} Captain Pentigast · {quest:1382} Strange Alliance
-	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "",
+	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "{npc:5396}: {quest:1382}, Gelkis ile Friendly olmak için Magram centaur'larını öldür",
 
 	-- Step 18: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
@@ -153,8 +153,8 @@ return {
 
 	-- Step 28: Cork Gizelton: Bodyguard for Hire
 	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
-	["Optional: {npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there on your way south; otherwise skip it rather than waiting."] = "",
-	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "",
+	["Optional: {npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there on your way south; otherwise skip it rather than waiting."] = "İsteğe bağlı: {npc:11625}'ın kervanı {zone:1443}'ta yaklaşık bir saatlik bir tur atar ve {quest:5821} görevini yalnızca güneye, {npc:11596}'nun kampına gitmeden önce kuzey kampında ({area:609}'ın kuzeyi, yaklaşık 60,38 ile 66,37) durakladığında sunar. Güneye giderken kervan orada bekliyorsa eskorta katıl; yoksa beklemek yerine atla.",
+	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "Gizelton kervanına Kolkar Centaur Village'ı geçene kadar eşlik et",
 
 	-- Step 29: Smeed Scrabblescrew
 	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:596} Kodo Graveyard
@@ -175,7 +175,7 @@ return {
 	-- {npc:4702} Ancient Kodo
 	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "mezarlıktaki bir Aged, Dying ya da {npc:4702} üzerinde; öldürme",
 	-- {npc:11596} Smeed Scrabblescrew
-	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "",
+	["talk to each tamed kodo at {npc:11596}'s camp (5 kodos, one at a time)"] = "{npc:11596}'nun kampında her evcil kodoyla konuş (5 kodo, birer birer)",
 
 	-- Step 32: Kodo Graveyard: hides and venom
 	-- {area:596} Kodo Graveyard
@@ -185,18 +185,18 @@ return {
 
 	-- Step 34: Magram Village north-west edge
 	-- {area:604} Magram Village
-	["{area:604} north-west edge"] = "",
+	["{area:604} north-west edge"] = "{area:604} kuzeybatı kenarı",
 	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village · {npc:5397} Uthek the Wise · {area:606} Gelkis Village · {zone:1443} Desolace
 	-- plural, as words: Magram Scouts = {npc:4638} Magram Scout · Magram Guardians = {npc:255560} Magram Guardian
-	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs ({npc:5397} takes the hand-in in {area:606} on your next {zone:1443} visit). Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
+	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs ({npc:5397} takes the hand-in in {area:606} on your next {zone:1443} visit). Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "{npc:11596}'nun kampından güneydoğuya, {area:604}'ın kuzeybatı kenarına git: Gelkis centaur'larıyla Friendly olana kadar Magram Scout, Outrunner ve Wrangler'ları (32-34) öldür (teslimi sonraki {zone:1443} ziyaretinde {area:606}'daki {npc:5397} alır). Dikkat: güneydoğudaki köyün iç kısmını Magram Guardian'lar (39-41) ve Necromancer'lar (42-43) tutar: kuzeybatı kenarında kal.",
 	-- {quest:1382} Strange Alliance
-	["{quest:1382}: Friendly with Gelkis"] = "",
+	["{quest:1382}: Friendly with Gelkis"] = "{quest:1382}: Gelkis ile Friendly",
 
 	-- Step 35: Kolkar Village
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:11596} Smeed Scrabblescrew
 	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
 	-- was: ["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "{npc:11596}'un kampından kuzeydoğuya, {area:608}'a dönüş yolundaki {area:609}'e git: her Kolkar {npc:5752} için Centaur Ears ve {npc:5396} için {quest:93224} düşürür. {npc:11596}'un kampının güneydoğusundaki Magram'lar da bunları düşürür ama köylerinde Necromancers (42-43) ve Guardians (39-41) var: Kolkar'larda (30-35) kal."
-	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "{area:608}'a dönerken kuzeydoğuya, {area:609}'a git: her Kolkar, {npc:5752} için Centaur Ear, {npc:5396} için de {quest:93224} düşürür. {npc:11596}'nun kampının güneydoğusundaki Magram'lar da kulak ve totem düşürür, ama köylerinde Necromancer'lar (42-43) ve Guardian'lar (39-41) var: Kolkar'larla (30-35) devam et.",
 
 	-- Step 36: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay

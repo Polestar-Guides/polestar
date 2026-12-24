@@ -29,7 +29,7 @@ return {
 
 	-- Step 7: Calor
 	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
-	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "{npc:663}, {area:42}'daki belediye binasının yanındadır; Brightwood'a gitmeden önce {quest:173} görevini al.",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}, belediye binasının yanında",
 
@@ -80,9 +80,9 @@ return {
 	["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
-	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "Plague Spreader'lar {area:492}'nin kuzey yarısında dolaşır. Skeletal Warder, Raider ve Healer'ları kuzey mezarlarında ve mezar odasının kenarında öldür; {npc:522}'in (35, elit) güneydeki devriye yolunun iyice kuzeyinde ve {npc:771}'dan (32, nadir) uzakta kal.\nDikkat: katakomplardaki iskeletler sıkışık durur, bu yüzden onları kuzey kenarında tek tek çek.",
 	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
-	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	["{npc:785} (northern graves, away from {npc:522})"] = "{npc:785} (kuzey mezarları, {npc:522}'den uzakta)",
 	-- {npc:1110} Skeletal Raider
 	["{npc:1110} (northern graves)"] = "{npc:1110} (kuzey mezarları)",
 	-- {npc:787} Skeletal Healer
@@ -106,7 +106,7 @@ return {
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "{area:42}'a dönüş",
 	-- {area:42} Darkshire · {area:150} Menethil Harbor
-	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "Yol boyunca doğuya, {area:42}'a dön (sonraki rehber için Hearthstone'un {area:150}'da bağlı kalsın).",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263}, belediye binasında",
 	-- {npc:268} Sirra Von'Indi

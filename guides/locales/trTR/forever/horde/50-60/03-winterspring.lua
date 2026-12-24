@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1452} Winterspring · {area:1762} Felpaw Village · {zone:1448} Felwood · {area:392} Ratchet · {zone:1444} Feralas · {zone:1456} Thunder Bluff
-	["{zone:1452}'s owlbeasts and {area:1762}, {zone:1448} turn-ins, {area:392}, {zone:1444} and {zone:1456}."] = "",
+	["{zone:1452}'s owlbeasts and {area:1762}, {zone:1448} turn-ins, {area:392}, {zone:1444} and {zone:1456}."] = "{zone:1452} owlbeast'leri ve {area:1762}, {zone:1448} teslimleri, {area:392}, {zone:1444} ve {zone:1456}.",
 
 	-- Step 1: Fly to Everlook
 	-- {area:2255} Everlook
@@ -19,34 +19,34 @@ return {
 	["Raging Owlbeasts"] = "Raging Owlbeasts",
 	-- {area:2255} Everlook · {area:2251} Lake Kel'Theril
 	-- plural, as words: Raging Owlbeasts = {npc:7451} Raging Owlbeast
-	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "",
+	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "{area:2255}'tan yol boyunca batıya git: Raging Owlbeast'ler {area:2251}'in kuzeyindeki tepelerde dolaşır. Onları daha sık gruplardan uzakta, batı yamacında tek tek çek.",
 
 	-- Step 3: Salfa
 	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring · {zone:1448} Felwood
-	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "",
+	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "Yalnızca {quest:8465} görevi hâlâ üzerindeyse: {zone:1448}'dan aşağı inmeden önce tünelin {zone:1452} ağzının hemen dışında teslim et.",
 
 	-- Step 4: Moonglade flight path
 	-- {area:493} Moonglade
-	["{area:493} flight path"] = "",
+	["{area:493} flight path"] = "{area:493} uçuş noktası",
 	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood
-	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "",
+	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "{area:493} uçuş noktasını henüz öğrenmediysen, güneye, {zone:1448}'dan aşağı inmeden önce {area:1769}'un kuzeybatı kolundan {area:656}'nın yanındaki {npc:12740}'a uğra.",
 
 	-- Step 5: Bloodvenom Post
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1997} Bloodvenom Post
-	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "",
+	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "{area:1769} üzerinden geri dön ve {zone:1448} yolundan güneye, {area:1997}'a in.",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
 	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "{npc:10306}'in istediği Moontouched Owlbeast'ler 57-58, {zone:1452} bölgesinde: görevi {zone:1423} rehberinin {zone:1452} durağı için elinde tut.",
 
 	-- Step 6: Emerald Sanctuary: Shatter Scar
 	-- {area:2479} Emerald Sanctuary
-	["{area:2479}: Shatter Scar"] = "",
+	["{area:2479}: Shatter Scar"] = "{area:2479}: Shatter Scar",
 	-- {area:2479} Emerald Sanctuary · {area:1766} Shatter Scar Vale · {quest:4102} Cleansing Felwood
-	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "",
+	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "{area:1766}, Corrupted Waters, {quest:4102} ve Putrescent Organs görevlerini teslim etmek için güneye, {area:2479}'ya git.",
 
 	-- Step 7: Emerald Sanctuary: Greta Mosshoof
 	-- {npc:10922} Greta Mosshoof · {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "",
+	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "{npc:10922}: {quest:5158}, {area:392}'in yanındaki {npc:5901} için",
 
 	-- Step 8: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
@@ -57,23 +57,23 @@ return {
 	["{npc:9529}, on the west side of the Sanctuary"] = "Sanctuary'nin batı tarafında {npc:9529}",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "",
+	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "{npc:9529}: sonradan {area:1770}'da Corrupted Soul Shard'ları istiyorsan bir {item:11511} al",
 
 	-- Step 11: Overlord Ror
 	-- {area:1761} Deadwood Village · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1997} Bloodvenom Post
-	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "",
+	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "{npc:9464} için Sanctuary'nin hemen güneyine, {area:1761}'ın en güney ucuna git; {npc:9620}, dişlerini 50-60/05'te {area:1997}'ta alır.",
 
 	-- Step 12: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "{area:392}'e uç",
 	-- {zone:1448} Felwood · {area:431} Splintertree Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer
-	["Ride south out of {zone:1448} to {area:431} and fly south to {area:392} for {npc:8496} and {npc:5901}."] = "",
+	["Ride south out of {zone:1448} to {area:431} and fly south to {area:392} for {npc:8496} and {npc:5901}."] = "{zone:1448}'dan güneye, {area:431}'a çık ve {npc:8496} ile {npc:5901} için güneye, {area:392}'e uç.",
 	-- {area:431} Splintertree Post
-	["{area:431} flight master"] = "",
+	["{area:431} flight master"] = "{area:431} uçuş ustası",
 
 	-- Step 13: Liv Rizzlefix
 	-- {quest:3444} The Stone Circle · {object:149036} Marvon's Chest · {npc:8496} Liv Rizzlefix · {area:392} Ratchet
-	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "",
+	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "{quest:3444}, {area:392} iskelesinin kuzey ucunda, {npc:8496}'in atölyesinin kapısının dışındaki {object:149036}'tedir.",
 	["Inside"] = "İçeride",
 
 	-- Step 14: Islen Waterseer
@@ -117,27 +117,27 @@ return {
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{area:1639}'da {npc:3033}; {npc:246344}",
 	-- {quest:1123} Rabine Saturna · {area:493} Moonglade
 	-- was: ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123} {zone:1450} bölgesinde bekliyor: sonrası için elinde tut."
-	["{quest:1123} waits in {area:493}: keep it for later."] = "",
+	["{quest:1123} waits in {area:493}: keep it for later."] = "{quest:1123}, {area:493}'da bekler: sonrası için elinde tut.",
 
 	-- Step 25: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise
-	["{npc:5770} stands on {area:1639} beside Hamuul."] = "",
+	["{npc:5770} stands on {area:1639} beside Hamuul."] = "{npc:5770}, {area:1639}'da, Hamuul'un yanındadır.",
 
 	-- Step 26: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
-	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "",
+	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "{npc:9087}, Tharlendris Seed paketleri karşılığında {item:11103}'ı alır. {quest:3782}, on dakikada bir, bir tohum paketi ve iki {quest:3761}'dan rastgele bir ot, bazen {item:11040}, yetiştiren {item:11020}'ı verir. On tane yetiştirmek zaman alır, bu yüzden görev isteğe bağlıdır.",
 
 	-- Step 28: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {zone:1447} Azshara · {area:1237} Valormok
-	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "",
+	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "{npc:4046}, {area:1639}'dadır: ödemesini {zone:1447}'daki Jediga'ya geri götür (50-60/05'in {area:1237} durağında teslim edilir).",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
 	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "{zone:1447} bölgesindeki Jediga'dan {npc:4046}'a teslimat",
 
 	-- Step 29: Magatha Grimtotem: Payment
 	-- {npc:4046} Magatha Grimtotem
-	["{npc:4046}: Payment"] = "",
+	["{npc:4046}: Payment"] = "{npc:4046}: Ödeme",
 	-- {quest:3562} Magatha's Payment to Jediga
-	["{quest:3562}, if 3518 was handed in earlier"] = "",
+	["{quest:3562}, if 3518 was handed in earlier"] = "3518 daha önce teslim edildiyse {quest:3562}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Bring the {npc:10042} to {npc:9996} at {area:1997} and click on it to hand it over."] = "{npc:10042}'ı {area:1997}'taki {npc:9996}'a getir ve teslim etmek için ona tıkla.",
