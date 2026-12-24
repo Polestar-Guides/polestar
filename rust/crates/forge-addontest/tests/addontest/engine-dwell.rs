@@ -46,6 +46,20 @@ Polestar.RegisterGuide({ id = "test/overlap", pack = "test", title = "overlap", 
 	} },
 	{ goals = { { t = "level", level = 60 } } },
 } })
+Polestar.RegisterGuide({ id = "test/overlap-spots", pack = "test", title = "overlap-spots", faction = "Alliance", minLevel = 1, maxLevel = 20, zone = 1429, steps = {
+	{ title = "Darkmist", goals = {
+		{ t = "collect", item = 5884, itemName = "Unpopped Darkmist Eye", npc = 4376, npcName = "Darkmist Spider", count = 40, quest = 11, oi = 1, map = 1429, x = 40, y = 50, spread = true,
+			spots = { { x = 40, y = 50, r = 30 }, { x = 41, y = 50, r = 30 } } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+Polestar.RegisterGuide({ id = "test/overlap-and-far", pack = "test", title = "overlap-and-far", faction = "Alliance", minLevel = 1, maxLevel = 20, zone = 1429, steps = {
+	{ title = "Darkmist plus far", goals = {
+		{ t = "collect", item = 5884, itemName = "Unpopped Darkmist Eye", npc = 4376, npcName = "Darkmist Spider", count = 40, quest = 12, oi = 1, map = 1429, x = 40, y = 50, spread = true,
+			spots = { { x = 40, y = 50, r = 30 }, { x = 41, y = 50, r = 30 }, { x = 70, y = 50, r = 30 } } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
 "#;
 
 fn run(before: &str, script: &str) -> Value {
@@ -254,4 +268,35 @@ fn the_arrow_never_changes_under_a_fight_or_in_the_five_seconds_after_it() {
 	"#,
 	);
 	assert_eq!(out, json!({ "start": 40, "fighting": 40, "settling": 40, "settled": 60 }));
+}
+
+// #7175: overlapping spread spots inside the same search area (e.g. Dustwallow Marsh Darkmist Spiders) must not
+// bounce the arrow back and forth on dwell when the player is already standing inside both spots; with a distant
+// third spot, dwell skips the overlapping one and moves on to the distant camp.
+#[test]
+fn overlapping_spread_spots_do_not_bounce_on_dwell_and_skip_to_distant_spot() {
+	let bounce = run(
+		"w.onQuest(11, { 40 }); w.moveTo(1429, 40, 50)",
+		r#"
+		E.SetGuide("test/overlap-spots"); stub.advance(0.25)
+		local r = { start = arrow() }
+		wait(9); r.at9 = arrow()
+		wait(9); r.at18 = arrow()
+		-- Manual CycleSpot still lets the player pick the other spot by hand.
+		E.CycleSpot(1, 1, 2); stub.advance(0.25)
+		r.manual = arrow()
+		emit(r)
+	"#,
+	);
+	assert_eq!(bounce, json!({ "start": 40, "at9": 40, "at18": 40, "manual": 41 }));
+	let far = run(
+		"w.onQuest(12, { 40 }); w.moveTo(1429, 40, 50)",
+		r#"
+		E.SetGuide("test/overlap-and-far"); stub.advance(0.25)
+		local r = { start = arrow() }
+		wait(9); r.dwelt = arrow()
+		emit(r)
+	"#,
+	);
+	assert_eq!(far, json!({ "start": 40, "dwelt": 70 }));
 }
