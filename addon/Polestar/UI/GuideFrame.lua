@@ -882,7 +882,8 @@ GF.Part(function(GF)
 	end
 
 	-- Right-click a goal to tick it or inspect its location. Quest rows can
-	-- also open the quest log, skip the quest or link it in chat on gamepad.
+	-- also open the quest log, skip the quest, link it in chat or share it with
+	-- the party; any line can put its step in chat (Quests/ShareMenu.lua).
 	-- Right-clicking an explicitly skipped quest still brings it back.
 	local function rowMenu(row)
 		local E, goal = Engine(), row.psGoal
@@ -899,7 +900,9 @@ GF.Part(function(GF)
 			items[#items + 1] = { text = goal.ticked and L["Untick"] or L["Tick it done"], icon = "check", onClick = function() toggleGoal(row) end }
 		end
 		if map then items[#items + 1] = map end
+		local step = ns.StepChatMenuItem and ns.StepChatMenuItem(goal)
 		if not quest then
+			if step then items[#items + 1] = step end
 			W.ShowMenu(row, items)
 			return true
 		end
@@ -924,6 +927,9 @@ GF.Part(function(GF)
 		end
 		local link = ns.QuestLinkMenuItem and ns.QuestLinkMenuItem(goal.quest)
 		if link then items[#items + 1] = link end
+		local share = ns.ShareQuestMenuItem and ns.ShareQuestMenuItem(goal.quest)
+		if share then items[#items + 1] = share end
+		if step then items[#items + 1] = step end
 		W.ShowMenu(row, items)
 		return true
 	end

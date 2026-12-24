@@ -675,7 +675,7 @@ fn right_click_on_a_quest_line_offers_show_in_quest_log_which_opens_the_log_at_t
 		..Default::default()
 	})
 	.remove(0);
-	assert_eq!(out["items"], json!(["Tick it done", "Show in quest log", "Skip this quest"]));
+	assert_eq!(out["items"], json!(["Tick it done", "Show in quest log", "Skip this quest", "Link in chat"]));
 	assert_eq!(out["asked"], json!([15]), "the menu row calls Polestar.ShowInQuestLog");
 	assert_eq!(out["opened"], json!([15]), "the quest log opens at that quest");
 	assert_eq!(out["skip"], false, "nothing skipped");
@@ -683,7 +683,7 @@ fn right_click_on_a_quest_line_offers_show_in_quest_log_which_opens_the_log_at_t
 
 // #2545: a quest's line, middle-clicked, opens the game's quest log at its quest; shift-clicked, it puts the quest's
 // link into the chat box (a chat box opened for it when none is being typed in). Neither moves the arrow, and a plain
-// click still does; the tooltip names both clicks. With the gamepad interface the row menu offers "Link in chat".
+// click still does; the tooltip names both clicks. The row menu offers "Link in chat" too, the gamepad interface's only way.
 #[test]
 fn a_quest_line_middle_clicked_opens_the_quest_log_shift_clicked_links_it_in_chat_2545() {
 	let out = emitted(&RunAddon {
