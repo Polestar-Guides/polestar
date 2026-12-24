@@ -544,6 +544,28 @@ fn selecting_a_guide_shows_its_details_and_loads_nothing_the_selection_is_rememb
 	);
 }
 
+// The details' "Quests" and the "n of m quests done" over the buttons (Engine.GuideTally) count the same quests:
+// each once, one carried in and handed in here too, an optional one not. Duskwood & Redridge Mountains read
+// "Quests 38" over "2 of 39 quests done": Murloc Poachers (150) is taken in an earlier guide.
+#[test]
+fn a_guide_s_quests_fact_counts_each_quest_once_the_carried_in_too_and_no_optional_one() {
+	let out = run(r#"
+		local id = "forever/alliance/test-count"
+		uistub.guides[id] = { id = id, pack = "guides", title = "Count", faction = "Alliance", category = "Leveling", minLevel = 5, maxLevel = 6, zone = 0, zoneName = "Count",
+			steps = {
+				{ title = "One", goals = { { t = "accept", quest = 1 }, { t = "accept", quest = 2, optional = true }, { t = "turnin", quest = 3 } } },
+				{ title = "Two", goals = { { t = "accept", quest = 1 }, { t = "kill", quest = 1 }, { t = "turnin", quest = 1 }, { t = "complete", quest = 4 } } },
+			} }
+		table.insert(uistub.order, id)
+		UI.ShowPicker()
+		P.SetCategory("All")
+		P.Select(id)
+		local quests
+		for _, f in ipairs(P.detail.facts) do if f[1] == "Quests" then quests = f[2] end end
+		emit({ id = P.detail.id, quests = quests, fact = UI.GuideFacts(uistub.guides[id]).quests })"#);
+	assert_eq!(out, json!({ "id": "forever/alliance/test-count", "quests": "3", "fact": 3 }));
+}
+
 #[test]
 fn a_class_guide_s_details_carry_the_class_quest_heads_up_after_why() {
 	let out = run_all(
