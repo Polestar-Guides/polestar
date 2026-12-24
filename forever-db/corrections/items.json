@@ -1110,7 +1110,8 @@
 		"removeVendors": [
 			4561,
 			4775,
-			5163
+			5163,
+			5817
 		],
 		"source": [
 			{
@@ -1128,9 +1129,17 @@
 			{
 				"kind": "in-game-check",
 				"ref": "#6782: Buy Crystal Vial (8925) on Enchanting step 68 sent player to Daniel Bartlett (npc 4561) in Undercity, who does not sell it"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recorded merchant windows: npc 5817 36 people, listing 3371 and 3372 but never item 8925"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#7212: Buy Crystal Vial (8925) on Enchanting step 64 sent player to Shimra (npc 5817) in Orgrimmar, who does not sell it"
 			}
 		],
-		"note": "Crystal Vial: Daniel Bartlett (4561), Felicia Doan (4775) and Burbik Gearspanner (5163) do not sell it on Forever: players' recorded merchant windows never list it, and Forever's world data had no sale for 4775 and 5163 (#6782). The merged data still had these sales, which sent the profession guides' shopping steps there."
+		"note": "Crystal Vial: Daniel Bartlett (4561, #6782), Shimra (5817, #7212), Felicia Doan (4775) and Burbik Gearspanner (5163) do not sell it on Forever: players' recorded merchant windows never list it, and Forever's world data had no sale for 4775 and 5163. The merged data still had these sales, which sent the profession guides' shopping steps there."
 	},
 	"14341": {
 		"removeVendors": [
