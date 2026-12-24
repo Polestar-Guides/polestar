@@ -220,11 +220,7 @@ emit(told())",
 	assert_eq!(out[2], json!([mine, "Bigger upgrade for Ana: +40%"]));
 	assert_eq!(out[3], json!([mine, "Upgrade for Ana: +10%"]), "a smaller one is not called bigger");
 	assert_eq!(out[4], 1, "the next roll of it starts afresh");
-	assert_eq!(
-		out[5],
-		json!([mine, format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s"), "Upgrade for Ana: empty slot"]),
-		"another suffix is another item, cloth is nobody's"
-	);
+	assert_eq!(out[5], json!([mine, format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s"), "Upgrade for Ana: empty slot"]), "another suffix is another item, cloth is nobody's");
 	assert_eq!(out[6], json!(["PARTY 2R|9002:0|25", "PARTY 2R|9002:0|25"]), "no upgrade, no message");
 }
 
