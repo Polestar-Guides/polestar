@@ -3223,7 +3223,18 @@
 		"set": {
 			"roles": [
 				"stablemaster"
-			]
+			],
+			"spawns": {
+				"2548": {
+					"f": "l",
+					"pts": [
+						[
+							58.19,
+							44.94
+						]
+					]
+				}
+			}
 		},
 		"source": [
 			{
@@ -3233,9 +3244,17 @@
 			{
 				"kind": "factoruide",
 				"ref": "Factoruide npc 256673: subName \"Stable Master\""
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5985: the player could not find Grik at the Duskwood waypoint."
+			},
+			{
+				"kind": "questie",
+				"ref": "QuestieDB 1.1.15 NPC 256673: foreverBaseNpc lists Riverglades alone (area 16591), and foreverNpcTraces places him there at 58.19, 44.94."
 			}
 		],
-		"note": "Grik is a stable master (the title under the name reads \"Stable Master\"), but the merged data had no stable master role for this Forever NPC, so Nearby's stable master search passed over it and named one on another continent (#2010)."
+		"note": "Keep Grik available to Nearby as a stable master (#2010). The Duskwood point sent a hunter to an empty spot (#5985). Only the Rog'mar location agrees across the base and trace records. Use that point for directions rather than treating every sighting as a permanent stable."
 	},
 	"259190": {
 		"set": {
