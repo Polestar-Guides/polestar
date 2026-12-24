@@ -5,9 +5,9 @@
 -- rolled or said in chat for you. Those listen only while party sync does
 -- (PARTY_LIVE) and party.lootNeeds is on.
 --
--- On a loot roll for gear, also whether to press Need or Greed and why
--- (Gear/Roll.lua, gear.rollAdvice, #7345), with or without party sync:
--- "Militia Helm: Need: +20.0 (+25%) upgrade: Head".
+-- On a loot roll for gear, also whether to press Need or Greed (Gear/Roll.lua,
+-- gear.rollAdvice, #7345), with or without party sync: "Need  Militia Helm
+-- +25%", the word and the gain in its colour, the item in its quality's.
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -18,6 +18,7 @@ UI.PartyLoot = PL
 
 local PAD = 8
 local DOT = "  \194\183  "
+local GAP = "  "
 
 local F
 local looted = {} -- the open loot window's lines
@@ -43,21 +44,33 @@ function PL.LinesFor(link)
 	return out
 end
 
--- The line for a roll on gear: "<name>: Need: +6.1 (+8%) upgrade: Head", or
--- nil with nothing to say.
+local function ink(colour, text) return "|c" .. ns.Theme.Hex(colour) .. text .. "|r" end
+
+-- An item's name in its quality's colour, as its link has it.
+local function nameOf(link)
+	local _, name = itemOf(link)
+	if not name or name == "" then return nil end
+	local colour = link:match("|c(%x%x%x%x%x%x%x%x)|Hitem:")
+	return colour and "|c" .. colour .. name .. "|r" or name
+end
+
+local PICK = {
+	need = { "success", function() return NEED or L["Need"] end },
+	greed = { "warning", function() return GREED or L["Greed"] end },
+	later = { "textMuted", function() return L["Later"] end },
+}
+
+-- The line for a roll on gear: "Need  <item>  +25%", or nil with nothing to say.
 function PL.AdviceFor(link, canNeed)
 	local G = ns.Gear
 	if not (G and G.RollAdvice) then return nil end
-	local pick, text = G.RollAdvice(link, canNeed)
-	if not (pick or text) then return nil end
-	local _, name = itemOf(link)
-	local word = pick == "need" and "|c" .. ns.Theme.Hex("success") .. (NEED or L["Need"]) .. "|r"
-		or pick == "greed" and "|c" .. ns.Theme.Hex("warning") .. (GREED or L["Greed"]) .. "|r"
-	local parts = {}
-	if name and name ~= "" then parts[#parts + 1] = name end
-	if word then parts[#parts + 1] = word end
-	if text and text ~= "" then parts[#parts + 1] = text end
-	return table.concat(parts, DOT)
+	local pick, detail = G.RollAdvice(link, canNeed)
+	local p = PICK[pick or ""]
+	if not p then return nil end
+	local parts = { ink(p[1], p[2]()) }
+	parts[#parts + 1] = nameOf(link)
+	if detail then parts[#parts + 1] = ink(p[1], detail) end
+	return table.concat(parts, GAP)
 end
 
 -- Every line shown now: the loot window's, then each roll's.
@@ -99,6 +112,7 @@ local function paint()
 		F.Text = W.Text(F, "small", "text")
 		F.Text:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -PAD)
 		F.Text:SetJustifyH("LEFT")
+		if F.Text.SetSpacing then F.Text:SetSpacing(3) end
 	end
 	F.Text:SetText(table.concat(lines, "\n"))
 	F:SetSize(math.floor(F.Text:GetStringWidth() + PAD * 2 + 0.5), math.floor(F.Text:GetStringHeight() + PAD * 2 + 0.5))

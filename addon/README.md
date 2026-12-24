@@ -184,7 +184,7 @@ never in saved variables.
 | `FLB.lua` | `Gear.FLB` | Forever Leveling BiS's public API when it is installed (its bag arrows; from its version 2 its gains, scores, weights and spec), every call guarded |
 | `Gear.lua` | `Gear` | Upgrade advice: an item's score and whether it is an upgrade |
 | `Tooltip.lua` | `Gear` | Upgrade lines on item tooltips |
-| `Roll.lua` | `Gear` | Need or Greed, and why, on a loot roll |
+| `Roll.lua` | `Gear` | Need or Greed on a loot roll |
 | `Bags.lua` | `Gear.Bags` | The upgrade arrow on bag items, in the game's bags and Baganator |
 | `Rewards.lua` | `Gear` | Ranks quest reward choices |
 | `Picks.lua` | `Gear` | The reward to take at a turn-in, for the guide window and tooltips |
