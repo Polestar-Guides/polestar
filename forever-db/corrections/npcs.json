@@ -244,6 +244,42 @@
 		],
 		"note": "Archmage Ansirem Runeweaver (npc 2543), who takes Magical Analysis (602) and gives Ansirem's Key (603), stands at the Kirin Tor camp by Dalaran, Alterac Mountains 14.16,59.73 (map 1416). Our merged data had the old Dalaran point 18.84,78.49, about 370 yd south-east, where nobody met him; the Arathi Highlands guide's hand-in of 602 used it."
 	},
+	"1233": {
+		"set": {
+			"roles": []
+		},
+		"source": [
+			{
+				"kind": "cmangos",
+				"ref": "creature_template 1233: \"[UNUSED] Shaethis Darkoak\", Hippogryph Master"
+			},
+			{
+				"kind": "client",
+				"ref": "TaxiNodes, build 1.60.1.71091: no flight point within 870 yd of any spot of theirs; the nearest is Marshal's Refuge"
+			}
+		],
+		"note": "Shaethis Darkoak is an unused flight master of Classic's data: no flight point stands near the spots listed, so the nearest flight master is never this one. Same as Sulhasa (14242, #7338)."
+	},
+	"14242": {
+		"set": {
+			"roles": []
+		},
+		"source": [
+			{
+				"kind": "cmangos",
+				"ref": "creature_template 14242: \"[UNUSED] Sulhasa\", Wind Rider Master"
+			},
+			{
+				"kind": "client",
+				"ref": "TaxiNodes, build 1.60.1.71091: no flight point within 770 yd of any spot of theirs; the nearest is Brackenwall Village"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#7338 (noktulo, Orc Shaman 26): asked for the nearest flight master, the arrow led to Sulhasa, who is none"
+			}
+		],
+		"note": "Sulhasa, in the tree east of Gann Stonespire in the Southern Barrens, gives Field to Clear (98093) and flies nobody anywhere. The merged data kept the flight master role of Classic's unused Sulhasa, so the nearest flight master could be Sulhasa (#7338)."
+	},
 	"2910": {
 		"set": {
 			"roles": []
