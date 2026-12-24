@@ -367,6 +367,12 @@ step Buy Recipe: Big Bear Steak · Ulthaan
   only Alliance
   buy 3734 x1 npc 3960
 
+step Buy Expert Cookbook · Shandrina
+  when way meat
+  when !done read-expert-cooking
+  only Alliance
+  buy 16072 x1 npc 3955
+
 step Use Recipe: Big Bear Steak
   when way meat
   when !knows 3397
