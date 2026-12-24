@@ -46,7 +46,7 @@ ns.RegisterOptions({
 			help = L["With ForeverLevelingBiS installed, show a green arrow on each item in your bags that is an upgrade, in the game's bags and in Baganator."] },
 		{ kind = "toggle", key = "gear.rollAdvice", label = L["Need or Greed on loot rolls"], disabled = disabled,
 			search = "loot roll, need, greed, dungeon, group loot, pass, upgrade",
-			help = L["With ForeverLevelingBiS installed, says Need or Greed under a loot roll, and whom in your party it helps. You still press the button."] },
+			help = L["With ForeverLevelingBiS installed, says Need or Greed under a loot roll. Greed when it helps a party member who runs Polestar more. You still press the button."] },
 		{ kind = "toggle", key = "gear.hideForPawn", label = L["Leave bag arrows to Pawn"], disabled = disabled,
 			needs = function() return ns.Compat.AddOnPresent("Pawn") end,
 			help = L["Pawn is installed and draws its own upgrade arrows in your bags. Turn this on to hide Polestar's, so an item does not carry two."] },

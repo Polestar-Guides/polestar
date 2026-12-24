@@ -2682,6 +2682,13 @@ function Party.SendRoll(link, gain)
 	return send({ text }) == 1
 end
 
+-- A gain as a number to weigh against another: whole percent as the party
+-- hears it, an empty slot above any.
+function Party.RollSize(gain)
+	if gain == "e" then return MAX_GAIN + 1 end
+	return math.max(1, math.min(math.floor(gain + 0.5), MAX_GAIN))
+end
+
 -- The members the item up for a roll is an upgrade for, the biggest gain
 -- first ("e", an empty slot, before any): { { name, unit, gain }, ... }.
 function Party.RollGains(link)
@@ -2692,9 +2699,9 @@ function Party.RollGains(link)
 		local e = m.rolls and m.rolls[item]
 		if e and now - e.at <= ROLL_KEEP then out[#out + 1] = { name = m.name, unit = units[key], gain = e.gain } end
 	end
-	local function size(e) return e.gain == "e" and MAX_GAIN + 1 or e.gain end
 	table.sort(out, function(a, b)
-		if size(a) ~= size(b) then return size(a) > size(b) end
+		local x, y = Party.RollSize(a.gain), Party.RollSize(b.gain)
+		if x ~= y then return x > y end
 		return a.name < b.name
 	end)
 	return out

@@ -1,6 +1,6 @@
 ---
 section: players
 ---
-- On a loot roll, Polestar also names who in your party the item helps, if
-  they run Polestar too: "Better for Ana  +40%" (see #7345, thanks
+- On a loot roll, if the item helps someone in your party who runs Polestar
+  more than you, the card says Greed and "Best for Ana" (see #7345, thanks
   RuggedJar).

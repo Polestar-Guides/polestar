@@ -46,46 +46,36 @@ function PL.LinesFor(link)
 	return out
 end
 
--- The gains of an item, the biggest first and yours before an equal one:
--- { { name, unit, gain }, { you = true, gain }, ... }.
-local function gains(link, mine)
-	local P = ns.Party
-	local out = P and P.RollGains and P.RollGains(link) or {}
-	if #out == 0 then return out end
-	if type(mine) == "number" then mine = math.max(1, math.floor(mine + 0.5)) end
-	if mine then out[#out + 1] = { you = true, gain = mine } end
-	local function size(e) return e.gain == "e" and math.huge or e.gain end
-	table.sort(out, function(a, b)
-		if size(a) ~= size(b) then return size(a) > size(b) end
-		if a.you or b.you then return a.you == true end
-		return a.name < b.name
-	end)
-	return out
+-- A member's name in their class's colour.
+local function memberName(e)
+	local file = e.unit and UnitClass and ns.Compat.Readable((select(2, UnitClass(e.unit))))
+	local r, g, b
+	if file then r, g, b = ns.Theme.ClassColor(file) end
+	if not r then return e.name end
+	local function byte(v) return math.floor(v * 255 + 0.5) end
+	return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), e.name)
 end
 
 -- What the card of a roll on gear says (LC.Set's d), or nil with nothing to
--- say; and your gain on it (Gear.RollAdvice).
+-- say; and your gain on it (Gear.RollAdvice). One answer: when it helps a
+-- member more than you, Greed, so that they win it.
 function PL.CardFor(link, canNeed)
-	local G = ns.Gear
+	local G, P = ns.Gear, ns.Party
 	if not (G and G.RollAdvice) then return nil end
-	local pick, detail, mine = G.RollAdvice(link, canNeed)
-	local LC = UI.LootCard
-	local rows = gains(link, mine)
-	if not pick and #rows == 0 then return nil end
-	local why
-	local best, second = rows[1], rows[2]
-	if not best then
-		if pick == "need" then why = detail and (L["%s for you"]):format(detail) or L["Fills an empty slot"] end
-	elseif second and second.gain == best.gain then
-		why = L["It's a tie"]
-	elseif best.you then
-		why = L["Best for you"]
-	else
-		why = (L["Best for %s"]):format(LC.NameOf(best))
-		-- Alone, the gain stands beside the name instead of in a bar.
-		if not second then why = why .. "  |c" .. ns.Theme.Hex("success") .. LC.GainOf(best.gain) .. "|r" end
+	local pick, why, mine = G.RollAdvice(link, canNeed)
+	local best = P and P.RollGains and P.RollGains(link)[1]
+	if best then
+		local size = P.RollSize
+		if mine == nil or size(best.gain) > size(mine) then
+			-- With no answer of your own (no score), theirs is no reason to press anything.
+			if pick then pick = "greed" end
+			why = (L["Best for %s"]):format(memberName(best))
+		elseif pick == "need" then
+			why = size(best.gain) == size(mine) and (L["Also good for %s"]):format(memberName(best)) or L["Best for you"]
+		end
 	end
-	return { link = link, pick = pick, detail = detail, why = why, rows = second and rows or nil }, mine
+	if not (pick or best) then return nil end
+	return { link = link, pick = pick, why = why }, mine
 end
 
 -- The open rolls, in the order they came up.
