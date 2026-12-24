@@ -133,7 +133,10 @@ function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { isl
 			if (!continentZone(map)) continue;
 			const entry = { overlay: num(o.ID), ...overlayCentre(o), areas: list };
 			const override = discoveryPoints[map]?.[o.ID];
-			if (override) entry.discoveryPoint = recordedPoint(o, map, override);
+			if (override) {
+				entry.discoveryPoint = recordedPoint(o, map, override);
+				if (override.walkable) entry.walkablePoint = true;
+			}
 			(out[map] = out[map] || []).push(entry);
 		}
 	}

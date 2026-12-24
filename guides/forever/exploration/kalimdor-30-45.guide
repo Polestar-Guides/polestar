@@ -8,8 +8,9 @@ zone map 1414
 next forever/exploration/kalimdor-45-60
 
 # Every discoverable area of Desolace, Shen'dralas, Feralas, Dustwallow Marsh
-# (42 map overlays), for both factions. Each `explore` point is the centre of
-# the area's map overlay hit rect in the Forever client's tables
+# (42 map overlays), for both factions. An `explore` point uses a chosen
+# waypoint where one is specified in data/exploration-points.json, otherwise the
+# centre of the area's map overlay hit rect in the Forever client's tables
 # (WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable via wago.tools, build
 # 1.60.1.70338), in the map's live frame (written `live` where Forever moved the
 # map or added it, else the Era frame it equals); area levels are
@@ -85,7 +86,7 @@ step Feralas (2/2)
 step Feralas: level 60+ areas
   zone Feralas
   tip Oneiros and Dream Bough are level 60 areas, far above this guide. Skip this step for now and come back near that level: exploring the whole map needs them.
-  explore 54.6,16.8 "Oneiros" -- level 60 area, well above this guide's range
+  explore 54,16.8 "Oneiros" -- level 60 area, well above this guide's range
   explore 51.4,10.1 "Dream Bough" -- level 60 area, well above this guide's range
 
 step Dustwallow Marsh
