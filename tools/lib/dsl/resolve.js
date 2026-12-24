@@ -2630,6 +2630,11 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 			break;
 		}
 		case 'explore':
+			if (g.achievement !== undefined) {
+				if (g.criteria === undefined) err(ln, "`explore ... achievement <id>` needs `criteria <id>`, the ID of the area's criterion of that achievement");
+				goal.achievement = g.achievement;
+				goal.criteria = g.criteria;
+			} else if (g.criteria !== undefined) err(ln, '`explore ... criteria <id>` needs `achievement <id>`');
 			break;
 		case 'achieve':
 			goal.achievement = g.achievement;

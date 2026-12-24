@@ -4420,7 +4420,17 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				}
 				goal.set("standing", g.get("standing"));
 			}
-			"explore" => {}
+			"explore" => {
+				if !g.get("achievement").is_undef() {
+					if g.get("criteria").is_undef() {
+						r.err(&ln, "`explore ... achievement <id>` needs `criteria <id>`, the ID of the area's criterion of that achievement".to_string(), None);
+					}
+					goal.set("achievement", g.get("achievement"));
+					goal.set("criteria", g.get("criteria"));
+				} else if !g.get("criteria").is_undef() {
+					r.err(&ln, "`explore ... criteria <id>` needs `achievement <id>`".to_string(), None);
+				}
+			}
 			"achieve" => {
 				goal.set("achievement", g.get("achievement"));
 				if !g.get("achievementName").truthy() {

@@ -131,14 +131,155 @@ test('an observed discovery outside the hit rect must be inside the texture and 
 	assert.throws(() => extract(point), /outside the usable hit rect/);
 	assert.deepEqual(extract({ ...point, source: 'in-game observation' }).discoveryPoint, { x: 49, y: 42 });
 	assert.throws(() => extract({ ...point, x: 20, source: 'in-game observation' }), /outside the usable hit rect/);
+	// Beyond the texture too only when the observation says so, and still with its source.
+	assert.throws(() => extract({ ...point, x: 20, outsideTexture: true }), /outside the usable hit rect/);
+	assert.deepEqual(extract({ ...point, x: 20, outsideTexture: true, source: 'in-game observation' }).discoveryPoint, { x: 20, y: 42 });
+	assert.throws(() => extract({ ...point, x: 120, outsideTexture: true, source: 'in-game observation' }), /outside the usable hit rect/);
 });
 
 test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery targets', () => {
 	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
 	const ashenvale = guide('kalimdor-1-30');
-	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run"').length - 1, 2);
+	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run / Splintertree Post"').length - 1, 2);
 	assert.equal(ashenvale.split('explore 52.75,37.59 "The Howling Vale"').length - 1, 2);
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
+	// #6899: Ravencrest Monument at the reported discovery spot.
+	assert.match(guide('kalimdor-45-60'), /explore 66\.39,82\.88 "Ravencrest Monument"/);
+	// #6900: Forlorn Ridge at the reported discovery spot.
+	assert.match(guide('kalimdor-45-60'), /explore 35\.98,70\.53 "Forlorn Ridge"/);
+	// #7013: The Hidden Grove at the reported discovery spot.
+	assert.match(guide('kalimdor-45-60'), /explore 65\.04,18\.7 "The Hidden Grove"/);
+	// #7014: Frostwhisper Gorge is discovered from above, at the reported spot.
+	assert.match(guide('kalimdor-45-60'), /explore 62\.12,67 "Frostwhisper Gorge"/);
+});
+
+test("#7191, #7192, #7193, #7194, #7195: Misty Shore, The Uplands, the Circles of West and East Binding and Faldir's Cove aim at the reported discovery spots", () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-30-45.guide'), 'utf8');
+	// Misty Shore: south of its hit rect, inside its art.
+	assert.match(guide, /explore 25\.3,50\.61 "Misty Shore" achievement 760 criteria 956\b/);
+	// The Uplands: the client names it well west of its map art.
+	assert.match(guide, /explore 32\.02,31\.92 "The Uplands" achievement 760 criteria 961\b/);
+	// #7193: Circle of West Binding at the reported discovery spot.
+	assert.match(guide, /explore 23\.67,29\.06 "Circle of West Binding" achievement 761 criteria 962\b/);
+	// #7194: Circle of East Binding at the reported discovery spot.
+	assert.match(guide, /explore 66\.38,31\.89 "Circle of East Binding" achievement 761 criteria 975\b/);
+	// #7195: Faldir's Cove at the reported discovery spot.
+	assert.match(guide, /explore 22\.15,79\.94 "Faldir's Cove" achievement 761 criteria 966\b/);
+});
+
+test("#7273, #7277, #7278, #7280, #7282, #7286: Eastern Plaguelands lists the 22 areas Explore Eastern Plaguelands counts, not New Avalon, and Zul'Mashar, Quel'Lithien Lodge, The Infectis Scar, Blackwood Lake and The Fungal Vale aim at the reported spots", () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'eastern-kingdoms-45-60.guide'), 'utf8');
+	const steps = guide.slice(guide.indexOf('step Eastern Plaguelands (1/3)'));
+	assert.doesNotMatch(steps, /New Avalon/);
+	assert.equal([...steps.matchAll(/^ {2}explore .* achievement 771 criteria \d+\b/gm)].length, 22);
+	// #7277: west of its hit rect, inside its art, where the client names it.
+	assert.match(steps, /explore 56\.3,16\.77 "Zul'Mashar" live achievement 771 criteria 1097\b/);
+	// #7278: also west of its hit rect, inside its art.
+	assert.match(steps, /explore 44\.89,16\.18 "Quel'Lithien Lodge" live achievement 771 criteria 1099\b/);
+	// #7280: west of its map art altogether, where the client names it.
+	assert.match(steps, /explore 42\.64,62\.93 "The Infectis Scar" live achievement 771 criteria 1092\b/);
+	// #7282: west of its hit rect, inside its art.
+	assert.match(steps, /explore 44\.34,43\.75 "Blackwood Lake" live achievement 771 criteria 1095\b/);
+	// #7286: west of its hit rect, inside its art.
+	assert.match(steps, /explore 31\.11,47\.13 "The Fungal Vale" live achievement 771 criteria 1085\b/);
+});
+
+test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
+	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
+	const early = guide('kalimdor-1-30');
+	assert.equal(early.split('explore 57.4,52.14 "Raptor Grounds"').length - 1, 2);
+	assert.equal(early.split('explore 14.06,32.59 "Highperch"').length - 1, 2);
+	assert.match(guide('kalimdor-45-60'), /explore 62\.68,72\.79 "Land's End Beach"/);
+	assert.match(guide('kalimdor-45-60'), /explore 76\.88,38\.92 "Ironstone Plateau"/);
+});
+
+test("#6832: Silithus lists the six areas Explore Silithus counts, each with its criterion, and not Hive'Ashi", () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'kalimdor-45-60.guide'), 'utf8');
+	const silithus = guide.slice(guide.indexOf('step Silithus'), guide.indexOf('step', guide.indexOf('step Silithus') + 1));
+	assert.doesNotMatch(silithus, /Hive'Ashi/);
+	const crit = [...silithus.matchAll(/^ {2}explore .* achievement 856 criteria (\d+)\b/gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+	// Criteria IDs, as GetAchievementCriteriaInfo's 10th return gives them.
+	assert.deepEqual(crit, [1460, 1462, 1463, 1468, 1469, 1470]);
+	assert.match(silithus, /"Twilight Base Camp \/ Cenarion Hold \/ The Swarming Pillar" achievement 856 criteria 1463\b/);
+	assert.match(silithus, /"Southwind Village \/ Valor's Rest" achievement 856 criteria 1462\b/);
+	// #6885: The Crystal Vale at the reported discovery spot.
+	assert.match(silithus, /explore 27\.56,15\.32 "The Crystal Vale" achievement 856 criteria 1460\b/);
+	// #6886, #6889: Hive'Zora and The Scarab Wall at the reported spots, north of their hit rects, inside their art.
+	assert.match(silithus, /explore 27\.91,43\.37 "Hive'Zora" achievement 856 criteria 1468\b/);
+	assert.match(silithus, /explore 29\.16,87\.36 "The Scarab Wall \/ The Scarab Dais" achievement 856 criteria 1470\b/);
+	// #6890: Hive'Regal at the reported spot, just west of its hit rect, inside its art.
+	assert.match(silithus, /explore 48\.79,80\.04 "Hive'Regal \/ Bronzebeard Encampment" achievement 856 criteria 1469\b/);
+});
+
+// A zone's Explore achievement: Explore Durotar (728), its criteria under a
+// sub-tree in OrderIndex order. Old overlays (Era art 50, on no zone map):
+// 900 Razor Hill / Razorwind Canyon, and 901 an area the new art lacks, on the
+// same spot as the new Drygulch Ravine overlay 260.
+const achTables = (criteria) => ({
+	Achievement: [
+		{ ID: '728', Title_lang: 'Explore Durotar', Criteria_tree: '10' },
+		{ ID: '6', Title_lang: 'Level 10', Criteria_tree: '20' },
+	],
+	CriteriaTree: [
+		{ ID: '10', Parent: '0', CriteriaID: '0', OrderIndex: '0' },
+		{ ID: '11', Parent: '10', CriteriaID: '0', OrderIndex: '0' },
+		...criteria.map(([tree, crit, order]) => ({ ID: String(tree), Parent: '11', CriteriaID: String(crit), OrderIndex: String(order) })),
+		{ ID: '20', Parent: '0', CriteriaID: '0', OrderIndex: '0' },
+		{ ID: '21', Parent: '20', CriteriaID: '600', OrderIndex: '0' },
+	],
+	Criteria: [
+		{ ID: '500', Type: '43', Asset: '900' },
+		{ ID: '501', Type: '43', Asset: '901' },
+		{ ID: '600', Type: '35', Asset: '10' },
+	],
+});
+const durotar = (extra = []) => [
+	overlay(260, 1194, [480, 570, 120, 210], [400, 100, 200, 150], [817]),
+	overlay(252, 1194, [500, 595, 245, 325], [480, 230, 130, 110], [362]),
+	overlay(900, 50, [500, 595, 245, 325], [470, 220, 130, 110], [362, 816]),
+	overlay(901, 50, [480, 570, 120, 210], [402, 98, 200, 150], [4242]),
+	...extra,
+];
+const criteriaOrder = achTables([
+	[12, 501, 0],
+	[13, 500, 1],
+]);
+
+test('a zone with an Explore achievement gives each overlay its criterion and the criterion\'s other areas', () => {
+	const out = A.extractAreas({ WorldMapOverlay: durotar(), UiMapXMapArt: xart, UiMap: ui, AreaTable: area, ...criteriaOrder });
+	assert.deepEqual(
+		out[1411].map((o) => [o.overlay, o.areas.map((a) => a.name), o.criterion]),
+		[
+			// Razor Hill by its area; Razorwind Canyon, the old overlay's other area, counts too.
+			[252, ['Razor Hill', 'Razorwind Canyon'], { achievement: 728, id: 500 }],
+			// Drygulch Ravine shares no area with criterion 501: the same spot (texture offset within 3 px).
+			[260, ['Drygulch Ravine'], { achievement: 728, id: 501 }],
+		],
+	);
+});
+
+test('an overlay the Explore achievement does not count drops out; a criterion with no overlay is an error', () => {
+	const tables = { UiMapXMapArt: xart, UiMap: ui, AreaTable: [...area, { ID: '818', AreaName_lang: 'Hidden Camp', ExplorationLevel: '9' }] };
+	const extra = [overlay(270, 1194, [10, 50, 10, 50], [5, 5, 50, 50], [818])];
+	const out = A.extractAreas({ ...tables, ...criteriaOrder, WorldMapOverlay: durotar(extra) });
+	assert.deepEqual(
+		out[1411].map((o) => o.overlay),
+		[252, 260],
+	);
+	assert.throws(
+		() => A.extractAreas({ ...tables, ...criteriaOrder, WorldMapOverlay: durotar().filter((o) => o.ID !== '260') }),
+		/Durotar: no map overlay for criteria overlay 901 of achievement 728/,
+	);
+	// Without the achievement tables (as for a zone with no Explore achievement) every overlay stays.
+	const all = A.extractAreas({ ...tables, WorldMapOverlay: durotar(extra) });
+	assert.deepEqual(
+		all[1411].map((o) => [o.overlay, o.criterion]),
+		[
+			[252, undefined],
+			[260, undefined],
+			[270, undefined],
+		],
+	);
 });
 
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {
@@ -247,7 +388,9 @@ test('generated exploration guides cover every zone area for both factions, are 
 	assert.deepEqual(diag.errors.map(format), []);
 	assert.deepEqual(diag.warnings.map(format), []);
 
-	// Each faction meets every overlay of a continent (or island) exactly once.
+	// Each faction meets every overlay of a continent (or island) exactly once,
+	// and every criterion of the continents' Explore achievements once.
+	const crits = {};
 	const continent = { 'eastern-kingdoms': 'Eastern Kingdoms', kalimdor: 'Kalimdor', 'zephras-isle': 'Zephras Isle' };
 	const seen = {};
 	for (const g of guides) {
@@ -262,6 +405,13 @@ test('generated exploration guides cover every zone area for both factions, are 
 					const key = `${cont}:${f}`;
 					seen[key] = seen[key] || [];
 					seen[key].push(`${goal.map}:${goal.x},${goal.y}`);
+					if (cont === 'Zephras Isle') {
+						assert.equal(goal.achievement, undefined);
+						continue;
+					}
+					assert.ok(goal.achievement && goal.criteria, `${g.id}: ${goal.text} has no Explore criterion`);
+					crits[key] = crits[key] || [];
+					crits[key].push(`${goal.achievement}.${goal.criteria}`);
 				}
 			}
 		}
@@ -272,4 +422,6 @@ test('generated exploration guides cover every zone area for both factions, are 
 		assert.equal(list.length, counts[cont], `${key}: ${list.length} of ${counts[cont]} areas`);
 	}
 	assert.equal(Object.keys(seen).length, 6);
+	for (const [key, list] of Object.entries(crits)) assert.equal(new Set(list).size, list.length, `${key}: a criterion twice`);
+	assert.equal(crits['Kalimdor:Alliance'].length, counts.Kalimdor);
 });

@@ -6264,6 +6264,25 @@ local function exploredAt(goal)
 	return fn(goal.map, x, y, expected) or false
 end
 
+-- An explore goal that names its criterion of the zone's Explore achievement
+-- (`achievement <id> criteria <criterion id>`, the exploration guides): done
+-- when that criterion is, so discovering any area the criterion counts
+-- (Cenarion Hold for Twilight Base Camp) does, wherever the player was when
+-- it happened. The criterion is found by its ID: the client's list order is
+-- its own (Explore Swamp of Sorrows lists Misty Valley 10th). On Own, as the
+-- main chunk is at its cap of top-level locals.
+function Own.exploreCriterionDone(goal)
+	if not (goal.achievement and goal.criteria) then return false end
+	local fn = Compat().GetAchievement
+	local a = fn and fn(goal.achievement)
+	if not a then return false end
+	if a.completed then return true end
+	for _, c in ipairs(a.criteria or {}) do
+		if c.id == goal.criteria then return c.completed or false end
+	end
+	return false
+end
+
 -- Whether bag-count collect g of step s gets the one item that starts a
 -- quest: the next `accept Q item I` of that item in the step, before any
 -- other collect of it (the pairing GetStepView folds into one line), and that
@@ -7176,6 +7195,9 @@ function Own.goalDoneLive(s, g, goal)
 		-- Discovered, as the client's world map and Legacy panel read it:
 		-- walking to the point is no discovery (the point can sit beside the
 		-- area's trigger). Arrival counts only on a client that can't tell.
+		-- The area's criterion of its zone's Explore achievement counts too:
+		-- any area that criterion takes discovers it.
+		if Own.exploreCriterionDone(goal) then return true end
 		if supports("explore") then return exploredAt(goal) end
 		return arrived[goal] or false
 	elseif t == "die" then
