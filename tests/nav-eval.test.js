@@ -682,20 +682,20 @@ test('the route corpus: a hub route marked `outside` has both ends at least that
 	}
 });
 
-// The runner picks its interpreter once a process, so this one runs in a process of its own: with no luajit or
-// lua5.1 anywhere on the PATH, the harness runs on the interpreter LUA names, as the addon tests do.
-test('eval harness: with no Lua on the PATH, the harness runs on the one LUA names', { skip: noLua }, () => {
+// The runner picks its interpreter once a process, so this one runs in a process of its own: with LUA naming an
+// interpreter and LUA_EVAL unset, the harness takes that one, before luajit or lua5.1 from the PATH, as the addon
+// tests do.
+test('eval harness: the harness takes the Lua LUA names, before luajit or lua5.1 on the PATH', { skip: noLua }, () => {
 	const exe = process.platform === 'win32' ? '.exe' : '';
 	const bin = [path.isAbsolute(lua) && lua, path.resolve(lua), ...(process.env.PATH || '').split(path.delimiter).map((d) => path.join(d, lua + exe))].find((f) => f && fs.existsSync(f));
 	assert.ok(bin, `no file to name the Lua found (${lua})`);
-	const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.toUpperCase() !== 'PATH' && k !== 'LUA_EVAL'));
-	Object.assign(env, { PATH: tmpdir('nav-eval-nolua-'), LUA: bin });
-	const script = `const { runRoutes } = require(${JSON.stringify(path.join(ROOT, 'tools', 'lib', 'nav', 'eval', 'run.js'))});
-const [r] = runRoutes({ navDir: process.argv[1], routes: [{ id: 'across', map: 0, from: [200, 200, null], to: [300, 800, null] }] });
-process.stdout.write(String(r.ok));`;
-	const r = spawnSync(process.execPath, ['-e', script, twoClusterFolder()], { encoding: 'utf8', env, cwd: ROOT });
+	const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'LUA_EVAL'));
+	env.LUA = bin;
+	const script = `const { findInterpreter } = require(${JSON.stringify(path.join(ROOT, 'tools', 'lib', 'nav', 'eval', 'run.js'))});
+process.stdout.write(String(findInterpreter()));`;
+	const r = spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env, cwd: ROOT });
 	assert.equal(r.status, 0, `${r.status}: ${r.stderr}`);
-	assert.equal(r.stdout, 'true', r.stderr);
+	assert.equal(r.stdout, bin);
 });
 
 test('nav eval refuses a route style that is none of the three', { skip: noNavCli }, () => {
