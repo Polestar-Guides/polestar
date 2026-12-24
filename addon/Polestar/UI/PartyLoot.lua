@@ -5,11 +5,11 @@
 -- rolled or said in chat for you. Those listen only while party sync does
 -- (PARTY_LIVE) and party.lootNeeds is on.
 --
--- On a loot roll for gear, also whether to press Need or Greed and why
--- (Gear/Roll.lua, gear.rollAdvice, #7345), with or without party sync:
--- "Militia Helm: Need: +20.0 (+25%) upgrade: Head". With party sync, under it
--- the members it is an upgrade for, by their own Polestar (Party.SendRoll,
--- Party.RollGains): "Bigger upgrade for Ana: +40%".
+-- On a loot roll for gear, also whether to press Need or Greed (Gear/Roll.lua,
+-- gear.rollAdvice, #7345), with or without party sync: "Need  Militia Helm
+-- +25%", the word and the gain in its colour, the item in its quality's. With
+-- party sync, under it whom it helps, by their own Polestar (Party.SendRoll,
+-- Party.RollGains): "Better for Ana  +40%", "Also helps Ana  +10%".
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -20,6 +20,7 @@ UI.PartyLoot = PL
 
 local PAD = 8
 local DOT = "  \194\183  "
+local GAP = "  "
 
 local F
 local looted = {} -- the open loot window's lines
@@ -45,36 +46,55 @@ function PL.LinesFor(link)
 	return out
 end
 
--- The line for a roll on gear: "<name>: Need: +6.1 (+8%) upgrade: Head", or
--- nil with nothing to say; and your gain on it (Gear.RollAdvice).
+local function ink(colour, text) return "|c" .. ns.Theme.Hex(colour) .. text .. "|r" end
+
+-- An item's name in its quality's colour, as its link has it.
+local function nameOf(link)
+	local _, name = itemOf(link)
+	if not name or name == "" then return nil end
+	local colour = link:match("|c(%x%x%x%x%x%x%x%x)|Hitem:")
+	return colour and "|c" .. colour .. name .. "|r" or name
+end
+
+local PICK = {
+	need = { "success", function() return NEED or L["Need"] end },
+	greed = { "warning", function() return GREED or L["Greed"] end },
+	later = { "textMuted", function() return L["Later"] end },
+}
+
+-- The line for a roll on gear: "Need  <item>  +25%", or nil with nothing to
+-- say; and your gain on it (Gear.RollAdvice).
 function PL.AdviceFor(link, canNeed)
 	local G = ns.Gear
 	if not (G and G.RollAdvice) then return nil end
-	local pick, text, mine = G.RollAdvice(link, canNeed)
-	if not (pick or text) then return nil end
-	local _, name = itemOf(link)
-	local word = pick == "need" and "|c" .. ns.Theme.Hex("success") .. (NEED or L["Need"]) .. "|r"
-		or pick == "greed" and "|c" .. ns.Theme.Hex("warning") .. (GREED or L["Greed"]) .. "|r"
-	local parts = {}
-	if name and name ~= "" then parts[#parts + 1] = name end
-	if word then parts[#parts + 1] = word end
-	if text and text ~= "" then parts[#parts + 1] = text end
-	return table.concat(parts, DOT), mine
+	local pick, detail, mine = G.RollAdvice(link, canNeed)
+	local p = PICK[pick or ""]
+	if not p then return nil end
+	local parts = { ink(p[1], p[2]()) }
+	parts[#parts + 1] = nameOf(link)
+	if detail then parts[#parts + 1] = ink(p[1], detail) end
+	return table.concat(parts, GAP), mine
 end
 
--- Whom in the party the roll's item is an upgrade for, one line each: "Bigger"
--- when theirs beats your own gain (percent, "e" into an empty slot, nil: none).
+-- A member's name in their class's colour.
+local function memberName(e)
+	local file = e.unit and UnitClass and ns.Compat.Readable((select(2, UnitClass(e.unit))))
+	local r, g, b = ns.Theme.ClassColor(file or "")
+	if not (file and r) then return e.name end
+	return ("|cff%02x%02x%02x%s|r"):format(r * 255, g * 255, b * 255, e.name)
+end
+
+-- Whom in the party the roll's item helps, one line each: "Better for" when
+-- theirs beats your own gain (percent, "e" into an empty slot, nil: none).
 function PL.PartnerLines(link, mine)
 	local P = ns.Party
 	local out = {}
 	if not (P and P.RollGains) then return out end
 	for _, e in ipairs(P.RollGains(link)) do
-		if e.gain == "e" then
-			out[#out + 1] = (L["Upgrade for %s: empty slot"]):format(e.name)
-		else
-			local bigger = type(mine) == "number" and e.gain > mine + 0.5
-			out[#out + 1] = (bigger and L["Bigger upgrade for %s: %s"] or L["Upgrade for %s: %s"]):format(e.name, (ns.Gear.GainText(e.gain)))
-		end
+		local better = mine == nil or (mine ~= "e" and (e.gain == "e" or e.gain > mine + 0.5))
+		local line = (better and L["Better for %s"] or L["Also helps %s"]):format(memberName(e))
+		if e.gain ~= "e" then line = line .. GAP .. ink(better and "success" or "textMuted", (ns.Gear.GainText(e.gain))) end
+		out[#out + 1] = line
 	end
 	return out
 end
@@ -118,6 +138,7 @@ local function paint()
 		F.Text = W.Text(F, "small", "text")
 		F.Text:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -PAD)
 		F.Text:SetJustifyH("LEFT")
+		if F.Text.SetSpacing then F.Text:SetSpacing(3) end
 	end
 	F.Text:SetText(table.concat(lines, "\n"))
 	F:SetSize(math.floor(F.Text:GetStringWidth() + PAD * 2 + 0.5), math.floor(F.Text:GetStringHeight() + PAD * 2 + 0.5))
@@ -165,9 +186,9 @@ local function rollLines(roll)
 	tell(roll, mine)
 	local lines = { advice }
 	for _, line in ipairs(PL.PartnerLines(roll.link, mine)) do
-		-- Set in under the item's line; with none of your own, theirs names it.
-		local _, name = itemOf(roll.link)
-		lines[#lines + 1] = advice and "    " .. line or name and (name .. DOT .. line) or line
+		-- Set in under the item's line; with none of your own, the item leads.
+		if not lines[1] then lines[1] = nameOf(roll.link) end
+		lines[#lines + 1] = "      " .. line
 	end
 	for _, line in ipairs(needs) do lines[#lines + 1] = line end
 	return lines

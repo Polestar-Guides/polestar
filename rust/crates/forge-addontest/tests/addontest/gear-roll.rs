@@ -1,13 +1,11 @@
-//! Need or Greed on a loot roll, and why (addon/Polestar/Gear/Roll.lua, shown by UI/PartyLoot.lua, #7345), with and
+//! Need or Greed on a loot roll (addon/Polestar/Gear/Roll.lua, shown by UI/PartyLoot.lua, #7345), with and
 //! without ForeverLevelingBiS and with nobody else in the party running Polestar.
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
 
-const DOT: &str = "  \u{b7}  ";
-
 const SETUP: &str = r#"
-local G, PL = Polestar.Gear, Polestar.UI.PartyLoot
+local G, PL, T = Polestar.Gear, Polestar.UI.PartyLoot, Polestar.Theme
 Polestar.ItemDB.Register({ schema = 1, build = "test" }, {
 	[9001] = "1 20 15 2 4 3 str5 sta3 armor150",
 	[9002] = "1 25 20 2 4 3 str10 sta4 armor170",
@@ -94,39 +92,33 @@ HEADSLOT, BACKSLOT, NEED, GREED = \"Head\", \"Back\", \"Need\", \"Greed\"
 }
 
 #[test]
-fn a_roll_says_need_on_an_upgrade_and_greed_on_the_rest_with_why() {
+fn a_roll_says_need_on_an_upgrade_and_greed_on_the_rest() {
 	let out = run(
 		true,
 		"emit({ say(9002), say(9040), say(9004), say(9006), say(9005), say(9003), say(9001) })
 canNeed = false
 emit(say(9002))
--- The same helm with another random suffix is another item.
-local plainLink = GetLootRollItemLink
-function GetLootRollItemLink(id) return (plainLink(id):gsub(\"::::::::\", \"::::::1180::\")) end
-emit(say(9001))
+-- The worn helm is known by its item and suffix, whatever else its link holds; a second ring still fits.
 g.equip(11, \"item:9050\")
-GetLootRollItemLink = plainLink
-emit(say(9050))",
+emit(say(9050))
+canNeed = true
+roll(1, 9002)
+emit(PL.Lines()[1])
+emit({ T.Hex(\"success\"), T.Hex(\"warning\") })",
 	);
 	assert_eq!(
 		out[0],
-		json!([
-			format!("Better Helm{DOT}Need{DOT}+20.0 (+25%) upgrade{DOT}Head"),
-			format!("Cloak{DOT}Need{DOT}upgrade (empty slot){DOT}Back"),
-			format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s"),
-			format!("Plate Helm{DOT}you can wear it at level 40{DOT}sells for 12s"),
-			format!("Later Helm{DOT}+50.0 (+63%) upgrade at level 40{DOT}Head"),
-			format!("Unscored Helm{DOT}sells for 12s"),
-			format!("Worn Helm{DOT}Greed{DOT}you wear one already{DOT}sells for 12s"),
-		])
+		json!(["Need  Better Helm  +25%", "Need  Cloak", "Greed  Cloth Cap", false, "Later  Later Helm  level 40", false, "Greed  Worn Helm"]),
+		"plate at 30 has no score, and neither has the unscored helm"
 	);
-	assert_eq!(out[1], format!("Better Helm{DOT}+20.0 (+25%) upgrade{DOT}Head").as_str(), "the game offers no Need: none advised");
-	assert_eq!(out[2], format!("Worn Helm{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s").as_str());
-	assert_eq!(out[3], format!("Ring{DOT}you wear one already{DOT}sells for 12s").as_str(), "a second ring still fits: no pick");
+	assert_eq!(out[1], "Greed  Better Helm", "the game offers no Need");
+	assert_eq!(out[2], false);
+	let green = out[4][0].as_str().unwrap();
+	assert_eq!(out[3], format!("|c{green}Need|r  |cff1eff00Better Helm|r  |c{green}+25%|r").as_str(), "the item in its quality's colour");
 }
 
 #[test]
-fn without_flb_nothing_is_called_an_upgrade_or_not_one() {
+fn without_flb_only_what_the_class_can_never_wear_gets_a_pick() {
 	let out = run(
 		false,
 		"emit({ say(9002), say(9005) })
@@ -134,8 +126,8 @@ w.class, w.className, w.classID = \"MAGE\", \"Mage\", 8
 G.RefreshPlayer()
 emit({ say(9002), say(9004) })",
 	);
-	assert_eq!(out[0], json!([format!("Better Helm{DOT}sells for 12s"), format!("Later Helm{DOT}you can wear it at level 40{DOT}sells for 12s")]));
-	assert_eq!(out[1], json!([format!("Better Helm{DOT}Greed{DOT}armor you cannot wear{DOT}sells for 12s"), format!("Cloth Cap{DOT}sells for 12s")]));
+	assert_eq!(out[0], json!([false, false]));
+	assert_eq!(out[1], json!(["Greed  Better Helm", false]));
 }
 
 #[test]
@@ -163,9 +155,9 @@ emit(plain())
 stub.advance(60)
 emit({ #plain(), shown() })",
 	);
-	let cap = format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s");
+	let cap = "Greed  Cloth Cap";
 	assert_eq!(out[0], json!([cap]));
-	assert_eq!(out[1], json!([format!("Better Helm{DOT}Need{DOT}+20.0 (+25%) upgrade{DOT}Head"), cap]));
+	assert_eq!(out[1], json!(["Need  Better Helm  +25%", cap]));
 	assert_eq!(out[2], json!([cap]));
 	assert_eq!(out[3], json!([cap]), "the cloak's time ran out");
 	assert_eq!(out[4], json!([0, false]));
@@ -214,13 +206,13 @@ roll(5, 2589)
 emit(plain())
 emit(told())",
 	);
-	let mine = format!("Better Helm{DOT}Need{DOT}+20.0 (+25%) upgrade{DOT}Head");
+	let mine = "Need  Better Helm  +25%";
 	assert_eq!(out[0], json!({}), "nobody there runs Polestar: nothing goes out");
 	assert_eq!(out[1], json!(["PARTY 2R|9002:0|25"]), "once, however often the line is worked out");
-	assert_eq!(out[2], json!([mine, "    Bigger upgrade for Ana: +40%"]));
-	assert_eq!(out[3], json!([mine, "    Upgrade for Ana: +10%"]), "a smaller one is not called bigger");
+	assert_eq!(out[2], json!([mine, "      Better for Ana  +40%"]));
+	assert_eq!(out[3], json!([mine, "      Also helps Ana  +10%"]), "a smaller one is not called better");
 	assert_eq!(out[4], 1, "the next roll of it starts afresh");
-	assert_eq!(out[5], json!([mine, format!("Cloth Cap{DOT}Greed{DOT}not an upgrade{DOT}sells for 12s"), "    Upgrade for Ana: empty slot"]), "another suffix is another item, cloth is nobody's");
+	assert_eq!(out[5], json!([mine, "Greed  Cloth Cap", "      Better for Ana"]), "another suffix is another item, cloth is nobody's");
 	assert_eq!(out[6], json!(["PARTY 2R|9002:0|25", "PARTY 2R|9002:0|25"]), "no upgrade, no message");
 }
 

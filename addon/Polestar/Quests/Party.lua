@@ -2683,14 +2683,14 @@ function Party.SendRoll(link, gain)
 end
 
 -- The members the item up for a roll is an upgrade for, the biggest gain
--- first ("e", an empty slot, before any): { { name, gain }, ... }.
+-- first ("e", an empty slot, before any): { { name, unit, gain }, ... }.
 function Party.RollGains(link)
 	local out, item = {}, Party.RollItem(link)
 	if not item or not (ns.Get("party.show") and grouped()) then return out end
 	local now = GetTime()
-	for _, m in pairs(members) do
+	for key, m in pairs(members) do
 		local e = m.rolls and m.rolls[item]
-		if e and now - e.at <= ROLL_KEEP then out[#out + 1] = { name = m.name, gain = e.gain } end
+		if e and now - e.at <= ROLL_KEEP then out[#out + 1] = { name = m.name, unit = units[key], gain = e.gain } end
 	end
 	local function size(e) return e.gain == "e" and MAX_GAIN + 1 or e.gain end
 	table.sort(out, function(a, b)
