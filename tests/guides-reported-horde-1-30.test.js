@@ -2382,6 +2382,15 @@ test('Horde Barrens: Further Instructions from Ziz, handed to Sputtervalve on th
 });
 
 
+test('Horde Thousand Needles: the climb to the Document Chests is explained on their shared step (#7219)', { skip }, () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/guide-fixes.json'), 'utf8')).fixes;
+	const tip = fixes.find((f) => f.at?.guide === 'forever/horde/07-ashenvale' && f.at.quest === 5064 && f.at.goal === 'objective' && f.tip);
+	assert.ok(tip, 'the generated guide has a tip record for Grimtotem Spying');
+	const chests = goals('forever/horde/07-ashenvale.guide').filter(({ goal }) => goal.quest === 5064 && goal.t === 'interact');
+	const anchor = chests.find(({ goal }) => goal.oi === tip.at.objective);
+	assert.ok(anchor && chests.length === 3 && chests.every(({ s }) => s === anchor.s), 'one tip reaches all three chest objectives');
+});
+
 // Players' recordings (0.3.6): Darkcloud Pinnacle's Document Chests were listed north-west first, so the
 // arrow led from Freewind past the two southern Grimtotem camps to the north-west one and back south (8 of 9 people
 // on 0.3.5+ walked it so). From Freewind the chests go south-east, south-west, north-west, and the top-up and the climb
