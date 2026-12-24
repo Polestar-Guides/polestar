@@ -3370,6 +3370,29 @@ test("forever/horde/30-40/04-dustwallow-marsh.guide: EmberVixen's report: Shadow
 });
 
 
+// #7301 (Josh K, 0.5.1): the Shadowprey step said Jinar'Zillen gives two Bloodbelly Fish for Nataka and that they can
+// be bought from him. Nobody sells them: a Bloodbelly Fish (13546) is the reward of his repeatable Fish in a Bucket
+// (5421, 5 Shellfish for one fish), so the step needs the quest done twice. The guide is generated, so the tip is a
+// guide-fixes record (7301-shadowprey-bloodbelly-fish-trade) on the step that holds the fish; the build writes it.
+test("forever/horde/30-40/04-dustwallow-marsh.guide: Josh K's report: the Shadowprey tip says the Bloodbelly Fish come from Fish in a Bucket, twice (#7301)", () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const guide = 'forever/horde/30-40/04-dustwallow-marsh';
+	const [rec, ...more] = fixes.filter((r) => r.at && r.at.guide === guide && r.at.quest === 6143 && r.at.goal === 'turnin' && r.tip);
+	assert.ok(rec && !more.length, 'one tip record on Drulzegar\'s hand-in');
+	assert.match(rec.tip, /Fish in a Bucket/, 'names the quest that gives the fish');
+	assert.match(rec.tip, /5 Shellfish/, 'and what it takes');
+	assert.match(rec.tip, /twice/, 'and that Nataka needs it done twice');
+	assert.doesNotMatch(rec.tip, /\bbuy\b/i, 'no vendor for the fish');
+	// The record's step is the one that collects the two fish.
+	const lines = fs.readFileSync(path.join(OFFICIAL_DIR, guide + '.guide'), 'utf8').split('\n');
+	const fish = lines.findIndex((l) => /^\s+collect 13546 x2 quest 5386/.test(l));
+	assert.ok(fish >= 0, 'the guide collects the two Bloodbelly Fish for quest 5386');
+	let from = fish;
+	while (from > 0 && !/^step /.test(lines[from])) from--;
+	assert.ok(lines.slice(from, fish).some((l) => /^\s+turnin 6143\b/.test(l)), 'on the step that hands in to Drulzegar');
+});
+
+
 // #4430 (Oscure3, 0.4.3.1): the Cracked Silithid Carapace that starts Parts of the Swarm (1148) drops only for a player
 // on The Swarm Grows (1147): in players' recordings all 96 accepts of 1148 came with 1147 in the log. The dig site's
 // step asked a player without 1147 to kill silithid for a carapace that never dropped; it shows only with 1147 now
