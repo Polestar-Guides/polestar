@@ -8,6 +8,9 @@
 		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
 		"5333": { "x": 52.75, "y": 37.59, "source": "#6566, The Howling Vale discovered at the reported position" }
 	},
+	"1444": {
+		"5377": { "x": 54, "y": 16.8, "walkable": true, "source": "Oneiros terrain area 1113, Forever 1.60.1.71346. Walking routes reach this point from Lower Wilds and Dream Bough. The overlay centre is on a steep slope." }
+	},
 	"1447": {
 		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" }
 	}
