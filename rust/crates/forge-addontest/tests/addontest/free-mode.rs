@@ -175,14 +175,14 @@ emit({ titles = titles() })
 }
 
 #[test]
-fn a_quest_well_above_the_player_comes_after_the_rest_however_near() {
+fn a_higher_level_quest_is_not_withheld_from_the_order() {
 	let out = run(r#"
 take(7004, 7002)
 assert(F.Start())
 stub.advance(1)
 emit({ titles = titles() })
 "#);
-	assert_eq!(strs(&out[0]["titles"]), ["Boar Hunt", "Ogre Menace"]);
+	assert_eq!(strs(&out[0]["titles"]), ["Ogre Menace", "Boar Hunt"]);
 }
 
 #[test]
@@ -835,4 +835,30 @@ emit({
 	assert_eq!(text(&out[0]["bankNpc"]), "Banker Todd");
 	assert_eq!(text(&out[0]["bagsGoal"]), "turnin");
 	assert_eq!(out[0]["bagsHasBankGoal"], false);
+}
+
+#[test]
+fn zone_filter_restricts_free_mode_to_current_or_selected_zone_issue_5535() {
+	let out = run(r#"
+w.moveTo(9001, 50, 50)
+take(7001, 7102)
+assert(F.Start())
+stub.advance(1)
+local all = titles()
+F.SetZoneFilter("current")
+stub.advance(1)
+local cur = titles()
+F.SetZoneFilter(9002)
+stub.advance(1)
+local picked = titles()
+F.Command("zone all")
+stub.advance(1)
+local back = titles()
+emit({ all = #all, cur = cur, picked = picked, back = #back, filter = F.ZoneFilter() })
+"#);
+	assert_eq!(out[0]["all"], 2, "all zones lists both quests");
+	assert_eq!(out[0]["cur"], serde_json::json!(["Gnoll Trouble"]), "current zone keeps only map 9001");
+	assert_eq!(out[0]["picked"], serde_json::json!(["Quest 7102"]), "selected zone 9002 keeps only Merrow Fields");
+	assert_eq!(out[0]["back"], 2, "/polestar free zone all restores all zones");
+	assert_eq!(out[0]["filter"], "all");
 }

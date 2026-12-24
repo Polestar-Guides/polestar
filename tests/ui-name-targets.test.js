@@ -189,6 +189,23 @@ test('the NPC header follows the focused giver and ordinary guide frames stay un
 	assert.equal(out.ordinary, true);
 });
 
+test('right-clicking the NPC name opens the header map action once without aiming', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 4)
+		settle()
+		local calls, point = 0
+		Polestar.Maps = { GuidePointMenuItem = function(place, label)
+			calls = calls + 1
+			return { text = "Show on map", onClick = function() point = { label, place.x, place.y } end }
+		end }
+		local header = assert(targetFor(GF.parts.person))
+		postClick(header, "RightButton", true)
+		postClick(header, "RightButton", false)
+		pickMenu("Show on map")
+		emit({ calls = calls, point = point, aimed = callCount("AimGoal") + callCount("SetTarget") })`);
+	assert.deepEqual(out, { calls: 1, point: ['Marshal McBride', 48.9, 41.6], aimed: 0 });
+});
+
 test('shared mob and NPC mark settings update overlays and their hovered tooltip', () => {
 	const [out] = run(`
 		-- Starts unmarked: Mark target is on by default.
@@ -836,4 +853,27 @@ test('a While you\'re here row refreshes its secure target when the panel keeps 
 	assert.match(out.before, /\/targetexact Wolf(?:\n|$)/);
 	assert.match(out.after, /\/targetexact Boar(?:\n|$)/);
 	assert.equal(out.sameHeight, true);
+});
+
+test('PostClick ignores secret UnitExists("target") values cleanly', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		settle()
+		local b = assert(targetFor(rowFor("Kobold Vermin")), "missing mob overlay")
+		local SECRET, asked, notified = {}, false, 0
+		local origIsSecret, origExists = Polestar.Compat.IsSecret, UnitExists
+		Polestar.Compat.IsSecret = function(v)
+			if rawequal(v, SECRET) then asked = true return true end
+			return origIsSecret and origIsSecret(v) or false
+		end
+		UnitExists = function(u) return u == "target" and SECRET or (origExists and origExists(u)) end
+		UIErrorsFrame = UIErrorsFrame or {}
+		local origAdd = UIErrorsFrame.AddMessage
+		UIErrorsFrame.AddMessage = function() notified = notified + 1 end
+		local ok, err = pcall(postClick, b, "LeftButton", false)
+		UIErrorsFrame.AddMessage = origAdd
+		UnitExists = origExists
+		Polestar.Compat.IsSecret = origIsSecret
+		emit({ ok = ok, err = err or false, asked = asked, notified = notified })`);
+	assert.deepEqual(out, { ok: true, err: false, asked: true, notified: 0 });
 });

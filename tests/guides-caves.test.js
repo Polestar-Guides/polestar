@@ -107,6 +107,25 @@ const CASES = [
 		mouth: { map: 1424, x: 27.6, y: 59.6 }, // the mine's south-west mouth
 		tip: /inside the Azurelode Mine, below the hill: go in at its mouth/,
 	},
+	...[
+		(g) => g.t === 'collect' && g.item === 18719, // The Traitor's Heart, from Ulathek
+		(g) => g.t === 'buy' && g.item === 18687, // Xorothian Stardust, from Ur'dan
+	].map((target) => ({
+		// derylioN (#6834): resumed at Xorothian Stardust outside, the arrow pointed straight at Ur'dan, deep in Shadow Hold.
+		guide: 'forever/collectibles/mounts/neutral/warlock-dreadsteed.guide',
+		target,
+		subzone: 'Shadow Hold',
+		mouth: { map: 1448, x: 35.41, y: 58.65 }, // the reporter's suggested entrance; the guide's potion goal is there
+		tip: /inside Shadow Hold/,
+	})),
+	{
+		// ian-hawke1900 (#6813), Noah (#6837): with the Deadwood camps done, the arrow went straight for the Barkskin
+		// Matriarch and left them on the Cradle of Tranquility, about 260 yards above her floor in Deadwood Den.
+		guide: 'forever/50-60/mount-hyjal.guide',
+		target: (g) => g.t === 'accept' && g.quest === 91698, // Barkskin Breakout, from the Barkskin Matriarch
+		mouth: { map: 2482, x: 24.1, y: 63.7 }, // the walking grid: Malorne's Retreat's floor runs under the den's roof here
+		tip: /inside Deadwood Den, deep under the Cradle of Tranquility: go in at its mouth/,
+	},
 ];
 
 let data;
@@ -129,6 +148,10 @@ for (const c of CASES) {
 		assert.ok(before, 'a located goal comes before the target');
 		const { t, map, x, y } = before.goal;
 		assert.deepEqual({ t, map, x, y }, { t: 'goto', ...c.mouth }, `the waypoint before "${goals[at].step.title}" is the mouth`);
+		if (c.subzone) {
+			const gates = before.step.when.map(({ k, name, neg }) => [k, name, neg]);
+			assert.deepEqual(gates, [['subzone', c.subzone, true]], 'only skip the approach in the target cave');
+		}
 		assert.match(goals[at].step.note || '', c.tip);
 	});
 }
@@ -185,6 +208,15 @@ for (const c of FLOORS) {
 		assert.equal(goal.z, c.z, JSON.stringify(goal));
 	});
 }
+
+test("Miner's Fortune targets the group below the lone high Overseer (#5717)", { skip }, () => {
+	const goal = compiled('forever/horde/02-the-barrens.guide').steps.flatMap((s) => s.goals).find((g) => g.quest === 896 && g.item === 5097);
+	assert.ok(goal?.spots?.length, 'the emerald has spawn areas at Boulder Lode Mine');
+	assert.deepEqual(goal.fromNpcs.map((n) => n.npc).sort((a, b) => a - b), [3283, 3286, 9336]);
+	const camp = goal.spots.find((s) => s.x === 61.4 && s.y === 5.3);
+	assert.ok(camp && !camp.alt, 'the arrow can select the southern camp: ' + JSON.stringify(goal.spots));
+	assert.equal(camp.z, 89.8, JSON.stringify(goal.spots));
+});
 
 // Goals whose spawn spots lie off their spawns: each spot carries its floor's height (heights.js spotHeight), so the
 // walk to the spot the arrow picks ends there, not on the ground above.
