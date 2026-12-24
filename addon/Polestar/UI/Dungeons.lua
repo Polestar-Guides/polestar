@@ -7,7 +7,7 @@
 --
 -- Home: the dungeons as cards in level order (the zone painting centred on
 -- the entrance, name, levels, where, quests for the faction filter, a
--- Forever chip), two per line. The sidebar holds the level bands (For your
+-- Forever chip and a personal quest completion badge), two per line. The sidebar holds the level bands (For your
 -- level, All dungeons, 10-20 ... 50-60, Raids) with counts; the faction
 -- filter sits at the right of the tab row. Cards get their painting and
 -- quest counts as they scroll into view. Each card has a checkbox
@@ -341,11 +341,22 @@ local function questCount(d, f)
 	end
 	local n = q[SIDE[f]] or 0
 	if n > 0 and f == UI.PlayerFaction() then
-		-- Reopening the hub or ticking a card redraws the list. Keep only
-		-- the number, so we don't unpack each visible page again.
+		-- Count and check the same personal journal once per visible dungeon.
+		-- A quest ready for hand-in is still unfinished (#6203).
 		if not memo.counts then memo.counts = {} end
-		if not memo.counts[d.key] then memo.counts[d.key] = #D().JournalQuests(d.key, SIDE[f]) end
-		return memo.counts[d.key]
+		local result = memo.counts[d.key]
+		if not result then
+			local quests = D().JournalQuests(d.key, SIDE[f])
+			result = { count = #quests, complete = #quests > 0 }
+			for _, quest in ipairs(quests) do
+				if not ns.Compat.IsQuestCompleted(quest.id) then
+					result.complete = false
+					break
+				end
+			end
+			memo.counts[d.key] = result
+		end
+		return result.count, nil, nil, result.complete
 	end
 	return n
 end
@@ -1241,7 +1252,17 @@ local function paintCardFacts(c, d, f, plevel, key)
 	if best then facts[#facts + 1] = best end
 	local zn = d.zoneName or (d.zone and mapName(d.zone))
 	if zn then facts[#facts + 1] = zn end
-	local n, a, h = questCount(d, f)
+	local n, a, h, complete = questCount(d, f)
+	if complete then
+		if not rawget(c, "psComplete") then
+			c.psComplete = W.Chip(c.Art.Over)
+			c.psComplete:SetPoint("TOPLEFT", c.Art, "TOPLEFT", 10, -10)
+			textShadow(c.psComplete.Text)
+		end
+		W.SetChip(c.psComplete, L["All quests completed"], "success")
+	elseif rawget(c, "psComplete") then
+		c.psComplete:Hide()
+	end
 	if f == "All" and a ~= h and a > 0 and h > 0 then
 		facts[#facts + 1] = format(L["%d Alliance, %d Horde quests"], a, h)
 	elseif f == "All" and a ~= h then
