@@ -5,11 +5,11 @@
 -- rolled or said in chat for you. Those listen only while party sync does
 -- (PARTY_LIVE) and party.lootNeeds is on.
 --
--- On a loot roll for gear, also whether to press Need or Greed (Gear/Roll.lua,
--- gear.rollAdvice, #7345), with or without party sync: "Need  Militia Helm
--- +25%", the word and the gain in its colour, the item in its quality's. With
--- party sync, under it whom it helps, by their own Polestar (Party.SendRoll,
--- Party.RollGains): "Better for Ana  +40%", "Also helps Ana  +10%".
+-- On a loot roll for gear, a card above those (UI/LootCard.lua): whether to
+-- press Need or Greed (Gear/Roll.lua, gear.rollAdvice, #7345), with or
+-- without party sync.
+-- With party sync, the card also says whom the item helps most, by each
+-- member's own Polestar (Party.SendRoll, Party.RollGains).
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -20,11 +20,11 @@ UI.PartyLoot = PL
 
 local PAD = 8
 local DOT = "  \194\183  "
-local GAP = "  "
+local WIDTH, CARD_GAP = 280, 12
 
 local F
 local looted = {} -- the open loot window's lines
-local rolls = {} -- roll id -> { link, canNeed, lines }
+local rolls = {} -- roll id -> { link, canNeed, card, needs }
 local needsOn, adviceOn = false, false
 
 local function itemOf(link)
@@ -46,68 +46,70 @@ function PL.LinesFor(link)
 	return out
 end
 
-local function ink(colour, text) return "|c" .. ns.Theme.Hex(colour) .. text .. "|r" end
-
--- An item's name in its quality's colour, as its link has it.
-local function nameOf(link)
-	local _, name = itemOf(link)
-	if not name or name == "" then return nil end
-	local colour = link:match("|c(%x%x%x%x%x%x%x%x)|Hitem:")
-	return colour and "|c" .. colour .. name .. "|r" or name
-end
-
-local PICK = {
-	need = { "success", function() return NEED or L["Need"] end },
-	greed = { "warning", function() return GREED or L["Greed"] end },
-	later = { "textMuted", function() return L["Later"] end },
-}
-
--- The line for a roll on gear: "Need  <item>  +25%", or nil with nothing to
--- say; and your gain on it (Gear.RollAdvice).
-function PL.AdviceFor(link, canNeed)
-	local G = ns.Gear
-	if not (G and G.RollAdvice) then return nil end
-	local pick, detail, mine = G.RollAdvice(link, canNeed)
-	local p = PICK[pick or ""]
-	if not p then return nil end
-	local parts = { ink(p[1], p[2]()) }
-	parts[#parts + 1] = nameOf(link)
-	if detail then parts[#parts + 1] = ink(p[1], detail) end
-	return table.concat(parts, GAP), mine
-end
-
--- A member's name in their class's colour.
-local function memberName(e)
-	local file = e.unit and UnitClass and ns.Compat.Readable((select(2, UnitClass(e.unit))))
-	local r, g, b = ns.Theme.ClassColor(file or "")
-	if not (file and r) then return e.name end
-	return ("|cff%02x%02x%02x%s|r"):format(r * 255, g * 255, b * 255, e.name)
-end
-
--- Whom in the party the roll's item helps, one line each: "Better for" when
--- theirs beats your own gain (percent, "e" into an empty slot, nil: none).
-function PL.PartnerLines(link, mine)
+-- The gains of an item, the biggest first and yours before an equal one:
+-- { { name, unit, gain }, { you = true, gain }, ... }.
+local function gains(link, mine)
 	local P = ns.Party
-	local out = {}
-	if not (P and P.RollGains) then return out end
-	for _, e in ipairs(P.RollGains(link)) do
-		local better = mine == nil or (mine ~= "e" and (e.gain == "e" or e.gain > mine + 0.5))
-		local line = (better and L["Better for %s"] or L["Also helps %s"]):format(memberName(e))
-		if e.gain ~= "e" then line = line .. GAP .. ink(better and "success" or "textMuted", (ns.Gear.GainText(e.gain))) end
-		out[#out + 1] = line
-	end
+	local out = P and P.RollGains and P.RollGains(link) or {}
+	if #out == 0 then return out end
+	if type(mine) == "number" then mine = math.max(1, math.floor(mine + 0.5)) end
+	if mine then out[#out + 1] = { you = true, gain = mine } end
+	local function size(e) return e.gain == "e" and math.huge or e.gain end
+	table.sort(out, function(a, b)
+		if size(a) ~= size(b) then return size(a) > size(b) end
+		if a.you or b.you then return a.you == true end
+		return a.name < b.name
+	end)
 	return out
 end
 
--- Every line shown now: the loot window's, then each roll's.
+-- What the card of a roll on gear says (LC.Set's d), or nil with nothing to
+-- say; and your gain on it (Gear.RollAdvice).
+function PL.CardFor(link, canNeed)
+	local G = ns.Gear
+	if not (G and G.RollAdvice) then return nil end
+	local pick, detail, mine = G.RollAdvice(link, canNeed)
+	local LC = UI.LootCard
+	local rows = gains(link, mine)
+	if not pick and #rows == 0 then return nil end
+	local why
+	local best, second = rows[1], rows[2]
+	if not best then
+		if pick == "need" then why = detail and (L["%s for you"]):format(detail) or L["Fills an empty slot"] end
+	elseif second and second.gain == best.gain then
+		why = L["It's a tie"]
+	elseif best.you then
+		why = L["Best for you"]
+	else
+		why = (L["Best for %s"]):format(LC.NameOf(best))
+		-- Alone, the gain stands beside the name instead of in a bar.
+		if not second then why = why .. "  |c" .. ns.Theme.Hex("success") .. LC.GainOf(best.gain) .. "|r" end
+	end
+	return { link = link, pick = pick, detail = detail, why = why, rows = second and rows or nil }, mine
+end
+
+-- The open rolls, in the order they came up.
+local function open()
+	local ids, out = {}, {}
+	for id in pairs(rolls) do ids[#ids + 1] = id end
+	table.sort(ids)
+	for i, id in ipairs(ids) do out[i] = rolls[id] end
+	return out
+end
+
+-- The cards shown now, one per roll with something to say.
+function PL.Cards()
+	local out = {}
+	for _, roll in ipairs(open()) do out[#out + 1] = roll.card end
+	return out
+end
+
+-- Every line shown now under them: the loot window's, then each roll's.
 function PL.Lines()
 	local out = {}
 	for _, line in ipairs(looted) do out[#out + 1] = line end
-	local ids = {}
-	for id in pairs(rolls) do ids[#ids + 1] = id end
-	table.sort(ids)
-	for _, id in ipairs(ids) do
-		for _, line in ipairs(rolls[id].lines) do out[#out + 1] = line end
+	for _, roll in ipairs(open()) do
+		for _, line in ipairs(roll.needs) do out[#out + 1] = line end
 	end
 	return out
 end
@@ -124,24 +126,59 @@ local function anchor()
 	end
 end
 
+local function build()
+	F = CreateFrame("Frame", "PolestarLootNeeds", ns.UIParent)
+	F:SetFrameStrata("HIGH")
+	F:SetClampedToScreen(true)
+	if ns.Theme and ns.Theme.Skin then ns.Theme.Skin(F, "panel") end
+	F.Text = W.Text(F, "small", "text")
+	F.Text:SetJustifyH("LEFT")
+	F.cards, F.rules = {}, {}
+end
+
 local function paint()
-	local lines = PL.Lines()
-	if #lines == 0 then
+	local cards, lines = PL.Cards(), PL.Lines()
+	if #cards == 0 and #lines == 0 then
 		if F then F:Hide() end
 		return
 	end
-	if not F then
-		F = CreateFrame("Frame", "PolestarLootNeeds", ns.UIParent)
-		F:SetFrameStrata("HIGH")
-		F:SetClampedToScreen(true)
-		if ns.Theme and ns.Theme.Skin then ns.Theme.Skin(F, "panel") end
-		F.Text = W.Text(F, "small", "text")
-		F.Text:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -PAD)
-		F.Text:SetJustifyH("LEFT")
-		if F.Text.SetSpacing then F.Text:SetSpacing(3) end
+	if not F then build() end
+	local pad = #cards > 0 and (ns.Theme.House("sidePad") or 10) or PAD
+	local y, width = pad, 0
+	for i, d in ipairs(cards) do
+		local c = F.cards[i]
+		if not c then
+			c = UI.LootCard.New(F)
+			F.cards[i] = c
+			F.rules[i] = W.Divider(F)
+		end
+		width = WIDTH - pad * 2
+		-- A hairline between two rolls.
+		F.rules[i]:SetShown(i > 1)
+		if i > 1 then
+			y = y + CARD_GAP
+			F.rules[i]:ClearAllPoints()
+			F.rules[i]:SetPoint("TOPLEFT", F, "TOPLEFT", pad, -(y - CARD_GAP / 2))
+			F.rules[i]:SetPoint("RIGHT", F, "RIGHT", -pad, 0)
+		end
+		c:ClearAllPoints()
+		c:SetPoint("TOPLEFT", F, "TOPLEFT", pad, -y)
+		y = y + UI.LootCard.Set(c, d, width)
+	end
+	for i = #cards + 1, #F.cards do
+		F.cards[i]:Hide()
+		F.rules[i]:Hide()
 	end
 	F.Text:SetText(table.concat(lines, "\n"))
-	F:SetSize(math.floor(F.Text:GetStringWidth() + PAD * 2 + 0.5), math.floor(F.Text:GetStringHeight() + PAD * 2 + 0.5))
+	F.Text:SetShown(#lines > 0)
+	if #lines > 0 then
+		if #cards > 0 then y = y + CARD_GAP end
+		F.Text:ClearAllPoints()
+		F.Text:SetPoint("TOPLEFT", F, "TOPLEFT", pad, -y)
+		width = math.max(width, F.Text:GetStringWidth())
+		y = y + F.Text:GetStringHeight()
+	end
+	F:SetSize(math.floor(width + pad * 2 + 0.5), math.floor(y + pad + 0.5))
 	anchor()
 	F:Show()
 end
@@ -179,19 +216,13 @@ local function tell(roll, mine)
 	end)
 end
 
-local function rollLines(roll)
-	local needs = needsOn and PL.LinesFor(roll.link) or {}
-	if not adviceOn then return needs end
-	local advice, mine = PL.AdviceFor(roll.link, roll.canNeed)
+local function work(roll)
+	roll.needs = needsOn and PL.LinesFor(roll.link) or {}
+	roll.card = nil
+	if not adviceOn then return end
+	local mine
+	roll.card, mine = PL.CardFor(roll.link, roll.canNeed)
 	tell(roll, mine)
-	local lines = { advice }
-	for _, line in ipairs(PL.PartnerLines(roll.link, mine)) do
-		-- Set in under the item's line; with none of your own, the item leads.
-		if not lines[1] then lines[1] = nameOf(roll.link) end
-		lines[#lines + 1] = "      " .. line
-	end
-	for _, line in ipairs(needs) do lines[#lines + 1] = line end
-	return lines
 end
 
 local function over(rollID)
@@ -216,7 +247,7 @@ local function onRoll(_, rollID, rollTime)
 		if name then canNeed = need and true or false end
 	end
 	local roll = { link = link, canNeed = canNeed }
-	roll.lines = rollLines(roll)
+	work(roll)
 	rolls[rollID] = roll
 	paint()
 	-- The roll ends by itself when its time runs out (milliseconds).
@@ -230,7 +261,7 @@ end
 -- Item data or a score arrived, or gear changed: say each roll again.
 local function rescore()
 	if not next(rolls) then return end
-	for _, roll in pairs(rolls) do roll.lines = rollLines(roll) end
+	for _, roll in pairs(rolls) do work(roll) end
 	paint()
 end
 
@@ -256,7 +287,7 @@ function PL.Sync()
 	want("CANCEL_LOOT_ROLL", onRolls, onRollGone)
 	if not needsOn then looted = {} end
 	if not onRolls then rolls = {} end
-	for _, roll in pairs(rolls) do roll.lines = rollLines(roll) end
+	for _, roll in pairs(rolls) do work(roll) end
 	paint()
 end
 

@@ -5,7 +5,7 @@
 --       need: an upgrade, its gain as detail ("+40%", nil into an empty slot)
 --       greed: no upgrade, worn already, never for the class, or an upgrade
 --           the game offers no Need on (canNeed false)
---       later: an upgrade for a later level, which is the detail ("level 40")
+--       later: an upgrade for a later level, which is the detail ("Level 40")
 --       gain: on an upgrade, what the party hears (Party.SendRoll): percent,
 --           or "e" into an empty slot
 --       nil: nothing useful to say. What nobody wears, an item a quest in the
@@ -76,7 +76,7 @@ function Gear.RollAdvice(link, canNeed)
 	end
 	if (minLevel or 0) > (Gear.GetPlayer().level or 0) and r.delta >= Gear.FLB_GAIN
 		and (not r.pct or r.pct >= (tonumber(ns.Get("gear.minUpgrade")) or 0)) then
-		return "later", (L["level %d"]):format(minLevel)
+		return "later", (L["Level %d"]):format(minLevel)
 	end
 	return "greed"
 end

@@ -126,7 +126,8 @@ return {
 		["gear.rollAdvice"] = function()
 			GetLootRollItemLink = function() return "item:9002" end
 			stub.fire("START_LOOT_ROLL", 5, 60000)
-			local out = table.concat(Polestar.UI.PartyLoot.Lines(), " / ")
+			local card = Polestar.UI.PartyLoot.Cards()[1]
+			local out = card and card.pick or false
 			stub.fire("CANCEL_LOOT_ROLL", 5)
 			return out
 		end,
