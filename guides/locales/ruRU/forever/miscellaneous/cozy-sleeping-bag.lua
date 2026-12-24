@@ -12,21 +12,21 @@ return {
 
 	-- Step 1: The note in Westfall
 	-- {zone:1436} Westfall
-	["The note in {zone:1436}"] = "",
+	["The note in {zone:1436}"] = "Записка: {zone:1436}",
 	-- {zone:1436} Westfall
-	["The chain opens at level 14. A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "",
+	["The chain opens at level 14. A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "Цепочка доступна с 14-го уровня. На западе зоны {zone:1436} найдите потухший костёр. Рядом прибита доска.",
 
 	-- Step 2: Its twin in the Barrens
 	-- {zone:1413} Barrens
-	["Its twin in the {zone:1413}"] = "",
+	["Its twin in the {zone:1413}"] = "Второй костёр: {zone:1413}",
 	-- {zone:1413} Barrens
-	["The note's \"twin land\" is the {zone:1413}: the same burned-out campfire stands in the southern {zone:1413}."] = "",
+	["The note's \"twin land\" is the {zone:1413}: the same burned-out campfire stands in the southern {zone:1413}."] = "«Земля-близнец» из записки — это {zone:1413}. Такой же потухший костёр ищите на юге зоны {zone:1413}.",
 
 	-- Step 3: The note in the Barrens
 	-- {zone:1413} Barrens
-	["The note in the {zone:1413}"] = "",
+	["The note in the {zone:1413}"] = "Записка: {zone:1413}",
 	-- {zone:1413} Barrens
-	["The chain opens at level 14. A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "",
+	["The chain opens at level 14. A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "Цепочка доступна с 14-го уровня. На юге зоны {zone:1413} найдите потухший костёр. Рядом прибита доска.",
 
 	-- Step 4: Along the coast to Westfall
 	-- {zone:1436} Westfall
@@ -37,17 +37,17 @@ return {
 
 	-- Step 5: Its twin in Westfall
 	-- {zone:1436} Westfall
-	["Its twin in {zone:1436}"] = "",
+	["Its twin in {zone:1436}"] = "Второй костёр: {zone:1436}",
 	-- {zone:1436} Westfall
-	["The note's \"twin land\" is {zone:1436}: the same burned-out campfire stands in western {zone:1436}."] = "",
+	["The note's \"twin land\" is {zone:1436}: the same burned-out campfire stands in western {zone:1436}."] = "«Земля-близнец» из записки — это {zone:1436}. Такой же потухший костёр ищите на западе зоны {zone:1436}.",
 
 	-- Step 6: North into Ashenvale
 	-- {zone:1440} Ashenvale
-	["North into {zone:1440}"] = "",
+	["North into {zone:1440}"] = "На север: {zone:1440}",
 	-- {area:458} Gold Road · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:1276} Talondeep Path · {area:1702} Honor's Stand · {area:1703} Mor'shan Rampart
-	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "",
+	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "Ваша дорога — {area:458}. Идите по ней на север из зоны {zone:1413} в зону {zone:1440}, затем пройдите на запад — там будет {area:1276}. Не сворачивайте на западный перевал в Когтистые горы: на пути стоит {area:1702}.\nОсторожно: на границе дорогу перекрывает {area:1703}. Стражники 40-го уровня нападают на Альянс. Сойдите с дороги перед заставой, обойдите её далеко с востока и там перейдите в зону {zone:1440}.",
 	-- {zone:1440} Ashenvale
-	["The road into {zone:1440}"] = "",
+	["The road into {zone:1440}"] = "Дорога в зону {zone:1440}",
 
 	-- Step 7: Stonetalon from the north
 	["Stonetalon from the north"] = "Когтистые горы с севера",
@@ -56,14 +56,14 @@ return {
 
 	-- Step 8: Stonetalon Mountains
 	-- {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains · {object:424005} Pocket Litter
-	["The next hideout is a small camp in the hills north-west of {area:460}, in the middle of the {zone:1442}. Leave the road where a path climbs west into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "",
-	["Path into the hills"] = "",
+	["The next hideout is a small camp in the hills north-west of {area:460}, in the middle of the {zone:1442}. Leave the road where a path climbs west into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "Следующее укрытие — небольшой лагерь в центре зоны {zone:1442}. Ориентир — {area:460}; лагерь в холмах к северо-западу от него. Сверните с дороги на тропу, которая поднимается на запад в холмы, и идите по ней до лагеря. На ящике у палатки лежит {object:424005}.",
+	["Path into the hills"] = "Тропа в холмы",
 
 	-- Step 9: A hundred paces north
-	["A hundred paces north"] = "",
+	["A hundred paces north"] = "Сто шагов на север",
 	-- {object:424005} Pocket Litter · {object:424012} Mound of Dirt
-	["From the {object:424005} walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "",
-	["The drop to the ledge"] = "",
+	["From the {object:424005} walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "От места, где лежит {object:424005}, идите к западному краю лагеря — туда сначала указывает стрелка. Осторожно спрыгните по крутому склону на север: на уступе ниже находится {object:424012}. Если промахнётесь, то просто соскользнёте вниз. Держитесь вплотную к скале и поднимитесь обратно.",
+	["The drop to the ledge"] = "Спуск на уступ",
 
 	-- Step 10: Tarren Mill on the way
 	-- {area:272} Tarren Mill
@@ -73,34 +73,34 @@ return {
 
 	-- Step 11: The dam in Loch Modan
 	-- {zone:1432} Loch Modan
-	["The dam in {zone:1432}"] = "",
+	["The dam in {zone:1432}"] = "Плотина: {zone:1432}",
 	-- {area:146} Stonewrought Dam
-	["The figurine is on a ledge just below the top of the {area:146}, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+	["The figurine is on a ledge just below the top of the {area:146}, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "{area:146}: фигурка стоит на уступе чуть ниже верхнего края плотины, с северной стороны. Медленно шагните с края спиной вперёд, чтобы не перелететь уступ.",
 
 	-- Step 12: The dam in Loch Modan
 	-- {area:836} Dun Algaz
-	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "Осторожно: горные пехотинцы 30-го уровня охраняют оба конца перевала {area:836} и стоят вдоль гребня плотины. Они нападают на Орду. Большинство игроков Орды ниже 27-го уровня здесь погибали от их рук. Приходите на 27-м уровне или позже и бегите прямо, не останавливаясь. Фигурка стоит на уступе чуть ниже верхнего края плотины, с северной стороны. Медленно шагните с края спиной вперёд, чтобы не перелететь уступ.",
 
 	-- Step 13: Out of the river
 	["Out of the river"] = "Выбраться из реки",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
 	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "Осторожно: с уступа плотины вы попадёте в реку внизу, в зоне {zone:1437}. Выберитесь на западный берег задолго до водопада примерно у отметки 65,77: падение смертельно. Затем идите на северо-запад до дороги и по ней на север через {area:880} в Нагорье Арати.",
 	["West bank, before the waterfall"] = "Западный берег, до водопада",
 	["West bank"] = "Западный берег",
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
 	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Осторожно: с уступа плотины вы попадёте в реку внизу, в зоне {zone:1437}. Выберитесь на западный берег задолго до водопада примерно у отметки 65,77: падение смертельно. Камень возвращения ещё не готов. Идите на северо-запад до дороги, затем по ней на север через {area:880} в Нагорье Арати. Или дождитесь готовности камня и используйте его, чтобы вернуться. Место возвращения — {area:272}.",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
 	["At the gate in {area:1057} between Arathi and {area:287}, turn north and follow the wall on the {area:287} side to a fallen cart leaning against it. Jump up the cart and its ladder onto the wall, then over the rocks to the hidden camp. Some characters cannot fit under the cargo netting at the camp; another race or a smaller form gets through."] = "У ворот ({area:1057}) между Арати и местом {area:287} поверните на север и идите вдоль стены со стороны {area:287} к упавшей телеге, прислоненной к ней. Запрыгните на телегу и по ее лестнице на стену, затем по скалам к тайному лагерю. Некоторые персонажи не пролезают под грузовой сеткой в лагере; другая раса или облик поменьше проходит.",
-	["Fallen cart"] = "",
+	["Fallen cart"] = "Опрокинутая повозка",
 
 	-- Step 16: The hidden camp
-	["The hidden camp"] = "",
+	["The hidden camp"] = "Тайный лагерь",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Осторожно: спрыгнув с уступа плотины, вы окажетесь в реке под ней ({zone:1437}). Выбирайтесь на западный берег задолго до водопада около 65,77: падение смертельно. Затем идите на северо-запад к дороге и по ней на север через {area:880} в Арати или вернитесь камнем возвращения, если он привязан к месту {area:272}.",

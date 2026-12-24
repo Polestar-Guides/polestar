@@ -8,32 +8,32 @@
 return {
 	-- Step 1: My Little Friends
 	-- {npc:217412} Amaryllis Webb · {zone:1435} Swamp of Sorrows · {item:213565} Entomology Starter Kit · {zone:1417} Arathi Highlands · {zone:1443} Desolace
-	["{npc:217412}, a Forsaken bug collector, keeps her menagerie in western {zone:1435}. Her {item:213565} holds the tools that catch the three bugs, which are far apart (northern Stranglethorn, {zone:1417} and {zone:1443}), so they fit best on the way. She sells another kit for 50s."] = "",
+	["{npc:217412}, a Forsaken bug collector, keeps her menagerie in western {zone:1435}. Her {item:213565} holds the tools that catch the three bugs, which are far apart (northern Stranglethorn, {zone:1417} and {zone:1443}), so they fit best on the way. She sells another kit for 50s."] = "{npc:217412}, коллекционер насекомых из числа Отрекшихся, держит свой зверинец на западе зоны {zone:1435}. В комплект {item:213565} входят инструменты для ловли трёх насекомых. Их лучше ловить по пути: места далеко друг от друга — север Тернистой долины, {zone:1417} и {zone:1443}. Ещё один набор можно купить у неё за 50 серебряных.",
 
 	-- Step 2: Arbor Tarantula in Stranglethorn Vale
 	-- {npc:217588} Arbor Tarantula · {zone:1434} Stranglethorn Vale
-	["{npc:217588} in {zone:1434}"] = "",
+	["{npc:217588} in {zone:1434}"] = "{npc:217588} — {zone:1434}",
 	-- {item:213565} Entomology Starter Kit
 	-- plural, as words: Arbor Tarantulas = {npc:217588} Arbor Tarantula
-	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "",
+	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "Древесные тарантулы обитают на севере Тернистой долины. Не убивайте тарантула: поймайте его живым с помощью сачка из набора {item:213565}.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula
 	["{item:213562}, on an {npc:217588}"] = "{item:213562} на существе {npc:217588}",
 
 	-- Step 3: Hay Weevil in Arathi Highlands
 	-- {npc:217589} Hay Weevil · {zone:1417} Arathi Highlands
-	["{npc:217589} in {zone:1417}"] = "",
+	["{npc:217589} in {zone:1417}"] = "{npc:217589} — {zone:1417}",
 	-- {zone:1417} Arathi Highlands
 	-- plural, as words: Hay Weevils = {npc:217589} Hay Weevil
-	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "",
+	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "Сенные долгоносики ползают на северо-западе зоны {zone:1417}. Поймайте одного живым.",
 	-- {item:213562} Bug Catching Net · {npc:217589} Hay Weevil
 	["{item:213562}, on a {npc:217589}"] = "{item:213562} на существе {npc:217589}",
 
 	-- Step 4: Flesh Picker in Desolace
 	-- {npc:217590} Flesh Picker · {zone:1443} Desolace
-	["{npc:217590} in {zone:1443}"] = "",
+	["{npc:217590} in {zone:1443}"] = "{npc:217590} — {zone:1443}",
 	-- {area:596} Kodo Graveyard · {zone:1443} Desolace
 	-- plural, as words: Flesh Pickers = {npc:217590} Flesh Picker
-	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "",
+	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "Плотоядные жуки кормятся там, где расположено {area:596}, в центре южной части зоны {zone:1443}. Поймайте одного живым.",
 	-- {item:213562} Bug Catching Net · {npc:217590} Flesh Picker
 	["{item:213562}, on a {npc:217590}"] = "{item:213562} на существе {npc:217590}",
 
@@ -41,7 +41,7 @@ return {
 	-- {npc:217412} Amaryllis Webb
 	["Back to {npc:217412}"] = "Вернитесь: {npc:217412}",
 	-- {npc:217412} Amaryllis Webb · {item:280456} Weevil K. Neevil
-	["Hand {npc:217412} the three specimens: she gives you {item:280456} and 35s."] = "",
+	["Hand {npc:217412} the three specimens: she gives you {item:280456} and 35s."] = "Вернитесь с тремя экземплярами туда, где вас ждёт {npc:217412}, и отдайте их ей. Награда — {item:280456} и 35 серебряных.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Arbor Tarantulas sit in northern Stranglethorn. Open the {item:213565} and use its {item:213562} on one to catch it: don't kill it."] = "Древесные тарантулы ({npc:217588}) сидят на севере Тернистой долины. Откройте {item:213565} и используйте {item:213562} на одном из них, чтобы поймать: не убивайте его.",

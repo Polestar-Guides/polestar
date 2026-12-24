@@ -19,19 +19,19 @@ return {
 
 	-- Step 3: High Sorcerer Andromath (Skyborne)
 	-- {quest:1939} High Sorcerer Andromath
-	["{quest:1939} (Skyborne)"] = "",
+	["{quest:1939} (Skyborne)"] = "{quest:1939} (Skyborne)",
 	-- {zone:1453} Stormwind · {object:2101} Mage Quarter · {quest:1939} High Sorcerer Andromath · {npc:5497} Jennea Cannon
-	["You do not need a letter: at 26 climb the Wizard's Sanctum, the violet tower of {zone:1453}'s {object:2101}. {quest:1939} waits on the spiral walkway, just past the door of the portal room near the top, and has the quest for you. ({npc:5497} may also offer you {quest:1939}, the pointer quest; it is only a pointer and you can skip it.)"] = "",
+	["You do not need a letter: at 26 climb the Wizard's Sanctum, the violet tower of {zone:1453}'s {object:2101}. {quest:1939} waits on the spiral walkway, just past the door of the portal room near the top, and has the quest for you. ({npc:5497} may also offer you {quest:1939}, the pointer quest; it is only a pointer and you can skip it.)"] = "Письмо не нужно. На 26-м уровне поднимитесь в Святилище магов — фиолетовую башню в городе {zone:1453}, район {object:2101}. Почти наверху, на спиральном подъёме сразу за дверью зала порталов, вас ждёт {quest:1939}. У него для вас задание. ({npc:5497} также может предложить задание {quest:1939}. Оно лишь указывает, куда идти, и его можно пропустить.)",
 
 	-- Step 4: High Sorcerer Andromath
 	-- {quest:1939} High Sorcerer Andromath
-	["{quest:1939} waits on the spiral walkway of the Wizard's Sanctum, just past the door of the portal room as you walk down from the trainers."] = "",
+	["{quest:1939} waits on the spiral walkway of the Wizard's Sanctum, just past the door of the portal room as you walk down from the trainers."] = "{quest:1939} ждёт на спиральном спуске в Святилище магов. Идите вниз от учителей: он стоит сразу за дверью зала порталов.",
 
 	-- Step 5: The Tower of Ilgalar
 	-- {area:96} Tower of Ilgalar
 	["The {area:96}"] = "{area:96}",
 	-- {zone:1429} Elwynn Forest · {area:69} Lakeshire · {area:96} Tower of Ilgalar · {spell:2691} Mana Burn
-	["Head east through {zone:1429} into Redridge, or fly to {area:69}. The {area:96} stands alone in the east of the zone. Climb to the very top floor (not the one below): the treatise is the book sticking out of the shelf where the stairs come up. Two gnoll dogs and a gnoll caster guard the shelf; the dogs' {spell:2691} interrupts the click, so fight them on the stairs out of their sight. Morganth (level 26 elite) stands across the top floor: you do not need him, keep to the left edge of the ramp so he stays put. The book is back two seconds after anyone takes it. If you die, your ghost can run up and come back to life beside it."] = "",
+	["Head east through {zone:1429} into Redridge, or fly to {area:69}. The {area:96} stands alone in the east of the zone. Climb to the very top floor (not the one below): the treatise is the book sticking out of the shelf where the stairs come up. Two gnoll dogs and a gnoll caster guard the shelf; the dogs' {spell:2691} interrupts the click, so fight them on the stairs out of their sight. Morganth (level 26 elite) stands across the top floor: you do not need him, keep to the left edge of the ramp so he stays put. The book is back two seconds after anyone takes it. If you die, your ghost can run up and come back to life beside it."] = "Отправляйтесь на восток через зону {zone:1429} в Красногорье или летите в поселение {area:69}. На востоке Красногорья отдельно стоит {area:96}. Поднимитесь на самый верхний этаж, не на этаж ниже. Там, где заканчивается лестница, из полки выступает книга — это и есть трактат. Полку охраняют две гончие гноллов и гнолл-заклинатель. Гончие применяют {spell:2691} и мешают взять книгу, так что сражайтесь на лестнице, вне их поля зрения. На другой стороне верхнего этажа стоит Моргант, элита 26-го уровня. Он вам не нужен: держитесь левого края подъёма, чтобы его не задеть. Книга появляется снова через две секунды после того, как кто-нибудь её возьмёт. Если погибнете, поднимитесь наверх призраком и воскресните рядом с книгой.",
 
 	-- Step 6: Back to Andromath
 	["Back to Andromath"] = "Назад к Андромату",
@@ -41,11 +41,11 @@ return {
 	["Carrion Recluses"] = "Падальщики-отшельники",
 	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood · {spell:3609} Paralyzing Poison · {npc:522} Mor'Ladim
 	-- plural, as words: Carrion Recluses = {npc:949} Carrion Recluse · Black Widow Hatchlings = {npc:930} Black Widow Hatchling
-	["{area:492} in western {zone:1431}: the six Carrion Recluses (level 25-26, green, {spell:3609}) walk the graves, the central statue and the riverbank, and every one drops a silk; they come back after 5 minutes. The Black Widow Hatchlings (24-25) on the slopes east of the cemetery drop it about one time in six, so mix them in while you wait. {npc:522}, a level 35 elite skeleton, walks the cemetery: watch for him."] = "",
+	["{area:492} in western {zone:1431}: the six Carrion Recluses (level 25-26, green, {spell:3609}) walk the graves, the central statue and the riverbank, and every one drops a silk; they come back after 5 minutes. The Black Widow Hatchlings (24-25) on the slopes east of the cemetery drop it about one time in six, so mix them in while you wait. {npc:522}, a level 35 elite skeleton, walks the cemetery: watch for him."] = "{area:492}, запад зоны {zone:1431}. Здесь шесть зелёных пауков-падальщиков 25–26-го уровня. Они используют {spell:3609} и бродят среди могил, у статуи в центре и по берегу реки. С каждого выпадает шёлк. Пауки возрождаются через 5 минут. Пока ждёте, убивайте и детёнышей чёрной вдовы (24–25-й уровень) на склонах к востоку от кладбища: шёлк выпадает примерно с каждого шестого. Берегитесь: по кладбищу бродит {npc:522}, элитный скелет 35-го уровня.",
 
 	-- Step 8: Wynne Larson
 	-- {npc:1309} Wynne Larson · {object:23296} Larson Clothiers · {object:2101} Mage Quarter
-	["{npc:1309} works at {object:23296} in the {object:2101}. The robe gives intellect, stamina and spirit; the blouse more intellect and stamina but no spirit."] = "",
+	["{npc:1309} works at {object:23296} in the {object:2101}. The robe gives intellect, stamina and spirit; the blouse more intellect and stamina but no spirit."] = "{npc:1309} работает в лавке «{object:23296}», район — {object:2101}. Одеяние даёт интеллект, выносливость и дух. Блуза даёт больше интеллекта и выносливости, но не даёт духа.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A robe or a blouse for Human and Gnome mages in their late 20s."] = "Мантия или блуза для магов-людей и гномов ближе к 30-му уровню.",

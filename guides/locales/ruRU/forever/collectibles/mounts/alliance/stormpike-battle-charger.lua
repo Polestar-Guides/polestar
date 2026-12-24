@@ -12,7 +12,7 @@ return {
 
 	-- Step 2: Stormpike Battle Charger
 	-- {skill:762} Riding
-	["The Forever client lists it at 200g and level 60. It runs at full speed, so riding it needs Journeyman {skill:762}; any Alliance race can ride it."] = "",
+	["The Forever client lists it at 200g and level 60. It runs at full speed, so riding it needs Journeyman {skill:762}; any Alliance race can ride it."] = "В клиенте Forever указаны цена 200 золотых и требование 60-го уровня. Этот скакун бегает на полной скорости, поэтому для езды нужен навык {skill:762} ранга «Подмастерье». Ездить на нём могут персонажи любой расы Альянса.",
 	-- {npc:13217} Thanthaldis Snowgleam
 	["{npc:13217}, 200g"] = "{npc:13217}, 200 з.",
 

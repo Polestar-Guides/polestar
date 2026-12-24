@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь верховой езде",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:97204} Learning to Ride
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 40 {npc:3690} teaches {skill:762} to Tauren for 100g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:97204}, as you train: it sends you to {npc:3685} for your free first kodo. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "В зоне {zone:1412} найдите поселение {area:222}. Там вас ждёт {npc:3690}, а рядом держит кодо {npc:3685}. С 40-го уровня {npc:3690} обучает тауренов навыку «{skill:762}» за 100 золотых (при уважении фракции «{faction:81}» — на 10% дешевле). При обучении возьмите задание «{quest:97204}», которое предлагает {npc:3690}. Первого кодо по этому заданию бесплатно выдаёт {npc:3685}. Персонажи других рас осваивают навык «{skill:762}» и бесплатно получают свой первый транспорт у учителя верховой езды своей расы.",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690} – учитель верховой езды",
 
@@ -20,7 +20,7 @@ return {
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "",
+	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "{npc:3685} принимает задание «{quest:97204}» и предлагает следующее, за которое вы бесплатно получите первого кодо.",
 
 	-- Step 3: Your free kodo
 	["Your free kodo"] = "",
@@ -30,29 +30,29 @@ return {
 
 	-- Step 4: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
-	["{spell:18995} for other races"] = "",
+	["{spell:18995} for other races"] = "{spell:18995} для других рас",
 	-- {spell:18995} Kodo Riding · {skill:762} Riding · {npc:3690} Kar Stormsinger · {faction:81} Thunder Bluff
-	["Any Horde race can buy these kodos, but riding one also takes {spell:18995}, which only Tauren get with {skill:762}. {npc:3690} teaches it to other races once they are Exalted with {faction:81} (the Thunder Bluff Reputation guide shows the way). Until then, don't buy a kodo for this character."] = "",
+	["Any Horde race can buy these kodos, but riding one also takes {spell:18995}, which only Tauren get with {skill:762}. {npc:3690} teaches it to other races once they are Exalted with {faction:81} (the Thunder Bluff Reputation guide shows the way). Until then, don't buy a kodo for this character."] = "Купить этих кодо может персонаж любой расы Орды, но для езды нужен навык «{spell:18995}». Только таурены получают его вместе с навыком «{skill:762}». Другие расы обучает {npc:3690}, когда они достигают превознесения у фракции «{faction:81}» (см. гайд «Репутация в Громовом Утесе»). До тех пор не покупайте кодо для этого персонажа.",
 
 	-- Step 5: Pick a colour
 	["Pick a colour"] = "Выберите окрас",
 	-- {npc:3685} Harb Clawhoof
-	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first kodo is free through the quest above. {npc:3685} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Первого кодо вы получите бесплатно за задание выше. {npc:3685} продаёт кодо других расцветок (в клиенте Forever — по 20 золотых). Покупайте только тех, кто вам нравится, или не покупайте вовсе.",
 	-- {item:15277} Gray Kodo
 	["{item:15277}, 20g"] = "{item:15277}, 20 з",
 	-- {item:15290} Brown Kodo
 	["{item:15290}, 20g"] = "{item:15290}, 20 з",
-	["new in Forever, 20g; beta players found it here"] = "",
+	["new in Forever, 20g; beta players found it here"] = "Новинка Forever, 20 золотых; на бета-тесте игроки нашли этот транспорт здесь",
 	-- {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {quest:96982} Your First Riding Kodo · {zone:1442} Stonetalon Mountains
-	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "",
+	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "{item:277960} — одна из бесплатных наград на выбор за задание «{quest:96982}», которое предлагает {npc:269152} в зоне {zone:1442} (см. ниже). Продаёт ли она его также за 20 золотых, данные пока не подтверждают.",
 
 	-- Step 6: Your free Lavender Kodo
 	-- {item:277960} Lavender Kodo
-	["Your free {item:277960}"] = "",
+	["Your free {item:277960}"] = "{item:277960} бесплатно",
 	-- {npc:269152} Tylana Clawhoof · {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains · {quest:97446} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:3685} Harb Clawhoof
-	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "",
+	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "{npc:269152} ждёт вас в поселении {area:460} (зона {zone:1442}) и предлагает своё задание «{quest:97446}». Среди наград — {item:277960}. Осмотрите каждого из четырёх её кодо, затем вернитесь к ней и выберите лилового. Бесплатный транспорт по-прежнему только один на персонажа: этот вариант доступен, только если вы пропустили награду, которую предлагает {npc:3685}.",
 	-- {item:277960} Lavender Kodo
-	["pick the {item:277960}"] = "",
+	["pick the {item:277960}"] = "Выберите награду «{item:277960}»",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{item:277960} is a new Forever kodo (level 40, 20g in the client) whose source is not known yet."] = "{item:277960} – новый кодо Forever (40-й уровень, 20 з в клиенте), источник которого пока неизвестен.",

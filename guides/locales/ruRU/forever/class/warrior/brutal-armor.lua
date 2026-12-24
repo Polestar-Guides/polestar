@@ -23,12 +23,12 @@ return {
 
 	-- Step 4: Ruga Ragetotem
 	-- {area:378} Camp Taurajo · {npc:6394} Ruga Ragetotem
-	["Fly to {area:378}. {npc:6394} stands in the hut with the leatherworking and tailoring trainers."] = "",
+	["Fly to {area:378}. {npc:6394} stands in the hut with the leatherworking and tailoring trainers."] = "Летите в {area:378}. {npc:6394} стоит в хижине вместе с учителями кожевничества и портняжного дела.",
 
 	-- Step 5: Trial at the Field of Giants
 	-- {item:7119} Twitching Antenna · {area:390} Field of Giants · {area:378} Camp Taurajo · {item:7120} Ruga's Bulwark
 	-- plural, as words: Silithid Mounds = {object:3685} Silithid Mound
-	["You have 30 minutes, and each {item:7119} rots 15 minutes after you loot it, so take the quest only when ready (logging out does not stop the clock). The Silithid Mounds dot the {area:390} south of {area:378}; every silithid drops an antenna. Creepers (level 20-21) and Grubs are the easiest: Swarmers (21-22) call small swarms and Creepers lay eggs that hatch adds. The eastern part of the field has plenty of Creepers. {item:7120}, a shield, is the reward."] = "",
+	["You have 30 minutes, and each {item:7119} rots 15 minutes after you loot it, so take the quest only when ready (logging out does not stop the clock). The Silithid Mounds dot the {area:390} south of {area:378}; every silithid drops an antenna. Creepers (level 20-21) and Grubs are the easiest: Swarmers (21-22) call small swarms and Creepers lay eggs that hatch adds. The eastern part of the field has plenty of Creepers. {item:7120}, a shield, is the reward."] = "У вас 30 минут. Каждый {item:7119} сгниёт через 15 минут после того, как вы его подберёте, так что берите задание, только когда будете готовы. Выход из игры не останавливает отсчёт. Ориентир — {area:378}; к югу лежат {area:390}, усеянные силитидскими холмами. С каждого силитида падает усик. Проще всего убивать ползунов (20–21-й уровни) и личинок. Недоростки (21–22-й уровни) призывают мелкие рои, а ползуны откладывают яйца, из которых вылупляются новые противники. Ползунов много в восточной части поля. Награда — щит {item:7120}.",
 	-- {item:7119} Twitching Antenna
 	["{item:7119}, from the silithid"] = "{item:7119} с силитидов",
 
@@ -39,7 +39,7 @@ return {
 	-- Step 7: Windshear Mine
 	-- {area:2160} Windshear Mine · {area:461} Windshear Crag · {area:460} Sun Rock Retreat · {spell:116} Frostbolt
 	-- plural, as words: Smoky Iron Ingots = {item:7126} Smoky Iron Ingot
-	["You need 15 Smoky Iron Ingots. The {area:2160} lies at the east end of {area:461}, east of {area:460}; every Windshear kobold (level 19-23) drops an ingot four kills in five. Stonecutters, Geomancers and Overlords run for help when low; Geomancers cast {spell:116}."] = "",
+	["You need 15 Smoky Iron Ingots. The {area:2160} lies at the east end of {area:461}, east of {area:460}; every Windshear kobold (level 19-23) drops an ingot four kills in five. Stonecutters, Geomancers and Overlords run for help when low; Geomancers cast {spell:116}."] = "Вам нужно 15 слитков дымчатого железа. {area:2160} находится на восточной оконечности локации «{area:461}», восточнее поселения {area:460}. Слитки падают с любых кобольдов-ветрорезов (19–23-й уровни) в четырёх случаях из пяти. Когда здоровья остаётся мало, камнерезы, геоманты и властители бегут за помощью. Геоманты применяют заклинание {spell:116}.",
 	-- {item:7126} Smoky Iron Ingot
 	["{item:7126}, from the Windshear kobolds"] = "{item:7126} с кобольдов из племени Ветрорезов",
 
@@ -82,15 +82,15 @@ return {
 	-- Step 13: Satyr Hooves
 	-- {area:430} Satyrnaar · {area:431} Splintertree Post · {area:429} Xavian · {spell:6925} Gift of the Xavian
 	-- plural, as words: Fireballs = {spell:133} Fireball
-	["The satyrs of {area:430}, north-east of {area:431} ({area:429}, level 28-30), and the Felmusk satyrs north-west of the post (25-27) drop a hoof four kills in five. A {area:429} satyr at 15% health may cast {spell:6925} and heal to full: finish it fast or stun it. Hellcallers throw Fireballs from 40 yards; Felmusk satyrs reek in melee and run for help at 15%."] = "",
+	["The satyrs of {area:430}, north-east of {area:431} ({area:429}, level 28-30), and the Felmusk satyrs north-west of the post (25-27) drop a hoof four kills in five. A {area:429} satyr at 15% health may cast {spell:6925} and heal to full: finish it fast or stun it. Hellcallers throw Fireballs from 40 yards; Felmusk satyrs reek in melee and run for help at 15%."] = "Ориентир — {area:431}; к северо-востоку находится {area:430}. С местных сатиров (район {area:429}, 28–30-й уровни) и с сатиров из племени Сквернопалых к северо-западу от заставы (25–27-й уровни) копыто падает в четырёх случаях из пяти. При 15% здоровья сатир из местности {area:429} может применить заклинание {spell:6925} и полностью исцелиться: быстро добейте или оглушите его. Призыватели огня бросают огненные шары с 40 м. Сквернопалые в ближнем бою испускают зловоние, а при 15% здоровья бегут за помощью.",
 
 	-- Step 15: Orm Stonehoof
 	-- {npc:6410} Orm Stonehoof · {zone:1456} Thunder Bluff
-	["{npc:6410} works on {zone:1456}'s lowest level, close to the blacksmith."] = "",
+	["{npc:6410} works on {zone:1456}'s lowest level, close to the blacksmith."] = "{npc:6410} работает на нижнем ярусе города {zone:1456}, рядом с кузнецом.",
 
 	-- Step 16: Chimaeric Horn
 	-- {npc:6167} Chimaera Matriarch · {area:465} Charred Vale · {zone:1443} Desolace · {item:6840} Galvanized Horn · {spell:3396} Corrosive Poison
-	["The {npc:6167} (level 28, not elite, larger than the young ones around her) roams the south edge of the {area:465} in south-west Stonetalon, near the road to {zone:1443}. She is the only one: she returns 5 minutes after dying and drops the {item:6840} four kills in five. She spits {spell:3396} from 30 yards."] = "",
+	["The {npc:6167} (level 28, not elite, larger than the young ones around her) roams the south edge of the {area:465} in south-west Stonetalon, near the road to {zone:1443}. She is the only one: she returns 5 minutes after dying and drops the {item:6840} four kills in five. She spits {spell:3396} from 30 yards."] = "{npc:6167} (28-й уровень, не элита) крупнее молодых химер вокруг неё. Она бродит по южной окраине локации «{area:465}» на юго-западе Когтистых гор, у дороги в зону {zone:1443}. Такая химера всего одна. Она появляется снова через 5 минут после смерти; в четырёх случаях из пяти с неё падает {item:6840}. С расстояния 30 м она плюётся ядом ({spell:3396}).",
 	-- {item:6840} Galvanized Horn · {npc:6167} Chimaera Matriarch
 	["{item:6840}, from the {npc:6167}"] = "{item:6840}: {npc:6167}",
 
@@ -101,8 +101,8 @@ return {
 
 	-- Step 19: Dragonmaw Shinbones
 	-- {spell:686} Shadow Bolt · {area:150} Menethil Harbor
-	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "",
-	["from the Dragonmaw orcs"] = "",
+	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "Берцовые кости падают, только пока задание в журнале. При проверке крепкой оказывается примерно одна кость из четырёх, так что ради 8 крепких костей может понадобиться 30 убийств или больше. Орки из клана Драконьей Пасти (26–30-й уровни) при 15% здоровья бегут за помощью. Налётчики бросают сети, центурионы бьют щитом, тёмные чародеи применяют заклинание {spell:686}, а костостражи поднимают скелетов. {area:150} принадлежит Альянсу.",
+	["from the Dragonmaw orcs"] = "с орков из клана Драконьей Пасти",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Fly to {area:378}. South of the camp the Silithid Mounds dot the {area:390}: the silithid there carry the Twitching Antennae."] = "Летите сюда: {area:378}. К югу от лагеря по местности {area:390} разбросаны холмы силитидов: силитиды там носят дергающиеся усики.",

@@ -28,16 +28,16 @@ return {
 
 	-- Step 5: Mor'zul Bloodbringer
 	-- {quest:7562} Mor'zul Bloodbringer · {npc:14437} Gorzeeki Wildeyes · {area:255} Altar of Storms · {zone:1428} Burning Steppes · {area:254} Blackrock Mountain · {npc:14522} Ur'dan · {area:2057} Scholomance · {area:2577} Dire Maul
-	["{quest:7562} and his goblin {npc:14437} camp on the hill across the road from the {area:255}, in the far north-west of the {zone:1428}, west of {area:254}. The chain is long: about 420 gold in {npc:14437}'s and {npc:14522}'s goods, a pile of crafted materials, the {area:2057} and {area:2577}. Start buying or gathering the materials of the next steps now."] = "",
+	["{quest:7562} and his goblin {npc:14437} camp on the hill across the road from the {area:255}, in the far north-west of the {zone:1428}, west of {area:254}. The chain is long: about 420 gold in {npc:14437}'s and {npc:14522}'s goods, a pile of crafted materials, the {area:2057} and {area:2577}. Start buying or gathering the materials of the next steps now."] = "{quest:7562} и его гоблин {npc:14437} разбили лагерь на холме через дорогу от места {area:255}. Это крайний северо-запад зоны «{zone:1428}»; ориентир к востоку от лагеря — {area:254}. Цепочка длинная: около 420 золотых уйдёт на товары, которые продают {npc:14437} и {npc:14522}. Понадобится немало материалов, изготовленных ремесленниками, и придётся посетить подземелья {area:2057} и {area:2577}. Уже сейчас начинайте покупать или собирать материалы для следующих шагов.",
 
 	-- Step 6: Raging Beast's Blood
 	-- {zone:1452} Winterspring · {area:2250} Owl Wing Thicket · {area:2242} Hidden Grove
-	["Every owlbeast of {zone:1452} (level 53-58, none elite) drops the blood about one time in three: about ninety kills for thirty. {area:2250}, in the north-east, and the {area:2242}'s surroundings are packed with them, and they respawn in five and a half minutes."] = "",
+	["Every owlbeast of {zone:1452} (level 53-58, none elite) drops the blood about one time in three: about ninety kills for thirty. {area:2250}, in the north-east, and the {area:2242}'s surroundings are packed with them, and they respawn in five and a half minutes."] = "В зоне «{zone:1452}» кровь выпадает с любого совуха (уровни 53–58, элитных нет) примерно в одном случае из трёх. Чтобы собрать 30, придётся убить около 90 совухов. На северо-востоке ими полна {area:2250}; ещё одно место, вокруг которого их много, — {area:2242}. Совухи появляются вновь через пять с половиной минут.",
 
 	-- Step 7: Wildeyes
 	-- {npc:14436} Mor'zul Bloodbringer · {item:18591} Case of Blood · {npc:14437} Gorzeeki Wildeyes · {quest:7623} Lord Banehollow · {area:1763} Jaedenar · {npc:14523} Ulathek
 	-- plural, as words: Shadowy Potions = {item:18802} Shadowy Potion
-	["Back to {npc:14436}: he gives you the {item:18591} for {npc:14437} beside him. Then {npc:14436} asks for the bell, the wheel and the candle, and {npc:14437} sends you to {quest:7623} in {area:1763}: buy three Shadowy Potions from him for that trip (6 gold each: one to walk in, one after {npc:14523}, and a spare in case one runs out) and bring 150 gold for the stardust."] = "",
+	["Back to {npc:14436}: he gives you the {item:18591} for {npc:14437} beside him. Then {npc:14436} asks for the bell, the wheel and the candle, and {npc:14437} sends you to {quest:7623} in {area:1763}: buy three Shadowy Potions from him for that trip (6 gold each: one to walk in, one after {npc:14523}, and a spare in case one runs out) and bring 150 gold for the stardust."] = "Вернитесь туда, где стоит {npc:14436}. Он даст вам {item:18591}; получатель — {npc:14437}, он стоит рядом. Затем {npc:14436} попросит колокол, колесо и свечу, а {npc:14437} отправит вас на задание «{quest:7623}» в местность {area:1763}. Купите у него три зелья Теней по 6 золотых: одно — чтобы войти, второе — после встречи с {npc:14523}, третье — про запас, если действие зелья закончится. Возьмите ещё 150 золотых на звёздную пыль.",
 	-- {item:18591} Case of Blood
 	["he gives you the {item:18591}"] = "он дает вам {item:18591}",
 	-- {item:18802} Shadowy Potion · {npc:14437} Gorzeeki Wildeyes
@@ -47,79 +47,79 @@ return {
 	["The ritual pieces"] = "Предметы для ритуала",
 	-- {npc:14437} Gorzeeki Wildeyes · {skill:171} Alchemy · {item:8925} Crystal Vial · {skill:333} Enchanting · {item:11370} Dark Iron Ore · {skill:186} Mining · {zone:1428} Burning Steppes · {area:1584} Blackrock Depths · {skill:393} Skinning · {npc:7043} Flamescale Wyrmkin
 	-- plural, as words: Ghost Mushrooms = {item:8845} Ghost Mushroom · Large Brilliant Shards = {item:14344} Large Brilliant Shard · Dark Iron Deposits = {object:165658} Dark Iron Deposit · Black Dragonscales = {item:15416} Black Dragonscale
-	["{npc:14437} wants 10 Elixirs of Shadow Power ({skill:171}: 3 Ghost Mushrooms and a {item:8925} each), 6 Large Brilliant Shards ({skill:333}: disenchant level 51+ blue items), 25 {item:11370} ({skill:186} 230: the Dark Iron Deposits of the {zone:1428} and {area:1584}) and 35 Black Dragonscales ({skill:393}: the black dragonkin of the {zone:1428}, a few percent a kill, best from the {npc:7043}). Make or gather what your professions allow and buy the rest at the Auction House; it can take a while to find 35 scales."] = "",
+	["{npc:14437} wants 10 Elixirs of Shadow Power ({skill:171}: 3 Ghost Mushrooms and a {item:8925} each), 6 Large Brilliant Shards ({skill:333}: disenchant level 51+ blue items), 25 {item:11370} ({skill:186} 230: the Dark Iron Deposits of the {zone:1428} and {area:1584}) and 35 Black Dragonscales ({skill:393}: the black dragonkin of the {zone:1428}, a few percent a kill, best from the {npc:7043}). Make or gather what your professions allow and buy the rest at the Auction House; it can take a while to find 35 scales."] = "{npc:14437} просит собрать: 10 эликсиров силы тьмы ({skill:171}: на каждый нужны 3 призрачные поганки и {item:8925}); 6 больших сверкающих осколков ({skill:333}: распыляйте синие предметы 51-го уровня и выше); 25 ед. {item:11370} ({skill:186}, навык 230: залежи черного железа в зонах {zone:1428} и {area:1584}); 35 чешуек черного дракона ({skill:393}: снимайте шкуры с чёрных драконидов в зоне {zone:1428}; шанс — несколько процентов с каждого, лучшая цель — {npc:7043}). Изготовьте или соберите то, что позволяют ваши профессии, а остальное купите на аукционе. На поиски 35 чешуек может уйти немало времени.",
 	-- {item:9264} Elixir of Shadow Power
-	["{item:9264}: the Auction House"] = "",
+	["{item:9264}: the Auction House"] = "{item:9264}: аукцион",
 	-- {item:14344} Large Brilliant Shard
-	["{item:14344}: the Auction House"] = "",
+	["{item:14344}: the Auction House"] = "{item:14344}: аукцион",
 
 	-- Step 9: Arcanite
 	-- {npc:14437} Gorzeeki Wildeyes · {item:18629} Black Lodestone · {item:12363} Arcane Crystal · {item:12359} Thorium Bar
 	-- plural, as words: Arcanite Bars = {item:12360} Arcanite Bar
 	["Hand the three pieces to {npc:14437}. He then wants 3 Arcanite Bars for the {item:18629}: alchemists transmute them (an {item:12363} and a {item:12359} each, on a long cooldown); everyone else buys them."] = "Отдайте три предмета {npc:14437}. Затем ему нужны 3 арканитовых слитка для предмета {item:18629}: алхимики получают их трансмутацией (по {item:12363} и {item:12359} на слиток, с долгим временем восстановления); остальные их покупают.",
 	-- {item:12360} Arcanite Bar
-	["{item:12360}: the Auction House"] = "",
+	["{item:12360}: the Auction House"] = "{item:12360}: аукцион",
 
 	-- Step 10: Lord Banehollow
 	-- {area:1763} Jaedenar · {area:1997} Bloodvenom Post · {zone:1448} Felwood · {area:1770} Shadow Hold · {item:18802} Shadowy Potion · {spell:23179} Taint of Shadow · {quest:7623} Lord Banehollow
-	["{area:1763} lies just south of {area:1997} in western {zone:1448}, west of the road; of its two caves, {area:1770} is the northern one, further up the hill. A {item:18802} makes the Shadow Council there treat you as one of their own for 20 minutes ({spell:23179}), and {quest:7623} talks only while it lasts. The oozes in the red pool and the succubus Rakaiah beyond them still attack. Banehollow, a great winged dreadlord, is at the back: past the second, red pool, up the ramp and across two bridges."] = "",
+	["{area:1763} lies just south of {area:1997} in western {zone:1448}, west of the road; of its two caves, {area:1770} is the northern one, further up the hill. A {item:18802} makes the Shadow Council there treat you as one of their own for 20 minutes ({spell:23179}), and {quest:7623} talks only while it lasts. The oozes in the red pool and the succubus Rakaiah beyond them still attack. Banehollow, a great winged dreadlord, is at the back: past the second, red pool, up the ramp and across two bridges."] = "{area:1763} находится чуть южнее точки {area:1997}, к западу от дороги в западной части зоны {zone:1448}. Из двух пещер вам нужна северная, выше по склону, — {area:1770}. Выпейте {item:18802}: на 20 минут Совет Теней примет вас за своего (эффект «{spell:23179}»). {quest:7623} заговорит с вами только под этим эффектом. Слизни в красном бассейне и суккуб Ракайя за ними всё равно нападут. Гиблопуст, огромный крылатый повелитель ужаса, ждёт в глубине пещеры: пройдите мимо второго, красного бассейна, поднимитесь по пандусу и перейдите два моста.",
 
 	-- Step 11: Into Shadow Hold
 	-- {area:1770} Shadow Hold
-	["Into {area:1770}"] = "",
+	["Into {area:1770}"] = "Вход в пещеру {area:1770}",
 	-- {area:1770} Shadow Hold · {area:1763} Jaedenar
-	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "",
+	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "{area:1770} — северная из двух пещер в местности {area:1763}, выше по склону. Ваша цель — в глубине пещеры.",
 
 	-- Step 12: Ulathek the Traitor
 	-- {npc:14523} Ulathek · {area:1770} Shadow Hold · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
-	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "",
+	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523} ждёт в пещере {area:1770}, в небольшой боковой комнате. К ней ведёт мост: вы проходили мимо него на спуске. Заговорите с ним, и он нападёт вместе с четырьмя стражниками (все 57-го уровня, элитных нет). Пусть демон Бездны держит стражников, а вы сосредоточьте урон на главной цели — {npc:14523}. При необходимости пожертвуйте демоном. Другой вариант: щелчком снимите ауру «{spell:23179}», чтобы начать бой. Ваша цель — {npc:14523}; как только он погибнет, выпейте ещё одно зелье, и стражники сразу прекратят бой. Заберите его сердце и вернитесь под действием зелья. Сердце ждёт {npc:9516}.",
 
 	-- Step 14: Xorothian Stardust
 	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {area:1770} Shadow Hold · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
 	-- was: ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{npc:14522}, рядом с NPC {quest:7623}, продает {item:18687} за 150 золотых. Он имеет с вами дело, только пока действует {item:18802}."
-	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "",
+	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{npc:14522} продаёт {item:18687} за 150 золотых. Рядом с ним стоит {quest:7623}; оба в глубине пещеры {area:1770}. Торговать он будет только пока действует {item:18802}.",
 	-- {item:18687} Xorothian Stardust · {npc:14522} Ur'dan
 	["{item:18687}, from {npc:14522}"] = "{item:18687}: {npc:14522}",
 
 	-- Step 15: Imp Delivery
 	-- {npc:14437} Gorzeeki Wildeyes · {quest:7625} Xorothian Stardust · {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {zone:1448} Felwood · {quest:7630} Arcanite · {item:18688} Imp in a Jar · {area:2057} Scholomance
-	["Back to {npc:14437} with the {quest:7625} (buy it from {npc:14522} beside {quest:7623} in {zone:1448} if you haven't yet); with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "",
+	["Back to {npc:14437} with the {quest:7625} (buy it from {npc:14522} beside {quest:7623} in {zone:1448} if you haven't yet); with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "{npc:14437} ждёт, когда вы принесёте {quest:7625}. Если вы ещё не купили пыль, её продаёт {npc:14522}; рядом с ним стоит {quest:7623}, зона — {zone:1448}. Если задание «{quest:7630}» тоже выполнено, вы получите {item:18688} для похода в подземелье {area:2057}. Теперь соберите группу из пяти игроков: обычную группу, не рейд.",
 
 	-- Step 16: The Scholomance
 	-- {area:2057} Scholomance
 	["The {area:2057}"] = "{area:2057}",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:13704} Skeleton Key · {npc:10508} Ras Frostwhisper · {item:18688} Imp in a Jar · {npc:14500} J'eevee
-	["The {area:2057} (level 58-60, a group of five) lies under {area:2298}, the island town in the south-east of the {zone:1422}, and its door needs the {item:13704} or a rogue. The alchemy lab tables are to the right in {npc:10508}'s room, where the {item:18688} lets {npc:14500} make the parchment; Ras need not die, but it only counts at this lab and only in a party."] = "",
+	["The {area:2057} (level 58-60, a group of five) lies under {area:2298}, the island town in the south-east of the {zone:1422}, and its door needs the {item:13704} or a rogue. The alchemy lab tables are to the right in {npc:10508}'s room, where the {item:18688} lets {npc:14500} make the parchment; Ras need not die, but it only counts at this lab and only in a party."] = "{area:2057} — подземелье для группы из пяти игроков 58–60-го уровня. Над ним стоит {area:2298}, город на острове на юго-востоке зоны {zone:1422}. Чтобы открыть дверь, нужен разбойник или {item:13704}. Найдите комнату, где стоит {npc:10508}: справа находятся столы алхимической лаборатории. Используйте там {item:18688}, и {npc:14500} изготовит пергамент. Убивать Раса необязательно, но задание засчитается только в этой лаборатории и только в группе.",
 	-- {item:18688} Imp in a Jar
 	["Use the {item:18688} at the alchemy lab inside"] = "Используйте {item:18688} у алхимической лаборатории внутри",
 
 	-- Step 17: Dreadsteed of Xoroth
 	-- {npc:14437} Gorzeeki Wildeyes · {npc:14436} Mor'zul Bloodbringer · {item:18663} J'eevee's Jar · {item:18629} Black Lodestone · {item:18670} Xorothian Glyphs
 	-- plural, as words: Soul Shards = {item:6265} Soul Shard
-	["Back to {npc:14437}, then {npc:14436} hands you his instructions. Buy {item:18663} (150 gold), the {item:18629} (50) and the {item:18670} (50) from {npc:14437}; a warlock friend who owns them can bring theirs instead. Every other warlock who will recharge the nodes needs a Lodestone of their own. Carry 15 or more Soul Shards."] = "",
+	["Back to {npc:14437}, then {npc:14436} hands you his instructions. Buy {item:18663} (150 gold), the {item:18629} (50) and the {item:18670} (50) from {npc:14437}; a warlock friend who owns them can bring theirs instead. Every other warlock who will recharge the nodes needs a Lodestone of their own. Carry 15 or more Soul Shards."] = "Вернитесь туда, где стоит {npc:14437}, затем {npc:14436} вручит вам инструкции. Для ритуала нужны {item:18663} (150 золотых), {item:18629} (50) и {item:18670} (50). Их продаёт {npc:14437}, но если у знакомого чернокнижника они уже есть, он может принести свои. Каждому другому чернокнижнику, который будет подзаряжать узлы, нужен собственный чёрный магнит. Возьмите не меньше 15 осколков души.",
 	-- {item:18663} J'eevee's Jar
-	["{item:18663}, 150 gold"] = "",
+	["{item:18663}, 150 gold"] = "{item:18663}, 150 золотых",
 	-- {item:18629} Black Lodestone
-	["{item:18629}, 50 gold"] = "",
+	["{item:18629}, 50 gold"] = "{item:18629}, 50 золотых",
 	-- {item:18670} Xorothian Glyphs
-	["{item:18670}, 50 gold"] = "",
+	["{item:18670}, 50 gold"] = "{item:18670}, 50 золотых",
 
 	-- Step 18: Into Dire Maul West
-	["Into Dire Maul West"] = "",
+	["Into Dire Maul West"] = "В западное крыло Забытого Города",
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11496} Immol'thar
-	["{area:2577} stands in the ruins of central {zone:1444}: from the gate at the foot of the ruins, walk up through the outer courtyards to the west wing's door at the north end. That door and an inner door need the {item:18249} (it drops from Pusillin in Dire Maul East) or a rogue with 300 Lockpicking. Bring a party of five. Lower {npc:11496}'s shield by killing the guardians of the five pylons (two stand in his own room), then kill {npc:11496}: his dais is the summoning circle. Rest and rebuff before you start."] = "",
+	["{area:2577} stands in the ruins of central {zone:1444}: from the gate at the foot of the ruins, walk up through the outer courtyards to the west wing's door at the north end. That door and an inner door need the {item:18249} (it drops from Pusillin in Dire Maul East) or a rogue with 300 Lockpicking. Bring a party of five. Lower {npc:11496}'s shield by killing the guardians of the five pylons (two stand in his own room), then kill {npc:11496}: his dais is the summoning circle. Rest and rebuff before you start."] = "{area:2577} находится в руинах в центре зоны {zone:1444}. От ворот у подножия руин поднимитесь через внешние дворы: на северном конце находится дверь в западное крыло. Для неё и ещё одной двери внутри нужен {item:18249} (выпадает с Пузиллина в восточном крыле Забытого Города) или разбойник с навыком вскрытия замков 300. Идите группой из пяти игроков. {npc:11496} защищён щитом: убейте стражей всех пяти пилонов, два из которых находятся в его зале. Когда щит спадёт, убейте босса — {npc:11496}. Возвышение, на котором он стоит, — круг призыва. Перед началом ритуала отдохните и обновите положительные эффекты.",
 	-- {npc:11496} Immol'thar
-	["{npc:11496}, inside the west wing"] = "",
+	["{npc:11496}, inside the west wing"] = "{npc:11496}, в западном крыле",
 
 	-- Step 19: The ritual
-	["The ritual"] = "",
+	["The ritual"] = "Ритуал",
 	-- {npc:11496} Immol'thar · {npc:14500} J'eevee · {item:6265} Soul Shard · {npc:14502} Xorothian Dreadsteed · {npc:14506} Lord Hel'nurath · {npc:14504} Dreadsteed Spirit
 	-- plural, as words: Dread Guards = {npc:14483} Dread Guard
-	["On {npc:11496}'s dais, {npc:14500} sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a {item:6265} each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then call the {npc:14502} (level 62, elite) with the glyphs; at half health {npc:14506} joins, a hard hitter who knocks you back. Speak to the {npc:14504}: every warlock in the party who is on this quest can bind it."] = "",
+	["On {npc:11496}'s dais, {npc:14500} sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a {item:6265} each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then call the {npc:14502} (level 62, elite) with the glyphs; at half health {npc:14506} joins, a hard hitter who knocks you back. Speak to the {npc:14504}: every warlock in the party who is on this quest can bind it."] = "На помосте, где стоял {npc:11496}, {npc:14500} расставляет колокол, колесо и свечу. Колокол лечит чернокнижников, колесо защищает группу, а свеча сжигает бесов. Не отвлекайтесь на бесов: убивайте стражей ужаса. Это элитные стражи Скверны, всего их около десяти, иногда выходят по двое. Помогут «Изгнание» или «Порабощение демона». Поручите каждому из трёх игроков следить за одним предметом. Как только предмет просядет, накренится и издаст звук, чернокнижник должен подзарядить его предметом «Черный Магнит». На каждую подзарядку нужен {item:6265}; она длится 3 секунды и прерывается от любого удара, поэтому не подпускайте врагов к чернокнижникам. Если погаснут все три предмета, ритуал придётся начать заново. Пока работает хотя бы один, ритуал продолжается, даже если погибнет вся группа. Примерно через шесть минут зажгутся девять символов и красный вихрь замкнёт круг. Выйдите из круга: оставшиеся демоны исчезнут у его края. Отдохните и используйте письмена: появится {npc:14502} (62-й уровень, элита). Когда у коня останется половина здоровья, в бой вступит {npc:14506}: он сильно бьёт и отбрасывает назад. После боя вас ждёт {npc:14504}. Каждый чернокнижник в группе, у которого есть это задание, может поговорить с духом и привязать коня к себе.",
 	-- {item:18663} J'eevee's Jar · {npc:11496} Immol'thar
-	["{item:18663}, on {npc:11496}'s dais"] = "",
+	["{item:18663}, on {npc:11496}'s dais"] = "{item:18663} — используйте на помосте, где стоял {npc:11496}",
 	-- {item:18670} Xorothian Glyphs
-	["{item:18670}, once the circle is complete"] = "",
+	["{item:18670}, once the circle is complete"] = "{item:18670} — используйте, когда круг замкнётся",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:14436}, then hand his {item:18591} to {npc:14437} beside him. {npc:14436} then asks for three ritual pieces and {npc:14437} sends you to {zone:1448}: buy two Shadowy Potions from {npc:14437} for that trip."] = "Вернитесь к {npc:14436}, затем отдайте его {item:18591} NPC {npc:14437} рядом с ним. Затем {npc:14436} просит три предмета для ритуала, а {npc:14437} отправляет вас в зону {zone:1448}: купите у {npc:14437} для этого два теневых зелья.",

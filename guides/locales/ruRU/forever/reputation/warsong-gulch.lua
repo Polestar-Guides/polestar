@@ -13,59 +13,59 @@ return {
 
 	-- Step 1: Sentinel Farsong
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
-	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1460} — поле боя 10 на 10 с захватом флага, доступное с 10-го уровня. Встаньте в очередь у любого военачальника в столицах или через окно полей боя. В Classic каждый захваченный вашей командой флаг даёт всем в команде 35 очков репутации (45 в праздничные выходные поля боя {zone:1460}). За победу дают 3 почетных знака Ущелья Песни Войны, за поражение — 1. {npc:14733} даёт 200 очков репутации за один знак раз на персонажа: выгоднее знак не сдать. Бонус наследия «Дипломат» в Forever прибавляет до 10% ко всем значениям в этом гайде.",
 	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
-	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "Встаньте в очередь на поле боя {zone:1460} и получите 1 знак: {item:20558}",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351} дает 100 репутации за 3 почетных знака Ущелья Песни Войны в первый раз, затем по 50 за каждые следующие 3 ({quest:8402}). Один стоит прямо здесь ({area:3319}) рядом с NPC {npc:14733}; другие – {zone:1453}, {zone:1455} и {zone:1457}, {area:320} ({zone:1417}) и у обоих входов в {zone:1459}. PvP-снаряжение Forever стоит не только чести, но и почетных знаков: решите, что хотите, прежде чем сдавать их. Знаков ({zone:1460}) можно носить не больше 30: сдайте или потратьте их раньше.",
 	-- {zone:1460} Warsong Gulch
-	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "Встаньте в очередь на поле боя {zone:1460} и получите 3 почетных знака Ущелья Песни Войны",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels
 	["{faction:890} to Friendly"] = "{faction:890} до уровня «Дружелюбие»",
 	-- {npc:14733} Sentinel Farsong · {quest:8372} Fight for Warsong Gulch
-	["Neutral to Friendly is 3000 reputation. In Classic a 3-capture win paid 105, and its 3 marks bring 50 more at the Brigadier General: about 155 a win, so some 20 wins. Losses still pay 35 for each flag your team captured. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50, {npc:14733}'s one-mark quest and the Brigadier General's {quest:8372} come in a version for your bracket (from 20 and from 10): 200 once, then 100 and 50 per 3 marks."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a 3-capture win paid 105, and its 3 marks bring 50 more at the Brigadier General: about 155 a win, so some 20 wins. Losses still pay 35 for each flag your team captured. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50, {npc:14733}'s one-mark quest and the Brigadier General's {quest:8372} come in a version for your bracket (from 20 and from 10): 200 once, then 100 and 50 per 3 marks."] = "От равнодушия до дружелюбия нужно 3000 очков репутации. В Classic победа с тремя захватами флага давала 105 очков, а за 3 полученных знака бригадный генерал даёт ещё 50. Итого около 155 за победу — понадобится примерно 20 побед. Даже при поражении вы получите по 35 очков за каждый флаг, захваченный вашей командой. Forever не публиковал расценки для полей боя, так что число боёв лишь ориентировочное. Ниже 50-го уровня доступны версии заданий для вашего диапазона уровней: с 20-го {npc:14733} даёт задание на один знак (200 очков однократно), а с 10-го бригадный генерал даёт задание «{quest:8372}» (за 3 знака — сначала 100 очков, затем по 50).",
 	-- {npc:15351} Alliance Brigadier General · {quest:8372} Fight for Warsong Gulch
-	["{npc:15351}: {quest:8372} again, 50 reputation for 3 marks"] = "",
+	["{npc:15351}: {quest:8372} again, 50 reputation for 3 marks"] = "{npc:15351}: сдайте «{quest:8372}» повторно — 50 очков репутации за 3 знака",
 
 	-- Step 4: Silverwing Sentinels to Honored
 	-- {faction:890} Silverwing Sentinels
 	["{faction:890} to Honored"] = "{faction:890} до уровня «Уважение»",
 	-- {npc:14753} Illiyana Moonblaze · {npc:14733} Sentinel Farsong · {item:21567} Rune of Duty · {item:21565} Rune of Perfection
-	["Friendly to Honored is 6000 reputation, about 39 wins at the Classic rate. Friendly opens the first rewards at {npc:14753} beside {npc:14733}: the {item:21567} and {item:21565} trinkets (2g at level 20, 4g at level 40) and food, bandages and draughts that work in the battleground (5s to 20s). She also gives one Sentinel care package at Friendly (pick the one for your level): 10 reputation and a bag of battleground food and bandages."] = "",
+	["Friendly to Honored is 6000 reputation, about 39 wins at the Classic rate. Friendly opens the first rewards at {npc:14753} beside {npc:14733}: the {item:21567} and {item:21565} trinkets (2g at level 20, 4g at level 40) and food, bandages and draughts that work in the battleground (5s to 20s). She also gives one Sentinel care package at Friendly (pick the one for your level): 10 reputation and a bag of battleground food and bandages."] = "От дружелюбия до уважения нужно 6000 очков репутации — около 39 побед по расценкам Classic. При дружелюбии {npc:14753} продаёт первые награды: аксессуары {item:21567} и {item:21565} (2 зол. на 20-м уровне, 4 зол. на 40-м), а также еду, бинты и зелья для поля боя (от 5 до 20 сер.). Рядом стоит {npc:14733}. При дружелюбии торговка также выдаёт одну посылку часовых: выберите подходящую по уровню и получите 10 очков репутации и сумку с едой и бинтами для поля боя.",
 	-- {npc:14753} Illiyana Moonblaze
-	["{npc:14753}: Friendly rewards"] = "",
+	["{npc:14753}: Friendly rewards"] = "{npc:14753}: награды за дружелюбие",
 	-- {npc:15351} Alliance Brigadier General
-	["{npc:15351}: 50 reputation for 3 marks"] = "",
+	["{npc:15351}: 50 reputation for 3 marks"] = "{npc:15351}: 50 очков репутации за 3 знака",
 
 	-- Step 5: Silverwing Sentinels to Revered
 	-- {faction:890} Silverwing Sentinels
 	["{faction:890} to Revered"] = "{faction:890} до уровня «Почтение»",
 	-- {item:19530} Caretaker's Cape · {item:19538} Sentinel's Medallion · {item:19522} Lorekeeper's Ring · {item:19514} Protector's Band
-	["Honored to Revered is 12000 reputation, about 78 wins. Honored opens the {item:19530} (cloak), {item:19538} (neck), {item:19522} and {item:19514}, each sold for levels 18, 28, 38, 48 and 58 (cloak 36s50c to 8g55s, the rest 2g to 7g50s), and the Major Healing and Mana Draughts (10s)."] = "",
+	["Honored to Revered is 12000 reputation, about 78 wins. Honored opens the {item:19530} (cloak), {item:19538} (neck), {item:19522} and {item:19514}, each sold for levels 18, 28, 38, 48 and 58 (cloak 36s50c to 8g55s, the rest 2g to 7g50s), and the Major Healing and Mana Draughts (10s)."] = "От уважения до почтения нужно 12000 очков репутации — около 78 побед. При уважении доступны {item:19530} (плащ), {item:19538} (ожерелье), {item:19522} и {item:19514}. У каждого предмета есть версии для 18-го, 28-го, 38-го, 48-го и 58-го уровней. Плащ стоит от 36 сер. 50 мед. до 8 зол. 55 сер., остальные — от 2 зол. до 7 зол. 50 сер. Также доступны сильнейшие лечебные зелья и зелья маны по 10 сер.",
 	-- {npc:14753} Illiyana Moonblaze
-	["{npc:14753}: Honored rewards"] = "",
+	["{npc:14753}: Honored rewards"] = "{npc:14753}: награды за уважение",
 
 	-- Step 6: Silverwing Sentinels to Exalted
 	-- {faction:890} Silverwing Sentinels
 	["{faction:890} to Exalted"] = "{faction:890} до уровня «Превознесение»",
 	-- {item:19546} Sentinel's Blade · {item:19554} Protector's Sword · {item:19562} Outrunner's Bow · {item:19570} Lorekeeper's Staff · {item:211498} Trainee's Sentinel Nightsaber
-	["Revered to Exalted is 21000 reputation, about 136 wins: half of the whole climb. Revered opens the weapons for levels 18 to 58: {item:19546} (dagger), {item:19554}, {item:19562} and {item:19570} (91s to 35g61s). Forever's quartermaster also sells level-25 versions of the four weapons, Resilient helms for level 20 (2g50s) and the {item:211498} mount (level 25, 10g) with no standing listed."] = "",
+	["Revered to Exalted is 21000 reputation, about 136 wins: half of the whole climb. Revered opens the weapons for levels 18 to 58: {item:19546} (dagger), {item:19554}, {item:19562} and {item:19570} (91s to 35g61s). Forever's quartermaster also sells level-25 versions of the four weapons, Resilient helms for level 20 (2g50s) and the {item:211498} mount (level 25, 10g) with no standing listed."] = "От почтения до превознесения нужно 21000 очков репутации — около 136 побед, половина всего пути. При почтении доступно оружие для уровней с 18-го по 58-й: {item:19546} (кинжал), {item:19554}, {item:19562} и {item:19570}. Цены — от 91 сер. до 35 зол. 61 сер. В Forever интендант также продаёт версии всех четырёх видов оружия для 25-го уровня, шлемы стойкости для 20-го уровня (2 зол. 50 сер.) и транспорт {item:211498} (25-й уровень, 10 зол.). Для этих товаров требования к репутации не указаны.",
 	-- {npc:14753} Illiyana Moonblaze
-	["{npc:14753}: Revered rewards"] = "",
+	["{npc:14753}: Revered rewards"] = "{npc:14753}: награды за почтение",
 
 	-- Step 7: Illiyana Moonblaze
 	-- {item:19578} Berserker Bracers · {item:19582} Windtalker's Wristguards · {item:19587} Forest Stalker's Bracers · {item:19595} Dryad's Wrist Bindings · {item:19506} Silverwing Battle Tabard
-	["Exalted gives the Legacy Point \"Master of Warsong Gulch\" and opens the epics: {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) and {item:19595} (cloth) for levels 40, 50 and 60 (2g47s to 12g11s), and the level 60 Sentinel's legs in plate, lamellar, chain, leather, lizardhide and silk (16g63s to 24g22s). The {item:19506} is 5g."] = "",
+	["Exalted gives the Legacy Point \"Master of Warsong Gulch\" and opens the epics: {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) and {item:19595} (cloth) for levels 40, 50 and 60 (2g47s to 12g11s), and the level 60 Sentinel's legs in plate, lamellar, chain, leather, lizardhide and silk (16g63s to 24g22s). The {item:19506} is 5g."] = "За превознесение дают очко наследия «Мастер Ущелья Песни Войны». Становятся доступны эпические награды: {item:19578} (латы), {item:19582} (кольчуга), {item:19587} (кожа) и {item:19595} (ткань) для 40-го, 50-го и 60-го уровней по цене от 2 зол. 47 сер. до 12 зол. 11 сер. Поножи часового для 60-го уровня бывают латными, пластинчатыми, кольчужными, кожаными, из шкуры ящерицы и шёлковыми; стоят от 16 зол. 63 сер. до 24 зол. 22 сер. {item:19506} стоит 5 зол.",
 	-- {item:19506} Silverwing Battle Tabard
-	["{item:19506}, 5g"] = "",
+	["{item:19506}, 5g"] = "{item:19506} — 5 зол.",
 
 	-- Step 8: Captain Shatterskull
 	-- {zone:1460} Warsong Gulch · {area:1599} Mor'shan Base Camp · {npc:14781} Captain Shatterskull
-	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen; the Horde gate is here at {area:1599}. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14781} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen; the Horde gate is here at {area:1599}. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14781} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1460} — поле боя 10 на 10 с захватом флага, доступное с 10-го уровня. Встаньте в очередь у любого военачальника в столицах или через окно полей боя. Вход для Орды здесь, в локации {area:1599}. В Classic каждый захваченный вашей командой флаг даёт всем в команде 35 очков репутации (45 в праздничные выходные поля боя {zone:1460}). За победу дают 3 почетных знака Ущелья Песни Войны, за поражение — 1. {npc:14781} даёт 200 очков репутации за один знак раз на персонажа: выгоднее знак не сдать. Бонус наследия «Дипломат» в Forever прибавляет до 10% ко всем значениям в этом гайде.",
 
 	-- Step 9: Horde Warbringer
 	-- {npc:15350} Horde Warbringer · {quest:8429} Battle of Warsong Gulch · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1416} Alterac Mountains · {zone:1460} Warsong Gulch
@@ -75,41 +75,41 @@ return {
 	-- {faction:889} Warsong Outriders
 	["{faction:889} to Friendly"] = "{faction:889} до уровня «Дружелюбие»",
 	-- {npc:14781} Captain Shatterskull · {quest:8368} Battle of Warsong Gulch
-	["Neutral to Friendly is 3000 reputation. In Classic a 3-capture win paid 105, and its 3 marks bring 50 more at the Warbringer: about 155 a win, so some 20 wins. Losses still pay 35 for each flag your team captured. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50, {npc:14781}'s one-mark quest and the Warbringer's {quest:8368} come in a version for your bracket (from 20 and from 10): 200 once, then 100 and 50 per 3 marks."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a 3-capture win paid 105, and its 3 marks bring 50 more at the Warbringer: about 155 a win, so some 20 wins. Losses still pay 35 for each flag your team captured. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50, {npc:14781}'s one-mark quest and the Warbringer's {quest:8368} come in a version for your bracket (from 20 and from 10): 200 once, then 100 and 50 per 3 marks."] = "От равнодушия до дружелюбия нужно 3000 очков репутации. В Classic победа с тремя захватами флага давала 105 очков, а за 3 полученных знака вестник войны даёт ещё 50. Итого около 155 за победу — понадобится примерно 20 побед. Даже при поражении вы получите по 35 очков за каждый флаг, захваченный вашей командой. Forever не публиковал расценки для полей боя, так что число боёв лишь ориентировочное. Ниже 50-го уровня доступны версии заданий для вашего диапазона уровней: с 20-го {npc:14781} даёт задание на один знак (200 очков однократно), а с 10-го вестник войны даёт задание «{quest:8368}» (за 3 знака — сначала 100 очков, затем по 50).",
 	-- {npc:15350} Horde Warbringer · {quest:8368} Battle of Warsong Gulch
-	["{npc:15350}: {quest:8368} again, 50 reputation for 3 marks"] = "",
+	["{npc:15350}: {quest:8368} again, 50 reputation for 3 marks"] = "{npc:15350}: сдайте «{quest:8368}» повторно — 50 очков репутации за 3 знака",
 
 	-- Step 11: Warsong Outriders to Honored
 	-- {faction:889} Warsong Outriders
 	["{faction:889} to Honored"] = "{faction:889} до уровня «Уважение»",
 	-- {npc:14754} Kelm Hargunth · {npc:14781} Captain Shatterskull · {item:21567} Rune of Duty · {item:21565} Rune of Perfection
-	["Friendly to Honored is 6000 reputation, about 39 wins at the Classic rate. Friendly opens the first rewards at {npc:14754} beside {npc:14781}: the {item:21567} and {item:21565} trinkets (2g at level 20, 4g at level 40) and food, bandages and draughts that work in the battleground (5s to 20s). He also gives one Outrider care package at Friendly (pick the one for your level): 10 reputation and a bag of battleground food and bandages."] = "",
+	["Friendly to Honored is 6000 reputation, about 39 wins at the Classic rate. Friendly opens the first rewards at {npc:14754} beside {npc:14781}: the {item:21567} and {item:21565} trinkets (2g at level 20, 4g at level 40) and food, bandages and draughts that work in the battleground (5s to 20s). He also gives one Outrider care package at Friendly (pick the one for your level): 10 reputation and a bag of battleground food and bandages."] = "От дружелюбия до уважения нужно 6000 репутации — около 39 побед при начислении репутации как в Classic. С дружелюбия первые награды продаёт {npc:14754}; рядом стоит {npc:14781}. В продаже аксессуары {item:21567} и {item:21565} (2 з. на 20-м уровне, 4 з. на 40-м), а также еда, бинты и зелья для поля боя (от 5 до 20 с.). При дружелюбии он также выдаёт одну посылку Всадников: выберите подходящую по уровню и получите 10 репутации и сумку с едой и бинтами для поля боя.",
 	-- {npc:14754} Kelm Hargunth
-	["{npc:14754}: Friendly rewards"] = "",
+	["{npc:14754}: Friendly rewards"] = "{npc:14754}: награды за дружелюбие",
 	-- {npc:15350} Horde Warbringer
-	["{npc:15350}: 50 reputation for 3 marks"] = "",
+	["{npc:15350}: 50 reputation for 3 marks"] = "{npc:15350}: 50 репутации за 3 знака",
 
 	-- Step 12: Warsong Outriders to Revered
 	-- {faction:889} Warsong Outriders
 	["{faction:889} to Revered"] = "{faction:889} до уровня «Почтение»",
 	-- {item:19526} Battle Healer's Cloak · {item:19534} Scout's Medallion · {item:19518} Advisor's Ring · {item:19510} Legionnaire's Band
-	["Honored to Revered is 12000 reputation, about 78 wins. Honored opens the {item:19526}, {item:19534} (neck), {item:19518} and {item:19510}, each sold for levels 18, 28, 38, 48 and 58 (cloak 36s50c to 9g6s, the rest 2g to 7g50s), and the Major Healing and Mana Draughts (10s)."] = "",
+	["Honored to Revered is 12000 reputation, about 78 wins. Honored opens the {item:19526}, {item:19534} (neck), {item:19518} and {item:19510}, each sold for levels 18, 28, 38, 48 and 58 (cloak 36s50c to 9g6s, the rest 2g to 7g50s), and the Major Healing and Mana Draughts (10s)."] = "От уважения до почтения нужно 12000 репутации — около 78 побед. С уважения в продаже {item:19526}, {item:19534} (на шею), {item:19518} и {item:19510}. У каждого предмета есть варианты для 18-го, 28-го, 38-го, 48-го и 58-го уровней. Плащ стоит от 36 с. 50 м. до 9 з. 6 с., остальные предметы — от 2 з. до 7 з. 50 с. Также доступны сильнейшие боевые зелья лечения и маны (10 с.).",
 	-- {npc:14754} Kelm Hargunth
-	["{npc:14754}: Honored rewards"] = "",
+	["{npc:14754}: Honored rewards"] = "{npc:14754}: награды за уважение",
 
 	-- Step 13: Warsong Outriders to Exalted
 	-- {faction:889} Warsong Outriders
 	["{faction:889} to Exalted"] = "{faction:889} до уровня «Превознесение»",
 	-- {item:19542} Scout's Blade · {item:19550} Legionnaire's Sword · {item:19558} Outrider's Bow · {item:19566} Advisor's Gnarled Staff · {item:211499} Trainee's Outrider Wolf
-	["Revered to Exalted is 21000 reputation, about 136 wins: half of the whole climb. Revered opens the weapons for levels 18 to 58: {item:19542} (dagger), {item:19550}, {item:19558} and {item:19566} (91s to 35g9s). Forever's quartermaster also sells level-25 versions of the four weapons, Resilient helms for level 20 (2g50s) and the {item:211499} mount (level 25, 10g) with no standing listed."] = "",
+	["Revered to Exalted is 21000 reputation, about 136 wins: half of the whole climb. Revered opens the weapons for levels 18 to 58: {item:19542} (dagger), {item:19550}, {item:19558} and {item:19566} (91s to 35g9s). Forever's quartermaster also sells level-25 versions of the four weapons, Resilient helms for level 20 (2g50s) and the {item:211499} mount (level 25, 10g) with no standing listed."] = "От почтения до превознесения нужно 21000 репутации — около 136 побед. Это половина всего пути. С почтения доступно оружие для уровней с 18-го по 58-й: {item:19542} (кинжал), {item:19550}, {item:19558} и {item:19566} (от 91 с. до 35 з. 9 с.). На Forever интендант также продаёт варианты всех четырёх видов оружия для 25-го уровня, шлемы стойкости для 20-го уровня (2 з. 50 с.) и транспорт {item:211499} (25-й уровень, 10 з.). Требования к репутации для этих товаров не указаны.",
 	-- {npc:14754} Kelm Hargunth
-	["{npc:14754}: Revered rewards"] = "",
+	["{npc:14754}: Revered rewards"] = "{npc:14754}: награды за почтение",
 
 	-- Step 14: Kelm Hargunth
 	-- {item:19578} Berserker Bracers · {item:19582} Windtalker's Wristguards · {item:19587} Forest Stalker's Bracers · {item:19595} Dryad's Wrist Bindings · {item:19505} Warsong Battle Tabard
-	["Exalted gives the Legacy Point \"Master of Warsong Gulch\" and opens the epics: {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) and {item:19595} (cloth) for levels 40, 50 and 60 (2g47s to 12g11s), and the level 60 Outrider's legs in plate, chain, mail, leather, lizardhide and silk (16g57s to 25g33s). The {item:19505} is 5g."] = "",
+	["Exalted gives the Legacy Point \"Master of Warsong Gulch\" and opens the epics: {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) and {item:19595} (cloth) for levels 40, 50 and 60 (2g47s to 12g11s), and the level 60 Outrider's legs in plate, chain, mail, leather, lizardhide and silk (16g57s to 25g33s). The {item:19505} is 5g."] = "За превознесение дают очко наследия «Мастер Ущелья Песни Войны». В продаже появляются эпические предметы: {item:19578} (латы), {item:19582} (кольчуга), {item:19587} (кожа) и {item:19595} (ткань) для 40-го, 50-го и 60-го уровней (от 2 з. 47 с. до 12 з. 11 с.), а также поножи Всадника для 60-го уровня: латные, цепные, кольчужные, кожаные, из шкуры ящерицы и шёлковые (от 16 з. 57 с. до 25 з. 33 с.). {item:19505} стоит 5 з.",
 	-- {item:19505} Warsong Battle Tabard
-	["{item:19505}, 5g"] = "",
+	["{item:19505}, 5g"] = "{item:19505} — 5 з.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Exalted with the {faction:889} earns a Legacy Point."] = "Превознесение у фракции {faction:889} дает очко наследия.",

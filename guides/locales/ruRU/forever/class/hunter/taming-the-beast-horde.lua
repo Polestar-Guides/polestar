@@ -11,77 +11,77 @@ return {
 	["{quest:6061} (Horde)"] = "{quest:6061} (Орда)",
 	-- {item:15914} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
 	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "Свой питомец на 10-м уровне: три пробных приручения с помощью {item:15908} обучат {spell:1515}, затем {spell:5149}."
-	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "",
+	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "На 10-м уровне вы сможете завести питомца. Трижды приручите зверя для тренировки, используя {item:15914}, и освоите сначала {spell:1515}, а затем {spell:5149}.",
 
 	-- Step 1: Thotar in Razor Hill
 	-- {npc:3171} Thotar · {area:362} Razor Hill
 	["{npc:3171} in {area:362}"] = "{npc:3171} ({area:362})",
 	-- {npc:3171} Thotar · {area:362} Razor Hill · {npc:3407} Sian'dur · {zone:1454} Orgrimmar · {npc:11814} Kali Remik · {area:367} Sen'jin Village · {npc:3038} Kary Thunderhorn · {zone:1456} Thunder Bluff · {quest:6068} The Hunter's Path
-	["At 10 go to {npc:3171}, the hunter trainer inside the barracks in {area:362}. If {npc:3407} in {zone:1454}, {npc:11814} in {area:367} or {npc:3038} in {zone:1456} hands you {quest:6068}, take it and hand it to {npc:3171} for a little experience; it is only a pointer, and you can take the first rod without it."] = "",
+	["At 10 go to {npc:3171}, the hunter trainer inside the barracks in {area:362}. If {npc:3407} in {zone:1454}, {npc:11814} in {area:367} or {npc:3038} in {zone:1456} hands you {quest:6068}, take it and hand it to {npc:3171} for a little experience; it is only a pointer, and you can take the first rod without it."] = "На 10-м уровне зайдите в казармы в поселении {area:362}: там вас ждёт учитель охотников {npc:3171}. Если {npc:3407} (город {zone:1454}), {npc:11814} (поселение {area:367}) или {npc:3038} (город {zone:1456}) предложит задание {quest:6068}, примите его. Задание принимает {npc:3171}; за сдачу вы получите немного опыта. Оно лишь указывает путь: первый хлыст можно взять и без него.",
 	-- {npc:3171} Thotar · {item:15914} Taming Rod
-	["{npc:3171}: the first {item:15914}"] = "",
+	["{npc:3171}: the first {item:15914}"] = "{npc:3171}: первый {item:15914}",
 
 	-- Step 2: Dire Mottled Boar
 	-- {area:362} Razor Hill · {npc:3171} Thotar · {spell:75} Auto Shot
 	-- plural, as words: Dire Mottled Boars = {npc:3099} Dire Mottled Boar
-	["Dire Mottled Boars (level 6-7) roam just north and west of {area:362}. The rod's channel only works on a living beast from inside its range, standing still while the beast hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:3171}. The boars charge from 20 yards, so the rod comes before {spell:75}. The tamed boar becomes your pet for practice. Each rod goes back to {npc:3171}."] = "",
+	["Dire Mottled Boars (level 6-7) roam just north and west of {area:362}. The rod's channel only works on a living beast from inside its range, standing still while the beast hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:3171}. The boars charge from 20 yards, so the rod comes before {spell:75}. The tamed boar becomes your pet for practice. Each rod goes back to {npc:3171}."] = "Лютые пятнистые вепри (уровни 6–7) бродят неподалёку от поселения {area:362}, к северу и западу. Подойдите к живому вепрю на расстояние действия хлыста и не двигайтесь, пока он вас бьёт. Если вы сдвинетесь или ударите в ответ, кто-то вылечит вас или ударит зверя, приручение прервётся и один из немногих зарядов пропадёт. Если заряды кончатся, задание придётся взять заново: его выдаёт {npc:3171}. Вепри делают рывок с 20 м, поэтому сначала используйте хлыст и только потом — {spell:75}. Приручённый вепрь станет вашим питомцем для тренировки. Каждый хлыст принимает обратно {npc:3171}.",
 	-- {item:15917} Taming Rod
-	["Use the {item:15917} on a living boar"] = "",
+	["Use the {item:15917} on a living boar"] = "Примените {item:15917} к живому вепрю",
 
 	-- Step 3: Surf Crawler
 	-- {spell:2641} Dismiss Pet · {area:367} Sen'jin Village · {area:368} Echo Isles
 	-- plural, as words: Surf Crawlers = {npc:3107} Surf Crawler · Pygmy Surf Crawlers = {npc:3106} Pygmy Surf Crawler
-	["First dismiss the boar (right-click your pet's portrait, {spell:2641}): a released practice pet can turn on you. Surf Crawlers (level 7-8) walk the beaches around {area:367} and the {area:368}; the small Pygmy Surf Crawlers do not count. A crawler runs for help at 15% health, so do not hurt it."] = "",
+	["First dismiss the boar (right-click your pet's portrait, {spell:2641}): a released practice pet can turn on you. Surf Crawlers (level 7-8) walk the beaches around {area:367} and the {area:368}; the small Pygmy Surf Crawlers do not count. A crawler runs for help at 15% health, so do not hurt it."] = "Сначала прогоните вепря (щелкните правой кнопкой по портрету питомца и выберите {spell:2641}): отпущенный учебный питомец может напасть на вас. Приливные крабы (7–8-й уровень) ползают по пляжам вокруг двух мест: {area:367} и {area:368}. Маленькие карликовые приливные крабы не засчитываются. При 15% здоровья краб бежит за подмогой, так что не бейте его.",
 	-- {item:15914} Taming Rod · {npc:3107} Surf Crawler
-	["Use the {item:15914} on a living {npc:3107}"] = "",
+	["Use the {item:15914} on a living {npc:3107}"] = "Выберите живую цель — {npc:3107} — и примените {item:15914}",
 
 	-- Step 4: Armored Scorpid
 	-- {area:362} Razor Hill · {spell:1494} Track Beasts
 	-- plural, as words: Armored Scorpids = {npc:3126} Armored Scorpid
-	["Dismiss the crawler. Armored Scorpids (level 7-8) crawl the dry plains west and south-west of {area:362}, some just south of the road west out of town; {spell:1494} shows them. Their hits can break the channel: start at full health and keep still."] = "",
+	["Dismiss the crawler. Armored Scorpids (level 7-8) crawl the dry plains west and south-west of {area:362}, some just south of the road west out of town; {spell:1494} shows them. Their hits can break the channel: start at full health and keep still."] = "Прогоните краба. Панцирные скорпиды (7–8-й уровень) ползают по сухим равнинам к западу и юго-западу от поселения {area:362}. Несколько особей можно найти чуть южнее дороги, ведущей из города на запад. Найти их поможет {spell:1494}. Удары скорпида могут прервать приручение: начинайте с полным здоровьем и не двигайтесь.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living scorpid"] = "",
+	["Use the {item:15914} on a living scorpid"] = "Выберите живого скорпида и примените {item:15914}",
 
 	-- Step 5: Ormak Grimshot in Orgrimmar
 	-- {npc:3352} Ormak Grimshot · {zone:1454} Orgrimmar
-	["{npc:3352} in {zone:1454}"] = "",
+	["{npc:3352} in {zone:1454}"] = "{zone:1454}: {npc:3352}",
 	-- {zone:1454} Orgrimmar · {npc:3352} Ormak Grimshot · {object:172958} Valley of Honor · {npc:10088} Xao'tsu
-	["Follow the road north to {zone:1454}'s gate. {npc:3352} stands with the hunter trainers in the {object:172958}, up the ramp at the city's east side; {npc:10088}, the pet trainer, is a few steps north of him."] = "",
+	["Follow the road north to {zone:1454}'s gate. {npc:3352} stands with the hunter trainers in the {object:172958}, up the ramp at the city's east side; {npc:10088}, the pet trainer, is a few steps north of him."] = "Идите по дороге на север к городским воротам ({zone:1454}). В восточной части города поднимитесь по пандусу: наверху — {object:172958}. Там с учителями охотников стоит {npc:3352}. В нескольких шагах к северу от него — учитель питомцев {npc:10088}.",
 
 	-- Step 6: Yaw Sharpmane at Bloodhoof
 	-- {npc:3065} Yaw Sharpmane
-	["{npc:3065} at Bloodhoof"] = "",
+	["{npc:3065} at Bloodhoof"] = "{npc:3065} в деревне Кровавого Копыта",
 	-- {npc:3065} Yaw Sharpmane · {area:222} Bloodhoof Village · {quest:6065} The Hunter's Path · {npc:3038} Kary Thunderhorn · {zone:1456} Thunder Bluff · {npc:3407} Sian'dur · {zone:1454} Orgrimmar · {npc:3171} Thotar · {area:362} Razor Hill
-	["At 10 go to {npc:3065}, who stands at the north edge of {area:222}. {quest:6065} from {npc:3038} in {zone:1456}, {npc:3407} in {zone:1454} or {npc:3171} in {area:362} also leads here, for a little experience; it is only a pointer."] = "",
+	["At 10 go to {npc:3065}, who stands at the north edge of {area:222}. {quest:6065} from {npc:3038} in {zone:1456}, {npc:3407} in {zone:1454} or {npc:3171} in {area:362} also leads here, for a little experience; it is only a pointer."] = "На 10-м уровне отправляйтесь в поселение {area:222}. На северной окраине вас ждет {npc:3065}. Сюда же ведет задание {quest:6065}. Его дают {npc:3038} ({zone:1456}), {npc:3407} ({zone:1454}) или {npc:3171} ({area:362}). Оно лишь указывает путь и дает немного опыта.",
 	-- {npc:3065} Yaw Sharpmane · {item:15914} Taming Rod
-	["{npc:3065}: the first {item:15914}"] = "",
+	["{npc:3065}: the first {item:15914}"] = "{npc:3065}: первый {item:15914}",
 
 	-- Step 7: Adult Plainstrider
 	-- {area:222} Bloodhoof Village
 	-- plural, as words: Adult Plainstriders = {npc:2956} Adult Plainstrider
-	["Adult Plainstriders (level 6-7) walk the plains south-west and north-west of {area:222}. The rod's channel only works on a living beast, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. A plainstrider flees at 25% health, so damaging it first loses it. Each rod goes back to Yaw."] = "",
+	["Adult Plainstriders (level 6-7) walk the plains south-west and north-west of {area:222}. The rod's channel only works on a living beast, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. A plainstrider flees at 25% health, so damaging it first loses it. Each rod goes back to Yaw."] = "Взрослые долгоноги (6–7-й уровень) бродят по равнинам к юго-западу и северо-западу от поселения {area:222}. Хлыст действует только на живого зверя. Стойте неподвижно, пока он вас бьет: если вы сдвинетесь, ударите в ответ или кто-то вам поможет, приручение прервется и один из немногих зарядов пропадет. Если заряды закончатся, придется заново взять задание. Не бейте долгонога перед приручением: при 25% здоровья он убежит, и вы его упустите. Каждый хлыст верните Йо.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living plainstrider"] = "",
+	["Use the {item:15914} on a living plainstrider"] = "Выберите живого долгонога и примените {item:15914}",
 
 	-- Step 8: Prairie Stalker
 	-- {spell:2641} Dismiss Pet · {area:222} Bloodhoof Village
 	-- plural, as words: Prairie Stalkers = {npc:2959} Prairie Stalker
-	["Dismiss the plainstrider first (right-click the pet portrait, {spell:2641}): a released practice pet may attack you. Prairie Stalkers (level 7-8) roam the grass north of {area:222}."] = "",
+	["Dismiss the plainstrider first (right-click the pet portrait, {spell:2641}): a released practice pet may attack you. Prairie Stalkers (level 7-8) roam the grass north of {area:222}."] = "Сначала прогоните долгонога (щелкните правой кнопкой по портрету питомца и выберите {spell:2641}): отпущенный учебный питомец может напасть на вас. Луговые охотники (7–8-й уровень) бродят в траве к северу от поселения {area:222}.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living stalker"] = "",
+	["Use the {item:15914} on a living stalker"] = "Выберите живого лугового охотника и примените {item:15914}",
 
 	-- Step 9: Swoop
 	-- {npc:2970} Swoop
 	-- plural, as words: Swoops = {npc:2970} Swoop · Taloned Swoops = {npc:2971} Taloned Swoop
-	["Dismiss the stalker. Swoops (level 7-9) glide over the plains north-west and north-east of Bloodhoof; the Taloned Swoops do not count. A {npc:2970}'s knockdown breaks the channel, but it lands only once per channel: start the rod just after it has used it."] = "",
+	["Dismiss the stalker. Swoops (level 7-9) glide over the plains north-west and north-east of Bloodhoof; the Taloned Swoops do not count. A {npc:2970}'s knockdown breaks the channel, but it lands only once per channel: start the rod just after it has used it."] = "Прогоните лугового охотника. Перепелятники (7–9-й уровень) парят над равнинами к северо-западу и северо-востоку от деревни Кровавого Копыта. Когтистые перепелятники не засчитываются. {npc:2970} может сбить вас с ног и прервать приручение, но за время приручения этот прием срабатывает лишь раз. Примените хлыст сразу после того, как птица использует прием.",
 	-- {item:15914} Taming Rod · {npc:2970} Swoop
-	["Use the {item:15914} on a living {npc:2970}"] = "",
+	["Use the {item:15914} on a living {npc:2970}"] = "Выберите живую цель — {npc:2970} — и примените {item:15914}",
 
 	-- Step 10: Holt Thunderhorn in Thunder Bluff
 	-- {npc:3039} Holt Thunderhorn · {zone:1456} Thunder Bluff
-	["{npc:3039} in {zone:1456}"] = "",
+	["{npc:3039} in {zone:1456}"] = "{zone:1456}: {npc:3039}",
 	-- {zone:1456} Thunder Bluff · {npc:3039} Holt Thunderhorn · {area:1641} Hunter Rise · {npc:10086} Hesuwa Thunderhorn
-	["Head north to {zone:1456} and take a lift up. {npc:3039} stands with the hunter trainers on {area:1641}; {npc:10086}, the pet trainer, is nearby."] = "",
+	["Head north to {zone:1456} and take a lift up. {npc:3039} stands with the hunter trainers on {area:1641}; {npc:10086}, the pet trainer, is nearby."] = "Идите на север до города {zone:1456} и поднимитесь на подъемнике. Ваша цель — {area:1641}. Там с учителями охотников стоит {npc:3039}, а рядом — учитель питомцев {npc:10086}.",
 
 	-- Step 11: Elayaa Easewind
 	-- {npc:254084} Elayaa Easewind · {zone:2521} Zephras Isle · {area:16638} Valanaar · {quest:94007} Taming the Beast
@@ -93,12 +93,12 @@ return {
 	-- {npc:252389} Quel'ana Quickgale · {area:16638} Valanaar · {npc:254411} Quel'dora Quickgale
 	["{npc:252389} stands with the trainers by {area:16638}'s west gate, {npc:254411} beside her."] = "{npc:252389} стоит с наставниками у западных ворот ({area:16638}), рядом с ней – {npc:254411}.",
 	-- {npc:252389} Quel'ana Quickgale · {item:15914} Taming Rod
-	["{npc:252389}: the first {item:15914}"] = "",
+	["{npc:252389}: the first {item:15914}"] = "{npc:252389}: первый {item:15914}",
 
 	-- Step 13: Windsong Crawler
 	-- {area:16638} Valanaar
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "",
+	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "Крабы Песни Ветра живут только у воды. Ближайшие снуют среди других крабов на берегу к юго-западу от поселения {area:16638}. Хлыст действует только на живого краба. Стойте неподвижно, пока он вас бьет: если вы сдвинетесь, ударите в ответ или кто-то вам поможет, приручение прервется и заряд пропадет. Убийство не засчитывается.",
 	-- {item:267272} Taming Rod
 	["Use the {item:267272} on a living crawler"] = "Используйте {item:267272} на живом ползуне",
 	-- {npc:254588} Windsong Crawler
@@ -109,7 +109,7 @@ return {
 	-- plural, as words: Ornery Galestriders = {npc:251707} Ornery Galestrider
 	["Dismiss the crawler first (right-click the pet portrait, {spell:2641}). Ornery Galestriders graze in the {area:16626}, the fields a short walk west and south-west of {area:16638}."] = "Сначала отпустите ползуна (щёлкните правой кнопкой по портрету питомца, {spell:2641}). Сварливые бегуны бурь пасутся в местности {area:16626} – на полях недалеко к западу и юго-западу от {area:16638}.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living galestrider"] = "",
+	["Use the {item:15914} on a living galestrider"] = "Выберите живого буренога и примените {item:15914}",
 	-- {npc:251707} Ornery Galestrider
 	["Tame {npc:251707}"] = "Приручить: {npc:251707}",
 
@@ -118,7 +118,7 @@ return {
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha
 	["Dismiss the galestrider. Vuldren Alphas hunt in the same {area:16626}, a little further south."] = "Отпустите бегуна бурь. Вожаки вулдренов охотятся там же ({area:16626}), чуть дальше к югу.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living alpha"] = "",
+	["Use the {item:15914} on a living alpha"] = "Выберите живого вожака и примените {item:15914}",
 	-- {npc:250874} Vuldren Alpha
 	["Tame {npc:250874}"] = "Приручить: {npc:250874}",
 	-- {npc:254411} Quel'dora Quickgale · {spell:5149} Beast Training
@@ -131,22 +131,22 @@ return {
 	["Tame a beast of your level to keep"] = "Приручите зверя своего уровня, чтобы оставить его",
 	-- {area:362} Razor Hill · {zone:1411} Durotar · {area:367} Sen'jin Village · {zone:1454} Orgrimmar · {zone:1413} Barrens
 	-- plural, as words: Durotar Tigers = {npc:3121} Durotar Tiger · Venomtail Scorpids = {npc:3127} Venomtail Scorpid
-	["Near {area:362}: Durotar Tigers (cats, level 7-8) roam the south of {zone:1411}, from {area:367} down the coast; Venomtail Scorpids (9-10) the north-west toward {zone:1454}; at 11-12, Savannah Huntresses (cats) prowl the plains around the Crossroads in the {zone:1413}."] = "",
+	["Near {area:362}: Durotar Tigers (cats, level 7-8) roam the south of {zone:1411}, from {area:367} down the coast; Venomtail Scorpids (9-10) the north-west toward {zone:1454}; at 11-12, Savannah Huntresses (cats) prowl the plains around the Crossroads in the {zone:1413}."] = "Окрестности поселения {area:362}. Дуротарские тигры (кошки, 7–8-й уровень) бродят по югу зоны {zone:1411}, от поселения {area:367} дальше на юг вдоль побережья. Ядохвостые скорпиды (9–10-й уровень) водятся на северо-западе, по пути в город {zone:1454}. На 11–12-м уровне ищите охотниц саванны (кошек) на равнинах вокруг Перекрестка в зоне {zone:1413}.",
 	-- {zone:1412} Mulgore · {zone:1413} Barrens
 	-- plural, as words: Flatland Prowlers = {npc:3566} Flatland Prowler · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
-	["Near Bloodhoof: Flatland Prowlers (cats, level 9) and Prairie Wolf Alphas (wolves, 9-10) roam the plains of northern {zone:1412}; at 11-12, Savannah Huntresses (cats) prowl around the Crossroads in the {zone:1413}."] = "",
+	["Near Bloodhoof: Flatland Prowlers (cats, level 9) and Prairie Wolf Alphas (wolves, 9-10) roam the plains of northern {zone:1412}; at 11-12, Savannah Huntresses (cats) prowl around the Crossroads in the {zone:1413}."] = "Окрестности деревни Кровавого Копыта. Равнинные охотники (кошки, 9-й уровень) и вожаки луговых волков (волки, 9–10-й уровень) бродят по северным равнинам зоны {zone:1412}. На 11–12-м уровне ищите охотниц саванны (кошек) вокруг Перекрестка в зоне {zone:1413}.",
 	-- {area:16638} Valanaar · {area:16626} Gustberry Lowlands · {zone:2521} Zephras Isle
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha · Shriekling Matriarchs = {npc:253283} Shriekling Matriarch · Shadowgale Urseras = {npc:250927} Shadowgale Ursera
 	["Near {area:16638}: Vuldren Alphas (level 10), the beast of your last practice tame, hunt the {area:16626}; Shriekling Matriarchs (raptors, level 9) nest just west of {area:16638}; Shadowgale Urseras (bears, 10-11) roam the north of {zone:2521}."] = "Рядом с {area:16638}: вожаки вульдренов (10-й уровень) — зверь вашего последнего тренировочного приручения — охотятся в местности {area:16626}; матриархи визгунов (ящеры, 9-й уровень) гнездятся сразу к западу от {area:16638}; урсеры Теневого Шквала (медведи, 10–11) бродят на севере зоны {zone:2521}.",
 	-- {spell:1584} Feed Pet · {npc:6928} Innkeeper Grosk · {area:362} Razor Hill · {npc:3025} Kaga Mistrunner · {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle
-	["{spell:1584}: open your spellbook, cast {spell:1584} and click a food your pet's family eats (the pet's tooltip lists them: cats eat meat and fish, boars almost anything). Raw meat looted from beasts counts. To buy: Grimtak the butcher and {npc:6928} in {area:362} sell meat, {npc:3025} in {zone:1456} and the innkeepers on {zone:2521} too; Bloodhoof's innkeeper and bakers sell bread. Food near the pet's level makes it happiest; much lower food gives about half. You cannot feed in combat."] = "",
+	["{spell:1584}: open your spellbook, cast {spell:1584} and click a food your pet's family eats (the pet's tooltip lists them: cats eat meat and fish, boars almost anything). Raw meat looted from beasts counts. To buy: Grimtak the butcher and {npc:6928} in {area:362} sell meat, {npc:3025} in {zone:1456} and the innkeepers on {zone:2521} too; Bloodhoof's innkeeper and bakers sell bread. Food near the pet's level makes it happiest; much lower food gives about half. You cannot feed in combat."] = "{spell:1584}: откройте книгу заклинаний, примените {spell:1584} и щелкните по еде, подходящей семейству питомца. Рацион указан в подсказке питомца: кошки едят мясо и рыбу, вепри — почти всё. Сырое мясо, добытое со зверей, тоже подходит. Мясо продают мясник Гримтак и {npc:6928} ({area:362}), {npc:3025} ({zone:1456}), а также хозяева таверн в зоне {zone:2521}. В деревне Кровавого Копыта хозяин таверны и пекари продают хлеб. Еда, близкая по уровню к питомцу, повышает его настроение сильнее всего. Если уровень еды намного ниже, прибавка примерно вдвое меньше. В бою кормить питомца нельзя.",
 	["Happiness: the face on the pet frame. An unhappy pet does three quarters of its damage, a happy one a quarter more. Happiness drains slowly, faster when the pet dies; a pet left unhappy too long can run away."] = "Настроение: лицо на рамке питомца. Недовольный питомец наносит три четверти урона, довольный — на четверть больше. Настроение медленно падает, а при смерти питомца — быстрее; питомец, слишком долго остающийся недовольным, может сбежать.",
 	-- {spell:5149} Beast Training
 	["Loyalty grows with time and kills. Each loyalty rank raises the training points you spend in {spell:5149} (pet level times loyalty rank minus one)."] = "Преданность растет со временем и с убийствами. Каждый ранг преданности увеличивает очки обучения, которые вы тратите в {spell:5149} (уровень питомца, умноженный на ранг преданности минус один).",
 	-- {spell:5149} Beast Training · {npc:9987} Shoja'my · {area:362} Razor Hill · {npc:265756} Genn Fairweather · {zone:2521} Zephras Isle · {npc:9988} Xon'cha · {zone:1454} Orgrimmar
-	["{spell:5149} (spellbook, General tab) teaches your current pet the abilities you know. To learn a new ability or rank: leave your pet with a stable master ({npc:9987} in {area:362}, Seikwa at Bloodhoof, {npc:265756} on {zone:2521}, {npc:9988} in {zone:1454}), tame a beast that has it (its pet spellbook tab shows what it knows), use the ability in fights until the game says you learned it, then take your own pet back and teach it with {spell:5149}. A pet holds four active abilities at most."] = "",
+	["{spell:5149} (spellbook, General tab) teaches your current pet the abilities you know. To learn a new ability or rank: leave your pet with a stable master ({npc:9987} in {area:362}, Seikwa at Bloodhoof, {npc:265756} on {zone:2521}, {npc:9988} in {zone:1454}), tame a beast that has it (its pet spellbook tab shows what it knows), use the ability in fights until the game says you learned it, then take your own pet back and teach it with {spell:5149}. A pet holds four active abilities at most."] = "{spell:5149} (книга заклинаний, вкладка «Общие») позволяет обучать текущего питомца известным вам способностям. Чтобы освоить новую способность или новый уровень способности, оставьте питомца у смотрителя стойл: {npc:9987} ({area:362}), Сейква (деревня Кровавого Копыта), {npc:265756} ({zone:2521}) или {npc:9988} ({zone:1454}). Приручите зверя с нужной способностью: его умения видны на вкладке питомца в книге заклинаний. Используйте способность в боях, пока не появится сообщение, что вы ее изучили. Затем заберите своего питомца и обучите его с помощью умения {spell:5149}. У питомца может быть не более четырех активных способностей.",
 	-- {spell:1853} Growl · {area:362} Razor Hill · {npc:3688} Reban Freerunner · {npc:10088} Xao'tsu · {zone:1454} Orgrimmar · {object:172958} Valley of Honor · {npc:10086} Hesuwa Thunderhorn · {zone:1456} Thunder Bluff · {area:1641} Hunter Rise · {npc:254411} Quel'dora Quickgale · {area:16638} Valanaar · {area:75} Stonard · {object:3202} Grom'gol
-	["Pet trainers sell {spell:1853} ranks and resistances. Horde: Harruk in {area:362}, {npc:3688} at Bloodhoof, {npc:10088} in {zone:1454}'s {object:172958}, {npc:10086} on {zone:1456}'s {area:1641}, {npc:254411} in {area:16638}, later Grokor in {area:75} and Zudd at {object:3202}."] = "",
+	["Pet trainers sell {spell:1853} ranks and resistances. Horde: Harruk in {area:362}, {npc:3688} at Bloodhoof, {npc:10088} in {zone:1454}'s {object:172958}, {npc:10086} on {zone:1456}'s {area:1641}, {npc:254411} in {area:16638}, later Grokor in {area:75} and Zudd at {object:3202}."] = "Учителя питомцев за плату обучают разным уровням способности {spell:1853} и умениям сопротивления. У Орды это Харрук ({area:362}), {npc:3688} (деревня Кровавого Копыта), {npc:10088} ({zone:1454}, {object:172958}), {npc:10086} ({zone:1456}, {area:1641}), {npc:254411} ({area:16638}), а позже — Грокор ({area:75}) и Зудд ({object:3202}).",
 	-- {spell:883} Call Pet · {spell:2641} Dismiss Pet · {spell:982} Revive Pet · {spell:136} Mend Pet
 	["{spell:883}, {spell:2641} and {spell:982} are in your spellbook now; {spell:136} comes from your trainer at 12. A dead pet needs {spell:982}; one that is away more than about 100 yards is dismissed and comes back with {spell:883}."] = "{spell:883}, {spell:2641} и {spell:982} теперь есть в вашей книге заклинаний; {spell:136} можно получить у учителя на 12-м уровне. Погибшему питомцу нужно {spell:982}; питомец, удалившийся более чем примерно на 100 метров, отзывается и возвращается через {spell:883}.",
 

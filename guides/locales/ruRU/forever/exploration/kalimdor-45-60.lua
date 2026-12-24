@@ -83,7 +83,7 @@ return {
 	-- Step 14: Mount Hyjal (1/2)
 	["9 areas to discover here. Its creatures are level 54-60."] = "Здесь нужно открыть 9 местностей. Существа здесь 54-60-го уровня.",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge · {npc:11188} Evie Whirlbrew · {area:2255} Everlook
-	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. Elite demons line the gorge: {npc:11188} in {area:2255} offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."] = "",
+	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. Elite demons line the gorge: {npc:11188} in {area:2255} offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."] = "{zone:2482} — зона Forever для прокачки на высоких уровнях. Из зоны {zone:1452} сюда ведет южное ущелье {area:2256}. Вдоль ущелья стоят элитные демоны. В городе {area:2255} вас ждет {npc:11188} с заданием «Покров зимней глуши» (уровень 55+). В награду вы получите зелья покрова Зимних Ключей, с которыми сможете безопасно проехать мимо демонов.",
 	-- {area:16849} Summit of Eternity · {npc:41861} Fayran Elthas · {area:16853} Tainted Foothills
 	["Flight paths here: {area:16849} ({npc:41861}), {area:16853} (Bluebell)."] = "Маршруты полета здесь: {area:16849} ({npc:41861}), {area:16853} (Колокольчик).",
 

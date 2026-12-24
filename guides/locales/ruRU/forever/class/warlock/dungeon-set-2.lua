@@ -12,17 +12,17 @@ return {
 
 	-- Step 1: Deliana
 	-- {area:2279} Stratholme · {npc:230319} Deliana · {object:171709} High Seat
-	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "",
+	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "Начальные задания можно выполнить в одиночку, если купить передаваемые части комплекта. Начиная с подземелья {area:2279}, готовьтесь к походам в группе и боям с элитными противниками. {npc:230319} стоит в тронном зале короля Магни — {object:171709}.",
 	-- {item:16703} Dreadmist Bracers
-	["Bring {item:16703} and 20 gold. Check your bank first."] = "",
+	["Bring {item:16703} and 20 gold. Check your bank first."] = "Возьмите с собой {item:16703} и 20 золотых. Сначала проверьте банк.",
 	-- {item:16006} Delicate Arcanite Converter · {item:16203} Greater Eternal Essence · {item:13423} Stonescale Oil · {item:22014} Hallowed Brazier
-	["For Mux, pack a {item:16006}, 4 {item:16203}, 10 {item:13423} and 40 gold. Allow 40 gold for the rod and up to 134 gold for the {item:22014}."] = "",
+	["For Mux, pack a {item:16006}, 4 {item:16203}, 10 {item:13423} and 40 gold. Allow 40 gold for the rod and up to 134 gold for the {item:22014}."] = "Для Мукса возьмите: {item:16006} — 1 шт., {item:16203} — 4 шт., {item:13423} — 10 шт. и 40 золотых. Предусмотрите ещё две траты: жезл — 40 золотых, {item:22014} — до 134 золотых.",
 	-- {item:16703} Dreadmist Bracers
-	["Buy {item:16703} if you want to skip the run"] = "",
+	["Buy {item:16703} if you want to skip the run"] = "Если не хотите идти в подземелье, купите {item:16703}",
 
 	-- Step 2: Mokvar
 	-- {area:2279} Stratholme · {npc:230317} Mokvar · {object:172957} Valley of Wisdom
-	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230317} stands in Grommash Hold, in the {object:172957}."] = "",
+	["The opening quests are solo if you buy the tradeable pieces. From {area:2279} onwards, plan for group runs and elite fights. {npc:230317} stands in Grommash Hold, in the {object:172957}."] = "Начальные задания можно выполнить в одиночку, если купить передаваемые части комплекта. Начиная с подземелья {area:2279}, готовьтесь к походам в группе и боям с элитными противниками. {npc:230317} стоит в крепости Громмаш (район — {object:172957}).",
 
 	-- Step 3: Winterspring Blood Samples
 	-- plural, as words: Winterspring Blood Samples = {item:21928} Winterspring Blood Sample
@@ -40,38 +40,38 @@ return {
 
 	-- Step 5: Upper Blackrock Spire: Dreadmist Bracers
 	-- {area:1583} Blackrock Spire · {item:16703} Dreadmist Bracers
-	["Upper {area:1583}: {item:16703}"] = "",
+	["Upper {area:1583}: {item:16703}"] = "{area:1583}, верхняя часть: {item:16703}",
 	-- {area:254} Blackrock Mountain
-	["Inside {area:254}, take the high portal and go up."] = "",
+	["Inside {area:254}, take the high portal and go up."] = "{area:254}: внутри войдите в верхний портал и поднимайтесь.",
 	-- {area:1583} Blackrock Spire · {npc:9817} Blackhand Dreadweaver · {item:16703} Dreadmist Bracers
-	["Upper {area:1583} (high portal): kill {npc:9817} for {item:16703}, or buy it at auction"] = "",
-	["Check your bank first. Only fight in a group."] = "",
+	["Upper {area:1583} (high portal): kill {npc:9817} for {item:16703}, or buy it at auction"] = "{area:1583}, верхняя часть (верхний портал). Цель — {npc:9817}, добыча — {item:16703}. Можно купить на аукционе",
+	["Check your bank first. Only fight in a group."] = "Сначала проверьте банк. Вступайте в бой только в группе.",
 
 	-- Step 6: Back to Ironforge
 	-- {zone:1455} Ironforge
-	["Back to {zone:1455}"] = "",
+	["Back to {zone:1455}"] = "Назад в {zone:1455}",
 	-- {area:2255} Everlook · {area:442} Auberdine · {area:150} Menethil Harbor · {zone:1455} Ironforge
-	["Fly from {area:2255} to {area:442}. Take the boat to {area:150}, then fly to {zone:1455}"] = "",
+	["Fly from {area:2255} to {area:442}. Take the boat to {area:150}, then fly to {zone:1455}"] = "Летите по маршруту {area:2255} → {area:442}. Пересядьте на корабль: пункт назначения — {area:150}, затем летите в {zone:1455}",
 
 	-- Step 7: Deliana: A Supernatural Device
-	["Bring the samples and 20 gold. Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "",
+	["Bring the samples and 20 gold. Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "Принесите образцы и 20 золотых. Снимите нужные части комплекта или заберите их из банка и положите в сумки. Запасные экземпляры, которые хотите сохранить, оставьте в банке.",
 
 	-- Step 9: Back to Orgrimmar
 	-- {zone:1454} Orgrimmar
-	["Back to {zone:1454}"] = "",
+	["Back to {zone:1454}"] = "Назад в {zone:1454}",
 	-- {area:3425} Cenarion Hold · {zone:1454} Orgrimmar
-	["Take the flight from {area:3425} to {zone:1454}"] = "",
+	["Take the flight from {area:3425} to {zone:1454}"] = "Летите по маршруту {area:3425} → {zone:1454}",
 
 	-- Step 11: Parts for Mux
-	["Parts for Mux"] = "",
+	["Parts for Mux"] = "Детали для Мукса",
 	-- {item:9061} Goblin Rocket Fuel
-	["Pack spare {item:9061} for the Distiller."] = "",
+	["Pack spare {item:9061} for the Distiller."] = "Возьмите с запасом топливо для дистиллятора — {item:9061}.",
 	-- {item:16006} Delicate Arcanite Converter
-	["Get a {item:16006} from an engineer or at auction"] = "",
+	["Get a {item:16006} from an engineer or at auction"] = "Возьмите у инженера или купите на аукционе {item:16006}",
 	-- {item:16203} Greater Eternal Essence
-	["Get 4 {item:16203} from an enchanter or at auction"] = "",
+	["Get 4 {item:16203} from an enchanter or at auction"] = "Возьмите у зачаровывателя или купите на аукционе: {item:16203} — 4 шт.",
 	-- {item:13423} Stonescale Oil
-	["Get 10 {item:13423} from an alchemist or at auction"] = "",
+	["Get 10 {item:13423} from an alchemist or at auction"] = "Возьмите у алхимика или купите на аукционе: {item:13423} — 10 шт.",
 
 	-- Step 12: Mux Manascrambler
 	-- {area:976} Gadgetzan · {item:21946} Ectoplasmic Distiller · {item:22338} Volcanic Ash · {zone:1428} Burning Steppes
@@ -90,18 +90,18 @@ return {
 	-- Step 15: Scorched Ectoplasm
 	-- {area:2738} Southwind Village
 	-- plural, as words: Tortured Druids = {npc:12178} Tortured Druid
-	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "",
+	["Tortured Druids and Sentinels (level 55-57, not elite) haunt {area:2738}, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes."] = "{area:2738} — место, где бродят измученные друиды и часовые (55–57-й уровень, не элита). Когда они погибают, в бой могут вступить силитиды. Эктоплазма выпадает только в том случае, если призрак погиб в круге света от дистиллятора. Свечение держится несколько минут.",
 
 	-- Step 16: Frozen Ectoplasm and the Fel Elemental Rod
 	-- {item:21936} Frozen Ectoplasm · {item:21939} Fel Elemental Rod
 	["{item:21936} and the {item:21939}"] = "{item:21936} и {item:21939}",
 	-- {npc:7523} Suffering Highborne · {npc:7524} Anguished Highborne · {area:2251} Lake Kel'Theril · {npc:16015} Vi'el · {area:2256} Darkwhisper Gorge · {quest:8928} A Shifty Merchant
-	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "",
+	["The {npc:7523} and {npc:7524} around {area:2251} are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. {npc:16015} sells the rod (40 gold) in the cave at the mouth of {area:2256}, with elite demons in the gorge behind. {quest:8928} asks for the rod later, so buying it now saves a trip back."] = "Ориентир — {area:2251}: вокруг встречаются {npc:7523} и {npc:7524} (54–56-й уровень, не элита). Эктоплазма выпадает только в том случае, если призрак погиб в круге света от дистиллятора. {npc:16015} продаёт жезл за 40 золотых в пещере у входа в ущелье — {area:2256}. Дальше в ущелье стоят элитные демоны. Купите жезл сейчас, чтобы потом не возвращаться за ним для задания «{quest:8928}».",
 
 	-- Step 17: Stable Ectoplasm
 	-- {area:2272} Northdale
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant · Eyeless Watchers = {npc:8539} Eyeless Watcher · Death Singers = {npc:8542} Death Singer · Hate Shriekers = {npc:8541} Hate Shrieker
-	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "",
+	["Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around {area:2272} in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it."] = "Эктоплазма выпадает с незримых слуг, безглазых наблюдателей, певиц смерти и крикуний ненависти (55–59-й уровень, не элита). Их много на северо-востоке, в окрестностях долины {area:2272}. Эктоплазма выпадает только в том случае, если призрак погиб в круге света от дистиллятора. Свечение держится несколько минут. Под страхом от крикуний вы можете выбежать из круга.",
 
 	-- Step 18: Mux Manascrambler: Magma Lord Bokk
 	["Bring the distiller back with the ectoplasm: it is handed in too."] = "Принесите дистиллятор обратно вместе с эктоплазмой: его тоже сдают.",
@@ -118,39 +118,39 @@ return {
 
 	-- Step 21: Deliana: Just Compensation
 	-- {item:16702} Dreadmist Belt · {item:16705} Dreadmist Wraps
-	["Check your bank for {item:16702} and {item:16705}. Bring them in your bags."] = "",
+	["Check your bank for {item:16702} and {item:16705}. Bring them in your bags."] = "Проверьте, есть ли в банке {item:16702} и {item:16705}. Возьмите оба предмета с собой в сумках.",
 	-- {npc:16016} Anthion Harmon · {item:12810} Enchanted Leather · {item:14342} Mooncloth
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar · Cured Rugged Hides = {item:15407} Cured Rugged Hide
-	["For {npc:16016}, bring 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides."] = "",
+	["For {npc:16016}, bring 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides."] = "{npc:16016} ждёт от вас материалы: 3 слитка чёрного железа, {item:12810} — 20 шт., {item:14342} — 3 шт. и 4 обработанные грубые шкуры.",
 	-- {item:16702} Dreadmist Belt
-	["Buy {item:16702} if you want to skip the run"] = "",
+	["Buy {item:16702} if you want to skip the run"] = "Если не хотите идти в подземелье, купите {item:16702}",
 	-- {item:16705} Dreadmist Wraps
-	["Buy {item:16705} if you want to skip the run"] = "",
+	["Buy {item:16705} if you want to skip the run"] = "Если не хотите идти в подземелье, купите {item:16705}",
 
 	-- Step 22: Stratholme: Dreadmist Belt
 	-- {item:12382} Key to the City · {area:2625} Eastwall Gate
-	["The {item:12382} opens {area:2625}."] = "",
+	["The {item:12382} opens {area:2625}."] = "{item:12382} открывает {area:2625}.",
 	-- {area:2279} Stratholme · {npc:10400} Thuzadin Necromancer · {item:16702} Dreadmist Belt
-	["{area:2279} (service gate): kill {npc:10400} for {item:16702}, or buy it at auction"] = "",
+	["{area:2279} (service gate): kill {npc:10400} for {item:16702}, or buy it at auction"] = "{area:2279} (служебный вход). Цель — {npc:10400}, добыча — {item:16702}. Можно купить на аукционе",
 
 	-- Step 23: Scholomance: Dreadmist Wraps
 	-- {item:13704} Skeleton Key
-	["One {item:13704} opens the gate for your group."] = "",
+	["One {item:13704} opens the gate for your group."] = "Чтобы открыть ворота всей группе, нужна всего одна {item:13704}.",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:10901} Lorekeeper Polkelt · {item:16705} Dreadmist Wraps
-	["{area:2057} ({area:2298}): kill {npc:10901} for {item:16705}, or buy it at auction"] = "",
+	["{area:2057} ({area:2298}): kill {npc:10901} for {item:16705}, or buy it at auction"] = "{area:2057} ({area:2298}). Цель — {npc:10901}, добыча — {item:16705}. Можно купить на аукционе",
 
 	-- Step 24: Deliana: exchange belt and gloves
 	-- {npc:230319} Deliana
-	["{npc:230319}: exchange belt and gloves"] = "",
-	["Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "",
+	["{npc:230319}: exchange belt and gloves"] = "{npc:230319}: обменяйте пояс и перчатки",
+	["Put worn or banked pieces in your bags. Bank any spares you want to keep."] = "Снимите нужные части комплекта или заберите их из банка и положите в сумки. Запасные экземпляры, которые хотите сохранить, оставьте в банке.",
 
 	-- Step 28: Mokvar: exchange belt and gloves
 	-- {npc:230317} Mokvar
-	["{npc:230317}: exchange belt and gloves"] = "",
+	["{npc:230317}: exchange belt and gloves"] = "{npc:230317}: обменяйте пояс и перчатки",
 
 	-- Step 29: Anthion Harmon
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme · {item:22115} Extra-Dimensional Ghost Revealer
-	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "",
+	["{npc:16016}'s ghost is on the bridge before {area:2279}'s main gate, and only the {item:22115} shows him."] = "{npc:16016} стоит призраком на мосту перед главными воротами в {area:2279}. Увидеть его позволяет только {item:22115}.",
 
 	-- Step 30: Dead Man's Plea
 	-- {quest:8945} Dead Man's Plea · {npc:16016} Anthion Harmon · {npc:16031} Ysida Harmon · {npc:10440} Baron Rivendare · {area:2279} Stratholme
@@ -160,33 +160,33 @@ return {
 	-- {area:2279} Stratholme
 	["{area:2279}: the Baron in 45 minutes"] = "{area:2279}: Барон за 45 минут",
 	-- {item:12382} Key to the City · {area:2625} Eastwall Gate · {npc:250660} The Baron · {item:16699} Dreadmist Leggings
-	["The {item:12382} opens {area:2625}. The gate inside starts the clock. {npc:250660} also drops the {item:16699} you need later."] = "",
+	["The {item:12382} opens {area:2625}. The gate inside starts the clock. {npc:250660} also drops the {item:16699} you need later."] = "{item:12382} открывает {area:2625}. Отсчёт времени начнётся, когда откроете ворота внутри. Среди добычи, которую оставляет {npc:250660}, есть и {item:16699} — они понадобятся позже.",
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare
-	["{area:2279} service gate: reach {npc:10440} within 45 minutes. Pull him before time runs out."] = "",
+	["{area:2279} service gate: reach {npc:10440} within 45 minutes. Pull him before time runs out."] = "{area:2279}, служебный вход: у вас 45 минут, чтобы добраться до босса. Ваша цель — {npc:10440}. Вступите с ним в бой до истечения времени.",
 	-- {npc:16031} Ysida Harmon
-	["Clear the ziggurats, Ramstein and the waves. Defeat the Baron and talk to {npc:16031} in his room."] = "",
+	["Clear the ziggurats, Ramstein and the waves. Defeat the Baron and talk to {npc:16031} in his room."] = "Зачистите зиккураты, убейте Рамштайна и отбейте волны противников. Победите Барона. В его комнате вас ждёт {npc:16031} — поговорите с ней.",
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare · {npc:16031} Ysida Harmon
-	["{area:2279} service gate: pull {npc:10440} within 45 minutes and rescue {npc:16031}"] = "",
+	["{area:2279} service gate: pull {npc:10440} within 45 minutes and rescue {npc:16031}"] = "{area:2279}, служебный вход: ваша цель — {npc:10440}. Вступите с ним в бой в течение 45 минут и спасите пленницу — {npc:16031}",
 	-- {npc:16031} Ysida Harmon
 	-- was: ["{npc:16031}, in the Baron's room"] = "{npc:16031} в комнате Барона"
-	["Talk to {npc:16031} in the Baron's room"] = "",
+	["Talk to {npc:16031} in the Baron's room"] = "В комнате Барона вас ждёт {npc:16031} — поговорите с ней",
 	["she gives you her locket"] = "она отдает вам свой медальон",
 
 	-- Step 32: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "Для задания {quest:8947} нужно 20 {item:12810}. Его делают зачарователи, и он есть на аукционе; {npc:14846} продает его на ярмарке Новолуния, которая встает по очереди в зонах {zone:1429} и {zone:1412}: идите туда, где она сейчас.",
 	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
-	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "{item:12810} ({npc:14846}, ярмарка Новолуния)",
 
 	-- Step 34: Supplies for Anthion's Strange Request
 	-- {quest:8947} Anthion's Strange Request
-	["Supplies for {quest:8947}"] = "",
+	["Supplies for {quest:8947}"] = "Припасы для задания «{quest:8947}»",
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar
-	["Bring 3 Dark Iron Bars from a miner or the auction house"] = "",
+	["Bring 3 Dark Iron Bars from a miner or the auction house"] = "Принесите 3 слитка чёрного железа. Возьмите их у горняка или купите на аукционе",
 	-- {item:14342} Mooncloth
-	["Bring 3 {item:14342} from a tailor or the auction house"] = "",
+	["Bring 3 {item:14342} from a tailor or the auction house"] = "Принесите материал от портного или с аукциона: {item:14342} — 3 шт.",
 	-- plural, as words: Cured Rugged Hides = {item:15407} Cured Rugged Hide
-	["Bring 4 Cured Rugged Hides from a leatherworker or the auction house"] = "",
+	["Bring 4 Cured Rugged Hides from a leatherworker or the auction house"] = "Принесите 4 обработанные грубые шкуры. Возьмите их у кожевника или купите на аукционе",
 
 	-- Step 35: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -197,72 +197,72 @@ return {
 	-- {npc:16016} Anthion Harmon · {item:21986} Banner of Provocation · {npc:16032} Falrin Treeshaper
 	["{npc:16016} sends his incomplete {item:21986} to {npc:16032} in the Athenaeum of Dire Maul West, a dungeon for a group of five."] = "{npc:16016} отправляет свой незавершенный {item:21986} к {npc:16032} в Атенеум Западного крыла Забытого Города — подземелье для группы из пяти.",
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune · Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Bring 4 Dark Runes and 8 Large Brilliant Shards to save a trip later."] = "",
+	["Bring 4 Dark Runes and 8 Large Brilliant Shards to save a trip later."] = "Возьмите 4 тёмные руны и 8 больших сверкающих осколков, чтобы потом за ними не возвращаться.",
 
 	-- Step 37: Dire Maul West: Falrin Treeshaper
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: {npc:16032}"] = "",
+	["Dire Maul West: {npc:16032}"] = "Западное крыло Забытого Города: {npc:16032}",
 	-- {item:18249} Crescent Key
-	["Bring the {item:18249} from Pusillin in Dire Maul East or a rogue who can pick the lock."] = "",
+	["Bring the {item:18249} from Pusillin in Dire Maul East or a rogue who can pick the lock."] = "Возьмите {item:18249} с Пузиллина в восточном крыле Забытого Города или пригласите разбойника, который сможет вскрыть замок.",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: find {npc:16032} in the Athenaeum"] = "",
+	["Dire Maul West: find {npc:16032} in the Athenaeum"] = "Западное крыло Забытого Города: в Атенеуме вас ждёт {npc:16032} — найдите его",
 
 	-- Step 38: Dire Maul West: Falrin's Vendetta
 	-- {quest:8949} Falrin's Vendetta
-	["Dire Maul West: {quest:8949}"] = "",
+	["Dire Maul West: {quest:8949}"] = "Западное крыло Забытого Города: {quest:8949}",
 	-- {quest:8949} Falrin's Vendetta
-	["Dire Maul West: accept {quest:8949} in the Athenaeum"] = "",
+	["Dire Maul West: accept {quest:8949} in the Athenaeum"] = "Западное крыло Забытого Города: примите в Атенеуме задание «{quest:8949}»",
 
 	-- Step 39: Dire Maul North: Ogre Warbeads
 	-- {item:21982} Ogre Warbeads
-	["Dire Maul North: {item:21982}"] = "",
-	["Spirestone ogres in Lower Blackrock Spire also drop the beads."] = "",
+	["Dire Maul North: {item:21982}"] = "Северное крыло Забытого Города: {item:21982}",
+	["Spirestone ogres in Lower Blackrock Spire also drop the beads."] = "Бусы также выпадают с огров из клана Черной Вершины в нижней части пика Чёрной горы.",
 	-- {item:21982} Ogre Warbeads
-	["Dire Maul North: kill Gordok ogres for 25 {item:21982}"] = "",
+	["Dire Maul North: kill Gordok ogres for 25 {item:21982}"] = "Северное крыло Забытого Города: убивайте огров из клана Гордок, пока не соберёте {item:21982} — 25 шт.",
 
 	-- Step 40: Dire Maul West: return to Falrin Treeshaper
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: return to {npc:16032}"] = "",
+	["Dire Maul West: return to {npc:16032}"] = "Западное крыло Забытого Города: вернитесь туда, где вас ждёт {npc:16032}",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: give the beads to {npc:16032} in the Athenaeum"] = "",
+	["Dire Maul West: give the beads to {npc:16032} in the Athenaeum"] = "Западное крыло Забытого Города: в Атенауме вас ждёт {npc:16032}. Отдайте ему бусы",
 
 	-- Step 41: Dire Maul West: The Instigator's Enchantment
 	-- {quest:8950} The Instigator's Enchantment
-	["Dire Maul West: {quest:8950}"] = "",
+	["Dire Maul West: {quest:8950}"] = "Западное крыло Забытого Города: {quest:8950}",
 	-- {quest:8950} The Instigator's Enchantment · {npc:16032} Falrin Treeshaper
-	["Dire Maul West: accept {quest:8950} from {npc:16032}"] = "",
+	["Dire Maul West: accept {quest:8950} from {npc:16032}"] = "Западное крыло Забытого Города: {npc:16032} даёт задание {quest:8950}. Примите его",
 	-- {item:22224} Jeering Spectre's Essence
 	-- plural, as words: Eldreth Seethers = {npc:11469} Eldreth Seether
-	["Dire Maul West: kill Eldreth Seethers for a {item:22224}"] = "",
+	["Dire Maul West: kill Eldreth Seethers for a {item:22224}"] = "Западное крыло Забытого Города: убивайте язвительных призраков Элдретара, пока не выпадет {item:22224}",
 
 	-- Step 42: Scholomance: Dark Runes
 	-- {area:2057} Scholomance
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune
-	["{area:2057}: Dark Runes"] = "",
+	["{area:2057}: Dark Runes"] = "{area:2057}: тёмные руны",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow
 	-- plural, as words: Dark Runes = {item:20520} Dark Rune
-	["{area:2057} ({area:2298}): kill necromancers and summoners for 4 Dark Runes or buy them at auction"] = "",
+	["{area:2057} ({area:2298}): kill necromancers and summoners for 4 Dark Runes or buy them at auction"] = "{area:2057} ({area:2298}): добудьте 4 тёмные руны с некромантов и призывателей или купите их на аукционе",
 
 	-- Step 43: Large Brilliant Shards
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Large Brilliant Shards"] = "",
+	["Large Brilliant Shards"] = "Большие сверкающие осколки",
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Get 8 Large Brilliant Shards from an enchanter or at auction"] = "",
+	["Get 8 Large Brilliant Shards from an enchanter or at auction"] = "Возьмите 8 больших сверкающих осколков у зачарователя или купите их на аукционе",
 
 	-- Step 44: Dire Maul West: return to the Athenaeum
-	["Dire Maul West: return to the Athenaeum"] = "",
+	["Dire Maul West: return to the Athenaeum"] = "Западное крыло Забытого Города: вернитесь в Атенаум",
 	-- {npc:16032} Falrin Treeshaper
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Bring 8 Large Brilliant Shards to {npc:16032}"] = "",
+	["Bring 8 Large Brilliant Shards to {npc:16032}"] = "{npc:16032} ждёт 8 больших сверкающих осколков. Принесите их ему",
 	-- {npc:16032} Falrin Treeshaper
-	["Dire Maul West: take the essence, runes and shards to {npc:16032}"] = "",
+	["Dire Maul West: take the essence, runes and shards to {npc:16032}"] = "Западное крыло Забытого Города: {npc:16032} ждёт сущность, руны и осколки. Отнесите их ему",
 
 	-- Step 45: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths
 	-- was: ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} завершает {item:21986}: установите его на Арене Закона в месте {area:1584}."
-	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "",
+	["{npc:16032} finishes the {item:21986}, for the Ring of Law in {area:1584}."] = "{npc:16032} завершает работу над знаменем: {item:21986} понадобится в Кольце Закона (подземелье {area:1584}).",
 	-- {quest:9015} The Challenge · {npc:16032} Falrin Treeshaper
-	["Dire Maul West: accept {quest:9015} from {npc:16032}"] = "",
+	["Dire Maul West: accept {quest:9015} from {npc:16032}"] = "Западное крыло Забытого Города: {npc:16032} даёт задание {quest:9015}. Примите его",
 
 	-- Step 46: Blackrock Depths: the Ring of Law
 	-- {area:1584} Blackrock Depths
@@ -272,39 +272,39 @@ return {
 	-- {item:21986} Banner of Provocation
 	["{item:21986}, in the ring"] = "{item:21986} в круге",
 	-- {area:1584} Blackrock Depths · {npc:16059} Theldren
-	["{area:1584} (lower portal): plant the banner during Grimstone's sentence in the Ring of Law and defeat {npc:16059}'s team"] = "",
+	["{area:1584} (lower portal): plant the banner during Grimstone's sentence in the Ring of Law and defeat {npc:16059}'s team"] = "{area:1584} (нижний портал): в Кольце Закона установите знамя, пока Мрачнокамень зачитывает приговор, и победите команду, которую возглавляет {npc:16059}",
 	-- {item:22047} Top Piece of Lord Valthalak's Amulet · {npc:16059} Theldren
-	["Loot the {item:22047} from {npc:16059}"] = "",
+	["Loot the {item:22047} from {npc:16059}"] = "{npc:16059}: заберите с тела {item:22047}",
 
 	-- Step 47: Anthion Harmon: Anthion's Parting Words
 	-- {npc:16016} Anthion Harmon · {area:2279} Stratholme
-	["The Ghost Revealer shows {npc:16016} on the bridge outside {area:2279}."] = "",
-	["Check your bank for boots, legs and shoulders. Bring them in your bags."] = "",
+	["The Ghost Revealer shows {npc:16016} on the bridge outside {area:2279}."] = "У входа в подземелье {area:2279} воспользуйтесь выявителем привидений: на мосту появится {npc:16016}.",
+	["Check your bank for boots, legs and shoulders. Bring them in your bags."] = "Проверьте, не лежат ли в банке сапоги, поножи и наплечники. Возьмите их с собой в сумках.",
 
 	-- Step 48: Stratholme: Dreadmist Sandals
 	-- {area:2279} Stratholme · {npc:10436} Baroness Anastari · {item:16704} Dreadmist Sandals
-	["{area:2279} (service gate): kill {npc:10436} for {item:16704}"] = "",
-	["Check your bank before you travel."] = "",
+	["{area:2279} (service gate): kill {npc:10436} for {item:16704}"] = "{area:2279} (служебный вход). Цель — {npc:10436}, добыча — {item:16704}",
+	["Check your bank before you travel."] = "Перед выходом проверьте банк.",
 
 	-- Step 49: Stratholme: Dreadmist Leggings
 	-- {area:2279} Stratholme · {npc:10440} Baron Rivendare · {item:16699} Dreadmist Leggings
-	["{area:2279} (service gate): kill {npc:10440} for {item:16699}"] = "",
+	["{area:2279} (service gate): kill {npc:10440} for {item:16699}"] = "{area:2279} (служебный вход). Цель — {npc:10440}, добыча — {item:16699}",
 
 	-- Step 50: Scholomance: Dreadmist Mantle
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:10503} Jandice Barov · {item:16701} Dreadmist Mantle
-	["{area:2057} ({area:2298}): kill {npc:10503} for {item:16701}"] = "",
+	["{area:2057} ({area:2298}): kill {npc:10503} for {item:16701}"] = "{area:2057} ({area:2298}). Цель — {npc:10503}, добыча — {item:16701}",
 
 	-- Step 56: Bodley
 	-- {npc:16033} Bodley · {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {quest:8961} Three Kings of Flame · {item:21987} Incendicite of Incendius · {npc:9017} Lord Incendius · {area:1584} Blackrock Depths · {item:21988} Ember of Emberseer · {npc:9816} Pyroguard Emberseer · {item:279415} Ash of Asharell · {npc:270451} Executor Asharell · {zone:1428} Burning Steppes · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
-	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:279415} ({npc:270451}, {zone:1428}) and a {item:22014} from the {faction:529}."] = "",
+	["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:279415} ({npc:270451}, {zone:1428}) and a {item:22014} from the {faction:529}."] = "{npc:16033} — призрак на уступе перед порталом в подземелье {area:1583}, высоко внутри горы ({area:254}). Увидеть его можно только с помощью выявителя привидений. Для задания {quest:8961} нужны {item:21987} ({npc:9017}, {area:1584}), {item:21988} ({npc:9816}, верхняя часть Вершины Черной горы), {item:279415} ({npc:270451}, {zone:1428}) и {item:22014} у фракции {faction:529}.",
 
 	-- Step 58: Honored with the Argent Dawn
 	-- {faction:529} Argent Dawn
 	["Honored with the {faction:529}"] = "«Уважение» у фракции {faction:529}",
 	-- {item:22014} Hallowed Brazier · {item:12846} Argent Dawn Commission · {area:2279} Stratholme · {area:2057} Scholomance · {area:2268} Light's Hope Chapel
-	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "",
+	["The {item:22014} is sold only at Honored. The Scourge drop Scourgestones for the Argent officers only while the {item:12846} is worn. Every Scourge kill in the Plaguelands counts, {area:2279} and {area:2057} undead give 5 each up to Honored, and {area:2268}'s dungeon quests give 100-200 each."] = "{item:22014} поступает в продажу только при уважении. Камни Плети для офицеров Серебряного Рассвета выпадают с бойцов Плети, только если на вас надет {item:12846}. В Чумных землях репутацию даёт каждый убитый боец Плети. В подземельях {area:2279} и {area:2057} каждая убитая нежить даёт 5 очков до уважения, а задания в подземелья из локации {area:2268} дают по 100–200 очков.",
 	-- {item:12846} Argent Dawn Commission
-	["{item:12846}, while you fight the Scourge"] = "",
+	["{item:12846}, while you fight the Scourge"] = "Пока сражаетесь с Плетью, на вас должен быть {item:12846}",
 
 	-- Step 59: Hallowed Brazier
 	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
@@ -312,152 +312,152 @@ return {
 
 	-- Step 60: Blackrock Depths: Lord Incendius
 	-- {area:1584} Blackrock Depths · {npc:9017} Lord Incendius · {object:174825} Black Anvil (no name in this language: may be words)
-	["{area:1584} (lower portal): kill {npc:9017} at the {object:174825}"] = "",
+	["{area:1584} (lower portal): kill {npc:9017} at the {object:174825}"] = "{area:1584} (нижний портал): ваша цель — {npc:9017}. Убейте его рядом с объектом {object:174825}",
 	-- {item:21987} Incendicite of Incendius
-	["Loot the {item:21987}"] = "",
+	["Loot the {item:21987}"] = "Заберите добычу: {item:21987}",
 
 	-- Step 61: Upper Blackrock Spire: Pyroguard Emberseer
 	-- {area:1583} Blackrock Spire · {npc:9816} Pyroguard Emberseer
-	["Upper {area:1583}: {npc:9816}"] = "",
+	["Upper {area:1583}: {npc:9816}"] = "{area:1583}, верхняя часть: {npc:9816}",
 	-- {area:1583} Blackrock Spire · {npc:9816} Pyroguard Emberseer
-	["Upper {area:1583} (high portal): kill {npc:9816}"] = "",
+	["Upper {area:1583} (high portal): kill {npc:9816}"] = "{area:1583}, верхняя часть (верхний портал): ваша цель — {npc:9816}. Убейте его",
 	-- {item:21988} Ember of Emberseer
-	["Loot the {item:21988}"] = "",
+	["Loot the {item:21988}"] = "Заберите добычу: {item:21988}",
 
 	-- Step 62: Executor Asharell
 	-- {npc:270451} Executor Asharell · {zone:1428} Burning Steppes · {item:279415} Ash of Asharell
-	["{npc:270451} (level 62 elite) stands in the south-east of the {zone:1428}: bring a group of five. He drops the {item:279415}, the quest's third piece."] = "",
+	["{npc:270451} (level 62 elite) stands in the south-east of the {zone:1428}: bring a group of five. He drops the {item:279415}, the quest's third piece."] = "{npc:270451} — элитный противник 62-го уровня на юго-востоке зоны {zone:1428}. Соберите группу из пяти игроков. С него выпадает {item:279415} — третий компонент для задания.",
 	-- {zone:1428} Burning Steppes · {npc:270451} Executor Asharell
-	["{zone:1428}: kill {npc:270451}"] = "",
+	["{zone:1428}: kill {npc:270451}"] = "{zone:1428}: ваша цель — {npc:270451}. Убейте его",
 	-- {item:279415} Ash of Asharell
-	["Loot the {item:279415}"] = "",
+	["Loot the {item:279415}"] = "Заберите добычу: {item:279415}",
 
 	-- Step 63: Bodley: Components of Importance
 	-- {npc:16033} Bodley
 	["{npc:16033}'s next task depends on your class: the piece the summoning brazier needs."] = "Следующее задание {npc:16033} зависит от вашего класса: это предмет, нужный для жаровни призыва.",
 	-- {item:22014} Hallowed Brazier · {npc:16033} Bodley
-	["Bring the {item:22014} to {npc:16033}"] = "",
+	["Bring the {item:22014} to {npc:16033}"] = "{npc:16033} ждёт жаровню. Принесите ему нужный предмет: {item:22014}",
 
 	-- Step 65: Components of Importance: Starbreeze Village Relic
 	-- {zone:1452} Winterspring · {area:2255} Everlook · {item:22227} Starbreeze Village Relic
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant · Frostmaul Preservers = {npc:7429} Frostmaul Preserver
 	["At the Frostmaul giants' gorge in southern {zone:1452}, south of {area:2255}, Frostmaul Giants and Frostmaul Preservers (level 59-60 elites) drop the {item:22227} (a rare drop: it can take dozens of kills). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one."] = "В ущелье великанов Ледяной Бури на юге зоны {zone:1452}, к югу от места {area:2255}, великаны Ледяной Бури и хранители Ледяной Бури (элита 59-60-го уровня) роняют {item:22227} (редкая добыча: может потребоваться несколько десятков убийств). Это элита: возьмите одного-двух друзей, если ваша экипировка не хороша. Падает только при наличии задания; каждый в группе с заданием может забрать по одному.",
 	-- {zone:1452} Winterspring · {item:22227} Starbreeze Village Relic
-	["{zone:1452}: kill Frostmaul giants and preservers for the {item:22227}"] = "",
+	["{zone:1452}: kill Frostmaul giants and preservers for the {item:22227}"] = "{zone:1452}: убивайте великанов и охранителей Ледяного Молота, пока не выпадет {item:22227}",
 
 	-- Step 67: The Left Piece of Lord Valthalak's Amulet
 	-- {npc:16033} Bodley · {item:22050} Brazier of Beckoning
-	["{npc:16033} gives you a {item:22050}. Bring it back with the amulet piece."] = "",
+	["{npc:16033} gives you a {item:22050}. Bring it back with the amulet piece."] = "{npc:16033} выдаст вам предмет {item:22050}. Верните его вместе с частью амулета.",
 
 	-- Step 68: Dire Maul East: Isalien
 	-- {npc:16097} Isalien
-	["Dire Maul East: {npc:16097}"] = "",
+	["Dire Maul East: {npc:16097}"] = "Восточное крыло Забытого Города: {npc:16097}",
 	-- {npc:16033} Bodley · {item:22050} Brazier of Beckoning · {npc:16097} Isalien · {npc:11492} Alzzin the Wildshaper
 	-- was: ["A dungeon run for a group of five. {npc:16033}'s {item:22050} calls {npc:16097} to the shrine by {npc:11492} at the end of Dire Maul East: clear the area first. Use the brazier there, kill {npc:16097} and loot the piece. She is an elite priestess spirit with a hippogryph at her side and strong heals: interrupt her or drain her mana. Keep the brazier: {npc:16033} wants it back with the piece."] = "Забег в подземелье группой из пяти. {item:22050} от {npc:16033} призывает {npc:16097} к святилищу возле {npc:11492} в конце восточной части Забытого города: сначала зачистите область. Используйте там жаровню, убейте {npc:16097} и заберите часть. Это элитный дух жрицы с гиппогрифом рядом и сильным исцелением: прерывайте ее или выжигайте ей ману. Сохраните жаровню: {npc:16033} хочет получить ее обратно вместе с частью."
-	["A dungeon run for a group of five. {npc:16033}'s {item:22050} calls {npc:16097} to the shrine by {npc:11492} at the end of Dire Maul East: clear the area first. She is an elite priestess spirit with a hippogryph at her side and strong heals: interrupt her or drain her mana. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22050} calls {npc:16097} to the shrine by {npc:11492} at the end of Dire Maul East: clear the area first. She is an elite priestess spirit with a hippogryph at her side and strong heals: interrupt her or drain her mana. Keep the brazier: {npc:16033} wants it back with the piece."] = "Соберите группу из пяти игроков для похода в подземелье. В конце восточного крыла Забытого Города найдите святилище рядом с местом, где стоит {npc:11492}. Сначала зачистите площадку. Вам понадобится {item:22050}, которую даёт {npc:16033}: с её помощью у святилища появится {npc:16097}. Это элитный дух жрицы с гиппогрифом. Она сильно лечит: прерывайте её заклинания или выжигайте ману. Сохраните жаровню: {npc:16033} ждёт её обратно вместе с частью амулета.",
 	-- {item:22050} Brazier of Beckoning · {npc:16097} Isalien
 	["{item:22050}: summons {npc:16097}"] = "{item:22050}: призывает {npc:16097}",
 	-- {npc:16097} Isalien
-	["Dire Maul East, shrine by Alzzin: use the brazier and kill {npc:16097}"] = "",
+	["Dire Maul East, shrine by Alzzin: use the brazier and kill {npc:16097}"] = "Восточное крыло Забытого Города, святилище у Алззина: используйте жаровню. Появится {npc:16097} — убейте её",
 	-- {item:21984} Left Piece of Lord Valthalak's Amulet
-	["Loot the {item:21984}"] = "",
+	["Loot the {item:21984}"] = "Заберите добычу: {item:21984}",
 
 	-- Step 70: I See Alcaz Island In Your Future...
 	-- {npc:16033} Bodley · {item:21984} Left Piece of Lord Valthalak's Amulet
-	["{npc:16033} gives back the {item:21984} when you accept this quest. Keep it for the right piece."] = "",
+	["{npc:16033} gives back the {item:21984} when you accept this quest. Keep it for the right piece."] = "Когда вы примете это задание, {npc:16033} вернёт вам часть амулета: {item:21984}. Сохраните её, чтобы соединить с правой частью.",
 
 	-- Step 71: Bloodkelp
 	-- {area:2079} Alcaz Island · {zone:1445} Dustwallow Marsh · {npc:16072} Tidelord Rrurgaz
 	["The Strashaz naga of {area:2079}, off the north-east coast of {zone:1445}, carry it (level 59-61 elites, and {npc:16072} at 62): bring a friend or two. The Baskets of Bloodkelp on the island give 1 to 3 each without a fight. Swim over from the coast north of Theramore; elite hydras roam the water."] = "Его носят наги Штрашаз в месте {area:2079}, у северо-восточного побережья зоны {zone:1445} (элита 59-61-го уровня и {npc:16072} 62-го): возьмите одного-двух друзей. Корзины с кровавой ламинарией на острове дают по 1-3 штуки без боя. Плывите с побережья к северу от Терамора; в воде бродят элитные гидры.",
 	-- {area:2079} Alcaz Island · {item:22094} Bloodkelp
-	["{area:2079}: gather 20 {item:22094} from baskets or Strashaz naga"] = "",
+	["{area:2079}: gather 20 {item:22094} from baskets or Strashaz naga"] = "{area:2079}: соберите в корзинах или добудьте с наг из клана Страшаз водоросли для задания: {item:22094} (20 шт.)",
 
 	-- Step 74: More Components of Importance: Soul Ashes of the Banished
 	-- {area:896} Purgation Isle · {zone:1424} Hillsbrad Foothills · {item:22229} Soul Ashes of the Banished
 	["At {area:896}, the island off the south coast of the {zone:1424}, the Condemned and Cursed undead (level 57-60 elites), thickest by the tower on the hill drop the {item:22229} (usually 5 to 15 kills; they stun, so a healer or dispeller helps). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one."] = "В месте {area:896}, на острове у южного побережья зоны {zone:1424}, проклятая и осужденная нежить (элита 57-60-го уровня), гуще всего у башни на холме, роняет {item:22229} (обычно 5-15 убийств; они оглушают, так что лекарь или рассеиватель поможет). Это элита: возьмите одного-двух друзей, если ваша экипировка не хороша. Падает только при наличии задания; каждый в группе с заданием может забрать по одному.",
 	-- {area:896} Purgation Isle · {item:22229} Soul Ashes of the Banished
-	["{area:896}: kill Condemned and Cursed undead for {item:22229}"] = "",
+	["{area:896}: kill Condemned and Cursed undead for {item:22229}"] = "{area:896}: убивайте осуждённую и проклятую нежить, пока не добудете {item:22229}.",
 
 	-- Step 77: Scholomance: Kormok
 	-- {npc:16033} Bodley · {item:22052} Brazier of Beckoning · {npc:16118} Kormok · {npc:10508} Ras Frostwhisper · {area:2057} Scholomance · {spell:27688} Bone Shield
 	-- was: ["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. Use the brazier there, kill {npc:16118} and loot the piece. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece. Then use the {item:21984} ({npc:16033} gave it back to you) to join the pieces into {item:22048}."] = "Забег в подземелье группой из пяти. {item:22052} от {npc:16033} призывает {npc:16118} в комнату {npc:10508} в подземелье {area:2057}: сначала зачистите комнату. Используйте там жаровню, убейте {npc:16118} и заберите часть. Это элитный дух огра, который постоянно поднимает скелетов: рассеивайте или развеивайте его {spell:27688} и быстро убейте его. После вайпа он остается: возвращайтесь, не призывая его снова. Сохраните жаровню: {npc:16033} хочет получить ее обратно вместе с частью. Затем используйте {item:21984} ({npc:16033} вернул его вам), чтобы соединить части в {item:22048}."
-	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "",
+	["A dungeon run for a group of five. {npc:16033}'s {item:22052} calls {npc:16118} to {npc:10508}'s room in {area:2057}: clear the room first. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his {spell:27688} and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: {npc:16033} wants it back with the piece."] = "Подземелье для группы из пяти игроков. Отправляйтесь в {area:2057} и сначала зачистите комнату, где стоит {npc:10508}. Используйте там предмет {item:22052}, который дал {npc:16033}: появится {npc:16118}. Это элитный дух огра, который постоянно поднимает скелетов. Снимайте с него эффект «{spell:27688}» рассеиванием или очищением и как можно быстрее убейте его. Если группа погибнет, он не исчезнет: возвращайтесь, повторный призыв не нужен. Сохраните жаровню: {npc:16033} ждёт её обратно вместе с частью амулета.",
 	-- {item:22052} Brazier of Beckoning · {npc:16118} Kormok
 	["{item:22052}: summons {npc:16118}"] = "{item:22052}: призывает {npc:16118}",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:10508} Ras Frostwhisper · {npc:16118} Kormok
-	["{area:2057} ({area:2298}), {npc:10508}'s room: use the brazier and kill {npc:16118}"] = "",
-	["Loot the right piece, use the left to join them"] = "",
+	["{area:2057} ({area:2298}), {npc:10508}'s room: use the brazier and kill {npc:16118}"] = "{area:2057} ({area:2298}): в комнате, где стоит {npc:10508}, используйте жаровню. Появится {npc:16118} — убейте его.",
+	["Loot the right piece, use the left to join them"] = "Заберите правую часть амулета и используйте левую, чтобы соединить их",
 	-- {item:22048} Lord Valthalak's Amulet
-	["Loot the right piece, use the left to join them into {item:22048}"] = "",
+	["Loot the right piece, use the left to join them into {item:22048}"] = "Заберите правую часть амулета и используйте левую, чтобы соединить их. Получится {item:22048}",
 
 	-- Step 79: Final Preparations
 	-- {item:13512} Flask of Supreme Power
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt
-	["Bring a {item:13512}. Scarshield Grunts only drop the bracers while you have this quest."] = "",
+	["Bring a {item:13512}. Scarshield Grunts only drop the bracers while you have this quest."] = "Возьмите с собой {item:13512}. Наручи выпадают с рубак из легиона Изрубленного Щита, только пока у вас есть это задание.",
 
 	-- Step 80: Blackrock Mountain: Scarshield Grunts
 	-- {area:254} Blackrock Mountain
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt
-	["{area:254}: Scarshield Grunts"] = "",
+	["{area:254}: Scarshield Grunts"] = "{area:254}: рубаки из легиона Изрубленного Щита",
 	-- {area:1583} Blackrock Spire
 	-- plural, as words: Scarshield Grunts = {npc:9043} Scarshield Grunt · Blackrock Bracers = {item:22138} Blackrock Bracer
-	["Kill Scarshield Grunts outside the {area:1583} portal for 40 Blackrock Bracers"] = "",
+	["Kill Scarshield Grunts outside the {area:1583} portal for 40 Blackrock Bracers"] = "Перед порталом в подземелье {area:1583} убивайте рубак из легиона Изрубленного Щита, пока не соберёте 40 наручей Черной горы",
 
 	-- Step 81: Flask of Supreme Power
 	-- {item:13512} Flask of Supreme Power
-	["Get a {item:13512} from an alchemist or at auction"] = "",
+	["Get a {item:13512} from an alchemist or at auction"] = "Возьмите у алхимика или купите на аукционе {item:13512}",
 
 	-- Step 82: Bodley: Final Preparations hand-in
 	-- {npc:16033} Bodley · {quest:8994} Final Preparations
-	["{npc:16033}: {quest:8994} hand-in"] = "",
+	["{npc:16033}: {quest:8994} hand-in"] = "{npc:16033}: сдайте {quest:8994}",
 	-- {item:13512} Flask of Supreme Power · {npc:16033} Bodley
-	["Bring the {item:13512} to {npc:16033}"] = "",
+	["Bring the {item:13512} to {npc:16033}"] = "Принесите {item:13512}. Получатель — {npc:16033}.",
 
 	-- Step 84: Upper Blackrock Spire: Lord Valthalak
 	-- {area:1583} Blackrock Spire · {npc:16042} Lord Valthalak
 	["Upper {area:1583}: {npc:16042}"] = "Верхняя часть {area:1583}: {npc:16042}",
-	["Kill Valthalak's shades quickly. In his last phase he hits the whole room hard."] = "",
+	["Kill Valthalak's shades quickly. In his last phase he hits the whole room hard."] = "Быстро убивайте тени Вальтхалака. В последней фазе он наносит большой урон всем в комнате.",
 	-- {npc:10430} The Beast
-	["Clear the room and kill {npc:10430} first. Use the completed amulet on Valthalak's corpse and speak to his spirit."] = "",
+	["Clear the room and kill {npc:10430} first. Use the completed amulet on Valthalak's corpse and speak to his spirit."] = "Сначала зачистите комнату и убейте босса: {npc:10430}. Используйте собранный амулет на теле Вальтхалака и поговорите с его духом.",
 	-- {npc:10363} General Drakkisath · {item:16700} Dreadmist Robe
-	["If you continue to {npc:10363}, look for {item:16700} for your last exchange."] = "",
+	["If you continue to {npc:10363}, look for {item:16700} for your last exchange."] = "Если пойдёте дальше, до босса {npc:10363}, проверьте добычу: для последнего обмена нужно {item:16700}.",
 	-- {item:22056} Brazier of Beckoning · {npc:10430} The Beast
 	["{item:22056}, in {npc:10430}'s room"] = "{item:22056} в комнате {npc:10430}",
 	-- {area:1583} Blackrock Spire · {npc:10430} The Beast · {npc:16042} Lord Valthalak
-	["Upper {area:1583} (high portal), {npc:10430}'s room: use the brazier and kill {npc:16042}"] = "",
+	["Upper {area:1583} (high portal), {npc:10430}'s room: use the brazier and kill {npc:16042}"] = "{area:1583}, верхняя часть (верхний портал): в комнате, где стоит {npc:10430}, используйте жаровню. Появится {npc:16042} — убейте его.",
 	-- {item:22048} Lord Valthalak's Amulet
 	["{item:22048}, on his corpse"] = "{item:22048} на его трупе",
 	-- {npc:16073} Spirit of Lord Valthalak
-	["Use the amulet on the corpse, then give it to the {npc:16073}"] = "",
+	["Use the amulet on the corpse, then give it to the {npc:16073}"] = "Используйте амулет на теле, затем отдайте его духу: {npc:16073}.",
 	-- {quest:8996} Return to Bodley · {npc:16073} Spirit of Lord Valthalak
-	["Accept {quest:8996} from the {npc:16073}"] = "",
+	["Accept {quest:8996} from the {npc:16073}"] = "{npc:16073} предложит задание {quest:8996}. Примите его.",
 
 	-- Step 85: Bodley: Back to the Beginning
 	-- {npc:16033} Bodley · {item:22056} Brazier of Beckoning
 	-- was: ["Hand {npc:16033} the {item:22056}."] = "Отдайте {npc:16033} {item:22056}."
-	["Give {npc:16033} the {item:22056}."] = "",
+	["Give {npc:16033} the {item:22056}."] = "Передайте {item:22056}. Получатель — {npc:16033}.",
 
 	-- Step 86: Deliana: Saving the Best for Last
 	-- {item:16698} Dreadmist Mask · {item:16700} Dreadmist Robe
-	["Check your bank for {item:16698} and {item:16700}. Bring them in your bags."] = "",
+	["Check your bank for {item:16698} and {item:16700}. Bring them in your bags."] = "Проверьте, есть ли в банке {item:16698} и {item:16700}. Возьмите оба предмета с собой в сумках.",
 
 	-- Step 87: Scholomance: Dreadmist Mask
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {npc:1853} Darkmaster Gandling · {item:16698} Dreadmist Mask
-	["{area:2057} ({area:2298}): kill {npc:1853} for {item:16698}"] = "",
+	["{area:2057} ({area:2298}): kill {npc:1853} for {item:16698}"] = "{area:2057} ({area:2298}). Цель — {npc:1853}, добыча — {item:16698}",
 
 	-- Step 88: Upper Blackrock Spire: Dreadmist Robe
 	-- {area:1583} Blackrock Spire · {item:16700} Dreadmist Robe
-	["Upper {area:1583}: {item:16700}"] = "",
+	["Upper {area:1583}: {item:16700}"] = "{area:1583}, верхняя часть: {item:16700}",
 	-- {area:1583} Blackrock Spire · {npc:10363} General Drakkisath · {item:16700} Dreadmist Robe
-	["Upper {area:1583} (high portal): kill {npc:10363} for {item:16700}"] = "",
+	["Upper {area:1583} (high portal): kill {npc:10363} for {item:16700}"] = "{area:1583}, верхняя часть (верхний портал). Цель — {npc:10363}, добыча — {item:16700}",
 
 	-- Step 89: Deliana: exchange helm and chest
 	-- {npc:230319} Deliana
-	["{npc:230319}: exchange helm and chest"] = "",
+	["{npc:230319}: exchange helm and chest"] = "{npc:230319}: обменяйте шлем и нагрудник",
 
 	-- Step 93: Mokvar: exchange helm and chest
 	-- {npc:230317} Mokvar
-	["{npc:230317}: exchange helm and chest"] = "",
+	["{npc:230317}: exchange helm and chest"] = "{npc:230317}: обменяйте шлем и нагрудник",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["40 Blackrock Bracers from the Blackrock orcs of {area:1583} (the Scarshield Grunts in the mountain's halls outside the portal, level 53-54 elites, drop them most often; Upper {area:1583}'s orcs better than Lower's), only while you have the quest, and a {item:13512} (alchemists make it at an alchemy lab; or the auction house)."] = "40 браслетов Черной горы с орков Черной горы в подземелье {area:1583} (чаще всего их роняют бугаи из клана Изрубленного Щита в залах горы перед порталом, элита 53-54-го уровня; орки верхней части {area:1583} лучше нижней), только пока у вас есть задание, и {item:13512} (алхимики делают его у алхимической лаборатории; или на аукционе).",

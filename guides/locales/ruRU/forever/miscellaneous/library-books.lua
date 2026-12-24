@@ -34,7 +34,7 @@ return {
 
 	-- Step 7: Silverpine Forest
 	-- {quest:78127} The Dalaran Digest · {area:233} Ambermill · {item:210177} Ataeric: On Arcane Curiosities · {area:228} Sepulcher
-	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "",
+	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "{quest:78127} лежит в деревне магов на юго-востоке Серебряного бора. Деревня — {area:233}. Для Орды: {item:210177} лежит в главном здании поселения {area:228}.",
 
 	-- Step 8: Tirisfal Glades
 	-- {area:159} Brill
@@ -63,7 +63,7 @@ return {
 	-- Step 13: Orgrimmar
 	-- {object:405149} Mural of Ta'zo (no name in this language: may be words) · {object:172961} Valley of Spirits
 	-- was: ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "{object:405149} — каменная плита, прислонённая к стене в {object:172961}, по пути к учителям магов. Используйте её, чтобы взять книгу."
-	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "",
+	["The {object:405149}, the stone tablet leaning against the wall in the {object:172961} on the way to the mage trainers, holds the book."] = "Книгу вы найдёте на каменной плите {object:405149}. Плита прислонена к стене по пути к учителям магов, в районе {object:172961}.",
 
 	-- Step 14: The library: first books
 	["The library: first books"] = "Библиотека: первые книги",
@@ -117,7 +117,7 @@ return {
 	-- Step 27: Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
 	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "С 20-го уровня, сдав 20 разных книг, получите от {npc:211033} {quest:79536}: {item:281634} или {item:281635}."
-	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "",
+	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "С 20-го уровня, если вы сдали 20 разных книг, библиотекарь предлагает задание {quest:79536}. Награда на выбор: {item:281634} или {item:281635}.",
 
 	-- Step 28: The Hinterlands
 	-- {area:353} Shadra'Alor · {zone:1425} The Hinterlands
@@ -148,7 +148,7 @@ return {
 	["The second {quest:79536}"] = "Второе задание {quest:79536}",
 	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
 	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "С 35-го уровня, если сдано 25 разных книг, {npc:211033} предлагает второе задание {quest:79536}: {item:277254}, {item:277258} или {item:277260} (можно надеть с 40-го уровня)."
-	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "",
+	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "С 35-го уровня, если вы сдали 25 разных книг, библиотекарь предлагает второе задание {quest:79536}. Награда на выбор: {item:277254}, {item:277258} или {item:277260}. Для экипировки нужен 40-й уровень.",
 
 	-- Step 37: Level 60 books: Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -184,13 +184,13 @@ return {
 	-- {npc:5497} Jennea Cannon
 	["The level 60 books: {npc:5497}"] = "Книги для 60-го уровня: {npc:5497}",
 	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell
-	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "Книги 60-го уровня принимает {npc:5497}, учительница магов в Святилище Магов. Рядом стоит {npc:211033}. Она предлагает задание на каждую книгу, пока та у вас в сумках. Принимайте и сдавайте задания по одному. Если не нашли книгу, пропустите её.",
 
 	-- Step 43: The level 60 books: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe
 	["The level 60 books: {npc:7825}"] = "Книги для 60-го уровня: {npc:7825}",
 	-- {npc:7825} Oran Snakewrithe · {npc:211022} Owen Thadd · {object:36082} Magic Quarter
-	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "Книги 60-го уровня принимает {npc:7825}. Рядом стоит {npc:211022}; оба находятся в районе {object:36082}. Он предлагает задание на каждую книгу, пока та у вас в сумках. Принимайте и сдавайте задания по одному. Если не нашли книгу, пропустите её.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At {area:233}, the mage village in south-eastern Silverpine."] = "В {area:233}, деревня магов в юго-восточной части Серебристого бора.",

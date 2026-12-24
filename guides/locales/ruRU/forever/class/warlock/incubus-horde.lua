@@ -13,42 +13,42 @@ return {
 	-- Step 1: Devourer of Souls (Orgrimmar)
 	-- {npc:5875} Gan'rul Bloodeye · {object:172960} Cleft of Shadow · {object:172982} Valley of Strength · {npc:5909} Cazul · {npc:5675} Carendin Halgar · {zone:1458} Undercity · {quest:1507} Devourer of Souls · {zone:1454} Orgrimmar
 	["At 20 {npc:5875}, in the {object:172960} under the {object:172982}, sends you to {npc:5909} a few steps away. Two trainers start these demons, {npc:5875} here and {npc:5675} in the {zone:1458}, and you can take only one; this guide follows whichever {quest:1507} you took. {npc:5909} offers both of {zone:1454}'s branches: take both."] = "На 20-м уровне {npc:5875} ({object:172960} под районом {object:172982}) отправит вас в нескольких шагах отсюда: {npc:5909}. Задания на этих демонов дают два учителя – {npc:5875} здесь и {npc:5675} ({zone:1458}), – и можно взять только одно; гайд следует тому заданию {quest:1507}, которое вы взяли. {npc:5909} предлагает обе ветки ({zone:1454}): возьмите обе.",
-	["the succubus"] = "",
-	["the incubus"] = "",
+	["the succubus"] = "суккуб",
+	["the incubus"] = "инкуб",
 
 	-- Step 2: Zankaja
 	-- {npc:5910} Zankaja · {object:172982} Valley of Strength
-	["{npc:5910} lives in a hut up on the cliffs on the west side of the city, above the {object:172982}: climb the wind rider tower, cross the bridge at its top to the west and turn right off it. She sends you to the Crossroads."] = "",
+	["{npc:5910} lives in a hut up on the cliffs on the west side of the city, above the {object:172982}: climb the wind rider tower, cross the bridge at its top to the west and turn right off it. She sends you to the Crossroads."] = "{npc:5910} живёт в хижине на скалах в западной части города. Внизу — {object:172982}. Поднимитесь на башню укротителей ветрокрылов, наверху перейдите мост на запад и сразу за мостом поверните направо. Она отправит вас в Перекрёсток.",
 
 	-- Step 3: Magar
 	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {npc:5909} Cazul
-	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Hand in {npc:5909}'s message now; you can return to him at 26 for the incubus scarf once your succubus is bound."] = "",
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Hand in {npc:5909}'s message now; you can return to him at 26 for the incubus scarf once your succubus is bound."] = "{npc:3363} держит лавку «{object:173018}» на главной улице. Ориентир — {object:172960}: лавка восточнее. Передайте ему сообщение, которое дал вам {npc:5909}. Когда свяжете суккуба и достигнете 26-го уровня, сможете вернуться к нему за шарфом для призыва инкуба.",
 
 	-- Step 4: Gazrog
 	-- {npc:3464} Gazrog · {npc:4197} Ken'zigla · {area:2539} Malaka'jin · {zone:1442} Stonetalon Mountains
-	["{npc:3464} waits in front of the inn at the Crossroads. He sends you on to {npc:4197} at {area:2539}, in {zone:1442}."] = "",
+	["{npc:3464} waits in front of the inn at the Crossroads. He sends you on to {npc:4197} at {area:2539}, in {zone:1442}."] = "{npc:3464} ждёт перед таверной в Перекрёстке. Он отправит вас в поселение {area:2539} в зоне {zone:1442}. Там вас ждёт {npc:4197}.",
 
 	-- Step 5: Ken'zigla
 	-- {zone:1442} Stonetalon Mountains · {area:2539} Malaka'jin · {npc:4197} Ken'zigla · {npc:5911} Grunt Logmar
-	["Take the road west from the Crossroads into {zone:1442} and, just past the border, the faint trail up to the left (south): {area:2539} cannot be reached from the main road. {npc:4197} hands you her draught for {npc:5911}."] = "",
+	["Take the road west from the Crossroads into {zone:1442} and, just past the border, the faint trail up to the left (south): {area:2539} cannot be reached from the main road. {npc:4197} hands you her draught for {npc:5911}."] = "Из Перекрёстка идите по дороге на запад в зону {zone:1442}. Сразу за границей сверните налево (на юг) и поднимитесь по едва заметной тропе: с главной дороги в поселение {area:2539} не попасть. {npc:4197} даст вам своё зелье. Получатель — {npc:5911}.",
 
 	-- Step 6: Grunt Dogran
 	-- {npc:5911} Grunt Logmar · {area:378} Camp Taurajo · {npc:5875} Gan'rul Bloodeye
-	["{npc:5911} stands at {area:378}, south down the road from the Crossroads. He sends you north to the quilboar camp where Dogran is held: the camp with two huts side by side, north-west of a decoy camp whose huts stand apart. A rare level 22 elite quilboar sometimes guards the huts: send your voidwalker in, sacrifice it if you must, and talk to Dogran. He gives you a pendant for {npc:5875}. Keep it."] = "",
+	["{npc:5911} stands at {area:378}, south down the road from the Crossroads. He sends you north to the quilboar camp where Dogran is held: the camp with two huts side by side, north-west of a decoy camp whose huts stand apart. A rare level 22 elite quilboar sometimes guards the huts: send your voidwalker in, sacrifice it if you must, and talk to Dogran. He gives you a pendant for {npc:5875}. Keep it."] = "{npc:5911} ждёт в точке {area:378}, к югу по дороге от Перекрёстка. Он отправит вас на север в лагерь иглогривов, где держат Дограна. Ищите две хижины рядом друг с другом, к северо-западу от ложного лагеря, где хижины стоят поодаль друг от друга. Иногда хижины охраняет редкий элитный иглогрив 22-го уровня. Отправьте демона Бездны в бой, при необходимости пожертвуйте им и поговорите с Дограном. Он даст вам подвеску. Сохраните её: она нужна {npc:5875}.",
 
 	-- Step 7: The Binding: succubus (Orgrimmar)
 	-- {quest:1513} The Binding · {zone:1454} Orgrimmar
-	["{quest:1513}: succubus ({zone:1454})"] = "",
+	["{quest:1513}: succubus ({zone:1454})"] = "{quest:1513}: суккуб ({zone:1454})",
 	-- {npc:5875} Gan'rul Bloodeye · {item:6626} Dogran's Pendant · {object:172960} Cleft of Shadow · {npc:3216} Neeru Fireblade
-	["Back to {npc:5875} with the pendant. He hands you {item:6626}: take it across the {object:172960} to {npc:3216}'s tent, stand on the purple circle and use it. Summon your voidwalker first and let it tank: the succubus (level 20, not elite) charms and lashes; keep your damage over time on her. If she wins, use the pendant again. Keep the pendant: {npc:5875} takes it back."] = "",
+	["Back to {npc:5875} with the pendant. He hands you {item:6626}: take it across the {object:172960} to {npc:3216}'s tent, stand on the purple circle and use it. Summon your voidwalker first and let it tank: the succubus (level 20, not elite) charms and lashes; keep your damage over time on her. If she wins, use the pendant again. Keep the pendant: {npc:5875} takes it back."] = "Вернитесь с подвеской: вас ждёт {npc:5875}. Вы получите предмет «{item:6626}». Ориентир — {object:172960}: перейдите на другую сторону к шатру, где стоит {npc:3216}. Сначала призовите демона Бездны, затем встаньте на фиолетовый круг и используйте подвеску. Пусть демон держит суккуба на себе: она 20-го уровня, не элита, но зачаровывает и бьёт плетью. Обновляйте на ней эффекты периодического урона. Если она победит, снова используйте подвеску. Сохраните её: {npc:5875} заберёт её обратно.",
 	-- {item:6626} Dogran's Pendant
-	["{item:6626}, on the circle in Neeru's tent"] = "",
+	["{item:6626}, on the circle in Neeru's tent"] = "{item:6626} — на круге в шатре Нииру",
 
 	-- Step 8: Magar: Krilge in Ashenvale
 	-- {npc:3363} Magar · {zone:1440} Ashenvale
-	["{npc:3363}: Krilge in {zone:1440}"] = "",
+	["{npc:3363}: Krilge in {zone:1440}"] = "{npc:3363}: Крилге в зоне {zone:1440}",
 	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {zone:1440} Ashenvale
-	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Once you are 26, speak with him to take the incubus quest for {zone:1440}."] = "",
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Once you are 26, speak with him to take the incubus quest for {zone:1440}."] = "{npc:3363} держит лавку «{object:173018}» на главной улице. Ориентир — {object:172960}: лавка восточнее. Достигнув 26-го уровня, поговорите с ним и возьмите задание на инкуба в зоне {zone:1440}.",
 
 	-- Step 9: Fallen Sky Lake
 	-- {area:422} Fallen Sky Lake · {zone:1440} Ashenvale · {area:431} Splintertree Post · {item:190232} Withered Scarf · {npc:3931} Shadethicket Oracle
@@ -57,45 +57,45 @@ return {
 
 	-- Step 10: The Binding: incubus (Orgrimmar)
 	-- {quest:65604} The Binding · {zone:1454} Orgrimmar
-	["{quest:65604}: incubus ({zone:1454})"] = "",
+	["{quest:65604}: incubus ({zone:1454})"] = "{quest:65604}: инкуб ({zone:1454})",
 	-- {npc:5875} Gan'rul Bloodeye
-	["The incubus is level 20 and not elite. {npc:5875} takes the scarf back afterward."] = "",
+	["The incubus is level 20 and not elite. {npc:5875} takes the scarf back afterward."] = "Инкуб 20-го уровня, не элита. После боя {npc:5875} заберёт шарф обратно.",
 	-- {npc:185335} Summoned Incubus
-	["{npc:185335}, at the circle in Neeru's tent"] = "",
+	["{npc:185335}, at the circle in Neeru's tent"] = "{npc:185335} — у круга в шатре Нииру",
 
 	-- Step 11: Devourer of Souls (Undercity)
 	-- {object:1661} The Undercity · {npc:5675} Carendin Halgar · {quest:1472} Devourer of Souls · {npc:5875} Gan'rul Bloodeye · {object:36082} Magic Quarter · {npc:5693} Godrick Farsan
 	["{object:1661}'s version, for warlocks who took {npc:5675}'s {quest:1472} instead of {npc:5875}'s. At 20 {npc:5675}, in the {object:36082}, sends you to {npc:5693} close by. {npc:5693} shows you an image of each quarry and offers both branches: take both."] = "Вариант для {object:1661} – для чернокнижников, взявших {quest:1472} у NPC {npc:5675}, а не у {npc:5875}. На 20-м уровне {npc:5675} ({object:36082}) отправит вас неподалеку. Цель: {npc:5693}. {npc:5693} покажет вам образ каждой добычи и предложит обе ветки: возьмите обе.",
 
 	-- Step 12: Silverpine hearts
-	["Silverpine hearts"] = "",
+	["Silverpine hearts"] = "Сердца из Серебряного бора",
 	-- {npc:185333} Avelina Lilly · {area:279} Dalaran · {area:233} Ambermill · {npc:5682} Dalin Forgewright · {area:230} Greymane Wall
-	["{npc:185333} (level 22) works as a tailor for the {area:279} wizards at {area:233}, in eastern Silverpine: the wizards around her are hostile. {npc:5682} (level 20, not elite) patrols near the {area:230} in the far south. Both are Alliance-friendly humans: attacking them can flag you for PvP. Each drops her or his heart."] = "",
+	["{npc:185333} (level 22) works as a tailor for the {area:279} wizards at {area:233}, in eastern Silverpine: the wizards around her are hostile. {npc:5682} (level 20, not elite) patrols near the {area:230} in the far south. Both are Alliance-friendly humans: attacking them can flag you for PvP. Each drops her or his heart."] = "{npc:185333} (22-й уровень) шьёт для магов из города {area:279}. Она работает на востоке Серебряного бора, в поселении {area:233}. Маги вокруг неё враждебны. {npc:5682} (20-й уровень, не элита) патрулирует крайний юг, ориентир — {area:230}. Оба — люди, дружественные Альянсу. При нападении на них у вас может включиться режим PvP. С каждого выпадает его сердце.",
 
 	-- Step 13: Corma Villard
 	["Corma Villard"] = "Corma Villard",
 	-- {zone:1437} Wetlands · {area:881} Thandol Span · {zone:1458} Undercity · {area:287} Hillsbrad · {zone:1417} Arathi Highlands
-	["Corma Villard (level 22, not elite; Comar in older records) wanders the north of the {zone:1437} just past the {area:881}, to the right as you come off the bridge. From the {zone:1458} head through {area:287} and {zone:1417}, where the mobs are 30 and up. Attacking her flags you for PvP."] = "",
+	["Corma Villard (level 22, not elite; Comar in older records) wanders the north of the {zone:1437} just past the {area:881}, to the right as you come off the bridge. From the {zone:1458} head through {area:287} and {zone:1417}, where the mobs are 30 and up. Attacking her flags you for PvP."] = "Корма Виллард (22-й уровень, не элита; в старых записях — Комар) бродит на севере зоны {zone:1437}. Ориентир — {area:881}: как сойдёте с моста, ищите её справа. Маршрут: {zone:1458} → {area:287} → {zone:1417}. На нагорье противники 30-го уровня и выше. При нападении на Корму у вас включится режим PvP.",
 
 	-- Step 14: The Binding: succubus (Undercity)
 	-- {quest:1474} The Binding · {zone:1458} Undercity
-	["{quest:1474}: succubus ({zone:1458})"] = "",
+	["{quest:1474}: succubus ({zone:1458})"] = "{quest:1474}: суккуб ({zone:1458})",
 	-- {npc:5675} Carendin Halgar · {item:6286} Pure Hearts
-	["Back to {npc:5675} with Dalin's and Corma's hearts. He hands you the {item:6286}: go down to the summoning circle below him, stand on it and use them. Summon your voidwalker first and keep the fight on the circle, or the guards may kill her and the kill does not count. If she wins, use the hearts again; keep them, {npc:5675} takes them back."] = "",
+	["Back to {npc:5675} with Dalin's and Corma's hearts. He hands you the {item:6286}: go down to the summoning circle below him, stand on it and use them. Summon your voidwalker first and keep the fight on the circle, or the guards may kill her and the kill does not count. If she wins, use the hearts again; keep them, {npc:5675} takes them back."] = "Вернитесь с сердцами Далина и Кормы: вас ждёт {npc:5675}. Он даст вам предмет «{item:6286}». Спуститесь к кругу призыва прямо под ним. Сначала призовите демона Бездны, затем встаньте на круг и используйте сердца. Ведите бой в круге, иначе суккуба может убить стража, и убийство не засчитается. Если она победит, снова используйте сердца. Сохраните их: {npc:5675} заберёт их обратно.",
 	-- {item:6286} Pure Hearts · {npc:5675} Carendin Halgar
-	["{item:6286}, on the circle below {npc:5675}"] = "",
+	["{item:6286}, on the circle below {npc:5675}"] = "{item:6286} — на круге под тем местом, где стоит {npc:5675}",
 
 	-- Step 15: Isaac Pearson
 	-- {npc:185334} Isaac Pearson · {area:392} Ratchet · {zone:1413} Barrens · {zone:1411} Durotar · {zone:1454} Orgrimmar
-	["{npc:185334} (level 22) works in {area:392}, on the {zone:1413} coast, at one of two spots in town: take the zeppelin to {zone:1411} and head south, or fly from {zone:1454}. He is an Alliance-friendly human: attacking him can flag you for PvP."] = "",
+	["{npc:185334} (level 22) works in {area:392}, on the {zone:1413} coast, at one of two spots in town: take the zeppelin to {zone:1411} and head south, or fly from {zone:1454}. He is an Alliance-friendly human: attacking him can flag you for PvP."] = "{npc:185334} (22-й уровень) работает в одном из двух мест в городе {area:392} на побережье зоны {zone:1413}. Сядьте на дирижабль до зоны {zone:1411} и двигайтесь на юг или летите из города {zone:1454}. Он человек, дружественный Альянсу: если нападёте на него, у вас может включиться режим PvP.",
 
 	-- Step 16: The Binding: incubus (Undercity)
 	-- {quest:65597} The Binding · {zone:1458} Undercity
-	["{quest:65597}: incubus ({zone:1458})"] = "",
+	["{quest:65597}: incubus ({zone:1458})"] = "{quest:65597}: инкуб ({zone:1458})",
 	-- {npc:5675} Carendin Halgar
-	["The incubus is level 20 and not elite, but it can charm you. {npc:5675} takes the hearts back at turn-in."] = "",
+	["The incubus is level 20 and not elite, but it can charm you. {npc:5675} takes the hearts back at turn-in."] = "Инкуб 20-го уровня, не элитный, но может вас зачаровать. При сдаче задания {npc:5675} заберёт сердца обратно.",
 	-- {npc:185335} Summoned Incubus · {npc:5675} Carendin Halgar
-	["{npc:185335}, at the circle below {npc:5675}"] = "",
+	["{npc:185335}, at the circle below {npc:5675}"] = "{npc:185335} — у круга, ниже того места, где стоит {npc:5675}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A second seducer demon, the male sayaad, and a soul shard bag to carry your shards."] = "Второй демон-соблазнитель – саяад мужского пола, а также сумка для осколков душ.",

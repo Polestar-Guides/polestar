@@ -9,9 +9,9 @@ return {
 	-- Step 1: Bloodsail pirates
 	["Bloodsail pirates"] = "Пираты из шайки Кровавого Паруса",
 	-- {area:43} Wild Shore · {area:35} Booty Bay
-	["Every Bloodsail pirate on the Stranglethorn coast (level 39-45) can drop it, but only about once in 5,000 kills; the Swabbies on the ships off the southern tip, about once in 2,500. That is a grind of many hours, so most players kill pirates while doing something else there, or buy the cage on the Auction House. The waypoint is the Swashbucklers' and Warlocks' camp on the {area:43}, south of {area:35}. Every pirate kill also lowers your Bloodsail Buccaneers standing."] = "",
+	["Every Bloodsail pirate on the Stranglethorn coast (level 39-45) can drop it, but only about once in 5,000 kills; the Swabbies on the ships off the southern tip, about once in 2,500. That is a grind of many hours, so most players kill pirates while doing something else there, or buy the cage on the Auction House. The waypoint is the Swashbucklers' and Warlocks' camp on the {area:43}, south of {area:35}. Every pirate kill also lowers your Bloodsail Buccaneers standing."] = "На побережье Тернистой долины ара может выпасть с любого пирата Кровавого Паруса (39–45-й уровень), но лишь примерно раз в 5000 убийств. С юнг на кораблях у южной оконечности — примерно раз в 2500. На это уходят многие часы, поэтому большинство игроков убивают пиратов попутно или покупают клетку на аукционе. Путевая точка отмечает лагерь сорвиголов и чернокнижников в районе {area:43}, к югу от города {area:35}. Каждое убийство пирата также снижает вашу репутацию с пиратами Кровавого Паруса.",
 	-- {area:43} Wild Shore
-	["Bloodsail camp, the {area:43}"] = "",
+	["Bloodsail camp, the {area:43}"] = "Лагерь Кровавого Паруса, {area:43}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Bloodsail camps"] = "Лагеря Кровавого Паруса",

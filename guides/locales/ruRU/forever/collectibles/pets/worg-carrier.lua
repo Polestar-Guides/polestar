@@ -10,15 +10,15 @@ return {
 	-- {npc:10260} Kibler · {area:251} Flame Crest
 	["{npc:10260} at {area:251}"] = "{npc:10260}: {area:251}",
 	-- {npc:10260} Kibler · {area:251} Flame Crest · {zone:1428} Burning Steppes · {area:254} Blackrock Mountain · {item:12262} Empty Worg Pup Cage · {item:12529} Smolderweb Carrier
-	["{npc:10260} stands inside the cave at {area:251}, the camp in northern {zone:1428} east of {area:254}. He gives you an {item:12262}. He also gives En-Ay-Es-Tee-Why (the {item:12529}): take both, they are done in the same run."] = "",
+	["{npc:10260} stands inside the cave at {area:251}, the camp in northern {zone:1428} east of {area:254}. He gives you an {item:12262}. He also gives En-Ay-Es-Tee-Why (the {item:12529}): take both, they are done in the same run."] = "{npc:10260} стоит в пещере в лагере {area:251} на севере зоны {zone:1428}, к востоку от {area:254}. Он выдаст вам {item:12262}, а также предложит задание «Товар на любителя» с наградой {item:12529}. Возьмите оба задания: их можно выполнить за один поход.",
 
 	-- Step 2: Lower Blackrock Spire: Halycon's pups
 	-- {area:1583} Blackrock Spire
-	["Lower {area:1583}: Halycon's pups"] = "",
+	["Lower {area:1583}: Halycon's pups"] = "{area:1583}, нижняя часть: щенки Халикон",
 	-- {npc:10584} Urok Doomhowl
-	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
+	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "Щенки Халикон находятся в глубине нижней части пика Черной горы (не верхней), за ограми, которыми командует {npc:10584}. Это подземелье для группы из пяти игроков 55–60-го уровня. Клетка действует только на живого щенка. Если вы получите урон, поимка прервётся.",
 	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
-	["Lower {area:1583} ({zone:1428} entrance)"] = "",
+	["Lower {area:1583} ({zone:1428} entrance)"] = "{area:1583}, нижняя часть (вход со стороны зоны {zone:1428})",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler

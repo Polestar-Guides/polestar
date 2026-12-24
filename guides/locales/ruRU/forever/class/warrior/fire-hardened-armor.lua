@@ -28,7 +28,7 @@ return {
 
 	-- Step 5: The Rethban Gauntlet
 	-- {npc:6166} Yorus Barleybrew · {spell:8553} Barleybrew Scalder · {area:98} Rethban Caverns · {area:69} Lakeshire
-	["You have one hour, and {npc:6166}'s {spell:8553} leaves you drunk for 8-10 minutes. Run north-west into the {area:98}, keeping close to the cliff wall to miss most gnoll packs, and go in as far as the first fork; then come back to {npc:6166} (from the ridge you can jump down into {area:69}). Dying and releasing your spirit fails the quest: abandon it and {npc:6166} gives it again."] = "",
+	["You have one hour, and {npc:6166}'s {spell:8553} leaves you drunk for 8-10 minutes. Run north-west into the {area:98}, keeping close to the cliff wall to miss most gnoll packs, and go in as far as the first fork; then come back to {npc:6166} (from the ridge you can jump down into {area:69}). Dying and releasing your spirit fails the quest: abandon it and {npc:6166} gives it again."] = "У вас один час. {npc:6166} угостит вас напитком {spell:8553}: опьянение длится 8–10 минут. Бегите на северо-запад, в {area:98}. Держитесь ближе к скале, чтобы обойти большинство стай гноллов. В пещерах добегите до первой развилки и возвращайтесь туда, где вас ждёт {npc:6166} (с гребня можно спрыгнуть прямо в поселение {area:69}). Если погибнете и выпустите дух, задание будет провалено. Откажитесь от него, и {npc:6166} даст его снова.",
 	-- {area:98} Rethban Caverns
 	["The {area:98}"] = "{area:98}",
 	-- {area:98} Rethban Caverns
@@ -74,7 +74,7 @@ return {
 
 	-- Step 12: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {object:28027} Dwarven District · {npc:5413} Furen Longbeard · {quest:1705} Burning Blood · {item:6845} Burning Rock
-	["{npc:1416} keeps the weapon shop in the north-west of the {object:28027}, a short walk from {npc:5413}. He wants 20 {quest:1705} and the {item:6845}."] = "",
+	["{npc:1416} keeps the weapon shop in the north-west of the {object:28027}, a short walk from {npc:5413}. He wants 20 {quest:1705} and the {item:6845}."] = "{npc:1416} держит оружейную лавку на северо-западе района {object:28027}. Недалеко от лавки стоит {npc:5413}. Оружейнику нужны {quest:1705} (20 шт.) и {item:6845}.",
 
 	-- Step 13: Burning Blood
 	-- {zone:1431} Duskwood · {area:42} Darkshire · {quest:1705} Burning Blood · {spell:3427} Infected Wound
@@ -90,7 +90,7 @@ return {
 
 	-- Step 16: Mathiel
 	-- {quest:1703} Mathiel · {area:1660} Warrior's Terrace · {zone:1457} Darnassus · {quest:1710} Sunscorched Shells
-	["{quest:1703} works on the south side of the {area:1660} in {zone:1457}. He wants 20 {quest:1710}."] = "",
+	["{quest:1703} works on the south side of the {area:1660} in {zone:1457}. He wants 20 {quest:1710}."] = "{quest:1703} работает в городе {zone:1457}, в южной части локации «{area:1660}». Ему нужна {quest:1710} (20 шт.).",
 
 	-- Step 17: Sunscorched Shells
 	-- {area:482} Highperch · {zone:1441} Thousand Needles
@@ -99,11 +99,11 @@ return {
 
 	-- Step 19: Klockmort Spannerspan
 	-- {area:2257} Deeprun Tram · {zone:1453} Stormwind · {zone:1455} Ironforge · {quest:1704} Klockmort Spannerspan · {object:171524} Tinker Town · {item:6848} Searing Coral
-	["Ride the {area:2257} from {zone:1453} to {zone:1455}. {quest:1704}, a gnome smith, works in {object:171524} near the engineering trainers. He wants 20 {item:6848}."] = "",
+	["Ride the {area:2257} from {zone:1453} to {zone:1455}. {quest:1704}, a gnome smith, works in {object:171524} near the engineering trainers. He wants 20 {item:6848}."] = "Маршрут: {zone:1453} → {zone:1455}, транспорт — {area:2257}. В квартале {object:171524} рядом с учителями инженерного дела работает гном-кузнец {quest:1704}. Ему нужен {item:6848} — 20 шт.",
 
 	-- Step 20: Iron Coral
 	-- {quest:1708} Iron Coral · {area:150} Menethil Harbor · {item:5996} Draught of Water Breathing
-	["The {quest:1708} grows on the sea floor just south of {area:150}, by the murloc huts and a wrecked boat: eight there and two south-east of the harbor, each back in 3 minutes, so you will wait for respawns to reach 20. The murlocs can net you underwater: watch your breath, and a {item:5996} removes the risk."] = "",
+	["The {quest:1708} grows on the sea floor just south of {area:150}, by the murloc huts and a wrecked boat: eight there and two south-east of the harbor, each back in 3 minutes, so you will wait for respawns to reach 20. The murlocs can net you underwater: watch your breath, and a {item:5996} removes the risk."] = "{quest:1708} растёт на морском дне чуть южнее локации {area:150}, у хижин мурлоков и разбитого корабля. Там восемь кораллов, ещё два — к юго-востоку от гавани. Каждый появляется вновь через 3 минуты, так что для сбора 20 придётся подождать. Под водой мурлоки могут поймать вас в сеть: следите за запасом воздуха. {item:5996} избавит от риска утонуть.",
 	-- {item:6848} Searing Coral · {quest:1708} Iron Coral
 	["{item:6848}, from {quest:1708}"] = "{item:6848}: {quest:1708}",
 

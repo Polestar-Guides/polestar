@@ -28,18 +28,18 @@ return {
 	["The brown waterskin"] = "Коричневый бурдюк",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron
 	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Наполните {item:265732} у подножия водопадов под пещерой {npc:258203}, где пресная вода встречается с солоноватой. У водопадов бродят дворфы ({object:147516})."
-	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "",
+	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "Источник у подножия водопадов, ниже пещеры, где живёт {npc:258203}. Здесь пресная вода смешивается с солоноватой. У водопадов бродят дворфы из клана «{object:147516}».",
 
 	-- Step 6: The red waterskin
 	["The red waterskin"] = "Красный бурдюк",
 	-- {area:71} Stonewatch Falls · {area:68} Lake Everstill · {npc:258203} Hervdana Saegrund
 	-- plural, as words: Murloc Nightcrawlers = {npc:544} Murloc Nightcrawler
-	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "",
+	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "{area:71} низвергается на восточной окраине Красногорья. Его питает {area:68}, а у подножия собираются мурлоки-следопыты. Если бурдюк исчезнет, а задачу не засчитают, возьмите задание заново: {npc:258203} выдаст новый бурдюк.",
 
 	-- Step 8: The blue waterskin
 	["The blue waterskin"] = "Синий бурдюк",
 	-- {area:150} Menethil Harbor · {area:442} Auberdine · {zone:1439} Darkshore · {zone:1440} Ashenvale
-	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "",
+	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "Маршрут корабля: {area:150} — {area:442}. Порт назначения находится в зоне {zone:1439}, южнее которой лежит {zone:1440}.",
 
 	-- Step 9: Hervdana Saegrund
 	-- {item:7810} Vial of Purest Water · {npc:258043} Norric Lochthane
@@ -47,27 +47,27 @@ return {
 
 	-- Step 10: Norric Lochthane
 	-- {npc:258043} Norric Lochthane · {area:146} Stonewrought Dam · {item:7810} Vial of Purest Water · {item:6637} Water Sapta · {item:7811} Remaining Drops of Purest Water · {zone:1436} Westfall
-	["Back to {npc:258043} by {area:146} with the {item:7810}. He hands you the {item:6637} and the {item:7811}: keep both for {zone:1436}."] = "",
+	["Back to {npc:258043} by {area:146} with the {item:7810}. He hands you the {item:6637} and the {item:7811}: keep both for {zone:1436}."] = "Возьмите с собой {item:7810} и возвращайтесь: вас ждёт {npc:258043}, ориентир — {area:146}. Вы получите два предмета: {item:6637} и {item:7811}. Сохраните оба: они понадобятся в зоне {zone:1436}.",
 	-- {npc:258043} Norric Lochthane · {item:6637} Water Sapta
 	["{npc:258043}: your {item:6637}"] = "{npc:258043}: ваш предмет {item:6637}",
 
 	-- Step 11: Lost the Water Sapta?
 	-- {quest:94616} Water Sapta
-	["Lost the {quest:94616}?"] = "",
+	["Lost the {quest:94616}?"] = "Пропала {quest:94616}?",
 	-- {quest:94616} Water Sapta · {npc:258043} Norric Lochthane · {zone:1436} Westfall
-	["Only if the {quest:94616} is gone from your bags: {npc:258043} gives you another before you leave for {zone:1436}."] = "",
+	["Only if the {quest:94616} is gone from your bags: {npc:258043} gives you another before you leave for {zone:1436}."] = "Только если из сумок пропала {quest:94616}: прежде чем отправляться в зону {zone:1436}, вернитесь за заменой. Её выдаст {npc:258043}.",
 	-- {npc:258043} Norric Lochthane · {quest:94616} Water Sapta
-	["{npc:258043}: a new {quest:94616}"] = "",
+	["{npc:258043}: a new {quest:94616}"] = "{npc:258043}: новая {quest:94616}",
 
 	-- Step 12: Stendel's Pond
 	-- {area:108} Sentinel Hill · {area:20} Moonbrook · {area:919} Stendel's Pond · {object:619896} Forgotten Shrine · {item:6637} Water Sapta · {npc:5894} Corrupt Minor Manifestation of Water · {spell:8056} Frost Shock · {spell:122} Frost Nova · {item:7811} Remaining Drops of Purest Water · {npc:258043} Norric Lochthane · {npc:5895} Minor Manifestation of Water · {item:7813} Shard of Water
-	["Fly to {area:108} and head south to {area:20}: {area:919} and the {object:619896} lie just north of it. Drink the {item:6637} by the shrine to see the {npc:5894} (level 22, {spell:8056} and {spell:122}; one spawn, back three minutes after a kill), defeat it for its bracers (always dropped), then place them and the {item:7811} on the {object:619896} (this, not {npc:258043}, ends the quest). Click the shrine again: the {npc:5895} rises beside it; speak to it before you walk off (if it is gone, abandon and take the quest again at the shrine). It gives you the {item:7813}."] = "",
+	["Fly to {area:108} and head south to {area:20}: {area:919} and the {object:619896} lie just north of it. Drink the {item:6637} by the shrine to see the {npc:5894} (level 22, {spell:8056} and {spell:122}; one spawn, back three minutes after a kill), defeat it for its bracers (always dropped), then place them and the {item:7811} on the {object:619896} (this, not {npc:258043}, ends the quest). Click the shrine again: the {npc:5895} rises beside it; speak to it before you walk off (if it is gone, abandon and take the quest again at the shrine). It gives you the {item:7813}."] = "Летите до точки {area:108}, затем идите на юг к посёлку {area:20}. Чуть севернее посёлка находятся {area:919} и {object:619896}. У святилища выпейте зелье {item:6637}: вам станет видно {npc:5894} (22-й уровень; применяет {spell:8056} и {spell:122}; появляется в одном месте через три минуты после гибели). Победите воплощение и заберите наручи — они выпадают всегда. Подношение — наручи и {item:7811}; положите их на {object:619896}. Задание завершается здесь; {npc:258043} его не принимает. Нажмите на святилище ещё раз: рядом появится {npc:5895}. Поговорите с воплощением, прежде чем уйти. Если оно исчезло, откажитесь от задания и возьмите его снова у святилища. Воплощение выдаст вам {item:7813}.",
 	-- {npc:5895} Minor Manifestation of Water
 	["{npc:5895}, beside the shrine"] = "{npc:5895}, рядом со святилищем",
 
 	-- Step 13: Norric Lochthane
 	-- {npc:258043} Norric Lochthane · {item:7813} Shard of Water · {item:5177} Water Totem
-	["Back to {npc:258043} with the {item:7813}. Keep the {item:5177} in your bags for good: every water totem needs it."] = "",
+	["Back to {npc:258043} with the {item:7813}. Keep the {item:5177} in your bags for good: every water totem needs it."] = "Возьмите с собой {item:7813} и возвращайтесь: вас ждёт {npc:258043}. Пусть {item:5177} всегда лежит в сумках: без него не поставить ни один тотем воды.",
 	-- {npc:258043} Norric Lochthane · {spell:5394} Healing Stream Totem · {item:5177} Water Totem
 	["{npc:258043}: {spell:5394} and your {item:5177}"] = "{npc:258043}: {spell:5394} и ваш {item:5177}",
 
