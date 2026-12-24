@@ -320,22 +320,23 @@ Silithus guide, at about 57.
 Players publish their own routes for Polestar as community guides on
 [polestar.guide](https://polestar.guide/community), and the
 [Polestar Client](https://polestar.guide/client) installs them and keeps them
-up to date ([Community guides](#community-guides)). Each new character's
+up to date ([Community guides](#community-guides)). By default, each new character's
 first login opens **Install**, a short setup a page at a time: a hello and
 what Polestar does; on the account's first character, Questing (quest
-automation, grey quests, the guide at login, the stat weights gear advice
-uses), Targeting (the target button, which lists your step's mobs and NPCs
-so a click targets one, the list following the button with no switch of its
+automation, grey quests, the guide at login), Targeting (the target button,
+which lists your step's mobs and NPCs so a click targets one,
+the list following the button with no switch of its
 own; Simple target button for the single square button and who it targets;
 its mark and ping),
 Groups (group quests), Your route (Fastest, Balanced or Roads, and the route
 line) and Your look (Polestar's looks, the game's and the skins, with a
-preview, and the colour scheme); a later character gets only its own choice,
-its class's stat weights. Every choice works the moment you make it, Skip
+preview, and the colour scheme); later characters get just the welcome
+and the suggested guide. Every choice works the moment you make it. Skip
 install keeps everything as it is, and the last page names the guide
 Polestar suggests and where everything is in Settings. `/polestar install`,
-About's Install and the Install button in the settings window's header open
-it again; the settings search finds it too.
+About's Install and the Install button in Settings open it again. To skip
+the welcome on future characters, turn on **Skip Install on alts** under
+**Settings > Setup > Profiles > Install & updates**.
 
 > [!NOTE]
 > **Beta.** Every guide compiles, lints and plays to the end in a simulator
