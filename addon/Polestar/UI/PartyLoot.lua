@@ -57,25 +57,28 @@ local function memberName(e)
 end
 
 -- What the card of a roll on gear says (LC.Set's d), or nil with nothing to
--- say; and your gain on it (Gear.RollAdvice). One answer: when it helps a
--- member more than you, Greed, so that they win it.
+-- say; and your gain on it (Gear.RollAdvice). One answer, with the gain of the
+-- one it is about: when it helps a member more than you, Greed, so that they
+-- win it. Gains within CLOSE points are as good as the same.
+local CLOSE = 5
 function PL.CardFor(link, canNeed)
 	local G, P = ns.Gear, ns.Party
 	if not (G and G.RollAdvice) then return nil end
 	local pick, why, mine = G.RollAdvice(link, canNeed)
 	local best = P and P.RollGains and P.RollGains(link)[1]
+	local gain = mine
 	if best then
-		local size = P.RollSize
-		if mine == nil or size(best.gain) > size(mine) then
+		local ahead = mine and P.RollSize(best.gain) - P.RollSize(mine)
+		if not (pick == "need" and ahead) or ahead > CLOSE then
 			-- With no answer of your own (no score), theirs is no reason to press anything.
 			if pick then pick = "greed" end
-			why = (L["Best for %s"]):format(memberName(best))
-		elseif pick == "need" then
-			why = size(best.gain) == size(mine) and (L["Also good for %s"]):format(memberName(best)) or L["Best for you"]
+			why, gain = (L["Best for %s"]):format(memberName(best)), best.gain
+		else
+			why = ahead >= -CLOSE and (L["Also good for %s"]):format(memberName(best)) or L["Best for you"]
 		end
 	end
 	if not (pick or best) then return nil end
-	return { link = link, pick = pick, why = why }, mine
+	return { link = link, pick = pick, why = why, gain = gain }, mine
 end
 
 -- The open rolls, in the order they came up.

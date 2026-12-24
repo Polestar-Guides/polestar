@@ -5,7 +5,7 @@
 --       One answer and a few plain words. Need: an upgrade. Greed: no
 --       upgrade, worn already, never for the class, for a later level, or one
 --       the game offers no Need on (canNeed false).
---       gain: on Need, what the party hears (Party.SendRoll): percent, or "e"
+--       gain: on Need, how much better than what you wear, in percent, or "e"
 --           into an empty slot; nil when the score gives no percent.
 --       nil: nothing useful to say. What nobody wears, an item a quest in the
 --           log hands over (Quests/Party.lua says those), one with no score,

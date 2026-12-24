@@ -122,7 +122,7 @@ emit({ need = same(c.Chip.Text, T.Color(\"success\")), name = same(c.Name, unpac
 	assert_eq!(
 		out[0],
 		json!([
-			"Need | Better Helm | Upgrade for you",
+			"Need | Better Helm | Upgrade for you  +25%",
 			"Need | Cloak | Upgrade for you",
 			"Greed | Cloth Cap | Not an upgrade",
 			false,
@@ -177,7 +177,7 @@ emit({ #cards(), shown() })",
 	);
 	let cap = "Greed | Cloth Cap | Not an upgrade";
 	assert_eq!(out[0], json!([cap]));
-	assert_eq!(out[1], json!(["Need | Better Helm | Upgrade for you", cap]));
+	assert_eq!(out[1], json!(["Need | Better Helm | Upgrade for you  +25%", cap]));
 	assert_eq!(out[2], json!([cap]));
 	assert_eq!(out[3], json!([cap]), "the cloak's time ran out");
 	assert_eq!(out[4], json!([0, false]));
@@ -226,11 +226,11 @@ roll(5, 2589)
 emit(cards())
 emit(told())",
 	);
-	let mine = "Need | Better Helm | Upgrade for you";
+	let mine = "Need | Better Helm | Upgrade for you  +25%";
 	assert_eq!(out[0], json!({}), "nobody there runs Polestar: nothing goes out");
 	assert_eq!(out[1], json!(["PARTY 2R|9002:0|25"]), "once, however often the line is worked out");
-	assert_eq!(out[2], json!(["Greed | Better Helm | Best for Ana"]));
-	assert_eq!(out[3], json!(["Need | Better Helm | Best for you"]), "yours is the bigger one");
+	assert_eq!(out[2], json!(["Greed | Better Helm | Best for Ana  +40%"]));
+	assert_eq!(out[3], json!(["Need | Better Helm | Best for you  +25%"]), "yours is the bigger one");
 	assert_eq!(out[4], 1, "the next roll of it starts afresh");
 	assert_eq!(out[5], json!([mine, "Greed | Cloth Cap | Best for Ana"]), "another suffix is another item, cloth is nobody's");
 	assert_eq!(out[6], json!(["PARTY 2R|9002:0|25", "PARTY 2R|9002:0|25"]), "no upgrade, no message");
@@ -245,7 +245,7 @@ ana(\"2R|9002:0|50\"); p.receive(\"Ben-TestRealm\", \"2R|9002:0|e\")
 emit(cards())
 p.receive(\"Ben-TestRealm\", \"2R|9002:0|30\")
 emit(cards())
-ana(\"2R|9002:0|25\"); p.receive(\"Ben-TestRealm\", \"2R|9002:0|5\")
+ana(\"2R|9002:0|30\"); p.receive(\"Ben-TestRealm\", \"2R|9002:0|5\")
 emit(cards())
 stub.fire(\"CANCEL_LOOT_ROLL\", 1)
 -- No score of your own: named, but nothing to press on their account.
@@ -253,9 +253,9 @@ roll(2, 9003); ana(\"2R|9003:0|25\")
 emit(cards())",
 	);
 	assert_eq!(out[0], json!(["Greed | Better Helm | Best for Ben"]), "an empty slot goes before any percent");
-	assert_eq!(out[1], json!(["Greed | Better Helm | Best for Ana"]));
-	assert_eq!(out[2], json!(["Need | Better Helm | Also good for Ana"]), "the same gain: roll for it");
-	assert_eq!(out[3], json!(["- | Unscored Helm | Best for Ana"]));
+	assert_eq!(out[1], json!(["Greed | Better Helm | Best for Ana  +50%"]));
+	assert_eq!(out[2], json!(["Need | Better Helm | Also good for Ana  +25%"]), "a near tie: roll for it");
+	assert_eq!(out[3], json!(["- | Unscored Helm | Best for Ana  +25%"]));
 }
 
 #[test]
@@ -300,8 +300,8 @@ roll(2, 9002); ana(\"2R|9002:0|40\")
 emit({ told = #told() - before, lines = #cards() })",
 	);
 	assert_eq!(out[0], json!({ "told": 0, "lines": 1 }), "not sharing");
-	assert_eq!(out[1], json!(["Greed | Better Helm | Best for Ana"]), "theirs still shows");
-	assert_eq!(out[2], json!(["Need | Better Helm | Upgrade for you"]), "not showing: only yours");
+	assert_eq!(out[1], json!(["Greed | Better Helm | Best for Ana  +40%"]), "theirs still shows");
+	assert_eq!(out[2], json!(["Need | Better Helm | Upgrade for you  +25%"]), "not showing: only yours");
 	assert_eq!(out[3], json!({ "told": 0, "lines": 0 }));
 }
 

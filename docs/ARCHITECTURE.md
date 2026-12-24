@@ -8659,8 +8659,8 @@ Polestar.Gear.SellPrice(link) -> copper | nil
 ### Need or Greed on a loot roll — Gear/Roll.lua
 
 ```lua
-Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why, gain | nil
-Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why } | nil, gain   -- what the card says; Cards(): those shown
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why, gain (percent | "e") | nil
+Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why, gain } | nil, your gain   -- what the card says; Cards(): those shown
 Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
 ```
 
@@ -8678,9 +8678,9 @@ Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
 - **The party** (party sync): an upgrade goes out once per roll as "2R|"
   (`party.share`; tried again every 3 s while the roll is up if the client
   refuses it). With `party.show`, a member who gains more than you turns your
-  answer to Greed, "Best for Ana", so that they win it; when you gain the most
-  it stays Need, "Best for you" ("Also good for Ana" at the same gain). Each
-  gain is the member's own ForeverLevelingBiS's share of what they wear: a
+  answer to Greed, "Best for Ana +62%", so that they win it; when you gain the
+  most it stays Need, "Best for you" ("Also good for Ana" within 5 points,
+  which count as the same). Each gain is the member's own ForeverLevelingBiS's share of what they wear: a
   hint across classes. Kept 180 s at most, or until the roll ends;
   `PARTY_ROLL` redraws. With no answer of your own the card names them
   without a chip.

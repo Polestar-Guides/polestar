@@ -4,7 +4,7 @@
 --
 --   LC.New(parent) -> card
 --   LC.Set(card, d, width) -> its height
---       d = { link, pick = "need" | "greed" | nil, why }
+--       d = { link, pick = "need" | "greed" | nil, why, gain (percent | "e") }
 
 local ADDON, ns = ...
 local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
@@ -13,6 +13,7 @@ local L = ns.L
 local LC = {}
 UI.LootCard = LC
 
+local floor, max, min = math.floor, math.max, math.min
 local ICON, GAP = 32, 8
 
 local CHIP = {
@@ -87,7 +88,11 @@ function LC.Set(c, d, width)
 	c.Why:ClearAllPoints()
 	c.Name:SetWidth(room)
 	c.Why:SetWidth(room)
-	c.Why:SetText(d.why or "")
+	local why = d.why or ""
+	if type(d.gain) == "number" then
+		why = why .. "  |c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
+	end
+	c.Why:SetText(why)
 	c.Why:SetShown(d.why ~= nil)
 	if d.why then
 		c.Name:SetPoint("TOPLEFT", c.Edge, "TOPRIGHT", GAP, 0)
