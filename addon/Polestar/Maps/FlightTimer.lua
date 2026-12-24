@@ -31,7 +31,11 @@ local BOARD_WINDOW = 10   -- seconds from picking a node to being on the taxi
 local LAND_RADIUS = 300   -- yards: landed at the destination, so the time is learnable
 local MIN_FLIGHT, MAX_FLIGHT = 5, 3600
 local MIN_SCALE_BASE = 20 -- minimum base estimate (s) before a flight updates this character's speed scale
-local MIN_FLIGHT_SCALE = 0.25
+-- Allow headroom above Frequent Flier (+20%) for imperfect path lengths.
+-- More than +50% apparent speed is too unreliable to apply to every route
+-- (Hyjal to Orgrimmar: 270s observed vs 458s estimated). Keep the trip itself.
+-- Use the same floor when reading scales learned by earlier versions.
+local MIN_FLIGHT_SCALE = 1 / 1.5
 local SCALE_NORMAL = 0.94 -- ratios above this count as standard gryphon speed (1.0)
 local SCALE_SHIFT = 0.06  -- scale change that invalidates learned times recorded at the old speed
 
