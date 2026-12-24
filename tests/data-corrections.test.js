@@ -683,6 +683,13 @@ test('dungeon quests started or handed in inside the dungeon name the NPC there,
 	assert.deepEqual(q(98824).objectives, [{ type: 'item', id: 287959, count: 1, text: 'Titan Relic' }], "Prehistoric Prism: the relic Whelgar hands over, not Lost Relic Carry's");
 });
 
+test('The Goblin Trader (93976) is offered by Kreza Darkthorn after Borrowed Blades (#7160)', () => {
+	const set = corrections.quests[93976].set;
+	assert.deepEqual(set.start.npc, [256657], "Kreza Darkthorn at Rog'mar");
+	assert.deepEqual(set.end.npc, [255897], 'Friz Frazzlespark at Powderfuse Port');
+	assert.deepEqual(blockingPrereqs({ id: 93976, start: set.start, ...set }), { all: [], any: [93788] });
+});
+
 test('Dalaran Patrols waits for both Prison Break In and Key to the City, Shrewd Negotiations for Heart of Disruption (#1837)', () => {
 	const blocks = (id) => blockingPrereqs({ id, start: { npc: [2410] }, ...corrections.quests[id].set });
 	assert.deepEqual(blocks(545), { all: [544, 93680], any: [] }, 'Magus Wordeen Voidglare: Dalaran Patrols');
