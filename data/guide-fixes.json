@@ -3025,6 +3025,15 @@
 			"issue": 3144
 		},
 		{
+			"id": "7219-darkcloud-document-chests",
+			"faction": "Horde",
+			"at": { "guide": "forever/horde/07-ashenvale", "quest": 5064, "goal": "objective", "objective": 3 },
+			"tip": "The Document Chests are high above the canyon floor. If you're down below, take the ramp at 31.2, 36.7 and follow the rope bridges across Darkcloud Pinnacle. Look for the Secret Notes in the south-east, south-west and north-west camps.",
+			"note": "#7219: The guide said the camps were below the pinnacle. From the reported position, the north-west chest is only 74 yards away on the map but about 124 yards higher than the canyon floor. Walks to all three chests pass the foot of the climb. Keep their order and explain the approach on the shared step.",
+			"source": { "kind": "in-game-check", "ref": "#7219: PierreAnken's report, the darkcloud-pinnacle-climb entry in data/crossings.json and walks on the shipped navigation map to all three quest 5064 objectives" },
+			"issue": 7219
+		},
+		{
 			"id": "2282-darkcloud-arnak-navigation-warning",
 			"faction": "Horde",
 			"at": { "quest": 5147, "goal": "objective", "objective": 1 },
