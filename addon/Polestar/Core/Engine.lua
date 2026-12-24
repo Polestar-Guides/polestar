@@ -26961,6 +26961,8 @@ ns.On("PLAYER_FACTION_CHANGED", function()
 	-- refreshPlayer runs before the next evaluation can observe the change.
 	Own.hereDirty = true
 	Own.laterCache.ids = nil
+	-- What chainPast read from those lists goes with them.
+	Own.pastIds = nil
 	refreshPlayer()
 	requestUpdate()
 end)
