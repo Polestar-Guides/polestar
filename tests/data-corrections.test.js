@@ -1705,3 +1705,9 @@ test('End of the Dark Horde (84377) hands in only to Master Mathias Shaw (332) (
 	assert.equal(set.races, 4294967373);
 	assert.deepEqual(set.end, { npc: [332], object: [] });
 });
+
+// #7246: Sebastian Jurgens (228956), turn-in for Mechanical Romance (84137), stands on the South Seas island
+// south of Tanaris at Kalimdor map 1414 @59.16,99.64 live, not at Tanaris map 1446 @55.30,95.50.
+test('Sebastian Jurgens (228956) stands on the South Seas island at Kalimdor map 1414 @59.16,99.64 (#7246)', () => {
+	assert.deepEqual(corrections.npcs[228956]?.set?.spawns, { 1414: { f: 'l', pts: [[59.16, 99.64]] } });
+});

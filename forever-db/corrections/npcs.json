@@ -6195,5 +6195,21 @@
 			{ "kind": "in-game-check", "ref": "#6867: Great Goretusks in Redridge Mountains are level 16-17 and require at least Skinning 60" }
 		],
 		"note": "Great Goretusk (npc 547) spawns at level 16-17 in Forever, requiring Skinning 60-70. The merged data had level 15, which placed Redridge's Great Goretusks into the level 1-15 (Skinning 1-75) step where players at Skinning 50 could not skin them (#6867)."
+	},
+	"228956": {
+		"set": {
+			"spawns": {
+				"1414": {
+					"f": "l",
+					"pts": [
+						[59.16, 99.64]
+					]
+				}
+			}
+		},
+		"source": [
+			{ "kind": "in-game-check", "ref": "#7246: player report at Sebastian Jurgens (map 1414 @59.16,99.64 live, Tanaris / The South Seas, arrow 1531 yd from map 1446 @55.30,95.50)" }
+		],
+		"note": "Sebastian Jurgens (npc 228956), turn-in for Mechanical Romance (84137), stands on the South Seas island south of Tanaris at Kalimdor map 1414 @59.16,99.64 live (past Tanaris's southern map edge), not at Tanaris map 1446 @55.30,95.50 (#7246)."
 	}
 }
