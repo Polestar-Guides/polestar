@@ -149,6 +149,26 @@ fn a_later_character_gets_welcome_and_finish_without_repeating_account_choices_p
 }
 
 #[test]
+fn install_can_be_skipped_on_alts_without_blocking_manual_setup_4739() {
+	let before = r#"Polestar.Set("ui.skipAltInstall", true)"#;
+	for saved in [ACCOUNT_SEEN.to_string(), format!("{ACCOUNT_SEEN}\n{CHAR_DUE}")] {
+		let out = run_with(
+			r#"
+			local busy = Wel.Busy()
+			stub.advance(3)
+			local auto = shown()
+			SlashCmdList.POLESTAR("install")
+			emit({ busy = busy, auto = auto, manual = shown(), pages = #titles() })"#,
+			Some(saved),
+			before,
+		);
+		assert_eq!(out, json!({ "busy": false, "auto": false, "manual": true, "pages": 6 }));
+	}
+	let first = run_with("stub.advance(3)\nemit({ shown = shown() })", Some(ACCOUNT_NEW.to_string()), before);
+	assert_eq!(first["shown"], true);
+}
+
+#[test]
 fn a_due_install_that_never_opened_shows_at_the_next_login() {
 	let out = run_with("stub.advance(3)\nemit({ shown = shown() })", Some(format!("{ACCOUNT_SEEN}\n{CHAR_DUE}")), "");
 	assert_eq!(out["shown"], true);

@@ -85,8 +85,9 @@
 --
 -- Per account: PolestarDB.welcomeSeen, the account has had its Install. The
 -- settings are the account's (the profile in use), so a later character
--- shown it at login gets the welcome and the last page. The page set is fixed
--- when a showing starts. Any close (Skip install, Finish, Start guide,
+-- shown it at login gets the welcome and the last page unless the profile
+-- skips Install on alts. The page set is fixed when a showing starts.
+-- Any close (Skip install, Finish, Start guide,
 -- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
 -- (betaNoticeSeen) is dropped.
 --
@@ -3522,6 +3523,11 @@ ns.OnLogin(function()
 	local db = ns.DB()
 	db.betaNoticeSeen = nil -- the beta notice's flag; Install has its own
 	if seen() then return end
+	-- An imported profile must still allow the account's first Install.
+	if accountSeen() and ns.Get("ui.skipAltInstall") then
+		ns.CharState().welcomeSeen = SEEN
+		return
+	end
 	pending = "login"
 	if C_Timer and C_Timer.After then ns.After(DELAY, try) else try() end
 end)

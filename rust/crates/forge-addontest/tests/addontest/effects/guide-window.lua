@@ -58,6 +58,17 @@ return {
 			local B = P.banner
 			return B:IsShown() and B.psKind == "update" and B.Text:GetText() or false
 		end },
+		-- The UI stub normally marks both seen. Leave Install due for this account's new character.
+		["ui.skipAltInstall"] = { login = true, prepare = function()
+			local install = uistub.install
+			uistub.install = function()
+				install()
+				Polestar.CharState().welcomeSeen = 0
+			end
+		end, probe = function()
+			stub.advance(3)
+			return Polestar.UI.Welcome.IsShown()
+		end },
 		-- Install (UI/Welcome.lua), on Setup > Profiles' Install & updates card: the button opens Install on its first page.
 		["Profiles:Set Polestar up again"] = { press = true, prepare = function() if PolestarWelcome then PolestarWelcome:Hide() end end,
 			cleanup = function() if PolestarWelcome then PolestarWelcome:Hide() end end, probe = function()
