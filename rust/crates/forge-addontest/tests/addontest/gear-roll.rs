@@ -113,10 +113,7 @@ G.RefreshPlayer()
 emit({ say(9002), say(9004) })",
 	);
 	assert_eq!(out[0], json!([format!("Better Helm{DOT}sells for 12s"), format!("Later Helm{DOT}you can wear it at level 40{DOT}sells for 12s")]));
-	assert_eq!(
-		out[1],
-		json!([format!("Better Helm{DOT}Greed{DOT}armor you cannot wear{DOT}sells for 12s"), format!("Cloth Cap{DOT}sells for 12s")])
-	);
+	assert_eq!(out[1], json!([format!("Better Helm{DOT}Greed{DOT}armor you cannot wear{DOT}sells for 12s"), format!("Cloth Cap{DOT}sells for 12s")]));
 }
 
 #[test]
