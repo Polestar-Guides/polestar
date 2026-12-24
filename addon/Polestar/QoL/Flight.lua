@@ -73,10 +73,17 @@ function Flight.PauseHolds(o)
 	return automationPaused() and Flight.TaxiOption({ o }) ~= nil
 end
 
--- Returns true when it opened the flight map (the gossip is then gone).
+-- True stops the other gossip helpers, including SkipGossip.
 function Flight.OnGossip()
 	local G = C_GossipInfo
 	if not (G and G.GetOptions) then return false end
+	-- Silva Fil'naveth and Bunthen Plainswind fly the player immediately
+	-- instead of opening a map. Leave the choice to the player (#6765).
+	local npc = ns.Compat.GetNpcID("npc")
+	if npc == 11800 or npc == 11798 then
+		shiftGossip = false
+		return true
+	end
 	local opt = Flight.TaxiOption(G.GetOptions() or {})
 	shiftGossip = opt ~= nil and QoL.Shift()
 	if not QoL.On("flightAutoOpen") or QoL.Shift() or automationPaused() then return false end
