@@ -534,3 +534,44 @@ emit({
 	assert.equal(out.modeTitle, 'Full Mode', 'Install Mode page card title draws after page switch');
 	assert.ok(out.modeRow1 && out.modeRow1.length > 0, 'Install Mode page checklist row draws after page switch');
 });
+
+test('#7296: a group notice first shown after login redraws its text once the face is ready', () => {
+	const [out] = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] }, 'Polestar_Skins'],
+		script: `
+uistub.install()
+stub.login()
+Polestar.Set("ui.skin", "celestial")
+uistub.setGuide(uistub.elwynn, 3)
+local GF = Polestar.UI.GuideFrame
+local b = GF.parts.banner
+stub.fire("LOADING_SCREEN_DISABLED")
+stub.advance(4)
+GF.Layout()
+assert(not b:IsShown())
+-- Simulate a cold face on the first visible frame. Reassigning identical
+-- text doesn't make the client draw it again.
+local first, drawn, changes = stub.now, "", 0
+local set = b.Text.SetText
+b.Text.SetText = function(self, text)
+	if text ~= self:GetText() then
+		changes = changes + 1
+		drawn = stub.now > first and text or ""
+	end
+	set(self, text)
+end
+Polestar.Engine.GroupQuestion = function() return 8945, "Dead Man's Plea" end
+GF.Layout()
+local before = drawn
+stub.advance(.1)
+local after = changes
+GF.Layout()
+stub.advance(.1)
+emit({ before = before, drawn = drawn, extra = changes - after, skip = b.Jump.Label:GetText(), take = b.Later.Label:GetText() })`,
+	}).emitted;
+	assert.equal(out.before, '');
+	assert.match(out.drawn, /Group quest: .*Dead Man's Plea.*\nIt needs a group/);
+	assert.equal(out.extra, 0);
+	assert.deepEqual([out.skip, out.take], ['Skip it', 'Do it with a group']);
+});
