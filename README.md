@@ -981,7 +981,9 @@ runs solo or in a raid.
   they can't take it, it says so ("Ben (level 8, needs 10)", "already done":
   the game said so, or they handed it in near their step). A member whose
   class or race can't take the quest isn't named at all: their guide never
-  has it.
+  has it. Right-click any quest line for **Share with your party** (nobody
+  else needs Polestar), **Link in chat** and **Send this step to chat**:
+  what to do and where, put in your chat box for you to send.
 - **Party panel**: a small movable panel that opens by itself the first time
   another Polestar member in the party is heard, with each one's level and
   XP, the step they are on, what they still need of yours, and whether they
