@@ -90,6 +90,33 @@ local function isHardcoreActive(opts)
 	return false
 end
 
+local function hazardWeight(style, elite, s)
+	if style == "balanced" then
+		return 1.0 + (elite and 1.5 or 0.8) * s
+	elseif style == "roads" then
+		return 1.0 + (elite and 2.2 or 1.2) * s
+	elseif style == "safest" then
+		return 1.0 + (elite and 4.5 or 2.5) * s
+	end
+	return 1.0
+end
+
+Local.HazardWeight = hazardWeight
+
+-- Mazthoril (#7198): the packed disks miss gaps between the elite packs.
+-- Forever spawn bounds of Cobalt dragonkin 7435–7437 and Spellmaw (10662),
+-- rounded out with a 40 yd margin and the local hazard height tolerance.
+-- Price both the portal route and its detailed walk, keeping targets inside reachable.
+function Local.MazthorilWeight(st, style, level)
+	if st.map == 1 and style ~= "fastest" and level and level <= 58 then
+		return hazardWeight(style, true, 1)
+	end
+end
+
+function Local.InMazthoril(x, y, z)
+	return x >= 5885 and x <= 6323 and y >= -4703 and y <= -4022 and z >= 580 and z <= 753
+end
+
 -- Populate per-arena `a.ctx` from (st, opts, sx, sy, gx, gy, hasGoal). Zero allocations, coroutine-safe!
 local function prepareCtx(a, st, opts, sx, sy, gx, gy, hasGoal, policyCheck)
 	local ctx = a.ctx
@@ -137,6 +164,7 @@ local function prepareCtx(a, st, opts, sx, sy, gx, gy, hasGoal, policyCheck)
 	ctx.shorePenalty = shore
 	ctx.danger = tOpts and tOpts.danger or nil
 	ctx.walkLevel = tOpts and tOpts.walkLevel or nil
+	ctx.mazthoril = Local.MazthorilWeight(st, styleName, ctx.walkLevel)
 	ctx.walkOnly = walkOnly
 	ctx.noLifts = tOpts and (tOpts.noLifts and true or false) or false
 	ctx.noCrowdDrop = noCrowd
@@ -211,14 +239,7 @@ local function hazardMultiplier(ctx, tile, cx, cy, cz)
 						local sf = byte(blob, o + 8)
 						local s = (sf % 16) * (1 / 15)
 						local elite = floor(sf / 16) % 2 == 1
-						local m = 1.0
-						if style == "balanced" then
-							m = 1.0 + (elite and 1.5 or 0.8) * s
-						elseif style == "roads" then
-							m = 1.0 + (elite and 2.2 or 1.2) * s
-						elseif style == "safest" then
-							m = 1.0 + (elite and 4.5 or 2.5) * s
-						end
+						local m = hazardWeight(style, elite, s)
 						if m > best then
 							best = m
 						end
@@ -330,18 +351,22 @@ local function polyWeight(ctx, tile, pid, px, py, pz)
 
 	-- Layer D empirical hazard disks (sample both entry point and polygon centroid so wide polygons never miss interior disks).
 	if ctx.style ~= "fastest" then
+		local hm = 1
+		if ctx.mazthoril and Local.InMazthoril(px, py, pz) then
+			hm = ctx.mazthoril
+		end
 		local hList = tile.hazards
 		if hList == nil then
 			hList = TileStore.TileHazards(ctx.st, tile.key)
 			tile.hazards = hList
 		end
 		if hList then
-			local hm = hazardMultiplier(ctx, tile, px, py, pz)
+			hm = max(hm, hazardMultiplier(ctx, tile, px, py, pz))
 			local cx, cy, cz = Spatial.PolyCentroid(tile, pid)
 			local hmC = hazardMultiplier(ctx, tile, cx, cy, cz)
 			if hmC > hm then hm = hmC end
-			w = w * hm
 		end
+		w = w * hm
 	end
 
 	return w, isWater, areaCode
