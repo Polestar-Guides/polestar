@@ -841,10 +841,6 @@ local INSTALL = { kind = "button", icon = "palette", button = L["Install"], labe
 	search = "install, setup, set up, wizard, first run, first time, welcome, getting started, start again, onboarding",
 	onClick = function() ns.Fire("SHOW_WELCOME") end }
 
-local SKIP_ALT_INSTALL = { kind = "toggle", key = "ui.skipAltInstall", label = L["Skip Install on alts"],
-	help = L["After this account has seen Install, skip the welcome on new characters. Type /polestar install to open it anytime."],
-	search = "alts, new characters, welcome, login" }
-
 -- Core/Update.lua's notices (0.3.7), at home on Setup > Profiles beside Install: shown once the setting is
 -- registered.
 local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a newer Polestar is out"],
@@ -1121,7 +1117,13 @@ add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, gro
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
 add({ page = L["Profiles"], key = "profiles", icon = "layers", order = 64, group = "setup", tab = L["Profiles"],
-	section = L["Install & updates"], controls = { INSTALL, SKIP_ALT_INSTALL, UPDATE } }, true)
+	section = L["Install & updates"], controls = {
+		INSTALL,
+		{ kind = "toggle", key = "ui.skipAltInstall", label = L["Skip Install on alts"],
+			help = L["After this account has seen Install, skip the welcome on new characters. Type /polestar install to open it anytime."],
+			search = "alts, new characters, welcome, login" },
+		UPDATE,
+	} }, true)
 
 -- Page keys from before the pages were regrouped (and older section names)
 -- reach the page, and the tab, that holds those settings now. A page's own
