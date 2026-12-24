@@ -8654,6 +8654,30 @@ Polestar.Gear.SellPrice(link) -> copper | nil
   recommends installing ForeverLevelingBiS / Polesim when absent);
   `/polestar gear <item link>` compares the link via ForeverLevelingBiS.
 
+### Need or Greed on a loot roll — Gear/Roll.lua
+
+```lua
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed" | nil), text | nil
+Polestar.UI.PartyLoot.AdviceFor(link, canNeed) -> the whole line | nil
+```
+
+- `UI/PartyLoot.lua` shows the line under the roll, above the lines on what
+  a party member still needs, on `START_LOOT_ROLL` with `gear.rollAdvice` on
+  (`gear.enabled` too, not in Lite mode), party sync or not. Several rolls
+  keep a line each, until `CANCEL_LOOT_ROLL` or the roll's time runs out.
+  Words only: nothing rolls, passes or confirms.
+- **Need** on an upgrade by ForeverLevelingBiS (`Gear.IsUpgrade`, so
+  `gear.minUpgrade` counts) or a piece for an empty slot; without the word
+  when `GetLootRollItemInfo` says the game offers no Need on it.
+- **Greed** on what is no upgrade, what is worn already, and what the class
+  can never wear, with the vendor price.
+- No pick, only what is known: an upgrade for a later level, an item
+  ForeverLevelingBiS has no score for, anything wearable without
+  ForeverLevelingBiS, and an item whose skill the character may still learn.
+- Nothing on items nobody wears, profession tools, fishing poles and items a
+  quest in the log hands over. While item data or a score is on its way
+  there is no line; `GEAR_UPDATED` says every open roll again.
+
 ### Bag upgrade arrows — Gear/Bags.lua
 
 ```lua

@@ -65,6 +65,7 @@ local REASON = {
 	weapon = L["weapon you cannot use"], dualwield = L["needs Dual Wield"],
 	skill = L["weapon skill not trained"], profession = L["profession skill too low"],
 }
+Gear.REASON = REASON
 
 function Gear.TooltipLine(link)
 	local r = Gear.CompareToEquipped(link)

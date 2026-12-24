@@ -2,8 +2,12 @@
 -- a quest item a member's counts are short of while you need none
 -- (Quests/Party.lua, Party.ItemNeeds), a short line under it: "Boar Ribs:
 -- For Ana: she still needs 2". Only words on screen: nothing is passed,
--- rolled or said in chat for you. Listens only while party sync does
+-- rolled or said in chat for you. Those listen only while party sync does
 -- (PARTY_LIVE) and party.lootNeeds is on.
+--
+-- On a loot roll for gear, also whether to press Need or Greed and why
+-- (Gear/Roll.lua, gear.rollAdvice, #7345), with or without party sync:
+-- "Militia Helm: Need: +20.0 (+25%) upgrade: Head".
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -17,7 +21,8 @@ local DOT = "  \194\183  "
 
 local F
 local looted = {} -- the open loot window's lines
-local rolls = {} -- roll id -> its lines
+local rolls = {} -- roll id -> { link, canNeed, lines }
+local needsOn, adviceOn = false, false
 
 local function itemOf(link)
 	if type(link) ~= "string" then return nil end
@@ -38,6 +43,23 @@ function PL.LinesFor(link)
 	return out
 end
 
+-- The line for a roll on gear: "<name>: Need: +6.1 (+8%) upgrade: Head", or
+-- nil with nothing to say.
+function PL.AdviceFor(link, canNeed)
+	local G = ns.Gear
+	if not (G and G.RollAdvice) then return nil end
+	local pick, text = G.RollAdvice(link, canNeed)
+	if not (pick or text) then return nil end
+	local _, name = itemOf(link)
+	local word = pick == "need" and "|c" .. ns.Theme.Hex("success") .. (NEED or L["Need"]) .. "|r"
+		or pick == "greed" and "|c" .. ns.Theme.Hex("warning") .. (GREED or L["Greed"]) .. "|r"
+	local parts = {}
+	if name and name ~= "" then parts[#parts + 1] = name end
+	if word then parts[#parts + 1] = word end
+	if text and text ~= "" then parts[#parts + 1] = text end
+	return table.concat(parts, DOT)
+end
+
 -- Every line shown now: the loot window's, then each roll's.
 function PL.Lines()
 	local out = {}
@@ -46,7 +68,7 @@ function PL.Lines()
 	for id in pairs(rolls) do ids[#ids + 1] = id end
 	table.sort(ids)
 	for _, id in ipairs(ids) do
-		for _, line in ipairs(rolls[id]) do out[#out + 1] = line end
+		for _, line in ipairs(rolls[id].lines) do out[#out + 1] = line end
 	end
 	return out
 end
@@ -100,20 +122,43 @@ local function onLootClosed()
 	paint()
 end
 
+local function rollLines(roll)
+	local lines = needsOn and PL.LinesFor(roll.link) or {}
+	local advice = adviceOn and PL.AdviceFor(roll.link, roll.canNeed)
+	if advice then table.insert(lines, 1, advice) end
+	return lines
+end
+
 local function onRoll(_, rollID, rollTime)
 	if not rollID then return end
-	local lines = PL.LinesFor(GetLootRollItemLink and GetLootRollItemLink(rollID))
-	rolls[rollID] = #lines > 0 and lines or nil
+	local link = GetLootRollItemLink and GetLootRollItemLink(rollID)
+	if type(link) ~= "string" then return end
+	-- Whether the game offers Need on it; nil when it does not say.
+	local canNeed
+	if GetLootRollItemInfo then
+		local _, name, _, _, _, need = GetLootRollItemInfo(rollID)
+		if name then canNeed = need and true or false end
+	end
+	local roll = { link = link, canNeed = canNeed }
+	roll.lines = rollLines(roll)
+	rolls[rollID] = roll
 	paint()
 	-- The roll ends by itself when its time runs out (milliseconds).
-	if rolls[rollID] and C_Timer then
+	if C_Timer then
 		ns.After((tonumber(rollTime) or 60000) / 1000 + 1, function()
-			if rolls[rollID] then
+			if rolls[rollID] == roll then
 				rolls[rollID] = nil
 				paint()
 			end
 		end)
 	end
+end
+
+-- Item data or a score arrived, or gear changed: say each roll again.
+local function rescore()
+	if not next(rolls) then return end
+	for _, roll in pairs(rolls) do roll.lines = rollLines(roll) end
+	paint()
 end
 
 local function onRollGone(_, rollID)
@@ -127,21 +172,29 @@ local function want(event, on, fn)
 	if on then ns.RegisterEvent(event, fn) else ns.UnregisterEvent(event, fn) end
 end
 
--- Listen only while party sync does and the setting is on.
+-- The party's needs: only while party sync listens and the setting is on.
+-- Need or Greed: whenever gear.rollAdvice is on.
 function PL.Sync()
 	local P = ns.Party
-	local on = P and P.IsLive and P.IsLive() and ns.Get("party.show") and ns.Get("party.lootNeeds") and true or false
-	want("LOOT_OPENED", on, onLoot)
-	want("LOOT_CLOSED", on, onLootClosed)
-	want("START_LOOT_ROLL", on, onRoll)
-	want("CANCEL_LOOT_ROLL", on, onRollGone)
-	if not on then
-		looted, rolls = {}, {}
-		paint()
-	end
+	local G = ns.Gear
+	needsOn = P and P.IsLive and P.IsLive() and ns.Get("party.show") and ns.Get("party.lootNeeds") and true or false
+	adviceOn = G and G.RollAdviceOn and G.RollAdviceOn() or false
+	local onRolls = needsOn or adviceOn
+	want("LOOT_OPENED", needsOn, onLoot)
+	want("LOOT_CLOSED", needsOn, onLootClosed)
+	want("START_LOOT_ROLL", onRolls, onRoll)
+	want("CANCEL_LOOT_ROLL", onRolls, onRollGone)
+	if not needsOn then looted = {} end
+	if not onRolls then rolls = {} end
+	for _, roll in pairs(rolls) do roll.lines = rollLines(roll) end
+	paint()
 end
 
 ns.On("PARTY_LIVE", PL.Sync)
+ns.On("GEAR_UPDATED", rescore)
+ns.OnLogin(PL.Sync)
+local WATCHED = { [""] = true, party = true, ["party.lootNeeds"] = true, ["party.show"] = true,
+	gear = true, ["gear.enabled"] = true, ["gear.rollAdvice"] = true, ui = true, ["ui.mode"] = true }
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "party" or path == "party.lootNeeds" or path == "party.show" then PL.Sync() end
+	if path == nil or WATCHED[path] then PL.Sync() end
 end)
