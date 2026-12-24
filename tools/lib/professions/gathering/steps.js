@@ -291,7 +291,13 @@ function renderRoute(ctx, prof, route) {
 					// for Skinning the levels of the beasts the areas hold.
 					const live = nodes.filter((n) => n.color && n.color !== 'grey' && n.gain > 0);
 					const lv = live.map((n) => n.level);
-					const named = live.some((n) => !n.rare) ? live.filter((n) => !n.rare) : live;
+					// Dense starter areas can drown out the herb that just unlocked (#6365).
+					// Keep it if it supplies at least a twentieth of expected skill gains,
+					// even below the usual twentieth of available nodes.
+					const gain = live.reduce((sum, n) => sum + n.gain, 0);
+					const named = live.some((n) => !n.rare)
+						? live.filter((n) => !n.rare || (P === 'Herbalism' && n.req === b.from && n.gain >= gain / 20))
+						: live;
 					const kinds = [...new Set(named.map((n) => ({ req: n.req, name: shortNode(n.name) })).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name)).map((n) => n.name))];
 					const what = e.title || (prof.skins ? `beasts of level ${Math.min(...lv)}-${Math.max(...lv)}` : listed(kinds));
 					// Each area's `nodes`: the kinds the row names (their spawn markers), none of the rare ones it leaves out.
