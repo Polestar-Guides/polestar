@@ -131,6 +131,10 @@ test('an observed discovery outside the hit rect must be inside the texture and 
 	assert.throws(() => extract(point), /outside the usable hit rect/);
 	assert.deepEqual(extract({ ...point, source: 'in-game observation' }).discoveryPoint, { x: 49, y: 42 });
 	assert.throws(() => extract({ ...point, x: 20, source: 'in-game observation' }), /outside the usable hit rect/);
+	// Beyond the texture too only when the observation says so, and still with its source.
+	assert.throws(() => extract({ ...point, x: 20, outsideTexture: true }), /outside the usable hit rect/);
+	assert.deepEqual(extract({ ...point, x: 20, outsideTexture: true, source: 'in-game observation' }).discoveryPoint, { x: 20, y: 42 });
+	assert.throws(() => extract({ ...point, x: 120, outsideTexture: true, source: 'in-game observation' }), /outside the usable hit rect/);
 });
 
 test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery targets', () => {
@@ -139,6 +143,30 @@ test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery
 	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run"').length - 1, 2);
 	assert.equal(ashenvale.split('explore 52.75,37.59 "The Howling Vale"').length - 1, 2);
 	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
+});
+
+test('#6816, #6820, #6828, #6831: both factions receive the reported Raptor Grounds, Highperch, Land\'s End Beach and Ironstone Plateau targets', () => {
+	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
+	const early = guide('kalimdor-1-30');
+	assert.equal(early.split('explore 57.4,52.14 "Raptor Grounds"').length - 1, 2);
+	assert.equal(early.split('explore 14.06,32.59 "Highperch"').length - 1, 2);
+	assert.match(guide('kalimdor-45-60'), /explore 62\.68,72\.79 "Land's End Beach"/);
+	assert.match(guide('kalimdor-45-60'), /explore 76\.88,38\.92 "Ironstone Plateau"/);
+});
+
+test('#6832: Silithus leaves out Hive\'Ashi, which Explore Silithus does not count, and names the areas that count instead', () => {
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'kalimdor-45-60.guide'), 'utf8');
+	const silithus = guide.slice(guide.indexOf('step Silithus'), guide.indexOf('step', guide.indexOf('step Silithus') + 1));
+	assert.doesNotMatch(silithus, /Hive'Ashi/);
+	assert.equal((silithus.match(/^  explore /gm) || []).length, 6);
+	assert.match(silithus, /Valor's Rest counts the same as Southwind Village, and Cenarion Hold the same as Twilight Base Camp/);
+});
+
+test('a visit\'s skip leaves its areas out and must name an area of the zone', () => {
+	const nodes = [{ o: { areas: [{ name: 'A' }] } }, { o: { areas: [{ name: 'B' }, { name: 'C' }] } }];
+	assert.deepEqual(P.skipAreas(nodes, { zone: 'Z', skip: ['C'] }), [nodes[0]]);
+	assert.deepEqual(P.skipAreas(nodes, { zone: 'Z' }), nodes);
+	assert.throws(() => P.skipAreas(nodes, { zone: 'Z', skip: ['D'] }), /skip area "D" is not in Z/);
 });
 
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {
