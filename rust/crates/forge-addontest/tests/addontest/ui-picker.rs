@@ -553,7 +553,7 @@ fn a_guide_s_quests_fact_counts_each_quest_once_the_carried_in_too_and_no_option
 		local id = "forever/alliance/test-count"
 		uistub.guides[id] = { id = id, pack = "guides", title = "Count", faction = "Alliance", category = "Leveling", minLevel = 5, maxLevel = 6, zone = 0, zoneName = "Count",
 			steps = {
-				{ title = "One", goals = { { t = "accept", quest = 1 }, { t = "accept", quest = 2, optional = true }, { t = "turnin", quest = 3 } } },
+				{ title = "One", goals = { { t = "accept", quest = 1 }, { t = "accept", quest = 2, optional = true }, { t = "turnin", quest = 3 }, { t = "turnin", quest = 5 } } },
 				{ title = "Two", goals = { { t = "accept", quest = 1 }, { t = "kill", quest = 1 }, { t = "turnin", quest = 1 }, { t = "complete", quest = 4 } } },
 			} }
 		table.insert(uistub.order, id)
@@ -563,7 +563,7 @@ fn a_guide_s_quests_fact_counts_each_quest_once_the_carried_in_too_and_no_option
 		local quests
 		for _, f in ipairs(P.detail.facts) do if f[1] == "Quests" then quests = f[2] end end
 		emit({ id = P.detail.id, quests = quests, fact = UI.GuideFacts(uistub.guides[id]).quests })"#);
-	assert_eq!(out, json!({ "id": "forever/alliance/test-count", "quests": "3", "fact": 3 }));
+	assert_eq!(out, json!({ "id": "forever/alliance/test-count", "quests": "4", "fact": 4 }));
 }
 
 #[test]
