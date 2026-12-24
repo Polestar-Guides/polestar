@@ -706,8 +706,9 @@ local function titleNames(title, zone)
 	return first ~= nil and mentions(title, first .. " &") and mentions(title, rest)
 end
 
--- What a guide's steps hold for this character: the quests it accepts
--- (steps and goals filtered by `only`, as the route choice counts them) and
+-- What a guide's steps hold for this character: its quests (steps and goals
+-- filtered by `only`, each quest once, as Engine.GuideTally counts them for
+-- the "n of m quests done" in the same details) and
 -- the zones its goals visit, in step order: `questsIn` those its title names
 -- (the guide writer's: the zones it quests in) or where QUEST_STEPS or more
 -- of its steps carry a quest goal, `passes` the rest (its own zone when no
@@ -735,12 +736,17 @@ local function guideFacts(g)
 		return player ~= nil and fits(only, player)
 	end
 	local zones, questSteps = {}, {} -- route order; zone -> steps with a quest goal there
+	local quests = {}
 	for _, step in ipairs(type(full) == "table" and full or {}) do
 		if applies(step.only) and type(step.goals) == "table" then
 			local counted = {}
 			for _, goal in ipairs(step.goals) do
 				if applies(goal.only) then
-					if goal.t == "accept" then f.quests = f.quests + 1 end
+					local q, t = goal.quest, goal.t
+					if q and not quests[q] and (t == "accept" or t == "turnin" or t == "complete") and not goal.optional and not goal.either then
+						quests[q] = true
+						f.quests = f.quests + 1
+					end
 					-- A profession's tool the guide has the character get (its Details' Tools, item tiles).
 					local tool = goal.item or goal.makes
 					if tool and PROFESSION_TOOLS[tool] and not toolSeen[tool] then
