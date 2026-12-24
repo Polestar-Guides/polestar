@@ -21,10 +21,10 @@ use rustc_hash::FxHashMap;
 
 use crate::jsv::{col_num, col_str, Rows};
 
-/// The default Forever client build for plans that still need a refresh.
-pub const BUILD: &str = "1.60.1.70450";
+/// The Forever client build used to validate the leveling plans.
+pub const BUILD: &str = "1.60.1.71542";
 /// Classes whose plans have been checked against newer client tables.
-pub const CLASS_BUILDS: &[(&str, &str)] = &[("WARRIOR", "1.60.1.70959")];
+pub const CLASS_BUILDS: &[(&str, &str)] = &[];
 
 pub fn class_build(class: &str) -> &'static str {
 	CLASS_BUILDS.iter().find(|&&(name, _)| name == class).map_or(BUILD, |&(_, build)| build)

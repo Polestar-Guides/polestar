@@ -229,7 +229,10 @@ fn on_the_pinned_tables_every_plan_replays_builds_lua_is_up_to_date_and_the_stra
 			strays.push((cls, f.strays.clone()));
 		}
 	}
-	assert_eq!(strays, vec![("HUNTER", vec![104982]), ("PRIEST", vec![105865])]);
+	assert!(strays.is_empty(), "unexpected off-tree copies: {strays:?}");
+	let paladin = &r.results.iter().find(|p| p.class == "PALADIN").unwrap().facts;
+	assert_eq!(paladin.nodes[&105692].spell, 1310735.0);
+	assert_eq!(paladin.nodes[&105692].name, "Unsealed Wrath");
 	let druid = &r.results.iter().find(|p| p.class == "DRUID").unwrap().facts;
 	let named = |n: &str| *druid.nodes.iter().find(|(_, x)| x.name == n).unwrap().0;
 	let pair: Vec<(i64, i64)> = druid.edges.iter().copied().filter(|e| e.0 == named("Nature's Majesty") || e.1 == named("Nature's Majesty")).collect();
