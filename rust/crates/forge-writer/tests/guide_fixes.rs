@@ -128,6 +128,25 @@ fn report_2282_does_not_add_the_horde_detour_warning_to_other_routes() {
 	assert!(rows.iter().all(|r| r.state == "not for this start"));
 }
 
+/// Bluff Runner Windstrider has one spawn, on Thunder Bluff's central rise. Two Horde guides offer his quest, and
+/// both have to send the player there: the second kept the old direction to Hunter Rise.
+#[test]
+fn bluff_runner_windstrider_is_on_the_central_rise_in_both_guides() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["at"]["quest"] == 1000).collect::<Vec<_>>() });
+	for guide in ["03-winterspring", "05-eastern-plaguelands"] {
+		let file = format!("forever/horde/50-60/{guide}.guide");
+		let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap().replace("\r\n", "\n");
+		let mut tree = BTreeMap::from([(file.clone(), seed)]);
+		apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([1000]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None);
+		let step = tree[&file].split("\nstep ").find(|s| s.lines().any(|l| l.trim() == "accept 1000")).unwrap();
+		let tips: Vec<&str> = step.lines().map(str::trim).filter(|l| l.starts_with("tip ") && l.contains("Windstrider")).collect();
+		assert_eq!(tips.len(), 1, "{guide}: one direction to him, the old one replaced: {tips:?}");
+		assert!(tips[0].contains("the central rise, not"), "{guide}: {}", tips[0]);
+	}
+}
+
 #[test]
 fn riverglades_bounties_share_the_first_board_visit_in_both_routes() {
 	let records = document("data/guide-fixes.json");

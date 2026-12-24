@@ -189,6 +189,23 @@
 			]
 		},
 		{
+			"id": "tip-1000-windstrider-central-rise-05",
+			"faction": "Horde",
+			"at": {
+				"quest": 1000,
+				"goal": "accept",
+				"guide": "forever/horde/50-60/05-eastern-plaguelands"
+			},
+			"tip": "Bluff Runner Windstrider walks the central rise, not Hunter Rise.",
+			"note": "The Winterspring guide's tip was put right by audit-1000-thunder-bluff-rises; this guide offers the same quest again to a player who still has it open, and its tip kept sending them to Hunter Rise.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Bluff Runner Windstrider (10881) has one spawn, on Thunder Bluff's central rise (44.3,58.8), not on Hunter Rise"
+				}
+			]
+		},
+		{
 			"id": "audit-3908-linkens-sword",
 			"faction": "Horde",
 			"at": {
