@@ -74,7 +74,7 @@ return {
 
 	-- Step 13: Caravaneer Ruzzgot: We've Been Robbed!
 	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}: catch-up if 95322 was handed in earlier"] = "",
+	["{npc:3945}: catch-up if 95322 was handed in earlier"] = "{npc:3945}: 95322 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 14: Fly to Grom'gol
 	-- {object:3202} Grom'gol
@@ -179,7 +179,7 @@ return {
 
 	-- Step 38: Caravaneer Ruzzgot: All's Well That Ends Well
 	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}: catch-up if 95326 was handed in earlier"] = "",
+	["{npc:3945}: catch-up if 95326 was handed in earlier"] = "{npc:3945}: 95326 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 39: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
@@ -448,7 +448,7 @@ return {
 	-- {npc:4452} Kravel Koalbeard · {npc:4630} Pozzik · {area:2240} Mirage Raceway
 	["{npc:4452} stands beside {npc:4630} at the {area:2240}."] = "",
 	-- {npc:4452} Kravel Koalbeard · {quest:1117} Rumors for Kravel · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:4452}: {quest:1117}, from {npc:773} in {area:35}"] = "",
+	["{npc:4452}: {quest:1117}, from {npc:773} in {area:35}"] = "{npc:4452}: {quest:1117}, veren: {npc:773}, yer: {area:35}",
 	-- {npc:4452} Kravel Koalbeard · {quest:1118} Back to Booty Bay · {npc:2498} Crank Fizzlebub · {zone:1425} Hinterlands · {area:35} Booty Bay
 	["{npc:4452}: {quest:1118}, for {npc:2498} on the {zone:1425} guide's {area:35} stop"] = "",
 

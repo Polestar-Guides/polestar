@@ -63,7 +63,7 @@ return {
 
 	-- Step 11: Mirage Raceway: Delivery to the Gnomes
 	-- {npc:4452} Kravel Koalbeard
-	["{npc:4452}: catch-up if 1112 was handed in before this guide"] = "",
+	["{npc:4452}: catch-up if 1112 was handed in before this guide"] = "{npc:4452}: 1112 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 12: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -201,7 +201,7 @@ return {
 	-- {npc:11259} Nataka Longhorn · {area:597} Ghost Walker Post · {npc:10537} Cliffwatcher Longhorn · {quest:5361} Family Tree
 	["{npc:11259} stands up on the rise at {area:597}: hand her {npc:10537}'s {quest:5361} if you took it at 32+."] = "",
 	-- {npc:11259} Nataka Longhorn · {quest:5361} Family Tree · {area:484} Freewind Post
-	["{npc:11259}: {quest:5361} from {area:484}"] = "",
+	["{npc:11259}: {quest:5361} from {area:484}"] = "{npc:11259}: {quest:5361}, geldiği yer: {area:484}",
 
 	-- Step 36: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:11259} Nataka Longhorn · {npc:5395} Felgur Twocuts · {npc:5412} Gurda Wildmane

@@ -24,7 +24,7 @@ return {
 	-- {area:429} Xavian · {npc:3920} Anilia · {npc:4619} Geltharis · {item:5461} Branch of Cenarius
 	["West into the satyr camp of {area:429}: {npc:3920} stands at its centre. {npc:4619} (32) holds the {item:5461} in the north of the camp, right among the {area:429} satyrs (28-30)."] = "",
 	-- {item:5461} Branch of Cenarius · {npc:4619} Geltharis
-	["{item:5461}, from {npc:4619}"] = "",
+	["{item:5461}, from {npc:4619}"] = "{item:5461}, kaynak: {npc:4619}",
 
 	-- Step 5: Xavian satyrs
 	-- {area:429} Xavian

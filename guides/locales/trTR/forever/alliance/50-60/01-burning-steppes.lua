@@ -104,7 +104,7 @@ return {
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:266508} Sergeant Danneth · {npc:7666} Archmage Allistarj
 	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
-	["{npc:266508}, inside {area:1440}"] = "",
+	["{npc:266508}, inside {area:1440}"] = "{npc:266508}, {area:1440} içinde",
 	-- {quest:96811} Escaping the Shadows · {area:1438} Nethergarde Keep
 	["{quest:96811}: escort Danneth out back to {area:1438}"] = "",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
@@ -124,7 +124,7 @@ return {
 
 	-- Step 24: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
-	["{npc:7506}: {quest:81917} hand-in"] = "",
+	["{npc:7506}: {quest:81917} hand-in"] = "{npc:7506}: {quest:81917} teslimi",
 
 	-- Step 25: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten · {npc:266524} Lieutenant Connar · {area:2418} Morgan's Vigil

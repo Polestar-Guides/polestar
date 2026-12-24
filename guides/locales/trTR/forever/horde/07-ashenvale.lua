@@ -270,7 +270,7 @@ return {
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
 	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
-	["{item:5038}, from {object:3646}"] = "",
+	["{item:5038}, from {object:3646}"] = "{item:5038}, kaynak: {object:3646}",
 
 	-- Step 65: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift

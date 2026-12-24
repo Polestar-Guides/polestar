@@ -510,7 +510,7 @@ return {
 	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
 	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
-	["{item:4640}, from {npc:2944}"] = "",
+	["{item:4640}, from {npc:2944}"] = "{item:4640}, kaynak: {npc:2944}",
 
 	-- Step 107: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental

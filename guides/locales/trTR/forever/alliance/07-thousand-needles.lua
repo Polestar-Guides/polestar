@@ -84,9 +84,9 @@ return {
 	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
 	["{npc:785} (northern graves, away from {npc:522})"] = "",
 	-- {npc:1110} Skeletal Raider
-	["{npc:1110} (northern graves)"] = "",
+	["{npc:1110} (northern graves)"] = "{npc:1110} (kuzey mezarları)",
 	-- {npc:787} Skeletal Healer
-	["{npc:787} (northern graves)"] = "",
+	["{npc:787} (northern graves)"] = "{npc:787} (kuzey mezarları)",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
 	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "Yalnızca bir {npc:272291} {quest:79362} düşürdüyse: ona sağ tıkla",
 	-- {item:281146} Grant's Mace

@@ -104,7 +104,7 @@ return {
 	-- {area:16638} Valanaar · {object:581822} Bloodstained Satchel
 	["Follow the path west of {area:16638} to the {object:581822}, then north-west to Fillion's camp."] = "",
 	-- {npc:253002} Fillion Flamebreeze · {area:16638} Valanaar
-	["{npc:253002}, back in {area:16638}"] = "",
+	["{npc:253002}, back in {area:16638}"] = "{npc:253002}, geri dönüş yeri: {area:16638}",
 
 	-- Step 14: Catching Wind
 	-- {npc:252475} Elaadrin Evengale · {area:16638} Valanaar
@@ -131,7 +131,7 @@ return {
 	-- {area:16630} Rohashi Spires
 	["Portal to {area:16630}"] = "Portal to {area:16630}",
 	-- {npc:252475} Elaadrin Evengale · {area:16638} Valanaar
-	["{npc:252475}, back in {area:16638}"] = "",
+	["{npc:252475}, back in {area:16638}"] = "{npc:252475}, geri dönüş yeri: {area:16638}",
 
 	-- Step 17: A Donation of Silk
 	-- {npc:276170} Belanaa Windveil · {area:279} Dalaran · {area:16638} Valanaar · {zone:2521} Zephras Isle · {item:4306} Silk Cloth · {area:94} Raven Hill

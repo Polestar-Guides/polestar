@@ -259,7 +259,7 @@ return {
 	-- {area:1057} Thoradin's Wall · {npc:2347} Wild Gryphon · {npc:217300} Skonk · {item:213526} Hybrid Haunch
 	["Optional: just north of the western circle on the ridge above {area:1057}, kill a {npc:2347} (40) for {npc:217300}'s {item:213526}."] = "",
 	-- {item:213526} Hybrid Haunch · {npc:2347} Wild Gryphon
-	["{item:213526}, from {npc:2347}"] = "",
+	["{item:213526}, from {npc:2347}"] = "{item:213526}, kaynak: {npc:2347}",
 
 	-- Step 42: Northfold Manor
 	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
@@ -302,7 +302,7 @@ return {
 	-- {area:321} Hammerfall · {npc:4486} Genavie Callow · {zone:1458} Undercity
 	["Back north-east to {area:321}. Keep the Dabyrie heads for {npc:4486} on your next {zone:1458} stop (40-50/02)."] = "",
 	-- {npc:2706} Tor'gan · {quest:671} Foul Magics · {area:313} Northfold Manor
-	["{npc:2706}: {quest:671} from {area:313}"] = "",
+	["{npc:2706}: {quest:671} from {area:313}"] = "{npc:2706}: {quest:671}, geldiği yer: {area:313}",
 	-- {npc:2792} Gor'mul
 	["{npc:2792}, by the gate"] = "{npc:2792}, kapının yanında",
 

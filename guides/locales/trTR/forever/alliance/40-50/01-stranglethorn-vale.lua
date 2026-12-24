@@ -293,7 +293,7 @@ return {
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
 	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
-	["{item:5851}, from {npc:4723}"] = "",
+	["{item:5851}, from {npc:4723}"] = "{item:5851}, kaynak: {npc:4723}",
 	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
 	["{item:5852}, in {object:20691}"] = "",
 
@@ -487,7 +487,7 @@ return {
 
 	-- Step 97: Fly to Refuge Pointe
 	-- {area:320} Refuge Pointe
-	["Fly to {area:320}"] = "",
+	["Fly to {area:320}"] = "Şuraya uç: {area:320}",
 	-- {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {area:327} Faldir's Cove · {area:35} Booty Bay
 	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "",
 	-- {area:1438} Nethergarde Keep

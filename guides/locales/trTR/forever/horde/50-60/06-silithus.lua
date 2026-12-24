@@ -282,13 +282,13 @@ return {
 
 	-- Step 67: Fly to Everlook: Are We There, Yeti?
 	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
-	["Fly to {area:2255}: {quest:5163}"] = "",
+	["Fly to {area:2255}: {quest:5163}"] = "Şuraya uç: {area:2255}: {quest:5163}",
 	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
 	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
 
 	-- Step 69: Fly to Moonglade: A Reliquary of Purity
 	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
-	["Fly to {area:493}: {quest:5527}"] = "",
+	["Fly to {area:493}: {quest:5527}"] = "Şuraya uç: {area:493}: {quest:5527}",
 	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
 	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
 

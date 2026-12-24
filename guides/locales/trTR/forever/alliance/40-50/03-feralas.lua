@@ -35,7 +35,7 @@ return {
 	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
 	["{npc:7877}, beside {npc:3936}"] = "",
 	-- {npc:7880} Ginro Hearthkindle
-	["{npc:7880}, upstairs"] = "",
+	["{npc:7880}, upstairs"] = "{npc:7880}, üst katta",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}: cevabı daha sonra {area:702}'de seni bekliyor",
 

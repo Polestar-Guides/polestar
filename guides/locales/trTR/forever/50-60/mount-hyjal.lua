@@ -593,7 +593,7 @@ return {
 	["The caged {npc:244425} is inside Deadwood Den, deep under the {area:17145}: go in at its mouth at the north end of {area:17144} and follow the tunnel north-east to her. Take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "",
 	["the mouth of Deadwood Den"] = "",
 	-- {item:272936} Deadwood Key · {npc:259874} Deadwood Warden
-	["{item:272936}, from {npc:259874}"] = "",
+	["{item:272936}, from {npc:259874}"] = "{item:272936}, kaynak: {npc:259874}",
 	-- {npc:244425} Barkskin Matriarch
 	["escort the {npc:244425} out of Deadwood Den"] = "",
 

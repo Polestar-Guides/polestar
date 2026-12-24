@@ -132,7 +132,7 @@ return {
 	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Skeletal Flayers ve Slavering Ghouls kampın kuzeyindeki tarlalarda dolaşır; {item:12846} takılıyken buradaki tüm Scourge yaratıkları Scourgestone düşürür (önce onu trinket olarak kuşan).\nDikkat: Bu ölümsüzler seni çok uzaktan fark eder ve biri çekildiğinde yakındaki diğer ölümsüzler de savaşa katılır.\nDikkat: {npc:10411} (3 doğma noktası, 15 dk'da yeniden doğar) savaş dışındayken görünmez olur ve savaş başlayınca Rockwing Gargoyles çağırır.",
-	["Scourgestones drop only while you wear it"] = "",
+	["Scourgestones drop only while you wear it"] = "Scourgestone'lar yalnızca o üzerindeyken düşer",
 	-- {item:12840} Minion's Scourgestone · {object:92525} Argent Dawn
 	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "",
 
@@ -294,7 +294,7 @@ return {
 
 	-- Step 48: Chromie: Counting Out Time hand-in
 	-- {npc:10667} Chromie · {quest:4972} Counting Out Time
-	["{npc:10667}: {quest:4972} hand-in"] = "",
+	["{npc:10667}: {quest:4972} hand-in"] = "{npc:10667}: {quest:4972} teslimi",
 
 	-- Step 49: Writhing Haunt cauldron
 	-- {area:202} Writhing Haunt
@@ -314,7 +314,7 @@ return {
 
 	-- Step 51: Commander Ashlam Valorfist: Alas, Andorhal hand-in
 	-- {npc:10838} Commander Ashlam Valorfist · {quest:211} Alas, Andorhal
-	["{npc:10838}: {quest:211} hand-in"] = "",
+	["{npc:10838}: {quest:211} hand-in"] = "{npc:10838}: {quest:211} teslimi",
 
 	-- Step 52: Eastern Plaguelands: Plaguebats
 	-- {zone:1423} Eastern Plaguelands
@@ -418,7 +418,7 @@ return {
 	["Cross the river south-east to the {area:2261}, the crypt in the south-west of the zone. Click the loose dirt mound to summon {npc:11886} (57) and his four non-elite adds.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot: clear the ghouls nearby first and pull carefully."] = "",
 	-- {item:14613} Taelan's Hammer · {npc:11886} Mercutio Filthgorger
 	-- was: ["{item:14613}, from {npc:11886} (57, elite)"] = "{item:14613}, {npc:11886}'dan (57, elit)"
-	["{item:14613}, from {npc:11886}"] = "",
+	["{item:14613}, from {npc:11886}"] = "{item:14613}, kaynak: {npc:11886}",
 
 	-- Step 69: Tirion Fordring
 	-- {quest:5845} Of Lost Honor · {area:2277} Plaguewood
@@ -565,7 +565,7 @@ return {
 
 	-- Step 100: Fly to Gadgetzan: Pawn Captures Queen
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen
-	["Fly to {area:976}: {quest:4507}"] = "",
+	["Fly to {area:976}: {quest:4507}"] = "Şuraya uç: {area:976}: {quest:4507}",
 	-- {area:976} Gadgetzan · {item:11835} Gorishi Queen Brain · {area:2255} Everlook
 	["Hop east to {area:976} to turn in the {item:11835} before flying north to {area:2255}."] = "",
 
@@ -649,7 +649,7 @@ return {
 
 	-- Step 116: Felnok Steelspring: Chillwind Horns hand-in
 	-- {npc:10468} Felnok Steelspring · {quest:4809} Chillwind Horns
-	["{npc:10468}: {quest:4809} hand-in"] = "",
+	["{npc:10468}: {quest:4809} hand-in"] = "{npc:10468}: {quest:4809} teslimi",
 
 	-- Step 117: Umi Rumplesnicker
 	-- {npc:10305} Umi Rumplesnicker · {npc:12257} Mechanical Yeti · {zone:1446} Tanaris
@@ -708,7 +708,7 @@ return {
 
 	-- Step 127: Gorn One Eye: Chieftain Bloodmaw
 	-- {npc:11555} Gorn One Eye
-	["{npc:11555}: catch-up if 86798 was handed in before this guide"] = "",
+	["{npc:11555}: catch-up if 86798 was handed in before this guide"] = "{npc:11555}: 86798 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 128: Deadwood Cauldron
 	-- {area:1762} Felpaw Village · {object:176091} Deadwood Cauldron · {quest:5085} Mystery Goo
@@ -720,7 +720,7 @@ return {
 	-- {npc:9462} Chieftain Bloodmaw · {area:1762} Felpaw Village · {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
 	["Slay {npc:9462} (55-56) at the north end of {area:1762}, then hand his basher back to {npc:11555} inside {area:1769}."] = "",
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["{npc:11555}, inside {area:1769}"] = "",
+	["{npc:11555}, inside {area:1769}"] = "{npc:11555}, {area:1769} içinde",
 
 	-- Step 130: Donova Snowden: Mystery Goo
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs · {quest:5085} Mystery Goo · {quest:5086} Toxic Horrors
@@ -796,7 +796,7 @@ return {
 
 	-- Step 143: Fly to Rut'theran Village: The Super Snapper FX
 	-- {area:702} Rut'theran Village · {quest:2944} The Super Snapper FX
-	["Fly to {area:702}: {quest:2944}"] = "",
+	["Fly to {area:702}: {quest:2944}"] = "Şuraya uç: {area:702}: {quest:2944}",
 	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {npc:7907} Daryn Lightwind · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} to hand your Gammerita snapshot to {npc:7907} before returning to {area:2255} for {zone:2482}."] = "",
 
@@ -814,7 +814,7 @@ return {
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands · {area:1116} Feathermoon Stronghold · {zone:1444} Feralas
 	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita in the {zone:1425}, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "",
 	-- {npc:7907} Daryn Lightwind
-	["{npc:7907}, upstairs"] = "",
+	["{npc:7907}, upstairs"] = "{npc:7907}, üst katta",
 
 	-- Step 148: Gracina Spiritmight: Calm Before the Storm
 	-- {npc:7740} Gracina Spiritmight · {npc:4155} Idriana · {zone:1457} Darnassus

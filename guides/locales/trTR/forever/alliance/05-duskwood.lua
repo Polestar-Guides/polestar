@@ -136,11 +136,11 @@ return {
 	-- plural, as words: Skeletal Raiders = {npc:1110} Skeletal Raider
 	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "",
 	-- {npc:1110} Skeletal Raider
-	["{npc:1110} (northern graves)"] = "",
+	["{npc:1110} (northern graves)"] = "{npc:1110} (kuzey mezarları)",
 	-- {npc:787} Skeletal Healer
-	["{npc:787} (northern graves)"] = "",
+	["{npc:787} (northern graves)"] = "{npc:787} (kuzey mezarları)",
 	-- {npc:785} Skeletal Warder
-	["{npc:785} (northern graves)"] = "",
+	["{npc:785} (northern graves)"] = "{npc:785} (kuzey mezarları)",
 
 	-- Step 26: Sven Yorgen
 	-- {zone:1453} Stormwind · {area:150} Menethil Harbor · {zone:1437} Wetlands
@@ -172,7 +172,7 @@ return {
 	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
 	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
 	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
+	["{npc:951}, inside {area:24}"] = "{npc:951}, {area:24} içinde",
 	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
 	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
 

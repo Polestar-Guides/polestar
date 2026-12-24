@@ -172,7 +172,7 @@ return {
 	-- was: ["Careful: {npc:10411} goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min."] = "Dikkat: {npc:10411} savaş dışındayken görünmez olur ve savaş başlayınca Rockwing Gargoyle'ları çağırır. Yalnızca 3 tane var ve 15 dakikada bir yeniden doğarlar."
 	["The skull sits in the {area:2622}, among Blighted Horrors and Plague Monstrosities.\nCareful: {npc:10411} goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min."] = "",
 	["Underwater"] = "Su altında",
-	["Scourgestones drop only while you wear it"] = "",
+	["Scourgestones drop only while you wear it"] = "Scourgestone'lar yalnızca o üzerindeyken düşer",
 	-- {item:12840} Minion's Scourgestone · {object:92525} Argent Dawn
 	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "",
 

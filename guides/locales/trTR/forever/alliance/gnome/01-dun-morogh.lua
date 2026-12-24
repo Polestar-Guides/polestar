@@ -169,7 +169,7 @@ return {
 	-- {npc:6806} Tannok Frosthammer
 	["{npc:6806}, inside"] = "{npc:6806}, içeride",
 	-- {npc:1247} Innkeeper Belm
-	["{npc:1247}, upstairs"] = "",
+	["{npc:1247}, upstairs"] = "{npc:1247}, üst katta",
 	-- {npc:1226} Maxan Anvol
 	["{npc:1226}, upstairs"] = "{npc:1226}, üst katta",
 	-- {npc:1226} Maxan Anvol · {npc:12427} Mountaineer Dolf · {area:131} Kharanos

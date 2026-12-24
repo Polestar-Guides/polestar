@@ -50,7 +50,7 @@ return {
 
 	-- Step 8: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
-	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "",
+	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "{npc:10922}: 5157 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 9: Emerald Sanctuary: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze

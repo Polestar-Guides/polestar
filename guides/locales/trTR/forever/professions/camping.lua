@@ -83,7 +83,7 @@ return {
 
 	-- Step 15: Get 1 Strange Dust
 	-- {item:10940} Strange Dust
-	["Get 1 {item:10940}"] = "",
+	["Get 1 {item:10940}"] = "1 {item:10940} edin",
 	["Limited stock: vendor, disenchanting or Auction House."] = "",
 
 	-- Step 16: Craft 1 Enchanted Lute
@@ -102,7 +102,7 @@ return {
 
 	-- Step 19: Get 1 Copper Tube
 	-- {item:4361} Copper Tube
-	["Get 1 {item:4361}"] = "",
+	["Get 1 {item:4361}"] = "1 {item:4361} edin",
 	-- {skill:202} Engineering
 	["Limited stock: vendors, {skill:202} 50, Auction House."] = "",
 
@@ -144,7 +144,7 @@ return {
 
 	-- Step 28: Craft 1 Faction Banner
 	-- {item:279973} Faction Banner
-	["Craft 1 {item:279973}"] = "",
+	["Craft 1 {item:279973}"] = "1 {item:279973} üret",
 
 	-- Step 29: Craft 1 Faction Banner
 	-- {item:279972} Faction Banner

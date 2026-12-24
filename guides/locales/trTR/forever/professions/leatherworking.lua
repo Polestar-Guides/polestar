@@ -110,15 +110,15 @@ return {
 
 	-- Step 24: Get 10 Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides, if yours are gone."] = "",
+	["For 10 Cured Light Hides, if yours are gone."] = "10 Cured Light Hide için, seninkiler bittiyse.",
 
 	-- Step 26: Learn Cured Light Hide
-	["Taught at 30, earlier in the guide."] = "",
+	["Taught at 30, earlier in the guide."] = "Rehberin önceki kısmında, beceri 30 iken öğrenildi.",
 
 	-- Step 27: Craft 10 Cured Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Cured Light Hides"] = "10 Cured Light Hide üret",
+	["Only if the ones made earlier are gone."] = "Yalnızca daha önce yaptıkların bittiyse.",
 
 	-- Step 28: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
@@ -126,7 +126,7 @@ return {
 	["No points past 75 until Journeyman is trained."] = "Journeyman öğrenilene kadar 75'ten sonra puan gelmez.",
 
 	-- Step 29: Buy 20 Salt
-	["Buy 20 Salt"] = "",
+	["Buy 20 Salt"] = "20 Salt satın al",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["For 20 Cured Medium Hides."] = "20 Cured Medium Hide için.",
 
@@ -146,7 +146,7 @@ return {
 
 	-- Step 33: Buy 44 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 44 {item:2320}"] = "",
+	["Buy 44 {item:2320}"] = "44 {item:2320} satın al",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "22 Fine Leather Belt için.",
 
@@ -169,24 +169,24 @@ return {
 
 	-- Step 39: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides, if yours are gone."] = "",
+	["For 20 Cured Medium Hides, if yours are gone."] = "20 Cured Medium Hide için, seninkiler bittiyse.",
 
 	-- Step 41: Learn Cured Medium Hide
-	["Taught at 80, earlier in the guide."] = "",
+	["Taught at 80, earlier in the guide."] = "Rehberin önceki kısmında, beceri 80 iken öğrenildi.",
 
 	-- Step 42: Craft 20 Cured Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides"] = "",
+	["Craft 20 Cured Medium Hides"] = "20 Cured Medium Hide üret",
 
 	-- Step 43: Get 120 Light Leather
 	-- {item:2318} Light Leather
-	["Get 120 {item:2318}"] = "",
+	["Get 120 {item:2318}"] = "120 {item:2318} edin",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 20 Fine Leather Belts, if yours are gone."] = "",
+	["For 20 Fine Leather Belts, if yours are gone."] = "20 Fine Leather Belt için, seninkiler bittiyse.",
 
 	-- Step 46: Craft 20 Fine Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["Craft 20 Fine Leather Belts"] = "",
+	["Craft 20 Fine Leather Belts"] = "20 Fine Leather Belt üret",
 
 	-- Step 47: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
@@ -223,7 +223,7 @@ return {
 	["They take {skill:165} to about 130."] = "Bunlar {skill:165} becerini yaklaşık 130'a çıkarır.",
 
 	-- Step 54: Buy 75 Salt
-	["Buy 75 Salt"] = "",
+	["Buy 75 Salt"] = "75 Salt satın al",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 25 Cured Heavy Hides."] = "25 Cured Heavy Hide için.",
 
@@ -242,7 +242,7 @@ return {
 
 	-- Step 58: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "32 {item:2321} satın al",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "8 kez {spell:3764} için.",
 
@@ -283,16 +283,16 @@ return {
 
 	-- Step 67: Get 15 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 15 Heavy Hides"] = "",
+	["Get 15 Heavy Hides"] = "15 Heavy Hide edin",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 15 Cured Heavy Hides, if yours are gone."] = "",
+	["For 15 Cured Heavy Hides, if yours are gone."] = "15 Cured Heavy Hide için, seninkiler bittiyse.",
 
 	-- Step 68: Buy 45 Salt
-	["Buy 45 Salt"] = "",
+	["Buy 45 Salt"] = "45 Salt satın al",
 
 	-- Step 70: Craft 15 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 15 Cured Heavy Hides"] = "",
+	["Craft 15 Cured Heavy Hides"] = "15 Cured Heavy Hide üret",
 
 	-- Step 71: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
@@ -300,16 +300,16 @@ return {
 
 	-- Step 72: Get 10 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 10 Heavy Hides"] = "",
+	["Get 10 Heavy Hides"] = "10 Heavy Hide edin",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 10 Cured Heavy Hides, if yours are gone."] = "",
+	["For 10 Cured Heavy Hides, if yours are gone."] = "10 Cured Heavy Hide için, seninkiler bittiyse.",
 
 	-- Step 73: Buy 30 Salt
-	["Buy 30 Salt"] = "",
+	["Buy 30 Salt"] = "30 Salt satın al",
 
 	-- Step 75: Craft 10 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 10 Cured Heavy Hides"] = "",
+	["Craft 10 Cured Heavy Hides"] = "10 Cured Heavy Hide üret",
 
 	-- Step 76: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
@@ -327,7 +327,7 @@ return {
 
 	-- Step 79: Buy 20 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 20 {item:2321}"] = "",
+	["Buy 20 {item:2321}"] = "20 {item:2321} satın al",
 	-- {item:5739} Barbaric Harness
 	["For 10 {item:5739}."] = "10 {item:5739} için.",
 
@@ -348,7 +348,7 @@ return {
 
 	-- Step 84: Buy 44 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 44 {item:4291}"] = "",
+	["Buy 44 {item:4291}"] = "44 {item:4291} satın al",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "22 Nightscape Headband için.",
 
@@ -804,7 +804,7 @@ return {
 
 	-- Step 234: Buy 36 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 36 {item:14341}"] = "",
+	["Buy 36 {item:14341}"] = "36 {item:14341} satın al",
 
 	-- Step 235: Get 288 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -831,7 +831,7 @@ return {
 
 	-- Step 240: Buy 49 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 49 {item:14341}"] = "",
+	["Buy 49 {item:14341}"] = "49 {item:14341} satın al",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "49 Runic Leather Headband için.",
 

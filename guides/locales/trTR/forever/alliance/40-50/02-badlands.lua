@@ -99,7 +99,7 @@ return {
 	-- {area:271} Southshore · {quest:537} Dark Council
 	["{area:271}: {quest:537} (catch-up)"] = "",
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "",
+	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "{npc:2276}: 525 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 20: Dark Council
 	-- {area:271} Southshore · {area:280} Strahnbrad · {npc:2320} Nagaz · {object:1765} Worn Wooden Chest · {item:3706} Ensorcelled Parchment

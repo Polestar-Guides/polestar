@@ -16,7 +16,7 @@ return {
 	-- {npc:4454} Fizzle Brassbolts · {quest:1137} News for Fizzle · {zone:1418} Badlands
 	["{npc:4454}: {quest:1137}, from Martek in the {zone:1418}"] = "{npc:4454}: {quest:1137}, {zone:1418} bölgesindeki Martek'ten",
 	-- {npc:4630} Pozzik · {quest:1183} Goblin Sponsorship · {npc:2496} Baron Revilgaz · {area:35} Booty Bay
-	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "",
+	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "{npc:4630}: {quest:1183}, veren: {npc:2496}, yer: {area:35}",
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
 	["{npc:4706}, beside {npc:4630}"] = "{npc:4630}'in yanında {npc:4706}",
 	-- {npc:4706} Razzeric
@@ -192,7 +192,7 @@ return {
 
 	-- Step 33: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
-	["Fly to {area:3137}"] = "",
+	["Fly to {area:3137}"] = "Şuraya uç: {area:3137}",
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara
 	["Fly north directly to {area:3137} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
 	-- {area:976} Gadgetzan

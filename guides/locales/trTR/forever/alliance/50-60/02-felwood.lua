@@ -240,13 +240,13 @@ return {
 	-- {area:1114} Ruins of Ravenwind · {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze
 	["On the way into the {area:1114}: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the {object:144063} in the middle, turn it in, and take {quest:2942} for {npc:7764}."] = "",
 	-- {item:9258} Byltan Essence · {object:142185} Flame of Byltan
-	["{item:9258}, from {object:142185}"] = "",
+	["{item:9258}, from {object:142185}"] = "{item:9258}, kaynak: {object:142185}",
 	-- {item:9255} Lahassa Essence · {object:142186} Flame of Lahassa
-	["{item:9255}, from {object:142186}"] = "",
+	["{item:9255}, from {object:142186}"] = "{item:9255}, kaynak: {object:142186}",
 	-- {item:9256} Imbel Essence · {object:142187} Flame of Imbel
-	["{item:9256}, from {object:142187}"] = "",
+	["{item:9256}, from {object:142187}"] = "{item:9256}, kaynak: {object:142187}",
 	-- {item:9257} Samha Essence · {object:142188} Flame of Samha
-	["{item:9257}, from {object:142188}"] = "",
+	["{item:9257}, from {object:142188}"] = "{item:9257}, kaynak: {object:142188}",
 	-- {item:9263} Troyas' Stave · {object:144063} Equinex Monolith
 	["{item:9263} at the {object:144063}"] = "",
 	-- {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold

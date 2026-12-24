@@ -14,7 +14,7 @@ return {
 	-- {zone:1453} Stormwind · {area:88} Eastvale Logging Camp · {npc:294} Marshal Haggard
 	["Follow the road east out of {zone:1453} to {area:88}: {npc:294} stands south of the camp, and his chest sits right beside him."] = "",
 	-- {item:921} A Faded Journal Page · {object:1562} Marshal Haggard's Chest
-	["{item:921}, from {object:1562}"] = "",
+	["{item:921}, from {object:1562}"] = "{item:921}, kaynak: {object:1562}",
 	-- {npc:273} Tavernkeep Smitts · {area:42} Darkshire
 	["For {npc:273} in {area:42}"] = "",
 
@@ -44,7 +44,7 @@ return {
 	-- {area:42} Darkshire · {npc:315} Stalvan Mistmantle
 	["Just north of {area:42}, {npc:315} (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor."] = "",
 	-- {item:3629} Mistmantle Family Ring · {npc:315} Stalvan Mistmantle
-	["{item:3629}, from {npc:315}"] = "",
+	["{item:3629}, from {npc:315}"] = "{item:3629}, kaynak: {npc:315}",
 
 	-- Step 7: Madame Eva
 	-- {area:42} Darkshire · {npc:265} Madame Eva · {zone:1434} Stranglethorn Vale

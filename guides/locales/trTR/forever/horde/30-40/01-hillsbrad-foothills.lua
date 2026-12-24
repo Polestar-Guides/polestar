@@ -209,7 +209,7 @@ return {
 
 	-- Step 36: Apothecary Lydon: Blood of Innocents hand-in
 	-- {npc:2216} Apothecary Lydon · {quest:1066} Blood of Innocents
-	["{npc:2216}: {quest:1066} hand-in"] = "",
+	["{npc:2216}: {quest:1066} hand-in"] = "{npc:2216}: {quest:1066} teslimi",
 	-- {npc:2216} Apothecary Lydon · {zone:1456} Thunder Bluff
 	["{npc:2216}, inside (skip Return to {zone:1456})"] = "",
 

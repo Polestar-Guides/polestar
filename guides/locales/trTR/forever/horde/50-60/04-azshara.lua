@@ -96,7 +96,7 @@ return {
 	-- {npc:10922} Greta Mosshoof
 	["{npc:10922}: Dousing the Flames"] = "",
 	-- {npc:10922} Greta Mosshoof
-	["{npc:10922}: catch-up if 5159 was handed in earlier"] = "",
+	["{npc:10922}: catch-up if 5159 was handed in earlier"] = "{npc:10922}: 5159 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 18: Dousing the Flames of Protection
 	-- {area:1770} Shadow Hold · {item:12906} Purified Moonwell Water
@@ -169,7 +169,7 @@ return {
 
 	-- Step 34: Gorn One Eye: Chieftain Bloodmaw
 	-- {npc:11555} Gorn One Eye
-	["{npc:11555}: catch-up if 86798 was handed in earlier"] = "",
+	["{npc:11555}: catch-up if 86798 was handed in earlier"] = "{npc:11555}: 86798 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 35: Chieftain Bloodmaw
 	-- {npc:9462} Chieftain Bloodmaw · {area:1762} Felpaw Village · {zone:1448} Felwood
@@ -179,7 +179,7 @@ return {
 	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden
 	["Step back into {area:1769} to hand Gorn One Eye Bloodmaw's head before crossing east to {npc:9298}."] = "",
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["{npc:11555}, inside {area:1769}"] = "",
+	["{npc:11555}, inside {area:1769}"] = "{npc:11555}, {area:1769} içinde",
 
 	-- Step 37: Donova Snowden: Mystery Goo
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs
@@ -429,7 +429,7 @@ return {
 
 	-- Step 92: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
-	["{npc:7506}: {quest:81917} hand-in"] = "",
+	["{npc:7506}: {quest:81917} hand-in"] = "{npc:7506}: {quest:81917} teslimi",
 
 	-- Step 93: Fly to Undercity
 	-- {area:1497} Undercity

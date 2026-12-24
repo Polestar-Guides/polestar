@@ -38,8 +38,8 @@ return {
 	["north of {area:68}, Redridge"] = "{area:68}'in kuzeyi, Redridge",
 
 	-- Step 6: Reach level 17
-	["Reach level 17"] = "",
-	["Needs level 17 to pass 80; 100 at level 20."] = "",
+	["Reach level 17"] = "17. seviyeye ulaş",
+	["Needs level 17 to pass 80; 100 at level 20."] = "80 eşiğini geçmek için 17. seviye gerekir; 100 için 20. seviye.",
 
 	-- Step 7: Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
 	-- {area:392} Ratchet · {spell:1804} Pick Lock
@@ -50,8 +50,8 @@ return {
 	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "100'e kadar Practice Lockbox kilitlerini aç · {area:68}'in kuzeyi, Redridge · {spell:1804}: Spellbook (varsayılan P)",
 
 	-- Step 9: Reach level 21
-	["Reach level 21"] = "",
-	["Needs level 21 to pass 100; 150 at level 30."] = "",
+	["Reach level 21"] = "21. seviyeye ulaş",
+	["Needs level 21 to pass 100; 150 at level 30."] = "100 eşiğini geçmek için 21. seviye gerekir; 150 için 30. seviye.",
 
 	-- Step 10: Pick the Waterlogged Footlockers until 150 · Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
@@ -70,8 +70,8 @@ return {
 	["{area:414} shore, {zone:1440}"] = "{area:414} kıyısı, {zone:1440}",
 
 	-- Step 12: Reach level 31
-	["Reach level 31"] = "",
-	["Needs level 31 to pass 150; 225 at level 45."] = "",
+	["Reach level 31"] = "31. seviyeye ulaş",
+	["Needs level 31 to pass 150; 225 at level 45."] = "150 eşiğini geçmek için 31. seviye gerekir; 225 için 45. seviye.",
 
 	-- Step 13: Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {spell:1804} Pick Lock
@@ -80,8 +80,8 @@ return {
 	["From 175 Dented ones count too, a point each to 215."] = "175'ten itibaren Dented olanlar da sayılır, 215'e kadar her biri bir puan.",
 
 	-- Step 14: Reach level 46
-	["Reach level 46"] = "",
-	["Needs level 46 to pass 225; 300 at level 60."] = "",
+	["Reach level 46"] = "46. seviyeye ulaş",
+	["Needs level 46 to pass 225; 300 at level 60."] = "225 eşiğini geçmek için 46. seviye gerekir; 300 için 60. seviye.",
 
 	-- Step 15: Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
 	-- {area:1443} The Slag Pit · {zone:1427} Searing Gorge · {area:1336} Lost Rigger Cove · {zone:1446} Tanaris · {spell:1804} Pick Lock

@@ -28,7 +28,7 @@ return {
 	-- {npc:260146} Sully McCleary
 	["{npc:260146}: Follow-up"] = "",
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "",
+	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "{npc:260146}: 95194 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 6: Overdue Package
 	-- {object:174728} Damaged Crate · {item:11724} Overdue Package · {npc:4706} Razzeric · {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate
@@ -51,7 +51,7 @@ return {
 
 	-- Step 10: Mirage Raceway: Safety First
 	-- {npc:4706} Razzeric
-	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "",
+	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "{npc:4706}: 1187 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 13: Gadgetzan
 	-- {area:976} Gadgetzan

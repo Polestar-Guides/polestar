@@ -475,7 +475,7 @@ return {
 
 	-- Step 92: Ogtinc: Of Coursers We Know
 	-- {npc:8405} Ogtinc
-	["{npc:8405}: catch-up if 8254 was handed in before this guide"] = "",
+	["{npc:8405}: catch-up if 8254 was handed in before this guide"] = "{npc:8405}: 8254 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 93: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
@@ -590,7 +590,7 @@ return {
 
 	-- Step 115: Pilot Xiggs Fuselighter: Return to Tymor
 	-- {npc:8392} Pilot Xiggs Fuselighter
-	["{npc:8392}: catch-up if 3449 was handed in before this guide"] = "",
+	["{npc:8392}: catch-up if 3449 was handed in before this guide"] = "{npc:8392}: 3449 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 116: Ravencrest Monument: Mark of the Queen
 	-- {area:1232} Ravencrest Monument · {item:238517} Mark of the Queen · {quest:88812} Reclaiming Ravencrest

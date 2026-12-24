@@ -132,7 +132,7 @@ return {
 	-- {zone:1416} Alterac Mountains · {npc:246020} Shade of the Archmage
 	["City of Dalaran (Forever's, {zone:1416}): {npc:246020}"] = "City of Dalaran (Forever'ınki, {zone:1416}): {npc:246020}",
 	-- {area:16550} The Drowned City · {npc:260243} Min'loth the Serpent
-	["{area:16550} (Forever's): {npc:260243}"] = "",
+	["{area:16550} (Forever's): {npc:260243}"] = "{area:16550} (Forever'a özgü): {npc:260243}",
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Graveyard"] = "{area:796}: Graveyard",
 	-- {area:796} Scarlet Monastery
@@ -148,9 +148,9 @@ return {
 	["Dungeons: level 46-60"] = "Zindanlar: 46-60. seviye",
 	["The final boss of every level 46-60 dungeon earns one point together."] = "",
 	-- {area:16620} Alcaz Prison · {npc:255702} Blazeroar
-	["{area:16620} (Forever's): {npc:255702}"] = "",
+	["{area:16620} (Forever's): {npc:255702}"] = "{area:16620} (Forever'a özgü): {npc:255702}",
 	-- {area:1216} Blackmaw Hold · {npc:247231} Unbound Spirit
-	["{area:1216} (Forever's): {npc:247231}"] = "",
+	["{area:1216} (Forever's): {npc:247231}"] = "{area:1216} (Forever'a özgü): {npc:247231}",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "Lower {area:1583}",
 	-- {area:1583} Blackrock Spire
@@ -163,7 +163,7 @@ return {
 	["Dire Maul North"] = "Dire Maul North",
 	["Dire Maul West"] = "Dire Maul West",
 	-- {area:16985} The Shaper's Terrace · {npc:261809} Nanaya
-	["{area:16985} (Forever's): {npc:261809}"] = "",
+	["{area:16985} (Forever's): {npc:261809}"] = "{area:16985} (Forever'a özgü): {npc:261809}",
 
 	-- Step 21: Raids: Onyxia
 	-- {npc:10184} Onyxia

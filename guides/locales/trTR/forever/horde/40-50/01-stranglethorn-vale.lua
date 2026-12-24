@@ -104,7 +104,7 @@ return {
 	-- {npc:218230} Wendel Mathers · {item:216617} Kurzen Fighter's Uniform · {item:4629} Supply Crate
 	["Loot {npc:218230}'s {item:216617} from the {item:4629} at 49.5,7.8, then bring both back to his cage."] = "",
 	-- {item:216617} Kurzen Fighter's Uniform · {object:424002} Kurzen Supply Crate
-	["{item:216617}, from {object:424002}"] = "",
+	["{item:216617}, from {object:424002}"] = "{item:216617}, kaynak: {object:424002}",
 	-- {npc:218230} Wendel Mathers · {quest:97048} Returning to Port · {npc:218229} Captain Aransas · {area:35} Booty Bay
 	["{npc:218230}: {quest:97048}, for {npc:218229} in {area:35}"] = "",
 
@@ -253,7 +253,7 @@ return {
 
 	-- Step 45: Krazek: Dream Dust in the Swamp
 	-- {npc:773} Krazek
-	["{npc:773}: catch-up if 1115 was handed in before this guide"] = "",
+	["{npc:773}: catch-up if 1115 was handed in before this guide"] = "{npc:773}: 1115 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 46: Krazek: Rumors for Kravel
 	-- {npc:773} Krazek · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1444} Feralas · {zone:1446} Tanaris

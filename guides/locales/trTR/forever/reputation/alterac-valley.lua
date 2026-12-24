@@ -27,7 +27,7 @@ return {
 
 	-- Step 3: Dun Baldar (Alterac Valley battleground)
 	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
-	["{area:2959} ({zone:1459} battleground)"] = "",
+	["{area:2959} ({zone:1459} battleground)"] = "{area:2959} ({zone:1459} savaş alanı)",
 	-- {area:2959} Dun Baldar
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2959} in the north. Before the gates open, take the quests in the town: they are done during the battle."] = "Kapıda, herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir; kuzeydeki {area:2959} kasabasında başlarsın. Kapılar açılmadan önce kasabadaki görevleri al: savaş sırasında tamamlanırlar.",
 	-- {zone:1459} Alterac Valley · {quest:7121} The Quartermaster
@@ -37,15 +37,15 @@ return {
 	-- {zone:1459} Alterac Valley · {quest:7223} Armor Scraps
 	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "",
 	-- {zone:1459} Alterac Valley · {quest:7282} Brotherly Love
-	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7282}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7301} Fallen Sky Lords
-	["Inside the {zone:1459} battleground: {quest:7301}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7301}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7301}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7367} Defusing the Threat
-	["Inside the {zone:1459} battleground: {quest:7367}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7367}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7367}, 100",
 
 	-- Step 4: Icewing Cavern (Alterac Valley battleground)
 	-- {area:3058} Icewing Cavern · {zone:1459} Alterac Valley
-	["{area:3058} ({zone:1459} battleground)"] = "",
+	["{area:3058} ({zone:1459} battleground)"] = "{area:3058} ({zone:1459} savaş alanı)",
 	-- {area:3058} Icewing Cavern · {area:2959} Dun Baldar · {item:17849} Stormpike Banner
 	["{area:3058} lies southwest of {area:2959}. The {item:17849} stands at the back of the cave, past the yetis and harpies."] = "{area:3058} mağarası {area:2959} kasabasının güneybatısındadır. {item:17849} mağaranın en arkasında, yetileri ve harpileri geçince durur.",
 	-- {item:17849} Stormpike Banner · {zone:1459} Alterac Valley
@@ -128,7 +128,7 @@ return {
 
 	-- Step 15: Frostwolf Village (Alterac Valley battleground)
 	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
-	["{area:2961} ({zone:1459} battleground)"] = "",
+	["{area:2961} ({zone:1459} battleground)"] = "{area:2961} ({zone:1459} savaş alanı)",
 	-- {area:2961} Frostwolf Village
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2961} in the south. Before the gates open, take the quests in the village: they are done during the battle."] = "Kapıda, herhangi bir Battlemaster yanında ya da savaş alanı penceresinden sıraya gir; güneydeki {area:2961} köyünde başlarsın. Kapılar açılmadan önce köydeki görevleri al: savaş sırasında tamamlanırlar.",
 	-- {zone:1459} Alterac Valley · {quest:7123} Speak with our Quartermaster
@@ -136,15 +136,15 @@ return {
 	-- {zone:1459} Alterac Valley · {item:17422} Armor Scraps
 	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "",
 	-- {zone:1459} Alterac Valley · {quest:7281} Brotherly Love
-	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7281}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7302} Fallen Sky Lords
-	["Inside the {zone:1459} battleground: {quest:7302}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7302}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7302}, 100",
 	-- {zone:1459} Alterac Valley · {quest:7368} Defusing the Threat
-	["Inside the {zone:1459} battleground: {quest:7368}, 100"] = "",
+	["Inside the {zone:1459} battleground: {quest:7368}, 100"] = "{zone:1459} savaş alanının içinde: {quest:7368}, 100",
 
 	-- Step 16: Wildpaw Cavern (Alterac Valley battleground)
 	-- {area:3337} Wildpaw Cavern · {zone:1459} Alterac Valley
-	["{area:3337} ({zone:1459} battleground)"] = "",
+	["{area:3337} ({zone:1459} battleground)"] = "{area:3337} ({zone:1459} savaş alanı)",
 	-- {area:3337} Wildpaw Cavern · {area:2978} Frostwolf Keep · {item:17850} Frostwolf Banner
 	["{area:3337} lies south of {area:2978}. The {item:17850} stands at the back of the cave, past the gnolls."] = "{area:3337} mağarası {area:2978} kalesinin güneyindedir. {item:17850} mağaranın en arkasında, gnoll'ları geçince durur.",
 	-- {item:17850} Frostwolf Banner · {zone:1459} Alterac Valley

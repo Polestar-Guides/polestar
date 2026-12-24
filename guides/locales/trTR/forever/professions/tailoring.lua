@@ -29,12 +29,12 @@ return {
 
 	-- Step 6: Get 56 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 56 {item:2589}"] = "",
-	["For 28 Bolts of Linen Cloth, if yours are gone."] = "",
+	["Get 56 {item:2589}"] = "56 {item:2589} edin",
+	["For 28 Bolts of Linen Cloth, if yours are gone."] = "28 Bolt of Linen Cloth için, seninkiler bittiyse.",
 
 	-- Step 7: Craft 28 Bolts of Linen Cloth
-	["Craft 28 Bolts of Linen Cloth"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 28 Bolts of Linen Cloth"] = "28 Bolt of Linen Cloth üret",
+	["Only if the ones made earlier are gone."] = "Yalnızca daha önce yaptıkların bittiyse.",
 
 	-- Step 8: Learn Linen Belt
 	-- {spell:8776} Linen Belt
@@ -79,19 +79,19 @@ return {
 
 	-- Step 17: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "32 {item:2321} satın al",
 	["For the crafts to 100."] = "100'e kadarki üretimler için.",
 
 	-- Step 18: Get 66 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 66 {item:2592}"] = "",
-	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 66 {item:2592}"] = "66 {item:2592} edin",
+	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "22 Bolt of Woolen Cloth için, seninkiler bittiyse.",
 
 	-- Step 19: Learn Bolt of Woolen Cloth
 	["Taught at 55, earlier in the guide."] = "Rehberin önceki kısmında, 55'te öğrenildi.",
 
 	-- Step 20: Craft 22 Bolts of Woolen Cloth
-	["Craft 22 Bolts of Woolen Cloth"] = "",
+	["Craft 22 Bolts of Woolen Cloth"] = "22 Bolt of Woolen Cloth üret",
 
 	-- Step 22: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
@@ -100,11 +100,11 @@ return {
 
 	-- Step 23: Get 45 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 45 {item:2592}"] = "",
-	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 45 {item:2592}"] = "45 {item:2592} edin",
+	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "15 Bolt of Woolen Cloth için, seninkiler bittiyse.",
 
 	-- Step 25: Craft 15 Bolts of Woolen Cloth
-	["Craft 15 Bolts of Woolen Cloth"] = "",
+	["Craft 15 Bolts of Woolen Cloth"] = "15 Bolt of Woolen Cloth üret",
 
 	-- Step 26: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -130,18 +130,18 @@ return {
 
 	-- Step 31: Buy 5 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 5 {item:2321}"] = "",
+	["Buy 5 {item:2321}"] = "5 {item:2321} satın al",
 
 	-- Step 33: Get 40 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 40 {item:4306}"] = "",
-	["For 10 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 40 {item:4306}"] = "40 {item:4306} edin",
+	["For 10 Bolts of Silk Cloth, if yours are gone."] = "10 Bolt of Silk Cloth için, seninkiler bittiyse.",
 
 	-- Step 34: Learn Bolt of Silk Cloth
 	["Taught at 100, earlier in the guide."] = "Bunu rehberde daha önce, 100'de öğrendin.",
 
 	-- Step 35: Craft 10 Bolts of Silk Cloth
-	["Craft 10 Bolts of Silk Cloth"] = "",
+	["Craft 10 Bolts of Silk Cloth"] = "10 Bolt of Silk Cloth üret",
 
 	-- Step 36: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
@@ -153,7 +153,7 @@ return {
 
 	-- Step 38: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 45 {item:2321}"] = "",
+	["Buy 45 {item:2321}"] = "45 {item:2321} satın al",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "15 Small Silk Pack için.",
 
@@ -163,11 +163,11 @@ return {
 
 	-- Step 40: Get 180 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 180 {item:4306}"] = "",
-	["For 45 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 180 {item:4306}"] = "180 {item:4306} edin",
+	["For 45 Bolts of Silk Cloth, if yours are gone."] = "45 Bolt of Silk Cloth için, seninkiler bittiyse.",
 
 	-- Step 42: Craft 45 Bolts of Silk Cloth
-	["Craft 45 Bolts of Silk Cloth"] = "",
+	["Craft 45 Bolts of Silk Cloth"] = "45 Bolt of Silk Cloth üret",
 
 	-- Step 43: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack
@@ -212,7 +212,7 @@ return {
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 40 {item:2604}"] = "",
+	["Buy 40 {item:2604}"] = "40 {item:2604} satın al",
 
 	-- Step 54: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -235,11 +235,11 @@ return {
 	-- {item:2604} Red Dye
 	["Buy 34 {item:2604}"] = "34 {item:2604} satın al",
 	-- {item:7062} Crimson Silk Pantaloons
-	["For 17 {item:7062}."] = "",
+	["For 17 {item:7062}."] = "17 {item:7062} için.",
 
 	-- Step 60: Buy 34 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 34 {item:4291}"] = "",
+	["Buy 34 {item:4291}"] = "34 {item:4291} satın al",
 
 	-- Step 61: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -265,9 +265,9 @@ return {
 
 	-- Step 67: Buy 66 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 66 {item:4291}"] = "",
+	["Buy 66 {item:4291}"] = "66 {item:4291} satın al",
 	-- {item:9999} Black Mageweave Leggings
-	["For 22 {item:9999}."] = "",
+	["For 22 {item:9999}."] = "22 {item:9999} için.",
 
 	-- Step 68: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -345,7 +345,7 @@ return {
 
 	-- Step 87: Buy 34 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 34 {item:8343}"] = "",
+	["Buy 34 {item:8343}"] = "34 {item:8343} satın al",
 
 	-- Step 88: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -366,9 +366,9 @@ return {
 
 	-- Step 93: Buy 24 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 24 {item:14341}"] = "",
+	["Buy 24 {item:14341}"] = "24 {item:14341} satın al",
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts."] = "",
+	["For 24 Runecloth Belts."] = "24 Runecloth Belt için.",
 
 	-- Step 94: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -393,7 +393,7 @@ return {
 
 	-- Step 99: Buy 11 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 11 {item:14341}"] = "",
+	["Buy 11 {item:14341}"] = "11 {item:14341} satın al",
 	-- {item:13863} Runecloth Gloves
 	["For 11 {item:13863}."] = "11 {item:13863} için.",
 
@@ -428,7 +428,7 @@ return {
 
 	-- Step 107: Buy 39 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 39 {item:14341}"] = "",
+	["Buy 39 {item:14341}"] = "39 {item:14341} satın al",
 	-- {item:254123} Runecloth Cuffs
 	["For 39 {item:254123}."] = "39 {item:254123} için.",
 

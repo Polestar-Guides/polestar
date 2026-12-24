@@ -25,7 +25,7 @@ return {
 	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
 	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
 	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
-	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+	["{npc:11827}: {quest:98156} from {area:489}"] = "{npc:11827}: {quest:98156}, geldiği yer: {area:489}",
 
 	-- Step 4: Class training
 	["Class training"] = "Sınıf eğitimi",
@@ -179,7 +179,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}, rıhtımda",
 	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
-	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	["{npc:4631}: {quest:1180} from {area:392}"] = "{npc:4631}: {quest:1180}, geldiği yer: {area:392}",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
 	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}: hanın üst katındaki {npc:2496} için",
 

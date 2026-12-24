@@ -21,7 +21,7 @@ return {
 
 	-- Step 3: Fly to Bloodvenom Post
 	-- {area:1997} Bloodvenom Post
-	["Fly to {area:1997}"] = "",
+	["Fly to {area:1997}"] = "Şuraya uç: {area:1997}",
 	["Yugrek, the Horde flight master"] = "Yugrek, Horde uçuş ustası",
 
 	-- Step 4: Rakaiah

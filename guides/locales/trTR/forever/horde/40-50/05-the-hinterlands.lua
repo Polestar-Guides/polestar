@@ -16,9 +16,9 @@ return {
 
 	-- Step 2: Powderfuse Port: Overseas Delivery
 	-- {npc:255897} Friz Frazzlespark · {quest:95144} Overseas Delivery · {npc:7733} Innkeeper Fizzgrimble · {area:976} Gadgetzan
-	["{npc:255897}: {quest:95144}, from {npc:7733} in {area:976}"] = "",
+	["{npc:255897}: {quest:95144}, from {npc:7733} in {area:976}"] = "{npc:255897}: {quest:95144}, veren: {npc:7733}, yer: {area:976}",
 	-- {npc:255897} Friz Frazzlespark · {quest:95327} All's Well That Ends Well · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
-	["{npc:255897}: {quest:95327}, from {npc:3945} in {area:35}"] = "",
+	["{npc:255897}: {quest:95327}, from {npc:3945} in {area:35}"] = "{npc:255897}: {quest:95327}, veren: {npc:3945}, yer: {area:35}",
 
 	-- Step 3: Powderfuse Port: Eastsea pirates
 	-- {area:16727} Powderfuse Port

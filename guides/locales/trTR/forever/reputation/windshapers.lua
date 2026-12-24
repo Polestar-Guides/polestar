@@ -126,7 +126,7 @@ return {
 	-- {area:16630} Rohashi Spires
 	["Portal to {area:16630}"] = "Portal to {area:16630}",
 	-- {npc:251968} Ayessa Dawnsinger · {area:16638} Valanaar
-	["{npc:251968}, back in {area:16638}"] = "",
+	["{npc:251968}, back in {area:16638}"] = "{npc:251968}, geri dönüş yeri: {area:16638}",
 
 	-- Step 16: A Donation of Silk
 	-- {npc:276171} Oura Stormspinner · {area:17045} Skywatcher Plateau · {zone:1412} Mulgore · {area:16638} Valanaar · {zone:2521} Zephras Isle · {item:4306} Silk Cloth · {area:287} Hillsbrad · {zone:1440} Ashenvale

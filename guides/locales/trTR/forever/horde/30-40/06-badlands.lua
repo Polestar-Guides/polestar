@@ -98,7 +98,7 @@ return {
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
 	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "",
 	-- {npc:5394} Neeka Bloodscar
-	["{npc:5394}, upstairs"] = "",
+	["{npc:5394}, upstairs"] = "{npc:5394}, üst katta",
 
 	-- Step 16: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental

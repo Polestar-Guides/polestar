@@ -211,7 +211,7 @@ return {
 
 	-- Step 34: Kurll
 	-- {npc:3621} Kurll · {area:1237} Valormok
-	["{npc:3621}, back in {area:1237}"] = "",
+	["{npc:3621}, back in {area:1237}"] = "{npc:3621}, geri dönüş yeri: {area:1237}",
 
 	-- Step 35: Sanath Lim-yo
 	-- {area:1237} Valormok · {npc:8379} Archmage Xylem

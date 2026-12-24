@@ -17,31 +17,31 @@ return {
 	-- {zone:2524} Darkspear Islands · {zone:1445} Dustwallow Marsh · {area:391} Merchant Coast · {area:392} Ratchet · {npc:275276} Nizook Boof
 	-- was: ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta, buradaki portaldan geç. {npc:275276} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler."
 	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
-	["30-39 bracket"] = "",
-	["40-49 bracket"] = "",
-	["50-60 bracket"] = "",
+	["30-39 bracket"] = "30-39 seviye aralığı",
+	["40-49 bracket"] = "40-49 seviye aralığı",
+	["50-60 bracket"] = "50-60 seviye aralığı",
 
 	-- Step 2: Merchant Coast: first win (30-39)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (30-39)"] = "",
+	["{area:391}: first win (30-39)"] = "{area:391}: ilk galibiyet (30-39)",
 	-- {zone:2524} Darkspear Islands
 	["win a {zone:2524} battleground"] = "bir {zone:2524} savaş alanı kazan",
 	["after a win"] = "bir galibiyetten sonra",
 
 	-- Step 3: Merchant Coast: first win (40-49)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (40-49)"] = "",
+	["{area:391}: first win (40-49)"] = "{area:391}: ilk galibiyet (40-49)",
 
 	-- Step 4: Merchant Coast: first win (50-60)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (50-60)"] = "",
+	["{area:391}: first win (50-60)"] = "{area:391}: ilk galibiyet (50-60)",
 
 	-- Step 5: Horde Warbringer: first marks
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: first marks"] = "",
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {zone:2524} Darkspear Islands
 	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "",
-	["50-59 bracket"] = "",
+	["50-59 bracket"] = "50-59 seviye aralığı",
 	["level 60 bracket"] = "",
 
 	-- Step 6: Horde Warbringer (30-39)
@@ -116,15 +116,15 @@ return {
 
 	-- Step 16: Northwatch Hold: first win (30-39)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (30-39)"] = "",
+	["{area:385}: first win (30-39)"] = "{area:385}: ilk galibiyet (30-39)",
 
 	-- Step 17: Northwatch Hold: first win (40-49)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (40-49)"] = "",
+	["{area:385}: first win (40-49)"] = "{area:385}: ilk galibiyet (40-49)",
 
 	-- Step 18: Northwatch Hold: first win (50-60)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (50-60)"] = "",
+	["{area:385}: first win (50-60)"] = "{area:385}: ilk galibiyet (50-60)",
 
 	-- Step 19: Alliance Brigadier General: first marks
 	-- {npc:15351} Alliance Brigadier General
