@@ -1047,10 +1047,10 @@ local function sample(ux, uy, uc, pf, inside, fresh)
 	local whole = leg and (leg.parent and leg.parent.leg or leg)
 	local checkedOnly = whole and (whole.corpseGround or whole.interiorMouth)
 	if W then
-		local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, tC, tX, tY, (leg and leg.handmade) or W.FollowsGoto(target), nil, nil, checkedOnly, inside, true)
-		-- The walk still to come: the straight bearing meanwhile, but for a checked detour (Walk.checkedOnly).
+		local wc, wx, wy, left, unmapped, holdBearing = W.Aim(pc, px, py, tC, tX, tY, (leg and leg.handmade) or W.FollowsGoto(target), nil, nil, checkedOnly, inside, true)
+		-- Waiting for a walk: a checked detour or an obstructed rejoin has no straight bearing.
 		if unmapped == "routing" then
-			if checkedOnly then return "routing" end
+			if checkedOnly or holdBearing then return "routing" end
 			return "routing", dist, angle, dn, dw
 		end
 		-- No walk found (Walk.GroundStatus' reason, or true: a partial or a checked detour without its walk): straight.
