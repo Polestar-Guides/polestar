@@ -49,8 +49,8 @@ end
 function PL.CardFor(link, canNeed)
 	local G = ns.Gear
 	if not (G and G.RollAdvice) then return nil end
-	local pick, why = G.RollAdvice(link, canNeed)
-	return pick and { link = link, pick = pick, why = why } or nil
+	local pick, why, gain = G.RollAdvice(link, canNeed)
+	return pick and { link = link, pick = pick, why = why, gain = gain } or nil
 end
 
 -- The open rolls, in the order they came up.

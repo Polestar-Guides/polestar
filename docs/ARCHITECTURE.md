@@ -8657,8 +8657,8 @@ Polestar.Gear.SellPrice(link) -> copper | nil
 ### Need or Greed on a loot roll — Gear/Roll.lua
 
 ```lua
-Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why | nil
-Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why } | nil   -- what the card says; Cards(): those shown
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why, gain (percent | "e") | nil
+Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why, gain } | nil   -- what the card says; Cards(): those shown
 Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
 ```
 

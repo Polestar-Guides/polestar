@@ -100,7 +100,7 @@ emit({ need = same(c.Chip.Text, T.Color(\"success\")), name = same(c.Name, unpac
 	assert_eq!(
 		out[0],
 		json!([
-			"Need | Better Helm | Upgrade for you",
+			"Need | Better Helm | Upgrade for you  +25%",
 			"Need | Cloak | Upgrade for you",
 			"Greed | Cloth Cap | Not an upgrade",
 			false,
@@ -155,7 +155,7 @@ emit({ #cards(), shown() })",
 	);
 	let cap = "Greed | Cloth Cap | Not an upgrade";
 	assert_eq!(out[0], json!([cap]));
-	assert_eq!(out[1], json!(["Need | Better Helm | Upgrade for you", cap]));
+	assert_eq!(out[1], json!(["Need | Better Helm | Upgrade for you  +25%", cap]));
 	assert_eq!(out[2], json!([cap]));
 	assert_eq!(out[3], json!([cap]), "the cloak's time ran out");
 	assert_eq!(out[4], json!([0, false]));
