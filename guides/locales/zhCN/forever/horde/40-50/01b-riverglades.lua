@@ -66,13 +66,13 @@ return {
 
 	-- Step 10: Sleebo Fizzlespout's workshop
 	-- {area:16727} Powderfuse Port · {npc:263367} Sleebo Fizzlespout · {npc:258031} Neza Bloodsnout
-	["East of Rog'mar, on the hill above the road to {area:16727}: {npc:263367} has his workshop there. The gas vents are in the marsh south-west of it, on your first hunt for {npc:258031}."] = "罗格玛以东，前往{area:16727}的道路上方的山上：{npc:263367}的工坊就在那里。喷气口在工坊西南的沼泽里，第一次为{npc:258031}狩猎时顺路完成。",
+	["East of Rog'mar, on the hill above the road to {area:16727}: {npc:263367} has his workshop there. The gas vents are in the marsh south-west of it, on your first hunt for {npc:258031}."] = "洛格玛以东，前往{area:16727}的道路上方的山上：{npc:263367}的工坊就在那里。喷气口在工坊西南的沼泽里，第一次为{npc:258031}狩猎时顺路完成。",
 
 	-- Step 11: The plains and the marsh
 	["The plains and the marsh"] = "平原与沼泽",
 	-- {area:16729} Terral's Watch · {quest:96103} A Feast for Buzzards
 	-- plural, as words: Low Plains Buzzards = {npc:263343} Low Plains Buzzard
-	["South-east of Rog'mar the plains run down to {area:16729}. The Low Plains Buzzards circle everywhere; a picked carcass lies in the grass (its skull starts {quest:96103}), and the marsh vents are just past it."] = "罗格玛东南方的平原一直延伸到{area:16729}。低地秃鹰到处盘旋；草丛中有一具被啄光的尸骸（它的头骨开始{quest:96103}），沼泽喷气口就在它后面不远。",
+	["South-east of Rog'mar the plains run down to {area:16729}. The Low Plains Buzzards circle everywhere; a picked carcass lies in the grass (its skull starts {quest:96103}), and the marsh vents are just past it."] = "洛格玛东南方的平原一直延伸到{area:16729}。低地秃鹰到处盘旋；草丛中有一具被啄光的尸骸（它的头骨开始{quest:96103}），沼泽喷气口就在它后面不远。",
 
 	-- Step 12: Sleebo Fizzlespout
 	-- {npc:263367} Sleebo Fizzlespout
@@ -157,7 +157,7 @@ return {
 	["The river and the Farholde camp"] = "河流与远岸营地",
 	-- {npc:263190} Tan'jani · {npc:257079} Cavalry Scout Alturin · {npc:263380} Ghostmaw
 	-- plural, as words: Freshwater Crocolisks = {npc:259046} Freshwater Crocolisk
-	["South-west of Rog'mar the river runs between the farms: impale the Freshwater Crocolisks with {npc:263190}'s spears. The Alliance trains its scouts and priests at a camp on the far bank. {npc:257079}, the Alliance elite, rides the road just east of the camp: pull the scouts and priests away from it.\nCareful: {npc:263380}, an elite (level 42), hunts along this river: if he comes your way, back off and let him pass."] = "罗格玛西南方，河流从农场之间流过：用{npc:263190}的长矛刺穿淡水鳄。联盟在对岸的营地里训练斥候和牧师。联盟精英{npc:257079}在营地东边不远的道路上骑行巡逻：把斥候和牧师引离那里再打。\n小心：精英{npc:263380}（42级）沿这条河狩猎：如果他朝你过来，就后退让他过去。",
+	["South-west of Rog'mar the river runs between the farms: impale the Freshwater Crocolisks with {npc:263190}'s spears. The Alliance trains its scouts and priests at a camp on the far bank. {npc:257079}, the Alliance elite, rides the road just east of the camp: pull the scouts and priests away from it.\nCareful: {npc:263380}, an elite (level 42), hunts along this river: if he comes your way, back off and let him pass."] = "洛格玛西南方，河流从农场之间流过：用{npc:263190}的长矛刺穿淡水鳄。联盟在对岸的营地里训练斥候和牧师。联盟精英{npc:257079}在营地东边不远的道路上骑行巡逻：把斥候和牧师引离那里再打。\n小心：精英{npc:263380}（42级）沿这条河狩猎：如果他朝你过来，就后退让他过去。",
 	-- {npc:263190} Tan'jani
 	-- plural, as words: Freshwater Crocolisks = {npc:259046} Freshwater Crocolisk
 	["{npc:263190}'s spears, on the Freshwater Crocolisks in the river"] = "{npc:263190}的长矛，在河里的淡水鳄身上",

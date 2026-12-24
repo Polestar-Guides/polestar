@@ -28,7 +28,7 @@ return {
 	-- {npc:11802} Dendrite Starblaze
 	["Back to {npc:11802}"] = "回到{npc:11802}处",
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {npc:11800} Silva Fil'naveth · {area:702} Rut'theran Village
-	["Cast {spell:18960} to land by {npc:11802} in {area:2361} (nobody on Zephras Isle takes the Skyborne quest), then take {npc:11800}'s flight to {area:702}: she stands in the middle of {area:2361} and flies druids there, no flight path needed. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "施放{spell:18960}，落在{area:2361}的{npc:11802}附近（泽弗拉斯岛上没有人接天裔的任务），然后乘{npc:11800}的飞行前往{area:702}：她站在{area:2361}中央，可以送德鲁伊飞过去，不需要飞行路线。{npc:11802}在他那栋建筑的楼上：从室内上楼，箭头无法区分楼层。",
+	["Cast {spell:18960} to land by {npc:11802} in {area:2361} (nobody on Zephras Isle takes the Skyborne quest), then take {npc:11800}'s flight to {area:702}: she stands in the middle of {area:2361} and flies druids there, no flight path needed. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "施放{spell:18960}，落在{area:2361}的{npc:11802}附近（泽风岛上没有人接天裔的任务），然后乘{npc:11800}的飞行前往{area:702}：她站在{area:2361}中央，可以送德鲁伊飞过去，不需要飞行路线。{npc:11802}在他那栋建筑的楼上：从室内上楼，箭头无法区分楼层。",
 
 	-- Step 6: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave · {spell:768} Cat Form
@@ -50,7 +50,7 @@ return {
 
 	-- Step 11: Back to Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
-	["Cast {spell:18960} to land by {npc:11802} in {area:2361} (nobody on Zephras Isle takes the Skyborne quest), then take {npc:11798}'s flight to {area:1638}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "施放{spell:18960}，落在{area:2361}的{npc:11802}附近（泽弗拉斯岛上没有人接天裔的任务），然后乘{npc:11798}的飞行前往{area:1638}。{npc:11802}在他那栋建筑的楼上：从室内上楼，箭头无法区分楼层。",
+	["Cast {spell:18960} to land by {npc:11802} in {area:2361} (nobody on Zephras Isle takes the Skyborne quest), then take {npc:11798}'s flight to {area:1638}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "施放{spell:18960}，落在{area:2361}的{npc:11802}附近（泽风岛上没有人接天裔的任务），然后乘{npc:11798}的飞行前往{area:1638}。{npc:11802}在他那栋建筑的楼上：从室内上楼，箭头无法区分楼层。",
 
 	-- Step 12: To Thunder Bluff
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:768} Cat Form
