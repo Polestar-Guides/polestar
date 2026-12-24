@@ -196,6 +196,10 @@ fn transparent_outline_backing_strength_idle_fade_and_hiding_on_a_flight() {
 		local thin = flags(firstRow().Text)
 		Polestar.Set("guideWindow.outline", "thick")
 		local thick = flags(firstRow().Text)
+		Polestar.Set("guideWindow.outline", "slug")
+		local slug = flags(firstRow().Text)
+		Polestar.Set("guideWindow.outline", "thickSlug")
+		local thickSlug = flags(firstRow().Text)
 		Polestar.Set("guideWindow.outline", "shadow")
 		local shadow = flags(firstRow().Text)
 		Polestar.Set("ui.backing", "dark")
@@ -214,10 +218,12 @@ fn transparent_outline_backing_strength_idle_fade_and_hiding_on_a_flight() {
 		local flying = F:IsShown()
 		onTaxi = false
 		GF.ApplyVisibility()
-		emit({ thin = thin, thick = thick, shadow = shadow, veil = veil[4], standard = standard, away = away, over = over,
+		emit({ thin = thin, thick = thick, slug = slug, thickSlug = thickSlug, shadow = shadow, veil = veil[4], standard = standard, away = away, over = over,
 			flying = flying, landed = F:IsShown() })"#);
 	assert_eq!(out["thin"], "OUTLINE", "the transparent style's thin outline by default");
 	assert_eq!(out["thick"], "THICKOUTLINE");
+	assert_eq!(out["slug"], "OUTLINE, SLUG");
+	assert_eq!(out["thickSlug"], "THICKOUTLINE, SLUG");
 	assert_eq!(out["shadow"], "", "the drop shadow alone");
 	assert_eq!(out["veil"], 0.9, "the dark backing at the player's strength");
 	assert_eq!(out["standard"], "", "the Standard style draws no outline whatever the setting");
