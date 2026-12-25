@@ -518,7 +518,7 @@ local SPECS = {
 					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "dark" end,
 					help = L["How dark the Dark backing is behind the transparent window."],
 					search = "backing, darker, lighter, scrim, veil, contrast, readable, opacity" },
-				{ kind = "slider", key = "guideWindow.shade", label = L["Soft strength"], min = 0.05, max = 0.6, step = 0.05, format = percent, new = NEW,
+				{ kind = "slider", key = "guideWindow.shade", label = L["Soft strength"], min = 0.05, max = 1, step = 0.05, format = percent, new = NEW,
 					disabled = function() local b = ns.Get("ui.backing"); return not transparent() or (b ~= "soft" and b ~= "cloud") end,
 					help = L["How dark the Soft or Cloud backing is behind the transparent window."],
 					search = "shade, soft, cloud, darker, lighter, contrast, readable" },

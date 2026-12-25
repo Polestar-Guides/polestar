@@ -2771,15 +2771,19 @@ function Theme.Scrim(parent, feather)
 end
 
 -- A soft cloud scrim for text laid on the game world (the transparent guide
--- window's "cloud" backing): one radial glow stretched over the whole frame,
--- fading smoothly to clear in every direction with no edges or seams.
+-- window's "cloud" backing): two layered radial glows stretched over the whole
+-- frame so higher strengths deepen the mid-region while still fading smoothly
+-- to clear in every direction with no edges or seams.
 function Theme.CloudScrim(parent)
 	local s = CreateFrame("Frame", nil, parent)
 	s:SetFrameLevel(parent:GetFrameLevel())
-	local t = s:CreateTexture(nil, "BACKGROUND", nil, -8)
-	t:SetTexture(Theme.Media("glow"))
-	t:SetAllPoints(s)
-	s.parts = { t }
+	local t1 = s:CreateTexture(nil, "BACKGROUND", nil, -8)
+	t1:SetTexture(Theme.Media("glow"))
+	t1:SetAllPoints(s)
+	local t2 = s:CreateTexture(nil, "BACKGROUND", nil, -8)
+	t2:SetTexture(Theme.Media("glow"))
+	t2:SetAllPoints(s)
+	s.parts = { t1, t2 }
 	return s
 end
 

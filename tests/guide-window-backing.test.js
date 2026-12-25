@@ -106,9 +106,9 @@ emit({ soft = soft, cloud25 = cloud25, cloud40Alpha = cloud40Alpha, dark = dark,
 	assert.equal(out.cloud25.shades, 0, 'Cloud hides per-line shades');
 	assert.equal(out.cloud25.cloud, true, 'Cloud shows unified cloud scrim');
 	assert.match(out.cloud25.cloudTex, /glow/, 'Cloud scrim uses radial glow texture');
-	assert.ok(near(out.cloud25.cloudAlpha, 0.25 * 1.6), `Cloud alpha scales with shade (got ${out.cloud25.cloudAlpha})`);
+	assert.ok(near(out.cloud25.cloudAlpha, 0.25 * 1.5), `Cloud alpha scales with shade (got ${out.cloud25.cloudAlpha})`);
 	assert.equal(out.cloud25.veil, false, 'Cloud hides Dark veil');
-	assert.ok(near(out.cloud40Alpha, 0.4 * 1.6), `Cloud updates live with shade slider (got ${out.cloud40Alpha})`);
+	assert.ok(near(out.cloud40Alpha, 0.4 * 1.5), `Cloud updates live with shade slider (got ${out.cloud40Alpha})`);
 
 	assert.equal(out.dark.shades, 0);
 	assert.equal(out.dark.cloud, false);

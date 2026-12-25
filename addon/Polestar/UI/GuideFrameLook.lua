@@ -100,7 +100,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	function GF.CloudBacking() return transparent() and ns.Get("ui.backing") == "cloud" end
 	function GF.PaintCloud(s)
-		Theme.PaintScrim(s, GF.CloudBacking() and min(1, GF.Num("shade") * 1.6) or 0)
+		local v = GF.CloudBacking() and GF.Num("shade") or 0
+		local r, g, b = Theme.Color("scrim")
+		s.parts[1]:SetVertexColor(r, g, b, min(1, v * 1.5))
+		if s.parts[2] then s.parts[2]:SetVertexColor(r, g, b, min(1, max(0, (v - 0.5) * 1.6))) end
 	end
 
 	-- The soft backing: Theme.TextShade behind each string (on its parent, under
