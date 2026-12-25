@@ -104,6 +104,17 @@ return {
 			stub.fire("LOOT_CLOSED")
 			return out
 		end },
+		-- A boss's drop decided: who won it, on a card.
+		["party.rollResults"] = function()
+			n = n + 1
+			local ana = { playerName = "Ana", playerClass = "MAGE", isSelf = false, state = 0, isWinner = true, roll = 87 }
+			C_LootHistory = { GetSortedInfoForDrop = function() return { lootListKey = n, itemHyperlink = "item:723", winner = ana, rollInfos = { ana },
+				allPassed = false, startTime = 0, duration = 0 } end }
+			stub.fire("LOOT_HISTORY_UPDATE_DROP", 1, n)
+			local out = #Polestar.UI.LootResults.Cards()
+			stub.advance(7)
+			return out
+		end,
 		["party.chat"] = finish,
 		["party.chatOnlyNeeded"] = finish,
 		-- Looting an item that starts a quest (the database's word): said in party chat.
