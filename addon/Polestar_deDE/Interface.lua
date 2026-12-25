@@ -5729,7 +5729,9 @@ L["Only what to do now: the step's goals and While you're here, in one slim bar 
 -- L["In super compact the Journey and While you're here get the goal's background in your theme, so they read over the world. Off, they are plain text. The Transparent style draws no background."] = ""
 -- L["With Transparent: Soft lays a soft halo behind each line of text, Cloud a single soft cloud behind the window, Dark a dark backing behind the whole window. Off: the outlined text alone on the world."] = ""
 -- L["Cloud"] = ""
--- L["How dark the Soft or Cloud backing is behind the transparent window."] = ""
+-- L["How dark the light shade behind each line of the transparent window is."] = ""
+-- L["Cloud strength"] = ""
+-- L["How dark the Cloud backing is behind the transparent window."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Alarmreihe"

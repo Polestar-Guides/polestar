@@ -360,7 +360,7 @@ function UI.GuideWindowScene(band)
 		local styled = { P.strip }
 		for _, k in ipairs({ "tabSwitch", "tabEdge", "tabSide" }) do styled[#styled + 1] = P[k] end
 		for key, parts in pairs({
-			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
+			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window, ["guideWindow.cloud"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
 			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.compactThen"] = { P.after }, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
@@ -518,10 +518,14 @@ local SPECS = {
 					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "dark" end,
 					help = L["How dark the Dark backing is behind the transparent window."],
 					search = "backing, darker, lighter, scrim, veil, contrast, readable, opacity" },
-				{ kind = "slider", key = "guideWindow.shade", label = L["Soft strength"], min = 0.05, max = 1, step = 0.05, format = percent, new = NEW,
-					disabled = function() local b = ns.Get("ui.backing"); return not transparent() or (b ~= "soft" and b ~= "cloud") end,
-					help = L["How dark the Soft or Cloud backing is behind the transparent window."],
-					search = "shade, soft, cloud, darker, lighter, contrast, readable" },
+				{ kind = "slider", key = "guideWindow.shade", label = L["Soft strength"], min = 0.05, max = 0.6, step = 0.05, format = percent, new = NEW,
+					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "soft" end,
+					help = L["How dark the light shade behind each line of the transparent window is."],
+					search = "shade, soft, darker, lighter, contrast, readable" },
+				{ kind = "slider", key = "guideWindow.cloud", label = L["Cloud strength"], min = 0.05, max = 1, step = 0.05, format = percent, new = NEW,
+					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "cloud" end,
+					help = L["How dark the Cloud backing is behind the transparent window."],
+					search = "cloud, backing, darker, lighter, scrim, veil, contrast, readable, opacity" },
 				{ kind = "dropdown", key = "guideWindow.outline", label = L["Outline"], new = NEW, disabled = notTransparent,
 					help = L["With Transparent, how the text stands out from the world: a thin outline, a thick one, or the drop shadow alone."],
 					search = "outline, text outline, thick, stroke, shadow, readable, contrast, legible, border text",

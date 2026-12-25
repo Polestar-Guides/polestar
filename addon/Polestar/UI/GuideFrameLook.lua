@@ -100,7 +100,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	function GF.CloudBacking() return transparent() and ns.Get("ui.backing") == "cloud" end
 	function GF.PaintCloud(s)
-		local v = GF.CloudBacking() and GF.Num("shade") or 0
+		local v = GF.CloudBacking() and GF.Num("cloud") or 0
 		local r, g, b = Theme.Color("scrim")
 		s.parts[1]:SetVertexColor(r, g, b, min(1, v * 1.5))
 		if s.parts[2] then s.parts[2]:SetVertexColor(r, g, b, min(1, max(0, (v - 0.5) * 1.6))) end
@@ -302,7 +302,7 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- A guideWindow.* setting changed (`key` without the section; nil: all of
 	-- them, a reset): only what it touches is redrawn.
-	GF.LOOK_STYLE = { tabStyle = true, outline = true, bgColor = true, bgOpacity = true, border = true, veil = true, shade = true, rules = true }
+	GF.LOOK_STYLE = { tabStyle = true, outline = true, bgColor = true, bgOpacity = true, border = true, veil = true, shade = true, cloud = true, rules = true }
 	GF.LOOK_PAINT = { targetBar = true, targetBarColor = true, targetBarWidth = true, progressColor = true }
 	GF.LOOK_LATER = { stepAnim = true, animSpeed = true, foldAnim = true } -- read when they play
 	GF.LOOK_HEADER = { lookupButton = true, settingsButton = true, quickSettingsButton = true, handInButton = true, chooseGuideButton = true }
