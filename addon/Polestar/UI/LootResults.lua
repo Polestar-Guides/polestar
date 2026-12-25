@@ -13,7 +13,7 @@
 --       first; result = { winner = person | nil (all passed), you = person | nil,
 --       all = { person, ... } }
 --   LR.Keep(card): it stays while the player reads it (hovered)
---   LR.Name(person), LR.Choice(person) -> their name in their class's colour;
+--   LR.Name(person, tip), LR.Choice(person, tip) -> their name in their class's colour;
 --       "Need 87" in the choice's
 --       person = { name, class, you, pick = "need" | "greed" | "pass" |
 --       "transmog" | nil (not chosen), roll, won }
@@ -170,19 +170,26 @@ local WORD = {
 	pass = { "textMuted", function() return PASS or L["Pass"] end },
 }
 
-function LR.Name(p)
+-- `tip`: for the game's tooltip, which is dark in every look (Theme.TipColor).
+local function hex(r, g, b)
+	local function byte(v) return math.floor(v * 255 + 0.5) end
+	return ("|cff%02x%02x%02x"):format(byte(r), byte(g), byte(b))
+end
+
+function LR.Name(p, tip)
 	if p.you then return L["You"] end
 	local r, g, b
 	if type(p.class) == "string" then r, g, b = Theme.ClassColor(p.class) end
 	if not r then return p.name end
-	local function byte(v) return math.floor(v * 255 + 0.5) end
-	return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), p.name)
+	if not tip then r, g, b = Theme.Legible(r, g, b) end
+	return hex(r, g, b) .. p.name .. "|r"
 end
 
-function LR.Choice(p)
+function LR.Choice(p, tip)
 	local w = WORD[p.pick or ""]
 	if not w then return L["No roll"] end
-	return "|c" .. Theme.Hex(w[1]) .. w[2]() .. (p.roll and " " .. p.roll or "") .. "|r"
+	local color = tip and hex(Theme.TipColor(w[1])) or "|c" .. Theme.Hex(w[1])
+	return color .. w[2]() .. (p.roll and " " .. p.roll or "") .. "|r"
 end
 
 local function sync()

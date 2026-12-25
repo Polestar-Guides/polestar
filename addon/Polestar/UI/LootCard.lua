@@ -5,7 +5,7 @@
 --   LC.New(parent) -> card
 --   LC.Set(card, d, width) -> its height
 --       d = { link, pick = "need" | "greed" | nil, why, gain (percent | "e"),
---             others = "Ana: Need ..." | nil (what the others chose),
+--             others = { "Ana: Need", ... } | nil (what the others chose),
 --             result (UI/LootResults.lua): who won, your own roll, and every
 --                 roll on a hover }
 
@@ -16,8 +16,9 @@ local L = ns.L
 local LC = {}
 UI.LootCard = LC
 
-local floor, max, min = math.floor, math.max, math.min
-local ICON, GAP = 32, 8
+local ceil, floor, max, min = math.ceil, math.floor, math.max, math.min
+local ICON, GAP, TAIL = 32, 8, 6
+local DOT = "  \194\183  "
 
 local CHIP = {
 	need = { "success", function() return NEED or L["Need"] end },
@@ -36,7 +37,7 @@ local function tip(c)
 	local d = c.psData
 	if not (d and d.result) then return end
 	local lines = {}
-	for i, p in ipairs(d.result.all) do lines[i] = { left = UI.LootResults.Name(p), right = UI.LootResults.Choice(p) } end
+	for i, p in ipairs(d.result.all) do lines[i] = { left = UI.LootResults.Name(p, true), right = UI.LootResults.Choice(p, true) } end
 	if #lines > 0 then W.Tooltip(c, "ANCHOR_RIGHT", d.link:match("%[(.-)%]") or "", lines) end
 end
 
@@ -53,7 +54,8 @@ function LC.New(parent)
 	c.Chip = W.Chip(c)
 	c.Name = W.Text(c, "label", "text")
 	c.Why = W.Text(c, "small", "text")
-	c.Others = W.Text(c, "small", "textDim")
+	c.Gain = W.Text(c, "small", "text") -- the number after it, never cut
+	c.Lines = {} -- the others' choices
 	c:SetScript("OnEnter", tip)
 	c:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	return c
@@ -102,10 +104,9 @@ function LC.Set(c, d, width)
 	c.Name:ClearAllPoints()
 	c.Why:ClearAllPoints()
 	c.Name:SetWidth(room)
-	c.Why:SetWidth(room)
-	local why = d.why or ""
+	local why, gain = d.why or "", ""
 	if type(d.gain) == "number" then
-		why = why .. "  |c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
+		gain = "|c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
 	end
 	local others = d.others
 	if d.result then
@@ -113,13 +114,22 @@ function LC.Set(c, d, width)
 		if not win then
 			why = L["Everyone passed"]
 		else
-			why = (win.you and L["You won"] or (L["%s won"]):format(LR.Name(win))) .. "  " .. LR.Choice(win)
-			if you and you.pick and not win.you then others = (L["%s: %s"]):format(LR.Name(you), LR.Choice(you)) end
+			why = win.you and L["You won"] or (L["%s won"]):format(LR.Name(win))
+			gain = LR.Choice(win)
+			if you and you.pick and not win.you then others = { (L["%s: %s"]):format(LR.Name(you), LR.Choice(you)) } end
 		end
 	end
 	-- Only a result takes the mouse (its hover); a roll's card lets clicks through.
 	c:EnableMouse(d.result ~= nil)
+	-- A long name gives way, never the number.
+	c.Gain:SetText(gain)
+	c.Gain:SetShown(gain ~= "")
+	local tail = gain ~= "" and ceil(c.Gain:GetStringWidth()) + TAIL or 0
+	c.Why:SetWidth(0)
 	c.Why:SetText(why)
+	c.Why:SetWidth(max(1, min(ceil(c.Why:GetStringWidth()) + 1, room - tail)))
+	c.Gain:ClearAllPoints()
+	c.Gain:SetPoint("LEFT", c.Why, "RIGHT", TAIL - 1, 0)
 	c.Why:SetShown(why ~= "")
 	if why ~= "" then
 		c.Name:SetPoint("TOPLEFT", c.Edge, "TOPRIGHT", GAP, 0)
@@ -130,14 +140,27 @@ function LC.Set(c, d, width)
 
 	-- What the others chose, or your own roll beside the winner's.
 	local h = ICON
-	c.Others:SetShown(others ~= nil)
-	if others then
-		c.Others:SetText(others)
-		c.Others:SetWidth(width - ICON - GAP)
-		c.Others:ClearAllPoints()
-		c.Others:SetPoint("TOPLEFT", c.Edge, "BOTTOMRIGHT", GAP, -4)
-		h = h + 4 + floor(c.Others:GetStringHeight() + 0.5)
+	local n, line, text = 0, nil, nil
+	for _, part in ipairs(others or {}) do
+		local both = line and text .. DOT .. part
+		if both then line:SetText(both) end
+		-- As many to a line as fit whole.
+		if not both or line:GetStringWidth() > width - ICON - GAP then
+			if line then line:SetText(text) end
+			n, text = n + 1, part
+			line = c.Lines[n] or W.Text(c, "small", "textDim")
+			c.Lines[n] = line
+			line:SetWidth(0)
+			line:SetText(part)
+			line:ClearAllPoints()
+			line:SetPoint("TOPLEFT", c.Edge, "TOPLEFT", ICON + GAP, -(h + 4))
+			line:Show()
+			h = h + 4 + floor(line:GetStringHeight() + 0.5)
+		else
+			text = both
+		end
 	end
+	for i = n + 1, #c.Lines do c.Lines[i]:Hide() end
 	c:SetSize(width, h)
 	c:Show()
 	return h

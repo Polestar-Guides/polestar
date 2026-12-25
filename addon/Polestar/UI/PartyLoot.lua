@@ -21,9 +21,13 @@ local L = ns.L
 local PL = {}
 UI.PartyLoot = PL
 
+local max, min = math.max, math.min
 local PAD = 8
 local DOT = "  \194\183  "
 local WIDTH, CARD_GAP = 280, 12
+local MOST = 4 -- rolls on screen together, as many as the game shows
+local MOST_ALL = 6 -- and with the results under them
+local MOST_OTHERS = 4 -- choices named on a roll
 
 local F
 local looted = {} -- the open loot window's lines
@@ -49,12 +53,13 @@ function PL.LinesFor(link)
 	return out
 end
 
--- A member's name in their class's colour.
+-- A member's name in their class's colour, readable on every look's ground.
 local function memberName(e)
 	local file = e.unit and UnitClass and ns.Compat.Readable((select(2, UnitClass(e.unit))))
 	local r, g, b
 	if file then r, g, b = ns.Theme.ClassColor(file) end
 	if not r then return e.name end
+	r, g, b = ns.Theme.Legible(r, g, b)
 	local function byte(v) return math.floor(v * 255 + 0.5) end
 	return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), e.name)
 end
@@ -93,6 +98,17 @@ local function open()
 	return out
 end
 
+-- "Ana: Need", "Ben: Pass", and how many more chose.
+local function choices(others)
+	local LR, out = UI.LootResults, {}
+	for i = 1, min(#others, MOST_OTHERS) do
+		local p = others[i]
+		out[i] = (L["%s: %s"]):format(LR.Name(p), LR.Choice(p))
+	end
+	if #others > MOST_OTHERS then out[#out + 1] = "+" .. #others - MOST_OTHERS end
+	return out
+end
+
 -- The cards shown now, one per roll with something to say.
 function PL.Cards()
 	local out = {}
@@ -101,16 +117,16 @@ function PL.Cards()
 		local card = roll.card
 		local others = LR and LR.Choices(roll.link)
 		if others then
-			local parts = {}
-			for i, p in ipairs(others) do parts[i] = (L["%s: %s"]):format(LR.Name(p), LR.Choice(p)) end
 			card = card or { link = roll.link }
-			card.others = table.concat(parts, DOT)
+			card.others = choices(others)
 		elseif card then
 			card.others = nil
 		end
-		out[#out + 1] = card
+		if #out < MOST then out[#out + 1] = card end
 	end
-	for _, card in ipairs(LR and LR.Cards() or {}) do out[#out + 1] = card end
+	-- The newest results where not all fit.
+	local results = LR and LR.Cards() or {}
+	for i = max(1, #results - (MOST_ALL - #out) + 1), #results do out[#out + 1] = results[i] end
 	return out
 end
 

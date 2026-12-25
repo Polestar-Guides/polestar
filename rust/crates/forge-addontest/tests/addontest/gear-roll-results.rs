@@ -13,6 +13,14 @@ local link = {}
 function GetLootRollItemLink(id) return link[id] end
 local function roll(id, l) link[id] = l; stub.fire("START_LOOT_ROLL", id, 60000) end
 local function bare(t) return (t:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+-- The client measures text as drawn, without its colour codes.
+local text = Polestar.Widgets.Text
+function Polestar.Widgets.Text(...)
+	local fs = text(...)
+	local whole = fs.GetUnboundedStringWidth
+	function fs:GetUnboundedStringWidth() return whole({ font = self.font, text = bare(self.text or "") }) end
+	return fs
+end
 -- One player's roll as the client gives it.
 local function by(name, state, n, class) return { playerName = name, playerGUID = name, playerClass = class or "MAGE", isSelf = name == "Jar", state = state, isWinner = false, roll = n } end
 local info = {}
@@ -32,8 +40,8 @@ local function cards()
 	for _, c in ipairs(F and F:IsShown() and F.cards or {}) do
 		if c:IsShown() then
 			local p = { c.Chip:IsShown() and c.Chip.Text:GetText() or "-", c.Name:GetText() }
-			if c.Why:IsShown() then p[#p + 1] = bare(c.Why:GetText()) end
-			if c.Others:IsShown() then p[#p + 1] = bare(c.Others:GetText()) end
+			if c.Why:IsShown() then p[#p + 1] = bare(c.Why:GetText() .. (c.Gain:IsShown() and "  " .. c.Gain:GetText() or "")) end
+			for _, l in ipairs(c.Lines) do if l:IsShown() then p[#p + 1] = bare(l:GetText()) end end
 			out[#out + 1] = table.concat(p, " | ")
 		end
 	end
@@ -170,4 +178,39 @@ Polestar.Set("party.rollResults", false); Polestar.Set("party.rollResults", true
 stub.fire("LOOT_HISTORY_UPDATE_DROP", 1, 3)
 emit(#cards())"#);
 	assert_eq!(out, vec![json!(0), json!(1), json!(0), json!(0)]);
+}
+
+#[test]
+fn a_full_group_fits_and_the_stack_stays_short() {
+	let out = run(r#"
+roll(1, CAPE)
+drop(1, CAPE, { by("Ana", NEED_), by("Ben", PASS_), by("Cy", GREED_), by("Dee", NEED_) })
+emit(cards())
+drop(1, CAPE, { by("Ana", NEED_), by("Ben", PASS_), by("Cy", GREED_), by("Dee", NEED_), by("Eve", NEED_), by("Fay", PASS_) })
+emit(cards())
+local me = by("Jar", NEED_, 50)
+for k = 2, 6 do drop(k, SWORD, { me }, me) end
+emit(#cards())
+drop(1, CAPE, { by(("W"):rep(12), NEED_), by(("M"):rep(12), PASS_) })
+emit(cards()[1])
+for k = 2, 6 do roll(k, "|cff1eff00|Hitem:" .. 5200 + k .. "::::::::|h[Item]|h|r"); drop(20 + k, link[k], { by("Ana", NEED_) }) end
+emit(#cards())"#);
+	assert_eq!(out[0], json!(["- | Cape | Ana: Need  \u{b7}  Ben: Pass  \u{b7}  Cy: Greed | Dee: Need"]));
+	assert_eq!(out[1], json!(["- | Cape | Ana: Need  \u{b7}  Ben: Pass  \u{b7}  Cy: Greed | Dee: Need  \u{b7}  +2"]));
+	assert_eq!(out[2], 6);
+	assert_eq!(out[3], "- | Cape | WWWWWWWWWWWW: Need | MMMMMMMMMMMM: Pass", "the longest names take a line each");
+	assert_eq!(out[4], 6, "four rolls and the two newest results");
+}
+
+#[test]
+fn names_read_on_a_light_look_and_on_the_dark_tooltip() {
+	let out = run(r#"
+Polestar.Set("ui.skin", "vellum")
+local T, p = Polestar.Theme, { name = "Ana", class = "PRIEST", pick = "need", roll = 87 }
+local function on(text, ground)
+	local r, g, b = text:match("|cff(%x%x)(%x%x)(%x%x)")
+	return T.Contrast({ tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255 }, ground) >= 4.4
+end
+emit({ on(LR.Name(p), T.Palette().panel), on(LR.Choice(p), T.Palette().panel), on(LR.Name(p, true), T.TIP_GROUND), on(LR.Choice(p, true), T.TIP_GROUND) })"#);
+	assert_eq!(out[0], json!([true, true, true, true]));
 }

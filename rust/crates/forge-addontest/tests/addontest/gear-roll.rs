@@ -37,7 +37,7 @@ local function cards()
 	for _, c in ipairs(PL.Frame() and PL.Frame():IsShown() and PL.Frame().cards or {}) do
 		if c:IsShown() then
 			local parts = { c.Chip:IsShown() and c.Chip.Text:GetText() or "-", c.Name:GetText() }
-			if c.Why:IsShown() then parts[#parts + 1] = bare(c.Why:GetText()) end
+			if c.Why:IsShown() then parts[#parts + 1] = bare(c.Why:GetText() .. (c.Gain:IsShown() and "  " .. c.Gain:GetText() or "")) end
 			out[#out + 1] = table.concat(parts, " | ")
 		end
 	end
@@ -340,4 +340,51 @@ emit({ P.RollItem(\"|Hitem:9002:0:0:0:0:0:1180:0:30|h[x]|h\"), P.RollItem(\"item
 	assert_eq!(out[4], json!([true, true, true, true]));
 	assert_eq!(out[5], json!([true, true, true, true, true, true, true, true, true]));
 	assert_eq!(out[6], json!(["9002:1180", "9002:0", true]));
+}
+
+#[test]
+fn many_rolls_stay_a_short_stack_and_the_next_one_follows() {
+	let out = run(
+		true,
+		"for i = 1, 6 do roll(i, i == 5 and 9004 or 9002) end
+emit(#cards())
+stub.fire(\"CANCEL_LOOT_ROLL\", 1)
+emit({ #cards(), cards()[4] })",
+	);
+	assert_eq!(out[0], 4);
+	assert_eq!(out[1], json!([4, "Greed | Cloth Cap | Not an upgrade"]));
+}
+
+#[test]
+fn a_long_name_gives_way_to_the_number() {
+	let out = run(
+		true,
+		"local LC, link = Polestar.UI.LootCard, \"|cff1eff00|Hitem:9002::::::::|h[Helm]|h|r\"
+local c = LC.New(UIParent)
+local function room(why)
+	LC.Set(c, { link = link, pick = \"greed\", why = why, gain = 62 }, 260)
+	return { bare(c.Gain:GetText()), c.Why:GetWidth() + c.Gain:GetStringWidth() + c.Chip:GetWidth() + 32 + 8 * 2 <= 260 }, c.Why:GetWidth()
+end
+local long, wide = room(\"Best for \" .. (\"W\"):rep(60))
+local short, narrow = room(\"Ana\")
+emit({ long, short, narrow < wide })",
+	);
+	assert_eq!(out[0], json!([["+62%", true], ["+62%", true], true]), "and it follows a short one closely");
+}
+
+#[test]
+fn a_members_name_reads_on_a_light_look() {
+	let out = party(
+		"p.join(\"Ana\"); p.set(\"Ana\", { level = 30, class = \"PRIEST\", classID = 5, race = \"Human\", raceID = 1 })
+ana(\"1H|0.6.0\"); stub.advance(8)
+for _, look in ipairs({ \"vellum\", \"polestar\" }) do
+	Polestar.Set(\"ui.skin\", look)
+	roll(1, 9002); ana(\"2R|9002:0|60\")
+	local r, g, b = PL.Frame().cards[1].Why:GetText():match(\"|cff(%x%x)(%x%x)(%x%x)Ana\")
+	local function part(v) return tonumber(v, 16) / 255 end
+	emit(Polestar.Theme.Contrast({ part(r), part(g), part(b) }, Polestar.Theme.Palette().panel) >= 4.4)
+	stub.fire(\"CANCEL_LOOT_ROLL\", 1)
+end",
+	);
+	assert_eq!(out, [json!(true), json!(true)], "white on cream would not");
 }
