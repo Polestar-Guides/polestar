@@ -241,7 +241,7 @@ local function presetValue(path, v, skinOk)
 			return v
 		end
 		local c = specColor(v)
-		if not c then return nil, format("preset.%s must be false, a number or a colour", path) end
+		if not c then return nil, format("preset.%s must be false or a colour", path) end
 		return c
 	end
 	if type(v) ~= type(d) then return nil, format("preset.%s must be a %s, like its default", path, type(d)) end
