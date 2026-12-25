@@ -3090,13 +3090,14 @@ describe('Horde 1-30 route flow audit', () => {
 
 	test('07-ashenvale: The Broodmother (96261) routes to the Gloomrise cave entrance on Mulgore plateau, not Stonetalon (#7367, #7368)', () => {
 		const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
-		const rec = fixes.find((f) => f.id === '7367-gloomrise-valraxx-cave');
-		assert.ok(rec, 'guide-fixes.json has 7367-gloomrise-valraxx-cave');
-		assert.equal(rec.faction, 'Horde');
-		assert.deepEqual(rec.at, { quest: 96261, goal: 'objective', objective: 1 });
-		assert.equal(rec.way?.at?.map, 1412);
-		assert.equal(rec.way?.at?.frame, 'live');
-		assert.ok(Math.abs(rec.way.at.x - 33.43) < 0.05 && Math.abs(rec.way.at.y - 7.43) < 0.05, 'cave mouth at 33.43,7.43 on Mulgore (1412)');
-		assert.match(rec.tip || '', /Gloomrise.*Boulderslide Cavern/i);
+		const way = fixes.find((f) => f.id === '7367-gloomrise-valraxx-cave-way');
+		const tip = fixes.find((f) => f.id === '7367-gloomrise-valraxx-cave-tip');
+		assert.ok(way && tip, 'guide-fixes.json has separate way and tip records for 7367');
+		assert.equal(way.faction, 'Horde');
+		assert.deepEqual(way.at, { quest: 96261, goal: 'objective', objective: 1 });
+		assert.equal(way.way?.at?.map, 1412);
+		assert.equal(way.way?.at?.frame, 'live');
+		assert.ok(Math.abs(way.way.at.x - 33.43) < 0.05 && Math.abs(way.way.at.y - 7.43) < 0.05, 'cave mouth at 33.43,7.43 on Mulgore (1412)');
+		assert.match(tip.tip || '', /Gloomrise.*Boulderslide Cavern/i);
 	});
 });

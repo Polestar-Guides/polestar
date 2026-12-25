@@ -26400,7 +26400,7 @@
 			"issue": 7078
 		},
 		{
-			"id": "7367-gloomrise-valraxx-cave",
+			"id": "7367-gloomrise-valraxx-cave-way",
 			"faction": "Horde",
 			"at": {
 				"quest": 96261,
@@ -26416,8 +26416,29 @@
 				},
 				"label": "Gloomrise cave"
 			},
-			"tip": "Broodmother Valraxx sits inside the cave at the north end of Gloomrise on the Mulgore plateau, above Boulderslide Cavern: enter from Gloomrise, not from Stonetalon. Her Bloody Parchment starts A Darker Truth. Broodmother Valraxx is elite: grouping up is advised.",
 			"note": "Broodmother Valraxx (264082) sits in a cave at Gloomrise's north end directly above Boulderslide Cavern in Stonetalon Mountains; without a cave-mouth waypoint on the Mulgore plateau (map 1412 @33.43,7.43 live), the route led players into Stonetalon's lower cave instead (#7367, #7368).",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#7367 (René, 0.5.1): cave entrance on the Mulgore plateau at map 1412 33.43,7.43 live, directly above Boulderslide Cavern in Stonetalon"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#7368 (Moggrob, 0.5.1): arrow and map route led into Boulderslide Cavern in Stonetalon instead of Broodmother Valraxx's cave"
+				}
+			],
+			"issue": 7367
+		},
+		{
+			"id": "7367-gloomrise-valraxx-cave-tip",
+			"faction": "Horde",
+			"at": {
+				"quest": 96261,
+				"goal": "objective",
+				"objective": 1
+			},
+			"tip": "Broodmother Valraxx sits inside the cave at the north end of Gloomrise on the Mulgore plateau, above Boulderslide Cavern: enter from Gloomrise, not from Stonetalon. Her Bloody Parchment starts A Darker Truth. Broodmother Valraxx is elite: grouping up is advised.",
+			"note": "Clarify that Broodmother Valraxx's cave is entered from Gloomrise on the Mulgore plateau, not from Boulderslide Cavern in Stonetalon (#7367, #7368).",
 			"source": [
 				{
 					"kind": "in-game-check",
