@@ -202,3 +202,74 @@ emit(out)`,
 	assert.doesNotMatch(out.sep, /Options_HorizontalDivider/, 'separators are plain lines');
 	assert.doesNotMatch(out.barLit, /Options_List_Active/, "the bar's checked toggles lit in the accent");
 });
+
+test('Forever flight timer: progress bar sits inside the chamfered corners with 45-degree beveled ends', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+local M = Polestar.Maps
+local f = _G.PolestarFlightTimer
+assert(f and f.Progress, "expected flight timer with progress bar")
+
+local function snap(bar)
+	local p1 = bar:GetPoint(1)
+	local _, _, _, x1, y1 = bar:GetPoint(1)
+	local _, _, _, x2, y2 = bar:GetPoint(2)
+	local tv = bar.Track.vertexOffset or {}
+	local fv = bar.Fill.vertexOffset or {}
+	return {
+		inset = bar.psInset,
+		bevel = bar.psBevel,
+		p1 = p1, x1 = x1, y1 = y1, x2 = x2, y2 = y2,
+		t2 = tv[3] and { tv[3], tv[4] } or nil,
+		t4 = tv[7] and { tv[7], tv[8] } or nil,
+		f2 = fv[3] and { fv[3], fv[4] } or nil,
+		f4 = fv[7] and { fv[7], fv[8] } or nil,
+	}
+end
+
+M.FillFlightTimer(f, "Brackenwall Village", 82, 0.62)
+local mid = snap(f.Progress)
+
+M.FillFlightTimer(f, "Brackenwall Village", 0, 1.0)
+local full = snap(f.Progress)
+
+Polestar.Set("trackers.flight.barHeight", 4)
+stub.advance(0.1)
+local tall = snap(f.Progress)
+
+Polestar.Set("ui.skin", "classic")
+stub.advance(0.5)
+local classic = snap(f.Progress)
+
+emit({ mid = mid, full = full, tall = tall, classic = classic })`,
+	}).emitted;
+
+	assert.equal(out.mid.inset, 5, 'default 2px bar has topInset 5 (bottom sits 7px in at the chamfer)');
+	assert.equal(out.mid.bevel, 2, 'default 2px bar has 2px 45-degree bevel');
+	assert.equal(out.mid.x1, 5);
+	assert.equal(out.mid.y1, 2);
+	assert.equal(out.mid.x2, -5);
+	assert.equal(out.mid.y2, 2);
+	assert.deepEqual(out.mid.t2, [2, 0], 'track lower-left beveled inward');
+	assert.deepEqual(out.mid.t4, [-2, 0], 'track lower-right beveled inward');
+	assert.deepEqual(out.mid.f2, [2, 0], 'fill lower-left beveled inward at 62%');
+	assert.deepEqual(out.mid.f4, [0, 0], 'fill lower-right stays vertical at 62%');
+
+	assert.deepEqual(out.full.f2, [2, 0], 'fill lower-left beveled at 100%');
+	assert.deepEqual(out.full.f4, [-2, 0], 'fill lower-right beveled to match corner at 100%');
+
+	assert.equal(out.tall.inset, 3, '4px bar top reaches the 3px inner vertical border');
+	assert.equal(out.tall.bevel, 4, '4px bar has 4px bevel');
+	assert.deepEqual(out.tall.t2, [4, 0]);
+	assert.deepEqual(out.tall.t4, [-4, 0]);
+
+	assert.equal(out.classic.inset, 1, 'non-Forever skin restores 1px inset');
+	assert.equal(out.classic.bevel, 0, 'non-Forever skin clears bevel');
+	assert.equal(out.classic.x1, 1);
+	assert.equal(out.classic.y1, 1);
+	assert.equal(out.classic.x2, -1);
+	assert.deepEqual(out.classic.t2, [0, 0], 'non-Forever skin resets track vertices');
+	assert.deepEqual(out.classic.f2, [0, 0], 'non-Forever skin resets fill vertices');
+});
