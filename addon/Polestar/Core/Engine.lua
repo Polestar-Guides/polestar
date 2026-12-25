@@ -24538,7 +24538,8 @@ end, "player")
 ns.On("PLAYER_FACTION_CHANGED", function()
 	Own.laterCache.ids = nil
 	refreshPlayer()
-	requestUpdate()
+	-- Which NPCs serve the character changed with the side: every goal's pick again, from here.
+	Own.onContextEvent("PLAYER_FACTION_CHANGED")
 end)
 
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
