@@ -21,6 +21,7 @@ UI.PartyLoot = PL
 local PAD = 8
 local DOT = "  \194\183  "
 local WIDTH, CARD_GAP = 280, 12
+local MOST = 4 -- rolls on screen together, as many as the game shows
 
 local F
 local looted = {} -- the open loot window's lines
@@ -46,12 +47,13 @@ function PL.LinesFor(link)
 	return out
 end
 
--- A member's name in their class's colour.
+-- A member's name in their class's colour, readable on every look's ground.
 local function memberName(e)
 	local file = e.unit and UnitClass and ns.Compat.Readable((select(2, UnitClass(e.unit))))
 	local r, g, b
 	if file then r, g, b = ns.Theme.ClassColor(file) end
 	if not r then return e.name end
+	r, g, b = ns.Theme.Legible(r, g, b)
 	local function byte(v) return math.floor(v * 255 + 0.5) end
 	return ("|cff%02x%02x%02x%s|r"):format(byte(r), byte(g), byte(b), e.name)
 end
@@ -93,7 +95,9 @@ end
 -- The cards shown now, one per roll with something to say.
 function PL.Cards()
 	local out = {}
-	for _, roll in ipairs(open()) do out[#out + 1] = roll.card end
+	for _, roll in ipairs(open()) do
+		if #out < MOST then out[#out + 1] = roll.card end
+	end
 	return out
 end
 
