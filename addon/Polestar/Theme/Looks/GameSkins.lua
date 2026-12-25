@@ -1718,10 +1718,12 @@ local function tintFill(t, b)
 	local c = b.psColor
 	if c then
 		if t.SetDesaturated then t:SetDesaturated(true) end
-		t:SetVertexColor(c[1], c[2], c[3], 1)
-	else
+		Theme.TintArt(t, c[1], c[2], c[3], 1)
+		t.psCustomColor = true
+	elseif t.psCustomColor then
+		t.psCustomColor = nil
 		if t.SetDesaturated then t:SetDesaturated(false) end
-		t:SetVertexColor(1, 1, 1, 1)
+		Theme.TintArt(t, 1, 1, 1, 1)
 	end
 end
 
