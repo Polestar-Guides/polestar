@@ -2770,41 +2770,45 @@ function Theme.Scrim(parent, feather)
 	return s
 end
 
--- A light shade for one string laid on the game world: nine textures on
--- `parent` under its strings, a solid middle (s.parts[1], placed and sized to
--- the text by the caller) and, round it, the shadow texture's rise from clear
--- to solid over `fx` units left and right and `fy` above and below, so it
--- shows no edge. Coloured by Theme.PaintScrim.
+-- A soft cloud scrim for text laid on the game world (the transparent guide
+-- window's "cloud" backing): two layered radial glows stretched over the whole
+-- frame so higher strengths deepen the mid-region while still fading smoothly
+-- to clear in every direction with no edges or seams.
+function Theme.CloudScrim(parent)
+	local s = CreateFrame("Frame", nil, parent)
+	s:SetFrameLevel(parent:GetFrameLevel())
+	local t1 = s:CreateTexture(nil, "BACKGROUND", nil, -8)
+	t1:SetTexture(Theme.Media("glow"))
+	t1:SetAllPoints(s)
+	local t2 = s:CreateTexture(nil, "BACKGROUND", nil, -8)
+	t2:SetTexture(Theme.Media("glow"))
+	t2:SetAllPoints(s)
+	s.parts = { t1, t2 }
+	return s
+end
+
+-- A light halo behind one string laid on the game world: three textures from
+-- the radial glow (Theme.Media("glow")) — a vertically-feathered middle band
+-- (s.parts[1], placed and sized to the text + 2*fy by the caller) flanked by
+-- left and right radial caps `fx` wide, so it blends smoothly without a flat
+-- rectangular core or hard edges. Coloured by Theme.PaintScrim.
 function Theme.TextShade(parent, fx, fy)
-	local tex, S = Theme.Media("shadow"), SCRIM_SLICE
-	local function part(u0, u1, v0, v1)
+	local tex = Theme.Media("glow")
+	local function part(u0, u1)
 		local t = parent:CreateTexture(nil, "BACKGROUND", nil, -8)
 		t:SetTexture(tex)
-		t:SetTexCoord(u0, u1, v0, v1)
+		t:SetTexCoord(u0, u1, 0, 1)
 		return t
 	end
-	local mid = parent:CreateTexture(nil, "BACKGROUND", nil, -8)
-	mid:SetTexture(Theme.Media("white"))
-	local tl, tr, bl, br = part(0, S, 0, S), part(1 - S, 1, 0, S), part(0, S, 1 - S, 1), part(1 - S, 1, 1 - S, 1)
-	for _, c in ipairs({ tl, tr, bl, br }) do c:SetSize(fx, fy) end
-	tl:SetPoint("BOTTOMRIGHT", mid, "TOPLEFT", 0, 0)
-	tr:SetPoint("BOTTOMLEFT", mid, "TOPRIGHT", 0, 0)
-	bl:SetPoint("TOPRIGHT", mid, "BOTTOMLEFT", 0, 0)
-	br:SetPoint("TOPLEFT", mid, "BOTTOMRIGHT", 0, 0)
-	local top, bottom, left, right = part(S, 1 - S, 0, S), part(S, 1 - S, 1 - S, 1), part(0, S, S, 1 - S), part(1 - S, 1, S, 1 - S)
-	top:SetPoint("BOTTOMLEFT", mid, "TOPLEFT", 0, 0)
-	top:SetPoint("BOTTOMRIGHT", mid, "TOPRIGHT", 0, 0)
-	top:SetHeight(fy)
-	bottom:SetPoint("TOPLEFT", mid, "BOTTOMLEFT", 0, 0)
-	bottom:SetPoint("TOPRIGHT", mid, "BOTTOMRIGHT", 0, 0)
-	bottom:SetHeight(fy)
+	local mid = part(0.49, 0.51)
+	local left, right = part(0, 0.5), part(0.5, 1)
 	left:SetPoint("TOPRIGHT", mid, "TOPLEFT", 0, 0)
 	left:SetPoint("BOTTOMRIGHT", mid, "BOTTOMLEFT", 0, 0)
 	left:SetWidth(fx)
 	right:SetPoint("TOPLEFT", mid, "TOPRIGHT", 0, 0)
 	right:SetPoint("BOTTOMLEFT", mid, "BOTTOMRIGHT", 0, 0)
 	right:SetWidth(fx)
-	return { parts = { mid, tl, tr, bl, br, top, bottom, left, right } }
+	return { parts = { mid, left, right }, fy = fy }
 end
 
 -- The scheme's scrim colour at `alpha`. The alpha is the parts' vertex

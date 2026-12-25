@@ -117,6 +117,12 @@ return {
 		["ui.backing"] = { with = TRANSPARENT, value = "dark", probe = function() return { veil(), shade() } end },
 		["guideWindow.veil"] = { with = { ["ui.style"] = "transparent", ["ui.backing"] = "dark" }, probe = veil },
 		["guideWindow.shade"] = { with = TRANSPARENT, probe = shade },
+		["guideWindow.cloud"] = { with = { ["ui.style"] = "transparent", ["ui.backing"] = "cloud" },
+			probe = function()
+				local c = GF.cloud
+				if not (c and c:IsShown()) then return { false, 0, 0 } end
+				return { true, select(4, c.parts[1]:GetVertexColor()) or 0, select(4, c.parts[2]:GetVertexColor()) or 0 }
+			end },
 		["guideWindow.outline"] = { with = TRANSPARENT, value = "thick", probe = function() return flags(firstRow().Text) end },
 		-- The chrome over the world: the tabs and the step bar's buttons, with the cursor away.
 		["ui.barShown"] = { with = TRANSPARENT, prepare = function() if GF.Watch then GF.Watch() end end,

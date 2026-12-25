@@ -393,7 +393,7 @@ fn the_settings_window_lays_the_page_out_by_element_with_inline_switches_swatche
 	] {
 		assert!(has("parts", k), "{k} on the Parts tab (inline switches and swatches included): {}", out["parts"]);
 	}
-	assert_eq!(out["styleMore"], json!(["guideWindow.outline", "guideWindow.shade", "guideWindow.veil", "ui.backing", "ui.barShown"]), "the transparent style's settings in the Style cog");
+	assert_eq!(out["styleMore"], json!(["guideWindow.cloud", "guideWindow.outline", "guideWindow.shade", "guideWindow.veil", "ui.backing", "ui.barShown"]), "the transparent style's settings in the Style cog");
 }
 
 // #4317 (thirtydaysofnight, WoW Forever): the game's looks draw the game's status bar for the guide's progress, not

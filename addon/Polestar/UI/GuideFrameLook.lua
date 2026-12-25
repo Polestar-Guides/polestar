@@ -98,11 +98,18 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.PaintVeil(s)
 		Theme.PaintScrim(s, GF.Backing() or 0)
 	end
+	function GF.CloudBacking() return transparent() and ns.Get("ui.backing") == "cloud" end
+	function GF.PaintCloud(s)
+		local v = GF.CloudBacking() and GF.Num("cloud") or 0
+		local r, g, b = Theme.Color("scrim")
+		s.parts[1]:SetVertexColor(r, g, b, min(1, v * 1.5))
+		if s.parts[2] then s.parts[2]:SetVertexColor(r, g, b, min(1, max(0, (v - 0.5) * 1.6))) end
+	end
 
 	-- The soft backing: Theme.TextShade behind each string (on its parent, under
-	-- it), its solid middle the text's own size at GF.SHADE and feathering out
-	-- over GF.SHADE_FEATHER: wide to the sides, short above and below (inside
-	-- the gap to the next line, clear of the scrolling goals' clipped edges).
+	-- it), a 3-slice radial glow whose middle spans the text width and feathers
+	-- smoothly over GF.SHADE_FEATHER: compact enough to stay subtle, strong
+	-- enough in the centre for short labels on bright backgrounds.
 	-- Sized again on a layout and, a frame
 	-- later (GF.QueueShades: one OnUpdate, then none), when a string's text,
 	-- width or shown state changes; a string's own alpha (the chrome's fade, a
@@ -112,11 +119,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- colour's alpha, so SetAlpha(1) on the parts drew them at full strength,
 	-- a black box behind every line (#1684).
 	GF.SHADE = 0.2
-	GF.SHADE_FEATHER = { x = 30, y = 12 }
-	GF.SHADE_INSET = { x = 10, y = 6 }
+	GF.SHADE_FEATHER = { x = 22, y = 11 }
+	GF.SHADE_INSET = { x = 4, y = 0 }
 	GF.shades, GF.shadeHooked = {}, {}
 	GF.shadeFrame = CreateFrame("Frame")
 	function GF.SoftShade() return transparent() and ns.Get("ui.backing") == "soft" end
+
+	local function shadeStrength(a)
+		return min(1, GF.Num("shade") * 1.15) * (a or 1)
+	end
 
 	function GF.ShadeText(fs, on)
 		local s = GF.shades[fs]
@@ -132,22 +143,19 @@ ns.UI.GuideFrame.Part(function(GF)
 			s = Theme.TextShade(fs:GetParent(), GF.SHADE_FEATHER.x, GF.SHADE_FEATHER.y)
 			GF.shades[fs] = s
 		end
-		-- The solid middle is the text less GF.SHADE_INSET on each side: the rise
-		-- begins inside the text, so no edge of the shade shows as a line.
 		local w, fw = fs:GetStringWidth(), fs:GetWidth()
 		if fw and fw > 0 then w = min(w, fw) end
-		local ix, iy = GF.SHADE_INSET.x, GF.SHADE_INSET.y
+		local ix, fy = GF.SHADE_INSET.x, GF.SHADE_FEATHER.y
 		local m = s.parts[1]
 		m:ClearAllPoints()
-		m:SetSize(max(1, w - 2 * ix), max(1, fs:GetStringHeight() - 2 * iy))
+		m:SetSize(max(1, w - 2 * ix), max(1, fs:GetStringHeight() + 2 * fy))
 		local jh = fs.GetJustifyH and fs:GetJustifyH()
 		local jv = fs.GetJustifyV and fs:GetJustifyV()
 		local x = (jh == "RIGHT" and "RIGHT") or (jh == "CENTER" and "") or "LEFT"
 		local y = (jv == "TOP" and "TOP") or (jv == "BOTTOM" and "BOTTOM") or ""
 		local point = (y .. x ~= "") and (y .. x) or "CENTER"
-		m:SetPoint(point, fs, point, x == "LEFT" and ix or x == "RIGHT" and -ix or 0, y == "TOP" and -iy or y == "BOTTOM" and iy or 0)
-		local a = fs:GetAlpha() or 1
-		Theme.PaintScrim(s, GF.Num("shade") * a)
+		m:SetPoint(point, fs, point, x == "LEFT" and ix or x == "RIGHT" and -ix or 0, y == "TOP" and fy or y == "BOTTOM" and -fy or 0)
+		Theme.PaintScrim(s, shadeStrength(fs:GetAlpha()))
 		s.shown = true
 		for _, p in ipairs(s.parts) do p:Show() end
 	end
@@ -164,7 +172,7 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.ShadeAlpha(fs, a)
 		local s = GF.shades[fs]
-		if s and s.shown then Theme.PaintScrim(s, GF.Num("shade") * (a or 1)) end
+		if s and s.shown then Theme.PaintScrim(s, shadeStrength(a)) end
 	end
 
 	function GF.PaintShades()
@@ -228,6 +236,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		band.Veil:SetShown(backing)
 		W.Painter(GF.veil, GF.PaintVeil)
 		W.Painter(band.Veil, GF.PaintVeil)
+		local cloud = GF.CloudBacking()
+		if GF.cloud then
+			GF.cloud:SetShown(cloud)
+			W.Painter(GF.cloud, GF.PaintCloud)
+		end
 		nav.TitleBar:SetShown(not clear and skin == "hearth")
 		nav.Close:Hide()
 		-- A registered skin's own title (Theme.SkinHook "guideTitle"), after the
@@ -289,7 +302,7 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- A guideWindow.* setting changed (`key` without the section; nil: all of
 	-- them, a reset): only what it touches is redrawn.
-	GF.LOOK_STYLE = { tabStyle = true, outline = true, bgColor = true, bgOpacity = true, border = true, veil = true, shade = true, rules = true }
+	GF.LOOK_STYLE = { tabStyle = true, outline = true, bgColor = true, bgOpacity = true, border = true, veil = true, shade = true, cloud = true, rules = true }
 	GF.LOOK_PAINT = { targetBar = true, targetBarColor = true, targetBarWidth = true, progressColor = true }
 	GF.LOOK_LATER = { stepAnim = true, animSpeed = true, foldAnim = true } -- read when they play
 	GF.LOOK_HEADER = { lookupButton = true, settingsButton = true, quickSettingsButton = true, handInButton = true, chooseGuideButton = true }

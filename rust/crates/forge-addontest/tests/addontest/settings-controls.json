@@ -3427,6 +3427,14 @@
    ]
   },
   {
+   "id": "guideWindow.cloud",
+   "kind": "slider",
+   "label": "Cloud strength",
+   "at": [
+    "Guide window > Window > Window"
+   ]
+  },
+  {
    "id": "guideWindow.combatAlpha",
    "kind": "slider",
    "label": "Combat opacity",

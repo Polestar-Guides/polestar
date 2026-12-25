@@ -360,7 +360,7 @@ function UI.GuideWindowScene(band)
 		local styled = { P.strip }
 		for _, k in ipairs({ "tabSwitch", "tabEdge", "tabSide" }) do styled[#styled + 1] = P[k] end
 		for key, parts in pairs({
-			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
+			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window, ["guideWindow.cloud"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
 			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.compactThen"] = { P.after }, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
@@ -511,9 +511,9 @@ local SPECS = {
 			-- What only the Transparent style uses.
 			more = {
 				{ kind = "dropdown", key = "ui.backing", label = L["Backing"], disabled = notTransparent,
-					help = L["With Transparent: Soft lays a light shade behind each line of text, Dark a dark backing behind the whole window. Off: the outlined text alone on the world."],
-					search = "transparent, background, shade, dark, readable, contrast",
-					choices = { { value = "soft", label = L["Soft"] }, { value = "dark", label = L["Dark"] }, { value = "none", label = L["Off"] } } },
+					help = L["With Transparent: Soft lays a soft halo behind each line of text, Cloud a single soft cloud behind the window, Dark a dark backing behind the whole window. Off: the outlined text alone on the world."],
+					search = "transparent, background, shade, cloud, dark, readable, contrast",
+					choices = { { value = "soft", label = L["Soft"] }, { value = "cloud", label = L["Cloud"] }, { value = "dark", label = L["Dark"] }, { value = "none", label = L["Off"] } } },
 				{ kind = "slider", key = "guideWindow.veil", label = L["Dark strength"], min = 0.2, max = 1, step = 0.05, format = percent, new = NEW,
 					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "dark" end,
 					help = L["How dark the Dark backing is behind the transparent window."],
@@ -522,6 +522,10 @@ local SPECS = {
 					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "soft" end,
 					help = L["How dark the light shade behind each line of the transparent window is."],
 					search = "shade, soft, darker, lighter, contrast, readable" },
+				{ kind = "slider", key = "guideWindow.cloud", label = L["Cloud strength"], min = 0.05, max = 1, step = 0.05, format = percent, new = NEW,
+					disabled = function() return not transparent() or ns.Get("ui.backing") ~= "cloud" end,
+					help = L["How dark the Cloud backing is behind the transparent window."],
+					search = "cloud, backing, darker, lighter, scrim, veil, contrast, readable, opacity" },
 				{ kind = "dropdown", key = "guideWindow.outline", label = L["Outline"], new = NEW, disabled = notTransparent,
 					help = L["With Transparent, how the text stands out from the world: a thin outline, a thick one, or the drop shadow alone."],
 					search = "outline, text outline, thick, stroke, shadow, readable, contrast, legible, border text",

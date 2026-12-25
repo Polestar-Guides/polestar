@@ -373,7 +373,7 @@ GF.Part(function(GF)
 		-- and notes (offered by a layout that names it in its defaults: Atlas;
 		-- off, they read in the step as in Polestar's own).
 		whileHere = true, alongTheWay = true, party = true, optional = true,
-		bgColor = false, bgOpacity = false, border = true, idleAlpha = 1, combatAlpha = 0.35, veil = 0.68, shade = 0.2,
+		bgColor = false, bgOpacity = false, border = true, idleAlpha = 1, combatAlpha = 0.35, veil = 0.68, shade = 0.2, cloud = 0.4,
 		stepAnim = true, animSpeed = 1, foldAnim = true, rules = true, hideTaxi = false, leftOut = true, lastSteps = 0,
 		-- The step card's gaps, each its whole size in px (GF.Gap); false: the
 		-- look's own (Polestar's: 10 over the step's title, 8 under it, 2 over
@@ -4425,6 +4425,8 @@ GF.Part(function(GF)
 		GF.veil:Hide()
 		band.Veil:Hide()
 		chrome[#chrome + 1] = band.Veil
+		GF.cloud = Theme.CloudScrim(F)
+		GF.cloud:Hide()
 
 		-- Tab strip
 		strip = CreateFrame("Frame", nil, F)
