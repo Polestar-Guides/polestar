@@ -200,7 +200,8 @@ local function render()
 		if left <= 0 then state, second = "late", 0 else state, second = flight.source, floor(left + 0.5) end
 		frac = elapsed / flight.total
 		local W = ns.Widgets
-		if W and W.SetProgress then W.SetProgress(frame.Progress, frac) end
+		local inset = (frame.Progress and frame.Progress.psInset) or 1
+		if W and W.SetProgress then W.SetProgress(frame.Progress, frac, math.max(1, (frame.psWidth or frame:GetWidth()) - inset * 2)) end
 	else
 		state, second = "up", floor(elapsed)
 	end
@@ -301,6 +302,33 @@ local function tick()
 	if not (flight or pending) then driver:Hide() end
 end
 
+-- Forever's compact frame (UI-HUD-ActionBar-Frame) has 45° chamfered corners:
+-- the inner flat bottom edge starts 7 units in from each side (2 above the
+-- bottom rim) and meets the inner vertical rim 3 units in.
+local FOREVER_BAR_BOT_INSET = 7
+local FOREVER_BAR_MIN_INSET = 3
+local FOREVER_BAR_Y = 2
+
+local function layoutProgress(f, bar, h)
+	local W, T = ns.Widgets, ns.Theme
+	local forever = T and T.SkinKey and T.SkinKey() == "forever" and not f.psBare
+	bar:ClearAllPoints()
+	if forever then
+		h = h or bar:GetHeight() or 2
+		local topInset = math.max(FOREVER_BAR_MIN_INSET, FOREVER_BAR_BOT_INSET - h)
+		local bevel = FOREVER_BAR_BOT_INSET - topInset
+		bar.psInset = topInset
+		bar:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", topInset, FOREVER_BAR_Y)
+		bar:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -topInset, FOREVER_BAR_Y)
+		if W and W.SetProgressBevel then W.SetProgressBevel(bar, bevel) end
+	else
+		bar.psInset = 1
+		bar:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 1, 1)
+		bar:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
+		if W and W.SetProgressBevel then W.SetProgressBevel(bar, 0) end
+	end
+end
+
 -- The timer's parts on f: the live frame (a Maps.CompactFrame) or a sandbox
 -- one for the options' preview (Maps.NewFlightTimer). Its size, type, bar
 -- and ground are the player's (Options > Trackers, UI/Looks/Trackers.lua).
@@ -318,13 +346,13 @@ local function dress(f, sandbox)
 	f.Dest:SetPoint("LEFT", icon, "RIGHT", 8, 0)
 	f.Dest:SetPoint("RIGHT", f.Time, "LEFT", -8, 0)
 	f.Progress = W.ProgressLine(f, 2)
-	f.Progress:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 1, 1)
-	f.Progress:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
+	layoutProgress(f, f.Progress, 2)
 	local TR = trackers()
 	if TR then
 		-- Larger type: the timer grows to hold it.
 		TR.Attach("flight", f, { titles = { f.Time }, bodies = { f.Dest }, bar = f.Progress, sandbox = sandbox,
 			refresh = not sandbox and render or nil,
+			layoutBar = layoutProgress,
 			relayout = function(self)
 				self:SetHeight(math.floor(34 * math.max(1, self.psTextK or 1) + 0.5))
 				self.psPct = nil
@@ -345,7 +373,8 @@ end
 function Maps.FillFlightTimer(f, dest, seconds, frac, state)
 	f.Dest:SetText(dest)
 	f.Time:SetText(Maps.FlightTimeText(state or "learned", seconds, frac))
-	ns.Widgets.SetProgress(f.Progress, frac, f:GetWidth() - 2)
+	local inset = (f.Progress and f.Progress.psInset) or 1
+	ns.Widgets.SetProgress(f.Progress, frac, math.max(1, f:GetWidth() - inset * 2))
 end
 
 local function buildFrame()

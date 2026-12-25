@@ -147,6 +147,7 @@ function TR.ApplyLook(frame, relayout)
 	if bar then
 		local h = floor(num(kind, "barHeight", 1, 12) + 0.5)
 		bar:SetHeight(h)
+		if t.layoutBar then t.layoutBar(frame, bar, h) end
 		bar:SetShown(TR.Get(kind, "bar") ~= false)
 		local r, g, b = rgba(TR.Get(kind, "barColor"))
 		if r then
@@ -156,7 +157,8 @@ function TR.ApplyLook(frame, relayout)
 			W.Color(bar.Fill, "accent")
 		end
 		-- The fill's width follows the frame's.
-		if W.SetProgress and bar.psFrac then W.SetProgress(bar, bar.psFrac, width - 2) end
+		local inset = bar.psInset or 1
+		if W.SetProgress and bar.psFrac then W.SetProgress(bar, bar.psFrac, max(1, width - inset * 2)) end
 	end
 	local TS = UI.Toasts
 	if TS and TS.PaintGround then TS.PaintGround(frame, function(prop) return TR.Get(kind, prop) end) end
@@ -178,7 +180,7 @@ function TR.Attach(kind, frame, opts)
 	opts = opts or {}
 	frame.psTracker = {
 		kind = kind, titles = opts.titles or {}, bodies = opts.bodies or {}, bar = opts.bar,
-		relayout = opts.relayout, refresh = opts.refresh, sandbox = opts.sandbox and true or false,
+		layoutBar = opts.layoutBar, relayout = opts.relayout, refresh = opts.refresh, sandbox = opts.sandbox and true or false,
 	}
 	attached[frame] = kind
 	if opts.sandbox then

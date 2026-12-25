@@ -1239,17 +1239,79 @@ function W.ProgressLine(parent, height)
 	return f
 end
 
--- Set a progress line's fraction; animate eases from the old value.
-function W.SetProgress(f, frac, width, animate)
-	if frac < 0 then frac = 0 elseif frac > 1 then frac = 1 end
-	local w = max(0.01, (width or f:GetWidth()) * frac)
-	if animate and f.psFrac ~= frac and f.Fill:GetWidth() > 0 then
-		Anim.To(f.Fill, "width", f.Fill:GetWidth(), w, Anim.SLOW, "out")
-	elseif not Anim.IsRunning(f.Fill, "width") then
-		f.Fill:SetWidth(w)
+do
+	local function resetVertices(t)
+		if not (t and t.SetVertexOffset) then return end
+		for i = 1, 4 do t:SetVertexOffset(i, 0, 0) end
 	end
-	f.Fill:SetShown(frac > 0)
-	f.psFrac = frac
+
+	local function applyFillBevel(f, totalW, fillW)
+		local fill = f.Fill
+		if not (fill and fill.SetVertexOffset) then return end
+		local bevel = f.psBevel or 0
+		if bevel <= 0 then
+			if f.psBevelApplied then resetVertices(fill) end
+			return
+		end
+		if fillW <= 0 or totalW <= 0 then
+			resetVertices(fill)
+			return
+		end
+		if fillW < bevel then
+			local h = f:GetHeight() or bevel
+			local dy = h * (1 - fillW / bevel)
+			fill:SetVertexOffset(1, 0, 0)
+			fill:SetVertexOffset(3, 0, 0)
+			fill:SetVertexOffset(4, 0, dy)
+			fill:SetVertexOffset(2, fillW, dy)
+		else
+			local rightCut = max(0, min(bevel, fillW - (totalW - bevel)))
+			fill:SetVertexOffset(1, 0, 0)
+			fill:SetVertexOffset(2, bevel, 0)
+			fill:SetVertexOffset(3, 0, 0)
+			fill:SetVertexOffset(4, -rightCut, 0)
+		end
+	end
+
+	-- Bevel a progress line's bottom corners inward by `bevel` units (45° miter
+	-- for chamfered frames such as WoW Forever's). 0 restores square ends.
+	function W.SetProgressBevel(f, bevel)
+		bevel = max(0, bevel or 0)
+		f.psBevel = bevel
+		if bevel > 0 then
+			if f.Track and f.Track.SetVertexOffset then
+				f.Track:SetVertexOffset(1, 0, 0)
+				f.Track:SetVertexOffset(2, bevel, 0)
+				f.Track:SetVertexOffset(3, 0, 0)
+				f.Track:SetVertexOffset(4, -bevel, 0)
+				f.psBevelApplied = true
+			end
+			local totalW = f.psTotalW or f:GetWidth() or 0
+			applyFillBevel(f, totalW, totalW * (f.psFrac or 0))
+		elseif f.psBevelApplied then
+			resetVertices(f.Track)
+			resetVertices(f.Fill)
+			f.psBevelApplied = nil
+		end
+	end
+
+	-- Set a progress line's fraction; animate eases from the old value.
+	function W.SetProgress(f, frac, width, animate)
+		if frac < 0 then frac = 0 elseif frac > 1 then frac = 1 end
+		local totalW = width or f:GetWidth()
+		f.psTotalW = totalW
+		local w = max(0.01, totalW * frac)
+		if animate and f.psFrac ~= frac and f.Fill:GetWidth() > 0 then
+			Anim.To(f.Fill, "width", f.Fill:GetWidth(), w, Anim.SLOW, "out")
+		elseif not Anim.IsRunning(f.Fill, "width") then
+			f.Fill:SetWidth(w)
+		end
+		f.Fill:SetShown(frac > 0)
+		f.psFrac = frac
+		if (f.psBevel and f.psBevel > 0) or f.psBevelApplied then
+			applyFillBevel(f, totalW, frac > 0 and w or 0)
+		end
+	end
 end
 
 ---------------------------------------------------------------------------
