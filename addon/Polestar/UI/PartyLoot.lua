@@ -19,6 +19,7 @@ UI.PartyLoot = PL
 local PAD = 8
 local DOT = "  \194\183  "
 local WIDTH, CARD_GAP = 280, 12
+local MOST = 4 -- rolls on screen together, as many as the game shows
 
 local F
 local looted = {} -- the open loot window's lines
@@ -65,7 +66,9 @@ end
 -- The cards shown now, one per roll with something to say.
 function PL.Cards()
 	local out = {}
-	for _, roll in ipairs(open()) do out[#out + 1] = roll.card end
+	for _, roll in ipairs(open()) do
+		if #out < MOST then out[#out + 1] = roll.card end
+	end
 	return out
 end
 

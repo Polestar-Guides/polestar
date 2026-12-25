@@ -13,8 +13,8 @@ local L = ns.L
 local LC = {}
 UI.LootCard = LC
 
-local floor, max, min = math.floor, math.max, math.min
-local ICON, GAP = 32, 8
+local ceil, floor, max, min = math.ceil, math.floor, math.max, math.min
+local ICON, GAP, TAIL = 32, 8, 6
 
 local CHIP = {
 	need = { "success", function() return NEED or L["Need"] end },
@@ -41,6 +41,7 @@ function LC.New(parent)
 	c.Chip = W.Chip(c)
 	c.Name = W.Text(c, "label", "text")
 	c.Why = W.Text(c, "small", "text")
+	c.Gain = W.Text(c, "small", "text") -- the number after it, never cut
 	return c
 end
 
@@ -87,12 +88,19 @@ function LC.Set(c, d, width)
 	c.Name:ClearAllPoints()
 	c.Why:ClearAllPoints()
 	c.Name:SetWidth(room)
-	c.Why:SetWidth(room)
-	local why = d.why or ""
+	local why, gain = d.why or "", ""
 	if type(d.gain) == "number" then
-		why = why .. "  |c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
+		gain = "|c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
 	end
+	-- A long name gives way, never the number.
+	c.Gain:SetText(gain)
+	c.Gain:SetShown(gain ~= "")
+	local tail = gain ~= "" and ceil(c.Gain:GetStringWidth()) + TAIL or 0
+	c.Why:SetWidth(0)
 	c.Why:SetText(why)
+	c.Why:SetWidth(max(1, min(ceil(c.Why:GetStringWidth()) + 1, room - tail)))
+	c.Gain:ClearAllPoints()
+	c.Gain:SetPoint("LEFT", c.Why, "RIGHT", TAIL - 1, 0)
 	c.Why:SetShown(d.why ~= nil)
 	if d.why then
 		c.Name:SetPoint("TOPLEFT", c.Edge, "TOPRIGHT", GAP, 0)
