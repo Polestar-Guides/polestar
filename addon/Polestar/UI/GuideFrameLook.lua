@@ -314,6 +314,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				for _, r in ipairs(pool) do GF.PaintMark(r.Mark) end
 			end
 			GF.PaintProgressFill(foot.Line.Fill)
+			local st = rawget(foot, "Status")
+			if st and st:IsShown() then GF.PaintStatus(st:GetValue(), foot.Pct:GetText()) end
 			if key then return end
 		end
 		if key and GF.LOOK_STYLE[key] then return GF.ApplyStyle() end
@@ -404,21 +406,50 @@ ns.UI.GuideFrame.Part(function(GF)
 		return b
 	end
 
+	local function progressHeight()
+		local v = tonumber(ns.Get("guideWindow.progressHeight"))
+		if v then return max(1, min(14, floor(v + 0.5))) end
+		return Theme.GameSkin() and (Theme.Kit() and 12 or 14) or 3
+	end
+	GF.ProgressHeight = progressHeight
+
 	-- Fill Blizzard's bar (GF.Layout sets the house line; this follows it).
 	function GF.PaintStatus(frac, pctText)
 		local b = rawget(foot, "Status")
 		if not b or not b:IsShown() then return end
+		local r, g, bc = GF.Rgb("progressColor")
+		b.psColor = r and { r, g, bc } or nil
 		b:SetValue(frac or 0)
 		local t = b:GetStatusBarTexture()
 		if Theme.Kit() then
-			-- The game's looks colour their own fill (Theme.KitStatus).
+			if Theme.Kit().source == "atlas" then
+				if Theme.KitPaintFill then Theme.KitPaintFill(b) end
+			elseif t then
+				if r then
+					Theme.TintArt(t, r, g, bc, 1)
+				elseif Theme.Kit().source == "retail" then
+					Theme.TintArt(t, 1, 0.82, 0, 1)
+				else
+					local c = Theme.Kit().status.color
+					Theme.TintArt(t, c[1], c[2], c[3], 1)
+				end
+			end
+		elseif r and t then
+			if t.SetGradient and CreateColor then
+				t:SetGradient("VERTICAL", CreateColor(r * 0.72, g * 0.72, bc * 0.72, 1), CreateColor(r, g, bc, 1))
+			else
+				t:SetVertexColor(r, g, bc, 1)
+			end
 		elseif t and t.SetGradient and CreateColor then
 			t:SetGradient("VERTICAL", CreateColor(0.478, 0.345, 0, 1), CreateColor(0.91, 0.722, 0, 1))
 		elseif t then
 			t:SetVertexColor(0.91, 0.722, 0, 1)
 		end
+		local pctOn = GF.On("progressPct")
+		local outside = pctOn and progressHeight() < 10
 		b.Pct:SetText(pctText or "")
-		b.Pct:SetShown(GF.On("progressPct"))
+		b.Pct:SetShown(pctOn and not outside)
+		foot.Pct:SetShown(outside)
 	end
 
 	-- What the guideTitle hook gets (the live window and the Looks preview).
@@ -526,18 +557,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The progress bar: the game's status bar in Hearth and the game's looks.
 		local bliz = Theme.GameSkin()
-		foot.Line:SetHeight(GF.Num("progressHeight"))
+		local progH = progressHeight()
+		local pctOn = GF.On("progressPct")
+		local pctOutside = bliz and pctOn and progH < 10
+		foot.Line:SetHeight(progH)
 		foot.Line:SetPoint("LEFT", foot, "LEFT", PAD, 0)
 		foot.Pct:SetPoint("RIGHT", foot, "RIGHT", -PAD, 0)
 		foot.Line:SetShown(not bliz)
-		foot.Pct:SetShown(not bliz and GF.On("progressPct"))
+		foot.Pct:SetShown((not bliz and pctOn) or pctOutside)
 		if bliz then
 			local b = footBar()
+			local r, g, bc = GF.Rgb("progressColor")
+			b.psColor = r and { r, g, bc } or nil
 			b:ClearAllPoints()
 			local inset = Theme.Kit() and 10 or 0
 			b:SetPoint("LEFT", foot, "LEFT", PAD + inset, 0)
-			b:SetPoint("RIGHT", foot, "RIGHT", -PAD - inset, 0)
-			b:SetHeight(Theme.Kit() and 12 or 14)
+			if pctOutside then
+				b:SetPoint("RIGHT", foot.Pct, "LEFT", -(Theme.Kit() and 14 or 8), 0)
+			else
+				b:SetPoint("RIGHT", foot, "RIGHT", -PAD - inset, 0)
+			end
+			b:SetHeight(progH)
 			b:Show()
 			if Theme.KitStatus(b) then
 				b.psKitDrawn = true
@@ -551,6 +591,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				Theme.Border(b, 0.42, 0.329, 0.125, 1)
 				b.psKitDrawn = nil
 			end
+			b.Pct:SetShown(pctOn and not pctOutside)
 		elseif rawget(foot, "Status") then
 			foot.Status:Hide()
 		end

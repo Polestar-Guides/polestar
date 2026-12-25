@@ -1714,6 +1714,17 @@ end
 -- in 2x pixels), the slice margins drawn at half their 2x size.
 -- statusFill to b's value: the fill's left share of its art, as wide as that
 -- share of the bar (nothing at none).
+local function tintFill(t, b)
+	local c = b.psColor
+	if c then
+		if t.SetDesaturated then t:SetDesaturated(true) end
+		t:SetVertexColor(c[1], c[2], c[3], 1)
+	else
+		if t.SetDesaturated then t:SetDesaturated(false) end
+		t:SetVertexColor(1, 1, 1, 1)
+	end
+end
+
 local function paintFill(b)
 	local k = store(b)
 	local kit, t = k.fillKit, k.statusFill
@@ -1723,10 +1734,12 @@ local function paintFill(b)
 	share = max(0, min(1, share))
 	local w = b:GetWidth() * share
 	if w < 0.5 then
+		tintFill(t, b)
 		t:Hide()
 		return
 	end
 	draw(t, kit, kit.status.fill, 0, share, 0, 1)
+	tintFill(t, b)
 	t:ClearAllPoints()
 	t:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
 	t:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
@@ -1777,7 +1790,8 @@ function Theme.KitStatus(b)
 		b:SetStatusBarTexture(CLASSIC.statusFill[1])
 		fill = b:GetStatusBarTexture()
 		fill:SetTexCoord(0, 1, 0, 1)
-		Theme.TintArt(fill, 1, 0.82, 0, 1)
+		local c = b.psColor
+		if c then Theme.TintArt(fill, c[1], c[2], c[3], 1) else Theme.TintArt(fill, 1, 0.82, 0, 1) end
 		file(b.Bg, Theme.Media("white"))
 		Theme.TintArt(b.Bg, 1, 1, 1, 0.1)
 	else
@@ -1787,7 +1801,7 @@ function Theme.KitStatus(b)
 		b:SetStatusBarTexture(CLASSIC.statusFill[1])
 		fill = b:GetStatusBarTexture()
 		fill:SetTexCoord(0, 1, 0, 1)
-		local c = kit.status.color
+		local c = b.psColor or kit.status.color
 		Theme.TintArt(fill, c[1], c[2], c[3], 1)
 		file(b.Bg, Theme.Media("white"))
 		Theme.TintArt(b.Bg, 0, 0, 0, 0.5)
