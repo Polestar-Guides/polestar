@@ -805,7 +805,7 @@ test('past the macro limit the group word goes first, then names from the end; t
 	assert.ok(short.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), short);
 });
 
-test('Broodling Essence targets the creature before the turn-in, without treating it as a drop (#6172)', () => {
+test('Broodling Essence targets every Burning Steppes broodling before the turn-in, without treating them as drops (#6172, #7353)', () => {
 	const rows = run(`
 		Polestar.Names = { Npc = function(id) if id == 7047 then return "Broodling (localized)" end end }
 		local collect = { t = "collect", quest = 4726, oi = 1, item = 12283, fromKind = "object", object = 175264 }
@@ -822,5 +822,10 @@ test('Broodling Essence targets the creature before the turn-in, without treatin
 		collect.status, collect.quest = "active", nil
 		targets()
 	`);
-	assert.deepEqual(rows, [['Broodling (localized)'], ['Black Broodling'], ['Tinkee Steamboil'], ['Tinkee Steamboil']]);
+	assert.deepEqual(rows, [
+		['Broodling (localized)', 'Scalding Broodling', 'Flamescale Broodling'],
+		['Black Broodling', 'Scalding Broodling', 'Flamescale Broodling'],
+		['Tinkee Steamboil'],
+		['Tinkee Steamboil'],
+	]);
 });
