@@ -418,6 +418,14 @@
    ]
   },
   {
+   "id": "gear.rollAdvice",
+   "kind": "toggle",
+   "label": "Need or Greed on loot rolls",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
    "id": "gear.tooltip",
    "kind": "toggle",
    "label": "Tooltip comparison",

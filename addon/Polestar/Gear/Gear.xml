@@ -3,6 +3,7 @@
 	<Script file="FLB.lua"/>
 	<Script file="Gear.lua"/>
 	<Script file="Tooltip.lua"/>
+	<Script file="Roll.lua"/>
 	<Script file="Bags.lua"/>
 	<Script file="Rewards.lua"/>
 	<Script file="Picks.lua"/>
