@@ -28,6 +28,7 @@
 	<Script file="WhileHere.lua"/>
 	<Script file="PartyPanel.lua"/>
 	<Script file="LootCard.lua"/>
+	<Script file="LootResults.lua"/>
 	<Script file="PartyLoot.lua"/>
 	<Script file="ClassRewards.lua"/>
 	<Script file="ClassCard.lua"/>

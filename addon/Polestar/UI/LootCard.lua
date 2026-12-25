@@ -4,7 +4,10 @@
 --
 --   LC.New(parent) -> card
 --   LC.Set(card, d, width) -> its height
---       d = { link, pick = "need" | "greed" | nil, why, gain (percent | "e") }
+--       d = { link, pick = "need" | "greed" | nil, why, gain (percent | "e"),
+--             others = "Ana: Need ..." | nil (what the others chose),
+--             result (UI/LootResults.lua): who won, your own roll, and every
+--                 roll on a hover }
 
 local ADDON, ns = ...
 local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
@@ -28,6 +31,15 @@ local function quality(link)
 	return tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255
 end
 
+-- Every roll of a decided item, on a hover.
+local function tip(c)
+	local d = c.psData
+	if not (d and d.result) then return end
+	local lines = {}
+	for i, p in ipairs(d.result.all) do lines[i] = { left = UI.LootResults.Name(p), right = UI.LootResults.Choice(p) } end
+	if #lines > 0 then W.Tooltip(c, "ANCHOR_RIGHT", d.link:match("%[(.-)%]") or "", lines) end
+end
+
 function LC.New(parent)
 	local c = CreateFrame("Frame", nil, parent)
 	c.Edge = c:CreateTexture(nil, "BORDER")
@@ -41,6 +53,9 @@ function LC.New(parent)
 	c.Chip = W.Chip(c)
 	c.Name = W.Text(c, "label", "text")
 	c.Why = W.Text(c, "small", "text")
+	c.Others = W.Text(c, "small", "textDim")
+	c:SetScript("OnEnter", tip)
+	c:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	return c
 end
 
@@ -92,16 +107,38 @@ function LC.Set(c, d, width)
 	if type(d.gain) == "number" then
 		why = why .. "  |c" .. Theme.Hex("success") .. ("+%d%%"):format(max(1, min(floor(d.gain + 0.5), 999))) .. "|r"
 	end
+	local others = d.others
+	if d.result then
+		local LR, win, you = UI.LootResults, d.result.winner, d.result.you
+		if not win then
+			why = L["Everyone passed"]
+		else
+			why = (win.you and L["You won"] or (L["%s won"]):format(LR.Name(win))) .. "  " .. LR.Choice(win)
+			if you and you.pick and not win.you then others = (L["%s: %s"]):format(LR.Name(you), LR.Choice(you)) end
+		end
+	end
+	-- Only a result takes the mouse (its hover); a roll's card lets clicks through.
+	c:EnableMouse(d.result ~= nil)
 	c.Why:SetText(why)
-	c.Why:SetShown(d.why ~= nil)
-	if d.why then
+	c.Why:SetShown(why ~= "")
+	if why ~= "" then
 		c.Name:SetPoint("TOPLEFT", c.Edge, "TOPRIGHT", GAP, 0)
 		c.Why:SetPoint("BOTTOMLEFT", c.Edge, "BOTTOMRIGHT", GAP, 0)
 	else
 		c.Name:SetPoint("LEFT", c.Edge, "RIGHT", GAP, 0)
 	end
 
-	c:SetSize(width, ICON)
+	-- What the others chose, or your own roll beside the winner's.
+	local h = ICON
+	c.Others:SetShown(others ~= nil)
+	if others then
+		c.Others:SetText(others)
+		c.Others:SetWidth(width - ICON - GAP)
+		c.Others:ClearAllPoints()
+		c.Others:SetPoint("TOPLEFT", c.Edge, "BOTTOMRIGHT", GAP, -4)
+		h = h + 4 + floor(c.Others:GetStringHeight() + 0.5)
+	end
+	c:SetSize(width, h)
 	c:Show()
-	return ICON
+	return h
 end

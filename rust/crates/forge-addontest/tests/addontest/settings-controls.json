@@ -1185,6 +1185,14 @@
    ]
   },
   {
+   "id": "party.rollResults",
+   "kind": "toggle",
+   "label": "Show who won loot rolls",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
    "id": "party.share",
    "kind": "toggle",
    "label": "Share my quest progress with my party",
@@ -2474,7 +2482,7 @@
    "kind": "dropdown",
    "label": "Group and dungeon quests",
    "at": [
-    "Questing > Group > Group"
+    "Questing > Quests > Group"
    ]
   },
   {

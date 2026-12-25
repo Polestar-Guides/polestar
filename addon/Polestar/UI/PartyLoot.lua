@@ -11,6 +11,9 @@
 -- With party sync, the card also says whom the item helps most, by each
 -- member's own Polestar (Party.SendRoll, Party.RollGains).
 
+-- What the others chose stands on that card too, and once a roll is decided a
+-- card says who won it (UI/LootResults.lua, party.rollResults).
+
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
 local L = ns.L
@@ -93,7 +96,21 @@ end
 -- The cards shown now, one per roll with something to say.
 function PL.Cards()
 	local out = {}
-	for _, roll in ipairs(open()) do out[#out + 1] = roll.card end
+	local LR = UI.LootResults
+	for _, roll in ipairs(open()) do
+		local card = roll.card
+		local others = LR and LR.Choices(roll.link)
+		if others then
+			local parts = {}
+			for i, p in ipairs(others) do parts[i] = (L["%s: %s"]):format(LR.Name(p), LR.Choice(p)) end
+			card = card or { link = roll.link }
+			card.others = table.concat(parts, DOT)
+		elseif card then
+			card.others = nil
+		end
+		out[#out + 1] = card
+	end
+	for _, card in ipairs(LR and LR.Cards() or {}) do out[#out + 1] = card end
 	return out
 end
 
@@ -111,6 +128,8 @@ local function anchor()
 	local loot = LootFrame and LootFrame.IsShown and LootFrame:IsShown() and LootFrame
 	local roll = GroupLootContainer and GroupLootContainer.IsShown and GroupLootContainer:IsShown() and GroupLootContainer
 	local at = (#looted > 0 and loot) or (next(rolls) and roll) or loot or roll
+	-- A result comes after the roll window closed: it stays where that was.
+	if not at and GroupLootContainer and GroupLootContainer.GetLeft and GroupLootContainer:GetLeft() then at = GroupLootContainer end
 	F:ClearAllPoints()
 	if at then
 		F:SetPoint("TOPLEFT", at, "BOTTOMLEFT", 0, -4)
@@ -157,6 +176,7 @@ local function paint()
 		c:ClearAllPoints()
 		c:SetPoint("TOPLEFT", F, "TOPLEFT", pad, -y)
 		y = y + UI.LootCard.Set(c, d, width)
+		if d.result then UI.LootResults.Keep(d, function() return c:IsShown() and c:IsMouseOver() end) end
 	end
 	for i = #cards + 1, #F.cards do
 		F.cards[i]:Hide()
@@ -275,7 +295,8 @@ function PL.Sync()
 	local G = ns.Gear
 	needsOn = P and P.IsLive and P.IsLive() and ns.Get("party.show") and ns.Get("party.lootNeeds") and true or false
 	adviceOn = G and G.RollAdviceOn and G.RollAdviceOn() or false
-	local onRolls = needsOn or adviceOn
+	local LR = UI.LootResults
+	local onRolls = needsOn or adviceOn or (LR and LR.On()) or false
 	want("LOOT_OPENED", needsOn, onLoot)
 	want("LOOT_CLOSED", needsOn, onLootClosed)
 	want("START_LOOT_ROLL", onRolls, onRoll)
@@ -289,8 +310,9 @@ end
 ns.On("PARTY_LIVE", PL.Sync)
 ns.On("GEAR_UPDATED", rescore)
 ns.On("PARTY_ROLL", rescore)
+ns.On("LOOT_RESULTS", paint)
 ns.OnLogin(PL.Sync)
-local WATCHED = { [""] = true, party = true, ["party.lootNeeds"] = true, ["party.show"] = true,
+local WATCHED = { [""] = true, party = true, ["party.lootNeeds"] = true, ["party.show"] = true, ["party.rollResults"] = true,
 	gear = true, ["gear.enabled"] = true, ["gear.rollAdvice"] = true, ui = true, ["ui.mode"] = true }
 ns.On("SETTING_CHANGED", function(path)
 	if path == nil or WATCHED[path] then PL.Sync() end

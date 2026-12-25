@@ -8690,6 +8690,28 @@ Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
   items a quest in the log hands over. While item data or a score is on its
   way there is none either; `GEAR_UPDATED` works out every open roll again.
 
+### Who chose what, and who won — UI/LootResults.lua
+
+```lua
+Polestar.UI.LootResults.Choices(link) -> { person, ... } | nil   -- the others who chose, while the item is undecided
+Polestar.UI.LootResults.Cards() -> { { link, result = { winner, you, all } }, ... }   -- the results to show now
+```
+
+- From the game's own loot history (`C_LootHistory.GetSortedInfoForDrop`, on
+  `LOOT_HISTORY_UPDATE_DROP`), so nobody else needs Polestar and
+  ForeverLevelingBiS is not asked. Setting `party.rollResults` (on; not in
+  Lite mode). The game's chat lines stay.
+- While a roll is up its card gets a line with what the others chose ("Ana:
+  Need"), without a chip where there is no advice; not with two of the same
+  item up, whose choices cannot be told apart.
+- Once decided, a card of its own says who won ("Ana won  Need 87") and your
+  roll under it, for `LR.SHOWN` (6) seconds, longer while hovered; the hover
+  lists every roll. The roll window closes as you press, so the result does
+  not hang on it. Five at most, each decided drop once; history the client
+  tells again after a reload is skipped by its start time.
+- The history is kept by encounter: boss drops. Whether the client lists what
+  other mobs drop is not checked in game yet.
+
 ### Bag upgrade arrows — Gear/Bags.lua
 
 ```lua
