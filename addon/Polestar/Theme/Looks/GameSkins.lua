@@ -785,11 +785,52 @@ local function guideStripInsets(f)
 	return flip and 0 or sh, flip and sh or 0, true
 end
 
+-- Trim the inner shadow off a 9-slice border atlas (UI-HUD-ActionBar-Frame's
+-- 16x20 margins carry dark interior shading behind compact frames) so the
+-- bronze rim stays at full opacity while the panel's own body fades cleanly.
+local function slicedRim(f, key, kit, name, host, out, corner, edge, layer, sub)
+	local k = store(f)
+	local p = k[key]
+	if not p then
+		p = {}
+		for i = 1, 9 do p[i] = host:CreateTexture(nil, layer or "BORDER", nil, sub or 0) end
+		k[key] = p
+	end
+	local _, _, _, _, _, w, h = region(kit, name)
+	local m = ns.GameArtSlice and ns.GameArtSlice[name]
+	for i = 1, 9 do p[i]:ClearAllPoints(); p[i]:Hide() end
+	if not (w and m) then return sliced(f, key, kit, name, host, out, layer, sub, true) end
+	local l, t, r, b = m[1], m[2], m[3], m[4]
+	local c = min(corner, l, t, r, b)
+	local e = min(edge, c)
+	local x0, y0, x1, y1 = -out[1], out[2], out[3], -out[4]
+	-- Corners (c x c): keep the full chamfered bronze corner, drop the deep inner shadow.
+	draw(p[1], kit, name, 0, c / w, 0, c / h)
+	p[1]:SetPoint("TOPLEFT", host, "TOPLEFT", x0, y0); p[1]:SetSize(c, c)
+	draw(p[3], kit, name, 1 - c / w, 1, 0, c / h)
+	p[3]:SetPoint("TOPRIGHT", host, "TOPRIGHT", x1, y0); p[3]:SetSize(c, c)
+	draw(p[7], kit, name, 0, c / w, 1 - c / h, 1)
+	p[7]:SetPoint("BOTTOMLEFT", host, "BOTTOMLEFT", x0, y1); p[7]:SetSize(c, c)
+	draw(p[9], kit, name, 1 - c / w, 1, 1 - c / h, 1)
+	p[9]:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", x1, y1); p[9]:SetSize(c, c)
+	-- Straight rails (e thick): keep only the bronze rim, clear the interior.
+	draw(p[2], kit, name, l / w, 1 - r / w, 0, e / h)
+	p[2]:SetPoint("TOPLEFT", p[1], "TOPRIGHT", 0, 0); p[2]:SetPoint("TOPRIGHT", p[3], "TOPLEFT", 0, 0); p[2]:SetHeight(e)
+	draw(p[8], kit, name, l / w, 1 - r / w, 1 - e / h, 1)
+	p[8]:SetPoint("BOTTOMLEFT", p[7], "BOTTOMRIGHT", 0, 0); p[8]:SetPoint("BOTTOMRIGHT", p[9], "BOTTOMLEFT", 0, 0); p[8]:SetHeight(e)
+	draw(p[4], kit, name, 0, e / w, t / h, 1 - b / h)
+	p[4]:SetPoint("TOPLEFT", p[1], "BOTTOMLEFT", 0, 0); p[4]:SetPoint("BOTTOMLEFT", p[7], "TOPLEFT", 0, 0); p[4]:SetWidth(e)
+	draw(p[6], kit, name, 1 - e / w, 1, t / h, 1 - b / h)
+	p[6]:SetPoint("TOPRIGHT", p[3], "BOTTOMRIGHT", 0, 0); p[6]:SetPoint("BOTTOMRIGHT", p[9], "TOPRIGHT", 0, 0); p[6]:SetWidth(e)
+	return p
+end
+
 -- The guide window (and the toasts, psLight).
 local GUIDE = {
 	forever = function(f, kit)
+		local a = opacity(f)
 		local topIn, botIn = guideStripInsets(f)
-		local t = body(f, 0, 0, 0, 0.96 * opacity(f), 3)
+		local t = body(f, 0, 0, 0, 0.96 * a, 3)
 		if topIn > 0 or botIn > 0 then
 			t:ClearAllPoints()
 			t:SetPoint("TOPLEFT", f, "TOPLEFT", 3, -(3 + topIn))
@@ -800,7 +841,13 @@ local GUIDE = {
 		o:ClearAllPoints()
 		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
 		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
-		sliced(f, "slim", kit, kit.slim, o, { 3, 3, 3, 3 }, "BORDER", 0, true)
+		local p
+		if a < 0.99 then
+			p = slicedRim(f, "slim", kit, kit.slim, o, { 3, 3, 3, 3 }, 10, 6, "BORDER", 0)
+		else
+			p = sliced(f, "slim", kit, kit.slim, o, { 3, 3, 3, 3 }, "BORDER", 0, true)
+		end
+		for i = 1, 9 do p[i]:SetAlpha(1) end
 	end,
 	blizzard = function(f, kit)
 		local a = opacity(f)
