@@ -164,6 +164,8 @@ test('Full <-> Lite Mode cycles reuse Settings views without leaking memory or f
 		addons: ['Polestar', 'Polestar_Options', 'Polestar_Skins'],
 		login: false,
 		script: `
+-- LuaJIT counts its compiled traces in collectgarbage("count"): with the JIT off, the reading is the heap's.
+if jit then jit.off() end
 uistub.install()
 stub.login()
 local P, T, W, UI = Polestar, Polestar.Theme, Polestar.Widgets, Polestar.UI
