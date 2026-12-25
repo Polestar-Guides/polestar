@@ -144,7 +144,11 @@ emit(#cards())"#);
 	assert_eq!(out[0], 0);
 	assert_eq!(out[1], 0, "whose choice is for which cannot be told");
 	assert_eq!(out[2], 0);
-	assert_eq!(out[3], json!(["- | Cape | You won  Need 13", "- | Cape | You won  Need 14", "- | Cape | You won  Need 15", "- | Cape | You won  Need 16", "- | Cape | You won  Need 17"]), "the newest five");
+	assert_eq!(
+		out[3],
+		json!(["- | Cape | You won  Need 13", "- | Cape | You won  Need 14", "- | Cape | You won  Need 15", "- | Cape | You won  Need 16", "- | Cape | You won  Need 17"]),
+		"the newest five"
+	);
 	assert_eq!(out[4], 0);
 }
 
