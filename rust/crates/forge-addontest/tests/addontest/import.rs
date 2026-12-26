@@ -447,6 +447,8 @@ fn a_damaged_truncated_oversized_foreign_or_code_carrying_string_is_refused_with
 	newer_format["format"] = json!(99);
 	let mut bad_type = payload();
 	bad_type["guide"]["steps"] = json!("all of them");
+	let mut bad_name = payload();
+	bad_name["guide"]["names"] = json!({ "npc:1|r": false });
 	let cases = json!({
 		"tampered": flipped,
 		"truncated": &good[..good.len() - 24],
@@ -461,6 +463,7 @@ fn a_damaged_truncated_oversized_foreign_or_code_carrying_string_is_refused_with
 		"nullValue": envelope(r#"{"format":3,"license":"MIT","guide":null}"#),
 		"deep": envelope(&format!(r#"{{"format":3,"license":"MIT","guide":{}{}}}"#, "[".repeat(40), "]".repeat(40))),
 		"badType": encode(&bad_type),
+		"badName": encode(&bad_name),
 	});
 	let out = run(&r#"
 		-- Nothing may run text from a string.
@@ -489,7 +492,8 @@ fn a_damaged_truncated_oversized_foreign_or_code_carrying_string_is_refused_with
 	assert!(is_match(text(&r["noGuide"]), r"holds no guide"));
 	assert!(is_match(text(&r["nullValue"]), r"damaged or incomplete"));
 	assert!(is_match(text(&r["deep"]), r"damaged or incomplete"));
-	assert!(is_match(text(&r["badType"]), r"does not read \(guide\.steps\)"));
+	assert_eq!(r["badType"], "This import string holds an invalid value for guide.steps.");
+	assert_eq!(r["badName"], "This import string holds an invalid value for guide.names.npc:1||r.");
 	assert_eq!(out["imports"], true, "PolestarDB.imports never made");
 	assert_eq!(out["registered"], true);
 }
@@ -684,7 +688,7 @@ fn a_text_over_the_cap_is_refused_at_once_naming_it_before_any_of_it_is_filled_i
 	.replace("@KEY@", &js(&encode(&key)))
 	.replace("@NS@", &js(&encode(&ns))))
 	.remove(0);
-	assert!(is_match(text(&out["long"]["reason"]), r"holds a text longer than Polestar reads \(guide\.title\): 4096 characters at most"));
+	assert!(is_match(text(&out["long"]["reason"]), r"holds a text longer than Polestar reads \(guide\.title\): 4096 bytes at most"));
 	let seconds = out["long"]["seconds"].as_f64().unwrap();
 	forge_addontest::assert_timing!(seconds < 0.2, "refused in {seconds} s");
 	assert!(is_match(text(&out["key"]["reason"]), r"text longer than Polestar reads \(guide\.written\)"));

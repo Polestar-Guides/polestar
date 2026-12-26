@@ -329,7 +329,7 @@ local function build(v, spec, where)
 			for k, x in pairs(v) do
 				local inner = type(k) == "string" and spec.rec[k]
 				local at = where == "" and tostring(k) or (where .. "." .. tostring(k))
-				if not inner then error({ field = at }, 0) end
+				if not inner then error({ field = at, unknown = true }, 0) end
 				out[k] = build(x, inner, at)
 			end
 			return out
@@ -657,13 +657,14 @@ local function fromTree(tree)
 	if finite(tree.format) and not Guides.FORMATS[tree.format] then return nil, L["This import string needs a newer Polestar."] end
 	local ok, entry = pcall(build, tree, PAYLOAD, "")
 	if not ok then
-		if type(entry) == "table" and entry.long then
-			return nil, (L["This import string holds a text longer than Polestar reads (%s): %d characters at most."]):format(escape(entry.field), entry.long)
+		if type(entry) ~= "table" or not entry.field then return nil, damaged() end
+		local field = escape(entry.field)
+		if entry.long then
+			return nil, (L["This import string holds a text longer than Polestar reads (%s): %d bytes at most."]):format(field, entry.long)
+		elseif entry.unknown then
+			return nil, (L["This import string holds a field Polestar does not read (%s)."]):format(field)
 		end
-		if type(entry) == "table" and entry.field then
-			return nil, (L["This import string holds a field Polestar does not read (%s)."]):format(escape(entry.field))
-		end
-		return nil, damaged()
+		return nil, (L["This import string holds an invalid value for %s."]):format(field)
 	end
 	local reason = check(entry)
 	if reason then return nil, reason end
@@ -729,11 +730,16 @@ function Import.Preview(text)
 	end
 	local c = shown(g)
 	local lo, hi = ns.Guides.Levels(g)
+	-- The engine treats a missing skill range as no section. Keep older guides importable.
+	local missingSectionAt
+	for i, step in ipairs(g.steps) do
+		if step.section and not (g.sections and g.sections[step.section]) then missingSectionAt = i; break end
+	end
 	return {
 		entry = entry, id = g.id, title = escape(c.title or g.id), author = g.author and escape(g.author) or nil,
 		version = g.version, steps = #g.steps, minLevel = lo, maxLevel = hi, faction = g.faction,
 		license = escape(entry.license), state = state, have = have and versionOf(have.guide) or nil,
-		authorChanged = authorChanged or nil, licenseChanged = licenseChanged or nil,
+		authorChanged = authorChanged or nil, licenseChanged = licenseChanged or nil, missingSectionAt = missingSectionAt,
 	}
 end
 
