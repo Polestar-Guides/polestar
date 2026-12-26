@@ -1470,7 +1470,9 @@ local function onSyncRequest(key, name, at)
 	if not showPrompt(Party.SyncPrompt(name, offer), req) then
 		sync.pending = nil
 		answer("n")
-		ns.Print(ns.L["%s asked you to sync to their guide. Another dialog was open, so the request was declined."]:format(name))
+		local message = ns.GamepadUI() and ns.L["%s asked you to sync to their guide; that prompt can't show with the gamepad interface."]
+			or ns.L["%s asked you to sync to their guide. Another dialog was open, so the request was declined."]
+		ns.Print(message:format(name))
 	end
 end
 
