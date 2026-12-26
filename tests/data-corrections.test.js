@@ -15,6 +15,13 @@ const { loadCorrections, loadPublicCorrections, overlayCorrections, PUBLIC_DIR, 
 const corrections = loadPublicCorrections();
 const { blockingPrereqs, closedByOf } = require('../tools/lib/data/prereqs');
 
+test('Dragonkin Menace follows the quest log order used by the Stormwind and Darnassus guides', () => {
+	const lines = corrections.quests[4182]?.set.objectives;
+	assert.deepEqual(lines?.map(({ type, id, count }) => [type, id, count]), [
+		['kill', 7047, 15], ['kill', 7040, 10], ['kill', 7041, 4], ['kill', 7044, 1],
+	]);
+});
+
 test('every public correction names an independent source, and its note cites no web page', () => {
 	const bad = [];
 	for (const section of SECTIONS) {
