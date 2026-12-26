@@ -1956,6 +1956,7 @@ function trainProfession(g, goal, data, ctx, err, warn, smart) {
 	if (rk.trainers) {
 		addSides(rk.trainers);
 		trainsAt(full, entries, minSkill(rank));
+		if (instanceTrainer(data, goal, entries)) return;
 	} else if (rk.book && rk.book.vendors) {
 		addSides(rk.book.vendors);
 		what = `vendor of the ${p.name} ${RANK_NAMES[rank - 1]} book`;
@@ -1967,6 +1968,19 @@ function trainProfession(g, goal, data, ctx, err, warn, smart) {
 		trainsAt(full, entries, minSkill(rank));
 	}
 	smart(goal, entries, `${what}${data.hasProfessions ? '' : ' (professions.json missing)'}`);
+}
+
+// Annora in Uldaman has no outdoor point to rank. When both factions have just
+// that one trainer, resolve as if the author had named the NPC explicitly.
+function instanceTrainer(data, goal, entries) {
+	if (entries.length !== 2) return false;
+	const [a, h] = entries;
+	if (a.side !== 'A' || h.side !== 'H' || a.npc !== h.npc) return false;
+	const npc = data.npc(a.npc);
+	if (!npc || !npc.name || npc.faction !== 'AH' || !npc.instances?.length || Object.keys(npc.spawns || {}).length) return false;
+	goal.npc = a.npc;
+	goal.npcName = npc.name;
+	return true;
 }
 
 // Leaves out the trainers who don't train at `skill` yet: professions.json's `trainerSkill`
@@ -2559,7 +2573,7 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 						for (const id of Array.isArray(bySide[side]) ? bySide[side] : []) entries.push({ npc: Number(id), side: tag });
 					}
 					trainsAt(prof, entries, at);
-					smart(goal, entries, `${prof.name}${rank && rank.name ? ` ${rank.name}` : ''} trainer`);
+					if (g.nearest || !instanceTrainer(data, goal, entries)) smart(goal, entries, `${prof.name}${rank && rank.name ? ` ${rank.name}` : ''} trainer`);
 				} else if (g.nearest && recipeItem !== undefined) {
 					const it = data.item(recipeItem);
 					smart(goal, ((it && it.vendors) || []).map((id) => ({ npc: Number(id) })), `vendor of item ${recipeItem}`);
