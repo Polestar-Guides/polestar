@@ -89,6 +89,17 @@ test("A Serving of Strength is fed to the Rog'mar Trainees with the Hearty Stew,
 	assert.match(step.fact, /don't kill them/);
 });
 
+test('Horde smiths see Krathok’s choice before accepting the specialization quests (#7350)', () => {
+	const { quests } = require('../data/mechanics-public.json');
+	for (const [id, giver, choice] of [[5301, 11177, 'Armorsmith'], [5302, 11178, 'Weaponsmith']]) {
+		const step = quests[id]?.steps.find((s) => s.action === 'accept');
+		assert.deepEqual(step?.target, { type: 'npc', id: giver });
+		assert.match(step.fact, /Krathok Moltenfist/);
+		assert.ok(step.fact.includes(choice));
+		assert.match(step.fact, /Blacksmithing 225/);
+	}
+});
+
 test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit (#3104, #3270)', () => {
 	const [step] = require('../data/mechanics-public.json').quests[5527].steps;
 	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 11801]);
