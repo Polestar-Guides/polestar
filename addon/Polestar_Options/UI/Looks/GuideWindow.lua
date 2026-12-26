@@ -487,6 +487,20 @@ local function accentSource() return L["Accent"] end
 local function progressHeightNow()
 	return tonumber(look("progressHeight")) or (Theme.GameSkin() and (Theme.Kit() and 12 or 14) or 3)
 end
+local function progressColorNow()
+	if Theme.GameSkin() then
+		local kit = Theme.Kit()
+		if not kit then return 0.91, 0.722, 0 end
+		if kit.source == "atlas" then return 0.13, 0.65, 0.13 end
+		if kit.source == "retail" then return 1, 0.82, 0 end
+		local c = kit.status and kit.status.color
+		if c then return c[1], c[2], c[3] end
+	end
+	return Theme.Color("accent")
+end
+local function progressColorSource()
+	return Theme.GameSkin() and L["Theme"] or L["Accent"]
+end
 
 -- A row's `disabled` while a guide window setting is off (look(key) == false).
 -- The rows under their parent are children now; other branches' rows (Tab style)
@@ -936,7 +950,7 @@ local SPECS = {
 					get = progressHeightNow, set = function(v) ns.Set("guideWindow.progressHeight", v) end },
 				{ kind = "color", key = "guideWindow.progressColor", label = L["Colour"], new = NEW,
 					help = L["Its own colour; unset, the skin's default."],
-					search = "progress colour, fill colour, bar colour", shown = accentNow, source = accentSource },
+					search = "progress colour, fill colour, bar colour", shown = progressColorNow, source = progressColorSource },
 				{ kind = "toggle", key = "guideWindow.progressPct", label = L["Percent"], new = NEW,
 					help = L["The percent on or beside the progress bar."], search = "percent, number, percentage" },
 			} },
