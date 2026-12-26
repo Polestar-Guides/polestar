@@ -115,3 +115,99 @@ test('two useful suffixes can be dismissed individually but declining still cove
 	`);
 	assert.deepEqual(out, ['item:14:0:0:0:0:0:-10', false]);
 });
+
+test('a linked arrival waits for the gear score without blocking a ready offer', () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua', 'stub_gear.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local Q, W = Polestar.QoL, Polestar.QoL.Wear
+			local ready, changed, bag = {}, nil, {}
+			ForeverLevelingBiS_API = {
+				version = 2,
+				OnChanged = function(fn) changed = fn end,
+				GetGain = function(id)
+					if ready[id] then return 1 end
+					return nil, true
+				end,
+				ScoreItem = function() return 1 end,
+			}
+			local instant = C_Item.GetItemInfoInstant
+			C_Item.GetItemInfoInstant = function(id)
+				return instant(type(id) == "number" and "item:" .. id or id)
+			end
+			Q.Client.SlotInfo = function(b, s) if b == 0 then return bag[s] end end
+			local function add(id)
+				local link = "item:" .. id
+				stub.gear.defineItem(link, { equipLoc = "INVTYPE_HEAD", minLevel = 0 })
+				bag[#bag + 1] = { itemID = id, hyperlink = link, stackCount = 1 }
+				W.Scan()
+			end
+			local function offer() return W.Offer() and W.Offer().id or false end
+			W.Scan()
+			add(9001); emit(offer())
+			ready[9002] = true
+			add(9002); emit(offer())
+			ready[9001] = true
+			stub.fire("GET_ITEM_INFO_RECEIVED", 9001, true); stub.advance(0.4)
+			emit(offer()); W.Dismiss(); emit(offer()); W.Dismiss()
+			add(9003); emit(offer())
+			ready[9003] = true
+			changed(); stub.advance(0.4); emit(offer())
+			W.Decline(); changed(); stub.advance(0.4); emit(offer())
+		`,
+	}).emitted;
+	assert.deepEqual(out, [false, 9002, 9002, 9001, false, 9003, false]);
+});
+
+test('declining a ready suffix also rules out a pending copy of the same item', () => {
+	const out = scanBags(`
+		local pending = true
+		Polestar.Gear.CompareToEquipped = function(link)
+			return { pending = pending and link == strong }
+		end
+		Q.Equip.Placement = function() return 1, 12 end
+		links[1], links[2] = strong, weak
+		W.Scan()
+		q.addItem(0, 1, 14, 1); W.Scan(); emit(offer())
+		q.addItem(0, 2, 14, 1); W.Scan(); emit(offer())
+		W.Decline()
+		pending = false
+		loaded(14); W.Scan(); emit(offer())
+	`);
+	assert.deepEqual(out, [false, 'item:14:0:0:0:0:0:-9', false]);
+});
+
+test('a pending comparison cannot offer an item that left the bags', () => {
+	const out = scanBags(`
+		local pending = true
+		Polestar.Gear.CompareToEquipped = function() return { pending = pending } end
+		W.Scan()
+		links[1] = strong
+		q.addItem(0, 1, 14, 1)
+		W.Scan(); emit(offer())
+		q.bags[0].slots[1] = nil
+		pending = false
+		loaded(14); emit(offer())
+		q.addItem(0, 1, 14, 1)
+		W.Scan(); emit(offer())
+	`);
+	assert.deepEqual(out, [false, false, 'item:14:0:0:0:0:0:-10']);
+});
+
+test('a pending upgrade is compared again when the worn item loads', () => {
+	const out = scanBags(`
+		local pending = true
+		Q.Client.WornID = function(slot) if slot == 1 then return 15 end end
+		Polestar.Gear.CompareToEquipped = function() return { pending = pending } end
+		W.Scan()
+		links[1] = strong
+		q.addItem(0, 1, 14, 1)
+		W.Scan(); emit(offer())
+		pending = false
+		loaded(16); emit(offer())
+		loaded(15); emit(offer())
+	`);
+	assert.deepEqual(out, [false, false, 'item:14:0:0:0:0:0:-10']);
+});
