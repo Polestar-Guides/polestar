@@ -438,22 +438,25 @@ fn guides_installed_but_off_ask_once_at_login_never_in_combat_and_yes_turns_on_o
 		stub.inCombat = true
 		stub.login()
 		stub.advance(3)
-		local inCombat = #stub.popups
+		local W = Polestar.Widgets
+		local inCombat = W.ModalShown()
 		stub.inCombat = false
 		stub.fire("PLAYER_REGEN_ENABLED")
-		local after = #stub.popups
+		local after = W.ModalShown()
+		local box = PolestarModal.Box
+		local text, yes = box.Text:GetText(), box.Action.Label:GetText()
+		box:GetScript("OnKeyDown")(box, "ENTER")
+		assert(W.ModalShown() and not stub.reloaded)
+		box.Action:Click()
 		stub.fire("PLAYER_REGEN_ENABLED")
-		local p = stub.popups[1]
-		local text = p and p.args[1]
-		local dialog = p and StaticPopupDialogs[p.which]
-		if dialog then dialog.OnAccept() end
-		emit({ inCombat = inCombat, after = after, again = #stub.popups, text = text, yes = dialog and dialog.button1,
+		assert(#stub.popups == 0)
+		emit({ inCombat = inCombat, after = after, again = W.ModalShown(), text = text, yes = yes,
 			asked = Polestar.DB().guidesOffAsked, enabled = stub.enabledAddOns, reloaded = stub.reloaded == true })"#,
 		None,
 	);
-	assert_eq!(out["inCombat"], 0, "not asked in combat");
-	assert_eq!(out["after"], 1, "asked once combat ends");
-	assert_eq!(out["again"], 1, "asked once");
+	assert_eq!(out["inCombat"], false, "not asked in combat");
+	assert_eq!(out["after"], true, "asked once combat ends");
+	assert_eq!(out["again"], false, "asked once");
 	assert_eq!(out["text"], "Polestar Guides is turned off in the AddOns list, so Polestar has no guides to show. Turn it on for all your characters and reload?");
 	assert_eq!(out["yes"], "Turn on and reload");
 	assert_eq!(out["asked"], true, "kept, so the next login does not ask again");
@@ -467,6 +470,7 @@ fn guides_off_and_asked_before_no_question_at_login_the_guide_window_still_has_t
 		r#"
 		stub.login()
 		stub.advance(3)
+		assert(not Polestar.Widgets.ModalShown())
 		emit({ popups = #stub.popups })"#,
 		Some("PolestarDB = { schema = 1, guidesOffAsked = true }"),
 	);
@@ -559,17 +563,8 @@ fn needed_off(script: &str, saved: Option<&str>) -> Value {
 
 #[test]
 fn settings_off_asked_at_login_and_yes_turns_it_on_and_reloads() {
-	let out = needed_off(
-		r#"
-		stub.login()
-		stub.advance(3)
-		local p = stub.popups[1]
-		local dialog = p and StaticPopupDialogs[p.which]
-		if dialog then dialog.OnAccept() end
-		emit({ popups = #stub.popups, text = p and p.args[1], enabled = stub.enabledAddOns, reloaded = stub.reloaded == true })"#,
-		None,
-	);
-	assert_eq!(out["popups"], 1);
+	let out = needed_off(ASK_AND_ACCEPT, None);
+	assert_eq!(out["popups"], 0);
 	assert_eq!(out["text"], "Part of Polestar is turned off in the AddOns list (Polestar Settings), so its settings cannot open. Turn it on for all your characters and reload?");
 	assert_eq!(out["enabled"], json!(["Polestar_Options"]), "never the Recorder nor the old Polestar_Looks");
 	assert_eq!(out["reloaded"], true);
@@ -588,12 +583,12 @@ fn settings_off_and_asked_before_opening_options_asks_again() {
 		end
 		stub.login()
 		stub.advance(3)
-		local atLogin = #stub.popups
+		local atLogin = Polestar.Widgets.ModalShown()
 		Polestar.UI.ShowOptions()
-		emit({ atLogin = atLogin, after = #stub.popups, options = Polestar.UI.Options ~= nil })"#,
+		emit({ atLogin = atLogin, after = Polestar.Widgets.ModalShown(), options = Polestar.UI.Options ~= nil })"#,
 		Some("PolestarDB = { schema = 1, guidesOffAsked = true }"),
 	);
-	assert_eq!(out, json!({ "atLogin": 0, "after": 1, "options": false }));
+	assert_eq!(out, json!({ "atLogin": false, "after": true, "options": false }));
 }
 
 // The Lookup window is its own load-on-demand folder too (Polestar_Lookup): an update that leaves it unticked would
@@ -621,10 +616,11 @@ fn lookup_off(addons: &str, script: &str, saved: Option<&str>) -> Value {
 const ASK_AND_ACCEPT: &str = r#"
 		stub.login()
 		stub.advance(3)
-		local p = stub.popups[1]
-		local dialog = p and StaticPopupDialogs[p.which]
-		if dialog then dialog.OnAccept() end
-		emit({ popups = #stub.popups, text = p and p.args[1], enabled = stub.enabledAddOns, reloaded = stub.reloaded == true })"#;
+		assert(Polestar.Widgets.ModalShown())
+		local box = PolestarModal.Box
+		local text = box.Text:GetText()
+		box.Action:Click()
+		emit({ popups = #stub.popups, text = text, enabled = stub.enabledAddOns, reloaded = stub.reloaded == true })"#;
 
 #[test]
 fn lookup_off_asked_at_login_and_yes_turns_it_on_and_reloads() {
@@ -634,7 +630,7 @@ fn lookup_off_asked_at_login_and_yes_turns_it_on_and_reloads() {
 		ASK_AND_ACCEPT,
 		None,
 	);
-	assert_eq!(out["popups"], 1);
+	assert_eq!(out["popups"], 0);
 	assert_eq!(out["text"], "Part of Polestar is turned off in the AddOns list (Polestar Lookup), so Lookup cannot open. Turn it on for all your characters and reload?");
 	assert_eq!(out["enabled"], json!(["Polestar_Lookup"]), "never the Recorder");
 	assert_eq!(out["reloaded"], true);
@@ -670,14 +666,14 @@ fn lookup_off_and_asked_before_opening_lookup_asks_again() {
 		end
 		stub.login()
 		stub.advance(3)
-		local atLogin = #stub.popups
+		local atLogin = Polestar.Widgets.ModalShown()
 		Polestar.UI.ShowLookup()
-		emit({ atLogin = atLogin, after = #stub.popups, text = stub.popups[1] and stub.popups[1].args[1],
+		emit({ atLogin = atLogin, after = Polestar.Widgets.ModalShown(), text = PolestarModal.Box.Text:GetText(),
 			loaded = C_AddOns.IsAddOnLoaded("Polestar_Lookup") })"#,
 		Some("PolestarDB = { schema = 1, guidesOffAsked = true }"),
 	);
-	assert_eq!(out["atLogin"], 0);
-	assert_eq!(out["after"], 1);
+	assert_eq!(out["atLogin"], false);
+	assert_eq!(out["after"], true);
 	assert_eq!(out["loaded"], false);
 	assert_eq!(out["text"], "Part of Polestar is turned off in the AddOns list (Polestar Lookup), so Lookup cannot open. Turn it on for all your characters and reload?");
 }
