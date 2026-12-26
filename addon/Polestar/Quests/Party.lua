@@ -1056,7 +1056,6 @@ end
 -- for ANSWER_WINDOW seconds), when each member last asked us, and the
 -- request on our prompt ({ key, name, at }).
 local sync = { asked = {}, heardAt = {}, why = {}, hint = {} }
-local SYNC_POPUP = "POLESTAR_PARTY_SYNC"
 local ourModal -- (below) whether the shown W.Modal is our sync prompt
 -- Each member's Polestar version (a release's) as last heard, by roster
 -- key: a failed sync says it when it is not yours.
@@ -1087,7 +1086,6 @@ local function forgetAll()
 	sync.asked, sync.heardAt, sync.why, sync.hint, sync.helloAt, peerVersion = {}, {}, {}, {}, nil, {}
 	if sync.pending then
 		sync.pending = nil
-		if StaticPopup_Hide then StaticPopup_Hide(SYNC_POPUP) end
 		if ourModal() then ns.Widgets.HideModal() end
 	end
 	if wantLive then wantLive() end
@@ -1403,44 +1401,24 @@ function Party.SyncPrompt(name, offer)
 	return concat(lines, "\n\n")
 end
 
--- With the gamepad interface the game's popups belong to its own focus
--- (ns.GamepadUI): the prompt is Polestar's dialog instead (W.Modal, which the
--- gamepad navigates; `unasked`, so it waits to be taken), unless another of
--- Polestar's dialogs is up. -> whether it shows.
+-- A newer request may replace our own prompt, never another dialog.
 ourModal = function()
 	local f = sync.modalFrame
 	return f ~= nil and f:IsShown() and f.psSpec ~= nil and f.psSpec == sync.modalSpec
 end
 local function showPrompt(text, req)
-	if ns.GamepadUI() then
-		local W = ns.Widgets
-		if not (W and W.Modal and W.ModalShown) or (W.ModalShown() and not ourModal()) then return false end
-		local spec = {
-			title = ns.L["Party"], text = text, unasked = true,
-			action = ACCEPT or ns.L["OK"], cancel = DECLINE or ns.L["Cancel"],
-			onAccept = function() Party.AcceptSync(req) end,
-			onCancel = function() Party.DeclineSync(req) end,
-			-- Another of Polestar's dialogs took its place: no.
-			onReplaced = function() Party.DeclineSync(req) end,
-		}
-		sync.modalSpec = spec
-		sync.modalFrame = W.Modal(spec)
-		return true
-	end
-	if not (StaticPopupDialogs and StaticPopup_Show) then return false end
-	StaticPopupDialogs[SYNC_POPUP] = StaticPopupDialogs[SYNC_POPUP] or {
-		text = "%s",
-		button1 = ACCEPT or YES,
-		button2 = DECLINE or NO,
-		OnAccept = function(_, data) Party.AcceptSync(data) end,
-		-- "override": a newer request took the prompt; that one is still open.
-		OnCancel = function(_, data, reason) if reason ~= "override" then Party.DeclineSync(data) end end,
-		timeout = 0,
-		whileDead = true,
-		hideOnEscape = true,
-		preferredIndex = 3,
+	local W = ns.Widgets
+	if not (W and W.Modal and W.ModalShown) or (W.ModalShown() and not ourModal()) then return false end
+	local spec = {
+		title = ns.L["Party"], text = text, unasked = true,
+		action = ACCEPT or ns.L["OK"], cancel = DECLINE or ns.L["Cancel"],
+		onAccept = function() Party.AcceptSync(req) end,
+		onCancel = function() Party.DeclineSync(req) end,
+		-- Another of Polestar's dialogs took its place: no.
+		onReplaced = function() Party.DeclineSync(req) end,
 	}
-	StaticPopup_Show(SYNC_POPUP, text, nil, req)
+	sync.modalSpec = spec
+	sync.modalFrame = W.Modal(spec)
 	return true
 end
 
@@ -1472,9 +1450,8 @@ end
 
 -- A member's "2G|": once per SYNC_GAP from each, a prompt (never an
 -- automatic move); "x" back when you cannot follow it, "=" when you are on
--- that step already. A newer request takes the prompt over. With the
--- gamepad interface (its focus owns the game's dialogs) no prompt shows:
--- chat says so and the answer is "n".
+-- that step already. A newer request takes the prompt over. If another
+-- dialog is already open, decline and tell the player why.
 local function onSyncRequest(key, name, at)
 	local now = GetTime()
 	local last = sync.heardAt[key]
@@ -1493,7 +1470,7 @@ local function onSyncRequest(key, name, at)
 	if not showPrompt(Party.SyncPrompt(name, offer), req) then
 		sync.pending = nil
 		answer("n")
-		ns.Print(ns.L["%s asked you to sync to their guide; that prompt can't show with the gamepad interface."]:format(name))
+		ns.Print(ns.L["%s asked you to sync to their guide. Another dialog was open, so the request was declined."]:format(name))
 	end
 end
 

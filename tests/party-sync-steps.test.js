@@ -95,9 +95,8 @@ p.receive("Ana-TestRealm", "2P|deadbeef|" .. G)
 emit(P.StepLine() or false)
 p.receive("Ana-TestRealm", "2K|0|w7")
 p.receive("Ana-TestRealm", "2G|deadbeef|" .. G)
-local last = stub.popups[#stub.popups]
-emit(last and last.args[1] or false)
-StaticPopupDialogs.POLESTAR_PARTY_SYNC.OnAccept(nil, last.args[3])
+emit(PolestarModal.Box.Text:GetText())
+PolestarModal.Box.Action:Click()
 stub.advance(0.5)
 emit(E.GetLiveStep())`);
 	assert.match(out[0], /Ana: 2 steps ahead/);
@@ -158,7 +157,7 @@ for (const gamepad of [false, true]) {
 	test(`leaving the party with a request open closes it without an error${gamepad ? ' (gamepad)' : ''}`, () => {
 		const [out] = run(`
 p.receive("Ana-TestRealm", "2G|" .. P.StepKey(Polestar.Guides.Get(G), 2) .. "|" .. G)
-local open = W.ModalShown() or #stub.popups > 0
+local open = W.ModalShown() and #stub.popups == 0
 local ok, err = pcall(p.disband)
 stub.advance(1)
 emit({ open = open, ok = ok, err = tostring(err), modal = W.ModalShown() })`, { gamepad });
@@ -178,4 +177,33 @@ _, _, step = PP.RowText(P.Roster()[1])
 emit(step)`);
 	assert.match(out[0], /Polestar 0\.4\.3/);
 	assert.doesNotMatch(out[1], /Polestar/, 'the same release: nothing said');
+});
+
+test('party sync never opens a game popup or accepts a request with an incidental Enter (#2278)', () => {
+	const out = run(`
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. P.StepKey(Polestar.Guides.Get(G), 2) .. "|" .. G)
+local box = W.ModalShown() and PolestarModal.Box
+if box then
+	local key = box:GetScript("OnKeyDown")
+	key(box, "ENTER")
+	key(box, "NUMPADENTER")
+end
+emit({ #stub.popups, W.ModalShown(), E.GetLiveStep(), #sent() })
+if box then box:GetScript("OnKeyDown")(box, "ESCAPE") end
+stub.advance(0.5)
+emit({ W.ModalShown(), E.GetLiveStep(), sent() })`);
+	assert.deepEqual(out[0], [0, true, 1, 0]);
+	assert.deepEqual(out[1], [false, 1, ['2A|n']]);
+});
+
+test('a party sync request leaves an existing dialog alone', () => {
+	const [out] = run(`
+local other = { title = "Other", text = "Another question" }
+local frame = W.Modal(other)
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. P.StepKey(Polestar.Guides.Get(G), 2) .. "|" .. G)
+stub.advance(0.5)
+emit({ #stub.popups, frame.psSpec == other, W.ModalShown(), sent() })`);
+	assert.deepEqual(out, [0, true, true, ['2A|n']]);
 });
