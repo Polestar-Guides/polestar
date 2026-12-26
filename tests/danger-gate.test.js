@@ -588,61 +588,47 @@ test('sweep checks 6th+ selectable spots and never sums disjoint points into a p
 	}
 });
 
-test('sweep does not sum three disjoint 2-mob points into a phantom pack (reference data)', { skip: !hasData && 'no data/forever' }, () => {
-	// Pick three disjoint points on the same map where each point alone has 2-4 spawns >= level+2 (<6)
-	// so summing across the three points would hit >=6, while per-spot evaluation stays below 6.
-	const npcsData = JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8'));
-	const { Geo } = require('../tools/lib/planner/geo.js');
-	const geo = new Geo(
-		JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8')),
-		JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8')),
-	);
-	const map = 1431; // Duskwood
-	const pts = [];
-	for (const n of Object.values(npcsData)) {
-		if (!n.spawns || !n.spawns[map] || !n.level || n.level < 22 || n.level > 30 || n.rank) continue;
-		const s = n.spawns[map];
-		for (const [x, y] of s.pts || []) {
-			const w = geo.toWorld(map, x, y, s.f === 'e' ? 'e' : 'l');
-			if (w) pts.push({ x, y, f: s.f || 'l', wx: w.wx ?? w[0], wy: w.wy ?? w[1] });
-		}
-	}
-	// Find 3 points >= 150 yd apart, each having 2..4 spawns within 40 yd.
-	const picked = [];
-	for (const p of pts) {
-		if (picked.some((q) => Math.hypot(p.wx - q.wx, p.wy - q.wy) < 150)) continue;
-		const cnt = pts.filter((q) => Math.hypot(p.wx - q.wx, p.wy - q.wy) <= 40).length;
-		if (cnt >= 2 && cnt <= 4) {
-			picked.push(p);
-			if (picked.length === 3) break;
-		}
-	}
-	assert.equal(picked.length, 3, 'found 3 disjoint Duskwood points with 2-4 spawns each');
+test('sweep counts a pack at one spot, never across three disjoint pairs', (t) => {
 	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'polestar-danger-pack-'));
-	try {
-		const dir = path.join(tmp, 'forever', 'alliance');
-		fs.mkdirSync(dir, { recursive: true });
-		const rel = 'forever/alliance/test-phantom-pack.guide';
-		fs.writeFileSync(path.join(tmp, rel), [
-			'guide forever/alliance/test-phantom-pack',
-			'title Test Phantom Pack',
-			'faction Alliance',
-			'levels 18-22',
-			'zone Duskwood',
-			'',
-			'step Three disjoint pairs',
-			'  zone Duskwood',
-			'  loop',
-			...picked.map((p) => `  goto ${p.x},${p.y} map ${map} r 20`),
-			'  collect 11515 x6',
-			'',
-		].join('\n'));
-		const levels = new Map([['forever/alliance/test-phantom-pack', { start: 18, q: new Map() }]]);
-		const { flags } = sweep({ dataDir: DATA, guidesDir: tmp, levels, guides: [rel] });
-		assert.equal(flags.filter((f) => f.kind === 'pack').length, 0, 'three disjoint pairs must not combine into a phantom pack');
-	} finally {
-		fs.rmSync(tmp, { recursive: true, force: true });
-	}
+	t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+	const dataDir = path.join(tmp, 'data');
+	fs.mkdirSync(dataDir);
+	fs.mkdirSync(path.join(tmp, 'forever', 'alliance'), { recursive: true });
+	// One map percent is 10 yd. Each spot has two spawns within 40 yd and is 300 yd from the next.
+	const frame = { 1431: { c: 0, left: 1000, right: 0, top: 1000, bottom: 0 } };
+	fs.writeFileSync(path.join(dataDir, 'map-frames.json'), JSON.stringify({ era: frame, forever: frame }));
+	fs.writeFileSync(path.join(dataDir, 'zones.json'), JSON.stringify({
+		1431: { id: 1431, name: 'Test Zone', areaId: 10, parent: 1415, type: 3 },
+	}));
+	for (const f of ['quests.json', 'objects.json', 'items.json', 'meta.json']) fs.writeFileSync(path.join(dataDir, f), '{}');
+	const xs = [20, 50, 80];
+	const rel = 'forever/alliance/test-phantom-pack.guide';
+	fs.writeFileSync(path.join(tmp, rel), [
+		'guide forever/alliance/test-phantom-pack',
+		'title Test Phantom Pack',
+		'faction Alliance',
+		'levels 18-22',
+		'zone Test Zone',
+		'',
+		'step Three disjoint pairs',
+		'  loop',
+		...xs.map((x) => `  goto ${x},50 map 1431 r 20`),
+		'  collect 11515 x6',
+		'',
+	].join('\n'));
+	const check = (pts) => {
+		fs.writeFileSync(path.join(dataDir, 'npcs.json'), JSON.stringify({
+			101: { id: 101, name: 'Test Mob', level: 22, spawns: { 1431: { pts } } },
+		}));
+		return sweep({ dataDir, guidesDir: tmp, levels: new Map(), guides: [rel] }).flags;
+	};
+	const pairs = xs.flatMap((x) => [[x, 50], [x + 1, 50]]);
+	const flags = check(pairs);
+	assert.deepEqual(flags.find((f) => f.kind === 'over').flaggedSpots.map((s) => s.x), xs);
+	assert.equal(flags.some((f) => f.kind === 'pack'), false);
+	// Four extra spawns at the last spot make a real pack there alone.
+	const pack = check([...pairs, [79, 50], [82, 50], [80, 51], [80, 49]]).find((f) => f.kind === 'pack');
+	assert.deepEqual(pack.flaggedSpots.map((s) => s.x), [80]);
 });
 
 test('sweep isolates class-only turn-in XP and checks required unlinked collects (reference data)', { skip: !hasData && 'no data/forever' }, () => {
