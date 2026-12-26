@@ -22,6 +22,15 @@ test('the Warsong, Theramore, Alterac, library and Hyjal hand-ins match their fa
 	for (const id of [10307, 16788]) assert.equal(corrections.npcs[id]?.set.faction, 'AH');
 });
 
+test('Ketharas serves both factions and Zephras class quests lead to friendly trainers', () => {
+	assert.equal(corrections.npcs[256222].set.faction, 'AH');
+	for (const id of [90487, 90647, 92171, 92612, 93747, 93759, 95568, 95569, 95611, 96796, 96930]) {
+		assert.equal(corrections.quests[id]?.set.races, null, String(id));
+	}
+	assert.equal(corrections.quests[92481].set.races, 4294967361, 'Alliance Mages including Skyborne');
+	assert.equal(corrections.quests[92484].set.races, 8589934754, 'Horde Shamans including Skyborne');
+});
+
 test('a quest with a single possible faction at either end requires that side', (t) => {
 	const dir = path.join(__dirname, '..', 'data', 'forever');
 	if (!fs.existsSync(path.join(dir, 'quests.json'))) return t.skip('no data/forever');

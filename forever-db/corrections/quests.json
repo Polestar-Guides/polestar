@@ -7750,16 +7750,70 @@
 		],
 		"note": "Exploring the Horde: the four leaders are talks; the data counted them as kills."
 	},
+	"90487": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Ancient Allies is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"90647": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "The Staff of the Mountain is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"92171": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Taking to New Heights is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"92612": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Aid from Moonglade is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"93759": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "The Bounty of Nature is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"95568": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Seeds for a New Season is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"95569": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Hope for Hatchlings is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"95611": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Rites of Respect is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"96796": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "Woods Workshop is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
+	"96930": {
+		"set": { "races": null },
+		"source": { "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." },
+		"note": "The Capricious Corvid is available from Ketharas to both factions. The Alliance restriction hides it from Horde players."
+	},
 	"93747": {
 		"set": {
+			"races": null,
 			"objectives": [
 				{ "type": "event", "id": null, "count": 1, "text": "Ruined Ballista reclaimed" },
 				{ "type": "event", "id": null, "count": 1, "text": "Ruined Catapult reclaimed" },
 				{ "type": "event", "id": null, "count": 1, "text": "Ruined Flying Machine reclaimed" }
 			]
 		},
-		"source": { "kind": "recording", "ref": "#3170: 14 people had three separate lines in the quest log. Cast 1287099 coincided with ballista credit for 12 people, catapult credit for 14 and flying machine credit for 13." },
-		"note": "Each wreck needs its own Enchanted Seed. Reaching the wreck alone is not the planting objective."
+		"source": [
+			{ "kind": "recording", "ref": "#3170: 14 people had three separate lines in the quest log. Cast 1287099 coincided with ballista credit for 12 people, catapult credit for 14 and flying machine credit for 13." },
+			{ "kind": "recording", "ref": "Mount Hyjal guide based on Alliance and Horde recordings (November 2026), shared Ketharas steps. The published forever-db 2026.12.1 quest row has side 0 and races 0." }
+		],
+		"note": "Both factions take Violence Into Verdure from Ketharas. Each wreck needs its own Enchanted Seed. Reaching the wreck alone is not the planting objective."
 	},
 	"93797": {
 		"set": {
@@ -13348,6 +13402,22 @@
 			}
 		],
 		"note": "Sticks and Bones is open to every Horde race: Forever's server sets the Horde races (players' caches). QuestieDB 1.0.14 narrowed it to Orc, Undead and Tauren (up to 1.0.13: the Horde), which closed it to Troll and Horde Skyborne."
+	},
+	"92481": {
+		"set": { "races": 4294967361 },
+		"source": [
+			{ "kind": "eg", "ref": "EG Link, Efficient Games (CC BY 4.0), client 1.60.1.70450, quest 92481 raceMask 55155555b1354c4d (Alliance)." },
+			{ "kind": "client", "ref": "CharBaseInfo 1.60.1.71346, Alliance Mage races. The published quest 92481 row in forever-db 2026.12.1 has mask 4294967361." }
+		],
+		"note": "A Student of the Arcane starts at Rorian, who serves both factions, but ends at the Alliance Mage trainer Dorii Brightwhisper."
+	},
+	"92484": {
+		"set": { "races": 8589934754 },
+		"source": [
+			{ "kind": "questie", "ref": "QuestieDB 1.1.11, quest 92484 ends at Windshaper Boro (251374), a Horde trainer. The Horde Zephras Isle guide takes the quest for Shamans." },
+			{ "kind": "client", "ref": "CharBaseInfo 1.60.1.71346, Horde Shaman races. The published quest 92484 row in forever-db 2026.12.1 has mask 8589934754." }
+		],
+		"note": "Embracing the Elements starts at Rorian, who serves both factions. Only Horde Shamans can hand it in to Windshaper Boro."
 	},
 	"92460": {
 		"set": {
