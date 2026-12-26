@@ -5244,11 +5244,16 @@
 	},
 	"256222": {
 		"set": {
+			"faction": "AH",
 			"spawns": {
 				"2482": { "f": "l", "pts": [[73.26, 81.71], [73.41, 82.02]] }
 			}
 		},
 		"source": [
+			{
+				"kind": "recording",
+				"ref": "Mount Hyjal guide, based on Alliance and Horde runs through the zone (November 2026). Both routes turn in 94479 and take 95568 and 95569 at Ketharas. The NPC lookup in release 0.4.5.1 lists him for both factions."
+			},
 			{
 				"kind": "recording",
 				"ref": "players' in-game recordings (to 2026-11-20; excluded and suspect contributors left out): 19 people handed quests in to Ketharas and 18 took quests from him, all at Mount Hyjal 73,82; nobody met him in Felwood"
@@ -5258,7 +5263,7 @@
 				"ref": "QuestieDB 1.1.5 adds a spawn at Felwood 51.2,82.2 (1.1.2: Mount Hyjal only)"
 			}
 		],
-		"note": "Ketharas stands in Mount Hyjal at 73.3,81.7, where players take and hand in his quests. QuestieDB 1.1.5 also puts him in Felwood, about 2,200 yards away, which would send the hand-ins of thirteen Hyjal quests there."
+		"note": "Ketharas serves both factions. He stands in Mount Hyjal at 73.3,81.7, where players take and hand in his quests. QuestieDB 1.1.5 also puts him in Felwood, about 2,200 yards away, which would send the hand-ins of thirteen Hyjal quests there."
 	},
 	"228216": {
 		"set": {
