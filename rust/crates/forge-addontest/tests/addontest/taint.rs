@@ -14,7 +14,7 @@
 //!   those wait for the player to turn their setting on.
 //!
 //! And over the source, for the paths the probe does not walk: no SetScript on a game frame by its global name, no
-//! field write into one, and the game's popup dialogs (StaticPopupDialogs) used only where they are today (#2278).
+//! field write into one, and no custom dialogs registered with StaticPopupDialogs (#2278).
 
 use forge_addontest::run::addons_dir;
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -237,16 +237,10 @@ fn no_code_sets_a_script_on_or_writes_into_a_game_frame_by_its_global_name() {
 	assert_eq!(planted, vec!["Plant.lua:3 SetScript on GameTooltip", "Plant.lua:4 field write on WorldMapFrame"]);
 }
 
-/// The game's popup dialogs: a StaticPopupDialogs entry and StaticPopup_Show put our taint on the game's dialogs,
-/// which its secure code reads unguarded (#2278, latent: no report shows it yet). These are the files that use them
-/// today; until #2278 moves them to windows of our own, a new one fails here.
+/// Keep custom prompts on Polestar's own frames. The game's secure code reads its dialogs unguarded (#2278).
 #[test]
-fn the_game_s_popup_dialogs_are_used_only_where_they_are_today_2278() {
+fn custom_prompts_do_not_use_the_game_s_popup_dialogs_2278() {
 	let re = regex::Regex::new(r"(?m)^[^-\n]*\b(StaticPopupDialogs\s*\[|StaticPopup_Show\s*\()").unwrap();
 	let files: Vec<String> = addon_lua().into_iter().filter(|(_, t)| re.is_match(t)).map(|(f, _)| f).collect();
-	assert_eq!(
-		files,
-		vec!["Polestar/Quests/Party.lua", "Polestar/Quests/SellWarning.lua", "Polestar/UI/GuideFrameBanner.lua", "Polestar/UI/Packs.lua", "Polestar/UI/Picker.lua"],
-		"files that use the game's popup dialogs"
-	);
+	assert!(files.is_empty(), "use Polestar's own dialog in {files:?}");
 }

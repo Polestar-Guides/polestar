@@ -8424,8 +8424,8 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   `/polestar party sync`): "2G|<step key>|<guide id>" to the party, once per
   30 s; answers ("2A|") from the members asked count for 5 minutes and are
   said in chat. A member's request, once per 30 s per member and never
-  accepted for the player, opens a StaticPopup (`POLESTAR_PARTY_SYNC`; with
-  the gamepad interface, Polestar's own dialog, see "Gamepad interface") from
+  accepted for the player, opens Polestar's own dialog. Enter cannot accept
+  an unsolicited request. The prompt shows the details from
   `Party.SyncOffer`: the guide to switch to when it is not the active one,
   their step, the turn-ins the move passes that you have not done ("Ana is
   past these"), and those you did already that the guide passes there. One

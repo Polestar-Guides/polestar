@@ -314,13 +314,17 @@ fn the_guide_menu_s_load_over_a_leveling_guide_asks_once_while_the_route_still_h
 	let out = run(r#"
 		local Pk = Polestar.UI.Picker
 		Pk.Load("test/c"); flush()
-		local asked = stub.popups[#stub.popups]
-		local r = { which = asked and asked.which or false, text = asked and asked.args[1] or false, stayed = E.GetGuide().id }
-		Pk.Load("test/c", false, true); flush()
+		local box = PolestarModal.Box
+		local r = { popups = #stub.popups, text = box.Text:GetText(), stayed = E.GetGuide().id }
+		box.Cancel:Click(); flush()
+		r.cancelled = E.GetGuide().id
+		Pk.Load("test/c"); flush()
+		box.Action:Click(); flush()
 		r.loaded = E.GetGuide().id
 		emit(r)
 	"#);
-	assert_eq!(out["which"], "POLESTAR_LEAVE_HANDINS", "{out}");
+	assert_eq!(out["popups"], 0, "{out}");
+	assert_eq!(out["cancelled"], "test/a", "{out}");
 	assert!(is_match(text(&out["text"]), r"^2 finished quests in your log are handed in on the route before C \(\d{1,3}(,\d{3})* XP\)\. Load it anyway\?"), "{out}");
 	assert_eq!(out["stayed"], "test/a", "{out}");
 	assert_eq!(out["loaded"], "test/c", "{out}");
@@ -335,11 +339,12 @@ fn with_the_gamepad_interface_the_guide_menu_s_load_says_in_chat_what_it_leaves_
 		r#"
 		local before = #stub.popups
 		Polestar.UI.Picker.Load("test/c"); flush()
-		emit({ gamepad = Polestar.GamepadUI(), popups = #stub.popups - before, loaded = E.GetGuide().id,
+		emit({ gamepad = Polestar.GamepadUI(), popups = #stub.popups - before, modal = Polestar.Widgets.ModalShown(), loaded = E.GetGuide().id,
 			chat = plain(stub.messages[#stub.messages]) or false })
 	"#,
 	);
 	assert_eq!(out["gamepad"], true, "{out}");
+	assert_eq!(out["modal"], false, "{out}");
 	assert_eq!(out["popups"], 0, "{out}");
 	assert_eq!(out["loaded"], "test/c", "{out}");
 	assert!(

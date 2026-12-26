@@ -203,10 +203,11 @@ local GF = Polestar.UI.GuideFrame
 stub.popups = {}
 local warn = E.SkipWarning() or false
 local r = GF.SkipStep(); flush()
-local p = stub.popups[1]
-emit({ warn = warn, r = r or false, asked = p and p.args[1] or false, live = E.GetLiveStep() })
+assert(#stub.popups == 0)
+local p = Polestar.Widgets.ModalShown() and PolestarModal.Box
+emit({ warn = warn, r = r or false, asked = p and p.Text:GetText() or false, live = E.GetLiveStep() })
 if p then
-	StaticPopupDialogs[p.which].OnAccept(nil, p.args[3]); flush()
+	p.Action:Click(); flush()
 	emit({ live = E.GetLiveStep(), skipped = Polestar.CharState().skipped["test/undo"][1] or false })
 end
 "#;
@@ -234,15 +235,16 @@ fn t_4948_the_skip_question_skips_only_the_step_it_was_asked_for() {
 		local GF = Polestar.UI.GuideFrame
 		stub.popups = {}
 		GF.SkipStep(); flush()
-		local p = stub.popups[1]
+		assert(#stub.popups == 0)
+		local p = Polestar.Widgets.ModalShown() and PolestarModal.Box
 		stub.world.level = 44; stub.fire("PLAYER_LEVEL_UP", 44); flush()   -- the grind done meanwhile: the route moved on
 		local live = E.GetLiveStep()
-		StaticPopupDialogs[p.which].OnAccept(nil, p.args[3]); flush()
+		p.Action:Click(); flush()
 		emit({ before = live, after = E.GetLiveStep(), skipped = Polestar.CharState().skipped["test/undo"] and Polestar.CharState().skipped["test/undo"][2] or false })
 		-- A step that grinds nothing skips at once.
 		stub.popups = {}
-		emit({ r = GF.SkipStep() or false, asked = #stub.popups, live = E.GetLiveStep() })"#,
+		emit({ r = GF.SkipStep() or false, asked = Polestar.Widgets.ModalShown() or #stub.popups > 0, live = E.GetLiveStep() })"#,
 	);
 	assert_eq!(out[0], json!({ "before": 2, "after": 2, "skipped": false }), "the answer came for step 1: step 2 stays");
-	assert_eq!(out[1], json!({ "r": true, "asked": 0, "live": 3 }));
+	assert_eq!(out[1], json!({ "r": true, "asked": false, "live": 3 }));
 }
