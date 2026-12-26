@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-test('default travel keeps distText unbounded, while instruction mode wraps at nav.arrowLabelWidth', () => {
+test('below/above keeps distText unbounded, while left/right wraps instructions up to 600 px', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -21,7 +21,7 @@ Polestar.Set("nav.navRouting", false)
 N.SetTarget(1429, 60, 60, "Goldshire")
 stub.advance(0.1)
 
-local travel = {
+local travelBelow = {
 	mode = A.GetMode(),
 	pos = A.TextPos(),
 	distW = A.distText:GetWidth(),
@@ -40,36 +40,60 @@ N.travel.LegWait = function() return 0 end
 N.travel.Remaining = function() return 222 end
 A:Refresh(true)
 
-local instDefault = {
+local instBelow = {
 	mode = A.GetMode(),
 	distW = A.distText:GetWidth(),
 	distJ = A.distText:GetJustifyH(),
 	labelW = A.labelText:GetWidth(),
 }
 
-Polestar.Set("nav.arrowLabelWidth", 180)
-local instNarrow = {
+Polestar.Set("nav.arrowTextPos", "left")
+local instLeftDefault = {
+	distW = A.distText:GetWidth(),
+	labelW = A.labelText:GetWidth(),
+}
+
+Polestar.Set("nav.arrowLabelWidth", 550)
+local instLeftWide = {
+	distW = A.distText:GetWidth(),
+	labelW = A.labelText:GetWidth(),
+}
+
+Polestar.Set("nav.arrowLabelWidth", 700)
+local instLeftClamped = {
 	distW = A.distText:GetWidth(),
 	labelW = A.labelText:GetWidth(),
 }
 
 N.Sample = origSample
-emit({ travel = travel, instDefault = instDefault, instNarrow = instNarrow })`,
+emit({
+	travelBelow = travelBelow,
+	instBelow = instBelow,
+	instLeftDefault = instLeftDefault,
+	instLeftWide = instLeftWide,
+	instLeftClamped = instLeftClamped,
+})`,
 	}).emitted;
 
-	assert.equal(out.travel.mode, 'travel');
-	assert.equal(out.travel.pos, 'below');
-	assert.equal(out.travel.distW, 0);
-	assert.equal(out.travel.distJ, 'CENTER');
-	assert.equal(out.travel.labelW, 300);
+	assert.equal(out.travelBelow.mode, 'travel');
+	assert.equal(out.travelBelow.pos, 'below');
+	assert.equal(out.travelBelow.distW, 0);
+	assert.equal(out.travelBelow.distJ, 'CENTER');
+	assert.equal(out.travelBelow.labelW, 300);
 
-	assert.equal(out.instDefault.mode, 'instruction');
-	assert.equal(out.instDefault.distW, 300);
-	assert.equal(out.instDefault.distJ, 'CENTER');
-	assert.equal(out.instDefault.labelW, 300);
+	// Default below keeps distText unbounded even in instruction mode
+	assert.equal(out.instBelow.mode, 'instruction');
+	assert.equal(out.instBelow.distW, 0);
+	assert.equal(out.instBelow.distJ, 'CENTER');
+	assert.equal(out.instBelow.labelW, 300);
 
-	assert.equal(out.instNarrow.distW, 180);
-	assert.equal(out.instNarrow.labelW, 180);
+	// Left/right wraps instruction captions at nav.arrowLabelWidth, up to 600 px
+	assert.equal(out.instLeftDefault.distW, 300);
+	assert.equal(out.instLeftDefault.labelW, 300);
+	assert.equal(out.instLeftWide.distW, 550);
+	assert.equal(out.instLeftWide.labelW, 550);
+	assert.equal(out.instLeftClamped.distW, 600);
+	assert.equal(out.instLeftClamped.labelW, 600);
 });
 
 test('nav.arrowTextPos left and right vertically centre text beside the dial and align the backing plate', () => {

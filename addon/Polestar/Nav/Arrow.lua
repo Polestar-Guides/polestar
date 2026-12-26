@@ -192,7 +192,7 @@ local function readLook(t)
 	t.distColor = pickedColor(ns.Get("nav.arrowDistColor"))
 	t.labelColor = pickedColor(ns.Get("nav.arrowLabelColor"))
 	t.etaColor = pickedColor(ns.Get("nav.arrowEtaColor"))
-	t.labelWidth = clamp(ns.Get("nav.arrowLabelWidth"), 120, 400, LABEL_WIDTH)
+	t.labelWidth = clamp(ns.Get("nav.arrowLabelWidth"), 120, 600, LABEL_WIDTH)
 	t.backing = ns.Get("nav.arrowBacking") and true or false
 	t.backingAlpha = clamp(ns.Get("nav.arrowBackingAlpha"), 0, 1, 0.5)
 	t.metric = ns.Get("nav.distanceUnit") == "metres"
@@ -1333,16 +1333,18 @@ local function roamWidth(on)
 	end
 end
 
--- Long captions on distText (travel instructions such as Hearth or Zeppelin,
--- underwater/zone/routing notes) wrap at nav.arrowLabelWidth so they stay
--- centered and clear of nearby HUD frames; short numeric distances in travel
--- and unmapped modes stay unbounded (width 0) so floorIcon sits right beside
--- the number and default center-screen travel looks unchanged.
+-- In left/right side positions, long captions on distText (travel instructions
+-- such as Hearth or Zeppelin, underwater/zone/routing notes) wrap at
+-- nav.arrowLabelWidth so one-sided text stays tidy. Default below/above
+-- layouts and short numeric distances in travel/unmapped modes stay unbounded
+-- (width 0) so floorIcon sits right beside the number and top-centre layouts
+-- behave unchanged.
 local function syncDistWidth(m)
 	if roamWide then return end
-	local numeric = m == nil or m == "travel" or m == "unmapped"
-	distText:SetWidth(numeric and 0 or look.labelWidth)
-	distText:SetWordWrap(not numeric)
+	local pos = look.textPos or "below"
+	local wrap = (pos == "left" or pos == "right") and m ~= nil and m ~= "travel" and m ~= "unmapped"
+	distText:SetWidth(wrap and look.labelWidth or 0)
+	distText:SetWordWrap(wrap)
 end
 
 local tintR, tintG, tintB = RGB("arrow")

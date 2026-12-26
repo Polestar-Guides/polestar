@@ -428,10 +428,10 @@ local SPECS = {
 					source = function() return L["Text"] end },
 			},
 			more = {
-				{ kind = "slider", key = "nav.arrowLabelWidth", label = L["Width"], min = 120, max = 400, step = 10, new = NEW,
+				{ kind = "slider", key = "nav.arrowLabelWidth", label = L["Width"], min = 120, max = 600, step = 10, new = NEW,
 					format = function(v) return string.format(L["%d px"], floor(v + 0.5)) end,
 					search = "label width, text width, wrap, wider, narrower, max width, long names, instruction",
-					help = L["How wide the arrow's text may run before it wraps to its next line."] },
+					help = L["How wide the label (and side-positioned instructions) may run before wrapping to the next line."] },
 			} },
 		{ kind = "slider", key = "nav.arrowLabelLines", label = L["Label lines"], min = 0, max = 2, step = 1, new = NEW,
 			format = function(v) v = floor(v + 0.5); return v == 0 and L["Off"] or tostring(v) end,
