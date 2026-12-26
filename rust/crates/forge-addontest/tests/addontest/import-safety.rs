@@ -154,34 +154,18 @@ fn finding_1_fill_stops_at_8192_bytes_leftover_tokens_stay_as_written() {
 }
 
 #[test]
-fn finding_1_a_names_value_over_128_bytes_is_refused_by_the_writer() {
+fn a_name_one_utf8_byte_over_the_limit_reports_the_path_and_byte_cap() {
 	let mut p = payload();
-	p["guide"]["names"] = json!({ "npc:1": "A".repeat(129) });
-	// importString's longText should catch this
-	let bytes = serde_json::to_string(&p).unwrap().len();
-	if bytes <= LIMITS.payload {
-		// The addon also refuses it
-		let out = run(
-			&format!(
-				r#"
-			local info, why = I.Preview({})
-			emit({{ refused = info == nil, why = why or "" }})
-		"#,
-				str(&encode(&p))
-			),
-			None,
-		);
-		assert_eq!(out["refused"], true, "addon must refuse a names value over 128 bytes");
-		assert!(is_match(text(&out["why"]), r"longer than Polestar reads"));
-		// #2523: the message names the cap that applies, not the 4096 of other texts.
-		assert!(is_match(text(&out["why"]), r"\(guide\.names\.npc:1\): 128 characters at most"), "{}", out["why"]);
-	}
+	p["guide"]["names"] = json!({ "npc:1": "é".repeat(64) + "a" });
+	let out = preview_refused(&p);
+	assert_eq!(out["refused"], true);
+	assert!(is_match(text(&out["why"]), r"holds a text longer than Polestar reads \(guide\.names\.npc:1\): 128 bytes at most"), "{}", out["why"]);
 }
 
 #[test]
 fn finding_1_a_names_value_at_the_cap_128_bytes_is_accepted() {
 	let mut p = payload();
-	p["guide"]["names"] = json!({ "npc:1": "A".repeat(128) });
+	p["guide"]["names"] = json!({ "npc:1": "é".repeat(64) });
 	let out = preview_ok(&p);
 	assert_eq!(out["ok"], true, "{}", out["why"]);
 }
@@ -220,7 +204,7 @@ fn a_written_value_over_the_text_cap_is_refused_with_that_cap_2523() {
 	p["guide"]["written"] = json!({ "{npc:1}": "A".repeat(LIMITS.text + 1) });
 	let out = preview_refused(&p);
 	assert_eq!(out["refused"], true);
-	assert!(is_match(text(&out["why"]), r"\(guide\.written\.\{npc:1\}\): 4096 characters at most"), "{}", out["why"]);
+	assert!(is_match(text(&out["why"]), r"\(guide\.written\.\{npc:1\}\): 4096 bytes at most"), "{}", out["why"]);
 }
 
 // ── Finding 2: goals-per-step and candidates-per-goal caps ──────────────────

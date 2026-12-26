@@ -593,6 +593,7 @@ end
 -- accept, { s, g, goal } in step order (Own.escortUnderway).
 local NONE = {}
 Own.layoutCache = setmetatable({}, { __mode = "k" })
+Own.recipeBuy = setmetatable({}, { __mode = "k" })
 
 -- Whether `step` abandons quest q only while it is not complete (`when !complete q`:
 -- Final Death's "still under 58 after the second pass"): a way out for the one who
@@ -646,11 +647,17 @@ local function layoutOf(g)
 	if Own.readingProgress then error(Own.progressUnreadable, 0) end
 	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, tools = {}, at = {}, needs = {} }
 	local firstCollect = {}
+	local vendors
 	-- Item -> the one quest goal that uses it, false when several quests do.
 	local usedIn, untied = {}, {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
 			l.stepOf[goal] = s
+			-- A recipe may be bought and learned in different steps. Keep the first smart vendor.
+			if goal.t == "buy" and goal.item and goal.candidates then
+				vendors = vendors or {}
+				vendors[goal.item] = vendors[goal.item] or goal
+			end
 			local by = goal.quest and (goal.t == "accept" and l.accepts or goal.t == "turnin" and l.turnins or goal.t == "abandon" and l.abandons)
 			if by then
 				local list = by[goal.quest]
@@ -727,6 +734,7 @@ local function layoutOf(g)
 	l.escortWork = {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
+			if vendors and goal.t == "learn" and goal.item then Own.recipeBuy[goal] = vendors[goal.item] end
 			if goal.escort and goal.quest and goal.t ~= "accept" then l.escortWork[#l.escortWork + 1] = { s = s, g = gi, goal = goal } end
 		end
 	end
@@ -5379,36 +5387,13 @@ function Own.onePlace(goal)
 	return (goal.npc or goal.object) and not (Own.FIELD[goal.t] or goal.t == "use" or goal.t == "level" or goal.grind or goal.spread) or false
 end
 
--- A `learn` goal taught by a recipe (`item`) has no place of its own. Until
--- the recipe is in the bags, the arrow leads to its vendors: the candidates of
--- the guide's `buy` of that recipe, the one of the player's side that goal
--- picks, so a player who passed the shopping step without it is still led
--- there (#3823: Hot Lion Chops at step 63 of Cooking 1-300). With the recipe in
--- the bags there is nothing to walk to (it is used from there), nor once known
--- (the goal is done). -> that `buy` goal, or nil.
-Own.recipeBuy = setmetatable({}, { __mode = "k" })
+-- A recipe without its own pin borrows its buy goal's vendor until the
+-- item is in the bags. Only look up goals belonging to the active guide.
 function Own.recipeVendor(goal)
-	if goal.t ~= "learn" or not goal.item or goal.map then return nil end
+	if goal.map or not guide then return nil end
+	local l = layoutOf(guide)
 	local found = Own.recipeBuy[goal]
-	if found == nil then
-		if Own.readingProgress then error(Own.progressUnreadable, 0) end
-		if not guide then return nil end
-		local mine = false
-		for _, step in ipairs(guide.steps) do
-			for _, g in ipairs(step.goals) do
-				if g == goal then
-					mine = true
-				elseif not found and g.t == "buy" and g.item == goal.item and g.candidates then
-					found = g
-				end
-			end
-		end
-		-- Another tab's goal: asked again under its own guide.
-		if not mine then return nil end
-		found = found or false
-		Own.recipeBuy[goal] = found
-	end
-	if not found or (Compat().GetItemCount(goal.item) or 0) > 0 then return nil end
+	if not found or not l.stepOf[goal] or (Compat().GetItemCount(goal.item) or 0) > 0 then return nil end
 	return found
 end
 
@@ -5423,7 +5408,7 @@ local function posOf(goal)
 	-- A material whose rest waits in the mail or the bank: there (Own.materialPlace).
 	local held = Own.takenFrom(goal)
 	if held then return held.map, held.x, held.y, held.f, nil, held.z end
-	local shop = Own.recipeVendor(goal)
+	local shop = goal.item and goal.t == "learn" and Own.recipeVendor(goal)
 	if shop then return posOf(shop) end
 	local c = chosen(goal)
 	-- A gathering area's place is the way into it (Own.areaEntry). With none safe at the character's level, it has
@@ -5441,7 +5426,7 @@ local function posOf(goal)
 end
 
 function Own.altTripOf(goal)
-	local shop = Own.recipeVendor(goal)
+	local shop = goal.item and goal.t == "learn" and Own.recipeVendor(goal)
 	if shop then return Own.altTripOf(shop) end
 	if not goal.candidates then return nil end
 	local pk = picks[goal]

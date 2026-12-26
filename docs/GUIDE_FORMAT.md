@@ -2312,6 +2312,19 @@ step Craft 30 Rough Sharpening Stones until 25 · Professions tab (K by default)
   craft 2660 until 25
 ```
 
+For a vendor recipe, use `learn <spellId> nearest` when the data lists its
+vendors. If the guide already has a `buy <itemId> nearest` step, a later
+`learn` for that item can reuse its vendor until the item is in the bags.
+A named spell missing from the data still tracks whether the character
+knows it. Add `item <itemId>` for the item that teaches it or `npc <npcId>`
+for a trainer if you know the source.
+
+Keep a recipe purchase under `when !knows <spellId>` in its own step if
+players who know it should pass it. The condition applies to the whole
+step, including any other supplies on it. Use `buy … optional` for extras
+the player can skip. Each keeps its own Skip and Undo controls and adds
+nothing to the section's shopping list or bag space estimate.
+
 `goto … nearest` over two or more stations leads to the nearest one the
 character may use, and arriving at any of them finishes the step (pack
 format 12, Polestar 0.4.4). A gathering step raises the skill in gathering
