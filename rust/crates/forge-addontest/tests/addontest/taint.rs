@@ -244,5 +244,5 @@ fn no_code_sets_a_script_on_or_writes_into_a_game_frame_by_its_global_name() {
 fn the_game_s_popup_dialogs_are_used_only_where_they_are_today_2278() {
 	let re = regex::Regex::new(r"(?m)^[^-\n]*\b(StaticPopupDialogs\s*\[|StaticPopup_Show\s*\()").unwrap();
 	let files: Vec<String> = addon_lua().into_iter().filter(|(_, t)| re.is_match(t)).map(|(f, _)| f).collect();
-	assert_eq!(files, vec!["Polestar/Quests/SellWarning.lua", "Polestar/UI/GuideFrameBanner.lua", "Polestar/UI/Packs.lua", "Polestar/UI/Picker.lua"], "files that use the game's popup dialogs");
+	assert_eq!(files, vec!["Polestar/UI/GuideFrameBanner.lua", "Polestar/UI/Packs.lua", "Polestar/UI/Picker.lua"], "files that use the game's popup dialogs");
 }
