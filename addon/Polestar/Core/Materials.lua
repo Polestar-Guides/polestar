@@ -1006,6 +1006,7 @@ end
 
 -- The listings of our search's item came.
 local function answered(item)
+	if keyWait then return end -- No query of ours has gone out yet.
 	-- Claim the count before settle can send a second search for this very item.
 	local want, mine = searching[item], token
 	if want then searching[item] = nil end
@@ -1054,25 +1055,30 @@ end)
 
 -- The gamepad's browse query answered.
 ns.RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED", function()
-	if pending and pending.browse then settle() end
+	if pending and pending.browse and not keyWait then settle() end
 end)
 
 ns.RegisterEvent("ITEM_KEY_ITEM_INFO_RECEIVED", function(_, item)
-	if keyWait and Compat.Readable(item) == keyWait and nativeSearch() then openItem(keyWait) end
+	if not keyWait or Compat.Readable(item) ~= keyWait or not nativeSearch() then return end
+	if ready() then return openItem(keyWait) end
+	-- The throttle became busy while the key loaded. Keep the latest click.
+	waiting = waiting or pending
+	searching[keyWait], keyWait = nil, nil
+	settle()
 end)
 
--- The throttle. We send only while it is ready, so the message that goes out while ours is pending is ours, the
+-- While the key loads, throttle messages belong to other searches. Once we open the item, the next send is ours, the
 -- answer after it too (an item with no listings may bring no results event), and a message dropped before ours
 -- went out was ours.
 ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_SENT", function()
-	if pending then pending.wire = true end
+	if pending and not keyWait then pending.wire = true end
 	changed()
 end)
 ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_RESPONSE_RECEIVED", function()
 	if pending and pending.wire then settle() end
 end)
 ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED", function()
-	if not pending or pending.wire then return end
+	if not pending or keyWait or pending.wire then return end
 	local p = pending
 	pending, searching[p.item], keyWait = nil, nil, nil
 	if p.resent then
