@@ -460,3 +460,23 @@ fn of_one_city_hub_s_trainers_the_one_most_players_train_with_is_kept_2992() {
 	assert_eq!(kept(true), vec![4146.0], "Jocaste, 14 players");
 	assert_eq!(kept(false), vec![4138.0], "without visits: the lowest id, as before");
 }
+
+#[test]
+fn sole_instance_trainer_for_both_factions_is_named_without_a_waypoint() {
+	let data = data_with("instance-trainer", |raw| {
+		raw.get_mut("npcs.json").unwrap()["11073"] = json!({"id":11073,"name":"Annora","faction":"AH","instances":[70],"spawns":{}});
+		raw.get_mut("professions.json").unwrap()["333"] = json!({
+			"id":333, "name":"Enchanting",
+			"ranks":[{"max":75},{"max":150},{"max":225},{"name":"Artisan","max":300,"trainers":{"Alliance":[11073],"Horde":[11073]}}],
+			"recipes":[{"spell":13905,"name":"Enchant Shield - Greater Spirit","source":"trainer","learnedAt":230}]
+		});
+	});
+	let (r, g) = goals(&text(head(None, &[]), &["step S", "  train Enchanting Artisan", "  learn 13905"]), Some(&data));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let (_, pinned) = goals(&text(head(None, &[]), &["step S", "  train Enchanting Artisan npc 11073", "  learn 13905 npc 11073"]), Some(&data));
+	assert_eq!(g, pinned);
+	for goal in g {
+		assert_eq!(goal["npcName"], "Annora");
+		assert!(goal.get("map").is_none());
+	}
+}
