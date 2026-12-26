@@ -163,8 +163,10 @@ end
 ---------------------------------------------------------------------------
 
 local OUTLINES = { NONE = "", OUTLINE = "OUTLINE", THICKOUTLINE = "THICKOUTLINE" }
-local TEXT_POS = { below = "below", above = "above", left = "left", right = "right" }
-local SIDE_GAP = 10 -- gap between the dial and the text stack in left/right modes
+local Side = {
+	POS = { below = "below", above = "above", left = "left", right = "right" },
+	GAP = 10, -- gap between the dial and the text stack in left/right modes
+}
 
 local function pickedColor(v)
 	if type(v) == "table" and type(v[1]) == "number" and type(v[2]) == "number" and type(v[3]) == "number" then return v end
@@ -184,7 +186,7 @@ local function readLook(t)
 	local font = ns.Get("nav.arrowFont")
 	t.font = type(font) == "string" and font ~= "" and font or "theme"
 	t.outline = OUTLINES[ns.Get("nav.arrowOutline")] or "OUTLINE"
-	local pos = TEXT_POS[ns.Get("nav.arrowTextPos")] or "below"
+	local pos = Side.POS[ns.Get("nav.arrowTextPos")] or "below"
 	t.textPos = pos
 	t.above = pos == "above"
 	t.lines = floor(clamp(ns.Get("nav.arrowLabelLines"), 0, 2, 2) + 0.5)
@@ -215,7 +217,7 @@ end
 -- with a margin (#2588). Refitted whenever a text it backs changes.
 -- Total height of the shown text stack on dial `d` (used to vertically centre
 -- side-positioned text beside the dial and to position the travel button).
-local function textStackHeight(d)
+function Side.stackHeight(d)
 	local h, gap = 0, 0
 	if d.distText:IsShown() then
 		local sh = d.distText:GetStringHeight() or 0
@@ -237,19 +239,19 @@ local function textStackHeight(d)
 end
 
 -- Vertically centre the first shown line of a left/right text stack on the dial.
-local function fitSideAnchor(d)
+function Side.fitAnchor(d)
 	local pos = d.textPos
 	if pos ~= "left" and pos ~= "right" then return end
 	local first = d.sideFirst
 	if not first then return end
-	local h = textStackHeight(d)
+	local h = Side.stackHeight(d)
 	if h == d.sideH and pos == d.sidePosSet and first == d.sideFirstSet then return end
 	d.sideH, d.sidePosSet, d.sideFirstSet = h, pos, first
 	first:ClearAllPoints()
 	if pos == "left" then
-		first:SetPoint("TOPRIGHT", d.dial, "LEFT", -SIDE_GAP, h / 2)
+		first:SetPoint("TOPRIGHT", d.dial, "LEFT", -Side.GAP, h / 2)
 	else
-		first:SetPoint("TOPLEFT", d.dial, "RIGHT", SIDE_GAP, h / 2)
+		first:SetPoint("TOPLEFT", d.dial, "RIGHT", Side.GAP, h / 2)
 	end
 end
 
@@ -268,7 +270,7 @@ local function fitPlate(d)
 	end
 	local pos = d.textPos or "below"
 	if pos == "left" or pos == "right" then
-		local h = textStackHeight(d)
+		local h = Side.stackHeight(d)
 		local pw = maxW + PLATE_PAD * 2
 		local ph = h + PLATE_PAD * 2
 		if pw == d.plateW and ph == d.plateH and pos == d.platePosSet then return end
@@ -276,9 +278,9 @@ local function fitPlate(d)
 		plate:ClearAllPoints()
 		plate:SetSize(pw, ph)
 		if pos == "left" then
-			plate:SetPoint("RIGHT", d.dial, "LEFT", -(SIDE_GAP - PLATE_PAD), 0)
+			plate:SetPoint("RIGHT", d.dial, "LEFT", -(Side.GAP - PLATE_PAD), 0)
 		else
-			plate:SetPoint("LEFT", d.dial, "RIGHT", SIDE_GAP - PLATE_PAD, 0)
+			plate:SetPoint("LEFT", d.dial, "RIGHT", Side.GAP - PLATE_PAD, 0)
 		end
 		return
 	end
@@ -805,11 +807,11 @@ end
 -- Where the text sits: under the dial, over it, or beside it (nav.arrowTextPos);
 -- a hidden line takes no room. `noLabel`: the label line hidden whatever the
 -- look (the roam lines say it).
-local function ensureTextHook(d)
+function Side.ensureHook(d)
 	if d.plateHooked then return end
 	d.plateHooked = true
 	local onSetText = ns.Hook("hook SetText Arrow", function()
-		if d.textPos == "left" or d.textPos == "right" then fitSideAnchor(d) end
+		if d.textPos == "left" or d.textPos == "right" then Side.fitAnchor(d) end
 		if d.backingOn then fitPlate(d) end
 	end)
 	for _, fs in ipairs(d.plateTexts) do
@@ -854,9 +856,9 @@ local function dialLayout(d, lk, showDist, noLabel)
 		if d.timerOn then chain(timer, prev == dist and 4 or 5) end
 		if showLabel then chain(label, 4) end
 		chain(eta, 0)
-		ensureTextHook(d)
+		Side.ensureHook(d)
 		d.sideH = nil
-		fitSideAnchor(d)
+		Side.fitAnchor(d)
 	else
 		local edge, away, sign = "TOP", "BOTTOM", -1
 		if pos == "above" then edge, away, sign = "BOTTOM", "TOP", 1 end
@@ -881,7 +883,7 @@ local function dialLayout(d, lk, showDist, noLabel)
 	d.backingOn = lk.backing and true or false
 	plate:SetShown(d.backingOn)
 	if d.backingOn then
-		ensureTextHook(d)
+		Side.ensureHook(d)
 		local r, g, b = RGB("shade")
 		plate:SetVertexColor(r, g, b, lk.backingAlpha)
 		fitPlate(d)
@@ -1012,12 +1014,12 @@ Nav.arrow = Arrow
 -- shown text reaches past the dial: the travel button stands just past it (Nav/Prompts.lua). Arrow.LegGlyph: the
 -- house glyph a leg wears in the dial.
 Arrow.DIAL = DIAL
-Arrow.SIDE_GAP = SIDE_GAP
+Arrow.SIDE_GAP = Side.GAP
 Arrow.LEG_ICON_SIZE = 0.6
 Arrow.LegGlyph = legGlyph
 function Arrow.TextAbove() return look.above and true or false end
 function Arrow.TextPos() return look.textPos or "below" end
-function Arrow.TextStackHeight() return textStackHeight(D) end
+function Arrow.TextStackHeight() return Side.stackHeight(D) end
 -- The text's reach past the dial's edge, in the arrow's units: the gaps and the lines dialLayout lays out, as they are
 -- shown now (each line's own height, a wrapped label's whole).
 function Arrow.TextExtent()
@@ -1339,7 +1341,7 @@ end
 -- layouts and short numeric distances in travel/unmapped modes stay unbounded
 -- (width 0) so floorIcon sits right beside the number and top-centre layouts
 -- behave unchanged.
-local function syncDistWidth(m)
+function Side.syncDistWidth(m)
 	if roamWide then return end
 	local pos = look.textPos or "below"
 	local wrap = (pos == "left" or pos == "right") and m ~= nil and m ~= "travel" and m ~= "unmapped"
@@ -1449,7 +1451,7 @@ local function setMode(m)
 	if act then halo:SetShown(look.glow) end
 	legIcon:SetAlpha(1)
 	legIcon:SetShown(act)
-	syncDistWidth(m)
+	Side.syncDistWidth(m)
 	dialLayout(D, look, not travel or look.distance)
 	lastYards = nil
 	lastDist, closeMoving, closeNow, closeSum, closeWeight = nil, false, 0, CLOSE_PRIOR, CLOSE_PRIOR
@@ -1563,7 +1565,7 @@ local function setMode(m)
 		if T and T.Active() then labelText:SetText(routeLabel(T)) end
 	end
 	-- The travel button stands just past the text this mode set (Nav/Prompts.lua).
-	fitSideAnchor(D)
+	Side.fitAnchor(D)
 	local P = Nav.prompts
 	if P and P.Update then P.Update() end
 end
@@ -1600,7 +1602,7 @@ local function applyLook()
 	readLook(look)
 	dialText(D, look)
 	labelLines()
-	syncDistWidth(mode)
+	Side.syncDistWidth(mode)
 	dialLayout(D, look, mode ~= "travel" or look.distance, ownLines(mode))
 	grabArea(grabOnDial)
 	etaColor()
@@ -2444,7 +2446,7 @@ local function paintDial(d, lk, s, state, angle, dist, label, eta)
 	else
 		d.etaText:Hide()
 	end
-	fitSideAnchor(d)
+	Side.fitAnchor(d)
 	if d.backingOn then fitPlate(d) end
 end
 

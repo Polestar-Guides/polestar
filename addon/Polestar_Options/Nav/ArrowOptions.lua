@@ -431,7 +431,7 @@ local SPECS = {
 				{ kind = "slider", key = "nav.arrowLabelWidth", label = L["Width"], min = 120, max = 600, step = 10, new = NEW,
 					format = function(v) return string.format(L["%d px"], floor(v + 0.5)) end,
 					search = "label width, text width, wrap, wider, narrower, max width, long names, instruction",
-					help = L["How wide the label (and side-positioned instructions) may run before wrapping to the next line."] },
+					help = L["How wide the label may run before it wraps to its next line."] },
 			} },
 		{ kind = "slider", key = "nav.arrowLabelLines", label = L["Label lines"], min = 0, max = 2, step = 1, new = NEW,
 			format = function(v) v = floor(v + 0.5); return v == 0 and L["Off"] or tostring(v) end,
@@ -450,7 +450,7 @@ local SPECS = {
 			} },
 		{ kind = "dropdown", key = "nav.arrowTextPos", label = L["Position"], new = NEW,
 			search = "text position, text above, text below, text left, text right, side, minimap, justify, align, layout, place, move text",
-			help = L["Where the distance and label sit around the arrow: under it (the default), over it, or beside it."],
+			help = L["The distance and label under the arrow (the default) or over it."],
 			choices = {
 				{ value = "below", label = L["Below the arrow"] },
 				{ value = "above", label = L["Above the arrow"] },
