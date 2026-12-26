@@ -1344,7 +1344,7 @@ local function syncDistWidth(m)
 	local pos = look.textPos or "below"
 	local wrap = (pos == "left" or pos == "right") and m ~= nil and m ~= "travel" and m ~= "unmapped"
 	distText:SetWidth(wrap and look.labelWidth or 0)
-	distText:SetWordWrap(wrap)
+	distText:SetWordWrap(true)
 end
 
 local tintR, tintG, tintB = RGB("arrow")
