@@ -39,9 +39,9 @@
 //!   on every written guide ([`apply_races`]), so no later pass brings an old race list back.
 //!   Three records move what a step holds, applied after the others (a tip or `when` set on a goal's
 //!   step goes with it): `follows: { quest, goal, objective? }` puts the anchored goal line right
-//!   after that goal's line in the guide (in-step order); `split: { title, tip? }` makes the anchored
-//!   goal and the lines after it in its step a step of their own (a town stop split in walking
-//!   order, or hand-ins cut off a later stop); `step: { after: { quest, goal, objective? }, guide?,
+//!   after that goal's line in its own step, else its first in the guide (in-step order);
+//!   `split: { title, tip? }` makes the anchored goal and the lines after it in its step a step of
+//!   their own (a town stop split in walking order, or hand-ins cut off a later stop); `step: { after: { quest, goal, objective? }, guide?,
 //!   copy?, way?, tip? }` moves the anchored goal's whole step, or a copy of it (`copy: true`), to
 //!   right after `after`'s step in the guide `guide` names ([`apply_step`]). `way: { at: { map, x, y,
 //!   frame? }, label?, title? }`, applied after those, moves the end of the walk right before the
@@ -1122,31 +1122,37 @@ fn goal_anchor(v: &Value) -> Option<Anchor> {
 	fix_anchor(&serde_json::json!({ "at": v }))
 }
 
-/// A `follows` record: each anchored line goes right after the first line of the `follows` goal in
-/// the guide, in their order (in-step goal order: Commander Althea's optional hand-in after Sirra Von'Indi's
-/// chain, not between it); a step a line leaves with no goal goes. -> the changed lines.
+/// A `follows` record: each anchored line goes right after the `follows` goal in its own step, else
+/// after that goal's first line in the guide, in their order (in-step goal order: Commander Althea's
+/// optional hand-in after Sirra Von'Indi's chain, not between it). Its own step first, since two
+/// steps for different races can hold both goals. A step a line leaves with no goal goes. -> the
+/// changed lines.
 fn apply_follows(lines: &mut Vec<String>, found: &[usize], r: &Value) -> Vec<usize> {
-	let Some(t) = goal_anchor(&r["follows"]).and_then(|a| anchor_lines(lines, &a).first().copied()) else { return Vec::new() };
-	let moving: Vec<usize> = found.iter().copied().filter(|&i| i != t).collect();
-	if moving.is_empty() || moving.iter().enumerate().all(|(n, &i)| i == t + 1 + n) {
+	let Some(targets) = goal_anchor(&r["follows"]).map(|a| anchor_lines(lines, &a)).filter(|t| !t.is_empty()) else { return Vec::new() };
+	let step_at = |i: usize| step_body(lines, i).map(|s| s.0);
+	// Each moving line by the line it goes after.
+	let mut moving: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+	for &i in found.iter().filter(|i| !targets.contains(i)) {
+		let own = targets.iter().copied().find(|&t| step_at(t) == step_at(i));
+		moving.entry(own.unwrap_or(targets[0])).or_default().push(i);
+	}
+	if moving.iter().all(|(&t, is)| is.iter().enumerate().all(|(n, &i)| i == t + 1 + n)) {
 		return Vec::new();
 	}
-	let target_step = step_body(lines, t).map(|s| s.0);
-	let left: FxHashSet<usize> = moving.iter().filter_map(|&i| step_body(lines, i).map(|s| s.0)).filter(|&s| Some(s) != target_step).collect();
+	let left: FxHashSet<usize> = moving.iter().flat_map(|(&t, is)| is.iter().filter_map(move |&i| step_at(i).filter(|_| step_at(i) != step_at(t)))).collect();
+	let moved: FxHashSet<usize> = moving.values().flatten().copied().collect();
 	let (mut out, mut titles, mut at) = (Vec::with_capacity(lines.len()), Vec::new(), Vec::new());
 	for (k, l) in lines.iter().enumerate() {
-		if moving.contains(&k) {
+		if moved.contains(&k) {
 			continue;
 		}
 		if left.contains(&k) {
 			titles.push(out.len());
 		}
 		out.push(l.clone());
-		if k == t {
-			for &i in &moving {
-				at.push(out.len());
-				out.push(lines[i].clone());
-			}
+		for &i in moving.get(&k).into_iter().flatten() {
+			at.push(out.len());
+			out.push(lines[i].clone());
 		}
 	}
 	*lines = out;
@@ -2631,6 +2637,24 @@ mod tests {
 		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
 		assert_eq!(again[0], out[0]);
 		assert_eq!(states, ["redundant", "redundant", "stale"]);
+	}
+
+	#[test]
+	fn a_follows_fix_keeps_a_goal_in_its_own_step_when_two_steps_hold_both_goals() {
+		// The Crossroads: Orcs and Trolls take Sergra's and Gazrog's quests (844, 869) in a step of their own, the
+		// other races in the next one. The later 869 goes after the 844 beside it, not to the Orcs' step.
+		let seed = "guide forever/a\nzone The Barrens\n\nstep The Crossroads\n  only Orc,Troll\n  accept 844\n  accept 869\n  accept 848\n\nstep The Crossroads\n  accept 844\n  accept 848\n  accept 869\n\nstep Gazrog\n  accept 869\n";
+		let fixes = json!({ "fixes": [{ "id": "gazrog", "at": { "quest": 869, "goal": "accept" }, "follows": { "quest": 844, "goal": "accept" } }] });
+		let (out, states) = fix_all(&[("forever/a.guide", seed)], &fixes);
+		// (A line whose step lacks the goal still goes to the guide's first one.)
+		assert_eq!(
+			out[0],
+			"guide forever/a\nzone The Barrens\n\nstep The Crossroads\n  only Orc,Troll\n  accept 844\n  accept 869\n  accept 869\n  accept 848\n\nstep The Crossroads\n  accept 844\n  accept 869\n  accept 848\n"
+		);
+		assert_eq!(states, ["applied"]);
+		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
+		assert_eq!(again[0], out[0]);
+		assert_eq!(states, ["redundant"]);
 	}
 
 	#[test]
