@@ -26421,7 +26421,8 @@
 					"kind": "client",
 					"ref": "npcs.json, map 1413: Sergra Darkthorn 3338, Gazrog 3464, Innkeeper Boorand Plainswind 3934, Apothecary Helbrim 3390, Devrak 3615"
 				}
-			]
+			],
+			"pr": 7436
 		},
 		{
 			"id": "barrens-crossroads-gazrog-tip",
@@ -26442,7 +26443,8 @@
 					"kind": "client",
 					"ref": "npcs.json, map 1413: Sergra Darkthorn 3338, Gazrog 3464, Innkeeper Boorand Plainswind 3934, Apothecary Helbrim 3390, Devrak 3615"
 				}
-			]
+			],
+			"pr": 7436
 		}
 	]
 }
