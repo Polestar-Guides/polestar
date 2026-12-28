@@ -16,28 +16,28 @@ return {
 
 	-- Step 2: Everlook
 	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
-	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "Nimm {quest:969} von {npc:10307} an, bevor du nach Osten und Süden aufbrichst.",
 
 	-- Step 3: Missing Mail
 	-- {item:258323} Missing Mail
-	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "Östlich von Everlook: Erbeute {item:258323} von den Eisdistelyetis in den Hügeln.",
 
 	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
 	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "Reite von {area:2255} nach Süden am Nordrand der {area:2249} entlang für vier {item:12334} und halte dich von den Frosthagelriesen und -bewahrern (59-60, Elite) tiefer in der Schlucht fern.",
 	-- {item:12334} Frostmaul Shards
-	["{item:12334}, northern lip of the gorge"] = "",
+	["{item:12334}, northern lip of the gorge"] = "{item:12334}, Nordrand der Schlucht",
 
 	-- Step 5: Everlook hand-ins
 	-- {area:2255} Everlook
-	["{area:2255} hand-ins"] = "",
+	["{area:2255} hand-ins"] = "Abgaben in {area:2255}",
 
 	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Flieg nach {area:541}",
 	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "Flieg von {area:2255} direkt nach {area:541} im {zone:1449}, dem Weg nach {zone:1451}.",
 	["Maethrya, the Alliance flight master"] = "Maethrya, Allianz-Flugmeister",
 
 	-- Step 7: Fly to Marshal's Refuge
@@ -116,7 +116,7 @@ return {
 
 	-- Step 22: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
-	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "{quest:6844}: für {area:2361}, {area:493}, am Ende dieses Guides",
 
 	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
@@ -157,11 +157,11 @@ return {
 	-- {area:493} Moonglade
 	["Fly to {area:493}"] = "Fliege nach {area:493}",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
-	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "Flieg nach Norden nach {area:493} und dann weiter nach {zone:1457} für deine letzten Lieferungen nach 60.",
 
 	-- Step 33: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
-	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "{npc:11939} steht nahe der Südseite von {area:2361}, und {npc:11801} steht im Dorf im Osten.",
 
 	-- Step 34: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
@@ -169,7 +169,7 @@ return {
 
 	-- Step 36: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
-	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "{quest:4902}: für {npc:3516} in {zone:1457}",
 
 	-- Step 40: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm
