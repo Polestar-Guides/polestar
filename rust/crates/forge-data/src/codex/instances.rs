@@ -21,8 +21,7 @@ const ORIGINAL_MAPS: f64 = 1000.0;
 pub(crate) const MAX_LEVEL: f64 = 60.0;
 /// Season of Discovery / placeholder NPCs in the client tables carry level 9999 (or >= 99) and never belong on boss lists.
 const PLACEHOLDER_LEVEL: f64 = 99.0;
-/// A map frame wider or taller than this many yards is a continent's, not a zone's.
-pub(super) const ZONE_MAX: f64 = 20000.0;
+const ZONE_MAX: f64 = 20000.0;
 /// Forever's custom raids (normalized names), included even when LFGDungeons omits raids.
 const FOREVER_RAIDS: [&str; 2] = ["barrowdeeps", "hyjalsummit"];
 /// (map_id, npc_id) pairs whose upstream `instances` tag names the wrong dungeon:

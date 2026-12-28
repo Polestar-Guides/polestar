@@ -13,7 +13,6 @@
 
 use forge_guide::js::V;
 
-use super::instances::ZONE_MAX;
 use super::spawns::frame_of;
 use super::util::hypot;
 
@@ -26,9 +25,9 @@ pub const LONE_YARDS: f64 = 40.0;
 pub const GROUP_YARDS: f64 = 60.0;
 /// ... when the place is on a continent's map and that spawn is the entity's only one there. The game has no zone
 /// map in a cave, so a place on a continent's map comes from players' recordings: where they stood when the
-/// creature died or showed, up to 100 yd from it, clustered and rounded to a tenth of the map (37 yd on
-/// Kalimdor's). #7451: in Maraudon's outer caves the spirits of Gelk and Magra had places 81 and 93 yd from their
-/// spawns, and the pick-up guide's arrow led to those.
+/// creature died or showed (100 yd from it at the 90th percentile, recordings.rs SIGHT_RADIUS), clustered and
+/// rounded to a tenth of a percent of the map (37 yd on Kalimdor's). #7451: in Maraudon's outer caves the spirits
+/// of Gelk and Magra had places 81 and 93 yd from their spawns, and the pick-up guide's arrow led to those.
 pub const CONTINENT_YARDS: f64 = 100.0;
 
 /// `add_heights`' kinds: the Codex's npcs and objects.
@@ -41,7 +40,7 @@ fn world(frames: &V, s: &V) -> Option<(f64, f64, f64, bool)> {
 	let map = s.get("map").num();
 	let era = s.get("f").as_str() == Some("e");
 	let fr = if era { frame_of(frames, map, true) } else { frame_of(frames, map, false).or_else(|| frame_of(frames, map, true)) }?;
-	let continent = (fr.left - fr.right).abs() > ZONE_MAX || (fr.top - fr.bottom).abs() > ZONE_MAX;
+	let continent = crate::spawns::continent(Some(&fr));
 	Some((fr.c, fr.top + (s.get("y").num() / 100.0) * (fr.bottom - fr.top), fr.left + (s.get("x").num() / 100.0) * (fr.right - fr.left), continent))
 }
 
