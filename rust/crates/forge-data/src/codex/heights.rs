@@ -7,11 +7,13 @@
 //! than that from every spawn, the middle of a group of them, moves onto its nearest spawn within GROUP_YARDS and
 //! takes its height: the middle of a group can lie in the rock between a mine's tunnels, a point no walk reaches on
 //! any floor (#4752: the Ogre Miners of Krol'dok's mine, their place 23 yd from the nearest of them, where the
-//! grid has only the hill's floors, 244 to 250; the pick-up guide's walk went over the hill). A place with no spawn
-//! that near keeps its point and no height.
+//! grid has only the hill's floors, 244 to 250; the pick-up guide's walk went over the hill). A place on a
+//! continent's map moves onto the entity's only spawn on that continent within CONTINENT_YARDS (#7451). A place
+//! with no spawn that near keeps its point and no height.
 
 use forge_guide::js::V;
 
+use super::instances::ZONE_MAX;
 use super::spawns::frame_of;
 use super::util::hypot;
 
@@ -22,17 +24,25 @@ pub const LONE_YARDS: f64 = 40.0;
 /// A place farther than HEIGHT_YARDS from every spawn moves onto its nearest spawn within this many yards (KEEP
 /// apart).
 pub const GROUP_YARDS: f64 = 60.0;
+/// ... when the place is on a continent's map and that spawn is the entity's only one there. The game has no zone
+/// map in a cave, so a place on a continent's map comes from players' recordings: where they stood when the
+/// creature died or showed, up to 100 yd from it, clustered and rounded to a tenth of the map (37 yd on
+/// Kalimdor's). #7451: in Maraudon's outer caves the spirits of Gelk and Magra had places 81 and 93 yd from their
+/// spawns, and the pick-up guide's arrow led to those.
+pub const CONTINENT_YARDS: f64 = 100.0;
 
 /// `add_heights`' kinds: the Codex's npcs and objects.
 pub const NPC: &str = "npc";
 pub const OBJECT: &str = "object";
 
-/// A place's world point: (continent, wx, wy), in its own frame (`f: 'e'` Era, else Forever's, else Era's).
-fn world(frames: &V, s: &V) -> Option<(f64, f64, f64)> {
+/// A place's world point: (continent, wx, wy, whether its map is a continent's), in its own frame (`f: 'e'` Era,
+/// else Forever's, else Era's).
+fn world(frames: &V, s: &V) -> Option<(f64, f64, f64, bool)> {
 	let map = s.get("map").num();
 	let era = s.get("f").as_str() == Some("e");
 	let fr = if era { frame_of(frames, map, true) } else { frame_of(frames, map, false).or_else(|| frame_of(frames, map, true)) }?;
-	Some((fr.c, fr.top + (s.get("y").num() / 100.0) * (fr.bottom - fr.top), fr.left + (s.get("x").num() / 100.0) * (fr.right - fr.left)))
+	let continent = (fr.left - fr.right).abs() > ZONE_MAX || (fr.top - fr.bottom).abs() > ZONE_MAX;
+	Some((fr.c, fr.top + (s.get("y").num() / 100.0) * (fr.bottom - fr.top), fr.left + (s.get("x").num() / 100.0) * (fr.right - fr.left), continent))
 }
 
 /// The map point (x, y in percent, to hundredths: the spawn's own point, which a tenth can move off its floor) of
@@ -48,7 +58,7 @@ fn map_point(frames: &V, place: &V, wx: f64, wy: f64) -> Option<(f64, f64)> {
 /// The height at `place` of the entity whose spawns (spawnz.json rows `[continent, wx, wy, z, ...]`) are `rows`,
 /// and the world point it moves to (the nearest spawn, beyond HEIGHT_YARDS).
 fn height_at(frames: &V, rows: &[V], place: &V) -> Option<(f64, Option<(f64, f64)>)> {
-	let (c, wx, wy) = world(frames, place)?;
+	let (c, wx, wy, continent) = world(frames, place)?;
 	let mut best: Option<(f64, f64, f64, f64)> = None;
 	let mut on_continent = 0;
 	for r in rows {
@@ -64,9 +74,10 @@ fn height_at(frames: &V, rows: &[V], place: &V) -> Option<(f64, Option<(f64, f64
 	}
 	let (d, z, rx, ry) = best?;
 	let reach = if on_continent == 1 { LONE_YARDS } else { HEIGHT_YARDS };
+	let group = if on_continent == 1 && continent { CONTINENT_YARDS } else { GROUP_YARDS };
 	if d <= reach {
 		Some((z, None))
-	} else if d <= GROUP_YARDS {
+	} else if d <= group {
 		Some((z, Some((rx, ry))))
 	} else {
 		None
@@ -257,6 +268,39 @@ mod tests {
 		assert_eq!(add_heights(&npcs, &spawnz, &frames, NPC), 1);
 		let p = &npcs.get("260995").get("spawns").items()[0];
 		assert_eq!((p.get("x").num(), p.get("y").num(), p.get("z").num()), (26.97, 34.68, 181.6), "on the nearest miner, in the mine");
+	}
+
+	// #7451 (JustStickyy, Maraudon's pick-up guide): the Khans' spirits in Maraudon's outer caves, as 0.5.1's Codex
+	// had them on Kalimdor's map (Forever's frame), each with its one spawn (spawnz.json). Kolk's place was already
+	// on his (within GROUP_YARDS); Gelk's (81 yd) and Magra's (93 yd) kept the players' spots, and the arrow led
+	// there. Each is on its spirit now. Such a place on Desolace's map, a zone's, stays where it is.
+	#[test]
+	fn a_place_on_a_continent_s_map_moves_onto_the_lone_spawn_within_100_yards_the_khans_spirits_7451() {
+		let frames = parse_json(
+			r#"{"era":{"1443":{"c":1,"left":4233.333,"right":-262.5,"top":452.083,"bottom":-2545.833}},
+			"forever":{"1414":{"c":1,"left":17066.6,"right":-19733.211,"top":12799.9,"bottom":-11733.3}}}"#,
+		)
+		.unwrap();
+		let npcs = parse_json(
+			r#"{"12239":{"spawns":[{"map":1414,"x":38.4,"y":57.6,"f":null}]},
+			"12240":{"spawns":[{"map":1414,"x":38.5,"y":57.72,"f":null}]},
+			"12241":{"spawns":[{"map":1414,"x":39,"y":57.8,"f":null}]}}"#,
+		)
+		.unwrap();
+		let spawnz = parse_json(r#"{"12239":[[1,-1254.5,2910.1,73.3,550]],"12240":[[1,-1361,2899.7,73.4,550]],"12241":[[1,-1359.6,2624.1,79.3,550]]}"#).unwrap();
+		assert_eq!(add_heights(&npcs, &spawnz, &frames, NPC), 3);
+		let at = |id: &str| {
+			let p = &npcs.get(id).get("spawns").items()[0];
+			(p.get("x").num(), p.get("y").num(), p.get("z").num())
+		};
+		assert_eq!(at("12240"), (38.5, 57.72, 73.4), "Kolk's spirit, as before");
+		assert_eq!(at("12239"), (38.47, 57.29, 73.3), "Gelk's spirit, not 81 yd off");
+		assert_eq!(at("12241"), (39.25, 57.72, 79.3), "Magra's spirit, not 93 yd off");
+		// Gelk's 0.5.1 place read on Desolace's map, 81 yd from his spawn, and one 115 yd off on Kalimdor's.
+		let zone = parse_json(r#"{"12239":{"spawns":[{"map":1443,"x":28.9,"y":59.5,"f":"e"},{"map":1414,"x":38.7,"y":57.6,"f":null}]}}"#).unwrap();
+		assert_eq!(add_heights(&zone, &spawnz, &frames, NPC), 0);
+		let kept: Vec<(f64, f64)> = zone.get("12239").get("spawns").items().iter().map(|p| (p.get("x").num(), p.get("y").num())).collect();
+		assert_eq!(kept, [(28.9, 59.5), (38.7, 57.6)], "a zone's map keeps GROUP_YARDS; a continent's place beyond 100 yd stays");
 	}
 
 	// Terrowulf Shadow Weavers (Ashenvale, Era's frame): their place lies 20 yd from the nearest spawn with a height,
