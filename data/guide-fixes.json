@@ -9761,7 +9761,7 @@
 				"quest": 252,
 				"goal": "turnin"
 			},
-			"note": "07-thousand-needles' last Darkshire stop: Commander Althea Ebonlocke (227's optional hand-in) is in the town hall, Sirra Von'Indi (96138, 401) in the house behind it. With 227 between Sirra's goals the stop went town hall, Sirra, town hall, Sirra, town hall; after Lord Ello's hand-in (252) it goes with Althea's own (58), so the town hall is visited once more, not twice. 0.3.6 hand edit.",
+			"note": "07-thousand-needles' last Darkshire stop: Commander Althea Ebonlocke (227's optional hand-in) is in the town hall, Sirra Von'Indi (96138, 401) in its side room. With 227 between Sirra's goals the stop went town hall, Sirra, town hall, Sirra, town hall; after Lord Ello's hand-in (252) it goes with Althea's own (58), so the town hall is visited once more, not twice. 0.3.6 hand edit.",
 			"source": [
 				{
 					"kind": "questie",
@@ -26412,7 +26412,7 @@
 			"source": [
 				{
 					"kind": "in-game-check",
-					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, 0.5.1, December 2026."
+					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, December 2026."
 				}
 			]
 		},
@@ -26429,7 +26429,7 @@
 			"source": [
 				{
 					"kind": "in-game-check",
-					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, 0.5.1, December 2026."
+					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, December 2026."
 				}
 			]
 		}

@@ -684,7 +684,7 @@ Humans never saw it:
 giver. A line with no race in its own `only` is left alone (its step's `only` decides).
 
 **A goal's place in its step (`follows`).** On the last Darkshire stop, Commander Althea's optional
-hand-in (227, the town hall) sat between Sirra Von'Indi's goals (the house behind it): town hall,
+hand-in (227, the town hall) sat between Sirra Von'Indi's goals (its side room): town hall,
 Sirra, town hall, Sirra. It goes after Lord Ello's hand-in, so the town hall is visited once more:
 
 ```json
