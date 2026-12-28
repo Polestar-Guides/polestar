@@ -480,3 +480,30 @@ fn black_shield_venom_sacs_loop_over_the_lurker_camps_6748() {
 	apply(&mut alliance, &[file.into()], &HashSet::from([1322]), Some("Alliance"), Records { places: Some(&places), guide_fixes: None }, None);
 	assert_eq!(alliance[file], before);
 }
+
+/// Sirra Von'Indi stands in the side room of Darkshire's town hall; the guides sent players to a house behind it.
+#[test]
+fn sirra_vonindi_is_inside_darkshires_town_hall() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+		r["id"].as_str().is_some_and(|id| id.starts_with("darkshire-sirra-town-hall-"))
+	}).collect::<Vec<_>>() });
+	for (file, quest, goal) in [("forever/alliance/04-redridge-mountains.guide", 96139, "accept 96139"), ("forever/alliance/07-thousand-needles.guide", 251, "turnin 251")] {
+		// The old line put back, so the test still needs the records once the seed carries the new one.
+		let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+		let before = seed.replace("in the side room of the town hall", "in the house behind the town hall");
+		let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+		let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([quest]), Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+		write(&mut tree);
+		let after = tree[file].clone();
+		let line = after.lines().find(|l| l.split("--").next().unwrap().trim() == goal).unwrap();
+		assert!(line.ends_with("-- Sirra Von'Indi, in the side room of the town hall"), "{file}: {line}");
+		assert!(!after.contains("house behind the town hall"), "{file}");
+		// Only the note changes: the same goals in the same order, and a second write changes nothing.
+		let goals = |text: &str| text.lines().map(|l| l.split("--").next().unwrap().trim_end().to_string()).collect::<Vec<_>>();
+		assert_eq!(goals(&after), goals(&before), "{file}");
+		write(&mut tree);
+		assert_eq!(tree[file], after, "{file}");
+	}
+}

@@ -26398,6 +26398,40 @@
 				}
 			],
 			"issue": 7078
+		},
+		{
+			"id": "darkshire-sirra-town-hall-valor-family",
+			"faction": "Alliance",
+			"at": {
+				"quest": 96139,
+				"goal": "accept",
+				"guide": "forever/alliance/04-redridge-mountains"
+			},
+			"goalNote": "Sirra Von'Indi, in the side room of the town hall",
+			"note": "The line put Sirra in a separate house behind the town hall. Sirra stands inside the town hall, in the room to the side.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, 0.5.1, December 2026."
+				}
+			]
+		},
+		{
+			"id": "darkshire-sirra-town-hall-abercrombies-note",
+			"faction": "Alliance",
+			"at": {
+				"quest": 251,
+				"goal": "turnin",
+				"guide": "forever/alliance/07-thousand-needles"
+			},
+			"goalNote": "Sirra Von'Indi, in the side room of the town hall",
+			"note": "The line put Sirra in a separate house behind the town hall. Sirra stands inside the town hall, in the room to the side.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, 0.5.1, December 2026."
+				}
+			]
 		}
 	]
 }
