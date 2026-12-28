@@ -37,8 +37,10 @@
 //!     raisedBy  flat pairs objective, npc: the objective (its 1-based place in
 //!               `objectives`) whose target rises where that NPC dies, so the NPC
 //!               is the one to look for (Defenders of Darrowshire's spirits rise
-//!               from Corin's Crossing's ghouls and flayers, #4745); from a
-//!               mechanics step's `raises` in data/mechanics-public.json
+//!               from Corin's Crossing's ghouls and flayers, #4745), or whose
+//!               object, or an object holding its item, is left where that NPC
+//!               dies; from a mechanics step's `raises` in
+//!               data/mechanics-public.json
 //!     pre / preAll  blocking prerequisites (forge-guide prereqs, breadcrumbs
 //!               dropped): one of `pre` must be done, and every one of `preAll`
 //!     objectives  flat triples kind, id, count: kind 1 kill (npc), 2 item, 3 object,
@@ -303,22 +305,28 @@ fn box_contents(items: &V) -> BTreeMap<i64, Vec<f64>> {
 	out
 }
 
-/// The creatures each NPC of a quest rises from, by data/mechanics-public.json's steps: a step whose target is
-/// an NPC and whose `raises` is an NPC says the second rises where the first dies (quest id -> (raised NPC,
-/// an NPC it rises from) pairs in step order). Only the public file: what players get is ours to publish.
-fn raised_from(mechanics: &V) -> BTreeMap<i64, Vec<(f64, f64)>> {
-	let mut out: BTreeMap<i64, Vec<(f64, f64)>> = BTreeMap::new();
+/// What rises where an NPC of a quest dies, by data/mechanics-public.json's steps: a step whose target is an NPC
+/// and whose `raises` is an NPC or an object says the second rises, or is left, where the first dies (quest id ->
+/// (whether it is an object, its id, the NPC it rises from) in step order). Only the public file: what players
+/// get is ours to publish.
+fn raised_from(mechanics: &V) -> BTreeMap<i64, Vec<(bool, f64, f64)>> {
+	let mut out: BTreeMap<i64, Vec<(bool, f64, f64)>> = BTreeMap::new();
 	let quests = mechanics.get("quests");
 	for id in ids(&quests) {
 		let mut steps = quests.get(&id.to_string()).get("steps").items();
 		steps.sort_by(|a, b| a.get("n").num().partial_cmp(&b.get("n").num()).unwrap_or(std::cmp::Ordering::Equal));
 		for st in steps {
 			let (t, r) = (st.get("target"), st.get("raises"));
-			if t.get("type").as_str() != Some("npc") || r.get("type").as_str() != Some("npc") {
+			let object = match r.get("type").as_str() {
+				Some("npc") => false,
+				Some("object") => true,
+				_ => continue,
+			};
+			if t.get("type").as_str() != Some("npc") {
 				continue;
 			}
 			if let (Some(from), Some(raised)) = (finite(&t.get("id")), finite(&r.get("id"))) {
-				out.entry(id).or_default().push((raised, from));
+				out.entry(id).or_default().push((object, raised, from));
 			}
 		}
 	}
@@ -421,13 +429,16 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 			}
 			let Some(oid) = finite(&ob.get("id")) else { continue };
 			objectives.extend([Val::Num(kind as f64), Val::Num(oid), num_or_nil(&ob.get("count"))]);
-			// The creatures this one rises from (a kill or a talk to an NPC).
-			if kind == 1 || kind == 5 {
-				for (r, from) in raised.get(&id).into_iter().flatten() {
-					if *r == oid {
-						raised_by.extend([Val::Num((objectives.len() / 3) as f64), Val::Num(*from)]);
-						want_npc.insert(*from as i64);
-					}
+			// The creatures this one rises from: its NPC (a kill or a talk), its object, or an object holding its item.
+			for (object, r, from) in raised.get(&id).into_iter().flatten() {
+				let tied = match kind {
+					1 | 5 => !*object && *r == oid,
+					3 => *object && *r == oid,
+					_ => *object && ids(&field(&items.get(&num_str(oid)), "drops", "object")).contains(&(*r as i64)),
+				};
+				if tied {
+					raised_by.extend([Val::Num((objectives.len() / 3) as f64), Val::Num(*from)]);
+					want_npc.insert(*from as i64);
 				}
 			}
 			match kind {

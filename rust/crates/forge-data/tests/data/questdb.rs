@@ -478,3 +478,26 @@ fn a_mechanics_step_s_raises_ties_the_creatures_an_objective_s_target_rises_from
 	let none = build(&dir, &root(), &Options { mechanics: Some(dir.join("no-such-file.json")), ..Options::default() }).unwrap();
 	assert_eq!(none.db.quests[&95301][21], Val::Nil, "no mechanics file: no raisedBy");
 }
+
+// A `raises` of type object is what the creature leaves where it dies: the pack ties the creature to the objective
+// that asks for that object, or for an item it holds; an object no objective needs ties nothing.
+#[test]
+fn a_mechanics_step_s_raises_ties_the_creature_that_leaves_an_object_to_its_objective() {
+	let dir = data_with("raised-object", |raw| {
+		let q = raw.get_mut("quests.json").unwrap();
+		q["95302"] = json!({ "id": 95302, "title": "What They Leave", "level": 28, "start": { "npc": [1965], "object": [], "item": [] }, "end": { "npc": [1965], "object": [] }, "pre": [], "excl": [],
+			"objectives": [{ "type": "item", "id": 772, "count": 1, "text": "Large Candle" }, { "type": "object", "id": 55, "count": null, "text": "Bundle of Wood" },
+				{ "type": "item", "id": 750, "count": 1, "text": "Tough Wolf Meat" }] });
+	});
+	let mech = dir.join("mechanics-public.json");
+	let steps = json!({ "schema": 1, "quests": { "95302": { "steps": [
+		{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 9999 }, "raises": { "type": "object", "id": 77 }, "fact": "holds the candle" },
+		{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 299 }, "raises": { "type": "object", "id": 55 }, "fact": "the bundle itself" },
+		{ "n": 3, "action": "kill", "target": { "type": "npc", "id": 253 }, "raises": { "type": "object", "id": 31 }, "fact": "holds nothing the quest asks for" },
+		{ "n": 4, "action": "kill", "target": { "type": "npc", "id": 823 }, "raises": { "type": "npc", "id": 77 }, "fact": "an NPC of the object's id" }
+	] } } });
+	std::fs::write(&mech, steps.to_string()).unwrap();
+	let out = build(&dir, &root(), &Options { mechanics: Some(mech), ..Options::default() }).unwrap();
+	assert_eq!(out.db.quests[&95302].get(21), Some(&Val::List(vals(json!([1, 9999, 2, 299])))), "the candle's object and the bundle; the meat has none");
+	assert!(out.db.npcs.contains_key(&9999), "the creature is in the pack, with its name");
+}

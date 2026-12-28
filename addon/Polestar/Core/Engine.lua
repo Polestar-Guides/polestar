@@ -9445,6 +9445,17 @@ end
 -- Display text overrides the default except where `text` names a place.
 Own.TEXT_IS_PLACE = { ["goto"] = true, explore = true }
 
+-- The names of the mobs whose death leaves what a quest goal's objective asks for, or nil.
+function Own.raisedBy(goal)
+	local Q = ns.QuestDB
+	local list = goal.quest and goal.oi and Q and Q.GetObjectiveRaisers and Q.IsLoaded and Q.IsLoaded() and Q.GetObjectiveRaisers(goal.quest, goal.oi)
+	local names = {}
+	for _, e in ipairs(list or NONE) do
+		if e.name then names[#names + 1] = e.name end
+	end
+	return names[1] and names or nil
+end
+
 -- Plain text, independent of the goal's state: "Kill Kobold Vermin" (with a
 -- progress bar), "Kill 5 Young Wolf" (manual, no tracking). Second: a
 -- collect's compiled source (`from`, `fromAlso`, named in the client's
@@ -9464,6 +9475,8 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 			or (goal.fromFaction == "A" and player and player.faction == "Alliance")
 			or (goal.fromFaction == "H" and player and player.faction == "Horde")),
 	} or nil
+	local raised = goal.t == "collect" and Own.raisedBy(goal)
+	if raised then src = { name = raised[1], also = raised[2], more = raised[3] and #raised - 2 or nil, kind = "npc", enemy = true } end
 	if goal.text and not Own.TEXT_IS_PLACE[goal.t] then return goal.text, src end
 	-- A fishing step's lure row says the action: "Put Nightcrawlers on the pole".
 	if goal.lure and subject then return fmt(L["Put %s on the pole"], subject), src end
@@ -9476,7 +9489,7 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 	-- a collect whose source is known says where the item comes from (the
 	-- game's objective only names the item); not an object named as the item
 	-- (the item lying there).
-	if goal.t == "collect" and subject and src and goal.from ~= goal.itemName and not Own.takenFrom(goal) then
+	if goal.t == "collect" and subject and src and (raised or goal.from ~= goal.itemName) and not Own.takenFrom(goal) then
 		local item = counted and (count .. " " .. subject) or subject
 		local who = src.name
 		local rank = src.rank and ({ L["elite"], L["rare elite"], L["boss"], L["rare"] })[src.rank]

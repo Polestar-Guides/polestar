@@ -1225,10 +1225,14 @@ fn check_mechanics(ck: &mut Ck, m: &V, corrections: Option<&V>) {
 			// What rises where the step's target dies (#4745: a Darrowshire Spirit from each ghoul and flayer).
 			let r = st.get("raises");
 			if r.truthy() {
-				if r.get("type").as_str() != Some("npc") || !is_id(&r.get("id")) {
-					ck.err(format!("{a}.raises"), "raises is { type: \"npc\", id }: the creature that rises where the target dies");
-				} else {
-					ck.refers(&format!("{a}.raises.id"), "npcs", &r.get("id"));
+				let table = match r.get("type").as_str() {
+					Some("npc") => Some("npcs"),
+					Some("object") => Some("objects"),
+					_ => None,
+				};
+				match table {
+					Some(tb) if is_id(&r.get("id")) => ck.refers(&format!("{a}.raises.id"), tb, &r.get("id")),
+					_ => ck.err(format!("{a}.raises"), "raises is { type: \"npc\" or \"object\", id }: what rises, or is left, where the target dies"),
 				}
 				if t.get("type").as_str() != Some("npc") {
 					ck.err(format!("{a}.raises"), "raises needs a target of type npc: the creature whose death raises it");
@@ -2549,10 +2553,12 @@ mod tests {
 		let m = |steps: &str| format!(r#"{{ "schema": 1, "quests": {{ "10": {{ "steps": [{steps}], "note": "x" }} }} }}"#);
 		let ok = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 20 }, "fact": "It rises." }"#);
 		assert_eq!(findings(None, Some(&ok), None), Vec::<String>::new());
+		let left = m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "It leaves a chest." }"#);
+		assert_eq!(findings(None, Some(&left), None), Vec::<String>::new());
 		let bad = findings(
 			None,
 			Some(&m(r#"{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "npc", "id": 21 }, "fact": "a" },
-				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "object", "id": 30 }, "fact": "b" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 20 }, "raises": { "type": "item", "id": 40 }, "fact": "b" },
 				{ "n": 3, "action": "interact", "target": { "type": "object", "id": 30 }, "raises": { "type": "npc", "id": 20 }, "fact": "c" }"#)),
 			None,
 		);

@@ -1654,6 +1654,12 @@ test('Screecher Spirits (3520) ties Vale Screecher (5307) and Rogue Vale Screech
 	assert.deepEqual(raisers, [5307, 5308]);
 });
 
+test("Raene's Cleansing (1027) ties Rotting Slime (3928) to the Rusty Chest (19021) it leaves via raises (#7479)", () => {
+	const m = require('../data/mechanics-public.json').quests[1027];
+	const step = m.steps.find((s) => s.action === 'kill' && s.target?.id === 3928);
+	assert.deepEqual(step?.raises, { type: 'object', id: 19021 });
+});
+
 // #6722: Winter Frontier Fishery (Horde 91610 at Kurll in Valormok, Alliance twin 89228 at Berdun Cliffbrew in
 // Talrendis Point) requires Apprentice Fishing (skill 356, rank 1); without this gate, QuestDB and Lookup offered
 // both quests to characters who had not learned Fishing.

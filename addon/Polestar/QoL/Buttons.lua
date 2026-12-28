@@ -1996,6 +1996,13 @@ local function addGoalNames(gv, rg, qdb)
 		addName((N and N.Npc(target.npc)) or target.name, target.npc)
 		return
 	end
+	-- The mobs whose death leaves what holds the item stand alone: nothing else drops it.
+	local oi = rg.oi or gv.oi
+	local raisers = qdb and qdb.GetObjectiveRaisers and gv.quest and oi and qdb.GetObjectiveRaisers(gv.quest, oi)
+	if raisers and raisers[1] then
+		addDroppers(raisers, rg, nil, TL.nearOrder(qdb, tonumber(gv.quest) and tonumber(oi) and gv.quest * 100 + oi, raisers))
+		return
+	end
 	-- The mobs the arrow leads to come first: the farm spot the engine
 	-- chose (`collect … nearest`), then the guide's own sources for this
 	-- point (`fromNpcs`). The item's droppers follow, and stand alone for
