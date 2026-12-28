@@ -26414,7 +26414,8 @@
 					"kind": "in-game-check",
 					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, December 2026."
 				}
-			]
+			],
+			"pr": 7462
 		},
 		{
 			"id": "darkshire-sirra-town-hall-abercrombies-note",
@@ -26431,7 +26432,8 @@
 					"kind": "in-game-check",
 					"ref": "A player found Sirra Von'Indi (268) in the side room of Darkshire's town hall, December 2026."
 				}
-			]
+			],
+			"pr": 7462
 		}
 	]
 }
