@@ -323,7 +323,7 @@ fn cozzles_key_waits_for_goblin_sponsorship_on_the_alliance_guide_7402() {
 	// the footlocker, and only with 1182 in the log.
 	let key = step("collect 5851 ");
 	assert_eq!(collects(&key), ["5851", "5852"], "{key}");
-	assert!(has(&key, "when onquest 1182") && tip(&key).contains("Foreman Cozzle"), "{key}");
+	assert!(has(&key, "when !has 5852") && has(&key, "when onquest 1182") && tip(&key).contains("Foreman Cozzle"), "{key}");
 	assert!(!key.lines().any(|l| l.contains("collect 5851") && l.contains(" quest ")), "the arrow would skip the key (#1953): {key}");
 	// The drums and the crystals are for everyone, with no word of Cozzle.
 	let lake = step("collect 277986 ");

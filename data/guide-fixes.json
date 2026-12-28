@@ -13896,6 +13896,20 @@
 			"issue": 7402
 		},
 		{
+			"id": "7402-cozzle-skip-held-blueprints",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1182,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"when": "!has 5852",
+			"note": "With the Fuel Regulator Blueprints in the bags, the player no longer needs the key to the footlocker, even with the quest database off.",
+			"source": [{ "kind": "client", "ref": "Goblin Sponsorship (1182), objective 1: Fuel Regulator Blueprints (5852)" }],
+			"issue": 7402
+		},
+		{
 			"id": "1705-old-habits",
 			"at": {
 				"quest": 98223,
