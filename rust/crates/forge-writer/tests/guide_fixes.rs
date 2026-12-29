@@ -480,3 +480,19 @@ fn black_shield_venom_sacs_loop_over_the_lurker_camps_6748() {
 	apply(&mut alliance, &[file.into()], &HashSet::from([1322]), Some("Alliance"), Records { places: Some(&places), guide_fixes: None }, None);
 	assert_eq!(alliance[file], before);
 }
+
+// Sentinel Elissa Starbreeze (The Tower of Althalaxx) stands on the floor above Terenthis, not beside him.
+#[test]
+fn elissa_starbreeze_is_upstairs_from_terenthis_in_every_guide_that_offers_965() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["at"]["quest"] == 965 && r["at"]["goal"] == "accept").collect::<Vec<_>>() });
+	for (file, offers) in [("forever/alliance/03-darkshore.guide", 2), ("forever/alliance/nightelf/02-darkshore.guide", 1)] {
+		let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+		let mut tree = BTreeMap::from([(file.to_string(), seed)]);
+		apply(&mut tree, &[file.into()], &HashSet::from([965]), Some("Alliance"), Records { places: None, guide_fixes: Some(&fixes) }, None);
+		let notes: Vec<&str> = tree[file].lines().filter(|l| l.trim_start().starts_with("accept 965")).collect();
+		assert_eq!(notes.len(), offers, "{file}: {notes:?}");
+		assert!(notes.iter().all(|l| l.contains("upstairs from Terenthis") && !l.contains("beside")), "{file}: {notes:?}");
+	}
+}
