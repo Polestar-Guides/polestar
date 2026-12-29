@@ -1094,7 +1094,16 @@ test('forever/horde/40-50/04-tanaris.guide and 05-the-hinterlands.guide: final r
 	const flaw = at(hin, 'accept 3442', is('accept', 3442));
 	for (const npc of [5846, 5844]) assert.ok(at(hin, `kill ${npc}`, (g) => g.t === 'kill' && g.npc === npc) < kalaran, `${npc} on the ride from Thorium Point to Velarok`);
 	assert.ok(at(hin, 'kill 5854', (g) => g.t === 'kill' && g.npc === 5854) > flaw, '5854 runs right after Flawless Flame so golems and Golem Oil share one rim loop');
-	assert.deepEqual(compiled(file).steps.filter((step) => step.along).map((step) => step.title), [], 'no "along the way" lists');
+	// #5338 adds one background collection on the next Forge build. Other along lists stay out.
+	const along = compiled(file).steps.filter(step => step.along);
+	const ornaments = list.filter(({ goal }) => goal.quest === 3161 && goal.t === 'collect');
+	if (ornaments.length === 2) {
+		assert.deepEqual(along, [ornaments[0].step]);
+		assert.ok(ornaments[1].s < list[at(list, 'Marvon', is('turnin', 3161))].s);
+	} else {
+		assert.equal(ornaments.length, 1);
+		assert.deepEqual(along, []);
+	}
 	assert.ok(!compiled(file).steps.some((step) => /Kargath|next guide starts/.test(step.note || '')), 'no tip about Kargath or the next guide');
 });
 
@@ -3791,16 +3800,26 @@ test("forever/horde/30-40/04-dustwallow-marsh.guide: Fitz's report: the Invader 
 	);
 });
 
+// The writer test horde_gahzridian_ornaments_on_the_way_5338 checks the generated steps.
+test('Horde Tanaris (#5338) keeps Desert Debris separate and finishes missing ornaments near Marvon', () => {
+	const { fixes } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8'));
+	const route = fixes.filter(f => f.issue === 5338 && f.at.guide === 'forever/horde/40-50/04-tanaris');
+	assert.ok(route.find(f => f.at.quest === 97534)?.split);
+	const finish = route.find(f => f.at.quest === 3161)?.background.finish;
+	assert.deepEqual([finish.map, finish.x, finish.y], [1446, 52.3, 45.3]);
+});
+
 // #5824: Gahz'ridian (3161) mounds reveal the next one nearby when dug. Assert both faction tip overrides in
 // data/guide-fixes.json state this without adding imperative verbs.
 test('data/guide-fixes.json: Gahz\'ridian (3161) tips note that digging one mound reveals the next (#5824)', () => {
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
-	for (const id of ['5824-gahzridian-mound-chain-horde', '5824-gahzridian-mound-chain-alliance']) {
+	for (const id of ['5338-gahzridian-ornaments-horde', '5824-gahzridian-mound-chain-alliance']) {
 		const rec = fixes.find((f) => f.id === id);
 		assert.ok(rec, `missing ${id}`);
 		assert.equal(rec.at && rec.at.quest, 3161);
-		assert.match(rec.tip || '', /next appears nearby/i);
-		assert.doesNotMatch(rec.tip || '', /(?:^|[.!?]\s+)(dig|pick|equip|use|click)\b/i, `${id} keeps tip declarative`);
+		const tip = rec.background?.tip || rec.tip;
+		assert.match(tip, /next appears nearby/i);
+		assert.doesNotMatch(tip, /(?:^|[.!?]\s+)(dig|pick|equip|use|click)\b/i, `${id} keeps tip declarative`);
 	}
 });
 

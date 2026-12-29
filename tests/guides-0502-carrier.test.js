@@ -27,7 +27,7 @@ test('0.5.0.2 guide carrier applies all 9 recorded guide-fix edits directly to t
 
 	// #6307 / #5824: Gahz'ridian tips explain that digging one mound reveals the next nearby
 	const hordeTanaris = readGuide('forever/horde/40-50/04-tanaris.guide');
-	assert.match(hordeTanaris, /when one mound is dug, the next appears nearby/);
+	assert.match(hordeTanaris, /when one mound is dug, the next appears nearby/i);
 	const allianceTanaris = readGuide('forever/alliance/40-50/04-tanaris.guide');
 	assert.match(allianceTanaris, /when one mound is dug, the next appears nearby/);
 
