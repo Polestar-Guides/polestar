@@ -204,3 +204,64 @@ end`,
 	}).emitted;
 	assert.deepEqual(results, [[1, false], [4, false], [1, false], [0, 21], [0, 21]]);
 });
+
+test('Hall of Thanes: pickups on the way in save no return trip (#5416)', (t) => {
+	const { localPacks } = require('./helpers/profile');
+	const packs = localPacks();
+	if (!packs.present.includes('Polestar_Codex')) return t.skip('the Codex is not built');
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', ...packs.stubs], before: packs.before, addons: ['Polestar'], login: true,
+		script: `
+local w, D, E = stub.world, Polestar.Dungeons, Polestar.Engine
+w.race, w.raceName, w.faction, w.class, w.className = "Human", "Human", "Alliance", "PRIEST", "PRIEST"
+w.addMap(1426, { name="Dun Morogh", c=0, left=1802.083, right=-3122.917, top=-3877.083, bottom=-7160.417 })
+w.addMap(1455, { name="Ironforge", c=0, left=-713.591, right=-1504.216, top=-4569.241, bottom=-5096.846 })
+w.setLevel(12)
+Polestar.Set("ui.shown", true)
+D.Load()
+-- Start outside to keep Underground Map first, then visit Ironforge before doing it.
+w.moveTo(1426,64.9,58.5)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(.6)
+assert(D.PickUp("the-hall-of-thanes"))
+w.moveTo(1455,25.51,31.20)
+w.setZone("Ironforge","Ironforge")
+stub.fire("QUEST_LOG_UPDATE")
+local function offers()
+	for i=1,5 do stub.advance(.6) end
+	assert(E.GetStepIndex() == 1)
+	local lines = {}
+	for _,v in ipairs(E.GetWhileHereList()) do
+		if v.here == "take" then lines[#lines+1] = v.hereText end
+	end
+	emit(table.concat(lines," / "))
+end
+offers()
+w.moveTo(1455,33,48.2)
+offers()
+w.moveTo(1455,32.2,44.5)
+offers()`,
+	});
+	assert.equal(emitted[0], '');
+	assert.match(emitted[1], /The Restless Dead/);
+	assert.match(emitted[2], /Important Heirlooms/);
+	assert.doesNotMatch(emitted.slice(1).join(' '), /saves a trip back/);
+});
+
+test('a distant giver or work after the pickup can still cost a separate trip', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'], addons: ['Polestar'],
+		script: `
+local D = Polestar.Dungeons
+Polestar.Compat.MapToWorld = function(map,x,y) return 0,x*10,y*10 end
+local door = { t="goto", entrance=true, run="hall", map=1455, x=28.3, y=47.6 }
+local goals = { { t="accept", map=1455, x=33, y=48.2 } }
+local guide = { dungeon="hall", steps={ {goals=goals}, {goals={door}} } }
+emit(D.PickupAtEntrance(guide,1,1))
+goals[2] = { t="collect", map=1426, x=77.5, y=61.2 }
+emit(D.PickupAtEntrance(guide,1,1))
+goals[2] = nil
+goals[1].x = 42
+emit(D.PickupAtEntrance(guide,1,1))`,
+	});
+	assert.deepEqual(emitted, [true, false, false]);
+});

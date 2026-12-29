@@ -21044,7 +21044,11 @@ function Own.hereFits(s, g, goal, live, shown, nearTo)
 		for _, other in ipairs(liveGoals) do
 			if other.t == "accept" and other.quest == q then return nil end
 		end
-		return "take", 0, Own.hereSoonOf(s, goal, live)
+		-- A final pickup at the dungeon door can wait until the way in.
+		-- As for a stop coming up soon, still show it at the giver.
+		local D = ns.Dungeons
+		local atDoor = D and D.PickupAtEntrance and D.PickupAtEntrance(guide, s, g)
+		return "take", 0, atDoor or Own.hereSoonOf(s, goal, live)
 	end
 	if not (goalApplies(goal) or Own.behindGoal(goal)) or Own.goalSkipped(s, g) or unavailableFor(goal) then return nil end
 	if t == "turnin" then

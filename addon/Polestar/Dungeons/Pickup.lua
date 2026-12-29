@@ -2853,6 +2853,25 @@ local function sameStop(a, b)
 	local d = p and q and yards(p, q)
 	return d ~= nil and d <= SAME_STOP
 end
+
+-- While you're here (#5416): taking a quest early doesn't save the last
+-- stop if its giver is at the entrance the guide still leads to.
+function Dungeons.PickupAtEntrance(guide, s, g)
+	if not guide.dungeon or s ~= #guide.steps - 1 then return false end
+	local door = firstPlaced(guide.steps[s + 1].goals)
+	if not door or not door.entrance or door.run ~= guide.dungeon then return false end
+	-- A step can also contain the work after an accept, away from the door.
+	local goals = guide.steps[s].goals
+	for i = g, #goals do
+		local goal = goals[i]
+		if goal.t ~= "note" then
+			local d = goal.t == "accept" and located(goal) and yards(goal, door)
+			if not d or d > SAME_STOP then return false end
+		end
+	end
+	return true
+end
+
 -- Whether joining the goals `b` to the step of goals `a` would show two accepts of one title at one giver: two
 -- quests of a chain that share a name (Scarlet Monastery's Down the Scarlet Path, 261 then 1052, both from
 -- Brother Anton; Blackrock Depths' A Taste of Flame, 4022 then 4024, from Cyrus Therepentous) stay steps of their
