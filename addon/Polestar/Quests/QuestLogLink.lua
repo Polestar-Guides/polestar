@@ -18,11 +18,12 @@
 --   ns.QuestChatText(questID) -> the client's link to the quest (what a
 --     shift-click in its quest log puts in chat), else its title as plain text
 --     in quote marks; nil when neither can be read
+--   ns.InsertInChat(text) -> true when it went into a chat box: the one being
+--     typed in, or one opened with it
 --   ns.LinkQuestInChat(questID) -> true when it went into a chat box
---     ns.QuestChatText into the chat box being typed in, or a chat box opened
---     with it.
---   ns.QuestLinkMenuItem(questID) -> a W.ShowMenu row "Link in chat" with the
---     gamepad interface (no shift-click there), else nil
+--     ns.QuestChatText through ns.InsertInChat.
+--   ns.QuestLinkMenuItem(questID) -> a W.ShowMenu row "Link in chat", nil without a
+--     quest
 --   ns.QuestRowClick(questID, button) -> true when the click was the quest's
 --     What a row that belongs to a quest does on top of its own clicks: a
 --     middle-click shows it in the quest log, a shift-click (the game's
@@ -57,9 +58,7 @@ function ns.QuestChatText(questID)
 	return nil
 end
 
-function ns.LinkQuestInChat(questID)
-	if type(questID) ~= "number" then return false end
-	local text = ns.QuestChatText(questID)
+function ns.InsertInChat(text)
 	if not text then return false end
 	local insert = (ChatFrameUtil and ChatFrameUtil.InsertLink) or ChatEdit_InsertLink
 	if insert and insert(text) then return true end
@@ -69,8 +68,13 @@ function ns.LinkQuestInChat(questID)
 	return true
 end
 
+function ns.LinkQuestInChat(questID)
+	if type(questID) ~= "number" then return false end
+	return ns.InsertInChat(ns.QuestChatText(questID))
+end
+
 function ns.QuestLinkMenuItem(questID)
-	if type(questID) ~= "number" or not (ns.GamepadUI and ns.GamepadUI()) then return nil end
+	if type(questID) ~= "number" then return nil end
 	return { text = L["Link in chat"], icon = "icon-talk", onClick = function() ns.LinkQuestInChat(questID) end }
 end
 

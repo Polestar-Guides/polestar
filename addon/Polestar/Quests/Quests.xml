@@ -16,5 +16,6 @@
 	<Script file="PartyChat.lua"/>
 	<Script file="GroupFinder.lua"/>
 	<Script file="QuestLogLink.lua"/>
+	<Script file="ShareMenu.lua"/>
 	<Script file="AuctionBuys.lua"/>
 </Ui>
