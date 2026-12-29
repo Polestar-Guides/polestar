@@ -824,3 +824,53 @@ test('Broodling Essence targets the creature before the turn-in, without treatin
 	`);
 	assert.deepEqual(rows, [['Broodling (localized)'], ['Black Broodling'], ['Tinkee Steamboil'], ['Tinkee Steamboil']]);
 });
+
+test('a quest dropper retries and clears a friendly namesake without changing direct NPC collects (#6168)', () => {
+	const rows = run(`
+		set("targetSimple", false)
+		local name = "Ornery Galestrider"
+		q.step({ { t = "collect", quest = 92684, item = 253597, itemName = "Lowlands Galestrider Tenderloin",
+			fromKind = "npc", fromId = 251707, from = name, fromNpcs = { { npc = 251707, npcName = name } } } })
+		for _, button in ipairs({ B.rows[1], PolestarTargetButton, PolestarStepButton }) do
+			local pet = unit(name)
+			world(pet, unit(name, true))
+			local miss = click(button)
+			world(unit(name, true))
+			emit({ miss, pet.mark, click(button) })
+		end
+		q.step({ { t = "collect", item = 950, itemName = "Candle", npc = 300, npcName = "Supplier" } })
+		world(unit("Supplier"))
+		emit(click(B.rows[1]))
+	`);
+	assert.equal(rows.pop().name, 'Supplier');
+	assert.equal(rows.length, 3);
+	for (const [miss, mark, hit] of rows) {
+		assert.deepEqual(outcome(miss), [false, 0, 0]);
+		assert.match(miss.macro, /targetexact \[noharm\] Ornery Galestrider/);
+		assert.equal(mark, 0);
+		assert.equal(hit.name, 'Ornery Galestrider');
+	}
+});
+
+test('quest collects keep suppliers friendly to the player on all three buttons (#6168)', () => {
+	const rows = run(`
+		set("targetSimple", false)
+		for _, source in ipairs({
+			{ "Alliance", 3909, 11243, 7775, "Gregan Brewspewer", "AH" },
+			{ "Alliance", 94897, 266434, 259013, "Resaan Nimbuswalker", "AH" },
+			{ "Horde", 5386, 13546, 11317, "Jinar'Zillen", "H" },
+		}) do
+			local side, quest, item, id, name, faction = unpack(source)
+			UnitFactionGroup = function() return side, side end
+			q.step({ { t = "collect", quest = quest, item = item, itemName = "Quest item",
+				fromKind = "npc", fromId = id, from = name, fromFaction = faction,
+				fromNpcs = { { npc = id, npcName = name } } } })
+			for _, button in ipairs({ B.rows[1], PolestarTargetButton, PolestarStepButton }) do
+				world(unit(name))
+				emit(click(button))
+			end
+		end
+	`);
+	assert.deepEqual(rows.map((hit) => hit.name),
+		['Gregan Brewspewer', 'Resaan Nimbuswalker', "Jinar'Zillen"].flatMap((name) => [name, name, name]));
+});
