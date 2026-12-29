@@ -342,18 +342,19 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- that sells food and drink, arrows, bullets, bows and guns), the auction
 	-- house's (any, the character's side's, the goblins'). Back returns to the
 	-- services.
-	local function openPage(button, entry)
+	local function openPage(button, entry, parent)
 		local Nearby = ns.Nav.nearby
 		local fight = InCombatLockdown and InCombatLockdown()
 		local items = {
-			{ text = L["Back"], icon = "chevron-left", onClick = function() openNearby(button) end },
+			{ text = L["Back"], icon = "chevron-left", onClick = function() if parent then openPage(button, parent) else openNearby(button) end end },
 			{ separator = true },
 		}
-		for _, p in ipairs(entry.page) do
-			local key = p.key
-			items[#items + 1] = { text = p.label, disabled = fight, onClick = function() Nearby.Go(key) end }
+		for _, p in ipairs(Nearby.PageRows(entry, fight)) do
+			local key, child = p.key, p
+			items[#items + 1] = { text = p.page and (p.label .. "  \226\128\186") or p.label, disabled = fight,
+				onClick = function() if child.page then openPage(button, child, entry) else Nearby.Go(key, child.line) end end }
 		end
-		sortGroups(items, 1, #items)
+		if not parent then sortGroups(items, 1, #items) end
 		W.ShowMenu(button, items)
 	end
 
