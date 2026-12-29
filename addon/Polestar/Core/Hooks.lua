@@ -479,13 +479,13 @@ local handleSeq = 0
 local hookedCraft = setmetatable({}, { __mode = "k" })
 local preSeq = setmetatable({}, { __mode = "k" })
 
-local function hookCraftButton(btn, label, getLink)
+local function hookCraftButton(btn, label, getLink, script)
 	if not (btn and btn.HookScript) or hookedCraft[btn] then return end
 	hookedCraft[btn] = true
 	btn:HookScript("PreClick", function(self)
 		preSeq[self] = handleSeq
 	end)
-	btn:HookScript("OnClick", ns.Hook("hook " .. label .. " Hooks", function(self)
+	btn:HookScript(script or "OnClick", ns.Hook("hook " .. label .. " Hooks", function(self)
 		local before = preSeq[self]
 		preSeq[self] = nil
 		if before ~= nil then
@@ -542,6 +542,30 @@ local function hookCraftButtons()
 	end
 end
 
+local function professionReagentLink(self)
+	local reagent = self.GetReagent and self:GetReagent()
+	local id = type(reagent) == "table" and reagent.itemID
+	return type(id) == "number" and id > 0 and ("item:" .. id) or nil
+end
+
+-- PostClick: the form sets each slot's OnClick again whenever it shows a recipe.
+local function hookProfessionSlots(form)
+	local pool = form and form.reagentSlotPool
+	if not (pool and pool.EnumerateActive) then return end
+	for slot in pool:EnumerateActive() do
+		hookCraftButton(slot.Button, "ProfessionsReagentSlot", professionReagentLink, "PostClick")
+	end
+end
+
+local function hookProfessions()
+	local page = _G.ProfessionsFrame and _G.ProfessionsFrame.CraftingPage
+	local form = page and page.SchematicForm
+	if not (form and type(form.Init) == "function" and hooksecurefunc) or hookedCraft[form] then return end
+	hookedCraft[form] = true
+	hooksecurefunc(form, "Init", ns.Hook("hook ProfessionsSchematicForm Hooks", hookProfessionSlots))
+	hookProfessionSlots(form)
+end
+
 installers.click = function()
 	if type(HandleModifiedItemClick) == "function" and hooksecurefunc then
 		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", function(link)
@@ -550,10 +574,13 @@ installers.click = function()
 		end))
 	end
 	hookCraftButtons()
+	hookProfessions()
 	if ns.RegisterEvent then
 		ns.RegisterEvent("ADDON_LOADED", function(_, name)
 			if name == "Blizzard_TradeSkillUI" or name == "Blizzard_CraftUI" then
 				hookCraftButtons()
+			elseif name == "Blizzard_Professions" then
+				hookProfessions()
 			end
 		end)
 	end
