@@ -78,6 +78,27 @@ test('item tooltip wraps a long guide title and step (#5276)', () => {
 	]);
 });
 
+test('tooltip block omits step title when the quest tooltip already names that quest (#7364)', () => {
+	const out = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], login: true, script: `
+		local guide = { id = "free", title = "Free mode", steps = { { title = "The Last Barov", goals = {} } } }
+		stub.qol.engine.itemGuides = {
+			[13469] = { { guide = guide, step = 1 } },
+			[13470] = { { guide = guide, step = 1, title = "Different Step" } },
+		}
+		Polestar.Quests = {
+			IsRunning = function() return true end,
+			ObjectivesForItem = function(id)
+				if id == 13469 or id == 13470 then
+					return { { entry = { title = "The Last Barov" } } }
+				end
+			end,
+		}
+		emit(Polestar.QoL.KeptLines(13469).lines[1][1])
+		emit(Polestar.QoL.KeptLines(13470).lines[1][1])
+	` }).emitted;
+	assert.deepEqual(out, ['Free mode: step 1', 'Free mode: step 1 (Different Step)']);
+});
+
 test('QoL.Kept stays the active guide only: an item of a later guide is listed, not kept', () => {
 	const out = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], login: true, script: `
 		local QoL, q = Polestar.QoL, stub.qol

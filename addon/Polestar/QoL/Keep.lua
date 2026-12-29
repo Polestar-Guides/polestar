@@ -108,6 +108,24 @@ function QoL.MaterialCounts(itemID)
 	return out
 end
 
+-- Quest titles already shown on this item's tooltip by Quests/Tooltips.lua
+-- (avoids repeating the same quest name in "Used in guides:", #7364).
+local function tooltipQuestTitles(itemID)
+	local Q = ns.Quests
+	if not (itemID and Q and Q.ObjectivesForItem and (not Q.IsRunning or Q.IsRunning())) then return nil end
+	local list = Q.ObjectivesForItem(itemID)
+	if not list then return nil end
+	local titles
+	for i = 1, #list do
+		local t = list[i].entry and list[i].entry.title
+		if type(t) == "string" and t ~= "" then
+			titles = titles or {}
+			titles[t] = true
+		end
+	end
+	return titles
+end
+
 -- The tooltip block for itemID: every guide whose steps use it, the active
 -- one (with its step) first, then those ahead (Engine.ItemGuides).
 -- -> { header = { text, r, g, b }, lines = { { text, r, g, b }, ... } } | nil
@@ -121,7 +139,8 @@ function QoL.KeptLines(itemID)
 	local E = ns.Engine
 	local list = itemID and E and E.ItemGuides and E.ItemGuides(itemID)
 	local palette = ns.Theme and ns.Theme.Palette and ns.Theme.Palette()
-	local cached = list and blocks[list]
+	local shownTitles = tooltipQuestTitles(itemID)
+	local cached = not shownTitles and list and blocks[list]
 	if cached and cached.palette == palette and cached.merchant == atMerchant then return cached end
 	local counts = QoL.MaterialCounts(itemID)
 	local running = counts and E.GetGuide and E.GetGuide()
@@ -143,13 +162,14 @@ function QoL.KeptLines(itemID)
 		local s = e.step
 		if s then
 			-- The step as the player counts it (#942: steps not theirs left out)
-			-- and its title when it has one.
+			-- and its title when it has one (unless the quest tooltip already names it, #7364).
 			local step = g.steps and g.steps[s]
 			local title = e.title or step and type(step.title) == "string" and step.title ~= "" and step.title or nil
+			if title and shownTitles and shownTitles[title] then title = nil end
 			if title then title = shortTitle(title) end
 			if E.StepNumberOf then s = E.StepNumberOf(g, s) end
 			text = title and format(L["%s: step %d (%s)"], text, s, title) or format(L["%s: step %d"], text, s)
-		elseif e.title then
+		elseif e.title and not (shownTitles and shownTitles[e.title]) then
 			text = text .. " (" .. shortTitle(e.title) .. ")"
 		end
 		if e.count and e.count > 1 then text = text .. " x" .. e.count end
@@ -176,7 +196,7 @@ function QoL.KeptLines(itemID)
 	end
 	local block = { header = header, lines = lines, palette = palette, merchant = atMerchant }
 	local guide = E.GetGuide and E.GetGuide()
-	if not (guide and guide.sections) then blocks[list] = block end
+	if not shownTitles and not (guide and guide.sections) then blocks[list] = block end
 	return block
 end
 
