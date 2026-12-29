@@ -20,7 +20,7 @@ return {
 
 	-- Step 3: Hulfdan Blackbeard
 	-- {npc:5165} Hulfdan Blackbeard · {object:32383} Forlorn Cavern · {area:2257} Deeprun Tram · {zone:1453} Stormwind
-	["{npc:5165} is in the house with a shady dealer outside, in the {object:32383}, down the stairs. Then fly or take the {area:2257} to {zone:1453}."] = "",
+	["{npc:5165} is in the house with a shady dealer outside, in the {object:32383}, down the stairs. Then fly or take the {area:2257} to {zone:1453}."] = "В районе {object:32383} войдите в дом, у которого стоит сомнительный торговец, и спуститесь по лестнице: внизу вас ждёт {npc:5165}. Затем летите в город {zone:1453} или воспользуйтесь транспортом «{area:2257}».",
 
 	-- Step 4: Erion Shadewhisper (Dolanaar)
 	-- {npc:3599} Jannok Breezesong · {area:186} Dolanaar · {quest:2259} Erion Shadewhisper · {zone:1457} Darnassus
@@ -28,19 +28,19 @@ return {
 
 	-- Step 5: Erion Shadewhisper
 	-- {npc:4214} Erion Shadewhisper · {area:1658} Cenarion Enclave · {area:702} Rut'theran Village · {area:442} Auberdine · {area:17203} Stormwind Harbor
-	["{npc:4214} stands in the {area:1658}. Then the boat from {area:702} to {area:442}, and the boat from {area:442} to {area:17203}."] = "",
+	["{npc:4214} stands in the {area:1658}. Then the boat from {area:702} to {area:442}, and the boat from {area:442} to {area:17203}."] = "{npc:4214} стоит в районе {area:1658}. Затем садитесь на корабль по маршруту {area:702} — {area:442}, а там пересядьте на корабль по маршруту {area:442} — {area:17203}.",
 
 	-- Step 6: Renzik "The Shiv"
 	-- {npc:6946} Renzik "The Shiv" · {quest:2300} SI:7 · {object:2100} Old Town · {spell:1804} Pick Lock · {npc:13283} Lord Tony Romano
-	["{npc:6946} stands upstairs in the {quest:2300} building in {object:2100}, behind the rogue trainers. Before you leave: if you lack {spell:1804}, {npc:13283} in the {quest:2300} building teaches it; Lockpicking is the test of the next quest."] = "",
+	["{npc:6946} stands upstairs in the {quest:2300} building in {object:2100}, behind the rogue trainers. Before you leave: if you lack {spell:1804}, {npc:13283} in the {quest:2300} building teaches it; Lockpicking is the test of the next quest."] = "В районе {object:2100} войдите в здание {quest:2300} и поднимитесь наверх: за учителями разбойников стоит {npc:6946}. Перед уходом проверьте, изучена ли у вас способность «{spell:1804}». Если нет, ей обучает {npc:13283} в здании {quest:2300}. В следующем задании проверят ваш навык вскрытия замков.",
 
 	-- Step 7: Lucius
 	-- {zone:1429} Elwynn Forest · {area:69} Lakeshire · {npc:6966} Lucius · {item:5060} Thieves' Tools · {npc:3090} Gerald Crawley · {spell:1804} Pick Lock
-	["Head east through {zone:1429} into Redridge, or fly to {area:69}. {npc:6966} stands on a crate on one of the {area:69} docks, south of town; he gives you {item:5060} with the job ({npc:3090} in {area:69} sells more). {spell:1804} does not work without the tools in your bags."] = "",
+	["Head east through {zone:1429} into Redridge, or fly to {area:69}. {npc:6966} stands on a crate on one of the {area:69} docks, south of town; he gives you {item:5060} with the job ({npc:3090} in {area:69} sells more). {spell:1804} does not work without the tools in your bags."] = "Идите на восток через {zone:1429} в Красногорье или летите в посёлок {area:69}. На одной из пристаней посёлка {area:69}, к югу от него, на ящике стоит {npc:6966}. Вместе с заданием вы получите {item:5060}. Если понадобятся ещё, их продаёт {npc:3090} в посёлке {area:69}. Способность «{spell:1804}» не работает без отмычек в сумках.",
 
 	-- Step 8: Alther's Mill
 	-- {quest:2282} Alther's Mill · {area:69} Lakeshire · {object:121264} Lucius's Lockbox
-	["{quest:2282} stands east of {area:69}, up off the road; Blackrock orcs roam near it. Inside, the Practice Lockboxes come back almost at once: pick them until {object:121264} opens for you (about 25 Lockpicking). Your Lockpicking cap rises 5 per level, so a low character may stall. Some boxes are trapped (a frost trap, for one); the skill still goes up. On Forever level 20 spiders wander near the boxes: clear them first or bring a friend. The lockbox always holds the token and is back two seconds after use. Practise on while it still gives skill: the next class quest needs about 75."] = "",
+	["{quest:2282} stands east of {area:69}, up off the road; Blackrock orcs roam near it. Inside, the Practice Lockboxes come back almost at once: pick them until {object:121264} opens for you (about 25 Lockpicking). Your Lockpicking cap rises 5 per level, so a low character may stall. Some boxes are trapped (a frost trap, for one); the skill still goes up. On Forever level 20 spiders wander near the boxes: clear them first or bring a friend. The lockbox always holds the token and is back two seconds after use. Practise on while it still gives skill: the next class quest needs about 75."] = "{quest:2282} стоит на возвышении в стороне от дороги, к востоку от посёлка {area:69}. Рядом бродят орки из клана Черной горы. Внутри почти сразу появляются новые тренировочные сундуки. Вскрывайте их, пока вам не поддастся {object:121264} (нужно около 25 очков вскрытия замков). Предел навыка растёт на 5 за уровень, поэтому на низком уровне можно в него упереться. В некоторых сундуках есть ловушки, например ледяная, но навык всё равно растёт. На Forever возле сундуков бродят пауки 20-го уровня: сначала убейте их или возьмите с собой друга. В сундуке всегда есть жетон; после использования сундук появляется снова через 2 секунды. Продолжайте тренироваться, пока навык растёт: для следующего классового задания нужно около 75 очков.",
 
 	-- Step 9: Back to Lucius
 	-- {npc:6966} Lucius

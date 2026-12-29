@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Durotar Supply and Logistics
 	-- {zone:1413} Barrens · {npc:256400} Okamache · {npc:10636} Pack Kodo · {faction:2587} Durotar Supply and Logistics · {item:280179} Shipping Label
-	["The camp stands just outside the west gate of the Crossroads in the {zone:1413}. {npc:256400} sells the {npc:10636} only once you are Exalted with {faction:2587}, and it costs 6,000 Merchant's Favor. Crates pay only Favor (about 15 a crate return); the reputation comes from Craftsman's Writs and the one-time {item:280179}, so follow the Supply Factions Reputation guide and keep 6,000 Favor aside."] = "",
+	["The camp stands just outside the west gate of the Crossroads in the {zone:1413}. {npc:256400} sells the {npc:10636} only once you are Exalted with {faction:2587}, and it costs 6,000 Merchant's Favor. Crates pay only Favor (about 15 a crate return); the reputation comes from Craftsman's Writs and the one-time {item:280179}, so follow the Supply Factions Reputation guide and keep 6,000 Favor aside."] = "Лагерь стоит сразу за западными воротами Перекрестка (зона: {zone:1413}). Продавец — {npc:256400}. Транспорт {npc:10636} стоит 6000 знаков благосклонности торговца и доступен только при превознесении с фракцией «{faction:2587}». За сдачу ящика дают только знаки, около 15 за ящик. Репутацию дают за ремесленные задания и один раз за предмет «{item:280179}». Следуйте гайду по репутации с фракциями снабжения и отложите 6000 знаков.",
 	-- {faction:2587} Durotar Supply and Logistics
 	["{faction:2587} camp"] = "Лагерь «{faction:2587}»",
 

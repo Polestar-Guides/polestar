@@ -26,13 +26,13 @@ return {
 	-- Step 4: The Infernal Orb
 	-- {area:602} Mannoroc Coven · {zone:1443} Desolace · {area:2408} Shadowprey Village · {item:7291} Infernal Orb · {spell:686} Shadow Bolt · {zone:1412} Mulgore · {zone:1456} Thunder Bluff
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner · Nether Maidens = {npc:4679} Nether Maiden
-	["The Burning Blade Summoners (level 38-39, not elite) work the {area:602} in southern {zone:1443}, east of {area:2408}, and every one carries an {item:7291}. They cast {spell:686} from 40 yards, keep an imp at their side and run for help at low health; Nether Maidens patrol the pillared ruin beside them, so pull with care. Horde mages: one more summoner stands alone in western {zone:1412}, south-west of {zone:1456}."] = "",
+	["The Burning Blade Summoners (level 38-39, not elite) work the {area:602} in southern {zone:1443}, east of {area:2408}, and every one carries an {item:7291}. They cast {spell:686} from 40 yards, keep an imp at their side and run for help at low health; Nether Maidens patrol the pillared ruin beside them, so pull with care. Horde mages: one more summoner stands alone in western {zone:1412}, south-west of {zone:1456}."] = "Призыватели из клана Пылающего Клинка (38–39-й уровень, не элита) обитают на юге зоны {zone:1443}. Ищите их в местности «{area:602}», восточнее поселения «{area:2408}». У каждого есть {item:7291}. Они применяют заклинание «{spell:686}» с 40 м, держат при себе беса и бегут за помощью, когда у них мало здоровья. В руинах с колоннами рядом патрулируют девы Пустоты, так что выманивайте призывателей осторожно. Магам Орды: ещё один призыватель стоит в одиночестве на западе зоны {zone:1412}, к юго-западу от города {zone:1456}.",
 
 	-- Step 5: The Exorcism
 	-- {npc:6546} Tabetha · {quest:1955} The Exorcism · {npc:6549} Demon of the Orb
 	["Back at {npc:6546}'s. Hand in the orb now; {quest:1955} waits for level 40. Kill the critters around the cottage first: they join the fight. Accepting {quest:1955} starts a 3 minute timer, and {npc:6546} calls the {npc:6549} out in her garden: a level 40 elite that resists many spells, roots and slows. Grouping up is encouraged: a mage of 40 may need help or potions, at about 45 it is soloable. You can pull it from range from the dock. The timer keeps running after it dies, so hand the quest in straight away. If time runs out, abandon the quest and take it again; she calls the demon again."] = "Снова у NPC {npc:6546}. Сдайте сферу сейчас; {quest:1955} ждет 40-го уровня. Сначала убейте зверьков вокруг хижины: они вступают в бой. Когда вы берете {quest:1955}, запускается 3-минутный таймер, и {npc:6546} вызывает в своем саду противника {npc:6549}: элитного противника 40-го уровня, устойчивого ко многим заклинаниям, обездвиживанию и замедлению. Лучше собрать группу: магу 40-го уровня может понадобиться помощь или зелья, примерно с 45-го его можно убить в одиночку. Его можно выманить издалека с причала. Таймер продолжает идти после его смерти, поэтому сдайте задание сразу. Если время вышло, откажитесь от задания и возьмите его снова; она снова вызовет демона.",
 	-- {npc:6549} Demon of the Orb
-	["{npc:6549} (elite, 40)"] = "",
+	["{npc:6549} (elite, 40)"] = "{npc:6549} (элита, 40-й уровень)",
 
 	-- Step 6: Power in Uldaman
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {area:1898} Dustwind Gulch · {npc:7023} Obsidian Sentinel · {npc:7209} Obsidian Shard
@@ -40,13 +40,13 @@ return {
 
 	-- Step 7: Mana Surges
 	-- {npc:6546} Tabetha · {quest:1957} Mana Surges · {spell:403} Lightning Bolt
-	["Back to {npc:6546}. Accepting {quest:1957} opens a rift beside her cottage and starts a 10 minute timer: twelve {quest:1957} (level 40, Shock and {spell:403}) come out about four at a time. Attacking one does not pull the rest. Standing at the edge of the field draws them all; the tree south-west of it is out of their reach but in your spell range. Kill twelve and hand in before the timer runs out."] = "",
+	["Back to {npc:6546}. Accepting {quest:1957} opens a rift beside her cottage and starts a 10 minute timer: twelve {quest:1957} (level 40, Shock and {spell:403}) come out about four at a time. Attacking one does not pull the rest. Standing at the edge of the field draws them all; the tree south-west of it is out of their reach but in your spell range. Kill twelve and hand in before the timer runs out."] = "Вернитесь к хозяйке домика — вас ждёт {npc:6546}. Как только вы примете задание «{quest:1957}», рядом с домиком откроется разлом и начнётся отсчёт 10 минут. Из разлома выйдут двенадцать противников «{quest:1957}», примерно по четыре за раз (40-й уровень, способности — «Шок» и «{spell:403}»). Если атаковать одного, остальные не вступят в бой. Но если встать на краю поля, на вас нападут все. Встаньте у дерева к юго-западу от поля: там они вас не достанут, а ваши заклинания до них добьют. Убейте двенадцать и сдайте задание, пока не истекло время.",
 	-- {quest:1958} Celestial Power · {item:7515} Celestial Orb · {item:9517} Celestial Stave
-	["{quest:1958}: the {item:7515} (off-hand) or the {item:9517}"] = "",
+	["{quest:1958}: the {item:7515} (off-hand) or the {item:9517}"] = "{quest:1958}. Награда на выбор: {item:7515} (левая рука) или {item:9517}.",
 
 	-- Step 8: Tabetha's Task (optional)
 	-- {quest:2861} Tabetha's Task
-	["{quest:2861} (optional)"] = "",
+	["{quest:2861} (optional)"] = "{quest:2861} (необязательно)",
 	-- {npc:6546} Tabetha · {npc:5497} Jennea Cannon · {npc:4568} Anastasia Hartwell · {npc:5885} Deino · {quest:2861} Tabetha's Task · {quest:2846} Tiara of the Deep · {npc:7795} Hydromancer Velratha · {area:978} Zul'Farrak · {zone:1446} Tanaris · {item:9527} Spellshifter Rod · {item:9531} Gemshale Pauldrons
 	["At 40 the mage trainers who send you to {npc:6546} ({npc:5497}, Bink, {npc:4568}, {npc:5885}) also have {quest:2861}, a quest any class can do. {npc:6546} then wants the {quest:2846} from {npc:7795}, a level 46 elite naga in {area:978}, the troll dungeon in north-western {zone:1446}: a group of five, level 44-54. The reward window shows the {item:9527} and the {item:9531}."] = "На 40-м уровне у учителей магов, которые отправляют вас к NPC {npc:6546} ({npc:5497}, Бинк, {npc:4568}, {npc:5885}), есть и задание {quest:2861}, которое может выполнить любой класс. Затем {npc:6546} просит добыть {quest:2846}: ее носит {npc:7795}, элитная нага 46-го уровня в подземелье троллей {area:978} на северо-западе зоны {zone:1446}: группа из пяти человек, 44-54 уровень. В окне награды – {item:9527} и {item:9531}.",
 

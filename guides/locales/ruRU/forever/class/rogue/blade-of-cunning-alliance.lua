@@ -17,11 +17,11 @@ return {
 
 	-- Step 2: Master Mathias Shaw
 	-- {zone:1453} Stormwind · {object:2100} Old Town
-	["Head north to {zone:1453}. Shaw stands upstairs in the SI:7 building in {object:2100} (the quest says the Barracks; it means SI:7)."] = "",
+	["Head north to {zone:1453}. Shaw stands upstairs in the SI:7 building in {object:2100} (the quest says the Barracks; it means SI:7)."] = "Идите на север в город {zone:1453}. Шоу стоит на верхнем этаже здания ШРУ (район {object:2100}). В задании сказано «казармы», но имеется в виду ШРУ.",
 
 	-- Step 3: Defias Dockmaster
 	-- {npc:6846} Defias Dockmaster · {area:797} Jerod's Landing · {area:87} Goldshire · {spell:921} Pick Pocket · {spell:2070} Sap
-	["The {npc:6846} (level 10, a goblin) works in the dock house at {area:797}, on the river at Elwynn's southern edge, south of {area:87}. Stealth in and {spell:921} him from behind: the schedule never drops from his corpse. Do not open with {spell:2070} or a fight: he calls in three waves of bodyguards. Keep away from the fireplaces in the house; they burn you out of stealth. He is back 2 to 5 minutes after a death."] = "",
+	["The {npc:6846} (level 10, a goblin) works in the dock house at {area:797}, on the river at Elwynn's southern edge, south of {area:87}. Stealth in and {spell:921} him from behind: the schedule never drops from his corpse. Do not open with {spell:2070} or a fight: he calls in three waves of bodyguards. Keep away from the fireplaces in the house; they burn you out of stealth. He is back 2 to 5 minutes after a death."] = "{npc:6846} — гоблин 10-го уровня. Он работает в доме у пристани ({area:797}), на реке у южной границы Элвиннского леса. Ориентир — {area:87}: пристань южнее. Войдите в режиме незаметности, подкрадитесь к гоблину сзади и примените «{spell:921}»: с трупа расписание не выпадает. Не начинайте с приёма «{spell:2070}» и не вступайте в бой: он вызовет три волны телохранителей. Держитесь подальше от каминов в доме: огонь выведет вас из незаметности. После смерти гоблин появится снова через 2–5 минут.",
 	-- {spell:921} Pick Pocket · {npc:6846} Defias Dockmaster · {item:7675} Defias Shipping Schedule
 	["{spell:921} the {npc:6846} for the {item:7675}"] = "{spell:921}: {npc:6846} – {item:7675}",
 
@@ -36,11 +36,11 @@ return {
 
 	-- Step 6: Hulfdan Blackbeard
 	-- {npc:5165} Hulfdan Blackbeard · {object:32383} Forlorn Cavern · {zone:1455} Ironforge
-	["{npc:5165} is in the {object:32383}, the rogue quarter in the north of {zone:1455}: go into the building with a shady dealer outside and down the stairs."] = "",
+	["{npc:5165} is in the {object:32383}, the rogue quarter in the north of {zone:1455}: go into the building with a shady dealer outside and down the stairs."] = "На севере города {zone:1455} найдите квартал разбойников — {object:32383}. Войдите в здание, у которого стоит сомнительный торговец, и спуститесь по лестнице: внизу вас ждёт {npc:5165}.",
 
 	-- Step 7: Onin MacHammar
 	-- {area:133} Gnomeregan · {npc:6886} Onin MacHammar · {npc:1211} Leper Gnome
-	["Head west to {area:133}. Beside the road to its entrance stands a wooden spiral tower: {npc:6886} waits stealthed on the top platform, next to a level 10 {npc:1211}, so you only see him up close."] = "",
+	["Head west to {area:133}. Beside the road to its entrance stands a wooden spiral tower: {npc:6886} waits stealthed on the top platform, next to a level 10 {npc:1211}, so you only see him up close."] = "Направляйтесь на запад, к {area:133}. У дороги ко входу стоит деревянная башня с винтовой лестницей. На верхней площадке в незаметности ждёт {npc:6886}, рядом — {npc:1211} 10-го уровня. Увидеть его можно только вблизи.",
 
 	-- Step 8: Back to Hulfdan Blackbeard
 	-- {npc:5165} Hulfdan Blackbeard
@@ -52,11 +52,11 @@ return {
 
 	-- Step 10: Syurna
 	-- {zone:1457} Darnassus · {npc:4163} Syurna · {area:1658} Cenarion Enclave
-	["Head west to {zone:1457}. {npc:4163} is below ground in the {area:1658}: the way down is the opening at the foot of the split tree left of the Arch Druid's tree, near the nightsaber trainer. Her map marker shows above ground."] = "",
+	["Head west to {zone:1457}. {npc:4163} is below ground in the {area:1658}: the way down is the opening at the foot of the split tree left of the Arch Druid's tree, near the nightsaber trainer. Her map marker shows above ground."] = "Направляйтесь на запад, в город {zone:1457}. В районе {area:1658} под землёй вас ждёт {npc:4163}, хотя её метка на карте видна на поверхности. Чтобы спуститься, найдите расщеплённое дерево слева от дерева верховного друида, возле учителя верховой езды на ночных саблезубах. Вход — у основания ствола.",
 
 	-- Step 11: Sethir the Ancient
 	-- {npc:6909} Sethir the Ancient · {area:264} Oracle Glade · {spell:2983} Sprint
-	["{npc:6909} (level 12 satyr) lives out on a great branch north of the {area:264}: go through the V-shaped gap in the wall north of the glade and out along the branch. Pick his pocket for the journal; killing him does not give it, and a fight brings out three Minions of Sethir. He walks between the main branch and a side branch: wait stealthed at the far end of the main branch and pick him from behind when he comes back. Then {spell:2983} away. He is back 8 1/2 minutes after a death."] = "",
+	["{npc:6909} (level 12 satyr) lives out on a great branch north of the {area:264}: go through the V-shaped gap in the wall north of the glade and out along the branch. Pick his pocket for the journal; killing him does not give it, and a fight brings out three Minions of Sethir. He walks between the main branch and a side branch: wait stealthed at the far end of the main branch and pick him from behind when he comes back. Then {spell:2983} away. He is back 8 1/2 minutes after a death."] = "{npc:6909} — сатир 12-го уровня. Он живёт на огромной ветви к северу от места {area:264}. Пройдите через V-образную брешь в стене к северу от поляны и двигайтесь по ветви. Выкрадите журнал у него из кармана: с убитого журнал не падает, а при вступлении в бой появляются три прислужника Сетира. Сатир ходит с основной ветви на боковую и обратно. Дождитесь его в незаметности на дальнем конце основной ветви и обшарьте карманы со спины, когда он вернётся. Затем используйте {spell:2983} и убегайте. После смерти сатир появляется через 8 минут 30 секунд.",
 	-- {item:7737} Sethir's Journal
 	["Pick Pocket Sethir the Ancient for {item:7737}"] = "Обчистите карманы Сетира Древнего: {item:7737}",
 

@@ -11,24 +11,24 @@ return {
 	["A new look for {spell:118}: it turns the target into a pig rather than a sheep."] = "Новый вид заклинания «{spell:118}»: цель становится свиньей, а не овцой.",
 
 	-- Step 1: Xylem's tower
-	["Xylem's tower"] = "",
+	["Xylem's tower"] = "Башня Ксилема",
 	-- {area:3137} Talrendis Point · {area:1237} Valormok · {npc:8395} Sanath Lim-yo · {npc:8379} Archmage Xylem · {zone:1447} Azshara · {area:1221} Ruins of Eldarath
 	["Fly to {area:3137} (Alliance) or {area:1237} (Horde). {npc:8395} camps below {npc:8379}'s tower, a short way east of {area:1237}: from the fork of {zone:1447}'s main road at the {area:1221}, head straight north to the cliffs. Dismount, and he teleports you up; a trail climbs to the Archmage at the top of the tower."] = "Летите в {area:3137} (Альянс) или {area:1237} (Орда). {npc:8395} разбил лагерь под башней, где живет {npc:8379}, недалеко к востоку от места {area:1237}: от развилки главной дороги зоны {zone:1447} у места {area:1221} идите прямо на север к скалам. Слезьте с транспорта, и он телепортирует вас наверх; тропа ведет к верховному магу на вершине башни.",
 
 	-- Step 2: Scalebeard
 	-- {quest:90789} Scalebeard · {item:23250} Prismatic Shell
-	["{quest:90789} (level 55) drops the {item:23250}; the arrow leads to where it spawns."] = "",
+	["{quest:90789} (level 55) drops the {item:23250}; the arrow leads to where it spawns."] = "{quest:90789} (55-й уровень) — цель, с которой выпадает {item:23250}. Стрелка указывает место её появления.",
 
 	-- Step 3: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
-	["Back to {npc:8395} and up to the tower. Xylem hands the shell back with the next quest: keep it in your bags."] = "",
+	["Back to {npc:8395} and up to the tower. Xylem hands the shell back with the next quest: keep it in your bags."] = "Вернитесь туда, где стоит {npc:8395}, и поднимитесь в башню. Вместе со следующим заданием Ксилем вернёт вам раковину: оставьте её в сумках.",
 
 	-- Step 4: Polymorph Clones
 	-- plural, as words: Polymorph Clones = {npc:16479} Polymorph Clone
 	["Polymorph Clones"] = "Клонированные овцы",
 	-- {area:1221} Ruins of Eldarath · {spell:118} Polymorph · {spell:122} Frost Nova · {spell:1449} Arcane Explosion
 	-- plural, as words: Polymorph Clones = {npc:16479} Polymorph Clone
-	["Back to the {area:1221}, full of Spitelash naga. Cast your sheep {spell:118} (the turtle one does nothing) on a naga and wait a few seconds: it splits into two to six Polymorph Clones of about 150 health that run off fast. Stand next to the sheep and hit them the moment they appear with {spell:122} and {spell:1449}. Fifty clones are needed, so it takes a while; not in a raid group."] = "",
+	["Back to the {area:1221}, full of Spitelash naga. Cast your sheep {spell:118} (the turtle one does nothing) on a naga and wait a few seconds: it splits into two to six Polymorph Clones of about 150 health that run off fast. Stand next to the sheep and hit them the moment they appear with {spell:122} and {spell:1449}. Fifty clones are needed, so it takes a while; not in a raid group."] = "Вернитесь в локацию {area:1221}, где полно наг из клана Зловещего Хвоста. Наложите на нагу {spell:118}, чтобы превратить её в овцу (черепаха не подойдёт), и подождите несколько секунд. Из неё появятся от двух до шести превращённых клонов, у каждого около 150 здоровья. Они быстро разбегаются, поэтому встаньте рядом с овцой и, как только клоны появятся, сразу используйте {spell:122} и {spell:1449}. Нужно убить пятьдесят клонов, так что это займёт время. Не делайте это в рейдовой группе.",
 
 	-- Step 5: Fragmented Magic
 	-- {npc:8395} Sanath Lim-yo

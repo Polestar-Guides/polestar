@@ -12,7 +12,7 @@ return {
 
 	-- Step 1: Xan'tish
 	-- {npc:8404} Xan'tish · {object:172961} Valley of Spirits · {item:280703} Jungle Boa
-	["{npc:8404}, the snake vendor, walks with his three snakes: from the {object:172961} north along the city's west side to the battleground emissaries and back. The waypoint is where his walk starts; if he is not there, follow the road north. He sells four snakes (50s each); the {item:280703} is new in Forever. Each pet item teaches its companion when you use it; the goals stay ticked afterwards."] = "",
+	["{npc:8404}, the snake vendor, walks with his three snakes: from the {object:172961} north along the city's west side to the battleground emissaries and back. The waypoint is where his walk starts; if he is not there, follow the road north. He sells four snakes (50s each); the {item:280703} is new in Forever. Each pet item teaches its companion when you use it; the goals stay ticked afterwards."] = "{npc:8404} торгует змеями и гуляет с тремя из них. Начало маршрута — {object:172961}. Оттуда он идёт на север вдоль западной стороны города до эмиссаров полей боя, а затем возвращается тем же путём. Путевая точка отмечает начало маршрута. Если торговца там нет, идите по дороге на север. Он продаёт четыре вида змей по 50 серебряных. Новинка в Forever — {item:280703}. Используйте каждый предмет, чтобы получить соответствующего спутника. После этого цели останутся отмеченными как выполненные.",
 	-- {item:10360} Black Kingsnake
 	["{item:10360}, 50s"] = "{item:10360}, 50 с.",
 	-- {item:10361} Brown Snake

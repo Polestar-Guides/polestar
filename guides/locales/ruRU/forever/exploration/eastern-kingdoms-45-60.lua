@@ -30,11 +30,11 @@ return {
 	-- Step 3: Searing Gorge
 	["7 areas to discover here, levels 43-56."] = "Здесь нужно открыть 7 местностей, 43-56 уровни.",
 	-- {zone:1418} Badlands · {area:340} Kargath · {zone:1427} Searing Gorge
-	["The way in on foot is from the western {zone:1418}: the path by {area:340} climbs west into the {zone:1427}."] = "",
+	["The way in on foot is from the western {zone:1418}: the path by {area:340} climbs west into the {zone:1427}."] = "Пеший путь начинается на западе зоны {zone:1418}. Ориентир — {area:340}: рядом начинается тропа, которая поднимается на запад в зону {zone:1427}.",
 	-- {area:144} Thelsamar · {zone:1432} Loch Modan · {zone:1418} Badlands · {area:340} Kargath
-	["Fly to {area:144} and ride south through {zone:1432} into the {zone:1418}, then west to {area:340} (Horde guards)."] = "",
+	["Fly to {area:144} and ride south through {zone:1432} into the {zone:1418}, then west to {area:340} (Horde guards)."] = "Летите до точки {area:144} и езжайте на юг через зону {zone:1432} в зону {zone:1418}. Затем поверните на запад. Ваша цель — {area:340} (там стража Орды).",
 	-- {area:340} Kargath · {zone:1418} Badlands
-	["Fly to {area:340} in the {zone:1418}."] = "",
+	["Fly to {area:340} in the {zone:1418}."] = "Летите до точки {area:340} в зоне {zone:1418}.",
 	-- {area:1446} Thorium Point · {npc:2941} Lanie Reed
 	["Flight path here: {area:1446} ({npc:2941})."] = "Маршрут полета здесь: {area:1446} ({npc:2941}).",
 	-- {area:1446} Thorium Point
@@ -53,13 +53,13 @@ return {
 	-- Step 6: Deadwind Pass
 	["3 areas to discover here, levels 50-60."] = "Здесь нужно открыть 3 местности, 50-60 уровни.",
 	-- {zone:1428} Burning Steppes · {zone:1433} Redridge Mountains · {area:1002} Three Corners · {zone:1431} Duskwood · {area:42} Darkshire · {zone:1430} Deadwind Pass
-	["Take the pass south from the {zone:1428} into the {zone:1433}, follow the road south-west through {area:1002} into {zone:1431} and east past {area:42} into {zone:1430}."] = "",
+	["Take the pass south from the {zone:1428} into the {zone:1433}, follow the road south-west through {area:1002} into {zone:1431} and east past {area:42} into {zone:1430}."] = "Из зоны {zone:1428} идите через перевал на юг в зону {zone:1433}. Дальше держитесь дороги на юго-запад через перекресток {area:1002} в зону {zone:1431}. Оттуда идите на восток: миновав поселение {area:42}, вы попадете в зону {zone:1430}.",
 	["high-level undead around the tower: discover it from the road"] = "вокруг башни нежить высокого уровня: откройте местность с дороги",
 
 	-- Step 7: Blasted Lands (1/2)
 	["9 areas to discover here, levels 46-63."] = "Здесь нужно открыть 9 местностей, 46-63 уровни.",
 	-- {zone:1430} Deadwind Pass · {zone:1435} Swamp of Sorrows · {zone:1419} Blasted Lands · {area:1438} Nethergarde Keep
-	["Ride east out of {zone:1430} into the {zone:1435} and take the road south into the {zone:1419}; {area:1438} (Alliance) stands just inside."] = "",
+	["Ride east out of {zone:1430} into the {zone:1435} and take the road south into the {zone:1419}; {area:1438} (Alliance) stands just inside."] = "Из зоны {zone:1430} езжайте на восток в зону {zone:1435}, затем по дороге на юг в зону {zone:1419}. Сразу за границей стоит {area:1438} (Альянс).",
 	-- {area:1438} Nethergarde Keep · {npc:8609} Alexandra Constantine
 	["Flight path here: {area:1438} ({npc:8609})."] = "Маршрут полета здесь: {area:1438} ({npc:8609}).",
 	["level 63 area, well above this guide's range"] = "местность 63-го уровня, намного выше диапазона этого гайда",

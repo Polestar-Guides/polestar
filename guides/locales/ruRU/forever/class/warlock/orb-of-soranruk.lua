@@ -11,19 +11,19 @@ return {
 
 	-- Step 1: Doan Karhan
 	-- {npc:6247} Doan Karhan · {npc:6244} Takar the Seer · {area:378} Camp Taurajo · {zone:1413} Barrens · {area:392} Ratchet · {area:2797} Blackfathom Deeps · {area:236} Shadowfang Keep
-	["{npc:6247} camps beside {npc:6244}, at a tent just north-east of {area:378} in the southern {zone:1413}. Alliance warlocks reach him from {area:392} or Theramore; Horde ones head south from the Crossroads. He wants fragments from two dungeons: take the quest before your {area:2797} and {area:236} runs."] = "",
+	["{npc:6247} camps beside {npc:6244}, at a tent just north-east of {area:378} in the southern {zone:1413}. Alliance warlocks reach him from {area:392} or Theramore; Horde ones head south from the Crossroads. He wants fragments from two dungeons: take the quest before your {area:2797} and {area:236} runs."] = "{npc:6247} и {npc:6244} стоят у палатки чуть северо-восточнее места {area:378}, на юге зоны {zone:1413}. Чернокнижники Альянса могут добраться туда из города {area:392} или из Терамора. За Орду идите на юг от Перекрёстка. Ему нужны фрагменты из двух подземелий: возьмите задание до походов в {area:2797} и {area:236}.",
 
 	-- Step 2: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {zone:1440} Ashenvale · {area:414} Zoram Strand · {npc:4832} Twilight Lord Kelris · {npc:4829} Aku'mai
 	-- plural, as words: Twilight Acolytes = {npc:4809} Twilight Acolyte
-	["{area:2797} (level 24-32, a group of five) opens in the ruins on the north-west coast of {zone:1440}, under the water at {area:414}. The Twilight Acolytes (level 24-25, elite, healers) stand in the last halls, around {npc:4832} and the altar before {npc:4829}; each one drops a fragment, but only three spawn in a run and they do not come back for two hours, so one run covers one warlock: kill them first, before they heal the rest."] = "",
+	["{area:2797} (level 24-32, a group of five) opens in the ruins on the north-west coast of {zone:1440}, under the water at {area:414}. The Twilight Acolytes (level 24-25, elite, healers) stand in the last halls, around {npc:4832} and the altar before {npc:4829}; each one drops a fragment, but only three spawn in a run and they do not come back for two hours, so one run covers one warlock: kill them first, before they heal the rest."] = "{area:2797} — подземелье для группы из пяти игроков 24–32-го уровня. Вход под водой, в руинах на северо-западном побережье зоны {zone:1440}, у берега {area:414}. Сумеречные послушники (элитные лекари 24–25-го уровня) стоят в последних залах: там, где находится {npc:4832}, и у алтаря, за которым вас ждёт {npc:4829}. С каждого падает фрагмент, но за поход встречаются только трое, а вновь они появляются лишь через два часа. Одного похода хватит на одного чернокнижника. Убивайте послушников первыми, пока они не вылечили остальных.",
 	-- plural, as words: Soran'ruk Fragments = {item:6914} Soran'ruk Fragment · Twilight Acolytes = {npc:4809} Twilight Acolyte
 	["Soran'ruk Fragments, from the Twilight Acolytes inside"] = "Осколки Соран'рука: со служителей из культа Сумеречного Молота, внутри",
 
 	-- Step 3: Shadowfang Keep
 	-- {area:236} Shadowfang Keep · {area:228} Sepulcher
 	-- plural, as words: Shadowfang Darksouls = {npc:3855} Shadowfang Darksoul
-	["{area:236} (level 22-30, a group of five) stands on the hill south of the {area:228}. Free the prisoner in the cells right of the entrance and he opens the way into the courtyard. The Shadowfang Darksouls (level 20-21, elite) are not in the courtyard: they walk the halls past it, up the ramp that curves left and in the building after. About twelve stand in a run and one in five drops the Large Fragment, so clear every Darksoul and run it again if it does not drop."] = "",
+	["{area:236} (level 22-30, a group of five) stands on the hill south of the {area:228}. Free the prisoner in the cells right of the entrance and he opens the way into the courtyard. The Shadowfang Darksouls (level 20-21, elite) are not in the courtyard: they walk the halls past it, up the ramp that curves left and in the building after. About twelve stand in a run and one in five drops the Large Fragment, so clear every Darksoul and run it again if it does not drop."] = "{area:236} — подземелье для группы из пяти игроков 22–30-го уровня, на холме к югу от поселения {area:228}. Освободите пленника в камерах справа от входа, и он откроет путь во двор. Во дворе нет темных духов из крепости Темного Клыка (элита, 20–21-й уровень). Они ходят по коридорам за двором: поднимитесь по пандусу, который поворачивает налево, и обыщите здание за ним. За поход встречается около двенадцати таких духов, вероятность выпадения большого фрагмента с каждого — один к пяти. Убейте всех и повторите поход, если фрагмент не выпадет.",
 	-- {item:6915} Large Soran'ruk Fragment
 	-- plural, as words: Shadowfang Darksouls = {npc:3855} Shadowfang Darksoul
 	["{item:6915}, from the Shadowfang Darksouls inside"] = "{item:6915}: с темных духов из крепости Темного Клыка, внутри",
@@ -32,7 +32,7 @@ return {
 	-- {npc:6247} Doan Karhan
 	["Back to {npc:6247}"] = "Назад: {npc:6247}",
 	-- {item:6898} Orb of Soran'ruk · {item:15109} Staff of Soran'ruk
-	["Choose the off-hand {item:6898} or the two-handed {item:15109}."] = "",
+	["Choose the off-hand {item:6898} or the two-handed {item:15109}."] = "Награда на выбор: {item:6898} для левой руки или двуручное оружие {item:15109}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A rare off-hand orb or staff for your late 20s, for fragments from two dungeons."] = "Редкая сфера для левой руки или посох для конца 20-х уровней за фрагменты из двух подземелий.",

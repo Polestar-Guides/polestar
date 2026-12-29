@@ -24,32 +24,32 @@ return {
 
 	-- Step 4: In Search of Menara Voidrender (Undercity)
 	-- {npc:4563} Kaal Soulreaper · {object:36082} Magic Quarter · {npc:6266} Menara Voidrender · {area:392} Ratchet · {zone:1420} Tirisfal Glades · {zone:1411} Durotar · {item:5770} Robes of Arcana · {item:3577} Gold Bar
-	["At 31 {npc:4563} in the {object:36082} sends you to {npc:6266} in {area:392}; the zeppelin from {zone:1420} flies to {zone:1411}. Buy a {item:5770} and a {item:3577} first (next steps) to save a trip."] = "",
+	["At 31 {npc:4563} in the {object:36082} sends you to {npc:6266} in {area:392}; the zeppelin from {zone:1420} flies to {zone:1411}. Buy a {item:5770} and a {item:3577} first (next steps) to save a trip."] = "На 31-м уровне {npc:4563} ({object:36082}) отправит вас в город {area:392}, где вас ждёт {npc:6266}. Маршрут дирижабля: {zone:1420} — {zone:1411}. Чтобы не ездить дважды, заранее купите {item:5770} и {item:3577} (см. следующие шаги).",
 
 	-- Step 5: Robes of Arcana and a Gold Bar
 	-- {item:5770} Robes of Arcana · {item:3577} Gold Bar
-	["{item:5770} and a {item:3577}"] = "",
+	["{item:5770} and a {item:3577}"] = "{item:5770} и {item:3577}",
 	-- {item:5770} Robes of Arcana · {item:2776} Gold Ore · {npc:6266} Menara Voidrender
 	-- plural, as words: Gold Bars = {item:3577} Gold Bar
-	["Tailors sew the {item:5770} from a rare pattern; miners smelt Gold Bars from {item:2776}. Everyone else buys both at the Auction House. If you wear the robe, take it off: {npc:6266} keeps it."] = "",
+	["Tailors sew the {item:5770} from a rare pattern; miners smelt Gold Bars from {item:2776}. Everyone else buys both at the Auction House. If you wear the robe, take it off: {npc:6266} keeps it."] = "Портные шьют {item:5770} по редкой выкройке. Горняки выплавляют золотые слитки, для этого нужна {item:2776}. Остальным стоит купить оба предмета на аукционе. Если одеяние на вас, снимите его: {npc:6266} заберёт его себе.",
 	-- {item:5770} Robes of Arcana
-	["{item:5770}: the Auction House"] = "",
+	["{item:5770}: the Auction House"] = "{item:5770}: аукцион",
 	-- {item:3577} Gold Bar
-	["{item:3577}: the Auction House"] = "",
+	["{item:3577}: the Auction House"] = "{item:3577}: аукцион",
 
 	-- Step 6: Menara Voidrender
 	-- {npc:6266} Menara Voidrender · {npc:6251} Strahad Farsan · {area:392} Ratchet · {npc:2670} Xizk Goodstitch · {area:35} Booty Bay
-	["{npc:6266} stands by {npc:6251}'s tower on the hill above {area:392}, behind the engineers' hut. She takes the robe, then sends the gold bar to {npc:2670} in {area:35}."] = "",
+	["{npc:6266} stands by {npc:6251}'s tower on the hill above {area:392}, behind the engineers' hut. She takes the robe, then sends the gold bar to {npc:2670} in {area:35}."] = "{npc:6266} стоит за хижиной инженеров, у башни на холме над городом {area:392}. Хозяин башни — {npc:6251}. Она заберёт одеяние и поручит отнести золотой слиток. Получатель — {npc:2670} ({area:35}).",
 
 	-- Step 7: Xizk Goodstitch
 	-- {area:392} Ratchet · {area:35} Booty Bay · {npc:2670} Xizk Goodstitch · {object:59851} A Tailor to Cities · {item:3577} Gold Bar
-	["The boat from {area:392} sails to {area:35}. {npc:2670} runs {object:59851} on an upper level of the town. Give him the {item:3577}; he will spin the thread later."] = "",
+	["The boat from {area:392} sails to {area:35}. {npc:2670} runs {object:59851} on an upper level of the town. Give him the {item:3577}; he will spin the thread later."] = "Маршрут корабля: {area:392} — {area:35}. На одном из верхних ярусов города находится лавка «{object:59851}». Её держит {npc:2670}. Передайте ему слиток ({item:3577}); нить он спрядёт позже.",
 
 	-- Step 8: Back to Menara Voidrender
 	-- {npc:6266} Menara Voidrender
 	["Back to {npc:6266}"] = "Назад к {npc:6266}",
 	-- {npc:6266} Menara Voidrender · {zone:1443} Desolace
-	["You need no thread yet: {npc:6266} wants demon parts from {zone:1443} next."] = "",
+	["You need no thread yet: {npc:6266} wants demon parts from {zone:1443} next."] = "Нить пока не нужна. Теперь {npc:6266} просит принести части демонов. Место охоты — {zone:1443}.",
 
 	-- Step 9: Hatefury satyrs
 	["Hatefury satyrs"] = "Сатиры из племени Ярой Ненависти",
@@ -68,7 +68,7 @@ return {
 
 	-- Step 12: Fine Gold Thread
 	-- {npc:2670} Xizk Goodstitch · {area:35} Booty Bay · {quest:4785} Fine Gold Thread
-	["Back to {npc:2670} in {area:35}: he offers {quest:4785} as a quest you hand straight back to him. He may show no quest marker; talk to him anyway."] = "",
+	["Back to {npc:2670} in {area:35}: he offers {quest:4785} as a quest you hand straight back to him. He may show no quest marker; talk to him anyway."] = "Вернитесь в город {area:35}. Там вас ждёт {npc:2670}: примите у него задание «{quest:4785}» и сразу сдайте ему же. Даже если над ним нет значка задания, поговорите с ним.",
 	-- {npc:2670} Xizk Goodstitch · {quest:4785} Fine Gold Thread
 	["{npc:2670}: {quest:4785}, handed straight back"] = "{npc:2670}: {quest:4785}, сдается сразу обратно",
 
@@ -77,13 +77,13 @@ return {
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile · Cresting Charms = {item:4481} Cresting Charm · Cresting Exiles = {npc:2761} Cresting Exile
 	["The Burning Exiles (level 38-39), fire elementals at the {area:334} in western {zone:1417}, drop the coal about one time in three. The guide waits for level 39 first: below it they hit too hard to solo. They resist fire: {spell:686} and Corruption. The Cresting Charms from the Cresting Exiles near {area:321} finish one off once you have hurt it. Make a {item:6265} with {spell:1120} on the way."] = "Пылающие изгои (38-39 уровень), огненные элементали у места {area:334} на западе зоны {zone:1417}, роняют уголь примерно в одном случае из трех. Сначала гайд ждет 39-го уровня: раньше они бьют слишком сильно для одиночки. Они устойчивы к огню: {spell:686} и «Порча». Обереги Гребня с морских изгоев у места {area:321} добивают раненого изгоя. По пути сделайте {item:6265} с помощью {spell:1120}.",
 	-- {item:6265} Soul Shard · {spell:1120} Drain Soul
-	["{item:6265}: {spell:1120} on an Exile as it dies"] = "",
+	["{item:6265}: {spell:1120} on an Exile as it dies"] = "{item:6265}: примените «{spell:1120}» к умирающему изгнаннику.",
 
 	-- Step 14: The Completed Robe
 	-- {npc:6266} Menara Voidrender · {item:6265} Soul Shard
 	["Back to {npc:6266} with the thread, the coals and a {item:6265}. Then wait beside her while she works the robe (do not attack her: the quest log calls it a kill), and speak to her again."] = "Вернитесь к {npc:6266} с нитью, углями и предметом {item:6265}. Затем подождите рядом с ней, пока она работает над одеянием (не атакуйте ее: в журнале заданий это названо убийством), и снова поговорите с ней.",
 	-- {npc:6266} Menara Voidrender
-	["Wait beside {npc:6266} while she finishes the robe"] = "",
+	["Wait beside {npc:6266} while she finishes the robe"] = "Оставайтесь рядом, пока {npc:6266} заканчивает шить одеяние.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A rare cloth robe for your 30s from {npc:6266}; its last parts wait for levels 35 and 37."] = "Редкое тканевое одеяние для 30-х уровней от NPC {npc:6266}; последние его части ждут 35-го и 37-го уровней.",

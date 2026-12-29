@@ -13,7 +13,7 @@ return {
 
 	-- Step 1: Lorekeeper Lydros
 	-- {area:1099} Camp Mojache · {area:2577} Dire Maul · {zone:1444} Feralas · {npc:14368} Lorekeeper Lydros · {item:18249} Crescent Key · {item:18594} Powerful Seaforium Charge
-	["Fly to Feathermoon (Alliance) or {area:1099} (Horde) and ride to {area:2577} in central {zone:1444}. {npc:14368} waits in the Athenaeum, the library. Go in by the North wing, at the north end of the courtyard: its doors need a {item:18249} (it drops from the imp Pusillin in the East wing; a {item:18594} also opens them; Blink no longer gets past). The West wing reaches the library too, but its door needs the key as well. Other mages in your group can take it too: share it."] = "",
+	["Fly to Feathermoon (Alliance) or {area:1099} (Horde) and ride to {area:2577} in central {zone:1444}. {npc:14368} waits in the Athenaeum, the library. Go in by the North wing, at the north end of the courtyard: its doors need a {item:18249} (it drops from the imp Pusillin in the East wing; a {item:18594} also opens them; Blink no longer gets past). The West wing reaches the library too, but its door needs the key as well. Other mages in your group can take it too: share it."] = "Альянс: летите в Крепость Оперённой Луны. Орда: ваш пункт назначения — {area:1099}. Дальше езжайте верхом в подземелье {area:2577} в центре зоны {zone:1444}. {npc:14368} ждёт в библиотеке — Атенеуме. Заходите через северное крыло с северного конца двора. Чтобы открыть двери, нужен {item:18249}. Он выпадает с беса Пузиллина в восточном крыле. Двери также открывает {item:18594}, а «Скачок» через них больше не работает. Из западного крыла тоже можно попасть в библиотеку, но там дверь тоже заперта на ключ. Другие маги в группе тоже могут взять задание — поделитесь с ними.",
 
 	-- Step 2: Hydrospawn
 	["Hydrospawn"] = "Гидротварь",
@@ -24,7 +24,7 @@ return {
 	-- Step 3: Back to Lydros
 	["Back to Lydros"] = "Назад к Лидросу",
 	-- {npc:14368} Lorekeeper Lydros · {spell:10140} Conjure Water
-	["{npc:14368}: {spell:10140}, and 200 Shen'dralar reputation"] = "",
+	["{npc:14368}: {spell:10140}, and 200 Shen'dralar reputation"] = "{npc:14368}: {spell:10140} и 200 очков репутации с Шен'дралар",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Fly to Feathermoon (Alliance) or {area:1099} (Horde) and ride to {area:2577} in central {zone:1444}. {npc:14368} waits in the Athenaeum, the library, reached through the West wing (or the North wing with a {item:18249})."] = "Летите в Крепость Оперенной Луны (Альянс) или сюда: {area:1099} (Орда) – и езжайте в центр зоны {zone:1444}: {area:2577}. {npc:14368} ждет в библиотеке, в которую ведет западное крыло (или северное, если у вас есть {item:18249}).",

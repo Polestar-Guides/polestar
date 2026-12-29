@@ -28,7 +28,7 @@ return {
 	-- Step 4: Glittering Dust
 	-- {area:1220} Thalassian Base Camp · {zone:1447} Azshara · {spell:8349} Fire Nova · {spell:133} Fireball · {spell:139} Renew
 	-- plural, as words: Blood Elf Surveyors = {npc:6198} Blood Elf Surveyor
-	["The blood elves hold the {area:1220} on the hills of north-eastern {zone:1447}. Blood Elf Surveyors (51-52, {spell:8349} up close) and Reclaimers (52-53, {spell:133}, and they heal and {spell:139} each other) each drop the dust about one time in four; they spot you from far off, so pull at the edges. They come back after 5 1/2 minutes."] = "",
+	["The blood elves hold the {area:1220} on the hills of north-eastern {zone:1447}. Blood Elf Surveyors (51-52, {spell:8349} up close) and Reclaimers (52-53, {spell:133}, and they heal and {spell:139} each other) each drop the dust about one time in four; they spot you from far off, so pull at the edges. They come back after 5 1/2 minutes."] = "На холмах на северо-востоке зоны {zone:1447} находится {area:1220}, где обосновались эльфы крови. И у землемеров (51–52-й уровень, вблизи применяют заклинание «{spell:8349}»), и у расхитителей (52–53-й уровень, применяют заклинание «{spell:133}», лечат друг друга и накладывают друг на друга «{spell:139}») пыль выпадает примерно в одном случае из четырёх. Они замечают вас издалека, так что выманивайте их с окраин. Возрождаются через 5 с половиной минут.",
 
 	-- Step 5: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
@@ -37,7 +37,7 @@ return {
 	-- Step 6: Enchanted Coral
 	-- {area:1221} Ruins of Eldarath · {area:1237} Valormok · {area:1223} Temple of Zin-Malor · {npc:7864} Lingering Highborne
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren · Spitelash Screamers = {npc:6193} Spitelash Screamer
-	["The Spitelash Sirens (level 50-52) walk the ruins and beaches around the {area:1221} and the bay east of {area:1237}, often three together, and a few stand inside the {area:1223}; each drops a coral about one time in four. The Spitelash Screamers look almost the same but never drop it. Killing the other naga there makes more Sirens appear in their spots. {npc:7864} ghosts wander the ruins: watch your back."] = "",
+	["The Spitelash Sirens (level 50-52) walk the ruins and beaches around the {area:1221} and the bay east of {area:1237}, often three together, and a few stand inside the {area:1223}; each drops a coral about one time in four. The Spitelash Screamers look almost the same but never drop it. Killing the other naga there makes more Sirens appear in their spots. {npc:7864} ghosts wander the ruins: watch your back."] = "Сирены из клана Зловещего Хвоста (50–52-й уровень) часто ходят втроём по руинам и пляжам. Ищите их вокруг области «{area:1221}» и у залива к востоку от поселения «{area:1237}». Несколько сирен стоят внутри здания «{area:1223}». Шанс добыть коралл с каждой — около четверти. Крикуньи из того же клана выглядят почти так же, но с них коралл не выпадает. Убивайте и других наг: на их месте могут появиться сирены. В руинах бродят призраки типа «{npc:7864}» — оглядывайтесь.",
 
 	-- Step 7: Archmage Xylem again
 	-- {npc:8379} Archmage Xylem
@@ -48,7 +48,7 @@ return {
 	-- Step 8: Morphaz
 	["Morphaz"] = "Морфаз",
 	-- {area:1477} The Temple of Atal'Hakkar · {area:1417} Sunken Temple · {area:74} Pool of Tears · {npc:5710} Jammal'an the Prophet · {npc:5711} Ogom the Wretched · {spell:12533} Acid Breath · {spell:11019} Wing Flap
-	["{area:1477}, the {area:1417}, lies in the {area:74}: climb the steps into the sunken building, swim down through it and follow the passage down to the portal. A group of five, level 50-54. Morphaz is not waiting when you arrive. First kill the six troll guardians (elites of 50-52) on the platforms around the upper ring; that opens the way down (the left-hand ramp from the entrance) to {npc:5710} and {npc:5711} in the Pit of Sacrifice. Once Jammal'an dies, two green drakes, Weaver and Dreamscythe, come out and patrol the pit: pull them one at a time. When both are dead, Morphaz (level 52 elite, {spell:12533} and {spell:11019}) and Hazzas appear together and cannot be split, so fight both. The shard always drops. Hunters, Priests and Rogues of 50 need Morphaz too: a group of them shares one clear."] = "",
+	["{area:1477}, the {area:1417}, lies in the {area:74}: climb the steps into the sunken building, swim down through it and follow the passage down to the portal. A group of five, level 50-54. Morphaz is not waiting when you arrive. First kill the six troll guardians (elites of 50-52) on the platforms around the upper ring; that opens the way down (the left-hand ramp from the entrance) to {npc:5710} and {npc:5711} in the Pit of Sacrifice. Once Jammal'an dies, two green drakes, Weaver and Dreamscythe, come out and patrol the pit: pull them one at a time. When both are dead, Morphaz (level 52 elite, {spell:12533} and {spell:11019}) and Hazzas appear together and cannot be split, so fight both. The shard always drops. Hunters, Priests and Rogues of 50 need Morphaz too: a group of them shares one clear."] = "{area:1477}, он же {area:1417}, находится в водоёме «{area:74}». Поднимитесь по ступеням в затонувшее здание, проплывите через него вниз и спуститесь по проходу к порталу. Соберите группу из пяти игроков 50–54-го уровня. Морфаза поначалу не будет. Сначала убейте шестерых троллей-стражей (элита, 50–52-й уровень) на площадках по верхнему кольцу. Тогда откроется спуск слева от входа в Яму Жертвоприношений, где вас ждут {npc:5710} и {npc:5711}. После гибели Джаммал'ана выйдут два зелёных дракона, Ткачик и Жнец Снов. Они патрулируют яму; выманивайте их по одному. Когда оба погибнут, вместе появятся Морфаз (элита, 52-й уровень; способности — «{spell:12533}» и «{spell:11019}») и Хаззас. Разделить их нельзя, сражайтесь с обоими. Осколок выпадает всегда. Охотникам, жрецам и разбойникам 50-го уровня тоже нужен Морфаз: объединитесь, и всем хватит одного похода.",
 	-- {item:20085} Arcane Shard
 	["{item:20085}: Morphaz"] = "{item:20085}: Морфаз",
 
@@ -56,7 +56,7 @@ return {
 	-- {item:20085} Arcane Shard
 	["The {item:20085}"] = "Предмет: {item:20085}",
 	-- {zone:1447} Azshara · {npc:8395} Sanath Lim-yo · {item:20037} Arcane Crystal Pendant · {item:20036} Fire Ruby · {item:20035} Glacial Spike
-	["Back to {zone:1447}, {npc:8395} and the tower. Look at the reward window before you hand in: Classic offered the {item:20037}, the {item:20036} or the {item:20035}, and Forever's notes say the choice may be gone."] = "",
+	["Back to {zone:1447}, {npc:8395} and the tower. Look at the reward window before you hand in: Classic offered the {item:20037}, the {item:20036} or the {item:20035}, and Forever's notes say the choice may be gone."] = "Вернитесь в зону {zone:1447}: вам снова нужны {npc:8395} и башня. Перед сдачей задания проверьте окно наград. В Classic можно было выбрать {item:20037}, {item:20036} или {item:20035}. Судя по заметкам Forever, выбора может больше не быть.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {zone:1447}, {npc:8395} and the tower."] = "Вернитесь: {zone:1447}, {npc:8395} и башня.",

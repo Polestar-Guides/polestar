@@ -15,15 +15,15 @@ return {
 
 	-- Step 2: Deino
 	-- {zone:1454} Orgrimmar · {spell:3567} Teleport: Orgrimmar · {object:173161} Darkbriar Lodge · {npc:5885} Deino · {object:172961} Valley of Spirits · {item:7269} Deino's Flask
-	["Take the zeppelin to {zone:1454} (or use {spell:3567}, which lands you on the upper floor of {object:173161}). {npc:5885} stands with the mage trainers on the lower floor of {object:173161} in the {object:172961}. She hands you {item:7269}."] = "",
+	["Take the zeppelin to {zone:1454} (or use {spell:3567}, which lands you on the upper floor of {object:173161}). {npc:5885} stands with the mage trainers on the lower floor of {object:173161} in the {object:172961}. She hands you {item:7269}."] = "Летите на дирижабле в город {zone:1454} или используйте {spell:3567}: окажетесь на верхнем этаже здания {object:173161}. {npc:5885} стоит с учителями магов на нижнем этаже здания {object:173161} в районе {object:172961}. Она даст вам предмет {item:7269}.",
 
 	-- Step 3: The Xavian Waterfall
 	-- {object:174797} Xavian Waterfall
 	["The {object:174797}"] = "Объект: {object:174797}",
 	-- {area:431} Splintertree Post · {area:429} Xavian
-	["Fly to {area:431} and swim north up the river past the big lake to its far northern end, where the zone text reads {area:429}; satyrs hold the ruins around it and a few river beasts are in the way. Swim right in under the highest waterfall until you touch the rock wall, then use the flask (you can stay in the water). The waterfalls on the western Falfarren fork do not work."] = "",
+	["Fly to {area:431} and swim north up the river past the big lake to its far northern end, where the zone text reads {area:429}; satyrs hold the ruins around it and a few river beasts are in the way. Swim right in under the highest waterfall until you touch the rock wall, then use the flask (you can stay in the water). The waterfalls on the western Falfarren fork do not work."] = "Летите к точке {area:431} и плывите по реке на север мимо большого озера до самого северного края, где появится название «{area:429}». В руинах вокруг засели сатиры, а в реке вам встретятся несколько зверей. Заплывите прямо под самый высокий водопад до упора в скалу и используйте флягу. Выходить из воды не нужно. Водопады на западном рукаве Фалфаррена не подходят.",
 	-- {item:7269} Deino's Flask
-	["{item:7269}, under the falls"] = "",
+	["{item:7269}, under the falls"] = "{item:7269} — под водопадом",
 
 	-- Step 4: Back to Deino
 	-- {npc:5885} Deino
@@ -33,11 +33,11 @@ return {
 	-- {quest:1945} Laughing Sisters
 	["The {quest:1945}"] = "Цель: {quest:1945}",
 	-- {quest:1945} Laughing Sisters · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
-	["The {quest:1945}, dryads of level 24-25, roam around the {area:426} in central {zone:1440}; every one drops a hair and they come back after 5 minutes. They often resist fire (and some frost and shadow): arcane spells land best. Each runs for help at low health. Keep clear of the guards by the white tower of the retreat, who hit hard."] = "",
+	["The {quest:1945}, dryads of level 24-25, roam around the {area:426} in central {zone:1440}; every one drops a hair and they come back after 5 minutes. They often resist fire (and some frost and shadow): arcane spells land best. Each runs for help at low health. Keep clear of the guards by the white tower of the retreat, who hit hard."] = "{quest:1945} — дриады 24–25-го уровня. Они бродят вокруг локации {area:426} в центральной части зоны {zone:1440}. С каждой выпадает волос, дриады появляются снова через 5 минут. Они часто сопротивляются магии огня, иногда — льда и тьмы. Надёжнее всего бить тайной магией. Когда у дриады остаётся мало здоровья, она бежит за помощью. Держитесь подальше от стражей у белой башни приюта: они сильно бьют.",
 
 	-- Step 6: Kil'hala
 	-- {npc:3484} Kil'hala
-	["{npc:3484}, a troll tailor, works at the Crossroads. The robe gives intellect, stamina and spirit; the tunic more intellect and stamina but no spirit."] = "",
+	["{npc:3484}, a troll tailor, works at the Crossroads. The robe gives intellect, stamina and spirit; the tunic more intellect and stamina but no spirit."] = "{npc:3484} — тролль-портной в Перекрёстке. Одеяние даёт интеллект, выносливость и дух. У туники больше интеллекта и выносливости, но нет духа.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A robe or a tunic for Undead and Troll mages in their late 20s."] = "Мантия или туника для магов-нежити и магов-троллей ближе к 30-му уровню.",

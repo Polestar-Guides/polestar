@@ -18,15 +18,15 @@ return {
 
 	-- Step 2: Alaana Stormwalker
 	-- {quest:96136} Call of Air · {npc:259119} Alaana Stormwalker · {zone:1412} Mulgore · {zone:1456} Thunder Bluff · {npc:5906} Xanis Flameweaver
-	["At 30 Skyborne shamans get their own {quest:96136}. {npc:259119} waits where the airship from Zephras Isle lands, in northern {zone:1412} beside {zone:1456}. Your level 30 air totems need the Air Totem Prate Cloudseer gives. If she has nothing for you, head up to {npc:5906} in {zone:1456} (next step): the trainers' {quest:96136} is open to Skyborne and gives the same totem."] = "",
+	["At 30 Skyborne shamans get their own {quest:96136}. {npc:259119} waits where the airship from Zephras Isle lands, in northern {zone:1412} beside {zone:1456}. Your level 30 air totems need the Air Totem Prate Cloudseer gives. If she has nothing for you, head up to {npc:5906} in {zone:1456} (next step): the trainers' {quest:96136} is open to Skyborne and gives the same totem."] = "На 30-м уровне у шаманов Неборождённых есть свой вариант задания {quest:96136}. {npc:259119} ждёт на севере зоны {zone:1412}, рядом с городом {zone:1456}, там, где причаливает дирижабль с острова Зефрис. Для воздушных тотемов 30-го уровня нужен тотем воздуха, который даёт Пратта Заклинательница Туч. Если у Алааны нет для вас задания, поднимитесь в город {zone:1456}: там вас ждёт {npc:5906} (см. следующий шаг). Неборождённым доступно и задание учителей {quest:96136}, а награда — тот же тотем.",
 
 	-- Step 3: Xanis Flameweaver
 	-- {npc:5906} Xanis Flameweaver · {area:1640} Spirit Rise · {zone:1456} Thunder Bluff · {npc:5905} Prate Cloudseer · {zone:1441} Thousand Needles · {spell:10596} Nature Resistance · {npc:5892} Searn Firewarder · {quest:1532} Call of Air · {zone:1454} Orgrimmar
-	["At 30 {npc:5906}, a shaman trainer on {area:1640} in {zone:1456}, sends you to {npc:5905} in {zone:1441}. Your level 30 air totems (Grounding, {spell:10596}) need the Air Totem Prate gives. Already carry {npc:5892}'s {quest:1532} from {zone:1454}? It goes to {npc:5905} too: skip {npc:5906}."] = "",
+	["At 30 {npc:5906}, a shaman trainer on {area:1640} in {zone:1456}, sends you to {npc:5905} in {zone:1441}. Your level 30 air totems (Grounding, {spell:10596}) need the Air Totem Prate gives. Already carry {npc:5892}'s {quest:1532} from {zone:1454}? It goes to {npc:5905} too: skip {npc:5906}."] = "На 30-м уровне {npc:5906}, учитель шаманов в городе {zone:1456} (район {area:1640}), отправит вас в зону {zone:1441}. Там вас ждёт {npc:5905}. Для воздушных тотемов 30-го уровня (тотем заземления, {spell:10596}) нужен тотем воздуха, который даёт Пратта. Если в городе {zone:1454} вам уже дал задание {quest:1532} наставник {npc:5892}, сразу отправляйтесь к Пратте: цель та же — {npc:5905}, а {npc:5906} вам не нужен.",
 
 	-- Step 4: Prate Cloudseer
 	-- {area:484} Freewind Post · {npc:5905} Prate Cloudseer
-	["Fly to {area:484}. {npc:5905} stands on a ledge above a cave mouth in the canyon wall north-east of the post, not inside the cave: climb the slope beside it. She also gives you an hour of faster attacks and running."] = "",
+	["Fly to {area:484}. {npc:5905} stands on a ledge above a cave mouth in the canyon wall north-east of the post, not inside the cave: climb the slope beside it. She also gives you an hour of faster attacks and running."] = "Пункт полёта — {area:484}. К северо-востоку от заставы найдите вход в пещеру в стене каньона. {npc:5905} стоит не в пещере, а на уступе над входом: поднимитесь по склону рядом с ним. Она также на час повысит вашу скорость атаки и бега.",
 
 	-- Step 5
 	-- {npc:5905} Prate Cloudseer · {item:5178} Air Totem
@@ -47,39 +47,39 @@ return {
 	["Twisted Air Totems"] = "Изуродованные тотемы воздуха",
 	-- {area:2408} Shadowprey Village · {zone:1443} Desolace · {spell:9654} Jumping Lightning
 	-- plural, as words: Twisted Air Totems = {item:274047} Twisted Air Totem
-	["Five Twisted Air Totems. The Maraudine centaurs (level 36-40) north and north-east of {area:2408} in western {zone:1443} carry them; the Scouts drop one nearly every other kill. Wranglers Net and Disarm, Windchasers heal, Stormers throw {spell:9654}: pull one at a time. Respawn about five minutes."] = "",
+	["Five Twisted Air Totems. The Maraudine centaurs (level 36-40) north and north-east of {area:2408} in western {zone:1443} carry them; the Scouts drop one nearly every other kill. Wranglers Net and Disarm, Windchasers heal, Stormers throw {spell:9654}: pull one at a time. Respawn about five minutes."] = "Соберите пять искажённых тотемов воздуха. Они выпадают с кентавров из племени Мародин 36–40-го уровня на западе зоны {zone:1443}, к северу и северо-востоку от {area:2408}. Тотем есть почти у каждого второго разведчика. Пастухи бросают сети и обезоруживают, ветроловы лечат, а буревестники применяют заклинание {spell:9654}. Выманивайте кентавров по одному. Они появляются снова примерно через пять минут.",
 
 	-- Step 13: Twisted Water Totems
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
 	["Twisted Water Totems"] = "Изуродованные тотемы воды",
 	-- {area:496} Brackenwall Village · {zone:1445} Dustwallow Marsh
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
-	["Five Twisted Water Totems. The Mirefin murlocs (level 35-38) north-east of {area:496} in northern {zone:1445} carry them."] = "",
+	["Five Twisted Water Totems. The Mirefin murlocs (level 35-38) north-east of {area:496} in northern {zone:1445} carry them."] = "Соберите пять искажённых тотемов воды. Они выпадают с мурлоков из племени Болотного Плавника 35–38-го уровня на севере зоны {zone:1445}, к северо-востоку от {area:496}.",
 
 	-- Step 14: Twisted Fire Totems
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem
 	["Twisted Fire Totems"] = "Изуродованные тотемы огня",
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {npc:3560} Healing Ward
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem · Fire Nova Totems = {npc:5879} Fire Nova Totem
-	["Five Twisted Fire Totems. The Stonevault troggs (Skullthumpers, Bonesnappers and Shamans, level 37-41) south of {area:338} in the {zone:1418} carry them; the Shamans drop Fire Nova Totems and a {npc:3560}, the Bonesnappers run for help when hurt. Respawn about five minutes."] = "",
+	["Five Twisted Fire Totems. The Stonevault troggs (Skullthumpers, Bonesnappers and Shamans, level 37-41) south of {area:338} in the {zone:1418} carry them; the Shamans drop Fire Nova Totems and a {npc:3560}, the Bonesnappers run for help when hurt. Respawn about five minutes."] = "Соберите пять искажённых тотемов огня. Они выпадают с троггов из племени Каменного Свода (дуболомов, костегрызов и шаманов 37–41-го уровня) к югу от {area:338} в зоне {zone:1418}. Шаманы ставят тотемы кольца огня и {npc:3560}, а раненые костегрызы бегут за подмогой. Трогги появляются снова примерно через пять минут.",
 
 	-- Step 15: Twisted Earth Totems
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem
 	["Twisted Earth Totems"] = "Изуродованные тотемы земли",
 	-- {area:75} Stonard · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem · The Lost Ones = {npc:256028} The Lost One
-	["Five Twisted Earth Totems. The Lost Ones (murlocs, level 34-39) north and north-east of {area:75} in the {zone:1435} carry them; most run for help when hurt."] = "",
+	["Five Twisted Earth Totems. The Lost Ones (murlocs, level 34-39) north and north-east of {area:75} in the {zone:1435} carry them; most run for help when hurt."] = "Соберите пять искажённых тотемов земли. Они выпадают с Заблудших — мурлоков 34–39-го уровня к северу и северо-востоку от поселения {area:75} в зоне {zone:1435}. Большинство из них при ранении бежит за подмогой.",
 
 	-- Step 17: The steam pools
 	["The steam pools"] = "Паровые озерца",
 	-- {npc:5905} Prate Cloudseer · {item:268582} Corrupted Totems · {area:484} Freewind Post · {npc:216474} Ravaging Tempest · {item:212792} Eye of the Tempest
-	["{npc:5905} hands over the {item:268582}. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "",
+	["{npc:5905} hands over the {item:268582}. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "{npc:5905} выдаст вам {item:268582}. У дымящихся водоёмов к северо-западу от {area:484} тотемы призовут осквернённых элементалей, а затем появится {npc:216474}. Во время ритуала в бой вступят свинобразы из племени Иглогривых. Это групповое задание: возьмите с собой хотя бы одного-двух друзей. {item:212792} выпадает примерно с каждого второго убитого противника, и забрать его может каждый участник группы.",
 	-- {item:212792} Eye of the Tempest · {npc:216474} Ravaging Tempest
 	["{item:212792}, from the {npc:216474}"] = "{item:212792}, с NPC {npc:216474}",
 
 	-- Step 19: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {zone:1416} Alterac Mountains · {area:272} Tarren Mill · {item:280607} Lightning's Grasp · {item:280605} Tidebringer's Claw · {item:280604} Rage of the Storm · {item:280696} Elementalist's Guard
-	["{npc:6176} camps in the ruins in the east of {zone:1416}: from {area:272} follow the river east of town north into the hills. Pick your weapon: {item:280607}, {item:280605} or {item:280604}; the {item:280696} shield comes with it."] = "",
+	["{npc:6176} camps in the ruins in the east of {zone:1416}: from {area:272} follow the river east of town north into the hills. Pick your weapon: {item:280607}, {item:280605} or {item:280604}; the {item:280696} shield comes with it."] = "{npc:6176} разбил лагерь в руинах на востоке зоны {zone:1416}. Начните путь в городке {area:272}: выйдите к реке восточнее городка и идите вдоль неё на север, в холмы. Выберите оружие: {item:280607}, {item:280605} или {item:280604}. Вместе с ним вы получите щит {item:280696}.",
 	-- {npc:6176} Bath'rah the Windwatcher · {item:280696} Elementalist's Guard
 	["{npc:6176}: the {item:280696} and your weapon"] = "{npc:6176}: {item:280696} и ваше оружие",
 

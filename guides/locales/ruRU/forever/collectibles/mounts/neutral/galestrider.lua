@@ -30,27 +30,27 @@ return {
 
 	-- Step 4: Riding with Genn Fairweather
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather
-	["{skill:762} with {npc:265756}"] = "",
+	["{skill:762} with {npc:265756}"] = "{skill:762}: учитель — {npc:265756}",
 	-- {skill:762} Riding · {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "",
+	["Skyborne learn {skill:762} from {npc:265756} himself for 100g. Take his quest, {quest:97205}, as you train: once you've trained he gives you your first Galestrider for free through his next quest. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Небеснорождённых навыку «{skill:762}» обучает сам {npc:265756} за 100 золотых. При обучении возьмите у него задание {quest:97205}. После обучения за его следующее задание вы бесплатно получите первого буренога. Ориентир в городе {area:16638} — {area:17684}: учитель стоит там, у причалов воздушных кораблей.",
 	-- {npc:265756} Genn Fairweather
 	["{npc:265756}, riding trainer"] = "{npc:265756}, учитель верховой езды",
 
 	-- Step 5: Your free Galestrider
-	["Your free Galestrider"] = "",
+	["Your free Galestrider"] = "Ваш бесплатный буреног",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
-	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your Galestrider"] = "",
+	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "{npc:265756} принимает {quest:97205} и даёт {quest:96996}. Поговорите с каждым буреногом в его стойлах, затем вернитесь к нему и выберите в награду понравившегося буренога. Бесплатно можно получить только один транспорт на персонажа.",
+	["pick your Galestrider"] = "Выберите буренога",
 
 	-- Step 6: Galestrider Riding for other races
 	-- {spell:1285849} Galestrider Riding
-	["{spell:1285849} for other races"] = "",
+	["{spell:1285849} for other races"] = "{spell:1285849} для других рас",
 	-- {spell:1285849} Galestrider Riding · {skill:762} Riding · {npc:265756} Genn Fairweather
-	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "",
+	["Any race can buy Galestriders, but riding one also takes {spell:1285849}, which only the Skyborne get with {skill:762}. Other races can learn it too, but how is not known yet: in Classic another race's riding needed Exalted with its home faction, here the High Order (Alliance) or the Windshapers (Horde). Ask {npc:265756} before you buy."] = "Купить буренога может представитель любой расы, но для езды нужен ещё и навык «{spell:1285849}». Вместе с навыком «{skill:762}» его получают только небеснорождённые. Представители других рас тоже могут ему обучиться, но как именно — пока неизвестно. В Classic для езды на транспорте другой расы требовалось превознесение у её родной фракции. Здесь это Высший орден для Альянса или Ваятели ветра для Орды. Перед покупкой уточните условия у учителя: {npc:265756}.",
 
 	-- Step 7: Genn Fairweather
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
-	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "",
+	["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. A Skyborne's first Galestrider is free through his quest above; the Forever client lists each Galestrider at 20g."] = "{npc:265756} ждёт у причалов воздушных кораблей. Ориентир — {area:17684}, портовый город острова — {area:16638}. За его задание выше небеснорождённые бесплатно получают первого буренога. В клиенте Forever каждый буреног стоит 20 золотых.",
 	["20g"] = "20з",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

@@ -21,21 +21,21 @@ return {
 
 	-- Step 3: Strahad Farsan
 	-- {area:392} Ratchet · {zone:1454} Orgrimmar · {npc:6251} Strahad Farsan · {npc:6266} Menara Voidrender · {npc:6293} Jorah Annison · {zone:1458} Undercity
-	["{area:392}'s flight point is a short flight from {zone:1454}'s. {npc:6251} stands on the hill above the town, behind the engineers' hut, by his little tower; {npc:6266} and two acolytes are with him. He sends you to {npc:6293} in the {zone:1458}."] = "",
+	["{area:392}'s flight point is a short flight from {zone:1454}'s. {npc:6251} stands on the hill above the town, behind the engineers' hut, by his little tower; {npc:6266} and two acolytes are with him. He sends you to {npc:6293} in the {zone:1458}."] = "Перелёт по маршруту {zone:1454} — {area:392} недолгий. {npc:6251} стоит на холме над городом, за хижиной инженеров, у своей башенки. С ним {npc:6266} и двое послушников. Он отправит вас в город {zone:1458}, где вас ждёт {npc:6293}.",
 
 	-- Step 4: Jorah Annison
 	-- {npc:6293} Jorah Annison · {object:36082} Magic Quarter · {zone:1458} Undercity · {quest:1801} Tome of the Cabal · {area:287} Hillsbrad · {zone:1441} Thousand Needles
-	["{npc:6293} is in the {object:36082} of the {zone:1458}. He wants two lost pieces of the {quest:1801}: one on the {area:287} coast, one in {zone:1441}."] = "",
+	["{npc:6293} is in the {object:36082} of the {zone:1458}. He wants two lost pieces of the {quest:1801}: one on the {area:287} coast, one in {zone:1441}."] = "{npc:6293} ждёт в городе {zone:1458}, в районе {object:36082}. Он просит найти две утраченные части книги «{quest:1801}»: одну на побережье в местности {area:287}, другую — в зоне {zone:1441}.",
 
 	-- Step 5: Moldy Tome
 	-- {area:271} Southshore
-	["The tome is a small grey-blue book lying in the sand of a murloc camp on the shore south-west of {area:271}, near the water's edge. Six or seven murlocs guard it and more lurk underwater: they come in groups, so Fear one and keep your voidwalker on the rest. Walk down to the water to click it; from the hillside the crates block the cursor."] = "",
+	["The tome is a small grey-blue book lying in the sand of a murloc camp on the shore south-west of {area:271}, near the water's edge. Six or seven murlocs guard it and more lurk underwater: they come in groups, so Fear one and keep your voidwalker on the rest. Walk down to the water to click it; from the hillside the crates block the cursor."] = "От поселения {area:271} идите на юго-запад, к лагерю мурлоков на берегу. Фолиант — небольшая серо-голубая книга на песке у самой воды. Её охраняют шесть или семь мурлоков, а под водой прячутся и другие. Они нападают группами: наложите на одного «Страх», а остальных пусть держит демон Бездны. Чтобы нажать на книгу, спуститесь к воде: со склона ящики мешают навести на неё курсор.",
 	-- {item:6931} Moldy Tome · {quest:1803} Tome of the Cabal
-	["{item:6931}, from the {quest:1803} on the sand"] = "",
+	["{item:6931}, from the {quest:1803} on the sand"] = "{item:6931}: на песке лежит книга «{quest:1803}», заберите из неё предмет.",
 
 	-- Step 6: Tattered Manuscript
 	-- {area:484} Freewind Post
-	["The centaur cave opens in the cliffs north of {area:484}. Inside, keep right at each fork, cross the pool by the small waterfall, and open the small dark box against the wall beside a larger chest: the larger one is the wrong one. You can open it only while on the quest. The centaurs respawn behind you on the way out."] = "",
+	["The centaur cave opens in the cliffs north of {area:484}. Inside, keep right at each fork, cross the pool by the small waterfall, and open the small dark box against the wall beside a larger chest: the larger one is the wrong one. You can open it only while on the quest. The centaurs respawn behind you on the way out."] = "Вход в пещеру кентавров — в скалах к северу от поселения {area:484}. В пещере на каждой развилке сворачивайте направо, пересеките водоём у небольшого водопада и откройте маленькую тёмную шкатулку у стены. Большой сундук рядом — не тот. Шкатулка открывается только во время задания. На обратном пути за вашей спиной снова появляются кентавры.",
 	-- {item:6997} Tattered Manuscript · {object:92423} Damaged Chest
 	["{item:6997}, in the {object:92423}"] = "{item:6997} — в предмете {object:92423}",
 
@@ -43,19 +43,19 @@ return {
 	-- {npc:6293} Jorah Annison
 	["Back to {npc:6293}"] = "Вернитесь: {npc:6293}",
 	-- {npc:6293} Jorah Annison · {item:7006} Reconstructed Tome · {npc:6251} Strahad Farsan
-	["{npc:6293} pieces the tome together and gives you the {item:7006}: keep it, {npc:6251} takes it with the rods."] = "",
+	["{npc:6293} pieces the tome together and gives you the {item:7006}: keep it, {npc:6251} takes it with the rods."] = "{npc:6293} соберёт части книги. Вы получите {item:7006}. Сохраните фолиант: {npc:6251} заберёт его вместе с жезлами.",
 
 	-- Step 8: Rods of Channeling
 	["Rods of Channeling"] = "Жезлы направления",
 	-- {area:1036} Angerfang Encampment · {zone:1437} Wetlands · {area:881} Thandol Span · {zone:1417} Arathi Highlands
-	["The Dragonmaw hold {area:1036} in the hills east of the road through the {zone:1437}, south of the {area:881} you cross from {zone:1417}. Only the casters drop the rods, four kills in five: the Bonewarders (level 27, with skeleton pets) and Shadowwarders (28). A steep path north of the central spirit healer leads up into the camp past most of the warriors."] = "",
-	["Rods of Channeling, from the Dragonmaw casters"] = "",
+	["The Dragonmaw hold {area:1036} in the hills east of the road through the {zone:1437}, south of the {area:881} you cross from {zone:1417}. Only the casters drop the rods, four kills in five: the Bonewarders (level 27, with skeleton pets) and Shadowwarders (28). A steep path north of the central spirit healer leads up into the camp past most of the warriors."] = "Из зоны {zone:1417} перейдите мост {area:881}. К югу от него, в холмах к востоку от дороги через зону {zone:1437}, находится {area:1036}, занятый кланом Драконьей Пасти. Жезлы выпадают в четырёх случаях из пяти и только с заклинателей: костестражей (27-й уровень, со скелетами-прислужниками) и тёмных чародеев (28-й уровень). К северу от центрального целителя душ есть крутая тропа: по ней можно подняться в лагерь в обход большей части воинов.",
+	["Rods of Channeling, from the Dragonmaw casters"] = "Жезлы направления — с заклинателей клана Драконьей Пасти",
 
 	-- Step 9: The Binding
 	-- {npc:6251} Strahad Farsan · {area:392} Ratchet · {quest:1804} Tome of the Cabal · {quest:1795} The Binding
-	["Back to {npc:6251} in {area:392}. When you accept, he draws the summoning circle and his acolytes channel a greater circle over it: wait inside the tower until both are done. Then use the {quest:1804} on the circle. The felhunter (level 30, not elite) silences and eats mana, and it vanishes after two minutes: have your voidwalker out, open with your damage over time at once and let the voidwalker tank. If you die or it wins, abandon {quest:1795} and take it again from {npc:6251}. Keep the tome: {npc:6251} takes it back."] = "",
+	["Back to {npc:6251} in {area:392}. When you accept, he draws the summoning circle and his acolytes channel a greater circle over it: wait inside the tower until both are done. Then use the {quest:1804} on the circle. The felhunter (level 30, not elite) silences and eats mana, and it vanishes after two minutes: have your voidwalker out, open with your damage over time at once and let the voidwalker tank. If you die or it wins, abandon {quest:1795} and take it again from {npc:6251}. Keep the tome: {npc:6251} takes it back."] = "Вернитесь в порт {area:392}, где вас ждёт {npc:6251}. Когда вы примете задание, он начертит круг призыва, а послушники сотворят над ним круг побольше. Дождитесь в башне, пока оба круга будут готовы. Затем используйте на круге книгу «{quest:1804}». Охотник Скверны (30-й уровень, не элита) накладывает немоту, поглощает ману и исчезает через две минуты. Заранее призовите демона Бездны, сразу наложите заклинания периодического урона и позвольте демону держать противника. Если вы погибнете или охотник победит, откажитесь от задания «{quest:1795}». Его снова даст {npc:6251}. Сохраните фолиант: {npc:6251} заберёт его обратно.",
 	-- {quest:1804} Tome of the Cabal
-	["{quest:1804}, on the circle"] = "",
+	["{quest:1804}, on the circle"] = "Используйте на круге книгу «{quest:1804}».",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 30 {npc:5675}, in the {object:36082}, sends you to {npc:6251} in {area:392}. The zeppelin from {zone:1420} flies to {zone:1411}. Take only one {quest:2996}: if {npc:6251} offers nothing, drop the duplicate from your log."] = "На 30-м уровне {npc:5675} ({object:36082}) отправляет вас к NPC {npc:6251} ({area:392}). Дирижабль летит из зоны {zone:1420} в {zone:1411}. Возьмите только одно задание {quest:2996}: если {npc:6251} ничего не предлагает, удалите дубликат из журнала.",

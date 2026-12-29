@@ -12,13 +12,13 @@ return {
 
 	-- Step 1: Teleport: Orgrimmar
 	-- {object:173161} Darkbriar Lodge · {zone:1454} Orgrimmar · {object:172961} Valley of Spirits · {npc:5958} Thuul · {spell:3567} Teleport: Orgrimmar · {item:17031} Rune of Teleportation
-	["At 20 go to {object:173161} in {zone:1454}'s {object:172961}, where the mage trainers live. {npc:5958}, the portal trainer, stands on the upper floor and teaches {spell:3567} for 20 silver. Every teleport burns one {item:17031} (10 silver at any reagent vendor), so carry a few."] = "",
+	["At 20 go to {object:173161} in {zone:1454}'s {object:172961}, where the mage trainers live. {npc:5958}, the portal trainer, stands on the upper floor and teaches {spell:3567} for 20 silver. Every teleport burns one {item:17031} (10 silver at any reagent vendor), so carry a few."] = "На 20-м уровне отправляйтесь туда, где живут учителя магов: {zone:1454}, {object:172961}, {object:173161}. На верхнем этаже стоит учитель порталов {npc:5958}. За 20 серебряных он обучит вас заклинанию {spell:3567}. На каждую телепортацию нужна одна {item:17031}. У любого торговца реагентами руны стоят по 10 серебряных — возьмите несколько.",
 	-- {item:17031} Rune of Teleportation
-	["{item:17031}, 10s each"] = "",
+	["{item:17031}, 10s each"] = "{item:17031} — 10 серебряных за штуку",
 
 	-- Step 2: Teleport: Undercity
 	-- {zone:1454} Orgrimmar · {zone:1420} Tirisfal Glades · {zone:1458} Undercity · {npc:2492} Lexington Mortaim · {object:36082} Magic Quarter · {spell:3563} Teleport: Undercity · {npc:4575} Hannah Akeley
-	["Take the zeppelin from the tower outside {zone:1454}'s gate to {zone:1420} and walk into the {zone:1458}. {npc:2492}, the portal trainer, stands in the {object:36082} with the mage trainers: {spell:3563}, 20 silver. {npc:4575} beside him sells the runes."] = "",
+	["Take the zeppelin from the tower outside {zone:1454}'s gate to {zone:1420} and walk into the {zone:1458}. {npc:2492}, the portal trainer, stands in the {object:36082} with the mage trainers: {spell:3563}, 20 silver. {npc:4575} beside him sells the runes."] = "Сядьте на дирижабль на башне за воротами города {zone:1454}. Пункт назначения — {zone:1420}; оттуда идите пешком в город {zone:1458}. Вам нужен {object:36082}: там рядом с учителями магов стоит учитель порталов {npc:2492}. За 20 серебряных он обучит вас заклинанию {spell:3563}. Рядом стоит {npc:4575} и продаёт руны.",
 
 	-- Step 3: Teleport: Thunder Bluff
 	-- {zone:1456} Thunder Bluff · {zone:1412} Mulgore · {zone:1454} Orgrimmar · {npc:5957} Birgitte Cranston · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {spell:3566} Teleport: Thunder Bluff
@@ -26,16 +26,16 @@ return {
 
 	-- Step 4: Portals to Orgrimmar and the Undercity
 	-- {zone:1454} Orgrimmar · {zone:1458} Undercity
-	["Portals to {zone:1454} and the {zone:1458}"] = "",
+	["Portals to {zone:1454} and the {zone:1458}"] = "Порталы: {zone:1454} и {zone:1458}",
 	-- {item:17032} Rune of Portals · {npc:5958} Thuul · {object:173161} Darkbriar Lodge · {spell:11417} Portal: Orgrimmar · {zone:1458} Undercity · {npc:2492} Lexington Mortaim · {spell:11418} Portal: Undercity
-	["At 40 the portal trainers teach the portals: a gateway your whole group can step through, for 1 gold 50 silver each. Each portal burns one {item:17032} (20 silver at any reagent vendor). {npc:5958} in {object:173161} has {spell:11417}; teleport to the {zone:1458} for {npc:2492}'s {spell:11418}."] = "",
+	["At 40 the portal trainers teach the portals: a gateway your whole group can step through, for 1 gold 50 silver each. Each portal burns one {item:17032} (20 silver at any reagent vendor). {npc:5958} in {object:173161} has {spell:11417}; teleport to the {zone:1458} for {npc:2492}'s {spell:11418}."] = "На 40-м уровне учителя порталов научат вас открывать порталы, через которые может пройти вся группа. Обучение стоит по 1 золотому 50 серебряных за заклинание. На каждый портал нужна одна {item:17032} (20 серебряных у любого торговца реагентами). В здании {object:173161} вас ждёт {npc:5958}: изучите {spell:11417}. Затем телепортируйтесь в город {zone:1458}, где {npc:2492} обучит вас заклинанию {spell:11418}.",
 	-- {item:17032} Rune of Portals
-	["{item:17032}, 20s each"] = "",
+	["{item:17032}, 20s each"] = "{item:17032} — 20 серебряных за штуку",
 
 	-- Step 5: Portal: Thunder Bluff
 	-- {npc:5957} Birgitte Cranston · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {zone:1456} Thunder Bluff · {spell:11420} Portal: Thunder Bluff · {spell:3566} Teleport: Thunder Bluff
 	-- was: ["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. Use your {spell:3566} to get there."] = "На 50-м уровне {npc:5957} (внизу, в локации {area:2197} под {area:1640}, {zone:1456}) обучает последнему заклинанию — {spell:11420} — за 3 золота 20 серебра. Доберитесь туда с помощью {spell:3566}."
-	["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. {spell:3566} gets there."] = "",
+	["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. {spell:3566} gets there."] = "На 50-м уровне {npc:5957} обучит вас последнему заклинанию, {spell:11420}, за 3 золотых 20 серебряных. Используйте {spell:3566}, чтобы попасть в город {zone:1456}. Найдите {area:1640} и спуститесь под вершину: учитель ждёт внизу, в пещере {area:2197}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. Use your {spell:3566} to get there."] = "На 50-м уровне {npc:5957} (внизу, в локации {area:2197} под {area:1640}, {zone:1456}) обучает последнему заклинанию — {spell:11420} — за 3 золота 20 серебра. Доберитесь туда с помощью {spell:3566}.",

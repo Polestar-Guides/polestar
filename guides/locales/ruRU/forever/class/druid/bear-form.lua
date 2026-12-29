@@ -20,14 +20,14 @@ return {
 
 	-- Step 2: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave · {spell:18960} Teleport: Moonglade
-	["{npc:4217} stands upstairs in the druids' building of the {area:1658}. He teaches you {spell:18960} with the quest (it stays in your spellbook, Balance tab)."] = "",
+	["{npc:4217} stands upstairs in the druids' building of the {area:1658}. He teaches you {spell:18960} with the quest (it stays in your spellbook, Balance tab)."] = "В квартале {area:1658} поднимитесь на верхний этаж здания друидов — там стоит {npc:4217}. Когда вы возьмёте у него задание, он научит вас заклинанию {spell:18960}. Оно останется в книге заклинаний на вкладке «Баланс».",
 
 	-- Step 6: Mathrengyl Bearwalker
 	["or whichever of the three letters you carry"] = "или любое из трех писем, что у вас есть",
 
 	-- Step 7: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {quest:5929} Great Bear Spirit · {area:2361} Nighthaven · {area:493} Moonglade · {npc:10897} Sindrayl · {npc:11800} Silva Fil'naveth · {area:702} Rut'theran Village · {zone:1457} Darnassus
-	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, past the armor vendor. The {quest:5929} sits in the woods to the north-west. Speak to it and go through all of its words (what it represents, the strength of the body, the strength of the heart, then ask for its blessing): the talk is the objective, there is no fight. It blends into the ground, has no quest mark and gives off a faint blue-grey glow by a group of three trees: from {area:2361} go west along the foot of the northern mountains, through the gap between the trees and the hills. If {npc:11802} is missing when you return, step outside and cast {spell:18960} again. Learn the {area:493} flight path ({npc:10897}, south of the lake) for later, then take {npc:11800}'s flight from the middle of {area:2361}: she flies druids straight to {area:702}, no flight path needed. Take the portal up to {zone:1457}."] = "",
+	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, past the armor vendor. The {quest:5929} sits in the woods to the north-west. Speak to it and go through all of its words (what it represents, the strength of the body, the strength of the heart, then ask for its blessing): the talk is the objective, there is no fight. It blends into the ground, has no quest mark and gives off a faint blue-grey glow by a group of three trees: from {area:2361} go west along the foot of the northern mountains, through the gap between the trees and the hills. If {npc:11802} is missing when you return, step outside and cast {spell:18960} again. Learn the {area:493} flight path ({npc:10897}, south of the lake) for later, then take {npc:11800}'s flight from the middle of {area:2361}: she flies druids straight to {area:702}, no flight path needed. Take the portal up to {zone:1457}."] = "Примените {spell:18960}. Вы окажетесь рядом со зданием, где наверху, за торговцем доспехами, стоит {npc:11802}. В лесу к северо-западу сидит {quest:5929}. Поговорите с духом: спросите, что он олицетворяет, затем о силе тела и силе сердца, а в конце попросите благословения. Для задания достаточно пройти весь диалог, сражаться не нужно. Дух сливается с землёй, над ним нет значка задания. Ищите слабое серо-голубое свечение возле трёх деревьев. От поселения {area:2361} идите на запад вдоль подножия северных гор и пройдите между деревьями и холмами. Если после возвращения {npc:11802} не появится, выйдите из здания и снова примените {spell:18960}. Откройте на будущее маршрут полёта «{area:493}»: к югу от озера вас ждёт {npc:10897}. Затем вернитесь в центр поселения {area:2361}. Оттуда {npc:11800} доставит друидов прямо в {area:702}, даже если маршрут полёта не открыт. Поднимитесь через портал в {zone:1457}.",
 	-- {quest:5929} Great Bear Spirit
 	["Speak with the {quest:5929}"] = "Поговорите: {quest:5929}",
 
@@ -35,7 +35,7 @@ return {
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "Объект: {object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "",
+	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "Ближайшая пещера лунных совухов к востоку от города {area:442} — северная из двух небольших пещер в грудах камней у развилки, где дорога из города {area:442} выходит на главный тракт, идущий с севера на юг. Внутри стоит {object:177525}. Лунные совухи 11–13-го уровня стоят снаружи, в самой пещере никого нет. Используйте {item:15208}: на три минуты появится Лунокоготь (12–13-й уровень). Чтобы получить зачёт, после боя поговорите с её духом и попросите силы её тела и сердца. Дух появится для вас, даже если Лунокогтя призвал другой друид.",
 
 	-- Step 11: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker
@@ -49,7 +49,7 @@ return {
 
 	-- Step 15: Turak Runetotem
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
-	["{npc:3033} stands in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the quest (it stays in your spellbook, Balance tab)."] = "",
+	["{npc:3033} stands in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the quest (it stays in your spellbook, Balance tab)."] = "{npc:3033} стоит в хижине друидов в районе {area:1639}. Пройдите по верёвочным мостам к востоку от подъёмников. Когда возьмёте задание, он научит вас заклинанию {spell:18960}. Оно останется в книге заклинаний на вкладке «Баланс».",
 
 	-- Step 16: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {quest:5930} Great Bear Spirit · {area:2361} Nighthaven · {quest:5922} Moonglade · {npc:12740} Faustron · {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff
@@ -59,7 +59,7 @@ return {
 
 	-- Step 18: The Moonkin Stone
 	-- {object:177525} Moonkin Stone · {zone:1413} Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
-	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "",
+	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "{object:177525} стоит в зоне {zone:1413}, чуть юго-западнее точки {area:378}, у дороги из зоны {zone:1412}. Рядом бродят грозоголовы 20-го уровня. Используйте {item:15710}: на три минуты появится Лунокоготь (12–13-й уровень). Чтобы получить зачёт, после боя поговорите с её духом и попросите силы её тела и сердца. Если вы погибнете в бою, Лунокоготь останется у камня.",
 
 	-- Step 19: Body and Heart
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise
@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "Небесный корабль: {area:279}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "Заклинанию {spell:5487} учат в зоне {zone:2521}. Сядьте на воздушный корабль на северной стороне города {area:279}.",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "Небесный корабль: {zone:2521}",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "Небесный корабль: {zone:1456}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "Заклинанию {spell:5487} учат в зоне {zone:2521}. Сядьте на воздушный корабль на скалах к югу от области {area:17045} и к северу от города {zone:1456}.",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -87,7 +87,7 @@ return {
 	-- {npc:255853} Urs'endris · {npc:258443} Ur'endra
 	["{npc:255853} and {npc:258443}"] = "{npc:255853} и {npc:258443}",
 	-- {npc:255853} Urs'endris · {area:16629} Shrine of Akir · {area:16638} Valanaar · {npc:258443} Ur'endra · {area:16623} Shen'dar Highlands · {area:16626} Gustberry Lowlands
-	["{npc:255853} waits by the waterfall below the {area:16629}, north-east of {area:16638}. {npc:258443} (the bear you must defeat) lairs in an unmarked cave high on the cliff face west of him, where the {area:16623} meet the {area:16626}: take the path west out of {area:16638} (not north), cross the river on the log bridge and reach the cave from the cliff's upper, northern side. The cave at the foot of the cliffs and the foggy cave are the wrong ones."] = "",
+	["{npc:255853} waits by the waterfall below the {area:16629}, north-east of {area:16638}. {npc:258443} (the bear you must defeat) lairs in an unmarked cave high on the cliff face west of him, where the {area:16623} meet the {area:16626}: take the path west out of {area:16638} (not north), cross the river on the log bridge and reach the cave from the cliff's upper, northern side. The cave at the foot of the cliffs and the foggy cave are the wrong ones."] = "{npc:255853} ждёт у водопада ниже места {area:16629}, к северо-востоку от поселения {area:16638}. К западу от него, высоко в скале, есть неотмеченная пещера на границе двух областей: {area:16623} и {area:16626}. Там обитает {npc:258443} — медведь, которого нужно победить. Из поселения {area:16638} идите по западной тропе (не по северной), перейдите реку по бревенчатому мосту и подойдите к пещере сверху, с северной стороны скалы. Ни пещера у подножия скал, ни пещера в тумане вам не подойдут.",
 
 	-- Step 24: Strength and Mercy
 	-- {npc:255853} Urs'endris
@@ -105,13 +105,13 @@ return {
 
 	-- Step 27: Turak Runetotem
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
-	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "",
+	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "{npc:3033} обучает друидов в их хижине в районе {area:1639}. Пройдите по верёвочным мостам к востоку от подъёмников. Когда возьмёте следующее задание, он научит вас заклинанию {spell:18960}. Оно останется в книге заклинаний на вкладке «Баланс».",
 
 	-- Step 28: Skycutter to Dalaran
 	-- {area:279} Dalaran
 	["Skycutter to {area:279}"] = "Небесный катер: {area:279}",
 	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
-	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "{npc:270459} ждёт у Небесного портала к западу от города {area:279}, там, где причаливает воздушный корабль из зоны {zone:2521}. Сядьте на него на причальной башне к юго-востоку от поселения {area:16638}. Идите по тропам через поселение {area:16638}, не спрыгивайте со скал.",
 
 	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver
@@ -119,7 +119,7 @@ return {
 
 	-- Step 30: Sheldras Moontree
 	-- {zone:1453} Stormwind · {npc:5504} Sheldras Moontree · {spell:18960} Teleport: Moonglade
-	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "",
+	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "Небесный портал перенесёт вас в город {zone:1453}. {npc:5504} — местный учитель друидов, на него указывает стрелка. Когда возьмёте следующее задание, он научит вас заклинанию {spell:18960}. Оно останется в книге заклинаний на вкладке «Баланс».",
 
 	-- Step 31: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:493} Moonglade · {npc:12740} Faustron · {npc:10897} Sindrayl

@@ -13,26 +13,26 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762}: подмастерье",
 	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:99209} Swift as the Wind
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:99209}, as you train: it sends you to {npc:1261} for your free first swift ram. Other races train it at their own race's riding trainer. More swift rams cost 200g each here."] = "",
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:99209}, as you train: it sends you to {npc:1261} for your free first swift ram. Other races train it at their own race's riding trainer. More swift rams cost 200g each here."] = "{area:803} находится к востоку от посёлка с названием {area:131}, на дороге в зону {zone:1432}. Там {npc:4772} стоит рядом с баранами, которыми торгует {npc:1261}. На 60-м уровне {npc:4772} обучает дворфов навыку {skill:762} ранга «Подмастерье» за 1 000 золотых (на 10% дешевле при уважении у фракции {faction:47}). Во время обучения примите задание {quest:99209}, которое предлагает {npc:4772}. По заданию вас ждёт {npc:1261} с вашим первым бесплатным стремительным бараном. Персонажи других рас изучают этот ранг у учителя верховой езды своей расы. Другие стремительные бараны здесь стоят по 200 золотых.",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "{npc:4772}, учитель верховой езды",
 
 	-- Step 2: Your free swift ram
-	["Your free swift ram"] = "",
+	["Your free swift ram"] = "Ваш бесплатный стремительный баран",
 	-- {npc:1261} Veron Amberstill · {quest:99209} Swift as the Wind · {quest:99210} An Epic Ride
-	["{npc:1261} takes {quest:99209} and offers {quest:99210}: talk to each armored ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward."] = "",
-	["pick your swift ram"] = "",
+	["{npc:1261} takes {quest:99209} and offers {quest:99210}: talk to each armored ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward."] = "{npc:1261} принимает {quest:99209} и предлагает {quest:99210}. Поговорите с каждым бараном в броне на ферме. Затем вернитесь туда, где вас ждёт {npc:1261}, и выберите в награду понравившегося барана.",
+	["pick your swift ram"] = "Выберите стремительного барана",
 
 	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding
-	["{spell:826} for other races"] = "",
+	["{spell:826} for other races"] = "{spell:826} для других рас",
 	-- {spell:826} Ram Riding · {skill:762} Riding · {npc:4772} Ultham Ironhorn · {faction:47} Ironforge
-	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "",
+	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "Этих баранов может купить любой персонаж Альянса, но для езды нужен ещё и навык {spell:826}. Только дворфы получают его вместе с навыком {skill:762}. Остальных обучает {npc:4772}, но для этого нужно превознесение у фракции {faction:47} (см. гайд «Отношение Стальгорна»). До тех пор не покупайте барана для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите цвет",
 	-- {npc:1261} Veron Amberstill
-	["Your first swift ram is free through the quest above. {npc:1261} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift ram is free through the quest above. {npc:1261} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Первого стремительного барана вы получите бесплатно за задание выше. {npc:1261} продаёт стремительных баранов других мастей (в клиенте Forever — по 200 золотых). Покупайте, только если хотите.",
 	-- {item:18785} Swift White Ram
 	["{item:18785}, 200g"] = "{item:18785}, 200 з.",
 	-- {item:18786} Swift Brown Ram

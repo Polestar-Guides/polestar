@@ -11,41 +11,41 @@ return {
 	["The legendary staff of the Guardian: forty splinters from Naxxramas, two raid bosses and a demon in {area:2279}."] = "Легендарный посох Хранителя: сорок осколков из Наксрамаса, два босса рейдов и демон в локации {area:2279}.",
 
 	-- Step 1: Splinters of Atiesh
-	["Splinters of Atiesh"] = "",
+	["Splinters of Atiesh"] = "Щепки Атиеша",
 	-- {area:2277} Plaguewood · {zone:1423} Eastern Plaguelands · {npc:15990} Kel'Thuzad
-	["Forty Splinters of Atiesh drop in Naxxramas, the 40-player raid in the necropolis over the {area:2277} in {zone:1423}: each of its twelve bosses before Sapphiron and {npc:15990}, and the Four Horsemen's chest, drops one about a third of the time, and the raid shares them out. It takes many weeks of clears. Keep every splinter in one stack."] = "",
+	["Forty Splinters of Atiesh drop in Naxxramas, the 40-player raid in the necropolis over the {area:2277} in {zone:1423}: each of its twelve bosses before Sapphiron and {npc:15990}, and the Four Horsemen's chest, drops one about a third of the time, and the raid shares them out. It takes many weeks of clears. Keep every splinter in one stack."] = "Сорок щепок Атиеша нужно собрать в Наксрамасе — рейде на 40 игроков в некрополе над лесом «{area:2277}» в зоне {zone:1423}. Источники щепок — двенадцать боссов до Сапфирона и {npc:15990}, а также сундук Четырёх Всадников. В каждом случае шанс получить одну щепку — около трети, и рейд распределяет их между игроками. На это уйдёт много недель полных зачисток. Держите все щепки в одной стопке.",
 	-- {spell:28324} Forming Frame of Atiesh · {quest:9250} Frame of Atiesh
-	["{spell:28324}: forty splinters become the {quest:9250}"] = "",
+	["{spell:28324}: forty splinters become the {quest:9250}"] = "{spell:28324}: из сорока щепок получается {quest:9250}",
 
 	-- Step 2: Anachronos
 	-- {quest:9250} Frame of Atiesh · {npc:15192} Anachronos · {area:2300} Caverns of Time · {zone:1446} Tanaris · {area:976} Gadgetzan
-	["Right-click the {quest:9250} to start the quest, then take it to {npc:15192}, the bronze dragon in elf form who stands outside the {area:2300} in eastern {zone:1446}. Fly to {area:976} and ride east."] = "",
+	["Right-click the {quest:9250} to start the quest, then take it to {npc:15192}, the bronze dragon in elf form who stands outside the {area:2300} in eastern {zone:1446}. Fly to {area:976} and ride east."] = "Щёлкните правой кнопкой мыши по предмету «{quest:9250}», чтобы начать задание, и отнесите его дракону. Вас ждёт {npc:15192}, бронзовый дракон в облике эльфа. Он стоит снаружи у входа в {area:2300}, на востоке зоны {zone:1446}. Летите до точки «{area:976}», затем поезжайте на восток.",
 
 	-- Step 3: The Staff Head and the Base
-	["The Staff Head and the Base"] = "",
+	["The Staff Head and the Base"] = "Навершие и основание посоха",
 	-- {item:22733} Staff Head of Atiesh · {npc:15990} Kel'Thuzad · {item:22734} Base of Atiesh · {npc:15727} C'Thun · {area:16076} Temple of Ahn'Qiraj · {area:3478} Gates of Ahn'Qiraj · {zone:1451} Silithus
-	["Two more raid bosses, a full 40-player raid each, both pieces always drop: the {item:22733} from {npc:15990} on his throne at the top of Naxxramas, the {item:22734} from {npc:15727} at the bottom of the {area:16076}, behind the {area:3478} in southern {zone:1451}. Each boss comes back once a week."] = "",
+	["Two more raid bosses, a full 40-player raid each, both pieces always drop: the {item:22733} from {npc:15990} on his throne at the top of Naxxramas, the {item:22734} from {npc:15727} at the bottom of the {area:16076}, behind the {area:3478} in southern {zone:1451}. Each boss comes back once a week."] = "Осталось два босса. На каждого нужен полный рейд из 40 игроков; обе части выпадают всегда. {item:22733} — добыча с босса на троне наверху Наксрамаса ({npc:15990}). {item:22734} — добыча со второго босса ({npc:15727}). Он ждёт в самом низу рейда «{area:16076}». Чтобы попасть туда, пройдите через {area:3478} на юге зоны {zone:1451}. Каждый босс возрождается раз в неделю.",
 	-- {item:22733} Staff Head of Atiesh · {npc:15990} Kel'Thuzad
-	["{item:22733}: {npc:15990}, Naxxramas"] = "",
+	["{item:22733}: {npc:15990}, Naxxramas"] = "{item:22733}: {npc:15990}, Наксрамас",
 	-- {item:22734} Base of Atiesh · {npc:15727} C'Thun · {area:16076} Temple of Ahn'Qiraj · {object:176146} Gate of Ahn'Qiraj
-	["{item:22734}: {npc:15727}, {area:16076}, past the {object:176146}"] = "",
+	["{item:22734}: {npc:15727}, {area:16076}, past the {object:176146}"] = "{item:22734}: {npc:15727}, {area:16076}. По пути пройдите через {object:176146}.",
 
 	-- Step 4: Back to Anachronos
 	-- {npc:15192} Anachronos
 	["Back to {npc:15192}"] = "Вернитесь: {npc:15192}",
 	-- {npc:16387} Atiesh
-	["your class's {npc:16387} quest; he hands you the befouled staff"] = "",
+	["your class's {npc:16387} quest; he hands you the befouled staff"] = "Задание «{npc:16387}» для вашего класса. Анахронос даст вам осквернённый посох.",
 
 	-- Step 5: Atiesh, Hand of Sargeras
 	-- {npc:16387} Atiesh
-	["{npc:16387}, Hand of Sargeras"] = "",
+	["{npc:16387}, Hand of Sargeras"] = "{npc:16387}, Длань Саргераса",
 	-- {area:2279} Stratholme · {zone:1423} Eastern Plaguelands · {object:175433} Festival Lane · {object:181206} Consecrated Earth · {npc:16387} Atiesh · {spell:17466} Unholy Aura · {spell:28342} Breath of Sargeras
-	["Take the befouled staff to {area:2279}, the dungeon at the north end of {zone:1423}, through the main gate. On {object:175433} find the patch of {object:181206} with a small white flame on it, stand on it and use the staff: {npc:16387}, Hand of Sargeras (level 63 boss) steps out. Bring a strong group: his {spell:17466} hurts everyone and cannot be dispelled (shadow resistance helps), his {spell:28342} curse must be removed at once, and a warrior's Disarm makes him drop his sword, which a melee player can pick up and use against him. He stays up to two and a half hours, so you can regroup."] = "",
+	["Take the befouled staff to {area:2279}, the dungeon at the north end of {zone:1423}, through the main gate. On {object:175433} find the patch of {object:181206} with a small white flame on it, stand on it and use the staff: {npc:16387}, Hand of Sargeras (level 63 boss) steps out. Bring a strong group: his {spell:17466} hurts everyone and cannot be dispelled (shadow resistance helps), his {spell:28342} curse must be removed at once, and a warrior's Disarm makes him drop his sword, which a melee player can pick up and use against him. He stays up to two and a half hours, so you can regroup."] = "Возьмите осквернённый посох и войдите через главные ворота в подземелье «{area:2279}» на северной окраине зоны {zone:1423}. Найдите улицу «{object:175433}». Там, где горит маленькое белое пламя, находится {object:181206}. Встаньте на это место и используйте посох. Появится {npc:16387}, Длань Саргераса (босс 63-го уровня). Соберите сильную группу: {spell:17466} наносит урон всем и не рассеивается, но сопротивление тёмной магии помогает. Проклятие «{spell:28342}» снимайте сразу. Если воин применит «Разоружение», босс выронит меч. Боец ближнего боя может подобрать его и обратить против босса. Босс остаётся на месте до двух с половиной часов, так что у вас будет время снова собрать группу.",
 	-- {object:181206} Consecrated Earth · {area:2279} Stratholme
-	["the befouled staff, on the {object:181206} inside {area:2279}"] = "",
+	["the befouled staff, on the {object:181206} inside {area:2279}"] = "Используйте осквернённый посох там, где находится {object:181206} (подземелье — {area:2279}).",
 
 	-- Step 6: The Greatstaff
-	["The Greatstaff"] = "",
+	["The Greatstaff"] = "Великий посох",
 	-- {npc:15192} Anachronos · {area:2300} Caverns of Time
-	["Back to {npc:15192} at the {area:2300}."] = "",
+	["Back to {npc:15192} at the {area:2300}."] = "Вернитесь ко входу в {area:2300}. Там вас ждёт {npc:15192}.",
 }

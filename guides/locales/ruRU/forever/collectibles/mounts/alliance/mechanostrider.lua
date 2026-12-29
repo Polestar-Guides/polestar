@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь верховой езде",
 	-- {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7954} Binjy Featherwhistle · {npc:7955} Milli Featherwhistle · {skill:762} Riding · {faction:54} Gnomeregan Exiles · {quest:97188} Learning to Ride
-	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 40 {npc:7954} teaches {skill:762} to Gnomes for 100g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:97188}, as you train: it sends you to {npc:7955} for your free first mechanostrider. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{area:189} is just east of {area:131}; {npc:7954} stands beside {npc:7955}'s mechanostriders. At 40 {npc:7954} teaches {skill:762} to Gnomes for 100g (10% less at Honored with {faction:54}). Take {npc:7954}'s quest, {quest:97188}, as you train: it sends you to {npc:7955} for your free first mechanostrider. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "{area:189} находится чуть восточнее поселка под названием {area:131}. Там {npc:7954} стоит рядом с механодолгоногами, которыми торгует {npc:7955}. На 40-м уровне {npc:7954} обучает гномов навыку «{skill:762}» за 100 золотых (скидка 10% за уважение фракции «{faction:54}»). Во время обучения возьмите задание {quest:97188}, которое дает {npc:7954}: первого механодолгонога вам бесплатно выдаст {npc:7955}. Если вы играете за другую расу, навык «{skill:762}» и первый бесплатный транспорт можно получить у учителя верховой езды своей расы.",
 	-- {npc:7954} Binjy Featherwhistle
 	["{npc:7954}, riding trainer"] = "{npc:7954}, учитель верховой езды",
 
@@ -24,14 +24,14 @@ return {
 
 	-- Step 3: Mechanostrider Piloting for other races
 	-- {spell:10907} Mechanostrider Piloting
-	["{spell:10907} for other races"] = "",
+	["{spell:10907} for other races"] = "{spell:10907} для других рас",
 	-- {spell:10907} Mechanostrider Piloting · {skill:762} Riding · {npc:7954} Binjy Featherwhistle · {faction:54} Gnomeregan Exiles
-	["Any Alliance race can buy these mechanostriders, but riding one also takes {spell:10907}, which only Gnomes get with {skill:762}. {npc:7954} teaches it to other races once they are Exalted with {faction:54} (the Gnomeregan Exiles Reputation guide shows the way). Until then, don't buy a mechanostrider for this character."] = "",
+	["Any Alliance race can buy these mechanostriders, but riding one also takes {spell:10907}, which only Gnomes get with {skill:762}. {npc:7954} teaches it to other races once they are Exalted with {faction:54} (the Gnomeregan Exiles Reputation guide shows the way). Until then, don't buy a mechanostrider for this character."] = "Купить этих механодолгоногов может любой персонаж Альянса, но для езды нужен еще и навык «{spell:10907}». Только гномы получают его вместе с навыком «{skill:762}». Остальные расы обучает {npc:7954}, но сначала нужно превознесение у фракции «{faction:54}». Как его добиться, подскажет гайд по репутации с изгнанниками Гномрегана. До тех пор не покупайте механодолгонога для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите цвет",
 	-- {npc:7955} Milli Featherwhistle
-	["Your first mechanostrider is free through the quest above. {npc:7955} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first mechanostrider is free through the quest above. {npc:7955} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Первого механодолгонога вы бесплатно получите за указанное выше задание. Механодолгоногов других расцветок продает {npc:7955}: в клиенте Forever они стоят по 20 золотых. Покупайте только те, что вам нравятся, или не покупайте вовсе.",
 	-- {item:8563} Red Mechanostrider
 	["{item:8563}, 20g"] = "{item:8563}, 20 з.",
 	-- {item:8595} Blue Mechanostrider

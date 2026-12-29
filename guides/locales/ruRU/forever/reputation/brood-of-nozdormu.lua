@@ -126,7 +126,7 @@ return {
 	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
 	-- was: ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} требует восемь глав {quest:8597}, том II: от {npc:15552} в его доме на {area:2079} (элита 63-го уровня со стражей, рейд), элитных стражей Скверны, командиров Разрушителей и Ужасников {zone:1419}, Хедерина южнее {area:2255} и книги в {zone:1458}. {npc:11811} выдаёт переплёт при принятии."
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "",
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "Для задания {quest:8620} соберите восемь глав второго тома «{quest:8597}». Источники: {npc:15552} у себя дома в локации {area:2079} (элита 63-го уровня с охраной, рейдовый контент); элитные стражи Скверны, командиры стражей ужаса и повелители ужаса в зоне {zone:1419}; демоны Хедерина к югу от локации {area:2255}; книга в городе {zone:1458}.",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}: том II",
 
@@ -197,7 +197,7 @@ return {
 	-- {object:180717} Scarab Gong · {area:3428} Ahn'Qiraj · {npc:15693} Jonathan the Revelator · {quest:8745} Treasure of the Timeless One
 	["{object:180717} hangs before the gates of {area:3428}. {npc:15693} appears beside it once the gong has been rung, with {quest:8745}: a weapon and 200 reputation."] = "{object:180717} висит перед воротами {area:3428}. {npc:15693} появляется рядом с ним после удара в гонг, с {quest:8745}: оружие и 200 репутации.",
 	-- {object:180717} Scarab Gong
-	["{object:180717}: 200 (and 200 Cenarion Circle)"] = "",
+	["{object:180717}: 200 (and 200 Cenarion Circle)"] = "{object:180717}: 200 (и ещё 200 репутации с Кругом Кенария)",
 
 	-- Step 34: Neutral to Friendly in the Temple
 	["Neutral to Friendly in the Temple"] = "От «Равнодушия» до «Дружелюбия» в Храме",

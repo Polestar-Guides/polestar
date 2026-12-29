@@ -17,7 +17,7 @@ return {
 
 	-- Step 2: Agent Kearnen
 	-- {npc:7053} Klaven Mortwake · {zone:1436} Westfall · {zone:1431} Duskwood · {item:8046} Kearnen's Journal
-	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "",
+	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "На самом востоке зоны {zone:1436}, у границы с зоной {zone:1431}, стоит башня Братства Справедливости, где находится {npc:7053}. Чуть севернее ищите большое дерево с двумя маленькими перед ним. Кеарнен прячется в незаметности у ствола с западной стороны. Планировка башни описана в дневнике «{item:8046}».",
 
 	-- Step 3: Klaven's Tower, with a group
 	-- {quest:2359} Klaven's Tower
@@ -39,21 +39,21 @@ return {
 
 	-- Step 5: Master Mathias Shaw
 	-- {zone:1453} Stormwind · {item:7676} Thistle Tea · {spell:8681} Instant Poison · {item:2928} Dust of Decay · {item:3371} Empty Vial · {npc:1325} Jasper Fel · {npc:1326} Sloan McCoy · {object:2100} Old Town
-	["Mathias Shaw is upstairs in SI:7, north through Elwynn in {zone:1453}. He teaches Poisons and gives the {item:7676} recipe. Poisons are made, not bought: each batch of {spell:8681} takes a {item:2928} and an {item:3371}, which {npc:1325} and {npc:1326} sell in {object:2100} next to SI:7. A poison from the Poisons window then goes on the weapon."] = "",
+	["Mathias Shaw is upstairs in SI:7, north through Elwynn in {zone:1453}. He teaches Poisons and gives the {item:7676} recipe. Poisons are made, not bought: each batch of {spell:8681} takes a {item:2928} and an {item:3371}, which {npc:1325} and {npc:1326} sell in {object:2100} next to SI:7. A poison from the Poisons window then goes on the weapon."] = "Идите на север через Элвиннский лес. Ваша цель — {zone:1453}, верхний этаж здания ШРУ. Там Матиас Шоу обучит вас навыку «Яды» и даст рецепт напитка «{item:7676}». Яды нужно делать самим, а не покупать. На каждую порцию яда «{spell:8681}» нужны {item:2928} и {item:3371} — по одной штуке. Их продают {npc:1325} и {npc:1326} рядом со зданием ШРУ, район — {object:2100}. Затем выберите яд в окне «Яды» и нанесите на оружие.",
 	-- {npc:332} Master Mathias Shaw
 	["{npc:332}: Poisons"] = "{npc:332}: Яды",
 
 	-- Step 6: Doc Mixilpixil
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil · {npc:1325} Jasper Fel
-	["{quest:2607} still sits on you. {npc:7207} works in the cellar of the SI:7 building: the stairs down are under the stairs to the upper floor, behind {npc:1325}. Target him and type /lay (nothing after it) to be examined, then wait. If he does nothing, abandon the quest, take it again and wait until he asks you to lie down."] = "",
-	["/lay with the Doc targeted"] = "",
+	["{quest:2607} still sits on you. {npc:7207} works in the cellar of the SI:7 building: the stairs down are under the stairs to the upper floor, behind {npc:1325}. Target him and type /lay (nothing after it) to be examined, then wait. If he does nothing, abandon the quest, take it again and wait until he asks you to lie down."] = "На вас всё ещё действует {quest:2607}. {npc:7207} работает в подвале здания ШРУ. Спуск находится под лестницей на верхний этаж, за тем местом, где стоит {npc:1325}. Выберите доктора целью, введите /lay (без текста после команды) и дождитесь осмотра. Если он ничего не делает, откажитесь от задания, возьмите его снова и подождите, пока он не попросит вас лечь.",
+	["/lay with the Doc targeted"] = "Выберите доктора целью и введите /lay",
 
 	-- Step 7: The cure's ingredients
 	["The cure's ingredients"] = "Ингредиенты лекарства",
 	-- {zone:1453} Stormwind · {item:3421} Simple Wildflowers · {npc:1303} Felicia Gump · {object:2096} Trade District · {item:3372} Leaded Vial · {npc:1257} Keldric Boucher · {npc:1325} Jasper Fel · {item:4371} Bronze Tube · {item:8431} Spool of Light Chartreuse Silk Thread · {object:2177} The Finest Thread · {item:6452} Anti-Venom · {skill:129} First Aid · {spell:526} Cure Poison · {spell:9810} Touch of Zanzil
-	["All four are in {zone:1453}. {item:3421}: Bernard or {npc:1303}'s flower shop by the {object:2096} canal. A {item:3372}: many general goods and alchemy vendors ({npc:1257}, {npc:1325} and others). A {item:4371}: the Auction House in the {object:2096}; the engineering suppliers keep only one and are nearly always sold out, and an engineer can make one. The {item:8431} lies on the floor beside the left end of the counter in {object:2177}, the tailor's shop on the canals; you can only pick it up with this quest. If you skip the cure, an {item:6452} ({skill:129}) or a druid's {spell:526} also clears the {spell:9810}."] = "",
+	["All four are in {zone:1453}. {item:3421}: Bernard or {npc:1303}'s flower shop by the {object:2096} canal. A {item:3372}: many general goods and alchemy vendors ({npc:1257}, {npc:1325} and others). A {item:4371}: the Auction House in the {object:2096}; the engineering suppliers keep only one and are nearly always sold out, and an engineer can make one. The {item:8431} lies on the floor beside the left end of the counter in {object:2177}, the tailor's shop on the canals; you can only pick it up with this quest. If you skip the cure, an {item:6452} ({skill:129}) or a druid's {spell:526} also clears the {spell:9810}."] = "Все четыре предмета можно найти в городе {zone:1453}. {item:3421}: купите у Бернарда или в цветочной лавке у канала в районе {object:2096}, где торгует {npc:1303}. {item:3372}: продают многие торговцы хозяйственными и алхимическими товарами, в том числе {npc:1257} и {npc:1325}. {item:4371}: поищите на аукционе в районе {object:2096}. У торговцев инженерными товарами в запасе всего одна трубка, и её почти всегда уже раскупили. Трубку также может сделать инженер. {item:8431} лежит на полу у левого края прилавка в портняжной лавке «{object:2177}» у каналов. Поднять катушку можно только с этим заданием. Если пропустите лечение, эффект «{spell:9810}» также снимает {item:6452} (навык «{skill:129}») или заклинание друида «{spell:526}».",
 	-- {item:4371} Bronze Tube
-	["{item:4371}: the Auction House"] = "",
+	["{item:4371}: the Auction House"] = "{item:4371}: аукцион",
 
 	-- Step 8: Back to Doc Mixilpixil
 	-- {npc:7207} Doc Mixilpixil

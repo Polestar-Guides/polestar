@@ -12,7 +12,7 @@ return {
 
 	-- Step 1: Alterac Mountains (1/2)
 	-- {zone:1416} Alterac Mountains · {zone:1424} Hillsbrad Foothills · {zone:1434} Stranglethorn Vale
-	["Starts in the {zone:1416}, north of {zone:1424}, and ends in {zone:1434}. 15 areas to discover here, levels 27-39."] = "",
+	["Starts in the {zone:1416}, north of {zone:1424}, and ends in {zone:1434}. 15 areas to discover here, levels 27-39."] = "Начало маршрута — {zone:1416}, к северу от зоны {zone:1424}, конец — {zone:1434}. Здесь можно открыть 15 областей. Уровни: 27–39.",
 	["Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point)."] = "Исследование всей карты мира одним персонажем – испытание наследия Forever (1 очко наследия на всю учетную запись).",
 	-- {area:271} Southshore · {zone:1424} Hillsbrad Foothills · {zone:1416} Alterac Mountains
 	["Fly to {area:271} in {zone:1424} and walk north into the {zone:1416}."] = "Летите сюда: {area:271} ({zone:1424}) – и идите на север в зону {zone:1416}.",
@@ -51,9 +51,9 @@ return {
 
 	-- Step 7: Riverglades (1/2)
 	-- {area:16724} Farholde Keep · {area:16743} Rog'mar
-	["14 areas to discover here, levels 36-44. Flight paths: {area:16724} in the south-east (Alliance), {area:16743} in the middle (Horde)."] = "",
+	["14 areas to discover here, levels 36-44. Flight paths: {area:16724} in the south-east (Alliance), {area:16743} in the middle (Horde)."] = "Здесь можно открыть 14 областей. Уровни: 36–44. Маршруты полета: {area:16724} на юго-востоке (Альянс), {area:16743} в центре (Орда).",
 	-- {zone:1418} Badlands · {area:345} Agmond's End · {zone:2548} Riverglades · {area:16685} Twilight's Shroud · {area:2417} Blackrock Pass · {area:977} Steamwheedle Port · {zone:1446} Tanaris · {area:16727} Powderfuse Port · {area:17780} Krol'dok Stronghold
-	["From the south of the {zone:1418}, past {area:345}, a way leads down into the {zone:2548} by {area:16685}. (The {zone:2548} also open off northern Redridge through {area:2417}, and a ship runs from {area:977} in {zone:1446} to {area:16727}, the neutral goblin port on its coast.) {area:17780} is an ogre clan's outdoor dungeon."] = "",
+	["From the south of the {zone:1418}, past {area:345}, a way leads down into the {zone:2548} by {area:16685}. (The {zone:2548} also open off northern Redridge through {area:2417}, and a ship runs from {area:977} in {zone:1446} to {area:16727}, the neutral goblin port on its coast.) {area:17780} is an ogre clan's outdoor dungeon."] = "На юге зоны {zone:1418} пройдите мимо места {area:345} и спускайтесь по тропе в зону {zone:2548}. Ориентир у входа — {area:16685}. (В зону {zone:2548} можно попасть и с севера Красногорья через проход {area:2417}. Еще один путь — на корабле: порт отправления — {area:977} в зоне {zone:1446}, порт назначения — {area:16727}, нейтральный порт гоблинов на побережье Лесоречья.) {area:17780} — подземелье под открытым небом, где обитает клан огров.",
 	-- {area:16724} Farholde Keep · {npc:257087} Gretchen Mayberry
 	["Flight path here: {area:16724} ({npc:257087})."] = "Маршрут полета здесь: {area:16724} ({npc:257087}).",
 	-- {area:16743} Rog'mar
@@ -62,7 +62,7 @@ return {
 	-- Step 9: Swamp of Sorrows (1/2)
 	["11 areas to discover here, levels 36-43."] = "Местностей для открытия: 11, уровни 36-43.",
 	-- {zone:1435} Swamp of Sorrows · {zone:2548} Riverglades · {area:16725} Wheeler's Grange · {area:16737} Bristle Hills
-	["The {zone:1435} lies south of the {zone:2548}: swim south from {area:16725}, or walk through Redridge Pass, south of the {area:16737}."] = "",
+	["The {zone:1435} lies south of the {zone:2548}: swim south from {area:16725}, or walk through Redridge Pass, south of the {area:16737}."] = "{zone:1435} лежит к югу от зоны {zone:2548}. Плывите на юг от места {area:16725} или идите пешком через Красногорский перевал, расположенный южнее области {area:16737}.",
 	-- {area:75} Stonard
 	["{area:75} is the Horde town."] = "{area:75} – город Орды.",
 	-- {area:75} Stonard
@@ -72,7 +72,7 @@ return {
 	-- {area:35} Booty Bay · {area:392} Ratchet
 	["27 areas to discover here, levels 30-50. {area:35} at the southern tip is a neutral goblin port with a boat to {area:392}."] = "Местностей для открытия: 27, уровни 30-50. {area:35} на южной оконечности – нейтральный гоблинский порт с кораблем сюда: {area:392}.",
 	-- {zone:1435} Swamp of Sorrows · {zone:1430} Deadwind Pass · {zone:1431} Duskwood · {zone:1434} Stranglethorn Vale
-	["Ride west out of the {zone:1435} through {zone:1430} (level 50+ creatures off the road) into {zone:1431} and take the road south into northern {zone:1434}."] = "",
+	["Ride west out of the {zone:1435} through {zone:1430} (level 50+ creatures off the road) into {zone:1431} and take the road south into northern {zone:1434}."] = "Из зоны {zone:1435} езжайте на запад через зону {zone:1430} (в стороне от дороги водятся существа 50-го уровня и выше). Когда начнется {zone:1431}, сверните на дорогу, ведущую на юг. Она выведет вас в северную часть зоны {zone:1434}.",
 	-- {zone:1454} Orgrimmar · {zone:1458} Undercity · {area:117} Grom'gol Base Camp
 	["Or take the zeppelin from {zone:1454} or the {zone:1458} to {area:117}."] = "Или сядьте на дирижабль ({zone:1454} или {zone:1458}). Цель: {area:117}.",
 	-- {area:35} Booty Bay

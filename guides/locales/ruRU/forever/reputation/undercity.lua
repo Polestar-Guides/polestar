@@ -18,7 +18,7 @@ return {
 	["{faction:68}: how it works"] = "{faction:68}: как это работает",
 	-- {faction:68} Undercity · {npc:14729} Ralston Farnsley · {object:36082} Magic Quarter · {quest:7819} Additional Runecloth · {item:14047} Runecloth · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {area:287} Hillsbrad · {area:272} Tarren Mill · {object:1661} The Undercity
 	-- was: ["{faction:68} reputation comes from quests and cloth. {npc:14729}, the cloth quartermaster, stands in the {object:36082} beside the tailors. He takes four one-time donations of 60 cloth (150 each) and then {quest:7819}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:68} also gives a quarter as much to {zone:1454}, {zone:1456} and the Darkspear Trolls. While you level, do the {faction:68}'s quests within 5 levels of them: Tirisfal at 1 to 12, Silverpine at 10 to 20, {area:287} and {area:272} at 20 to 33. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the {faction:68}'s merchants sell to you for 10% less (the Classic rule), the horse vendor included; at Exalted other races can buy the skeletal horses: 20 gold for a level 40 horse, 200 gold for a level 60 warhorse, once you have mount training. {object:1661} has no tabard or other reward."] = "Репутация с {faction:68} идёт от заданий и ткани. {npc:14729}, интендант по ткани, стоит в {object:36082} рядом с портными. Он принимает четыре одноразовых пожертвования по 60 ткани (по 150), а затем {quest:7819} — 20 {item:14047} за 50, сколько угодно раз. Каждая единица, заработанная у {faction:68}, даёт вчетверо меньше {zone:1454}, {zone:1456} и троллям Черного Копья. Пока вы поднимаете уровень, делайте задания {faction:68} в пределах 5 уровней от вашего: Тирисфаль с 1 по 12, Серебристый бор с 10 по 20, {area:287} и {area:272} с 20 по 33. Талант наследия Дипломат добавляет до 10%. Награды: на «Уважении» торговцы {faction:68} продают вам на 10% дешевле (правило классики), включая продавца коней; на «Превознесении» другие расы могут покупать скелетных коней: 20 золота за коня 40-го уровня, 200 золота за боевого коня 60-го уровня, если вы выучили езду. У {object:1661} нет гербовой накидки и другой награды."
-	["{faction:68} reputation comes from quests and cloth. {npc:14729}, the cloth quartermaster, stands in the {object:36082} beside the tailors. He takes four one-time donations of 60 cloth (150 each) and then {quest:7819}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:68} also gives a quarter as much to {zone:1454}, {zone:1456} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so Tirisfal, Silverpine, {area:287} and {area:272} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the {faction:68}'s merchants sell to you for 10% less (the Classic rule), the horse vendor included; at Exalted other races can buy the skeletal horses: 20 gold for a level 40 horse, 200 gold for a level 60 warhorse, once you have mount training. {object:1661} has no tabard or other reward."] = "",
+	["{faction:68} reputation comes from quests and cloth. {npc:14729}, the cloth quartermaster, stands in the {object:36082} beside the tailors. He takes four one-time donations of 60 cloth (150 each) and then {quest:7819}, 20 {item:14047} for 50, as often as you like. Every point you earn with the {faction:68} also gives a quarter as much to {zone:1454}, {zone:1456} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so Tirisfal, Silverpine, {area:287} and {area:272} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the {faction:68}'s merchants sell to you for 10% less (the Classic rule), the horse vendor included; at Exalted other races can buy the skeletal horses: 20 gold for a level 40 horse, 200 gold for a level 60 warhorse, once you have mount training. {object:1661} has no tabard or other reward."] = "Репутацию с фракцией «{faction:68}» дают за задания и сдачу ткани. Ткань принимает интендант {npc:14729}. Он находится в квартале {object:36082}, рядом с портными. Сначала он принимает четыре разовых пожертвования по 60 кусков ткани (по 150 репутации за каждое), затем открывается повторяемое задание {quest:7819}. Сдавайте материал «{item:14047}» по 20 штук за 50 репутации без ограничений. За каждое очко репутации с фракцией «{faction:68}» четверть очка получают также {zone:1454}, {zone:1456} и тролли Черного Копья. На Forever низкоуровневые задания дают полную репутацию независимо от вашего уровня. Это касается и заданий в следующих местах: Тирисфальские леса, Серебряный бор, {area:287} и {area:272}. Бонус наследия «Дипломат» добавляет до 10%. Награды: с уважения торговцы фракции «{faction:68}», включая продавца лошадей, дают скидку 10% по правилам Classic. При превознесении персонажи других рас могут купить коня-скелета 40-го уровня за 20 золотых или боевого коня-скелета 60-го уровня за 200 золотых, если уже обучились верховой езде. {object:1661} не предлагает ни гербовой накидки, ни других наград.",
 	["his donations are handed in from his window and never enter the log"] = "его пожертвования сдаются через его окно и не попадают в журнал",
 
 	-- Step 2: Deathknell (optional hub)
@@ -35,7 +35,7 @@ return {
 	-- {area:154} Deathknell
 	["Around {area:154}"] = "Вокруг {area:154}",
 	-- {object:164662} Equipment Boxes · {quest:380} Night Web's Hollow · {npc:271961} Webbed Forsaken · {npc:1919} Samuel Fipps
-	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east."] = "",
+	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east."] = "{object:164662} разбросаны вокруг деревни. {quest:380} — шахта на северо-западе, внутри находится {npc:271961}. {npc:1919} стоит в разорённом лагере у дороги на северо-востоке.",
 	-- {npc:271961} Webbed Forsaken
 	["{npc:271961} freed"] = "{npc:271961} освобождены",
 	-- {item:16333} Samuel's Remains · {npc:1919} Samuel Fipps
@@ -43,7 +43,7 @@ return {
 
 	-- Step 5: Deathknell: Marla's Grave
 	-- {object:178090} Marla's Grave · {area:154} Deathknell
-	["{object:178090} is in the front row of the {area:154} graveyard."] = "",
+	["{object:178090} is in the front row of the {area:154} graveyard."] = "{area:154}: {object:178090} находится в первом ряду на кладбище.",
 	-- {object:178090} Marla's Grave · {item:16333} Samuel's Remains
 	["{object:178090}, with {item:16333}"] = "{object:178090}, с {item:16333}",
 
@@ -70,7 +70,7 @@ return {
 	-- {area:159} Brill
 	["Around {area:159}"] = "Вокруг {area:159}",
 	-- {area:159} Brill · {npc:10666} Gordo · {npc:1525} Rotting Dead
-	["The Deathguards are around {area:159}: Dillinger west of town, Kristof at the waystation east of it and {npc:10666} on the road. The Rot Hide gnolls dig at the mass grave north of {area:159}, the {npc:1525} walk around the old bridge west of it with the dry branches under the trees there, and Darkhounds roam everywhere."] = "",
+	["The Deathguards are around {area:159}: Dillinger west of town, Kristof at the waystation east of it and {npc:10666} on the road. The Rot Hide gnolls dig at the mass grave north of {area:159}, the {npc:1525} walk around the old bridge west of it with the dry branches under the trees there, and Darkhounds roam everywhere."] = "{area:159}: в окрестностях находятся стражи смерти. Диллинджер стоит к западу от города, Кристоф — на заставе к востоку, а {npc:10666} — на дороге. {area:159} служит ориентиром: к северу от города гноллы из стаи Гнилошкуров роются в братской могиле, а к западу, у старого моста, бродят мертвецы ({npc:1525}). Сухие ветки лежат там же под деревьями. Сумеречные псы бродят повсюду.",
 	-- {area:159} Brill
 	["Motivate 5 Deathguards: the Deathguards around {area:159}"] = "Подбодрите 5 стражей смерти: стражи смерти вокруг места {area:159}",
 
@@ -119,7 +119,7 @@ return {
 
 	-- Step 19: Bulwark: Scarlet Diversions
 	-- {area:152} Bulwark · {zone:1422} Western Plaguelands · {npc:10837} High Executor Derrington · {faction:68} Undercity
-	["{area:152} is the Forsaken camp on the road from Tirisfal into the {zone:1422}. {npc:10837}'s chain against the Scourge cauldrons is worth about 820 {faction:68} reputation."] = "",
+	["{area:152} is the Forsaken camp on the road from Tirisfal into the {zone:1422}. {npc:10837}'s chain against the Scourge cauldrons is worth about 820 {faction:68} reputation."] = "{area:152} — лагерь Отрекшихся на дороге из Тирисфаля в зону {zone:1422}. {npc:10837} даёт цепочку заданий по уничтожению котлов Плети. За неё вы получите около 820 очков репутации с фракцией {faction:68}.",
 	-- {quest:5096} Scarlet Diversions
 	["{quest:5096}, +100 (level 53)"] = "{quest:5096}, +100 (53-й уровень)",
 	-- {object:176088} Scarlet Crusade Forward Camp (no name in this language: may be words)
@@ -135,7 +135,7 @@ return {
 	-- {area:199} Felstone Field
 	["{area:199} and the Andorhal towers"] = "{area:199} и башни Андорхала",
 	-- {npc:11075} Cauldron Lord Bilemaw · {area:199} Felstone Field
-	["{npc:11075} guards the cauldron at {area:199}."] = "",
+	["{npc:11075} guards the cauldron at {area:199}."] = "{npc:11075} охраняет котёл в локации {area:199}.",
 	-- {object:176361} Scourge Cauldron
 	["the {object:176361}"] = "{object:176361}",
 	-- {npc:10902} Andorhal Tower One · {item:12815} Beacon Torch
@@ -186,7 +186,7 @@ return {
 	["Plaguebats, {area:2276} and {area:2264}"] = "Чумные нетопыри, {area:2276} и {area:2264}",
 	-- {area:2276} Quel'Lithien Lodge · {item:15847} Quel'Thalas Registry · {area:2268} Light's Hope Chapel · {area:2264} Corin's Crossing · {item:15447} Living Rot
 	-- plural, as words: Noxious Plaguebats = {npc:8601} Noxious Plaguebat · Monstrous Plaguebats = {npc:8602} Monstrous Plaguebat
-	["Noxious Plaguebats fly in the south of the zone and Monstrous Plaguebats further north-west. {area:2276}, with the {item:15847} inside, is north-west of {area:2268}. The Scourge at {area:2264} drop {item:15447}, which lasts only 10 minutes."] = "",
+	["Noxious Plaguebats fly in the south of the zone and Monstrous Plaguebats further north-west. {area:2276}, with the {item:15847} inside, is north-west of {area:2268}. The Scourge at {area:2264} drop {item:15447}, which lasts only 10 minutes."] = "Ядовитые чумные нетопыри летают на юге зоны, а чудовищные чумные нетопыри — дальше к северо-западу. К северо-западу от локации {area:2268} находится {area:2276}; внутри лежит {item:15847}. С бойцов Плети в локации {area:2264} выпадает {item:15447}. Предмет исчезает через 10 минут.",
 	-- {item:15448} Coagulated Rot · {item:15447} Living Rot · {item:15454} Mortar and Pestle
 	["{item:15448}: 7 {item:15447} and the {item:15454}"] = "{item:15448}: 7 {item:15447} и {item:15454}",
 
@@ -233,13 +233,13 @@ return {
 	["{area:978}: the {object:142715}"] = "{area:978}: {object:142715}",
 	-- {area:978} Zul'Farrak · {zone:1446} Tanaris · {npc:7272} Theka the Martyr · {object:142715} Tablet of Theka
 	-- was: ["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb in the instance: kill him and read the {object:142715} there."] = "{area:978} — подземелье 44-54 уровней в северной части {zone:1446}; 60-й уровень может зачистить путь в одиночку или взять группу. {npc:7272}, элитный тролль, охраняет свою гробницу в подземелье: убейте его и прочитайте {object:142715} там."
-	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "",
+	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "{area:978} — подземелье для уровней 44–54 на севере зоны {zone:1446}. На 60-м уровне можете расчистить путь в одиночку или взять с собой группу. В подземелье элитный тролль {npc:7272} охраняет свою гробницу и объект {object:142715}.",
 	-- {object:142715} Tablet of Theka
 	["read the {object:142715}"] = "прочитайте {object:142715}",
 
 	-- Step 39: Shadra'Alor: Shadra
 	-- {npc:2707} Shadra
-	["{npc:2707}, an elite level 55 spider, always drops her venom."] = "",
+	["{npc:2707}, an elite level 55 spider, always drops her venom."] = "{npc:2707} — элитная паучиха 55-го уровня. Её яд выпадает всегда.",
 	-- {item:9324} Shadra's Venom · {npc:2707} Shadra
 	["{item:9324}, from {npc:2707}"] = "{item:9324}, у персонажа {npc:2707}",
 

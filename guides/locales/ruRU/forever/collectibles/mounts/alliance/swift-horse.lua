@@ -13,26 +13,26 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762}: подмастерье",
 	-- {npc:4732} Randal Hunter · {npc:384} Katie Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {skill:762} Riding · {faction:72} Stormwind · {quest:99206} Swift as the Wind
-	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 60 {npc:4732} teaches Journeyman {skill:762} to Humans for 1,000g (10% less at Honored with {faction:72}). Take {npc:4732}'s quest, {quest:99206}, as you train: it sends you to {npc:384} for your free first swift horse. Other races train it at their own race's riding trainer. More swift horses cost 200g each here."] = "",
+	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 60 {npc:4732} teaches Journeyman {skill:762} to Humans for 1,000g (10% less at Honored with {faction:72}). Take {npc:4732}'s quest, {quest:99206}, as you train: it sends you to {npc:384} for your free first swift horse. Other races train it at their own race's riding trainer. More swift horses cost 200g each here."] = "{area:88} находится на востоке зоны {zone:1429}. Там вас ждёт {npc:4732}, а рядом находится загон с лошадьми, которыми торгует {npc:384}. На 60-м уровне {npc:4732} обучает людей навыку {skill:762} ранга «Подмастерье» за 1 000 золотых (на 10% дешевле при уважении у фракции {faction:72}). Во время обучения примите задание {quest:99206}, которое предлагает {npc:4732}. По заданию вас ждёт {npc:384} с вашим первым бесплатным стремительным конём. Персонажи других рас изучают этот ранг у учителя верховой езды своей расы. Другие стремительные кони здесь стоят по 200 золотых.",
 	-- {npc:4732} Randal Hunter
 	["{npc:4732}, riding trainer"] = "{npc:4732}, учитель верховой езды",
 
 	-- Step 2: Your free swift horse
-	["Your free swift horse"] = "",
+	["Your free swift horse"] = "Ваш бесплатный стремительный конь",
 	-- {npc:384} Katie Hunter · {quest:99206} Swift as the Wind · {quest:99213} An Epic Ride
-	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "",
-	["pick your swift horse"] = "",
+	["{npc:384} takes {quest:99206} and offers {quest:99213}: talk to each armored horse in her pen, then go back to {npc:384} and pick the one you like as your reward."] = "{npc:384} принимает {quest:99206} и предлагает {quest:99213}. Поговорите с каждым конём в броне в её загоне. Затем вернитесь туда, где вас ждёт {npc:384}, и выберите в награду понравившегося коня.",
+	["pick your swift horse"] = "Выберите стремительного коня",
 
 	-- Step 3: Horse Riding for other races
 	-- {spell:824} Horse Riding
-	["{spell:824} for other races"] = "",
+	["{spell:824} for other races"] = "{spell:824} для других рас",
 	-- {spell:824} Horse Riding · {skill:762} Riding · {npc:4732} Randal Hunter · {faction:72} Stormwind
-	["Any Alliance race can buy these horses, but riding one also takes {spell:824}, which only Humans get with {skill:762}. {npc:4732} teaches it to other races once they are Exalted with {faction:72} (the Stormwind Reputation guide shows the way). Until then, don't buy a horse for this character."] = "",
+	["Any Alliance race can buy these horses, but riding one also takes {spell:824}, which only Humans get with {skill:762}. {npc:4732} teaches it to other races once they are Exalted with {faction:72} (the Stormwind Reputation guide shows the way). Until then, don't buy a horse for this character."] = "Купить этих лошадей может любой персонаж Альянса, но для езды нужен еще и навык «{spell:824}». Только люди получают его вместе с навыком «{skill:762}». Остальные расы обучает {npc:4732}, но сначала нужно превознесение у фракции «{faction:72}». Как его добиться, подскажет гайд «Отношение Штормграда». До тех пор не покупайте лошадь для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите масть",
 	-- {npc:384} Katie Hunter
-	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first swift horse is free through the quest above. {npc:384} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Первого стремительного коня вы получите бесплатно за задание выше. {npc:384} продаёт стремительных коней других мастей (в клиенте Forever — по 200 золотых). Покупайте, только если хотите.",
 	-- {item:18776} Swift Palomino
 	["{item:18776}, 200g"] = "{item:18776}, 200 з",
 	-- {item:18777} Swift Brown Steed

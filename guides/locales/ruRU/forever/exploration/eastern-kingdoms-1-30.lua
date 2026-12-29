@@ -35,7 +35,7 @@ return {
 	-- Step 8: Westfall (1/2)
 	["14 areas to discover here, levels 9-18."] = "Местностей для открытия здесь: 14, уровни 9-18.",
 	-- {area:144} Thelsamar · {zone:1453} Stormwind City · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {zone:1429} Elwynn Forest · {area:120} Westbrook Garrison · {zone:1436} Westfall
-	["Fly from {area:144} to {zone:1453} if you have its flight path; otherwise ride back to {zone:1455} and take the {area:2257}. Walk west out of {zone:1429} past the {area:120} into {zone:1436}."] = "",
+	["Fly from {area:144} to {zone:1453} if you have its flight path; otherwise ride back to {zone:1455} and take the {area:2257}. Walk west out of {zone:1429} past the {area:120} into {zone:1436}."] = "Если открыт маршрут полета {area:144} — {zone:1453}, летите туда. Иначе возвращайтесь верхом в город {zone:1455} и садитесь на {area:2257}. Из зоны {zone:1429} идите на запад. По пути вам встретится {area:120}, а за ним начнется {zone:1436}.",
 	-- {area:108} Sentinel Hill
 	["Flight path here: {area:108} (Thor)."] = "Маршрут полета здесь: {area:108} (Тор).",
 
@@ -49,7 +49,7 @@ return {
 	-- Step 12: Duskwood (1/2)
 	["13 areas to discover here, levels 10-30."] = "Местностей для открытия здесь: 13, уровни 10-30.",
 	-- {area:1002} Three Corners · {zone:1431} Duskwood · {area:42} Darkshire
-	["From {area:1002} take the road south into {zone:1431}; {area:42} is east along its main road. Most of Duskwood is level 24-30: come with Redridge behind you."] = "",
+	["From {area:1002} take the road south into {zone:1431}; {area:42} is east along its main road. Most of Duskwood is level 24-30: come with Redridge behind you."] = "От перекрестка {area:1002} идите по дороге на юг в зону {zone:1431}. Там сверните на восток по главной дороге: впереди будет {area:42}. Большая часть Сумеречного леса рассчитана на уровни 24–30: сначала пройдите Красногорье.",
 	-- {area:42} Darkshire · {npc:2409} Felicia Maline
 	["Flight path here: {area:42} ({npc:2409})."] = "Маршрут полета здесь: {area:42} ({npc:2409}).",
 

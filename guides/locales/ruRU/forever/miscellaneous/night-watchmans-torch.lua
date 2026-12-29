@@ -8,11 +8,11 @@
 return {
 	-- Guide
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood · {item:280612} Night Watchman's Torch
-	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "",
+	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "Ночью отправляйтесь в зону {zone:1431} и найдите тело стражника — {npc:271866}. Награда: {item:280612}.",
 
 	-- Step 1: The fallen Night Watch Guard
 	-- {npc:271866} Night Watch Guard
-	["The fallen {npc:271866}"] = "",
+	["The fallen {npc:271866}"] = "Павший {npc:271866}",
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood
-	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "",
+	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "Павший {npc:271866} появляется в зоне {zone:1431} только ночью и лишь в одном из девяти мест за раз. Идите по круговому маршруту, пока не найдёте тело. Сдайте задание на месте и получите факел.",
 }

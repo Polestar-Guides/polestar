@@ -12,9 +12,9 @@ return {
 
 	-- Step 1: Gakin's Summons (Gnomes)
 	-- {quest:1717} Gakin's Summons
-	["{quest:1717} (Gnomes)"] = "",
+	["{quest:1717} (Gnomes)"] = "{quest:1717} (гномы)",
 	-- {npc:6120} Lago Blackwrench · {zone:1455} Ironforge · {object:32383} Forlorn Cavern · {npc:6122} Gakin the Darkbinder · {zone:1453} Stormwind · {area:2257} Deeprun Tram
-	["At 20 {npc:6120}, the warlock trainer in {zone:1455}'s {object:32383}, sends you to {npc:6122} in {zone:1453}. Take the {area:2257}."] = "",
+	["At 20 {npc:6120}, the warlock trainer in {zone:1455}'s {object:32383}, sends you to {npc:6122} in {zone:1453}. Take the {area:2257}."] = "На 20-м уровне вас ждёт {npc:6120}, учитель чернокнижников. Найти его можно здесь: {zone:1455}, {object:32383}. Он скажет, куда ехать дальше: {zone:1453}, где вас ждёт {npc:6122}. Туда идёт {area:2257}.",
 
 	-- Step 2: Devourer of Souls
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter · {npc:6244} Takar the Seer · {zone:1413} Barrens · {area:150} Menethil Harbor · {zone:1445} Dustwallow Marsh · {area:35} Booty Bay · {area:392} Ratchet
@@ -22,40 +22,40 @@ return {
 
 	-- Step 3: Takar the Seer
 	-- {npc:6244} Takar the Seer · {area:378} Camp Taurajo · {npc:6247} Doan Karhan · {item:6898} Orb of Soran'ruk
-	["{npc:6244} camps at a tent with a campfire just north-east of {area:378}, by a fork in the road: Horde ground, so come in from the east and keep clear of the Taurajo guards. {npc:6247} beside him starts the {item:6898}. Takar offers both branches: take both."] = "",
-	["the succubus"] = "",
-	["the incubus"] = "",
+	["{npc:6244} camps at a tent with a campfire just north-east of {area:378}, by a fork in the road: Horde ground, so come in from the east and keep clear of the Taurajo guards. {npc:6247} beside him starts the {item:6898}. Takar offers both branches: take both."] = "{npc:6244} стоит у палатки с костром возле развилки, чуть северо-восточнее места {area:378}. Это территория Орды: подходите с востока и обходите стражу Таурахо. Рядом стоит {npc:6247}. У него можно начать задание на {item:6898}. Такар предлагает две ветки заданий — возьмите обе.",
+	["the succubus"] = "суккуб",
+	["the incubus"] = "инкуб",
 
 	-- Step 4: Heartswood
 	-- {zone:1440} Ashenvale · {area:415} Astranaar · {zone:1439} Darkshore · {quest:1738} Heartswood · {npc:6122} Gakin the Darkbinder
-	["Ordil'Aran lies in north-west {zone:1440}, north of {area:415} along the road toward {zone:1439}. About twenty Dark Strand cultists hold the ruins around the great tree: keep to the outer wall, and click the {quest:1738} from as far away as it lets you. It is turned in to {npc:6122}, not to Takar."] = "",
+	["Ordil'Aran lies in north-west {zone:1440}, north of {area:415} along the road toward {zone:1439}. About twenty Dark Strand cultists hold the ruins around the great tree: keep to the outer wall, and click the {quest:1738} from as far away as it lets you. It is turned in to {npc:6122}, not to Takar."] = "Ордил'Аран находится на северо-западе зоны {zone:1440}. Ориентир — {area:415}: оттуда идите на север по дороге в сторону зоны {zone:1439}. Руины вокруг огромного дерева заняли около двадцати сектантов Темной Пряди. Держитесь внешней стены и щёлкните по объекту «{quest:1738}» с максимально возможного расстояния. Задание принимает {npc:6122}, а не Такар.",
 
 	-- Step 5: The Wooden Figurine
 	-- {item:190309} Wooden Figurine
 	["The {item:190309}"] = "{item:190309}",
 	-- {zone:1440} Ashenvale · {area:413} Maestra's Post · {quest:1738} Heartswood · {item:190307} Unlit Torch · {object:29784} Basic Campfire · {area:414} Zoram Strand · {item:190308} Burning Torch
 	-- was: ["The house stands alone in the trees of north-western {zone:1440}, north-west of Ordil'Aran and well north of {area:413}: do it on the same trip as the {quest:1738}. Take the {item:190307} from the table outside, light it at a campfire (a {object:29784} of your own, or Talen's fire on {area:414}), and go straight back: the {item:190308} burns out after five minutes, so a fire of your own beside the house is quickest. Throw the lit torch onto the archaeologist's cart outside the house: that draws the figure in the house away, and you take the figurine upstairs unseen."] = "Дом стоит одиноко среди деревьев на северо-западе зоны {zone:1440}, к северо-западу от Ордил'Арана и далеко к северу от места {area:413}: сделайте это в тот же поход, что и {quest:1738}. Возьмите {item:190307} со стола снаружи, зажгите у костра ({object:29784} – свой собственный, или костер Талена в месте {area:414}) и сразу возвращайтесь: {item:190308} гаснет через пять минут, так что свой костер у дома быстрее всего. Бросьте зажженный факел на тележку археолога у дома: это отвлечет фигуру в доме, и вы незаметно заберете статуэтку наверху."
-	["The house stands alone in the trees of north-western {zone:1440}, north-west of Ordil'Aran and well north of {area:413}: on the same trip as the {quest:1738}. The {item:190307} from the table outside lights at a campfire (a {object:29784} of your own, or Talen's fire on {area:414}), and the {item:190308} burns out after five minutes, so a fire of your own beside the house is quickest. On the archaeologist's cart outside, the lit torch draws the figure in the house away from the figurine upstairs."] = "",
+	["The house stands alone in the trees of north-western {zone:1440}, north-west of Ordil'Aran and well north of {area:413}: on the same trip as the {quest:1738}. The {item:190307} from the table outside lights at a campfire (a {object:29784} of your own, or Talen's fire on {area:414}), and the {item:190308} burns out after five minutes, so a fire of your own beside the house is quickest. On the archaeologist's cart outside, the lit torch draws the figure in the house away from the figurine upstairs."] = "Дом стоит особняком среди деревьев на северо-западе зоны {zone:1440}, к северо-западу от Ордил'Арана. Ориентир южнее — {area:413}, до него далеко. Загляните туда заодно с выполнением задания «{quest:1738}». На столе у дома лежит {item:190307}. Зажгите его у огня: подойдёт свой {object:29784} или костёр Талена в зоне {area:414}. Быстрее всего развести огонь прямо у дома: {item:190308} гаснет через пять минут. Положите зажжённый факел на телегу археолога у дома, чтобы выманить того, кто внутри, подальше от статуэтки на втором этаже.",
 	-- {item:190307} Unlit Torch
-	["{item:190307}, on the table outside"] = "",
+	["{item:190307}, on the table outside"] = "{item:190307} — на столе у дома",
 	-- {item:190309} Wooden Figurine
-	["{item:190309}, upstairs"] = "",
+	["{item:190309}, upstairs"] = "{item:190309} — на втором этаже",
 
 	-- Step 6: The Binding: succubus
 	-- {quest:1739} The Binding
-	["{quest:1739}: succubus"] = "",
+	["{quest:1739}: succubus"] = "{quest:1739}: суккуб",
 	-- {npc:6122} Gakin the Darkbinder · {quest:1738} Heartswood · {item:6913} Heartswood Core
-	["Back to {npc:6122} with the {quest:1738}. He hands you the {item:6913}: take the stairs behind him down to the crypt; part way along the lowest corridor a side stair on the left leads to the room with the purple circle. Stand on it and use the core. Summon your voidwalker first and keep the succubus (level 20, not elite) on the circle, or the guards may kill her and the kill does not count. If she wins, use the core again; keep it, {npc:6122} takes it back."] = "",
+	["Back to {npc:6122} with the {quest:1738}. He hands you the {item:6913}: take the stairs behind him down to the crypt; part way along the lowest corridor a side stair on the left leads to the room with the purple circle. Stand on it and use the core. Summon your voidwalker first and keep the succubus (level 20, not elite) on the circle, or the guards may kill her and the kill does not count. If she wins, use the core again; keep it, {npc:6122} takes it back."] = "Вернитесь с заданием «{quest:1738}»: вас ждёт {npc:6122}. Он даст вам предмет «{item:6913}». Спуститесь по лестнице за его спиной в склеп. Пройдите часть нижнего коридора и сверните на боковую лестницу слева: она ведёт в комнату с фиолетовым кругом. Сначала призовите демона Бездны, затем встаньте на круг и используйте сердцевину. Не выпускайте суккуба (20-й уровень, не элита) из круга, иначе её может убить стража, и убийство не засчитается. Если она победит, снова используйте сердцевину. Сохраните её: {npc:6122} заберёт её обратно.",
 	-- {item:6913} Heartswood Core
-	["{item:6913}, on the circle in the crypt"] = "",
+	["{item:6913}, on the circle in the crypt"] = "{item:6913} — на круге в склепе",
 
 	-- Step 7: The Binding: incubus
 	-- {quest:65603} The Binding
-	["{quest:65603}: incubus"] = "",
+	["{quest:65603}: incubus"] = "{quest:65603}: инкуб",
 	-- {npc:6122} Gakin the Darkbinder
-	["The incubus is level 20 and not elite, but it can charm you. {npc:6122} takes the figurine back afterward."] = "",
+	["The incubus is level 20 and not elite, but it can charm you. {npc:6122} takes the figurine back afterward."] = "Инкуб 20-го уровня, не элита, но может вас зачаровать. После боя {npc:6122} заберёт статуэтку обратно.",
 	-- {npc:185335} Summoned Incubus
-	["{npc:185335}, at the circle in the crypt"] = "",
+	["{npc:185335}, at the circle in the crypt"] = "{npc:185335} — у круга в склепе",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A second seducer demon, the male sayaad, and a soul shard bag to carry your shards."] = "Второй демон-соблазнитель – сайаад мужского пола – и сумка для осколков души.",

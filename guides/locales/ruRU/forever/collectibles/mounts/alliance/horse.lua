@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь ездить верхом",
 	-- {npc:4732} Randal Hunter · {npc:384} Katie Hunter · {area:88} Eastvale Logging Camp · {zone:1429} Elwynn Forest · {skill:762} Riding · {faction:72} Stormwind · {quest:97170} Learning to Ride
-	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:4732} and {npc:384}'s horse pen are at {area:88} in eastern {zone:1429}. At 40 {npc:4732} teaches {skill:762} to Humans for 100g (10% less at Honored with {faction:72}). Take his quest, {quest:97170}, as you train: it sends you to {npc:384} for your free first horse. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "Отправляйтесь на восток зоны {zone:1429}. Ваша цель — {area:88}: там вас ждет {npc:4732}, а рядом находится загон для лошадей, которым заведует {npc:384}. На 40-м уровне {npc:4732} обучает людей навыку «{skill:762}» за 100 золотых (скидка 10% за уважение фракции «{faction:72}»). Во время обучения возьмите у него задание {quest:97170}: первую лошадь вам бесплатно выдаст {npc:384}. Если вы играете за другую расу, навык «{skill:762}» и первый бесплатный транспорт можно получить у учителя верховой езды своей расы.",
 	-- {npc:4732} Randal Hunter
 	["{npc:4732}, riding trainer"] = "{npc:4732}, учитель верховой езды",
 
@@ -20,7 +20,7 @@ return {
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
 	["{quest:97170} to {npc:384}"] = "",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
-	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "",
+	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "{npc:384} ждет у загона для лошадей. Сдайте ей задание {quest:97170} и возьмите следующее: в награду она бесплатно даст вам первую лошадь.",
 
 	-- Step 3: Your free horse
 	["Your free horse"] = "",
@@ -30,14 +30,14 @@ return {
 
 	-- Step 4: Horse Riding for other races
 	-- {spell:824} Horse Riding
-	["{spell:824} for other races"] = "",
+	["{spell:824} for other races"] = "{spell:824} для других рас",
 	-- {spell:824} Horse Riding · {skill:762} Riding · {npc:4732} Randal Hunter · {faction:72} Stormwind
-	["Any Alliance race can buy these horses, but riding one also takes {spell:824}, which only Humans get with {skill:762}. {npc:4732} teaches it to other races once they are Exalted with {faction:72} (the Stormwind Reputation guide shows the way). Until then, don't buy a horse for this character."] = "",
+	["Any Alliance race can buy these horses, but riding one also takes {spell:824}, which only Humans get with {skill:762}. {npc:4732} teaches it to other races once they are Exalted with {faction:72} (the Stormwind Reputation guide shows the way). Until then, don't buy a horse for this character."] = "Купить этих лошадей может любой персонаж Альянса, но для езды нужен еще и навык «{spell:824}». Только люди получают его вместе с навыком «{skill:762}». Остальные расы обучает {npc:4732}, но сначала нужно превознесение у фракции «{faction:72}». Как его добиться, подскажет гайд «Отношение Штормграда». До тех пор не покупайте лошадь для этого персонажа.",
 
 	-- Step 5: Pick a colour
 	["Pick a colour"] = "Выберите окраску",
 	-- {npc:384} Katie Hunter
-	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first horse is free through {npc:384}'s quest. She sells the other colours (20g each in the Forever client): buy any you want, or none."] = "{npc:384} дает задание, за которое вы бесплатно получите первую лошадь. Лошадей других мастей она продает по 20 золотых в клиенте Forever. Покупайте только те, что вам нравятся, или не покупайте вовсе.",
 	-- {item:2414} Pinto Bridle
 	["{item:2414}, 20g"] = "{item:2414}, 20з",
 	-- {item:5655} Chestnut Mare Bridle
@@ -47,19 +47,19 @@ return {
 
 	-- Step 6: Your free Black Stallion
 	-- {npc:268313} Black Stallion
-	["Your free {npc:268313}"] = "",
+	["Your free {npc:268313}"] = "{npc:268313} бесплатно",
 	-- {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands · {quest:97171} Your First Horse · {npc:268313} Black Stallion · {npc:384} Katie Hunter
-	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "",
+	["{npc:1460}, at the stables of {area:150} in the {zone:1437}, gives his own {quest:97171}, with the {npc:268313} among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped {npc:384}'s."] = "Отправляйтесь в зону {zone:1437}, к конюшням в локации {area:150}. Там {npc:1460} дает свое задание {quest:97171}. Среди наград есть {npc:268313}: поговорите с каждой его лошадью, затем вернитесь к нему и выберите жеребца. Бесплатно можно получить только один транспорт на персонажа, поэтому этот вариант доступен, только если вы пропустили награду за задание, которое дает {npc:384}.",
 	-- {npc:268313} Black Stallion
-	["pick the {npc:268313}"] = "",
+	["pick the {npc:268313}"] = "Выберите награду: {npc:268313}",
 
 	-- Step 7: Black Stallion in Menethil Harbor
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
-	["{npc:268313} in {area:150}"] = "",
+	["{npc:268313} in {area:150}"] = "{npc:268313} — {area:150}",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "",
+	["The {npc:268313} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:384} не продает лошадей масти «{npc:268313}». Их продает {npc:1460} в конюшнях: локация {area:150}, зона {zone:1437}. В клиенте Forever цена — 20 золотых. Если эта масть вам не нужна, пропустите шаг.",
 	-- {item:2411} Black Stallion Bridle · {npc:1460} Unger Statforth
-	["{item:2411}, 20g, {npc:1460}"] = "",
+	["{item:2411}, 20g, {npc:1460}"] = "{item:2411}, 20 золотых, {npc:1460}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{item:2411} is in the client, but no vendor is confirmed to sell it in Forever."] = "{item:2411} есть в клиенте, но торговец, продающий его в Forever, не подтвержден.",

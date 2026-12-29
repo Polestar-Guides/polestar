@@ -12,7 +12,7 @@ return {
 	-- Step 1: Learn to ride
 	["Learn to ride"] = "Научитесь ездить верхом",
 	-- {npc:7953} Xar'Ti · {npc:7952} Zjolnir · {area:367} Sen'jin Village · {zone:1411} Durotar · {skill:762} Riding · {faction:530} Darkspear Trolls · {quest:97200} Learning to Ride
-	["{npc:7953} and {npc:7952}'s raptors are in {area:367} on the {zone:1411} coast. At 40 {npc:7953} teaches {skill:762} to Trolls for 100g (10% less at Honored with {faction:530}). Take {npc:7953}'s quest, {quest:97200}, as you train: it sends you to {npc:7952} for your free first raptor. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "",
+	["{npc:7953} and {npc:7952}'s raptors are in {area:367} on the {zone:1411} coast. At 40 {npc:7953} teaches {skill:762} to Trolls for 100g (10% less at Honored with {faction:530}). Take {npc:7953}'s quest, {quest:97200}, as you train: it sends you to {npc:7952} for your free first raptor. Other races learn {skill:762}, and get their own free first mount, at their own race's riding trainer."] = "На побережье зоны «{zone:1411}» находится {area:367}. Здесь вас ждёт {npc:7953}, а {npc:7952} держит ящеров. С 40-го уровня {npc:7953} обучает троллей навыку «{skill:762}» за 100 золотых (скидка 10% за уважение у фракции «{faction:530}»). При обучении возьмите задание «{quest:97200}», которое даёт {npc:7953}. По заданию вам бесплатно выдаст первого ящера {npc:7952}. Персонажи других рас изучают навык «{skill:762}» и получают свой первый бесплатный транспорт у учителя верховой езды своей расы.",
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}, учитель верховой езды",
 
@@ -24,14 +24,14 @@ return {
 
 	-- Step 3: Raptor Riding for other races
 	-- {spell:10861} Raptor Riding
-	["{spell:10861} for other races"] = "",
+	["{spell:10861} for other races"] = "{spell:10861} для других рас",
 	-- {spell:10861} Raptor Riding · {skill:762} Riding · {npc:7953} Xar'Ti · {faction:530} Darkspear Trolls
-	["Any Horde race can buy these raptors, but riding one also takes {spell:10861}, which only Trolls get with {skill:762}. {npc:7953} teaches it to other races once they are Exalted with {faction:530} (the Darkspear Trolls Reputation guide shows the way). Until then, don't buy a raptor for this character."] = "",
+	["Any Horde race can buy these raptors, but riding one also takes {spell:10861}, which only Trolls get with {skill:762}. {npc:7953} teaches it to other races once they are Exalted with {faction:530} (the Darkspear Trolls Reputation guide shows the way). Until then, don't buy a raptor for this character."] = "Купить этих ящеров может любая раса Орды, но для езды нужен ещё и навык «{spell:10861}». Только тролли получают его вместе с навыком «{skill:762}». {npc:7953} обучает ему персонажей других рас, когда они достигнут превознесения у фракции «{faction:530}» (см. гайд по репутации с племенем Чёрного Копья). До тех пор не покупайте ящера для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите окрас",
 	-- {npc:7952} Zjolnir
-	["Your first raptor is free through the quest above. {npc:7952} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "",
+	["Your first raptor is free through the quest above. {npc:7952} sells the other colours (20g each in the Forever client): buy any you want, or none."] = "Первого ящера вы получите бесплатно за задание выше. {npc:7952} продаёт ящеров других расцветок (в клиенте Forever — по 20 золотых). Покупайте только тех, кто вам нравится, или не покупайте вовсе.",
 	-- {item:8588} Whistle of the Emerald Raptor
 	["{item:8588}, 20g"] = "{item:8588}, 20 з",
 	-- {item:8591} Whistle of the Turquoise Raptor

@@ -42,7 +42,7 @@ return {
 	-- Step 7: Mannoroc Coven
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner · Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Ley Hunters = {npc:4685} Ley Hunter · Lesser Infernals = {npc:4676} Lesser Infernal
-	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "",
+	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "С призывателей из клана Пылающего Клинка (чернокнижники 38–39-го уровня с бесами) всегда выпадает {item:7291}. Камни не наносят урона: демон должен погибнуть, пока вы поддерживаете заклинание. Рубин действует на гончих Скверны: на севере это пожиратели маны (37–38), южнее — охотники на магов (38) и охотники за энергией Пустоты (39). Изумруд действует на младших инферналов (36–37, устойчивы к огню).",
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner
 	["{item:7291}, from the Burning Blade Summoners"] = "{item:7291}: призыватели из клана Пылающего Клинка",
@@ -62,18 +62,18 @@ return {
 
 	-- Step 10: Return to Menara Voidrender
 	-- {npc:6266} Menara Voidrender
-	["Return to {npc:6266}"] = "",
+	["Return to {npc:6266}"] = "Вернитесь туда, где вас ждёт {npc:6266}",
 	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "Возьмите очищенную сферу и вернитесь в башню над городом {area:392}. Там вас ждёт {npc:6266}.",
 
 	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
 	-- {item:15108} Orb of Dar'Orahil
 	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Вернитесь с очищенной сферой к {npc:6266} в башню над местом {area:392}. На пути гончей Скверны примите ее последнее задание и подождите рядом с ней, пока она завершит {item:15108} (не атакуйте ее: в журнале заданий это названо убийством), затем снова поговорите с ней и выберите сферу для левой руки или посох."
-	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Если выбрали путь гончей Скверны, примите её последнее задание и подождите рядом, пока не будет готова {item:15108}. Хотя в журнале заданий указано убийство, не нападайте на неё. Затем снова поговорите с ней и выберите сферу для левой руки или посох.",
 	-- {npc:6266} Menara Voidrender
-	["Wait beside {npc:6266} while she makes the orb"] = "",
+	["Wait beside {npc:6266} while she makes the orb"] = "{npc:6266} изготовит сферу. Подождите рядом с ней",
 
 	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil

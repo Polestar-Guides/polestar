@@ -12,7 +12,7 @@ return {
 
 	-- Step 2: Horn of the Frostwolf Howler
 	-- {skill:762} Riding
-	["The Forever client lists it at 200g and level 60. It runs at full speed, so riding it needs Journeyman {skill:762}; any Horde race can ride it."] = "",
+	["The Forever client lists it at 200g and level 60. It runs at full speed, so riding it needs Journeyman {skill:762}; any Horde race can ride it."] = "В клиенте Forever указаны цена 200 золотых и требование 60-го уровня. Волк бегает на полной скорости, поэтому для езды нужен навык «{skill:762}» уровня подмастерья. Ездить на нём может персонаж любой расы Орды.",
 	-- {npc:13219} Jekyll Flandring
 	["{npc:13219}, 200g"] = "{npc:13219}, 200 з",
 

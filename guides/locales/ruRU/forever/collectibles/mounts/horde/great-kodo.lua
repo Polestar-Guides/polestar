@@ -13,26 +13,26 @@ return {
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762} (Подмастерье)",
 	-- {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {area:222} Bloodhoof Village · {zone:1412} Mulgore · {skill:762} Riding · {faction:81} Thunder Bluff · {quest:99202} Swift as the Wind
-	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "",
+	["{npc:3690} and {npc:3685}'s kodos are in {area:222}, {zone:1412}. At 60 {npc:3690} teaches Journeyman {skill:762} to Tauren for 1,000g (10% less at Honored with {faction:81}). Take {npc:3690}'s quest, {quest:99202}, as you train: it sends you to {npc:3685} for your free first great kodo. Other races train it at their own race's riding trainer. More great kodos cost 200g each here."] = "В зоне {zone:1412} найдите поселение {area:222}. Там вас ждёт {npc:3690}, а рядом держит кодо {npc:3685}. С 60-го уровня {npc:3690} обучает тауренов навыку «{skill:762}» уровня подмастерья за 1 000 золотых (при уважении фракции «{faction:81}» — на 10% дешевле). При обучении возьмите задание «{quest:99202}», которое предлагает {npc:3690}. Первого большого кодо по этому заданию бесплатно выдаёт {npc:3685}. Персонажи других рас учатся верховой езде у учителя своей расы. Дополнительные большие кодо здесь стоят по 200 золотых.",
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690} – учитель верховой езды",
 
 	-- Step 2: Your free great kodo
-	["Your free great kodo"] = "",
+	["Your free great kodo"] = "Ваш бесплатный большой кодо",
 	-- {npc:3685} Harb Clawhoof · {quest:99202} Swift as the Wind · {quest:99217} An Epic Ride
-	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "",
-	["pick your great kodo"] = "",
+	["{npc:3685} takes {quest:99202} and offers {quest:99217}: talk to each armored kodo beside him, then go back to {npc:3685} and pick the one you like as your reward."] = "{npc:3685} принимает задание «{quest:99202}» и предлагает «{quest:99217}». Поговорите с каждым кодо в броне рядом с ним. Затем вернитесь туда, где вас ждёт {npc:3685}, и выберите в награду понравившегося кодо.",
+	["pick your great kodo"] = "Выберите большого кодо",
 
 	-- Step 3: Kodo Riding for other races
 	-- {spell:18995} Kodo Riding
-	["{spell:18995} for other races"] = "",
+	["{spell:18995} for other races"] = "{spell:18995} для других рас",
 	-- {spell:18995} Kodo Riding · {skill:762} Riding · {npc:3690} Kar Stormsinger · {faction:81} Thunder Bluff
-	["Any Horde race can buy these kodos, but riding one also takes {spell:18995}, which only Tauren get with {skill:762}. {npc:3690} teaches it to other races once they are Exalted with {faction:81} (the Thunder Bluff Reputation guide shows the way). Until then, don't buy a kodo for this character."] = "",
+	["Any Horde race can buy these kodos, but riding one also takes {spell:18995}, which only Tauren get with {skill:762}. {npc:3690} teaches it to other races once they are Exalted with {faction:81} (the Thunder Bluff Reputation guide shows the way). Until then, don't buy a kodo for this character."] = "Купить этих кодо может персонаж любой расы Орды, но для езды нужен навык «{spell:18995}». Только таурены получают его вместе с навыком «{skill:762}». Другие расы обучает {npc:3690}, когда они достигают превознесения у фракции «{faction:81}» (см. гайд «Репутация в Громовом Утесе»). До тех пор не покупайте кодо для этого персонажа.",
 
 	-- Step 4: Pick a colour
 	["Pick a colour"] = "Выберите окрас",
 	-- {npc:3685} Harb Clawhoof
-	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
+	["Your first great kodo is free through the quest above. {npc:3685} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "Первого большого кодо вы получите бесплатно за задание выше. {npc:3685} продаёт больших кодо других расцветок (в клиенте Forever — по 200 золотых). Покупайте только тех, кто вам нравится, или не покупайте вовсе.",
 	-- {item:18793} Great White Kodo
 	["{item:18793}, 200g"] = "{item:18793}, 200 з",
 	-- {item:18794} Great Brown Kodo
