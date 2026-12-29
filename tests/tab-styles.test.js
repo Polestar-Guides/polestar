@@ -837,3 +837,51 @@ emit({ edge = edge, strip = strip, skin = Polestar.Theme.SkinId() })`);
 	assert.equal(out.strip.capRims, 2);
 	assert.deepEqual(out.strip.capWidths, [15, 15, 15, 15], 'strip pill cap width tracks floor(30/2)');
 });
+
+test('dragging a guide tab moves it to the drop slot and keeps the active guide (#1828)', () => {
+	const script = GUIDE_WINDOW + `
+local E = Polestar.Engine
+for i = 2, 3 do
+	local id = "test/tabs" .. i
+	Polestar.RegisterGuide({ id = id, pack = "test", title = id, minLevel = 1, maxLevel = 20,
+		steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+	E.OpenTab(id, false)
+end
+E.SelectTab(2)
+for _, style in ipairs({ "underline", "edge", "strip", "stripRight" }) do
+	Polestar.Set("guideWindow.tabStyle", style)
+	draw()
+	local frames = GF.TabStyleFrames()
+	local buttons = style == "underline" and GF.tabs or style == "edge" and frames.edge.tabs or frames.side.tabs
+	local function drag(from, to, cancel)
+		local b = buttons[from]
+		local alpha = b:GetAlpha()
+		local target = buttons[to]
+		if target then target.IsMouseOver = function() return true end end
+		b:GetScript("OnDragStart")(b, "LeftButton")
+		if cancel then b:Hide(); b:Show() end
+		b:GetScript("OnDragStop")(b)
+		assert(b:GetAlpha() == alpha, style)
+		if target then target.IsMouseOver = nil end
+		draw()
+	end
+	local function check(first, last)
+		local tabs, active = E.GetTabs()
+		assert(tabs[1].guideId == first and tabs[3].guideId == last, style)
+		assert(tabs[active].guideId == "test/tabs2", style)
+	end
+	drag(1, 3, true)
+	check("test/tabs", "test/tabs3")
+	drag(1, 3)
+	check("test/tabs2", "test/tabs")
+	drag(1, 2)
+	check("test/tabs3", "test/tabs")
+	drag(2, 1)
+	drag(3, 0)
+	check("test/tabs2", "test/tabs")
+	drag(3, 1)
+	check("test/tabs", "test/tabs3")
+end
+emit(true)`;
+	assert.equal(runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script }).emitted[0], true);
+});

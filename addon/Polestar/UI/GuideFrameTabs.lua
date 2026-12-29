@@ -103,6 +103,36 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.TabMenu, GF.TabClick, GF.TabTip = tabMenu, tabClick, tabTip
 
+	-- Keep slots fixed during a drag. Only a drop on another guide in this
+	-- strip moves the tab, using the same saved order as the menu.
+	function GF.EnableTabDrag(b, buttons)
+		local guide, alpha
+		local function cancel()
+			if alpha then b:SetAlpha(alpha) end
+			guide, alpha = nil, nil
+		end
+		b:RegisterForDrag("LeftButton")
+		b:SetScript("OnDragStart", function()
+			guide, alpha = b.psGuideId, b:GetAlpha()
+			W.HideTooltip(b)
+			b:SetAlpha(alpha * 0.5)
+		end)
+		b:HookScript("OnHide", cancel)
+		b:SetScript("OnDragStop", function()
+			local source = guide
+			cancel()
+			if not source or source ~= b.psGuideId then return end
+			local E = Engine()
+			if not (E and E.MoveTab) then return end
+			for _, target in ipairs(buttons) do
+				if target ~= b and target:IsVisible() and target:IsMouseOver() then
+					E.MoveTab(b.psIndex, target.psIndex)
+					return
+				end
+			end
+		end)
+	end
+
 	-- A tab's label: the title, then its level range in a dimmer string. The
 	-- range tells same-named guides apart, so it keeps its width and the title
 	-- truncates, clear of the close button at the right (TAB_CLOSE_PAD; a skin's
@@ -182,6 +212,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Its parts for a skin's hooks.guideTab (Skin API 2), made once.
 		b.psParts = { selected = b.Selected, bar = b.Bar, label = b.Label, range = b.Range, icon = b.Icon, close = b.Close }
 		b:SetScript("OnClick", ns.Hook("click GuideFrameTabs b", tabClick))
+		GF.EnableTabDrag(b, tabButtons)
 		b:SetScript("OnEnter", function(self)
 			self.Close:SetAlpha(1)
 			tabTip(self, "ANCHOR_TOP")
@@ -207,6 +238,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A tab's facts on its button `b`, from the tab `t` (Engine.GetTabs):
 	-- psTitle, psMeta, psExperimental, psRange ("(1-10)" or nil) and psIcon (a media name).
 	function GF.TabFacts(b, t)
+		b.psGuideId = t.guideId
 		b.psTitle = t.title or t.guideId
 		-- The tab's guide as the registry knows it, else as the tab gives it
 		-- (a copy's sample tab, which no registry holds).

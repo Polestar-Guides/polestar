@@ -102,6 +102,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style, add = kind == "add" or nil }
 		if kind == "tab" then
 			b:SetScript("OnClick", ns.Hook("click TabStyles b", GF.TabClick))
+			GF.EnableTabDrag(b, parent.tabs)
 			-- A resting tab's glyph lights a step on hover; a guide's own art comes up to its full colours.
 			b:SetScript("OnEnter", function(self)
 				if not self.psActive then
