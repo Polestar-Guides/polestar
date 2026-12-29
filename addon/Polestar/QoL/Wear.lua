@@ -44,6 +44,7 @@ local unlinked, spareUnlinked = {}, {} -- slots still missing their original log
 local spareCounts, spareLinks = {}, {} -- the look before last, reused for the next
 local worn = {}        -- itemID -> true: worn at the last look
 local offers = {}      -- { id, link, slot, pct }, oldest first
+local pending = {}     -- link -> itemID: new copies waiting for a gear score
 local putting          -- { id, slot, link, pct }: pressed Wear it, not on yet
 local shown
 
@@ -102,6 +103,7 @@ function Wear.Scan()
 		-- Off: forget the last look, so turning it on offers nothing that came meanwhile.
 		counts = nil
 		wipe(waiting)
+		wipe(pending)
 		wipe(offers)
 		announce()
 		return
@@ -110,6 +112,9 @@ function Wear.Scan()
 	local stillUnlinked = wipe(spareUnlinked)
 	local checkLogin = next(unlinked) ~= nil
 	wipe(arrivals)
+	-- Scores can arrive after links. Recheck pending arrivals with the
+	-- same exclusions as new loot, only if the link is still in the bags.
+	for link, id in pairs(pending) do arrivals[link] = id end
 	wipe(waiting)
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
@@ -149,12 +154,18 @@ function Wear.Scan()
 	local G = gear()
 	if before and G then
 		for link, id in pairs(arrivals) do
-			if now[id] > (before[id] or 0) and not worn[id] and equippable(id) then
+			local retry = pending[link]
+			pending[link] = nil
+			if links[link] and (retry or now[id] > (before[id] or 0)) and not worn[id] and equippable(id) and not leftAlone(id) then
 				local dup = false
 				for _, o in ipairs(offers) do
 					if o.link == link then dup = true break end
 				end
-				if not dup then offers[#offers + 1] = { id = id, link = link } end
+				if not dup then
+					local r = G.CompareToEquipped and G.CompareToEquipped(link)
+					if r and r.pending then pending[link] = id
+					else offers[#offers + 1] = { id = id, link = link } end
+				end
 			end
 		end
 	end
@@ -235,7 +246,16 @@ end
 ns.OnLogin(Wear.Scan)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", scanSoon)
 ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id, success)
-	if success ~= false and waiting[id] then scanSoon() end
+	if success == false then return end
+	-- A comparison may be waiting on the new item or on a worn piece.
+	if waiting[id] or (next(pending) and worn[id]) then return scanSoon() end
+	for _, item in pairs(pending) do
+		if item == id then return scanSoon() end
+	end
+end)
+-- Forever Leveling BiS can also report a settled answer via OnChanged.
+ns.On("GEAR_UPDATED", function(what)
+	if what == "flbis" and next(pending) then scanSoon() end
 end)
 ns.RegisterEvent("PLAYER_EQUIPMENT_CHANGED", onEquipment)
 ns.On("ITEM_MARKS", scanSoon)
