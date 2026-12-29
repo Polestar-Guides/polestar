@@ -469,3 +469,44 @@ fn a_registered_skin_s_guide_title_hook_dresses_the_navigator() {
 	assert_eq!((c["bar"].clone(), c["close"].clone(), c["band"].clone()), (json!(false), json!(false), json!(false)), "the transparent window draws no title: {c}");
 	assert_eq!(out["back"], out["house"], "back on the house skin, its own title");
 }
+
+#[test]
+fn clicking_the_active_tab_minimizes_and_restores_the_guide_window_6942() {
+	let out = run(r#"
+		uistub.openTabs(TABS, 1)
+		local fullH = F:GetHeight()
+		local bodyBefore = GF.bodyView:IsShown()
+		-- Click the active tab to minimize the guide window to its header bars.
+		GF.tabs[1]:Click("LeftButton")
+		local mini = {
+			on = GF.Minimized(),
+			h = F:GetHeight(),
+			body = GF.bodyView:IsShown(),
+			grip = GF.grip:IsShown(),
+		}
+		-- Click the active tab again to restore.
+		GF.tabs[1]:Click("LeftButton")
+		local restored = {
+			on = GF.Minimized(),
+			h = F:GetHeight(),
+			body = GF.bodyView:IsShown(),
+		}
+		-- Minimize again, then click an inactive tab: switches tab and restores.
+		GF.tabs[1]:Click("LeftButton")
+		GF.tabs[2]:Click("LeftButton")
+		local switched = {
+			on = GF.Minimized(),
+			body = GF.bodyView:IsShown(),
+			active = select(2, Polestar.Engine.GetTabs()),
+		}
+		emit({ fullH = fullH, bodyBefore = bodyBefore, mini = mini, restored = restored, switched = switched })"#);
+	assert_eq!(out["bodyBefore"], true);
+	assert_eq!(out["mini"]["on"], true);
+	assert_eq!(out["mini"]["body"], false, "body hides when minimized");
+	assert_eq!(out["mini"]["grip"], false, "resize grip hides when minimized");
+	assert!(out["mini"]["h"].as_f64().unwrap() < out["fullH"].as_f64().unwrap(), "minimized height shrinks to header bars: {out}");
+	assert_eq!(out["restored"]["on"], false);
+	assert_eq!(out["restored"]["body"], true);
+	assert_eq!(out["restored"]["h"], out["fullH"], "restoring returns full height");
+	assert_eq!(out["switched"], json!({ "on": false, "body": true, "active": 2 }), "clicking another tab switches and restores");
+}
