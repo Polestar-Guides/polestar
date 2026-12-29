@@ -540,6 +540,42 @@ fn the_menu_toggles_the_window_the_arrow_hiding_and_whether_hiding_keeps_the_arr
 	assert_eq!(out[5], json!([false, true]), "a window from the menu brings Polestar back");
 }
 
+#[test]
+fn the_menu_offers_turning_off_reward_auto_pick_when_enabled_7108() {
+	let out = run(
+		None,
+		r#"
+		local b = PolestarMinimapButton
+		local function hasRow(text)
+			P.Maps.ShowMenu(b)
+			local found = false
+			for _, r in ipairs(PolestarMenu.rows) do
+				if r:IsShown() and r.Text:GetText() == text then found = r.psItem.checked and "checked" or "shown" break end
+			end
+			P.Widgets.HideMenu()
+			return found
+		end
+		local before = hasRow("Auto-pick quest rewards")
+		P.Set("qol.rewardAutoPick", true)
+		local whenOn = hasRow("Auto-pick quest rewards")
+		P.Maps.ShowMenu(b)
+		for _, r in ipairs(PolestarMenu.rows) do
+			if r:IsShown() and r.Text:GetText() == "Auto-pick quest rewards" then r:GetScript("OnClick")(r) break end
+		end
+		local afterClick = { setting = P.Get("qol.rewardAutoPick") == true, row = hasRow("Auto-pick quest rewards") }
+		local qsHas = false
+		for _, row in ipairs(P.UI.QuickSettings.ROWS) do
+			if row.key == "qol.rewardAutoPick" then qsHas = true break end
+		end
+		emit({ before = before, whenOn = whenOn, afterClick = afterClick, qsHas = qsHas })"#,
+	)
+	.remove(0);
+	assert_eq!(out["before"], false, "hidden from the icon menu when off");
+	assert_eq!(out["whenOn"], "checked", "shown checked in the icon menu when enabled");
+	assert_eq!(out["afterClick"], json!({ "setting": false, "row": false }), "clicking disables qol.rewardAutoPick");
+	assert_eq!(out["qsHas"], true, "Quick Settings lists qol.rewardAutoPick");
+}
+
 // ------------------------------------------------------------------------------------------------------------
 // The registry: what Polestar puts on the game's UI, and how each goes when Polestar hides.
 // ------------------------------------------------------------------------------------------------------------
