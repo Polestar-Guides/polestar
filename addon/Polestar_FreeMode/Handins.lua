@@ -76,14 +76,14 @@ local function collect(ids, quest)
 			-- Called up where the player stands (an item's): a step first, no travel.
 			p.anywhere[#p.anywhere + 1] = { at = at, quests = { q } }
 		elseif at then
-			local inst = enderInstance(at)
+			local inst = at.instance or enderInstance(at)
 			if not quest and (at.inside or inst) and (not here or inst ~= here) then
 				-- #5670: "Hand in your finished quests" skips turn-ins inside dungeons
 				-- unless the player is already in that dungeon; single-quest guides
 				-- (carried/<quest id>) still show the entrance when asked directly.
 				p.inside[#p.inside + 1] = { quest = q, at = at }
 			else
-				local key = table.concat({ at.npc and "npc" or "object", at.npc or at.object, at.map, at.x, at.y, at.f or "l" }, ":")
+				local key = table.concat({ at.npc and "npc" or at.object and "object" or "instance", at.npc or at.object or at.instance, at.map, at.x, at.y, at.f or "l" }, ":")
 				local stop = byKey[key]
 				if not stop then
 					stop = { key = key, at = at, inP = at, outP = at, deps = {}, quests = {} }
@@ -124,11 +124,11 @@ local function render(p, quest)
 		local at, goals = s.at, {}
 		-- The waypoint is the entrance; each goal keeps the inside hint even
 		-- when the player hides the step's tips.
-		local hint = at.inside and string.format(L["%s: inside %s."], at.name or "?", at.zone or "?") or nil
+		local hint = at.instance and string.format(L["Inside %s."], at.name) or at.inside and string.format(L["%s: inside %s."], at.name or "?", at.zone or "?") or nil
 		for _, q in ipairs(s.quests) do
 			local g = { t = "turnin", quest = q.id, title = q.title, currentLog = true, map = at.map, x = at.x, y = at.y, f = at.f, z = at.z }
 			g.note = join(hint, q.how)
-			if at.npc then g.npc, g.npcName = at.npc, at.name else g.object, g.objName = at.object, at.name end
+			if at.npc then g.npc, g.npcName = at.npc, at.name elseif at.object then g.object, g.objName = at.object, at.name end
 			goals[#goals + 1] = g
 		end
 		if p.uncertain and p.uncertain[i] then
@@ -157,7 +157,8 @@ local function render(p, quest)
 		for _, item in ipairs(p.inside) do
 			local q, at = item.quest, item.at
 			local text = string.format(L["Turned in inside the dungeon: %s."], ns.Quoted(q.title))
-			if at.name and at.zone then text = join(text, string.format(L["%s: inside %s."], at.name, at.zone)) end
+			if at.instance then text = join(text, string.format(L["Inside %s."], at.name))
+			elseif at.name and at.zone then text = join(text, string.format(L["%s: inside %s."], at.name, at.zone)) end
 			target.goals[#target.goals + 1] = { t = "note", text = join(text, q.how) }
 		end
 	end
