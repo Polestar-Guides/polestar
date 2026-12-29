@@ -416,7 +416,8 @@ function CC.RewardName(reward)
 	end
 	if reward.items then
 		local names = {}
-		for i, id in ipairs(reward.items) do names[i] = itemName(id, reward.itemNames and reward.itemNames[i] or ("#" .. id)) end
+		for i, id in ipairs(reward.items) do names[#names + 1] = itemName(id, reward.itemNames and reward.itemNames[i]) end
+		if not names[1] then return nil end
 		return reward.choice and #names > 1 and choiceText(names) or names[1], false
 	end
 	if reward.spell then return spellName(reward.spell, reward.spellName or ("#" .. reward.spell)), true end
@@ -437,8 +438,9 @@ function CC.RewardLine(reward, hex)
 	if reward.items then
 		local names = {}
 		for i, id in ipairs(reward.items) do
-			names[i] = itemName(id, reward.itemNames and reward.itemNames[i] or ("#" .. id))
+			names[#names + 1] = itemName(id, reward.itemNames and reward.itemNames[i])
 		end
+		if not names[1] then return nil end
 		if reward.choice and #names > 1 then return format(L["Earn the %s"], paint(choiceText(names))) end
 		return format(L["Earn %s"], paint(names[1]))
 	end
@@ -672,6 +674,7 @@ function CC.Fill(guide, index, view)
 	F.Head:SetText(level and format(L["%s · LEVEL %d"], ns.Upper(className), level) or ns.Upper(className))
 	F.Title:SetText((gv and gv.subject) or goal.title or "")
 	local learn = CC.RewardLine(reward, hex)
+	if not learn then reward = nil end
 	F.Learn:SetText(learn or "")
 	F.Learn:SetShown(learn ~= nil)
 	local badge = CC.BadgeText(reward)

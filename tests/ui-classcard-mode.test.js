@@ -69,3 +69,28 @@ test('Show: Off hides the card and gives the accept back its own row', () => {
 	assert.equal(out.hex, false, 'no class colour on the quest names');
 	assert.equal(out.fold, false, 'no fold: the accept is a row like any other');
 });
+
+test('a reward whose items have no name is left off the card (#7455)', () => {
+	const [named, unnamed] = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: FILES }],
+		script: `uistub.install()\nstub.login()\nlocal GF, CC = Polestar.UI.GuideFrame, Polestar.UI.ClassCard
+			uistub.setGuide(uistub.elwynn, 3)
+			GF.Layout()
+			Polestar.ClassRewards = { rewards = {
+				{ kind = "weapon", show = "item", items = { 900001, 900002 }, itemNames = { "Axe", "Sword" }, choice = true },
+				{ kind = "armor", show = "item", items = { 900003, 900004 }, choice = true },
+			}, quests = { [90001] = { 1, 90001, 1 }, [90002] = { 1, 90002, 2 } } }
+			for q = 90001, 90002 do
+				local guide = { id = "test/classcard", steps = {
+					{ title = "Trainer", goals = { { t = "accept", quest = q, title = "Simple Letter", npcName = "Llane Beshere" } } },
+				} }
+				CC.Fill(guide, 1, { index = 1, goals = { { status = "active", tickable = true, subject = "Simple Letter" } } })
+				local F = CC.Frame()
+				emit({ line = F.Learn:IsShown() and F.Learn:GetText() or false, badge = F.Badge:IsShown() })
+			end`,
+	}).emitted;
+	assert.match(named.line, /Earn the .*Axe or Sword/);
+	assert.equal(named.badge, true);
+	assert.deepEqual(unnamed, { line: false, badge: false });
+});
