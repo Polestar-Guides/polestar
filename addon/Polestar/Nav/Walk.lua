@@ -187,7 +187,7 @@
 --   Walk.LastAim() -> c, wx, wy | nil: the last Aim's point, whatever it was
 --     (the route line's walk starts toward it when the player is far off it)
 --   Walk.Left(c, x, y) -> yards left along the path to that goal at the last Aim | nil
---   Walk.Passed(c, x, y, seg) -> the player is past segment `seg` of that goal's path
+--   Walk.Passed(c, x, y, leg, pc, px, py) -> the walk has passed this piece's stop
 --   Walk.Stops(pc, px, py) -> stops, total: the chokepoints along the path
 --   Walk.Split(): Travel.SplitWalk at them (on each path, and after a fresh plan);
 --     with none, the walk leg takes the path's yards and time, and goes back
@@ -2822,9 +2822,38 @@ function Walk.WorldTrail()
 	return s, p
 end
 
--- Has the player gone past segment `seg` of the path to (c, x, y)?
-function Walk.Passed(c, x, y, seg)
-	return seg ~= nil and isGoal(c, x, y) and idx > seg + 1
+-- Two stops can lie on one long segment. After a detour misses the
+-- first radius, waiting for the next vertex can skip the second stop.
+function Walk.Passed(c, x, y, leg, pc, px, py)
+	local seg = leg.seg
+	if not seg or not isGoal(c, x, y) then return false end
+	if idx > seg + 1 then return true end
+	if pc ~= c or idx ~= seg + 1 or not leg.tail or not fstate.left
+		or (leg.step ~= "pass" and leg.step ~= "gate" and leg.step ~= "bridge") then return false end
+
+	-- Both distances are measured back from the same path end. Use the
+	-- follower's projection, never the arrow's look-ahead or its rounded yards.
+	local reach = Nav.follow.REACH
+	if fstate.left + reach > leg.tail or fstate.off > reach or (IsIndoors and IsIndoors()) then return false end
+	local _, _, tight = Walk.Progress(c, x, y)
+	if tight or (fstate.marked and (fstate.dbl[seg] or fstate.dbl[idx])) then return false end
+	local span = left[seg] - left[idx]
+	if span <= 0 or leg.tail > left[seg] then return false end
+	local t = (left[seg] - fstate.left) / span
+	local qx = ptsX[seg] + t * (ptsX[idx] - ptsX[seg])
+	local qy = ptsY[seg] + t * (ptsY[idx] - ptsY[seg])
+	-- Travel asks before this frame's Aim. Confirm the player is still
+	-- beside that projection on the same floor before advancing.
+	local d2 = (px - qx)^2 + (py - qy)^2
+	if d2 > reach^2 then return false end
+	local a, b = ptsZ[seg], ptsZ[idx]
+	local qz = a and b and a + t * (b - a)
+	local z = qz and Walk.Floor(pc, px, py)
+	if z and abs(z - qz) > reach then return false end
+	-- A parallel track can be on the far side of a wall. Without a
+	-- confirmed connection, wait for both samples to be on the line.
+	if fstate.off <= 1 and d2 <= 1 then return true end
+	return z and sightC == pc and sight(px, py, qx, qy, qz, z) or false
 end
 
 ---------------------------------------------------------------------------
