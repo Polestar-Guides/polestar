@@ -13,362 +13,362 @@ return {
 
 	-- Step 2: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 54 Empty Vials"] = "",
-	["For the crafts to 55."] = "",
+	["Buy 54 Empty Vials"] = "Купите 54 пустые колбы",
+	["For the crafts to 55."] = "Для повышения навыка до 55.",
 
 	-- Step 3: Get 9 Silverleaf
 	-- {item:765} Silverleaf
-	["Get 9 {item:765}"] = "",
-	["For 9 Elixirs of Minor Force."] = "",
+	["Get 9 {item:765}"] = "Запаситесь реагентом: {item:765} — 9 шт.",
+	["For 9 Elixirs of Minor Force."] = "Для 9 слабых эликсиров силы.",
 
 	-- Step 4: Craft 9 Elixirs of Minor Force until 10
-	["Craft 9 Elixirs of Minor Force until 10"] = "",
+	["Craft 9 Elixirs of Minor Force until 10"] = "Приготовьте 9 слабых эликсиров силы, чтобы поднять навык до 10",
 
 	-- Step 5: Buy 45 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 45 Empty Vials"] = "",
-	["For 45 Elixirs of Minor Defense."] = "",
+	["Buy 45 Empty Vials"] = "Купите 45 пустых колб",
+	["For 45 Elixirs of Minor Defense."] = "Для 45 слабых эликсиров защиты.",
 
 	-- Step 6: Get 45 Silverleaf
 	-- {item:765} Silverleaf
-	["Get 45 {item:765}"] = "",
+	["Get 45 {item:765}"] = "Запаситесь реагентом: {item:765} — 45 шт.",
 
 	-- Step 7: Get 45 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 45 {item:2447}"] = "",
+	["Get 45 {item:2447}"] = "Запаситесь реагентом: {item:2447} — 45 шт.",
 
 	-- Step 8: Craft 45 Elixirs of Minor Defense until 55
-	["Craft 45 Elixirs of Minor Defense until 55"] = "",
+	["Craft 45 Elixirs of Minor Defense until 55"] = "Приготовьте 45 слабых эликсиров защиты, чтобы поднять навык до 55",
 
 	-- Step 9: Buy 98 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 98 Empty Vials"] = "",
-	["For the crafts to 150."] = "",
+	["Buy 98 Empty Vials"] = "Купите 98 пустых колб",
+	["For the crafts to 150."] = "Для повышения навыка до 150.",
 
 	-- Step 10: Get 10 Mageroyal
 	-- {item:785} Mageroyal
-	["Get 10 {item:785}"] = "",
+	["Get 10 {item:785}"] = "Запаситесь реагентом: {item:785} — 10 шт.",
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
-	["For 10 Minor Mana Potions."] = "",
+	["For 10 Minor Mana Potions."] = "Для 10 слабых зелий маны.",
 
 	-- Step 11: Get 10 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 10 {item:2447}"] = "",
+	["Get 10 {item:2447}"] = "Запаситесь реагентом: {item:2447} — 10 шт.",
 
 	-- Step 12: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
-	["Train Journeyman {skill:171}"] = "",
+	["Train Journeyman {skill:171}"] = "Освойте ранг «Подмастерье» в профессии «{skill:171}»",
 
 	-- Step 13: Learn Minor Mana Potion
 	-- {spell:2331} Minor Mana Potion
-	["Learn {spell:2331}"] = "",
+	["Learn {spell:2331}"] = "Изучите рецепт «{spell:2331}»",
 
 	-- Step 14: Learn Elixir of Minor Fortitude
 	-- {spell:2334} Elixir of Minor Fortitude
-	["Learn {spell:2334}"] = "",
-	["For 65-90: taught now, saving a trip."] = "",
+	["Learn {spell:2334}"] = "Изучите рецепт «{spell:2334}»",
+	["For 65-90: taught now, saving a trip."] = "Рецепт понадобится с 65 до 90. Изучите его сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 15: Craft 10 Minor Mana Potions until 65
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
-	["Craft 10 Minor Mana Potions until 65"] = "",
+	["Craft 10 Minor Mana Potions until 65"] = "Приготовьте 10 слабых зелий маны, чтобы поднять навык до 65",
 
 	-- Step 16: Buy 28 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 28 Empty Vials"] = "",
-	["For 28 Elixirs of Minor Fortitude."] = "",
+	["Buy 28 Empty Vials"] = "Купите 28 пустых колб",
+	["For 28 Elixirs of Minor Fortitude."] = "Для 28 слабых эликсиров стойкости.",
 
 	-- Step 17: Get 28 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 28 {item:2447}"] = "",
+	["Get 28 {item:2447}"] = "Запаситесь реагентом: {item:2447} — 28 шт.",
 
 	-- Step 18: Get 56 Earthroot
 	-- {item:2449} Earthroot
-	["Get 56 {item:2449}"] = "",
+	["Get 56 {item:2449}"] = "Запаситесь реагентом: {item:2449} — 56 шт.",
 
 	-- Step 19: Learn Elixir of Minor Fortitude
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 55.",
 
 	-- Step 20: Craft 28 Elixirs of Minor Fortitude until 90
-	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
-	["No points past 75 until Journeyman is trained."] = "",
+	["Craft 28 Elixirs of Minor Fortitude until 90"] = "Приготовьте 28 слабых эликсиров стойкости, чтобы поднять навык до 90",
+	["No points past 75 until Journeyman is trained."] = "Без ранга «Подмастерье» навык не поднимется выше 75.",
 
 	-- Step 21: Buy 30 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 30 Empty Vials"] = "",
-	["For 30 Elixirs of Wisdom."] = "",
+	["Buy 30 Empty Vials"] = "Купите 30 пустых колб",
+	["For 30 Elixirs of Wisdom."] = "Для 30 эликсиров мудрости.",
 
 	-- Step 22: Get 30 Mageroyal
 	-- {item:785} Mageroyal
-	["Get 30 {item:785}"] = "",
+	["Get 30 {item:785}"] = "Запаситесь реагентом: {item:785} — 30 шт.",
 
 	-- Step 23: Get 60 Briarthorn
 	-- {item:2450} Briarthorn
-	["Get 60 {item:2450}"] = "",
+	["Get 60 {item:2450}"] = "Запаситесь реагентом: {item:2450} — 60 шт.",
 
 	-- Step 24: Learn Elixir of Wisdom
 	-- {spell:3171} Elixir of Wisdom
-	["Learn {spell:3171}"] = "",
+	["Learn {spell:3171}"] = "Изучите рецепт «{spell:3171}»",
 
 	-- Step 25: Craft 30 Elixirs of Wisdom until 120
-	["Craft 30 Elixirs of Wisdom until 120"] = "",
+	["Craft 30 Elixirs of Wisdom until 120"] = "Приготовьте 30 эликсиров мудрости, чтобы поднять навык до 120",
 
 	-- Step 26: Buy 10 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 10 Empty Vials"] = "",
+	["Buy 10 Empty Vials"] = "Купите 10 пустых колб",
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
-	["For 10 Lesser Mana Potions."] = "",
+	["For 10 Lesser Mana Potions."] = "Для 10 малых зелий маны.",
 
 	-- Step 28: Get 10 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 10 {object:2045}"] = "",
+	["Get 10 {object:2045}"] = "Запаситесь реагентом: {object:2045} — 10 шт.",
 
 	-- Step 29: Learn Lesser Mana Potion
 	-- {spell:3173} Lesser Mana Potion
-	["Learn {spell:3173}"] = "",
+	["Learn {spell:3173}"] = "Изучите рецепт «{spell:3173}»",
 
 	-- Step 30: Craft 10 Lesser Mana Potions until 130
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
-	["Craft 10 Lesser Mana Potions until 130"] = "",
+	["Craft 10 Lesser Mana Potions until 130"] = "Приготовьте 10 малых зелий маны, чтобы поднять навык до 130",
 
 	-- Step 31: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 20 Empty Vials"] = "",
+	["Buy 20 Empty Vials"] = "Купите 20 пустых колб",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["For 20 Fire Oils."] = "",
+	["For 20 Fire Oils."] = "Для приготовления 20 порций зажигательного масла.",
 
 	-- Step 32: Get 40 Firefin Snapper
 	-- {item:6359} Firefin Snapper
-	["Get 40 {item:6359}"] = "",
+	["Get 40 {item:6359}"] = "Запаситесь реагентом: {item:6359} — 40 шт.",
 
 	-- Step 33: Learn Fire Oil
 	-- {spell:7837} Fire Oil
-	["Learn {spell:7837}"] = "",
+	["Learn {spell:7837}"] = "Изучите рецепт «{spell:7837}»",
 
 	-- Step 34: Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power"] = "",
-	["Each craft makes 2 oils."] = "",
+	["Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power"] = "Приготовьте зажигательное масло 20 раз. Оставьте 30 порций для эликсиров силы огня",
+	["Each craft makes 2 oils."] = "За раз получается 2 порции масла.",
 
 	-- Step 35: Buy 87 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 87 Leaded Vials"] = "",
-	["For the crafts to 225."] = "",
+	["Buy 87 Leaded Vials"] = "Купите 87 освинцованных колб",
+	["For the crafts to 225."] = "Для повышения навыка до 225.",
 
 	-- Step 36: Get 15 Kingsblood
 	-- {item:3356} Kingsblood
-	["Get 15 {item:3356}"] = "",
-	["For 15 Elixirs of Fire Power."] = "",
+	["Get 15 {item:3356}"] = "Запаситесь реагентом: {item:3356} — 15 шт.",
+	["For 15 Elixirs of Fire Power."] = "Для 15 эликсиров силы огня.",
 
 	-- Step 37: Train Expert Alchemy
 	-- {skill:171} Alchemy
-	["Train Expert {skill:171}"] = "",
+	["Train Expert {skill:171}"] = "Освойте ранг «Умелец» в профессии «{skill:171}»",
 
 	-- Step 38: Learn Elixir of Fire Power
 	-- {spell:7845} Elixir of Fire Power
-	["Learn {spell:7845}"] = "",
+	["Learn {spell:7845}"] = "Изучите рецепт «{spell:7845}»",
 
 	-- Step 39: Get 30 Firefin Snapper
 	-- {item:6359} Firefin Snapper
-	["Get 30 {item:6359}"] = "",
+	["Get 30 {item:6359}"] = "Запаситесь реагентом: {item:6359} — 30 шт.",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["For 15 Fire Oils, if yours are gone."] = "",
+	["For 15 Fire Oils, if yours are gone."] = "Чтобы приготовить зажигательное масло 15 раз, если запас закончился.",
 
 	-- Step 40: Buy 15 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 15 Empty Vials"] = "",
+	["Buy 15 Empty Vials"] = "Купите 15 пустых колб",
 
 	-- Step 41: Learn Fire Oil
-	["Taught at 130, earlier in the guide."] = "",
+	["Taught at 130, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 130.",
 
 	-- Step 42: Craft 15 Fire Oils
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["Craft 15 Fire Oils"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 15 Fire Oils"] = "Приготовьте зажигательное масло 15 раз",
+	["Only if the ones made earlier are gone."] = "Только если у вас не осталось ничего из сделанного ранее.",
 
 	-- Step 43: Craft 15 Elixirs of Fire Power until 165
-	["Craft 15 Elixirs of Fire Power until 165"] = "",
+	["Craft 15 Elixirs of Fire Power until 165"] = "Приготовьте 15 эликсиров силы огня, чтобы поднять навык до 165",
 
 	-- Step 44: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 36 Leaded Vials"] = "",
+	["Buy 36 Leaded Vials"] = "Купите 36 освинцованных колб",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["For 36 Mana Potions."] = "",
+	["For 36 Mana Potions."] = "Для 36 зелий маны.",
 
 	-- Step 45: Get 36 Kingsblood
 	-- {item:3356} Kingsblood
-	["Get 36 {item:3356}"] = "",
+	["Get 36 {item:3356}"] = "Запаситесь реагентом: {item:3356} — 36 шт.",
 
 	-- Step 46: Get 36 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 36 {object:2045}"] = "",
+	["Get 36 {object:2045}"] = "Запаситесь реагентом: {object:2045} — 36 шт.",
 
 	-- Step 47: Learn Mana Potion
 	-- {spell:3452} Mana Potion
-	["Learn {spell:3452}"] = "",
+	["Learn {spell:3452}"] = "Изучите рецепт «{spell:3452}»",
 
 	-- Step 48: Craft 36 Mana Potions until 195
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["Craft 36 Mana Potions until 195"] = "",
+	["Craft 36 Mana Potions until 195"] = "Приготовьте 36 зелий маны, чтобы поднять навык до 195",
 
 	-- Step 49: Buy 36 Leaded Vials
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
-	["For 36 Nature Protection Potions."] = "",
+	["For 36 Nature Protection Potions."] = "Для 36 зелий защиты от сил природы.",
 
 	-- Step 50: Get 36 Liferoot
 	-- {item:3357} Liferoot
-	["Get 36 {item:3357}"] = "",
+	["Get 36 {item:3357}"] = "Запаситесь реагентом: {item:3357} — 36 шт.",
 
 	-- Step 52: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8157} Logannas
-	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "",
-	["It binds when picked up."] = "",
+	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "Купите {item:6057} · Торговцы: {npc:5594}, {npc:2848} или {npc:8157}",
+	["It binds when picked up."] = "Становится персональным при получении.",
 
 	-- Step 53: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
-	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
+	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "Купите {item:6057} · Торговцы: {npc:5594}, {npc:2848} или {npc:8158}",
 
 	-- Step 54: Use Recipe: Nature Protection Potion
 	-- {item:6057} Recipe: Nature Protection Potion
-	["Use {item:6057}"] = "",
+	["Use {item:6057}"] = "Используйте {item:6057}",
 	-- {item:6052} Nature Protection Potion
-	["It teaches {item:6052}."] = "",
+	["It teaches {item:6052}."] = "Вы изучите рецепт «{item:6052}».",
 
 	-- Step 55: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
-	["Craft 36 Nature Protection Potions until 225"] = "",
+	["Craft 36 Nature Protection Potions until 225"] = "Приготовьте 36 зелий защиты от сил природы, чтобы поднять навык до 225",
 
 	-- Step 56: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 73 Leaded Vials"] = "",
+	["Buy 73 Leaded Vials"] = "Купите 73 освинцованные колбы",
 	["For the crafts to 300."] = "Для изготовления до 300.",
 
 	-- Step 57: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 69 Crystal Vials"] = "",
+	["Buy 69 Crystal Vials"] = "Купите 69 хрустальных колб",
 
 	-- Step 58: Get 26 Liferoot
 	-- {item:3357} Liferoot
-	["Get 26 {item:3357}"] = "",
+	["Get 26 {item:3357}"] = "Запаситесь реагентом: {item:3357} — 26 шт.",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
-	["For 26 Nature Protection Potions."] = "",
+	["For 26 Nature Protection Potions."] = "Для 26 зелий защиты от сил природы.",
 
 	-- Step 59: Get 26 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 26 {object:2045}"] = "",
+	["Get 26 {object:2045}"] = "Запаситесь реагентом: {object:2045} — 26 шт.",
 
 	-- Step 60: Train Artisan Alchemy
 	-- {skill:171} Alchemy
-	["Train Artisan {skill:171}"] = "",
+	["Train Artisan {skill:171}"] = "Изучите ранг «Искусник» в профессии «{skill:171}»",
 
 	-- Step 63: Use Recipe: Nature Protection Potion
-	["Taught at 195, earlier in the guide."] = "",
+	["Taught at 195, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 195.",
 
 	-- Step 64: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
-	["Craft 26 Nature Protection Potions until 235"] = "",
-	["Green for the last 5 points: a few extra may be needed."] = "",
+	["Craft 26 Nature Protection Potions until 235"] = "Приготовьте 26 зелий защиты от сил природы, чтобы поднять навык до 235",
+	["Green for the last 5 points: a few extra may be needed."] = "На последних 5 очках рецепт уже зелёный, поэтому может понадобиться ещё несколько зелий.",
 
 	-- Step 65: Buy 15 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 15 Crystal Vials"] = "",
-	["For 15 Elixirs of Greater Intellect."] = "",
+	["Buy 15 Crystal Vials"] = "Купите 15 хрустальных колб",
+	["For 15 Elixirs of Greater Intellect."] = "Для 15 сильных эликсиров интеллекта.",
 
 	-- Step 66: Get 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
-	["Get 15 {object:2043}"] = "",
+	["Get 15 {object:2043}"] = "Запаситесь реагентом: {object:2043} — 15 шт.",
 
 	-- Step 67: Get 15 Blindweed
 	-- {item:8839} Blindweed
-	["Get 15 {item:8839}"] = "",
+	["Get 15 {item:8839}"] = "Запаситесь реагентом: {item:8839} — 15 шт.",
 
 	-- Step 68: Learn Elixir of Greater Intellect
 	-- {spell:11465} Elixir of Greater Intellect
-	["Learn {spell:11465}"] = "",
+	["Learn {spell:11465}"] = "Изучите рецепт «{spell:11465}»",
 
 	-- Step 69: Craft 15 Elixirs of Greater Intellect until 250
-	["Craft 15 Elixirs of Greater Intellect until 250"] = "",
+	["Craft 15 Elixirs of Greater Intellect until 250"] = "Приготовьте 15 сильных эликсиров интеллекта, чтобы поднять навык до 250",
 
 	-- Step 70: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 47 Leaded Vials"] = "",
+	["Buy 47 Leaded Vials"] = "Купите 47 освинцованных колб",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["For 47 Stonescale Oils."] = "",
+	["For 47 Stonescale Oils."] = "Для 47 порций масла каменного угря.",
 
 	-- Step 71: Get 47 Stonescale Eel
 	-- {item:13422} Stonescale Eel
-	["Get 47 {item:13422}"] = "",
+	["Get 47 {item:13422}"] = "Запаситесь реагентом: {item:13422} — 47 шт.",
 
 	-- Step 72: Learn Stonescale Oil
 	-- {spell:17551} Stonescale Oil
-	["Learn {spell:17551}"] = "",
+	["Learn {spell:17551}"] = "Изучите рецепт «{spell:17551}»",
 
 	-- Step 73: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["Craft 47 Stonescale Oils · keep them all for the elixirs at 265"] = "",
+	["Craft 47 Stonescale Oils · keep them all for the elixirs at 265"] = "Приготовьте 47 порций масла каменного угря и сохраните всё масло для эликсиров на навыке 265",
 
 	-- Step 74: Buy 10 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 10 Crystal Vials"] = "",
-	["For 10 Elixirs of Greater Intellect."] = "",
+	["Buy 10 Crystal Vials"] = "Купите 10 хрустальных колб",
+	["For 10 Elixirs of Greater Intellect."] = "Для 10 сильных эликсиров интеллекта.",
 
 	-- Step 75: Get 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
-	["Get 10 {object:2043}"] = "",
+	["Get 10 {object:2043}"] = "Запаситесь реагентом: {object:2043} — 10 шт.",
 
 	-- Step 76: Get 10 Blindweed
 	-- {item:8839} Blindweed
-	["Get 10 {item:8839}"] = "",
+	["Get 10 {item:8839}"] = "Запаситесь реагентом: {item:8839} — 10 шт.",
 
 	-- Step 77: Learn Elixir of Greater Intellect
-	["Taught at 235, earlier in the guide."] = "",
+	["Taught at 235, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 235.",
 
 	-- Step 78: Craft 10 Elixirs of Greater Intellect until 265
-	["Craft 10 Elixirs of Greater Intellect until 265"] = "",
+	["Craft 10 Elixirs of Greater Intellect until 265"] = "Приготовьте 10 сильных эликсиров интеллекта, чтобы поднять навык до 265",
 
 	-- Step 79: Buy 44 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 44 Crystal Vials"] = "",
-	["For 44 Elixirs of Greater Defense."] = "",
+	["Buy 44 Crystal Vials"] = "Купите 44 хрустальные колбы",
+	["For 44 Elixirs of Greater Defense."] = "Для 44 сильных эликсиров защиты.",
 
 	-- Step 80: Get 44 Sungrass
 	-- {item:8838} Sungrass
-	["Get 44 {item:8838}"] = "",
+	["Get 44 {item:8838}"] = "Запаситесь реагентом: {item:8838} — 44 шт.",
 
 	-- Step 81: Get 44 Stonescale Eel
 	-- {item:13422} Stonescale Eel
-	["Get 44 {item:13422}"] = "",
+	["Get 44 {item:13422}"] = "Запаситесь реагентом: {item:13422} — 44 шт.",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["For 44 Stonescale Oils, if yours are gone."] = "",
+	["For 44 Stonescale Oils, if yours are gone."] = "Для 44 порций масла каменного угря, если у вас не осталось масла.",
 
 	-- Step 82: Buy 44 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 44 Leaded Vials"] = "",
+	["Buy 44 Leaded Vials"] = "Купите 44 освинцованные колбы",
 
 	-- Step 83: Learn Stonescale Oil
-	["Taught at 250, earlier in the guide."] = "",
+	["Taught at 250, earlier in the guide."] = "По гайду вы уже изучили этот рецепт при навыке 250.",
 
 	-- Step 84: Craft 44 Stonescale Oils
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["Craft 44 Stonescale Oils"] = "",
+	["Craft 44 Stonescale Oils"] = "Приготовьте 44 порции масла каменного угря",
 
 	-- Step 85: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz
-	["Buy {item:13478} · {npc:5178}"] = "",
-	["Despite its name, it teaches Greater Defense."] = "",
+	["Buy {item:13478} · {npc:5178}"] = "Купите {item:13478} · Торговец: {npc:5178}",
+	["Despite its name, it teaches Greater Defense."] = "Несмотря на название, по этому рецепту готовят сильный эликсир защиты.",
 
 	-- Step 86: Buy Recipe: Elixir of Superior Defense · Kor'geld
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
-	["Buy {item:13478} · {npc:3348}"] = "",
+	["Buy {item:13478} · {npc:3348}"] = "Купите {item:13478} · Торговец: {npc:3348}",
 
 	-- Step 87: Use Recipe: Elixir of Superior Defense
 	-- {item:13478} Recipe: Elixir of Superior Defense
-	["Use {item:13478}"] = "",
+	["Use {item:13478}"] = "Используйте {item:13478}",
 	-- {item:13445} Elixir of Greater Defense
-	["It teaches {item:13445}."] = "",
+	["It teaches {item:13445}."] = "Вы изучите рецепт «{item:13445}».",
 
 	-- Step 88: Craft 44 Elixirs of Greater Defense until 300
-	["Craft 44 Elixirs of Greater Defense until 300"] = "",
-	["Yellow from 280: short of 300? A few more do it."] = "",
+	["Craft 44 Elixirs of Greater Defense until 300"] = "Приготовьте 44 сильных эликсира защиты, чтобы поднять навык до 300",
+	["Yellow from 280: short of 300? A few more do it."] = "С 280 рецепт жёлтый. Если не достигли 300, приготовьте ещё несколько эликсиров.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["110 {item:2447} for {item:5997} and {spell:2331} (28 of them for 75-150: pick them all now): {skill:182}: {item:2447} (skill 1). The densest patch of {item:2447} in {zone:1411} is marked."] = "{item:2447} 110 для {item:5997} и {spell:2331} (28 из них на 75-150: соберите все сейчас): {skill:182}: {item:2447} (навык 1). В {zone:1411} отмечено место, где {item:2447} встречается чаще всего.",

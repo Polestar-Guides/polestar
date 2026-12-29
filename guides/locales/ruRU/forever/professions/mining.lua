@@ -10,135 +10,135 @@ return {
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "Изучите: {skill:186}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Требований к уровню нет. Профессию также можно изучить по книге в зоне «{zone:2521}».",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
-	["A tool: it stays in your bags, and every vein needs it."] = "",
+	["Buy a {item:2901}"] = "Купите инструмент «{item:2901}».",
+	["A tool: it stays in your bags, and every vein needs it."] = "Держите кирку в сумке: без неё не добыть руду ни из одной жилы.",
 
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "",
-	["Veins show on the minimap; dying turns it off."] = "",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "Включите «{spell:2580}» на вкладке «Профессии» (по умолчанию — K).",
+	["Veins show on the minimap; dying turns it off."] = "Жилы видны на мини-карте. После смерти поиск отключается.",
 
 	-- Step 4: Mine 140 Copper Ore
 	-- {item:2770} Copper Ore
-	["Mine 140 {item:2770}"] = "",
+	["Mine 140 {item:2770}"] = "Добудьте: {item:2770} × 140",
 	-- {skill:186} Mining
-	["{skill:186} it raises your skill; smelting takes you to 65."] = "",
+	["{skill:186} it raises your skill; smelting takes you to 65."] = "Добыча руды повышает навык «{skill:186}», а плавка поднимет его до 65.",
 
 	-- Step 5: Go to a forge
-	["Go to a forge"] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "Подойдите к горну",
+	["Forge"] = "Горн",
 
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "",
+	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "Выплавьте 140 медных слитков · оставьте 70 для бронзы · вкладка «Профессии» (по умолчанию K)",
 	-- {item:2840} Copper Bar
-	["A point a bar to 25; Bronze takes a {item:2840} each."] = "",
+	["A point a bar to 25; Bronze takes a {item:2840} each."] = "До 25 каждый слиток даёт очко навыка. На каждую выплавку бронзы нужен {item:2840}.",
 
 	-- Step 7: Mine Chunk of Amber and Copper until 65
-	["Mine Chunk of Amber and Copper until 65"] = "",
-	["Only if the smelting left you short of 65."] = "",
+	["Mine Chunk of Amber and Copper until 65"] = "Добывайте куски янтаря и медную руду, пока навык не достигнет 65",
+	["Only if the smelting left you short of 65."] = "Только если после плавки навык ниже 65.",
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:186}"] = "Освойте профессию «{skill:186}» на уровне подмастерья.",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Нужен навык 50. Учителя в стартовых зонах обучают только до 75.",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "Изучите рецепт «{spell:3304}»",
 
 	-- Step 10: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "Изучите рецепт «{spell:2659}»",
 
 	-- Step 11: Mine 70 Tin Ore
 	-- {item:2771} Tin Ore
-	["Mine 70 {item:2771}"] = "",
+	["Mine 70 {item:2771}"] = "Добудьте руду: {item:2771} × 70",
 	-- {skill:186} Mining
 	-- plural, as words: Tin Veins = {object:1732} Tin Vein
-	["Tin Veins need {skill:186} skill 65."] = "",
+	["Tin Veins need {skill:186} skill 65."] = "Для оловянных жил нужен навык «{skill:186}» 65.",
 
 	-- Step 13: Smelt 70 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "",
-	["Tin stops giving points at 75; Bronze needs all 70."] = "",
+	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "Выплавьте 70 оловянных слитков · Вкладка «Профессии» (по умолчанию K)",
+	["Tin stops giving points at 75; Bronze needs all 70."] = "При навыке 75 выплавка олова перестаёт давать очки, но для бронзы нужны все 70 слитков.",
 
 	-- Step 14: Smelt 70 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "",
+	["Smelt 70 Bronze Bars · Professions tab (K by default)"] = "Выплавьте 70 бронзовых слитков · Вкладка «Профессии» (по умолчанию K)",
 	-- {item:2840} Copper Bar · {item:3576} Tin Bar
-	["A {item:2840} and a {item:3576} each. You end up near 105."] = "",
+	["A {item:2840} and a {item:3576} each. You end up near 105."] = "На каждую выплавку нужны {item:2840} и {item:3576} — по одному. В итоге навык будет около 105.",
 
 	-- Step 15: Mine Copper and Tin until 125
-	["Mine Copper and Tin until 125"] = "",
-	["Cave mobs respawn fast: best well above their level."] = "",
+	["Mine Copper and Tin until 125"] = "Добывайте медь и олово до навыка 125",
+	["Cave mobs respawn fast: best well above their level."] = "В пещерах противники быстро появляются снова. Лучше идти туда, когда ваш уровень заметно выше их уровня.",
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "Освойте профессию «{skill:186}» на уровне умельца.",
 	-- {skill:186} Mining
-	["Needs {skill:186} skill 125."] = "",
+	["Needs {skill:186} skill 125."] = "Нужен навык «{skill:186}» 125.",
 
 	-- Step 17: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "Изучите рецепт «{spell:3307}»",
 
 	-- Step 18: Mine 20 Iron Ore
 	-- {item:2772} Iron Ore
-	["Mine 20 {item:2772}"] = "",
+	["Mine 20 {item:2772}"] = "Добудьте руду: {item:2772} × 20",
 	-- {skill:186} Mining
 	-- plural, as words: Iron Deposits = {object:1735} Iron Deposit
-	["Iron Deposits need {skill:186} skill 125."] = "",
+	["Iron Deposits need {skill:186} skill 125."] = "Для залежей железа нужен навык «{skill:186}» 125.",
 
 	-- Step 20: Smelt 20 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "",
-	["A point every time up to 130; you end near 138."] = "",
+	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "Выплавьте 20 железных слитков · Вкладка «Профессии» (по умолчанию K)",
+	["A point every time up to 130; you end near 138."] = "До 130 каждая выплавка даёт очко навыка. В итоге навык будет около 138.",
 
 	-- Step 21: Mine Tin, Silver and Iron until 155
-	["Mine Tin, Silver and Iron until 155"] = "",
-	["No smelt gives points from 140 to 155."] = "",
+	["Mine Tin, Silver and Iron until 155"] = "Добывайте олово, серебро и железо до навыка 155",
+	["No smelt gives points from 140 to 155."] = "С 140 до 155 ни один рецепт выплавки не даёт очков навыка.",
 
 	-- Step 22: Mine Tin, Silver and Iron until 175
-	["Mine Tin, Silver and Iron until 175"] = "",
-	["Iron still gives points all the way to 175."] = "",
+	["Mine Tin, Silver and Iron until 175"] = "Добывайте олово, серебро и железо до навыка 175",
+	["Iron still gives points all the way to 175."] = "Добыча железа даёт очки навыка вплоть до 175.",
 
 	-- Step 23: Mine Iron, Gold and Mithril until 200
-	["Mine Iron, Gold and Mithril until 200"] = "",
+	["Mine Iron, Gold and Mithril until 200"] = "Добывайте железо, золото и мифрил до навыка 200",
 	-- {skill:186} Mining
 	-- plural, as words: Mithril Deposits = {object:2040} Mithril Deposit
-	["Mithril Deposits need {skill:186} skill 175."] = "",
+	["Mithril Deposits need {skill:186} skill 175."] = "Для мифриловых залежей нужен навык «{skill:186}» 175.",
 
 	-- Step 24: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:186}"] = "Освойте ранг «Искусник» в профессии «{skill:186}»",
+	["Needs skill 200; no points past 225 without it."] = "Требуется навык 200. Без этого обучения навык не поднимется выше 225.",
 
 	-- Step 25: Mine Iron, Gold and Mithril until 230
-	["Mine Iron, Gold and Mithril until 230"] = "",
+	["Mine Iron, Gold and Mithril until 230"] = "Добывайте железо, золото и мифрил до навыка 230",
 
 	-- Step 26: Mine Gold, Mithril and Truesilver until 245
-	["Mine Gold, Mithril and Truesilver until 245"] = "",
+	["Mine Gold, Mithril and Truesilver until 245"] = "Добывайте золото, мифрил и истинное серебро до навыка 245",
 	-- {skill:186} Mining
 	-- plural, as words: Truesilver Deposits = {object:2047} Truesilver Deposit
-	["Truesilver Deposits need {skill:186} skill 230."] = "",
+	["Truesilver Deposits need {skill:186} skill 230."] = "Для залежей истинного серебра нужен навык «{skill:186}» 230.",
 
 	-- Step 27: Mine Mithril, Truesilver and Small Thorium until 275
-	["Mine Mithril, Truesilver and Small Thorium until 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until 275"] = "Добывайте мифрил, истинное серебро и торий из малых ториевых жил до навыка 275",
 	-- {skill:186} Mining
 	-- plural, as words: Small Thorium Veins = {object:324} Small Thorium Vein
-	["Small Thorium Veins need {skill:186} skill 245."] = "",
+	["Small Thorium Veins need {skill:186} skill 245."] = "Для малых ториевых жил нужен навык «{skill:186}» 245.",
 
 	-- Step 28: Mine Dark Iron, Truesilver, Small Thorium and Rich Thorium until 300
 	-- {object:147516} Dark Iron
-	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "",
+	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until 300"] = "До навыка 300 добывайте руду из следующих источников: {object:147516}, залежи истинного серебра, малые и богатые ториевые жилы",
 	-- {skill:186} Mining
 	-- plural, as words: Rich Thorium Veins = {object:175404} Rich Thorium Vein
-	["Rich Thorium Veins need {skill:186} skill 275."] = "",
+	["Rich Thorium Veins need {skill:186} skill 275."] = "Для богатых ториевых жил нужен навык «{skill:186}» 275.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:186} trainer of your faction teaches Apprentice {skill:186} (character level 5); the arrow picks the nearest. Buy a {item:2901} from a trade goods or general vendor: keep it in your bags, you cannot mine without it."] = "Любой учитель вашей фракции ({skill:186}) обучает навыку {skill:186}, ранг «Ученик» (уровень персонажа 5); стрелка ведет к ближайшему. Купите у торговца товарами или припасами: {item:2901} – и держите в сумке, без нее добывать руду нельзя.",

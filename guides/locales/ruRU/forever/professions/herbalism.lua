@@ -10,100 +10,100 @@ return {
 	-- {skill:182} Herbalism
 	["Learn {skill:182}"] = "Изучите: {skill:182}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Требований к уровню нет. Профессию также можно изучить по книге в зоне «{zone:2521}».",
 
 	-- Step 2: Turn on Find Herbs · Professions tab (K by default)
 	-- {spell:2383} Find Herbs
-	["Turn on {spell:2383} · Professions tab (K by default)"] = "",
-	["Herbs show on the minimap; dying turns it off."] = "",
+	["Turn on {spell:2383} · Professions tab (K by default)"] = "Включите «{spell:2383}» на вкладке «Профессии» (по умолчанию K)",
+	["Herbs show on the minimap; dying turns it off."] = "Травы появятся на мини-карте. После смерти поиск отключается.",
 
 	-- Step 3: Gather Peacebloom and Silverleaf until 15
 	-- {item:2447} Peacebloom · {item:765} Silverleaf
-	["Gather {item:2447} and {item:765} until 15"] = "",
-	["Starting-area herbs are everywhere and come back fast."] = "",
+	["Gather {item:2447} and {item:765} until 15"] = "До навыка 15 собирайте {item:2447} и {item:765}",
+	["Starting-area herbs are everywhere and come back fast."] = "В начальных зонах травы растут повсюду и быстро появляются снова.",
 
 	-- Step 4: Gather Peacebloom, Silverleaf and Earthroot until 50
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot
-	["Gather {item:2447}, {item:765} and {item:2449} until 50"] = "",
-	["Herbs come back fast here."] = "",
+	["Gather {item:2447}, {item:765} and {item:2449} until 50"] = "До навыка 50 собирайте {item:2447}, {item:765} и {item:2449}",
+	["Herbs come back fast here."] = "Здесь травы быстро появляются снова.",
 
 	-- Step 5: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
-	["Train Journeyman {skill:182}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:182}"] = "Изучите ранг «Подмастерье» в профессии «{skill:182}»",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Нужен навык 50. Учителя в стартовых зонах обучают только до 75.",
 
 	-- Step 6: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 70
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
-	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 70"] = "",
+	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 70"] = "До навыка 70 собирайте травы: {item:2447}, {item:765}, {item:2449} и {item:785}",
 
 	-- Step 7: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 100
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
-	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 100"] = "",
-	["The areas get busier with herbs as the skill rises."] = "",
+	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 100"] = "До навыка 100 собирайте травы: {item:2447}, {item:765}, {item:2449} и {item:785}",
+	["The areas get busier with herbs as the skill rises."] = "Чем выше навык, тем больше трав можно собрать в этих зонах.",
 
 	-- Step 8: Gather Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until 115
 	-- {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
-	["Gather {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} and {item:2453} until 115"] = "",
+	["Gather {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} and {item:2453} until 115"] = "До навыка 115 собирайте травы: {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} и {item:2453}",
 	-- {item:3820} Stranglekelp
-	["{item:3820} grows underwater along the shore."] = "",
+	["{item:3820} grows underwater along the shore."] = "{item:3820} растет под водой вдоль берега.",
 
 	-- Step 9: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until 125
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
-	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "",
+	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "До навыка 125 собирайте травы: {item:785}, {item:2450}, {item:3820}, {item:2453} и дикий сталецвет",
 
 	-- Step 10: Train Expert Herbalism
 	-- {skill:182} Herbalism
-	["Train Expert {skill:182}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Train Expert {skill:182}"] = "Изучите ранг «Умелец» в профессии «{skill:182}»",
+	["Needs skill 125; no points past 150 without it."] = "Нужен навык 125. Без обучения вы не поднимете навык выше 150.",
 
 	-- Step 11: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood
-	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "",
+	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "До навыка 150 собирайте травы: {item:785}, {item:2450}, {item:3820}, {item:2453}, дикий сталецвет и {item:3356}",
 
 	-- Step 12: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 160
 	-- {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
-	["Gather {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 160"] = "",
+	["Gather {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 160"] = "До навыка 160 собирайте травы: {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356} и {item:3357}",
 
 	-- Step 13: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot and Fadeleaf until 170
 	-- {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf
-	["Gather {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357} and {item:3818} until 170"] = "",
+	["Gather {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357} and {item:3818} until 170"] = "До навыка 170 собирайте травы: {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357} и {item:3818}",
 
 	-- Step 14: Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until 185
 	-- {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until 185"] = "",
+	["Gather {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until 185"] = "До навыка 185 собирайте травы: {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} и {item:3821}",
 
 	-- Step 15: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 200
 	-- {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "",
+	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "До навыка 200 собирайте травы: {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} и Кадгаров ус",
 
 	-- Step 16: Train Artisan Herbalism
 	-- {skill:182} Herbalism
-	["Train Artisan {skill:182}"] = "",
+	["Train Artisan {skill:182}"] = "Освойте профессию «{skill:182}» на уровне мастера.",
 	-- {zone:1446} Tanaris · {zone:1427} Searing Gorge
-	["Needs 200; {zone:1446} and {zone:1427} have no trainer."] = "",
+	["Needs 200; {zone:1446} and {zone:1427} have no trainer."] = "Требуется навык 200. В зонах «{zone:1446}» и «{zone:1427}» нет учителя.",
 
 	-- Step 17: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 210
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "",
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "До навыка 210 собирайте травы: {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} и Кадгаров ус",
 	-- {zone:1446} Tanaris
-	["{zone:1446} comes at 210, once its areas suit your level."] = "",
+	["{zone:1446} comes at 210, once its areas suit your level."] = "Следующая зона с навыка 210 — {zone:1446}. Отправляйтесь туда, когда эти места будут вам по уровню.",
 
 	-- Step 18: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until 230
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus
-	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "",
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "До навыка 230 собирайте травы: {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Кадгаров ус и {item:8831}",
 
 	-- Step 19: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until 260
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass
-	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until 260"] = "",
-	["Many herbs here grow in caves."] = "",
+	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until 260"] = "До навыка 260 собирайте травы: {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} и {item:8838}",
+	["Many herbs here grow in caves."] = "Многие травы здесь растут в пещерах.",
 
 	-- Step 20: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil and Mountain Silversage until 285
 	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage
-	["Gather {object:2043}, {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463} and {item:13465} until 285"] = "",
+	["Gather {object:2043}, {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463} and {item:13465} until 285"] = "До навыка 285 собирайте травы: {object:2043}, {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463} и {item:13465}",
 
 	-- Step 21: Gather Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
 	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Gather {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
+	["Gather {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "До навыка 300 собирайте травы: {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} и {item:13466}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:182} trainer of your faction teaches Apprentice {skill:182} (character level 5); the arrow picks the nearest."] = "Любой учитель вашей фракции ({skill:182}) обучает навыку {skill:182}, ранг «Ученик» (уровень персонажа 5); стрелка ведет к ближайшему.",

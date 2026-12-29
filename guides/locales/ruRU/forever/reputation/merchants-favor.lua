@@ -13,7 +13,7 @@ return {
 	["Profession recipes at Friendly and Honored"] = "Рецепты профессий при «Дружелюбии» и «Уважении»",
 
 	-- Step 1: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Достигните 10-го уровня",
 	-- plural, as words: Waylaid Crates = {item:248549} Waylaid Crate
 	["Waylaid Crates and writs open from level 10."] = "",
 

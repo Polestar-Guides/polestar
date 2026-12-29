@@ -17,454 +17,454 @@ return {
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags, and skinning needs it."] = "",
+	["Buy a {item:7005}"] = "Купите инструмент: {item:7005}",
+	["A tool: it stays in your bags, and skinning needs it."] = "Держите нож в сумках: без него нельзя снимать шкуры.",
 
 	-- Step 4: Buy 55 Mild Spices
 	-- {item:2678} Mild Spices
-	["Buy 55 {item:2678}"] = "",
+	["Buy 55 {item:2678}"] = "Купите {item:2678} — 55 шт.",
 	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
-	["For 55 Herb Baked Eggs."] = "",
+	["For 55 Herb Baked Eggs."] = "На 55 яиц с травами.",
 
 	-- Step 5: Skin beasts for 55 Chunk of Boar Meat
 	-- {item:769} Chunk of Boar Meat
-	["Skin beasts for 55 {item:769}"] = "",
+	["Skin beasts for 55 {item:769}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:769} × 55",
 	-- {skill:393} Skinning
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
-	["For 55 Roasted Boar Meats. {skill:393} 1 to 50 on the way."] = "",
+	["For 55 Roasted Boar Meats. {skill:393} 1 to 50 on the way."] = "Для 55 порций жареной кабанины. Заодно поднимите навык «{skill:393}» с 1 до 50.",
 
 	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "Подойдите к огню для готовки",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "Подойдет и костер, если развести его с помощью предмета из сумки: {item:279981}.",
 
 	-- Step 7: Cook 55 Roasted Boar Meats until 50
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
-	["Cook 55 Roasted Boar Meats until 50"] = "",
-	["Boars near your starting town drop the meat."] = "",
+	["Cook 55 Roasted Boar Meats until 50"] = "Приготовьте 55 порций жареной кабанины, чтобы поднять навык до 50",
+	["Boars near your starting town drop the meat."] = "Мясо добывается с кабанов рядом со стартовым поселением.",
 
 	-- Step 8: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
+	["Train Journeyman {skill:393}"] = "Изучите навык «{skill:393}» (подмастерье)",
 
 	-- Step 9: Skin beasts for 55 Stringy Wolf Meat
 	-- {item:2672} Stringy Wolf Meat
-	["Skin beasts for 55 {item:2672}"] = "",
+	["Skin beasts for 55 {item:2672}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:2672} × 55",
 	-- {skill:393} Skinning
 	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
-	["For 55 Charred Wolf Meats. {skill:393} 1 to 50 on the way."] = "",
+	["For 55 Charred Wolf Meats. {skill:393} 1 to 50 on the way."] = "Для 55 порций волчатины на углях. Заодно поднимите навык «{skill:393}» с 1 до 50.",
 
 	-- Step 11: Cook 55 Charred Wolf Meats until 50
 	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
-	["Cook 55 Charred Wolf Meats until 50"] = "",
-	["Tirisfal's darkhounds drop the meat."] = "",
+	["Cook 55 Charred Wolf Meats until 50"] = "Приготовьте 55 порций волчатины на углях, чтобы поднять навык до 50",
+	["Tirisfal's darkhounds drop the meat."] = "Мясо добывается с гончих тьмы в Тирисфальских лесах.",
 
 	-- Step 14: Get 55 Small Eggs
 	-- plural, as words: Small Eggs = {item:6889} Small Egg
-	["Get 55 Small Eggs"] = "",
+	["Get 55 Small Eggs"] = "Соберите 55 небольших яиц",
 
 	-- Step 16: Cook 55 Herb Baked Eggs until 50
 	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
-	["Cook 55 Herb Baked Eggs until 50"] = "",
+	["Cook 55 Herb Baked Eggs until 50"] = "Приготовьте 55 яиц с травами, чтобы поднять навык до 50",
 	-- {zone:1438} Teldrassil
-	["{zone:1438}'s owls drop the eggs."] = "",
+	["{zone:1438}'s owls drop the eggs."] = "Яйца добываются с сов в зоне «{zone:1438}».",
 
 	-- Step 17: Buy 37 Mild Spices
 	-- {item:2678} Mild Spices
-	["Buy 37 {item:2678}"] = "",
+	["Buy 37 {item:2678}"] = "Купите {item:2678} — 37 шт.",
 	-- plural, as words: Crab Cakes = {spell:2544} Crab Cake
-	["For 37 Crab Cakes."] = "",
+	["For 37 Crab Cakes."] = "На 37 крабовых пирожков.",
 
 	-- Step 18: Buy 20 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 20 {item:2692}"] = "",
+	["Buy 20 {item:2692}"] = "Купите {item:2692} — 20 шт.",
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
-	["For 20 Big Bear Steaks."] = "",
+	["For 20 Big Bear Steaks."] = "На 20 больших медвежьих стейков.",
 
 	-- Step 19: Buy 55 Shiny Red Apples
 	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
-	["Buy 55 Shiny Red Apples"] = "",
+	["Buy 55 Shiny Red Apples"] = "Купите 55 спелых красных яблок",
 	-- plural, as words: Strider Stews = {item:5477} Strider Stew
-	["For 55 Strider Stews."] = "",
+	["For 55 Strider Stews."] = "На 55 порций похлебки из долгонога.",
 
 	-- Step 20: Buy 55 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 55 {item:2692}"] = "",
+	["Buy 55 {item:2692}"] = "Купите {item:2692} — 55 шт.",
 	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
-	["For 55 Crispy Lizard Tails."] = "",
+	["For 55 Crispy Lizard Tails."] = "На 55 хрустящих хвостов ящерицы.",
 
 	-- Step 21: Skin beasts for 55 Coyote Meat
 	-- {item:2673} Coyote Meat
-	["Skin beasts for 55 {item:2673}"] = "",
+	["Skin beasts for 55 {item:2673}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:2673} × 55",
 	-- {skill:393} Skinning
 	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
-	["For 55 Coyote Steaks. {skill:393} 1 to 50 on the way."] = "",
+	["For 55 Coyote Steaks. {skill:393} 1 to 50 on the way."] = "Для 55 стейков из койота. Заодно поднимите навык «{skill:393}» с 1 до 50.",
 
 	-- Step 22: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Изучите ранг «Подмастерье» навыка «{skill:185}»",
 
 	-- Step 24: Learn Coyote Steak
 	-- {spell:2541} Coyote Steak
-	["Learn {spell:2541}"] = "",
+	["Learn {spell:2541}"] = "Изучите {spell:2541}",
 
 	-- Step 26: Cook 55 Coyote Steaks until 100
 	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
-	["Cook 55 Coyote Steaks until 100"] = "",
+	["Cook 55 Coyote Steaks until 100"] = "Приготовьте 55 стейков из койота, чтобы поднять навык до 100",
 	-- {zone:1436} Westfall
-	["{zone:1436}'s coyotes drop the meat."] = "",
+	["{zone:1436}'s coyotes drop the meat."] = "Мясо выпадает с койотов в зоне {zone:1436}.",
 
 	-- Step 28: Get 37 Crawler Meat
 	-- {item:2674} Crawler Meat
-	["Get 37 {item:2674}"] = "",
+	["Get 37 {item:2674}"] = "Добудьте: {item:2674} × 37",
 
 	-- Step 29: Learn Crab Cake
 	-- {spell:2544} Crab Cake
-	["Learn {spell:2544}"] = "",
+	["Learn {spell:2544}"] = "Изучите {spell:2544}",
 
 	-- Step 31: Cook 37 Crab Cakes until 130
 	-- plural, as words: Crab Cakes = {spell:2544} Crab Cake
-	["Cook 37 Crab Cakes until 130"] = "",
+	["Cook 37 Crab Cakes until 130"] = "Приготовьте 37 пирожков с мясом краба, чтобы поднять навык до 130",
 	-- {zone:1436} Westfall · {zone:1439} Darkshore
-	["Crawlers of the {zone:1436} and {zone:1439} coasts."] = "",
+	["Crawlers of the {zone:1436} and {zone:1439} coasts."] = "Ищите крабов на побережье в зонах {zone:1436} и {zone:1439}.",
 
 	-- Step 33: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
+	["Skin beasts of level 1-10 until {skill:393} 50"] = "Снимайте шкуры со зверей 1–10-го уровня, пока навык «{skill:393}» не достигнет 50",
 	-- {skill:393} Skinning
-	["The next areas need {skill:393} 50."] = "",
+	["The next areas need {skill:393} 50."] = "В следующих зонах понадобится навык «{skill:393}» 50.",
 
 	-- Step 34: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-15 until {skill:393} 75"] = "",
+	["Skin beasts of level 1-15 until {skill:393} 75"] = "Снимайте шкуры со зверей 1–15-го уровня, пока навык «{skill:393}» не достигнет 75",
 	-- {skill:393} Skinning
-	["The next crafts need {skill:393} 125."] = "",
+	["The next crafts need {skill:393} 125."] = "Для следующих рецептов нужен навык «{skill:393}» 125.",
 
 	-- Step 35: Skin beasts of level 1-17 until Skinning 100
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
+	["Skin beasts of level 1-17 until {skill:393} 100"] = "Снимайте шкуры со зверей 1–17-го уровня, пока навык «{skill:393}» не достигнет 100",
 
 	-- Step 36: Skin beasts of level 10-20 until Skinning 125
 	-- {skill:393} Skinning
-	["Skin beasts of level 10-20 until {skill:393} 125"] = "",
+	["Skin beasts of level 10-20 until {skill:393} 125"] = "Снимайте шкуры со зверей 10–20-го уровня, пока навык «{skill:393}» не достигнет 125",
 
 	-- Step 37: Skin beasts for 20 Big Bear Meat
 	-- {item:3730} Big Bear Meat
-	["Skin beasts for 20 {item:3730}"] = "",
+	["Skin beasts for 20 {item:3730}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:3730} × 20",
 	-- {skill:393} Skinning
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
-	["For 20 Big Bear Steaks. {skill:393} 125 to 150 on the way."] = "",
+	["For 20 Big Bear Steaks. {skill:393} 125 to 150 on the way."] = "Для 20 больших медвежьих стейков. Заодно поднимите навык «{skill:393}» со 125 до 150.",
 
 	-- Step 38: Buy Recipe: Big Bear Steak · Ulthaan
 	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
-	["Buy {item:3734} · {npc:3960}"] = "",
+	["Buy {item:3734} · {npc:3960}"] = "Купите {item:3734} · Торговец: {npc:3960}",
 
 	-- Step 39: Use Recipe: Big Bear Steak
 	-- {item:3734} Recipe: Big Bear Steak
-	["Use {item:3734}"] = "",
+	["Use {item:3734}"] = "Используйте {item:3734}",
 	-- {spell:3397} Big Bear Steak
-	["It teaches {spell:3397}."] = "",
+	["It teaches {spell:3397}."] = "Вы изучите {spell:3397}.",
 
 	-- Step 40: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
+	["Train Expert {skill:393}"] = "Изучите навык «{skill:393}» (умелец)",
 
 	-- Step 42: Cook 20 Big Bear Steaks until 150
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
-	["Cook 20 Big Bear Steaks until 150"] = "",
+	["Cook 20 Big Bear Steaks until 150"] = "Приготовьте 20 стейков из мяса большого медведя, чтобы поднять навык до 150",
 	-- {zone:1440} Ashenvale
-	["{zone:1440}'s bears drop the meat."] = "",
+	["{zone:1440}'s bears drop the meat."] = "Мясо выпадает с медведей в зоне {zone:1440}.",
 
 	-- Step 44: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
-	["The next crafts need {skill:393} 50."] = "",
+	["The next crafts need {skill:393} 50."] = "Для следующих рецептов нужен навык «{skill:393}» 50.",
 
 	-- Step 45: Skin beasts for 55 Strider Meat
 	-- {item:5469} Strider Meat
-	["Skin beasts for 55 {item:5469}"] = "",
+	["Skin beasts for 55 {item:5469}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:5469} × 55",
 	-- {skill:393} Skinning
 	-- plural, as words: Strider Stews = {item:5477} Strider Stew
-	["For 55 Strider Stews. {skill:393} 50 to 75 on the way."] = "",
+	["For 55 Strider Stews. {skill:393} 50 to 75 on the way."] = "Для 55 порций похлёбки из долгонога. Заодно поднимите навык «{skill:393}» с 50 до 75.",
 
 	-- Step 46: Buy Recipe: Strider Stew · Tari'qa
 	-- {item:5486} Recipe: Strider Stew · {npc:3482} Tari'qa
-	["Buy {item:5486} · {npc:3482}"] = "",
+	["Buy {item:5486} · {npc:3482}"] = "Купите {item:5486} · Торговец: {npc:3482}",
 
 	-- Step 47: Use Recipe: Strider Stew
 	-- {item:5486} Recipe: Strider Stew
-	["Use {item:5486}"] = "",
+	["Use {item:5486}"] = "Используйте {item:5486}",
 	-- {item:5477} Strider Stew
-	["It teaches {item:5477}."] = "",
+	["It teaches {item:5477}."] = "Вы научитесь готовить блюдо «{item:5477}».",
 
 	-- Step 50: Cook 55 Strider Stews until 100
 	-- plural, as words: Strider Stews = {item:5477} Strider Stew
-	["Cook 55 Strider Stews until 100"] = "",
+	["Cook 55 Strider Stews until 100"] = "Приготовьте 55 порций похлебки из долгонога, чтобы поднять навык до 100",
 	-- {zone:1413} The Barrens
-	["{zone:1413}' plainstriders drop the meat."] = "",
+	["{zone:1413}' plainstriders drop the meat."] = "Мясо выпадает с равнинных долгоногов в зоне {zone:1413}.",
 
 	-- Step 52: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
-	["The next areas need {skill:393} 75."] = "",
+	["The next areas need {skill:393} 75."] = "В следующих зонах понадобится навык «{skill:393}» 75.",
 
 	-- Step 53: Skin beasts for 55 Thunder Lizard Tail
 	-- {item:5470} Thunder Lizard Tail
-	["Skin beasts for 55 {item:5470}"] = "",
+	["Skin beasts for 55 {item:5470}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:5470} × 55",
 
 	-- Step 54: Buy Recipe: Crispy Lizard Tail · Tari'qa
 	-- {item:5488} Recipe: Crispy Lizard Tail · {npc:3482} Tari'qa
-	["Buy {item:5488} · {npc:3482}"] = "",
+	["Buy {item:5488} · {npc:3482}"] = "Купите {item:5488} · Торговец: {npc:3482}",
 
 	-- Step 55: Use Recipe: Crispy Lizard Tail
 	-- {item:5488} Recipe: Crispy Lizard Tail
-	["Use {item:5488}"] = "",
+	["Use {item:5488}"] = "Используйте {item:5488}",
 	-- {item:5479} Crispy Lizard Tail
-	["It teaches {item:5479}."] = "",
+	["It teaches {item:5479}."] = "Вы научитесь готовить блюдо «{item:5479}».",
 
 	-- Step 57: Cook 55 Crispy Lizard Tails until 150
 	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
-	["Cook 55 Crispy Lizard Tails until 150"] = "",
+	["Cook 55 Crispy Lizard Tails until 150"] = "Приготовьте 55 хрустящих хвостов ящерицы, чтобы поднять навык до 150",
 	-- {zone:1413} The Barrens
-	["{zone:1413}' thunder lizards drop the tails."] = "",
+	["{zone:1413}' thunder lizards drop the tails."] = "Хвосты выпадают с громовых ящериц в зоне {zone:1413}.",
 
 	-- Step 58: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
+	["Buy 83 {item:2692}"] = "Купите: {item:2692} × 83",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
-	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "",
+	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "Для 28 невероятно вкусных омлетов и 55 порций жареного ящера.",
 
 	-- Step 59: Buy 83 Hot Spices
 	-- {spell:3398} Hot Lion Chops
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 28 {spell:3398} and 55 Roast Raptors."] = "",
+	["For 28 {spell:3398} and 55 Roast Raptors."] = "Для 28 порций по рецепту «{spell:3398}» и 55 порций жареного ящера.",
 
 	-- Step 60: Skin beasts of level 1-17 until Skinning 100
 	-- {skill:393} Skinning
-	["The next areas need {skill:393} 100."] = "",
+	["The next areas need {skill:393} 100."] = "В следующих зонах понадобится навык «{skill:393}» 100.",
 
 	-- Step 62: Skin beasts for 28 Raptor Egg
 	-- {item:3685} Raptor Egg
-	["Skin beasts for 28 {item:3685}"] = "",
+	["Skin beasts for 28 {item:3685}"] = "Снимайте шкуры со зверей и собирайте добычу: {item:3685} × 28",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet
-	["For 28 Curiously Tasty Omelets."] = "",
+	["For 28 Curiously Tasty Omelets."] = "Для 28 невероятно вкусных омлетов.",
 
 	-- Step 63: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "Купите книгу «{item:16072}» · Торговец: {npc:3955}",
 
 	-- Step 64: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "Купите книгу «{item:16072}» · Торговец: {npc:12033}",
 
 	-- Step 65: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "Прочитайте книгу «{item:16072}»",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "Используйте книгу из сумки, чтобы освоить ранг «Умелец» в профессии «{skill:185}».",
 
 	-- Step 67: Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
 	-- {item:3682} Recipe: Curiously Tasty Omelet · {npc:340} Kendor Kabonka
-	["Buy {item:3682} · {npc:340}"] = "",
+	["Buy {item:3682} · {npc:340}"] = "Купите {item:3682} · Торговец: {npc:340}",
 
 	-- Step 68: Use Recipe: Curiously Tasty Omelet
 	-- {item:3682} Recipe: Curiously Tasty Omelet
-	["Use {item:3682}"] = "",
+	["Use {item:3682}"] = "Используйте {item:3682}",
 	-- {spell:3376} Curiously Tasty Omelet
-	["It teaches {spell:3376}."] = "",
+	["It teaches {spell:3376}."] = "Вы изучите {spell:3376}.",
 
 	-- Step 70: Cook 28 Curiously Tasty Omelets until 175
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet
-	["Cook 28 Curiously Tasty Omelets until 175"] = "",
+	["Cook 28 Curiously Tasty Omelets until 175"] = "Приготовьте 28 невероятно вкусных омлетов, чтобы поднять навык до 175",
 	-- {zone:1437} Wetlands
-	["The {zone:1437} raptors drop the eggs."] = "",
+	["The {zone:1437} raptors drop the eggs."] = "Яйца выпадают с ящеров в зоне {zone:1437}.",
 
 	-- Step 71: Buy 28 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 28 {item:2692}"] = "",
+	["Buy 28 {item:2692}"] = "Купите: {item:2692} × 28",
 	-- {spell:3398} Hot Lion Chops
-	["For 28 {spell:3398}."] = "",
+	["For 28 {spell:3398}."] = "На 28 порций по рецепту «{spell:3398}».",
 
 	-- Step 72: Get 28 Lion Meat
 	-- {item:3731} Lion Meat
-	["Get 28 {item:3731}"] = "",
+	["Get 28 {item:3731}"] = "Добудьте {item:3731} × 28",
 
 	-- Step 73: Buy Recipe: Hot Lion Chops · Zargh
 	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
-	["Buy {item:3735} · {npc:3489}"] = "",
+	["Buy {item:3735} · {npc:3489}"] = "Купите {item:3735} · Торговец: {npc:3489}",
 
 	-- Step 74: Use Recipe: Hot Lion Chops
 	-- {item:3735} Recipe: Hot Lion Chops
-	["Use {item:3735}"] = "",
+	["Use {item:3735}"] = "Используйте {item:3735}",
 	-- {spell:3398} Hot Lion Chops
-	["It teaches {spell:3398}."] = "",
+	["It teaches {spell:3398}."] = "Вы изучите {spell:3398}.",
 
 	-- Step 76: Cook 28 Hot Lion Chops until 175
 	-- {spell:3398} Hot Lion Chops
-	["Cook 28 {spell:3398} until 175"] = "",
+	["Cook 28 {spell:3398} until 175"] = "Приготовьте 28 порций по рецепту «{spell:3398}», чтобы поднять навык до 175",
 	-- {area:287} Hillsbrad
-	["{area:287}'s mountain lions drop the meat."] = "",
+	["{area:287}'s mountain lions drop the meat."] = "Мясо выпадает с горных львов в местности {area:287}.",
 
 	-- Step 77: Buy 55 Hot Spices
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 55 Roast Raptors."] = "",
+	["For 55 Roast Raptors."] = "На 55 порций жареного ящера.",
 
 	-- Step 79: Skin beasts of level 10-20 until Skinning 125
 	-- {skill:393} Skinning
-	["The next crafts need {skill:393} 200."] = "",
+	["The next crafts need {skill:393} 200."] = "Для следующих рецептов нужен навык «{skill:393}» 200.",
 
 	-- Step 80: Skin beasts of level 13-25 until Skinning 150
 	-- {skill:393} Skinning
-	["Skin beasts of level 13-25 until {skill:393} 150"] = "",
+	["Skin beasts of level 13-25 until {skill:393} 150"] = "Снимайте шкуры со зверей 13–25-го уровня, пока навык «{skill:393}» не достигнет 150",
 
 	-- Step 82: Skin beasts of level 16-30 until Skinning 175
 	-- {skill:393} Skinning
-	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
+	["Skin beasts of level 16-30 until {skill:393} 175"] = "Снимайте шкуры со зверей 16–30-го уровня, пока навык «{skill:393}» не достигнет 175",
 
 	-- Step 83: Skin beasts of level 18-35 until Skinning 200
 	-- {skill:393} Skinning
-	["Skin beasts of level 18-35 until {skill:393} 200"] = "",
+	["Skin beasts of level 18-35 until {skill:393} 200"] = "Снимайте шкуры со зверей 18–35-го уровня, пока навык «{skill:393}» не достигнет 200",
 
 	-- Step 84: Skin beasts for 55 Raptor Flesh
 	-- {item:12184} Raptor Flesh
-	["Skin beasts for 55 {item:12184}"] = "",
+	["Skin beasts for 55 {item:12184}"] = "Снимайте шкуры со зверей. Цель: {item:12184} × 55",
 	-- {skill:393} Skinning
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 55 Roast Raptors. {skill:393} 200 to 225 on the way."] = "",
+	["For 55 Roast Raptors. {skill:393} 200 to 225 on the way."] = "На 55 порций жареного ящера. Заодно поднимите навык «{skill:393}» с 200 до 225.",
 
 	-- Step 85: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
-	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "Купите {item:12228} · Торговцы: {npc:2810}, {npc:4897} или {npc:734}",
 
 	-- Step 86: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist
-	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "Купите {item:12228} · Торговцы: {npc:2821}, {npc:4879} или {npc:1148}",
 
 	-- Step 87: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "Используйте {item:12228}",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "Вы научитесь готовить блюдо «{item:12210}».",
 
 	-- Step 88: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
+	["Train Artisan {skill:393}"] = "Освойте ступень «Искусник» в профессии «{skill:393}»",
 
 	-- Step 90: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
-	["Stranglethorn and Arathi raptors drop the flesh."] = "",
+	["Cook 55 Roast Raptors until 225"] = "Приготовьте 55 порций жареного ящера, чтобы поднять навык до 225",
+	["Stranglethorn and Arathi raptors drop the flesh."] = "Плоть выпадает с ящеров в Тернистой долине и на Нагорье Арати.",
 
 	-- Step 91: Buy 227 Soothing Spices
 	-- {item:3713} Soothing Spices
-	["Buy 227 {item:3713}"] = "",
+	["Buy 227 {item:3713}"] = "Купите {item:3713} × 227",
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak · Monster Omelets = {item:12218} Monster Omelet
-	["For 55 Tender Wolf Steaks and 86 Monster Omelets."] = "",
+	["For 55 Tender Wolf Steaks and 86 Monster Omelets."] = "На 55 сочных стейков из волчатины и 86 чудовищных омлетов.",
 
 	-- Step 92: Skin beasts of level 35-40 until Skinning 225
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-40 until {skill:393} 225"] = "",
+	["Skin beasts of level 35-40 until {skill:393} 225"] = "Снимайте шкуры со зверей 35–40-го уровня, пока навык «{skill:393}» не достигнет 225",
 	-- {skill:393} Skinning
-	["The next areas need {skill:393} 225."] = "",
+	["The next areas need {skill:393} 225."] = "В следующих зонах нужен навык «{skill:393}» не ниже 225.",
 
 	-- Step 93: Skin beasts for 55 Tender Wolf Meat
 	-- {item:12208} Tender Wolf Meat
-	["Skin beasts for 55 {item:12208}"] = "",
+	["Skin beasts for 55 {item:12208}"] = "Снимайте шкуры со зверей. Цель: {item:12208} × 55",
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
-	["For 55 Tender Wolf Steaks."] = "",
+	["For 55 Tender Wolf Steaks."] = "На 55 сочных стейков из волчатины.",
 
 	-- Step 94: Reach level 35
 	["Reach level 35"] = "Достигните 35-го уровня",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "Для задания «{quest:6610}» нужен 35-й уровень.",
 
 	-- Step 95: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "Добудьте 12 гигантских яиц",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Для задания «{quest:6610}». Награда — ранг «Искусник» в профессии «{skill:185}».",
 
 	-- Step 96: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "Добудьте {item:7974} × 10",
 
 	-- Step 97: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "Добудьте {item:8932} × 20",
 
 	-- Step 98: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "Примите задание «{quest:6610}»",
 
 	-- Step 99: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "Сдайте задание «{quest:6610}»",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "Вы получите ранг «Искусник» в профессии «{skill:185}».",
 
 	-- Step 100: Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
 	-- {item:18046} Recipe: Tender Wolf Steak · {npc:4782} Truk Wildbeard · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink
-	["Buy {item:18046} · {npc:4782}, {npc:7733}, {npc:8125} or {npc:255894}"] = "",
+	["Buy {item:18046} · {npc:4782}, {npc:7733}, {npc:8125} or {npc:255894}"] = "Купите {item:18046} · Торговцы: {npc:4782}, {npc:7733}, {npc:8125} или {npc:255894}",
 
 	-- Step 101: Buy Recipe: Tender Wolf Steak · Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
 	-- {item:18046} Recipe: Tender Wolf Steak · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink
-	["Buy {item:18046} · {npc:7733}, {npc:8125} or {npc:255894}"] = "",
+	["Buy {item:18046} · {npc:7733}, {npc:8125} or {npc:255894}"] = "Купите {item:18046} · Торговцы: {npc:7733}, {npc:8125} или {npc:255894}",
 
 	-- Step 102: Use Recipe: Tender Wolf Steak
 	-- {item:18046} Recipe: Tender Wolf Steak
-	["Use {item:18046}"] = "",
+	["Use {item:18046}"] = "Используйте {item:18046}",
 	-- {item:18045} Tender Wolf Steak
-	["It teaches {item:18045}."] = "",
+	["It teaches {item:18045}."] = "Вы научитесь готовить блюдо «{item:18045}».",
 
 	-- Step 104: Cook 55 Tender Wolf Steaks until 275
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
-	["Cook 55 Tender Wolf Steaks until 275"] = "",
+	["Cook 55 Tender Wolf Steaks until 275"] = "Приготовьте 55 сочных стейков из волчатины, чтобы поднять навык до 275",
 	-- {zone:1444} Feralas · {zone:1425} Hinterlands
-	["{zone:1444} and {zone:1425} wolves drop the meat."] = "",
+	["{zone:1444} and {zone:1425} wolves drop the meat."] = "Мясо выпадает с волков в двух зонах: {zone:1444} и {zone:1425}.",
 
 	-- Step 105: Buy 172 Soothing Spices
 	-- {item:3713} Soothing Spices
-	["Buy 172 {item:3713}"] = "",
+	["Buy 172 {item:3713}"] = "Купите {item:3713} × 172",
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
-	["For 86 Monster Omelets."] = "",
+	["For 86 Monster Omelets."] = "На 86 чудовищных омлетов.",
 
 	-- Step 106: Get 86 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 86 Giant Eggs"] = "",
+	["Get 86 Giant Eggs"] = "Добудьте 86 гигантских яиц",
 
 	-- Step 107: Buy Recipe: Monster Omelet · Malygen or Himmik
 	-- {item:16110} Recipe: Monster Omelet · {npc:2803} Malygen · {npc:11187} Himmik
-	["Buy {item:16110} · {npc:2803} or {npc:11187}"] = "",
+	["Buy {item:16110} · {npc:2803} or {npc:11187}"] = "Купите {item:16110} · Торговцы: {npc:2803} или {npc:11187}",
 
 	-- Step 108: Buy Recipe: Monster Omelet · Bale or Himmik
 	-- {item:16110} Recipe: Monster Omelet · {npc:2806} Bale · {npc:11187} Himmik
-	["Buy {item:16110} · {npc:2806} or {npc:11187}"] = "",
+	["Buy {item:16110} · {npc:2806} or {npc:11187}"] = "Купите {item:16110} · Торговцы: {npc:2806} или {npc:11187}",
 
 	-- Step 109: Use Recipe: Monster Omelet
 	-- {item:16110} Recipe: Monster Omelet
-	["Use {item:16110}"] = "",
+	["Use {item:16110}"] = "Используйте {item:16110}",
 	-- {item:12218} Monster Omelet
-	["It teaches {item:12218}."] = "",
+	["It teaches {item:12218}."] = "Вы научитесь готовить блюдо «{item:12218}».",
 
 	-- Step 110: Skin beasts of level 35-45 until Skinning 250
 	-- {skill:393} Skinning
-	["Skin beasts of level 35-45 until {skill:393} 250"] = "",
+	["Skin beasts of level 35-45 until {skill:393} 250"] = "Снимайте шкуры со зверей 35–45-го уровня, пока навык «{skill:393}» не достигнет 250",
 	-- {skill:393} Skinning
-	["The next areas need {skill:393} 250."] = "",
+	["The next areas need {skill:393} 250."] = "В следующих зонах нужен навык «{skill:393}» не ниже 250.",
 
 	-- Step 111: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning
-	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
+	["Skin beasts of level 41-50 until {skill:393} 275"] = "Снимайте шкуры со зверей 41–50-го уровня, пока навык «{skill:393}» не достигнет 275",
 	-- {skill:393} Skinning · {skill:185} Cooking
-	["{skill:393} 275 first: the guide ends with {skill:185}."] = "",
+	["{skill:393} 275 first: the guide ends with {skill:185}."] = "Сначала поднимите навык «{skill:393}» до 275: последняя часть гайда посвящена профессии «{skill:185}».",
 
 	-- Step 112: Skin beasts of level 48-55 until Skinning 300
 	-- {skill:393} Skinning
-	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
+	["Skin beasts of level 48-55 until {skill:393} 300"] = "Снимайте шкуры со зверей 48–55-го уровня, пока навык «{skill:393}» не достигнет 300",
 	-- {skill:393} Skinning · {skill:185} Cooking
-	["{skill:393} 300 first: the guide ends with {skill:185}."] = "",
+	["{skill:393} 300 first: the guide ends with {skill:185}."] = "Сначала поднимите навык «{skill:393}» до 300: последняя часть гайда посвящена профессии «{skill:185}».",
 
 	-- Step 114: Cook 86 Monster Omelets until 300
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
-	["Cook 86 Monster Omelets until 300"] = "",
+	["Cook 86 Monster Omelets until 300"] = "Приготовьте 86 чудовищных омлетов, чтобы поднять навык до 300",
 	-- {zone:1425} Hinterlands
-	["{zone:1425} owlbeasts and rocs drop the eggs."] = "",
+	["{zone:1425} owlbeasts and rocs drop the eggs."] = "В зоне {zone:1425} яйца выпадают с совухов и рухов.",
 }

@@ -10,64 +10,64 @@ return {
 	-- {skill:393} Skinning
 	["Learn {skill:393}"] = "Изучите: {skill:393}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Требований к уровню нет. Профессию также можно изучить по книге в зоне «{zone:2521}».",
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags; every corpse needs it."] = "",
+	["Buy a {item:7005}"] = "Купите инструмент: {item:7005}",
+	["A tool: it stays in your bags; every corpse needs it."] = "Держите нож в сумке: он нужен каждый раз, когда вы снимаете шкуру.",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
-	["Skin beasts of level 1-10 until 50"] = "",
-	["Starting-area beasts give points all the way to 75."] = "",
+	["Skin beasts of level 1-10 until 50"] = "Снимайте шкуры со зверей 1–10-го уровня, пока навык не достигнет 50",
+	["Starting-area beasts give points all the way to 75."] = "На зверях из стартовых зон можно поднять навык вплоть до 75.",
 
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:393}"] = "Изучите навык «{skill:393}» (подмастерье)",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Нужен навык 50. Учителя в стартовых зонах обучают только до 75.",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
-	["Skin beasts of level 1-15 until 75"] = "",
+	["Skin beasts of level 1-15 until 75"] = "Снимайте шкуры со зверей 1–15-го уровня, пока навык не достигнет 75",
 
 	-- Step 6: Skin beasts of level 1-17 until 100
-	["Skin beasts of level 1-17 until 100"] = "",
-	["Higher beasts become skinnable as the skill rises."] = "",
+	["Skin beasts of level 1-17 until 100"] = "Снимайте шкуры со зверей 1–17-го уровня, пока навык не достигнет 100",
+	["Higher beasts become skinnable as the skill rises."] = "Чем выше навык, тем выше уровень зверей, с которых вы можете снимать шкуры.",
 
 	-- Step 7: Skin beasts of level 10-20 until 125
-	["Skin beasts of level 10-20 until 125"] = "",
+	["Skin beasts of level 10-20 until 125"] = "Снимайте шкуры со зверей 10–20-го уровня, пока навык не достигнет 125",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Train Expert {skill:393}"] = "Изучите навык «{skill:393}» (умелец)",
+	["Needs skill 125; no points past 150 without it."] = "Нужен навык 125. Без обучения вы не поднимете навык выше 150.",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
-	["Skin beasts of level 13-25 until 150"] = "",
-	["They come back fast."] = "",
+	["Skin beasts of level 13-25 until 150"] = "Снимайте шкуры со зверей 13–25-го уровня, пока навык не достигнет 150",
+	["They come back fast."] = "Они быстро появляются снова.",
 
 	-- Step 10: Skin beasts of level 16-30 until 175
-	["Skin beasts of level 16-30 until 175"] = "",
-	["The cave yetis come back fast."] = "",
+	["Skin beasts of level 16-30 until 175"] = "Снимайте шкуры со зверей 16–30-го уровня, пока навык не достигнет 175",
+	["The cave yetis come back fast."] = "Йети в пещере быстро появляются снова.",
 
 	-- Step 11: Skin beasts of level 18-35 until 200
-	["Skin beasts of level 18-35 until 200"] = "",
+	["Skin beasts of level 18-35 until 200"] = "Снимайте шкуры со зверей 18–35-го уровня, пока навык не достигнет 200",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Train Artisan {skill:393}"] = "Освойте ступень «Искусник» в профессии «{skill:393}»",
+	["Needs skill 200; no points past 225 without it."] = "Требуется навык 200. Без этого обучения навык не поднимется выше 225.",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
-	["Skin beasts of level 21-40 until 225"] = "",
+	["Skin beasts of level 21-40 until 225"] = "Снимайте шкуры со зверей 21–40-го уровня, пока навык не достигнет 225",
 
 	-- Step 14: Skin beasts of level 35-45 until 250
-	["Skin beasts of level 35-45 until 250"] = "",
+	["Skin beasts of level 35-45 until 250"] = "Снимайте шкуры со зверей 35–45-го уровня, пока навык не достигнет 250",
 
 	-- Step 15: Skin beasts of level 40-50 until 275
-	["Skin beasts of level 40-50 until 275"] = "",
+	["Skin beasts of level 40-50 until 275"] = "Снимайте шкуры со зверей 40–50-го уровня, пока навык не достигнет 275",
 
 	-- Step 16: Skin beasts of level 48-55 until 300
-	["Skin beasts of level 48-55 until 300"] = "",
+	["Skin beasts of level 48-55 until 300"] = "Снимайте шкуры со зверей 48–55-го уровня, пока навык не достигнет 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} (character level 5); the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it."] = "Любой учитель вашей фракции ({skill:393}) обучает навыку {skill:393}, ранг «Ученик» (уровень персонажа 5); стрелка ведет к ближайшему. Купите у торговца товарами или припасами: {item:7005} – и держите в сумке, без него снимать шкуры нельзя.",

@@ -13,450 +13,450 @@ return {
 
 	-- Step 2: Buy 1 Copper Rod
 	-- {item:6217} Copper Rod
-	["Buy 1 {item:6217}"] = "",
+	["Buy 1 {item:6217}"] = "Купите: {item:6217} × 1",
 	-- {item:6218} Runed Copper Rod
-	["For 1 {item:6218}."] = "",
+	["For 1 {item:6218}."] = "Из него получится 1 {item:6218}.",
 
 	-- Step 3: Buy 19 Motes of Magic
-	["Buy 19 Motes of Magic"] = "",
-	["For the crafts to 70."] = "",
+	["Buy 19 Motes of Magic"] = "Купите 19 частиц магии",
+	["For the crafts to 70."] = "Для повышения навыка до 70.",
 
 	-- Step 4: Craft 1 Runed Copper Rod
 	-- {item:6218} Runed Copper Rod
-	["Craft 1 {item:6218}"] = "",
-	["A tool: it stays in your bags; every enchant needs it."] = "",
+	["Craft 1 {item:6218}"] = "Изготовьте: {item:6218} × 1",
+	["A tool: it stays in your bags; every enchant needs it."] = "Оставьте жезл в сумках: он нужен для наложения любых чар.",
 
 	-- Step 5: Disenchant green items until 20 · Disenchant: Professions tab (K by default)
-	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "",
-	["Nearly every item gives a point below 20."] = "",
-	["from quests and mobs"] = "",
-	["Disenchant greens you have"] = "",
-	["Auction House · item level 5-15"] = "",
-	["Buy cheap greens"] = "",
-	["They get you to 20"] = "",
-	["Skip to the bracer enchants"] = "",
+	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "Распыляйте зелёные предметы до навыка 20 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
+	["Nearly every item gives a point below 20."] = "Пока навык ниже 20, почти каждый предмет даёт очко навыка.",
+	["from quests and mobs"] = "за задания и с противников",
+	["Disenchant greens you have"] = "Распылите зелёные предметы, которые у вас есть",
+	["Auction House · item level 5-15"] = "Аукцион · Уровень предмета: 5–15",
+	["Buy cheap greens"] = "Купите дешёвые зелёные предметы",
+	["They get you to 20"] = "На них вы поднимете навык до 20",
+	["Skip to the bracer enchants"] = "Перейдите сразу к чарам для наручей",
 
 	-- Step 6: Buy 18 Motes of Magic
-	["Buy 18 Motes of Magic"] = "",
+	["Buy 18 Motes of Magic"] = "Купите 18 частиц магии",
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
-	["For 18 {spell:7418}."] = "",
+	["For 18 {spell:7418}."] = "Чтобы 18 раз наложить «{spell:7418}».",
 
 	-- Step 7: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
-	["Craft 18 {spell:7418} until 20"] = "",
-	["Only if disenchanting didn't get you to 20."] = "",
+	["Craft 18 {spell:7418} until 20"] = "Наложите «{spell:7418}» 18 раз, чтобы поднять навык до 20",
+	["Only if disenchanting didn't get you to 20."] = "Только если распылением не удалось поднять навык до 20.",
 
 	-- Step 8: Get 50 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 50 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 50 {item:10940} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:10940} × 50 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["For 50 {spell:7420}."] = "",
+	["For 50 {spell:7420}."] = "Чтобы 50 раз наложить «{spell:7420}».",
 
 	-- Step 9: Learn Enchant Chest - Inferior Stamina
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Learn {spell:7420}"] = "",
+	["Learn {spell:7420}"] = "Изучите «{spell:7420}»",
 
 	-- Step 10: Craft 50 Enchant Chest - Inferior Stamina until 70
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Craft 50 {spell:7420} until 70"] = "",
-	["Any chest piece you wear or carry takes them all."] = "",
+	["Craft 50 {spell:7420} until 70"] = "Наложите «{spell:7420}» 50 раз, чтобы поднять навык до 70",
+	["Any chest piece you wear or carry takes them all."] = "Все чары можно по очереди наложить на один нагрудник — надетый или из сумки.",
 
 	-- Step 11: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 109."] = "",
+	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:10940} × 69 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
+	["For the crafts to 109."] = "Для повышения навыка до 109.",
 
 	-- Step 12: Train Journeyman Enchanting
 	-- {skill:333} Enchanting
-	["Train Journeyman {skill:333}"] = "",
+	["Train Journeyman {skill:333}"] = "Освойте ступень «Подмастерье» в профессии «{skill:333}»",
 
 	-- Step 13: Learn Enchant Bracer - Minor Stamina
 	-- {spell:7457} Enchant Bracer - Minor Stamina
-	["Learn {spell:7457}"] = "",
-	["For 85-100: taught now, saving a trip."] = "",
+	["Learn {spell:7457}"] = "Изучите «{spell:7457}»",
+	["For 85-100: taught now, saving a trip."] = "Для навыка 85–100. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 14: Learn Enchant Cloak - Minor Protection
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Learn {spell:7771}"] = "",
-	["For 100-109: taught now, saving a trip."] = "",
+	["Learn {spell:7771}"] = "Изучите «{spell:7771}»",
+	["For 100-109: taught now, saving a trip."] = "Для навыка 100–109. Изучите сейчас, чтобы не возвращаться к учителю.",
 
 	-- Step 15: Learn Enchant Chest - Inferior Stamina
-	["Taught at 20, earlier in the guide."] = "",
+	["Taught at 20, earlier in the guide."] = "По гайду вы уже изучили эти чары при навыке 20.",
 
 	-- Step 16: Craft 21 Enchant Chest - Inferior Stamina until 85
 	-- {spell:7420} Enchant Chest - Inferior Stamina
-	["Craft 21 {spell:7420} until 85"] = "",
+	["Craft 21 {spell:7420} until 85"] = "Наложите «{spell:7420}» 21 раз, чтобы поднять навык до 85",
 
 	-- Step 17: Craft 15 Enchant Bracer - Minor Stamina until 100
 	-- {spell:7457} Enchant Bracer - Minor Stamina
-	["Craft 15 {spell:7457} until 100"] = "",
+	["Craft 15 {spell:7457} until 100"] = "Наложите «{spell:7457}» 15 раз, чтобы поднять навык до 100",
 
 	-- Step 18: Craft 9 Enchant Cloak - Minor Protection until 109
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Craft 9 {spell:7771} until 109"] = "",
-	["Any cloak you wear or carry takes them all."] = "",
+	["Craft 9 {spell:7771} until 109"] = "Наложите «{spell:7771}» 9 раз, чтобы поднять навык до 109",
+	["Any cloak you wear or carry takes them all."] = "Все чары можно по очереди наложить на один плащ — надетый или из сумки.",
 
 	-- Step 19: Get 1 Shadowgem
 	-- {item:1210} Shadowgem
-	["Get 1 {item:1210}"] = "",
+	["Get 1 {item:1210}"] = "Добудьте: {item:1210} × 1",
 	-- {item:6339} Runed Silver Rod
-	["For 1 {item:6339}."] = "",
+	["For 1 {item:6339}."] = "Понадобится, чтобы изготовить 1 {item:6339}.",
 
 	-- Step 20: Get 1 Silver Rod
 	-- {item:6338} Silver Rod
-	["Get 1 {item:6338}"] = "",
+	["Get 1 {item:6338}"] = "Добудьте: {item:6338} × 1",
 
 	-- Step 21: Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Lesser Magic Essences = {item:10938} Lesser Magic Essence
-	["Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)"] = "Добудьте 4 простые магические субстанции · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 22: Get 3 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:10940} × 3 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 23: Learn Runed Silver Rod
 	-- {spell:7795} Runed Silver Rod
-	["Learn {spell:7795}"] = "",
+	["Learn {spell:7795}"] = "Изучите рецепт «{spell:7795}»",
 
 	-- Step 24: Craft 1 Runed Silver Rod
 	-- {item:6339} Runed Silver Rod
-	["Craft 1 {item:6339}"] = "",
-	["A tool: the enchants from 130 need it in your bags."] = "",
+	["Craft 1 {item:6339}"] = "Изготовьте: {item:6339} × 1",
+	["A tool: the enchants from 130 need it in your bags."] = "Оставьте жезл в сумках: он понадобится для чар начиная с навыка 130.",
 
 	-- Step 25: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 150."] = "",
+	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:10940} × 138 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
+	["For the crafts to 150."] = "Для повышения навыка до 150.",
 
 	-- Step 26: Learn Enchant Cloak - Minor Protection
-	["Taught at 70, earlier in the guide."] = "",
+	["Taught at 70, earlier in the guide."] = "По гайду вы уже изучили эти чары при навыке 70.",
 
 	-- Step 27: Craft 29 Enchant Cloak - Minor Protection until 130
 	-- {spell:7771} Enchant Cloak - Minor Protection
-	["Craft 29 {spell:7771} until 130"] = "",
-	["Short of 130? The boots next carry on from there."] = "",
+	["Craft 29 {spell:7771} until 130"] = "Наложите «{spell:7771}» 29 раз, чтобы поднять навык до 130",
+	["Short of 130? The boots next carry on from there."] = "Не хватило до 130? Продолжайте повышать навык чарами для обуви на следующем шаге.",
 
 	-- Step 28: Learn Enchant Boots - Minor Stamina
 	-- {spell:7863} Enchant Boots - Minor Stamina
-	["Learn {spell:7863}"] = "",
+	["Learn {spell:7863}"] = "Изучите «{spell:7863}»",
 
 	-- Step 29: Craft 20 Enchant Boots - Minor Stamina until 150
 	-- {spell:7863} Enchant Boots - Minor Stamina
-	["Craft 20 {spell:7863} until 150"] = "",
-	["Any boots you wear or carry take them all."] = "",
+	["Craft 20 {spell:7863} until 150"] = "Наложите «{spell:7863}» 20 раз, чтобы поднять навык до 150",
+	["Any boots you wear or carry take them all."] = "Все чары можно по очереди наложить на одну пару сапог — надетую или из сумки.",
 
 	-- Step 30: Buy 41 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 41 Leaded Vials"] = "",
+	["Buy 41 Leaded Vials"] = "Купите 41 освинцованную колбу",
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil · Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["For 16 Minor Mana Oils and 25 Lesser Wizard Oils."] = "",
+	["For 16 Minor Mana Oils and 25 Lesser Wizard Oils."] = "Для 16 флаконов слабого масла маны и 25 флаконов малого волшебного масла.",
 
 	-- Step 31: Buy 32 Maple Seeds
 	-- plural, as words: Maple Seeds = {item:17034} Maple Seed
-	["Buy 32 Maple Seeds"] = "",
+	["Buy 32 Maple Seeds"] = "Купите 32 кленовых семечка",
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
-	["For 16 Minor Mana Oils."] = "",
+	["For 16 Minor Mana Oils."] = "Для 16 флаконов слабого масла маны.",
 
 	-- Step 32: Buy 50 Stranglethorn Seeds
 	-- plural, as words: Stranglethorn Seeds = {item:17035} Stranglethorn Seed
-	["Buy 50 Stranglethorn Seeds"] = "",
+	["Buy 50 Stranglethorn Seeds"] = "Купите 50 семян из Тернистой долины",
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["For 25 Lesser Wizard Oils."] = "",
+	["For 25 Lesser Wizard Oils."] = "Для 25 флаконов малого волшебного масла.",
 
 	-- Step 33: Get 1 Iridescent Pearl
 	-- {item:5500} Iridescent Pearl
-	["Get 1 {item:5500}"] = "",
+	["Get 1 {item:5500}"] = "Добудьте: {item:5500} × 1",
 	-- {item:11130} Runed Golden Rod
-	["For 1 {item:11130}."] = "",
+	["For 1 {item:11130}."] = "Для изготовления: {item:11130} × 1.",
 
 	-- Step 34: Get 1 Greater Astral Essence · Disenchant: Professions tab (K by default)
 	-- {item:11082} Greater Astral Essence
-	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11082} × 1 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 35: Get 1 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 1 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11083} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11083} × 1 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 36: Get 1 Golden Rod
 	-- {item:11128} Golden Rod
-	["Get 1 {item:11128}"] = "",
+	["Get 1 {item:11128}"] = "Добудьте: {item:11128} × 1",
 
 	-- Step 37: Train Expert Enchanting
 	-- {skill:333} Enchanting
-	["Train Expert {skill:333}"] = "",
+	["Train Expert {skill:333}"] = "Освойте профессию «{skill:333}» на уровне умельца",
 
 	-- Step 38: Learn Runed Golden Rod
 	-- {spell:13628} Runed Golden Rod
-	["Learn {spell:13628}"] = "",
+	["Learn {spell:13628}"] = "Изучите рецепт «{spell:13628}»",
 
 	-- Step 39: Craft 1 Runed Golden Rod
 	-- {item:11130} Runed Golden Rod
-	["Craft 1 {item:11130}"] = "",
-	["A tool: the enchants from 160 need it in your bags."] = "",
+	["Craft 1 {item:11130}"] = "Изготовьте: {item:11130} × 1",
+	["A tool: the enchants from 160 need it in your bags."] = "Держите жезл в сумках: он понадобится для наложения чар начиная с навыка 160.",
 
 	-- Step 40: Buy 16 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 16 Leaded Vials"] = "",
+	["Buy 16 Leaded Vials"] = "Купите 16 освинцованных колб",
 
 	-- Step 42: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 200."] = "",
+	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11083} × 60 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
+	["For the crafts to 200."] = "Для изготовления предметов до навыка 200.",
 
 	-- Step 43: Buy Formula: Minor Mana Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20752} Formula: Minor Mana Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20752} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20752} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "Купите формулу «{item:20752}» · Торговцы: {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} или {npc:257020}",
 
 	-- Step 44: Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lilly, Leo Sarn, Kania or Nasalanna Windsinger
 	-- {item:20752} Formula: Minor Mana Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "Купите формулу «{item:20752}» · Торговцы: {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} или {npc:257020}",
 
 	-- Step 45: Use Formula: Minor Mana Oil
 	-- {item:20752} Formula: Minor Mana Oil
-	["Use {item:20752}"] = "",
+	["Use {item:20752}"] = "Используйте формулу «{item:20752}»",
 	-- {item:20745} Minor Mana Oil
-	["It teaches {item:20745}."] = "",
+	["It teaches {item:20745}."] = "Вы научитесь изготавливать масло «{item:20745}».",
 
 	-- Step 46: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
-	["Craft 16 Minor Mana Oils until 165"] = "",
+	["Craft 16 Minor Mana Oils until 165"] = "Изготовьте 16 флаконов слабого масла маны, чтобы поднять навык до 165",
 
 	-- Step 47: Learn Enchant Boots - Lesser Agility
 	-- {spell:13637} Enchant Boots - Lesser Agility
-	["Learn {spell:13637}"] = "",
+	["Learn {spell:13637}"] = "Изучите «{spell:13637}»",
 
 	-- Step 48: Craft 44 Enchant Boots - Lesser Agility until 200
 	-- {spell:13637} Enchant Boots - Lesser Agility
-	["Craft 44 {spell:13637} until 200"] = "",
-	["Yellow from 180: short of 200? A few more do it."] = "",
+	["Craft 44 {spell:13637} until 200"] = "Наложите «{spell:13637}» 44 раза, чтобы поднять навык до 200",
+	["Yellow from 180: short of 200? A few more do it."] = "С навыка 180 рецепт становится жёлтым. Если не достигнете 200, наложите чары ещё несколько раз.",
 
 	-- Step 49: Get 1 Black Pearl
 	-- {item:7971} Black Pearl
-	["Get 1 {item:7971}"] = "",
+	["Get 1 {item:7971}"] = "Добудьте: {item:7971} × 1",
 	-- {item:11145} Runed Truesilver Rod
-	["For 1 {item:11145}."] = "",
+	["For 1 {item:11145}."] = "Для изготовления: {item:11145} × 1.",
 
 	-- Step 50: Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)
 	-- {item:11135} Greater Mystic Essence
-	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11135} × 1 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 51: Get 1 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 1 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 1 {item:11137} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11137} × 1 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 52: Get 1 Truesilver Rod
 	-- {item:11144} Truesilver Rod
-	["Get 1 {item:11144}"] = "",
+	["Get 1 {item:11144}"] = "Добудьте: {item:11144} × 1",
 
 	-- Step 53: Learn Runed Truesilver Rod
 	-- {spell:13702} Runed Truesilver Rod
-	["Learn {spell:13702}"] = "",
+	["Learn {spell:13702}"] = "Изучите рецепт «{spell:13702}»",
 
 	-- Step 54: Craft 1 Runed Truesilver Rod
 	-- {item:11145} Runed Truesilver Rod
-	["Craft 1 {item:11145}"] = "",
-	["A tool: the enchants from 205 need it in your bags."] = "",
+	["Craft 1 {item:11145}"] = "Изготовьте: {item:11145} × 1",
+	["A tool: the enchants from 205 need it in your bags."] = "Держите жезл в сумках: он понадобится для наложения чар начиная с навыка 205.",
 
 	-- Step 55: Buy 25 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 25 Leaded Vials"] = "",
+	["Buy 25 Leaded Vials"] = "Купите 25 освинцованных колб",
 
 	-- Step 57: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 225."] = "",
+	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11137} × 30 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
+	["For the crafts to 225."] = "Для повышения навыка до 225.",
 
 	-- Step 58: Buy Formula: Lesser Wizard Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20753} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20753} · {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} or {npc:257020}"] = "Купите формулу «{item:20753}» · Торговцы: {npc:1318}, {npc:4228}, {npc:5158}, {npc:15419} или {npc:257020}",
 
 	-- Step 59: Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lilly, Leo Sarn, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
-	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
+	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "Купите формулу «{item:20753}» · Торговцы: {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} или {npc:257020}",
 
 	-- Step 60: Use Formula: Lesser Wizard Oil
 	-- {item:20753} Formula: Lesser Wizard Oil
-	["Use {item:20753}"] = "",
+	["Use {item:20753}"] = "Используйте формулу «{item:20753}»",
 	-- {item:20746} Lesser Wizard Oil
-	["It teaches {item:20746}."] = "",
+	["It teaches {item:20746}."] = "Вы научитесь изготавливать масло «{item:20746}».",
 
 	-- Step 61: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["Craft 25 Lesser Wizard Oils until 220"] = "",
+	["Craft 25 Lesser Wizard Oils until 220"] = "Изготовьте 25 флаконов малого волшебного масла, чтобы поднять навык до 220",
 
 	-- Step 62: Learn Enchant Cloak - Greater Defense
 	-- {spell:13746} Enchant Cloak - Greater Defense
-	["Learn {spell:13746}"] = "",
+	["Learn {spell:13746}"] = "Изучите «{spell:13746}»",
 
 	-- Step 63: Craft 5 Enchant Cloak - Greater Defense until 225
 	-- {spell:13746} Enchant Cloak - Greater Defense
-	["Craft 5 {spell:13746} until 225"] = "",
+	["Craft 5 {spell:13746} until 225"] = "Наложите «{spell:13746}» 5 раз, чтобы поднять навык до 225",
 
 	-- Step 64: Buy 52 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 52 Crystal Vials"] = "",
+	["Buy 52 Crystal Vials"] = "Купите 52 хрустальные колбы",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil · Wizard Oils = {item:20750} Wizard Oil
-	["For 26 Lesser Mana Oils and 26 Wizard Oils."] = "",
+	["For 26 Lesser Mana Oils and 26 Wizard Oils."] = "Для 26 флаконов малого масла маны и 26 флаконов волшебного масла.",
 
 	-- Step 65: Get 34 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 34 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 34 {item:11137} · Disenchant: Professions tab (K by default)"] = "Добудьте: {item:11137} × 34 · «Распыление» на вкладке «Профессии» (по умолчанию K)",
 	-- {spell:13815} Enchant Gloves - Agility
-	["For 34 {spell:13815}."] = "",
+	["For 34 {spell:13815}."] = "Чтобы наложить «{spell:13815}» 34 раза.",
 
 	-- Step 66: Go to Uldaman
 	-- {area:1517} Uldaman
-	["Go to {area:1517}"] = "",
+	["Go to {area:1517}"] = "Отправляйтесь в {area:1517}",
 	-- {npc:11073} Annora
-	["Needs level 35. Only {npc:11073} trains Artisan."] = "",
+	["Needs level 35. Only {npc:11073} trains Artisan."] = "Требуется 35-й уровень. Только {npc:11073} обучает до уровня искусника.",
 
 	-- Step 67: Train Artisan Enchanting · Annora
 	-- {skill:333} Enchanting · {npc:11073} Annora
-	["Train Artisan {skill:333} · {npc:11073}"] = "",
-	["She appears once her room is cleared: a group helps."] = "",
+	["Train Artisan {skill:333} · {npc:11073}"] = "Освойте профессию «{skill:333}» на уровне искусника · Учитель: {npc:11073}",
+	["She appears once her room is cleared: a group helps."] = "Она появится, когда вы зачистите её комнату. С группой будет проще.",
 
 	-- Step 68: Learn Enchant Gloves - Agility
 	-- {spell:13815} Enchant Gloves - Agility
-	["Learn {spell:13815}"] = "",
+	["Learn {spell:13815}"] = "Изучите «{spell:13815}»",
 
 	-- Step 69: Craft 34 Enchant Gloves - Agility until 250
 	-- {spell:13815} Enchant Gloves - Agility
-	["Craft 34 {spell:13815} until 250"] = "",
-	["Yellow from 230: short of 250? A few more do it."] = "",
+	["Craft 34 {spell:13815} until 250"] = "Наложите «{spell:13815}» 34 раза, чтобы поднять навык до 250",
+	["Yellow from 230: short of 250? A few more do it."] = "С навыка 230 рецепт становится жёлтым. Если не достигнете 250, наложите чары ещё несколько раз.",
 
 	-- Step 70: Buy 26 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 26 Crystal Vials"] = "",
+	["Buy 26 Crystal Vials"] = "Купите 26 хрустальных колб",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
-	["For 26 Lesser Mana Oils."] = "",
+	["For 26 Lesser Mana Oils."] = "Для 26 флаконов малого масла маны.",
 
 	-- Step 71: Get 26 Purple Lotus
 	-- {item:8831} Purple Lotus
-	["Get 26 {item:8831}"] = "",
+	["Get 26 {item:8831}"] = "Запаситесь: {item:8831} × 26",
 
 	-- Step 72: Get 26 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "Запаситесь: {item:11176} × 26 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 73: Buy Formula: Lesser Mana Oil · Kania
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
-	["Buy {item:20754} · {npc:15419}"] = "",
+	["Buy {item:20754} · {npc:15419}"] = "Купите: {item:20754} · Торговец: {npc:15419}",
 
 	-- Step 74: Use Formula: Lesser Mana Oil
 	-- {item:20754} Formula: Lesser Mana Oil
-	["Use {item:20754}"] = "",
+	["Use {item:20754}"] = "Используйте формулу: {item:20754}",
 	-- {item:20747} Lesser Mana Oil
-	["It teaches {item:20747}."] = "",
+	["It teaches {item:20747}."] = "Вы изучите рецепт «{item:20747}».",
 
 	-- Step 75: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
-	["Craft 26 Lesser Mana Oils until 270"] = "",
+	["Craft 26 Lesser Mana Oils until 270"] = "Изготовьте 26 флаконов малого масла маны, чтобы поднять навык до 270",
 
 	-- Step 76: Get 30 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "Запаситесь: {item:11176} × 30 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["For 5 {spell:20017}."] = "",
+	["For 5 {spell:20017}."] = "Чтобы 5 раз наложить чары «{spell:20017}».",
 
 	-- Step 77: Buy Formula: Enchant Shield - Greater Stamina · Mythrin'dir
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4229} Mythrin'dir
-	["Buy {item:16217} · {npc:4229}"] = "",
+	["Buy {item:16217} · {npc:4229}"] = "Купите: {item:16217} · Торговец: {npc:4229}",
 
 	-- Step 78: Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4561} Daniel Bartlett
-	["Buy {item:16217} · {npc:4561}"] = "",
+	["Buy {item:16217} · {npc:4561}"] = "Купите: {item:16217} · Торговец: {npc:4561}",
 
 	-- Step 79: Use Formula: Enchant Shield - Greater Stamina
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina
-	["Use {item:16217}"] = "",
+	["Use {item:16217}"] = "Используйте формулу: {item:16217}",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["It teaches {spell:20017}."] = "",
+	["It teaches {spell:20017}."] = "Вы изучите чары «{spell:20017}».",
 
 	-- Step 80: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["Craft 5 {spell:20017} until 275"] = "",
-	["Any shield takes them all; they come back at 295."] = "",
+	["Craft 5 {spell:20017} until 275"] = "Наложите чары «{spell:20017}» 5 раз, чтобы поднять навык до 275",
+	["Any shield takes them all; they come back at 295."] = "Все 5 раз можно зачаровать один и тот же щит — подойдёт любой. На навыке 295 эти чары снова пригодятся.",
 
 	-- Step 81: Buy 26 Crystal Vials
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
-	["For 26 Wizard Oils."] = "",
+	["For 26 Wizard Oils."] = "Для 26 флаконов волшебного масла.",
 
 	-- Step 82: Get 52 Firebloom
 	-- {object:2866} Firebloom
-	["Get 52 {object:2866}"] = "",
+	["Get 52 {object:2866}"] = "Запаситесь: {object:2866} × 52",
 
 	-- Step 83: Get 78 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "Запаситесь: {item:16204} × 78 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 84: Buy Formula: Wizard Oil · Kania
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
-	["Buy {item:20755} · {npc:15419}"] = "",
+	["Buy {item:20755} · {npc:15419}"] = "Купите: {item:20755} · Торговец: {npc:15419}",
 
 	-- Step 85: Use Formula: Wizard Oil
 	-- {item:20755} Formula: Wizard Oil
-	["Use {item:20755}"] = "",
+	["Use {item:20755}"] = "Используйте формулу: {item:20755}",
 	-- {item:20750} Wizard Oil
-	["It teaches {item:20750}."] = "",
+	["It teaches {item:20750}."] = "Вы изучите рецепт «{item:20750}».",
 
 	-- Step 86: Craft 26 Wizard Oils until 295
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
-	["Craft 26 Wizard Oils until 295"] = "",
+	["Craft 26 Wizard Oils until 295"] = "Изготовьте 26 флаконов волшебного масла, чтобы поднять навык до 295",
 
 	-- Step 87: Get 48 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "Запаситесь: {item:11176} × 48 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["For 8 {spell:20017}."] = "",
+	["For 8 {spell:20017}."] = "Чтобы 8 раз наложить чары «{spell:20017}».",
 
 	-- Step 90: Use Formula: Enchant Shield - Greater Stamina
-	["Taught at 270, earlier in the guide."] = "",
+	["Taught at 270, earlier in the guide."] = "По гайду вы уже изучили эти чары на навыке 270.",
 
 	-- Step 91: Craft 8 Enchant Shield - Greater Stamina until 299
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["Craft 8 {spell:20017} until 299"] = "",
-	["No use for the rod yet? One more shield does it."] = "",
+	["Craft 8 {spell:20017} until 299"] = "Наложите чары «{spell:20017}» 8 раз, чтобы поднять навык до 299",
+	["No use for the rod yet? One more shield does it."] = "Жезл пока не нужен? Зачаруйте щит ещё раз.",
 
 	-- Step 92: Get 1 Golden Pearl
 	-- {item:13926} Golden Pearl
-	["Get 1 {item:13926}"] = "",
+	["Get 1 {item:13926}"] = "Запаситесь: {item:13926} × 1",
 	-- {item:16207} Runed Arcanite Rod
-	["For 1 {item:16207}."] = "",
+	["For 1 {item:16207}."] = "Для изготовления: {item:16207} × 1.",
 
 	-- Step 93: Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Small Brilliant Shards = {item:14343} Small Brilliant Shard
-	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "Добудьте 4 малых сверкающих осколка · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 94: Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
+	["Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)"] = "Добудьте 2 больших сверкающих осколка · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 95: Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Greater Eternal Essences = {item:16203} Greater Eternal Essence
-	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "",
+	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "Добудьте 4 великие вечные субстанции · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 96: Get 10 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
+	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "Запаситесь: {item:16204} × 10 · «Распыление» — на вкладке «Профессии» (по умолчанию K)",
 
 	-- Step 97: Get 1 Arcanite Rod
 	-- {item:16206} Arcanite Rod
-	["Get 1 {item:16206}"] = "",
+	["Get 1 {item:16206}"] = "Запаситесь: {item:16206} × 1",
 
 	-- Step 98: Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
 	-- {item:16243} Formula: Runed Arcanite Rod · {npc:12022} Lorelae Wintersong
-	["Buy {item:16243} · {npc:12022}"] = "",
+	["Buy {item:16243} · {npc:12022}"] = "Купите: {item:16243} · Торговец: {npc:12022}",
 
 	-- Step 99: Use Formula: Runed Arcanite Rod
 	-- {item:16243} Formula: Runed Arcanite Rod
-	["Use {item:16243}"] = "",
+	["Use {item:16243}"] = "Используйте формулу: {item:16243}",
 	-- {item:16207} Runed Arcanite Rod
-	["It teaches {item:16207}."] = "",
+	["It teaches {item:16207}."] = "Вы изучите рецепт «{item:16207}».",
 
 	-- Step 100: Craft 1 Runed Arcanite Rod until 300
 	-- {item:16207} Runed Arcanite Rod
-	["Craft 1 {item:16207} until 300"] = "",
-	["A tool: many enchants at 300 need this rod."] = "",
+	["Craft 1 {item:16207} until 300"] = "Изготовьте: {item:16207} × 1, чтобы поднять навык до 300",
+	["A tool: many enchants at 300 need this rod."] = "Этот жезл — инструмент для многих чар на навыке 300.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["1 {item:11082} for {item:11130}: {skill:333}: disenchant green items of item level 16-25."] = "1 {item:11082} для {item:11130}: {skill:333}: распыляйте зеленые предметы 16-25-го уровня.",
