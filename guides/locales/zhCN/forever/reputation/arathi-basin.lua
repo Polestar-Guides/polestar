@@ -14,7 +14,7 @@ return {
 	-- Step 1: Refuge Pointe
 	-- {zone:1461} Arathi Basin
 	-- was: ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} 是20级起可参与的15对15战场，围绕五座基地展开：占领基地以收集资源，率先达到2000资源的队伍获胜。可找主城内任意战场军官或通过战场界面排队。经典版中，己方每收集200资源，每人获得10点声望，因此胜利可得100点，比分接近的失败也几乎一样；每局获胜奖励3枚阿拉希盆地荣誉奖章，失败奖励1枚。这里的三个一次性任务合计奖励500点声望（200、200和100）。无限服的传承天赋“外交家” 特长可让本指南中的所有声望数值最多提高10%。"
-	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461}是20级起可参加的15对15战场。双方争夺5座基地，控制基地就能收集资源，先达到2000点资源的一方获胜。找主城里的任意战场军官或打开战场界面即可排队。在经典旧世中，己方每收集200点资源，每人就获得10点声望。获胜可得100点声望，惜败也能拿到接近这个数的声望。获胜还可获得3枚阿拉希盆地荣誉奖章，落败获得1枚。这里的两个一次性任务分别奖励200点和100点声望，共300点。无限服的传承天赋“外交家”最多可使本指南列出的各项声望收益提高10%。",
 	-- {npc:14983} Field Marshal Oslight
 	["{npc:14983}: assault four bases, 200"] = "{npc:14983}：突袭四处基地，200 点声望。",
 	-- {npc:15351} Alliance Brigadier General
@@ -25,7 +25,7 @@ return {
 	["{zone:1461} (battleground)"] = "{zone:1461}（战场）",
 	-- {zone:1461} Arathi Basin
 	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突袭据点就是点击旗帜直到它转变：无需守住。总共需4枚奖章：1枚交给{npc:14984}，3枚交给准将。无限的 PvP 装备除了荣誉，也需要荣誉奖章：交还前先想好要买什么。最多携带30枚{zone:1461}奖章：达到上限前先交还或花掉。"
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突袭基地时，点击旗帜，等读条结束、旗帜变色即可，不必守住基地。联盟准将需要3枚奖章。无限服的玩家对战装备除了荣誉点数，还要消耗荣誉奖章，交任务前先想好要换什么。{zone:1461}的荣誉奖章最多能携带30枚，快到上限时记得交任务或兑换装备。",
 	-- {zone:1461} Arathi Basin
 	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "找任意战场军官或打开战场界面，排队进入{zone:1461}战场。",
 	["Assault the Mine banner"] = "突袭矿洞旗帜",
@@ -33,19 +33,19 @@ return {
 	["Assault the {area:3422} banner"] = "突袭 {area:3422} 的旗帜",
 	["Assault the Blacksmith banner"] = "突袭铁匠铺旗帜",
 	["Assault the Farm banner"] = "突袭农场旗帜",
-	["three Arathi Basin Marks of Honor"] = "",
+	["three Arathi Basin Marks of Honor"] = "3枚阿拉希盆地荣誉奖章",
 
 	-- Step 3: Back to Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["Back to {area:320}"] = "返回{area:320}",
 	-- {npc:15351} Alliance Brigadier General
-	["{npc:15351}: three marks"] = "",
+	["{npc:15351}: three marks"] = "{npc:15351}：交3枚奖章",
 
 	-- Step 4: League of Arathor to Friendly
 	["League of Arathor to Friendly"] = "阿拉索联军刷到友善",
 	-- {quest:8374} Claiming Arathi Basin · {area:320} Refuge Pointe
 	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "从中立到友善需要3000点声望。经典版中，胜利奖励100点，3枚奖章交给准将还能获得50点（{quest:8374}，可反复交还）：每次胜利约150点，约需20胜。无限服尚未公布战场声望倍率，因此场次只能作为粗略参考。50级以下时，{area:320} 的任务会提供适合你等级段的版本（20级起）：突袭基地奖励200点，首枚奖章奖励200点，之后准将每收取3枚奖章，首次奖励100点，后续每次50点。"
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "从中立到友善需要3000点声望。按经典旧世的奖励计算，获胜可得100点声望，把赢来的3枚奖章交给联盟准将还能再得50点（可重复完成“{quest:8374}”）。每胜一场约得150点声望，约需赢20场。无限服尚未公布战场声望奖励标准，场次仅供参考。20级起到50级之前，{area:320}会提供适合你等级段的任务。突袭基地奖励200点声望，之后每交3枚奖章给联盟准将，首次奖励100点声望，后续每次奖励50点。",
 	-- {npc:15351} Alliance Brigadier General · {quest:8374} Claiming Arathi Basin
 	["{npc:15351}: {quest:8374} again, 50 reputation for 3 marks"] = "{npc:15351}：再次交还 {quest:8374}，3 枚奖章换 50 点声望",
 
@@ -97,21 +97,21 @@ return {
 	-- Step 12: Arathi Basin (battleground)
 	-- {zone:1461} Arathi Basin
 	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突袭据点只需持续点击旗帜，直到旗帜变色，不必守住。总共需要四枚奖章：一枚交给 {npc:15022}，三枚交给战争使者。无限的 PvP 装备除了荣誉，还要消耗荣誉奖章：交还前先想好要买什么。{zone:1461} 的奖章最多只能携带 30 枚：达到上限前及时交还或花掉。"
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突袭基地时，点击旗帜，等读条结束、旗帜变色即可，不必守住基地。部落战争使者需要3枚奖章。无限服的玩家对战装备除了荣誉点数，还要消耗荣誉奖章，交任务前先想好要换什么。{zone:1461}的荣誉奖章最多能携带30枚，快到上限时记得交任务或兑换装备。",
 	["Assault the Stables banner"] = "突袭兽栏旗帜",
 
 	-- Step 13: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "回到{area:321}",
 	-- {npc:15350} Horde Warbringer
-	["{npc:15350}: three marks"] = "",
+	["{npc:15350}: three marks"] = "{npc:15350}：交3枚奖章",
 
 	-- Step 14: The Defilers to Friendly
 	-- {faction:510} The Defilers
 	["{faction:510} to Friendly"] = "{faction:510}刷到友善",
 	-- {quest:8370} Conquering Arathi Basin · {area:321} Hammerfall
 	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "从中立到友善需要 3000 点声望。经典旧世中，获胜提供 100 点，3 枚奖章可在战争使者处再换 50 点（{quest:8370}，可反复完成）：每胜一场约 150 点，大约需要 20 胜。无限尚未公布战场声望倍率，因此场数仅供粗略参考。50 级以下，{area:321} 的任务会提供适合你等级段的版本（20 级起）：突袭基地提供 200 点，一枚奖章提供 200 点，随后在战争使者处每 3 枚奖章先换 100 点、再换 50 点。"
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "从中立到友善需要3000点声望。按经典旧世的奖励计算，获胜可得100点声望，把赢来的3枚奖章交给部落战争使者还能再得50点（可重复完成“{quest:8370}”）。每胜一场约得150点声望，约需赢20场。无限服尚未公布战场声望奖励标准，场次仅供参考。20级起到50级之前，{area:321}会提供适合你等级段的任务。突袭基地奖励200点声望，之后每交3枚奖章给部落战争使者，首次奖励100点声望，后续每次奖励50点。",
 	-- {npc:15350} Horde Warbringer · {quest:8370} Conquering Arathi Basin
 	["{npc:15350}: {quest:8370} again, 50 reputation for 3 marks"] = "{npc:15350}：再次交还 {quest:8370}，3 枚奖章换 50 点声望",
 
