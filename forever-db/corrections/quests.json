@@ -3108,6 +3108,23 @@
 		],
 		"note": "The Eastern Plagues (Alliance, 60): find the three SI:7 Insignias and the Blightcaller's place. The merged data also listed Nathanos Blightcaller (npc 11878, a level 62 elite) as a kill, a credit only one source has; the world then made it an elite kill and the planner a group quest. It is done alone at 57-59; Nathanos is the next quest's story (The Blightcaller Cometh tells Bolvar of him)."
 	},
+	"6382": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "cmangos",
+				"ref": "quest 6382: no previous quest, as its sisters 235 and 742 from the Orgrimmar and Thunder Bluff heralds"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "quest 6382: closes with 235 and 742, names no quest before it"
+			}
+		],
+		"note": "The Ashenvale Hunt (Jorn Skyseer, Camp Taurajo, from level 20) does not need Ishamuhale (882): only QuestieDB says so. With that prerequisite the guide took Ishamuhale as handed in for a player who had The Ashenvale Hunt and no Ishamuhale in the log, and asked for Enraged Thunder Lizards (907), which Jorn doesn't offer before it (#7237, and the same report lines in #5402 and #3740). Melor Sends Word (1130) had the same wrong prerequisite (#2681)."
+	},
 	"6383": {
 		"set": {
 			"pre": [],

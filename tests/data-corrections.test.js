@@ -499,6 +499,17 @@ test('Report to Sen\'jin Village is Forgotten Loa Idols\' breadcrumb, not its pr
 	assert.deepEqual(set.breadcrumbs, [805], 'held back while 805 is in the log');
 });
 
+// #7237 (and #5402, #3740): Jorn Skyseer gives The Ashenvale Hunt (6382) from level 20, Ishamuhale (882) or not. Read
+// as needing 882, it made Ishamuhale look handed in once taken (Engine's Own.chainPast), and the guide asked for Enraged
+// Thunder Lizards (907), which he doesn't offer before Ishamuhale. 907 itself does need 882.
+test('The Ashenvale Hunt (6382) does not need Ishamuhale (882); Enraged Thunder Lizards (907) does (#7237)', () => {
+	const jorn = { npc: [3387] };
+	const built = (id, data) => blockingPrereqs({ id, start: jorn, ...data, ...(corrections.quests[id] || {}).set });
+	assert.deepEqual(built(6382, { pre: [], preAny: [882] }), { all: [], any: [] });
+	assert.deepEqual(built(1130, { pre: [882], preAny: [882] }), { all: [], any: [] }, 'nor does Melor Sends Word (#2681)');
+	assert.deepEqual(built(907, { pre: [882], preAny: [882] }), { all: [], any: [882] });
+});
+
 // The hand-in guide leads to a placed objective with no id before the hand-in (Dungeons/Handin.lua, talksLeft).
 test('More Valuable Than Gold\'s treasure is placed at Connery\'s Trunk, where it is handed in (#3382)', () => {
 	const [o] = corrections.quests[96337].set.objectives;
