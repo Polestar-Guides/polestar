@@ -4267,7 +4267,9 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				if !name.truthy() {
 					r.err(&ln, format!("spell {} is not in data{}; give its name: `{} {} \"Name\"`", g.get("spell"), where_, v, g.get("spell")), None);
 				} else if !found.truthy() && taught.is_none() {
-					r.warn(&ln, format!("spell {} is not in data{}; using the explicit name (new Forever content?)", g.get("spell"), where_), None);
+					let hint = (v == "learn" && !["item", "npc", "npcs", "explicitCoords", "nearest"].iter().any(|k| g.get(k).truthy()))
+						.then_some("Polestar checks the spellbook. If you know the source, add `item <id>` for a recipe item or `npc <id>` for a trainer.");
+					r.warn(&ln, format!("spell {} is not in data{}; using the explicit name (new Forever content?)", g.get("spell"), where_), hint);
 				}
 				goal.set("spellName", or_undef(name));
 				if found.truthy() {

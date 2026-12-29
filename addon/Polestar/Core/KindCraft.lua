@@ -71,6 +71,7 @@ end
 -- Bag space check for a get step's remaining materials (#3650): returns
 -- { need, free } when the remaining stacks exceed free standard bag slots, else nil.
 local function bagShortage(list)
+	if #list == 0 then return nil end
 	local free = freeBagSlots()
 	if not free then return nil end
 	local need = 0
@@ -899,6 +900,10 @@ local function materialGoal(goal)
 	return (goal.t == "collect" and goal.gather ~= nil) or goal.t == "auction" or goal.t == "buy"
 end
 
+local function optionalBuy(goal)
+	return goal.t == "buy" and goal.optional
+end
+
 -- An area's name parts from its candidate (docs/GUIDE_FORMAT.md "Gathering areas"), for the sentences that carry an
 -- open ground's name mid-line ("Roam near Razor Hill, Durotar, for Copper Ore"): its subzone in the player's language
 -- (ns.Names.Area by its AreaTable id, else the guide's English), its zone, and whether it is open ground named after
@@ -989,12 +994,19 @@ M.get = function(view, kind)
 	local step = view and G and G.steps[view.index]
 	if not step then return nil end
 	local list, byItem, covers = {}, {}, {}
+	local optional
 	local selfFound = Materials.SelfFound()
 	local gatherOnly = ns.GuideKinds and ns.GuideKinds.GatheringOnly and ns.GuideKinds.GatheringOnly(G) or false
 	for gi, goal in ipairs(step.goals or {}) do
 		local gv = view.goals and view.goals[gi]
-		if gv and materialGoal(goal) then
-			covers[#covers + 1] = gi
+		-- An inactive gather or auction goal can still be picked. A vendor outside the player's filters cannot.
+		local material = gv and materialGoal(goal) and (goal.t ~= "buy" or gv.status ~= "na")
+		if material then covers[#covers + 1] = gi end
+		if material and optionalBuy(goal) then
+			-- Keep the goal itself for Skip and Undo, separate from required quantities and bag space.
+			optional = optional or {}
+			optional[#optional + 1] = gv
+		elseif material then
 			local e = byItem[goal.item]
 			if not e then
 				e = { item = goal.item, name = itemName(goal.item, goal.itemName), quality = quality(goal.item), ways = {} }
@@ -1052,7 +1064,7 @@ M.get = function(view, kind)
 			end
 		end
 	end
-	if #list == 0 then return nil end
+	if #list == 0 and not optional then return nil end
 	for _, e in ipairs(list) do
 		e.need = e.need or 0
 		e.have = e.have or 0
@@ -1064,7 +1076,7 @@ M.get = function(view, kind)
 		end
 		e.taken = nil
 	end
-	return { items = list, covers = covers, bagShort = bagShortage(list) }
+	return { items = list, optional = optional, covers = covers, bagShort = bagShortage(list) }
 end
 
 -- A specialisation choice (a step whose `spec` goals each pick one: docs/GUIDE_FORMAT.md, "Specialisations"): the
@@ -1213,7 +1225,7 @@ M.shopping = function(view, kind)
 	for s, step in ipairs(G.steps) do
 		if a.sectionOf(s) == sec and applies(step) then
 			for _, goal in ipairs(step.goals or {}) do
-				if materialGoal(goal) and a.goalApplies(goal) then
+				if materialGoal(goal) and not optionalBuy(goal) and a.goalApplies(goal) then
 					local r = at[goal.item]
 					if not r then
 						r = { item = goal.item, name = itemName(goal.item, goal.itemName), quality = quality(goal.item), need = 0, way = "vendor" }

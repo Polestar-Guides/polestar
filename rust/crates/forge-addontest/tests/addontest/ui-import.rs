@@ -169,6 +169,26 @@ fn a_pasted_string_shows_its_preview_before_anything_is_saved_import_saves_it_li
 }
 
 #[test]
+fn a_missing_profession_section_warns_in_the_preview_without_blocking_import() {
+	let mut p = plain(&decode_import(&string()).unwrap());
+	p["guide"]["sections"] = json!([{ "skill": "Enchanting", "from": 1, "to": 75 }]);
+	p["guide"]["steps"][0]["section"] = json!(1);
+	p["guide"]["steps"][1]["section"] = json!(2);
+	let out = run(&r#"
+		page()
+		paste($S)
+		emit(IV.Shown())
+		IV.parts.Apply:Click()
+		emit(G.Get("yendi/cozy-sleeping-bag").steps[2].section)
+	"#
+	.replace("$S", &str_(&encode_import(&parse_json(&p.to_string()).unwrap()))));
+	assert!(out[0]["preview"].as_str().unwrap().contains("Step 2 refers to a missing profession section."));
+	assert!(out[0]["refusal"].is_null());
+	assert_eq!(out[0]["button"], "Import");
+	assert_eq!(out[1], 2);
+}
+
+#[test]
 fn a_paste_comes_in_one_character_at_a_time_and_is_read_on_the_next_frame_the_box_keeps_only_its_beginning() {
 	let s = string();
 	let out = run(&r#"

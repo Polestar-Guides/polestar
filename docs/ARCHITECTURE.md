@@ -1870,7 +1870,7 @@ as on a bag item (`W.ItemClick`: Shift links, Ctrl tries it on, Alt guides;
 | `wait` | `seconds` | `text` | that many seconds after its countdown began: once every goal before it in the step that holds the route is done (`Own.startWaits`, `Own.waitStart`, for the session); its view's progress is `{ cur = seconds left, max = seconds, kind = "wait" }`, drawn as a draining line "0:23 left" (`UI.GoalBar`); `Own.watchWait` evaluates each second while one counts; latched on the live step |
 | `note` | `text` | — | never blocks (informational) |
 | `skill` | `skill` (name), `level` | `skillLine` | skill rank ≥ `level` |
-| `learn` | `spell`, `spellName` | `skillLine`, `npc`/`npcName` (trainer), `item` (recipe item) | spell known |
+| `learn` | `spell`, `spellName` | `skillLine`, `npc`/`npcName` (trainer), `item` (recipe item) | spell known. The two existing passes in `layoutOf` index the first `buy` with candidates per item and pair it with each matching `learn`. `Own.recipeVendor` checks the active guide, explicit position and live bag count before borrowing that vendor. |
 | `cast` | `spell`, `spellName` | `map`, `x`, `y` | ticked by `Own.latchCast` on the player's `UNIT_SPELLCAST_SUCCEEDED` for `spell` (values read with `Compat.Readable`) while the goal is open: the live step, the step in view, or an along step listed under them; stored as a check-off (`CharState().manual`), so it is kept like the player's own tick; else manual |
 | `craft` | `spell`, `spellName` | `item`/`itemName` (created), `count`, `untilSkill`, `skillLine`, `reagents = { { item, itemName, count } }` | skill ≥ `untilSkill` if set, else created-item count ≥ `count`, else manual |
 | `buff` | `spell`, `spellName` | `off`, `map`, `x`, `y` | the player has the aura of `spell` (`Compat.PlayerHasAura`; with `off`, has it not), latched in its live step; manual where the client has no aura API. `UNIT_AURA` for the player updates only while a tab's guide asks about an aura (`Own.asks`, which gates `PLAYER_EQUIPMENT_CHANGED` for `equip`/`when equipped`, `PLAYERBANKSLOTS_CHANGED` for `deposit` and the indoor events for `when indoors` the same way) |
@@ -2010,11 +2010,12 @@ place is taken by its open tab where it stands (Engine, `PACKS_CHANGED`:
 ```lua
 Polestar.Import.Decode(text) -> entry | nil, reason   -- entry = { format, license, guide, frames }
 Polestar.Import.Preview(text) -> info | nil, reason   -- info: entry, id, title, author, version, steps, minLevel, maxLevel, faction, license, state ("new"|"update"|"same"|"older"), have
+                                                     -- missingSectionAt is the first step with a dangling section index, if any
 Polestar.Import.Save(entry) -> ok, reason             -- checks again, registers, stores
 Polestar.Import.Delete(id) -> bool
 Polestar.Import.List() -> { { id, title, author, version, license, steps, problem }, ... }  -- by title
 Polestar.Import.Load()                                -- at login
-Polestar.Import.LIMITS                                -- { length = 50000, steps = 60, payload = 262144, text = 4096 }
+Polestar.Import.LIMITS                                -- { length = 50000, steps = 60, payload = 262144, text = 4096, names = 128 }
 Polestar.Import.Adler32(s) -> 8 hex digits
 Polestar.Import.Envelope(prefix, payload) -> string   -- prefix .. Adler-32 .. "!" .. base64 of zlib: profile strings (!PSS1!) and the report's packed settings (!PSR1!); the client's encoder when it reads back the same, else stored zlib blocks in plain Lua
 ```
@@ -11755,7 +11756,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   stretch  = { item, recipe, name, quality, colour = "orange"|"yellow"|"green"|"grey", yellow, green, grey,
                made, left, moveOn, learned, spell, step, goalIndex, done }
                -- made: the recipe's casts counted (never guessed from the skill); left: the crafts the skill still takes
-  get      = { items = { { item, name, quality, need, have, goalIndex, done,
+  get      = { covers, bagShort, optional = { goalView, ... },   -- optional vendor goals retain their own rows
+               items = { { item, name, quality, need, have, goalIndex, done,
                ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
                           "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, priceFrom, areas } } } } }
                -- priceFrom: Materials.Price's source; a buy way's line names the addon ("about 3g from TSM"), else

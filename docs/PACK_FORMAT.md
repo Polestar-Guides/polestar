@@ -1180,14 +1180,17 @@ strings, numbers, `true`, `false`; no `null`, nested 12 deep at most) and
 builds the guide field by field from the keys this page lists, each with its
 type. A key it does not know refuses the string, naming the key ("This
 import string holds a field Polestar does not read (guide.steps[3].goals[1].onLoad).").
+When a known key has the wrong type, the message names the path to the
+invalid value.
 Nothing in a string is ever run: the reader never hands its text to
 `loadstring` or anything like it.
 
 Then the guide meets the rules above, as a community addon's would, plus:
 
 - at most 50,000 characters in the string, 256 KB of payload, 60 steps,
-  and 4,096 bytes in any one text or key (a longer one is refused, naming
-  it, before any text is filled in; `export` refuses it too);
+  128 UTF-8 bytes per value in `guide.names` and 4,096 bytes in any other
+  text or key. The importer and `export` both name the offending field
+  before text substitution.
 - its id is `<author>/<name>`, under no reserved id and no id of a
   community addon the player has installed (registered or only listed);
 - `next` and every `nextChoices` entry name one of Polestar's guides

@@ -2523,7 +2523,12 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 			goal.spell = g.spell;
 			const name = g.spellName || (r && r.name ? String(r.name) : null) || taught;
 			if (!name) err(ln, `spell ${g.spell} is not in data${where}; give its name: \`${v} ${g.spell} "Name"\``);
-			else if (!found && !taught) warn(ln, `spell ${g.spell} is not in data${where}; using the explicit name (new Forever content?)`);
+			else if (!found && !taught) {
+				const hint = v === 'learn' && !g.item && !g.npc && !g.npcs && !g.explicitCoords && !g.nearest
+					? 'Polestar checks the spellbook. If you know the source, add `item <id>` for a recipe item or `npc <id>` for a trainer.'
+					: undefined;
+				warn(ln, `spell ${g.spell} is not in data${where}; using the explicit name (new Forever content?)`, hint);
+			}
 			goal.spellName = name || undefined;
 			if (found) goal.skillLine = found.profession.id;
 			if (v === 'learn') {

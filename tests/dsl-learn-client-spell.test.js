@@ -71,6 +71,15 @@ test('without the client build a learn of a class spell still needs its name and
 	assert.deepEqual(r.warnings, [unknown('  learn 116 "Frostbolt"', 116), unknown('  craft 116 "Frostbolt"', 116), unknown('  learn 113 "Chains of Ice"', 113)], r.text);
 });
 
+test('a named learn without recipe data suggests how to supply a missing source', () => {
+	const learn = '  learn 7934 "Anti-Venom"';
+	const src = guideText(['step Manual', learn, `${learn} item 6454`, '  craft 7934 "Anti-Venom" x1']);
+	const r = compile(src, pinnedData(['professions.json']));
+	assert.deepEqual(r.errors, [], r.text);
+	assert.deepEqual(r.diag.sorted().filter((d) => d.hint).map((d) => d.line), [lineOf(src, learn)], r.text);
+	assert.match(r.text, /spellbook.*`item <id>`.*`npc <id>`/);
+});
+
 test('without professions.json a recipe learn still errors, while a class spell or Comprehend Scroll stays quiet', () => {
 	const src = guideText(['step Trainer', '  learn 3276', '  learn 116 "Frostbolt"', '  learn 1296017']);
 	const r = compile(src, pinnedData(['professions.json']));

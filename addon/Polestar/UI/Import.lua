@@ -58,6 +58,7 @@ function IV.PreviewText(info)
 	end
 	out[#out + 1] = info.faction and ns.FactionName(info.faction) or L["Alliance and Horde"]
 	out[#out + 1] = info.license
+	if info.missingSectionAt then out[#out + 1] = format(L["Step %d refers to a missing profession section."], info.missingSectionAt) end
 	return table.concat(out, DOT)
 end
 

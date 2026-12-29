@@ -222,6 +222,17 @@ fn learn_of_a_spell_a_skill_line_teaches_in_the_client_build_takes_its_client_na
 }
 
 #[test]
+fn a_named_learn_without_recipe_data_suggests_how_to_supply_a_missing_source() {
+	let learn = "  learn 7934 \"Anti-Venom\"";
+	let src = guide_text(&["step Manual", learn, &format!("{learn} item 6454"), "  craft 7934 \"Anti-Venom\" x1"]);
+	let r = compile_with(&src, &pinned_data("verbs-no-recipe", &["professions.json"]));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let hints: Vec<_> = r.diag.warnings().into_iter().filter(|d| d.hint.is_some()).map(|d| d.line as usize).collect();
+	assert_eq!(hints, [line_of(&src, learn)]);
+	assert_match(&r.text, r"spellbook.*`item <id>`.*`npc <id>`");
+}
+
+#[test]
 fn without_professions_json_a_recipe_learn_still_errors_while_a_class_spell_or_comprehend_scroll_stays_quiet() {
 	let src = guide_text(&["step Trainer", "  learn 3276", "  learn 116 \"Frostbolt\"", "  learn 1296017"]);
 	let r = compile_with(&src, &pinned_data("verbs-pinned-no-professions", &["professions.json"]));

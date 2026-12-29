@@ -1529,6 +1529,18 @@ ns.UI.GuideFrame.Part(function(GF)
 					end
 				end
 			end
+			-- A later goal can take the focus from an optional vendor. Keep the vendor's own row here.
+			for i = 1, m.optional and #m.optional or 0 do
+				ni = ni + 1
+				local g, r = m.optional[i], itemRow(f, ni)
+				GF.PaintGoalRow(r, g, g.status == "active", #list == 0)
+				if not compact and g.npcName and g.status == "active" then
+					local sub = r.Sub:IsShown() and r.Sub:GetText() or g.map and UI.MapName(g.map)
+					UI.SetCounted(r.Sub, hexed("npc", g.npcName) .. (sub and DOT .. sub or ""))
+					r.Sub:Show()
+				end
+				list[#list + 1] = r
+			end
 			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
 			paintSpawns(f, 16, compact)
 			local bs = m.bagShort
