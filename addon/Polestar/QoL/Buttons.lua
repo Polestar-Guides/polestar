@@ -2156,7 +2156,7 @@ local function addHereGoals(qdb, skip)
 	for _, v in ipairs(E.GetWhileHereList()) do
 		local rv = E.AlongGoal(v.step, v.index) or v
 		local raisers = TL.raisedMobs(v, rv, qdb)
-		if v ~= skip and (v.t == "kill" or v.t == "collect" or raisers) and QoL.Open(v) then
+		if v ~= skip and mobGoal(v, rv, qdb) and QoL.Open(v) then
 			newGoal(raisers and "kill" or v.t, v.step, v.index)
 			addGoalNames(v, rv, qdb)
 		end

@@ -23994,14 +23994,16 @@ end
 -- calls its target up (`summonItem`) or a beast to tame. Found by the NPC,
 -- not the line: the Codex and the quest database need not list the
 -- objectives in one order. Nil without the Codex or such an objective.
-function Own.objectiveUseItem(q, npc)
+-- summon: the item that calls the target up instead.
+function Own.objectiveUseItem(q, npc, summon)
 	local X = ns.Codex
 	local rec = X and X.Quest and X.Quest(q)
 	for _, o in ipairs(rec and rec.objectives or NONE) do
-		if o.type == "kill" and o.id == npc and type(o.useItem) == "number" and o.useItem > 0 and not o.summonItem and not o.tame then
-			local name = ns.Names.Item(o.useItem)
-			local item = not name and X.Item and X.Item(o.useItem)
-			return o.useItem, name or (item and item.name) or nil
+		local id = o.type == "kill" and o.id == npc and not o.tame and (summon and o.summonItem or not summon and not o.summonItem and o.useItem)
+		if type(id) == "number" and id > 0 then
+			local name = ns.Names.Item(id)
+			local item = not name and X.Item and X.Item(id)
+			return id, name or (item and item.name) or nil
 		end
 	end
 	return nil
@@ -24054,6 +24056,24 @@ function Own.objectiveGoal(q, line, o, routeGuide)
 		-- NPC's places, as Lookup's step words it.
 		local use, useName = Own.objectiveUseItem(q, ob.id)
 		if use then goal.t, goal.item, goal.itemName = "use", use, useName end
+		-- A target that only rises from other mobs: those are the ones to find.
+		local raisers = Q.GetObjectiveRaisers and Q.GetObjectiveRaisers(q, line)
+		if raisers then
+			local from, spawns = {}, {}
+			for i, r in ipairs(raisers) do
+				local n = Q.GetNpc(r.id)
+				from[i] = { npc = r.id, npcName = r.name or (n and n.name) }
+				for _, sp in ipairs(n and n.spawns or NONE) do spawns[#spawns + 1] = sp end
+			end
+			goal.fromNpcs = from
+			if spawns[1] then at = { spawns = spawns } end
+			local item, itemName = Own.objectiveUseItem(q, ob.id, true)
+			if item then
+				goal.t, goal.item, goal.itemName, goal.npc, goal.target = "use", item, itemName, nil, nil
+			else
+				goal.npc, goal.target = from[1].npc, from[1].npcName
+			end
+		end
 	elseif ob and ob.kind == "talk" then
 		-- A story to hear or an item to show (The True Masters' Ragged John, #2543): Talk to.
 		at = Q.GetNpc(ob.id)
