@@ -212,6 +212,30 @@
 			],
 			"note": "WRIGGLE. (97583): the slime takes the sludge once a dance has caught its attention. Source: the quest's own text (\"If it seems tired, try dancing with it again to catch its attention\"). #4046's sweep of the quests done with an emote."
 		},
+		"5301": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 11177 },
+					"fact": "If Okothos Ironrager has no quest, speak to Krathok Moltenfist in Orgrimmar and choose Armorsmith. His choices appear at Blacksmithing 225 if you have no specialization.",
+					"confidence": "medium"
+				}
+			],
+			"note": "#7350: casual found that choosing a specialization at Krathok first opened the Armorsmith quest. Forever server data (2026-10-14) has Krathok (11176) offer Armorsmith on menu 3187, option 0, at skill 164 rank 225 without either specialization (9787 or 9788). The quest itself lists rank 200."
+		},
+		"5302": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 11178 },
+					"fact": "If Borgosh Corebender has no quest, speak to Krathok Moltenfist in Orgrimmar and choose Weaponsmith. His choices appear at Blacksmithing 225 if you have no specialization.",
+					"confidence": "medium"
+				}
+			],
+			"note": "#7350: casual found that choosing a specialization at Krathok first opened the Armorsmith quest. Forever server data (2026-10-14) has Krathok (11176) offer Weaponsmith on menu 3187, option 1, at skill 164 rank 225 without either specialization (9787 or 9788). The quest itself lists rank 200."
+		},
 		"5527": {
 			"kinds": [{ "kind": "delayed-offer", "confidence": "high" }],
 			"params": [{ "kind": "delayed-offer", "npc": 11801, "enter": 429 }],
