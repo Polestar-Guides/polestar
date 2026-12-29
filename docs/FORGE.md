@@ -548,10 +548,11 @@ again after the shared route re-gates the shared guides by the starts that take 
 on every guide it writes, so the old list never comes back.
 
 Three kinds move what a step holds; the writer applies them after the others, so a tip or `when` a
-record sets on a goal's step goes with it. `follows` puts the anchored goal line right after the
-first line of that goal in the guide: the order inside a step (Commander Althea's optional hand-in
-after Sirra Von'Indi's chain on the last Darkshire stop, so the town hall is visited once, not
-twice), or a goal moved into another step there; a step left with no goal goes. `split` makes the
+record sets on a goal's step goes with it. `follows` puts the anchored goal line right after
+that goal in its own step, or, when its step does not hold it, after the first line of that goal in
+the guide: the order inside a step (Commander Althea's optional hand-in after Sirra Von'Indi's chain
+on the last Darkshire stop, so the town hall is visited once, not twice), or a goal moved into
+another step there; a step left with no goal goes. `split` makes the
 anchored goal and the lines after it in its step a step of their own right after it, titled
 `split.title` (with `split.tip`), repeating the step's `only` and `when` lines and the zone it is in
 there: a town stop split in walking order, or hand-ins cut off a later stop, which `step` then moves.

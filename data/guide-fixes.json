@@ -26398,6 +26398,53 @@
 				}
 			],
 			"issue": 7078
+		},
+		{
+			"id": "barrens-crossroads-gazrog-before-the-inn",
+			"faction": "Horde",
+			"at": {
+				"quest": 869,
+				"goal": "accept",
+				"guide": "forever/horde/02-the-barrens"
+			},
+			"follows": {
+				"quest": 844,
+				"goal": "accept"
+			},
+			"note": "Gazrog stands between Sergra and the inn. The first Crossroads stop for Tauren, Undead and Skyborne went past him to the innkeeper and Helbrim, then back to him, then to the tower. Taken right after Sergra's quest, the walk from Sergra to Devrak is about 153 yd in straight lines instead of 224. Orcs and Trolls have this order in their own step.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "A player's Undead Priest at the Crossroads (0.5.1): the step went past Gazrog to the innkeeper, then back to him."
+				},
+				{
+					"kind": "client",
+					"ref": "npcs.json, map 1413: Sergra Darkthorn 3338, Gazrog 3464, Innkeeper Boorand Plainswind 3934, Apothecary Helbrim 3390, Devrak 3615"
+				}
+			],
+			"pr": 7436
+		},
+		{
+			"id": "barrens-crossroads-gazrog-tip",
+			"faction": "Horde",
+			"at": {
+				"quest": 870,
+				"goal": "accept",
+				"guide": "forever/horde/02-the-barrens"
+			},
+			"tip": "The Crossroads is your base for this guide. Everyone you need stands within a few steps of the inn: Sergra first, Gazrog on the way to the Innkeeper, Helbrim by the north gate, then up the tower to Devrak, the wind rider master, Thork and Darsok, and Tonga at the south gate on the way out.",
+			"note": "The tip names the people in the order the step takes them, with Gazrog before the inn (barrens-crossroads-gazrog-before-the-inn). Anchored on Tonga's quest, which only this stop takes.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "A player's Undead Priest at the Crossroads (0.5.1): the step went past Gazrog to the innkeeper, then back to him."
+				},
+				{
+					"kind": "client",
+					"ref": "npcs.json, map 1413: Sergra Darkthorn 3338, Gazrog 3464, Innkeeper Boorand Plainswind 3934, Apothecary Helbrim 3390, Devrak 3615"
+				}
+			],
+			"pr": 7436
 		}
 	]
 }

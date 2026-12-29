@@ -261,6 +261,50 @@ fn northshire_abbey_takes_mcbrides_follow_ups_before_brother_paxton() {
 	assert_eq!(after.lines().count(), before.lines().count(), "lines move, none is added or dropped");
 }
 
+// The first Crossroads stop went from Sergra past Gazrog to the innkeeper and Helbrim, then back to Gazrog. Every race now takes
+// Raptor Thieves right after Sergra's quest: Orcs and Trolls did so already, in a step of their own that must stay as it is.
+#[test]
+fn the_first_crossroads_stop_takes_gazrogs_quest_on_the_way_to_the_inn() {
+	let file = "forever/horde/02-the-barrens.guide".to_string();
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+		r["id"].as_str().is_some_and(|id| id.starts_with("barrens-crossroads-gazrog"))
+	}).collect::<Vec<_>>() });
+	let goal = |l: &str| l.split("--").next().unwrap().trim().to_string();
+	let stops = |text: &str| -> Vec<String> { text.split("\nstep ").filter(|s| s.lines().any(|l| goal(l) == "accept 869")).map(str::to_string).collect() };
+	let goals = |step: &str| -> Vec<String> { step.lines().map(goal).filter(|l| ["accept", "turnin", "sethome", "getfp"].contains(&l.split(' ').next().unwrap())).collect() };
+	// The stop as the route build wrote it, so the test still reads after the seed carries the records.
+	let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(&file)).unwrap().replace("\r\n", "\n");
+	let gazrog = "  accept 869                          -- Gazrog\n";
+	let base = seed.find("  label crossroads\n").unwrap();
+	let mut before = seed[base..].replacen(gazrog, "", 1);
+	let flight = before.find("  getfp \"Crossroads\"\n").unwrap();
+	before.insert_str(flight, gazrog);
+	let before = format!("{}{before}", &seed[..base]);
+	let mut tree = BTreeMap::from([(file.clone(), before.clone())]);
+	let write =
+		|tree: &mut BTreeMap<String, String>| apply(tree, std::slice::from_ref(&file), &HashSet::from([844, 869, 870]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let rows = write(&mut tree);
+	assert!(rows.len() == 2 && rows.iter().all(|r| r.state == "applied"), "{rows:?}");
+	let after = tree[&file].clone();
+	let (old, new) = (stops(&before), stops(&after));
+	assert_eq!((old.len(), new.len()), (2, 2), "both stops keep the quest");
+	assert_eq!(new[0], old[0], "the Orc and Troll stop does not change");
+	assert_eq!(goals(&new[1])[..4], ["turnin 842 only Tauren,Undead,Skyborne", "accept 844", "accept 869", "sethome \"The Crossroads\" npc 3934"]);
+	let sorted = |step: &str| {
+		let mut all = goals(step);
+		all.sort();
+		all
+	};
+	assert_eq!(sorted(&new[1]), sorted(&old[1]), "no goal is added or lost");
+	let tip = new[1].lines().find(|l| l.trim_start().starts_with("tip ")).unwrap();
+	let named: Vec<usize> = ["Sergra", "Gazrog", "Innkeeper", "Helbrim", "Devrak", "Thork", "Darsok", "Tonga"].iter().map(|n| tip.find(n).unwrap()).collect();
+	assert!(named.is_sorted(), "the tip names them in the step's order: {tip}");
+	write(&mut tree);
+	assert_eq!(tree[&file], after, "a second write changes nothing");
+}
+
 #[test]
 fn stone_circle_is_outside_livs_workshop_for_both_factions() {
 	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
