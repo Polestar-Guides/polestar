@@ -102,6 +102,11 @@ test("Warlord's Command starts from the orders Warlord Goretooth hands over, ope
 	assert.match(step.fact, /from your bags/);
 });
 
+test("Gilliwigs and Kor'gar in Powderfuse Port are neutral vendors for both factions (#7380)", () => {
+	assert.equal(corrections.npcs[260559].set.faction, 'AH');
+	assert.equal(corrections.npcs[260565].set.faction, 'AH');
+});
+
 test('Goblin Lockpicks is a one-talk hand-in at Veenix, only while The Horn of Xelthos is in the log (#3161, #3213)', () => {
 	assert.equal(corrections.quests[78270].set.direct, true);
 	const [step] = require('../data/mechanics-public.json').quests[78270].steps;

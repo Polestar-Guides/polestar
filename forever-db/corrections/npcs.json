@@ -3291,8 +3291,21 @@
 		],
 		"note": "Tallow Sparksocket is a stable master (the title under the name reads \"Stable Master\"), but the merged data had no stable master role for this Forever NPC, so Nearby's stable master search passed over it and named one on another continent (#2010)."
 	},
+	"260559": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#7380"
+			}
+		],
+		"note": "Gilliwigs (npc 260559), the Trade Goods vendor at Powderfuse Port (map 2548, ~79.3,54.6), is neutral: a Horde character sees him green and can open his shop, which sells Mild Spices (2678) (#7380). The Codex marked him Alliance-only."
+	},
 	"260565": {
 		"set": {
+			"faction": "AH",
 			"spawns": {
 				"2548": {
 					"f": "l",
@@ -3313,9 +3326,13 @@
 			{
 				"kind": "in-game-check",
 				"ref": "#2691"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#7380"
 			}
 		],
-		"note": "Kor'gar (npc 260565), the engineering supplies vendor at Powderfuse Port in the Riverglades, stands at 77.6,50.95. The merged data gave him eight points around the port, 76.98-78.64,50.93-54.75, and the Engineering guide's Schematic: Thorium Tube led to one of them, 77.96,52.59, where he is not (#2691)."
+		"note": "Kor'gar (npc 260565), the engineering supplies vendor at Powderfuse Port in the Riverglades, stands at 77.6,50.95. The merged data gave him eight points around the port, 76.98-78.64,50.93-54.75, and the Engineering guide's Schematic: Thorium Tube led to one of them, 77.96,52.59, where he is not (#2691). He is neutral and shows green to Horde (#7380), but the Codex marked him Alliance-only."
 	},
 	"265756": {
 		"set": {
