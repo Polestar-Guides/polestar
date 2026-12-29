@@ -115,7 +115,8 @@ local function unsetValue(key)
 		return leaf == "bg" or leaf == "border" or leaf == "pos" or leaf == "point"
 	end
 	if key:find("^guideWindow%.") then
-		return key == "guideWindow.bgOpacity" or key == "guideWindow.tipPadding" or key:find("Space$") or key:find("RowHeight$")
+		return key == "guideWindow.bgOpacity" or key == "guideWindow.tipPadding" or key == "guideWindow.progressHeight"
+			or key:find("Space$") or key:find("RowHeight$")
 	end
 	return key == "ui.accent" or key == "ui.optionsSize" or key == "nav.pinBacking"
 		or key == "groupFinder.panelWidth" or key == "rares.ignored"
