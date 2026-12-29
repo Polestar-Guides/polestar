@@ -202,3 +202,97 @@ emit(out)`,
 	assert.doesNotMatch(out.sep, /Options_HorizontalDivider/, 'separators are plain lines');
 	assert.doesNotMatch(out.barLit, /Options_List_Active/, "the bar's checked toggles lit in the accent");
 });
+
+test('Forever guide progress bar: keeps framed default (12px) and supports Thickness, Colour, and Percent', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+Polestar.UI.LoadOptions()
+local GF = Polestar.UI.GuideFrame
+GF.Layout(); if GF.Render then GF.Render() end; stub.advance(0.2)
+local foot = GF.parts.foot
+local b = foot.Status
+assert(b and b:IsShown(), "expected Forever framed status bar")
+b:SetWidth(200)
+GF.PaintStatus(0.68, "68%")
+
+local function fillSnap()
+	local k = b.psSkin and b.psSkin.kit or {}
+	local t = k.statusFill
+	local r, g, bc, a = t:GetVertexColor()
+	return {
+		h = b:GetHeight(),
+		insidePct = b.Pct:IsShown(),
+		outsidePct = foot.Pct:IsShown(),
+		tex = t:GetTexture() or "",
+		rgb = { r, g, bc, a },
+	}
+end
+
+local def = fillSnap()
+
+local rows = {}
+for _, c in ipairs(Polestar.UI.Options.AllControls()) do
+	if c.key then rows[c.key] = c end
+end
+local sr, sg, sb = rows["guideWindow.progressColor"].shown()
+local optForever = {
+	hDisabled = rows["guideWindow.progressHeight"].disabled and rows["guideWindow.progressHeight"].disabled() or false,
+	cDisabled = rows["guideWindow.progressColor"].disabled and rows["guideWindow.progressColor"].disabled() or false,
+	pDisabled = rows["guideWindow.progressPct"].disabled and rows["guideWindow.progressPct"].disabled() or false,
+	hGet = rows["guideWindow.progressHeight"].get(),
+	cShown = { sr, sg, sb },
+}
+
+Polestar.Set("guideWindow.progressHeight", 5)
+stub.advance(0.1)
+GF.PaintStatus(0.68, "68%")
+local slim = fillSnap()
+
+Polestar.Set("guideWindow.progressColor", { 0.8, 0.65, 0.3 })
+stub.advance(0.1)
+local tinted = fillSnap()
+
+Polestar.Set("guideWindow.progressColor", false)
+stub.advance(0.1)
+local resetColor = fillSnap()
+
+Polestar.Set("guideWindow.progressPct", false)
+stub.advance(0.1)
+local noPct = fillSnap()
+
+Polestar.Set("guideWindow.progressHeight", false)
+Polestar.Set("ui.skin", "polestar")
+stub.advance(0.2)
+local polestarDefaultH = rows["guideWindow.progressHeight"].get()
+
+emit({ def = def, optForever = optForever, slim = slim, tinted = tinted, resetColor = resetColor, noPct = noPct, polestarDefaultH = polestarDefaultH })`,
+	}).emitted;
+
+	assert.equal(out.def.h, 12, 'default Forever bar height is 12px');
+	assert.equal(out.def.insidePct, true, 'default 12px bar shows percent inside');
+	assert.equal(out.def.outsidePct, false, 'default 12px bar hides outside percent');
+	assert.match(out.def.tex, /Legacy-Progressbar-Fill/, 'default Forever fill uses native atlas texture');
+
+	assert.equal(out.optForever.hDisabled, false, 'Thickness is enabled on Forever');
+	assert.equal(out.optForever.cDisabled, false, 'Colour is enabled on Forever');
+	assert.equal(out.optForever.pDisabled, false, 'Percent is enabled on Forever');
+	assert.equal(out.optForever.hGet, 12, 'Thickness slider reports 12px default on Forever');
+	assert.ok(out.optForever.cShown[1] > out.optForever.cShown[0] && out.optForever.cShown[1] > out.optForever.cShown[2], 'Colour swatch shows green default on Forever');
+
+	assert.equal(out.slim.h, 5, 'Forever bar shrinks to 5px');
+	assert.equal(out.slim.insidePct, false, 'thin (<10px) bar hides inside percent');
+	assert.equal(out.slim.outsidePct, true, 'thin (<10px) bar moves percent beside the bar');
+
+	assert.match(out.tinted.tex, /UI-StatusBar/, 'custom colour uses bright UI-StatusBar fill for accurate tint');
+	assert.ok(near(out.tinted.rgb[0], 0.8) && near(out.tinted.rgb[1], 0.65) && near(out.tinted.rgb[2], 0.3), 'custom colour tints Forever fill');
+
+	assert.match(out.resetColor.tex, /Legacy-Progressbar-Fill/, 'clearing colour restores native Forever atlas fill');
+	assert.ok(near(out.resetColor.rgb[0], 1) && near(out.resetColor.rgb[1], 1) && near(out.resetColor.rgb[2], 1), 'clearing colour restores neutral tint');
+
+	assert.equal(out.noPct.insidePct, false);
+	assert.equal(out.noPct.outsidePct, false);
+
+	assert.equal(out.polestarDefaultH, 3, 'Polestar house skin keeps 3px default height');
+});

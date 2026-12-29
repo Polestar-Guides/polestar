@@ -354,7 +354,7 @@ GF.Part(function(GF)
 		barTextSize = 1, stepNumberSize = 1, titleSize = 1, goalSize = 1, detailSize = 1, noteSize = 1, upSize = 1,
 		outline = "outline", padding = 0, rowSpacing = 0, lineSpacing = 0, glyphSize = 1, checkSize = 1,
 		targetBar = true, targetBarColor = false, targetBarWidth = 2,
-		progress = true, progressPct = true, progressHeight = 3, progressColor = false, pace = true,
+		progress = true, progressPct = true, progressHeight = false, progressColor = false, pace = true,
 		-- The XP row's own line (#3304) and the Still to do rows (#3303): each
 		-- off on its own, without compact mode.
 		xpLine = true, stillToDo = true,

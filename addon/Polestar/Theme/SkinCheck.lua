@@ -237,6 +237,9 @@ local function presetValue(path, v, skinOk)
 	local d = ns.GetDefault and ns.GetDefault(path)
 	if d == nil then return nil, format("preset: Polestar has no setting %q", path) end
 	if d == false and type(v) ~= "boolean" then
+		if type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge then
+			return v
+		end
 		local c = specColor(v)
 		if not c then return nil, format("preset.%s must be false or a colour", path) end
 		return c

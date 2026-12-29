@@ -1726,7 +1726,13 @@ local function paintFill(b)
 		t:Hide()
 		return
 	end
-	draw(t, kit, kit.status.fill, 0, share, 0, 1)
+	local c = b.psColor
+	if c then
+		file(t, CLASSIC.statusFill[1])
+		Theme.TintArt(t, c[1], c[2], c[3], 1)
+	else
+		draw(t, kit, kit.status.fill, 0, share, 0, 1)
+	end
 	t:ClearAllPoints()
 	t:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
 	t:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
@@ -1777,7 +1783,8 @@ function Theme.KitStatus(b)
 		b:SetStatusBarTexture(CLASSIC.statusFill[1])
 		fill = b:GetStatusBarTexture()
 		fill:SetTexCoord(0, 1, 0, 1)
-		Theme.TintArt(fill, 1, 0.82, 0, 1)
+		local c = b.psColor
+		if c then Theme.TintArt(fill, c[1], c[2], c[3], 1) else Theme.TintArt(fill, 1, 0.82, 0, 1) end
 		file(b.Bg, Theme.Media("white"))
 		Theme.TintArt(b.Bg, 1, 1, 1, 0.1)
 	else
@@ -1787,7 +1794,7 @@ function Theme.KitStatus(b)
 		b:SetStatusBarTexture(CLASSIC.statusFill[1])
 		fill = b:GetStatusBarTexture()
 		fill:SetTexCoord(0, 1, 0, 1)
-		local c = kit.status.color
+		local c = b.psColor or kit.status.color
 		Theme.TintArt(fill, c[1], c[2], c[3], 1)
 		file(b.Bg, Theme.Media("white"))
 		Theme.TintArt(b.Bg, 0, 0, 0, 0.5)

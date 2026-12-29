@@ -484,10 +484,23 @@ end
 
 local function accentNow() return Theme.Color("accent") end
 local function accentSource() return L["Accent"] end
--- Polestar's own progress line, which the game's looks (Theme.GameSkin) swap for the game's status bar: its
--- thickness, colour and percent are off there, and say why (#4317: Thickness did nothing in WoW Forever).
-local function gameBar() return Theme.GameSkin() and true or false end
-local function gameBarWhy() return L["The game's looks keep their own bar."] end
+local function progressHeightNow()
+	return tonumber(look("progressHeight")) or (Theme.GameSkin() and (Theme.Kit() and 12 or 14) or 3)
+end
+local function progressColorNow()
+	if Theme.GameSkin() then
+		local kit = Theme.Kit()
+		if not kit then return 0.91, 0.722, 0 end
+		if kit.source == "atlas" then return 0.13, 0.65, 0.13 end
+		if kit.source == "retail" then return 1, 0.82, 0 end
+		local c = kit.status and kit.status.color
+		if c then return c[1], c[2], c[3] end
+	end
+	return Theme.Color("accent")
+end
+local function progressColorSource()
+	return Theme.GameSkin() and L["Theme"] or L["Accent"]
+end
 
 -- A row's `disabled` while a guide window setting is off (look(key) == false).
 -- The rows under their parent are children now; other branches' rows (Tab style)
@@ -931,14 +944,15 @@ local SPECS = {
 		{ kind = "toggle", key = "guideWindow.progress", label = L["Progress bar"], new = NEW,
 			help = L["The guide's progress at the bottom of the window."], search = "progress, bar, percent, footer, completion",
 			children = {
-				{ kind = "slider", key = "guideWindow.progressHeight", label = L["Thickness"], min = 1, max = 12, step = 1, format = px, new = NEW,
-					help = L["The guide's progress at the bottom of the window: its thickness. The game's looks keep their own bar."],
-					search = "progress, progress bar, bar, footer, completion, thickness, height, thicker, thinner, progress line", disabled = gameBar, offWhy = gameBarWhy },
+				{ kind = "slider", key = "guideWindow.progressHeight", label = L["Thickness"], min = 1, max = 14, step = 1, format = px, new = NEW,
+					help = L["The guide's progress at the bottom of the window: its thickness. Unset, it follows the active skin."],
+					search = "progress, progress bar, bar, footer, completion, thickness, height, thicker, thinner, progress line",
+					get = progressHeightNow, set = function(v) ns.Set("guideWindow.progressHeight", v) end },
 				{ kind = "color", key = "guideWindow.progressColor", label = L["Colour"], new = NEW,
-					help = L["Its own colour; unset, the accent."],
-					search = "progress colour, fill colour, bar colour", shown = accentNow, source = accentSource, disabled = gameBar, offWhy = gameBarWhy },
+					help = L["Its own colour; unset, the skin's default."],
+					search = "progress colour, fill colour, bar colour", shown = progressColorNow, source = progressColorSource },
 				{ kind = "toggle", key = "guideWindow.progressPct", label = L["Percent"], new = NEW,
-					help = L["The percent beside the progress bar."], search = "percent, number, percentage", disabled = gameBar, offWhy = gameBarWhy },
+					help = L["The percent on or beside the progress bar."], search = "percent, number, percentage" },
 			} },
 		{ kind = "toggle", key = "guideWindow.xpLine", label = L["XP line"], new = "0.4.3",
 			help = L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."],
