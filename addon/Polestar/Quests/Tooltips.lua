@@ -258,16 +258,16 @@ ns.On("GUIDE_CHANGED", function() ahead = nil end)
 -- TABS_CHANGED comes after every goal tick too (each kill): only a tab opened,
 -- closed, on another live step or complete, or a guide put in its place
 -- (Guides.Replace, Engine.ReloadTab), builds the ahead list again, and the bags
--- show it.
+-- show it. The active tab's live step is STEP_CHANGED's, left out here.
 local tabSig
 local function aheadAgain()
 	ahead = nil
 	if Q.RedrawBagMarks then Q.RedrawBagMarks() end
 end
-ns.On("TABS_CHANGED", function()
+ns.On("TABS_CHANGED", function(_, active)
 	local E, sig = ns.Engine, {}
 	for i, t in ipairs(E and E.TabLiveSteps and E.TabLiveSteps() or {}) do
-		sig[i] = tostring(t.guide) .. ":" .. tostring(t.live)
+		sig[i] = tostring(t.guide) .. (i == active and "" or ":" .. tostring(t.live))
 	end
 	sig = table.concat(sig, ",")
 	if sig == tabSig then return end
