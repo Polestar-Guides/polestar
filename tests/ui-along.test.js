@@ -162,3 +162,73 @@ test('held along-until step past its stop label drops untilStep and shows "Along
 	assert.equal(afterUntil, false, 'held along step past stop label must not report stale untilStep');
 	assert.equal(afterLabel, 'Along the way');
 });
+
+// The tooltip of the first along row, hovered.
+const HOVER = `
+	stub.RunScript(GF.alongRows[1], "OnEnter")
+	emit(GameTooltip.lines)
+`;
+
+test('hovering an Along the way row shows its step\'s tip, not with Step tips off', () => {
+	const along = `{
+		{ index = 1, title = "Assassin's Contract", note = "A random event: skip it if you don't see it.", goals = {
+			{ t = "collect", item = 3668, index = 1, text = "Assassin's Contract", map = 1424, x = 50, y = 58 },
+		} },
+	}`;
+	const [, on] = alongRows(along, HOVER);
+	assert.deepEqual(on.slice(0, 3), ['Assassin\'s Contract', 'A random event: skip it if you don\'t see it.', 'Click to point the arrow here']);
+	const [, off] = alongRows(along, `Polestar.Set("ui.showNotes", false)\n${HOVER}`);
+	assert.deepEqual(off.slice(0, 2), ['Assassin\'s Contract', 'Click to point the arrow here']);
+});
+
+test('a reused Along the way row drops the tip of the step it showed before', () => {
+	const goal = '{ t = "collect", quest = 496, oi = 1, item = 3476, index = 1, text = "Gray Bear Tongue" }';
+	const [, lines] = alongRows(`{ { index = 1, title = "Bears", note = "Old tip.", goals = { ${goal} } } }`, `
+		E.GetAlong = function() return { { index = 2, title = "Spiders", goals = { ${goal} } } } end
+		GF.Update()
+		${HOVER}
+	`);
+	assert.equal(lines[0], 'Spiders');
+	assert.ok(!lines.includes('Old tip.'));
+});
+
+test('an objective listed twice keeps the first tip there is', () => {
+	const goal = '{ t = "collect", quest = 496, oi = 1, item = 3476, index = 1, text = "Gray Bear Tongue" }';
+	const [, lines] = alongRows(`{
+		{ index = 1, title = "Bears", goals = { ${goal} } },
+		{ index = 2, title = "More bears", note = "They roam the hills.", goals = { ${goal} } },
+	}`, HOVER);
+	assert.deepEqual(lines.slice(0, 2), ['Bears', 'They roam the hills.']);
+});
+
+test('the Engine lists an along step with its tip, and the row shows it', () => {
+	const [note, lines] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local w = stub.world
+			w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+			w.moveTo(1429, 48.5, 42.5)
+			w.accept(33, { { text = "Tough Wolf Meat: 1/8", type = "item", required = 8, have = 1 } }, "Wolves Across the Border")
+			w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
+			Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			assert(Polestar.RegisterGuide({ id = "test/along-tip", pack = "test", title = "Along Tip", minLevel = 1, maxLevel = 10, steps = {
+				{ title = "Wolves", along = true, note = "Wolves roam the whole forest.", goals = {
+					{ t = "collect", quest = 33, oi = 1, item = 750, itemName = "Tough Wolf Meat", count = 8 },
+				} },
+				{ title = "Vermin", goals = {
+					{ t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = 10, map = 1429, x = 47, y = 35 },
+				} },
+			} }))
+			local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
+			assert(E.SetGuide("test/along-tip"))
+			stub.advance(1)
+			GF.Update()
+			emit(E.GetAlong()[1].note or false)
+			${HOVER}
+		`,
+	}).emitted;
+	assert.equal(note, 'Wolves roam the whole forest.');
+	assert.deepEqual(lines.slice(0, 2), ['Wolves', 'Wolves roam the whole forest.']);
+});

@@ -19781,11 +19781,12 @@ end
 
 -- The open goals of the along steps behind the live step (Own.alongListed),
 -- in step order, then those of the quests the player pinned (Own.pinGoals):
--- { { index = step, title, untilStep, goals = { goal view, ... } }, ... };
+-- { { index = step, title, note, untilStep, goals = { goal view, ... } }, ... };
+-- `note`: the step's tip, or nil (an along step has no card to show it on);
 -- `untilStep`: an `along until` step's labelled step (the window's "Along
 -- the way, until step N"); a pinned quest's entry has `pin` (the quest) and
 -- no index, each goal view its `step` (Engine.AimAlong, Engine.AlongGoal).
--- Notes are left out; a step or quest with nothing open is not listed.
+-- `note` goals are left out; a step or quest with nothing open is not listed.
 function Engine.GetAlong()
 	local out = {}
 	if not guide then return out end
@@ -19805,7 +19806,7 @@ function Engine.GetAlong()
 			end
 			if #goals > 0 then
 				local untilStep = listed ~= "held" and type(step.along) == "string" and Own.marksOf().labels[step.along] or nil
-				out[#out + 1] = { index = s, title = step.title, untilStep = untilStep, goals = goals }
+				out[#out + 1] = { index = s, title = step.title, note = step.note, untilStep = untilStep, goals = goals }
 			end
 		end
 	end

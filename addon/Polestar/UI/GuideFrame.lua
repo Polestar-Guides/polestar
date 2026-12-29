@@ -2573,6 +2573,8 @@ GF.Part(function(GF)
 		end))
 		r:SetScript("OnEnter", function(self)
 			local lines = {}
+			-- The along step's tip: the step has no card of its own to show it on.
+			if self.psNote and ns.Get("ui.showNotes") then lines[#lines + 1] = { self.psNote, Theme.TipColor("text") } end
 			if self.psPlace then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
 			if self.psAlongPlace then GF.MapTip(lines, self.psAlongPlace) end
 			if self.psPin then lines[#lines + 1] = { L["Pinned by you. Right-click to unpin."], Theme.Color("textDim") } end
@@ -3226,7 +3228,8 @@ GF.Part(function(GF)
 	-- lists itself (the same quest objective, or the same kill or item for the
 	-- same quest) is not said twice. An objective that several along steps or a
 	-- pinned quest list with the same count is one row: the first, which takes a
-	-- later one's pin, and its step, goal and place when it has no place itself.
+	-- later one's pin, its step's tip when it has none, and its step, goal and
+	-- place when it has no place itself.
 	-- When every row is of `along until` steps ending at one step, the heading
 	-- says so: "Along the way, until step 30" (#942: an along step has no card
 	-- of its own).
@@ -3234,7 +3237,7 @@ GF.Part(function(GF)
 		for i = 1, #alongRows do
 			local r = alongRows[i]
 			r:Hide()
-			r.psAlongPlace = nil
+			r.psAlongPlace, r.psNote = nil, nil
 			if r.Close then r.Close:Hide() end
 			r.psPadLabel, r.psPadXLabel, r.psPadX = nil, nil, nil
 		end
@@ -3307,11 +3310,12 @@ GF.Part(function(GF)
 					local kept = key and byKey[key]
 					if kept then
 						kept.pin = kept.pin or s.pin
+						kept.note = kept.note or s.note
 						if place and not kept.place then
 							kept.gv, kept.step, kept.place = gv, gv.step or s.index, place
 						end
 					else
-						kept = { s = s, gv = gv, step = gv.step or s.index, place = place, pin = s.pin }
+						kept = { s = s, gv = gv, step = gv.step or s.index, place = place, pin = s.pin, note = s.note }
 						list[#list + 1] = kept
 						if key then byKey[key] = kept end
 					end
@@ -3328,6 +3332,7 @@ GF.Part(function(GF)
 				r.psStep, r.psGoal, r.psTitle, r.psPin, r.psBehind, r.psQuest = e.step, gv.index, s.title or UI.GoalLine(gv), e.pin, nil, gv.quest
 				r.psPlace, r.psCarried, r.psFacts = e.place, nil, nil
 				r.psAlongPlace = e.place and not e.pin and gv or nil
+				r.psNote = e.note ~= "" and e.note or nil
 				r.Icon:SetTexture(Theme.VerbIcon(gv.t))
 				UI.SetCounted(r.Text, UI.GoalLine(gv))
 				r:Show()
