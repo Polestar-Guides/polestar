@@ -13,7 +13,7 @@
 --       handler ("busy"): the GUIDE_CHANGED it fires would call it again.
 --   API.GetProgressSnapshot() -> a detached, versioned active-guide snapshot
 --   API.IsItemNeeded(itemID) -> true | false
---       a quest in the log, or one ahead in the running guide, still asks
+--       a quest in the log, or one ahead in an open guide tab, still asks
 --       for the item (QuestDB.IsItemNeeded, Quests/BagMarks.lua: what
 --       Polestar's own bag marks and item guards go by). For a bag, vendor
 --       or auction addon to ask before the player parts with the item.

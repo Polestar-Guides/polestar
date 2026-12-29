@@ -2,8 +2,9 @@
 -- deleted or sold before the hand-in: a quest in your log (Q.ObjectivesForItem,
 -- the index the item tooltip reads), an item a quest in your log handed you to
 -- carry or use (Q.LogHandsOver: the Enchanted Moonstalker Cloak A Lost Master
--- hands over for Volcor, #5557), or one the running guide has ahead that you
--- have not accepted (Q.IsItemNeededAhead). It goes once the quest is handed in.
+-- hands over for Volcor, #5557), or one an open guide tab has ahead that you
+-- have not accepted (Q.IsItemNeededAhead; a tab not selected too, #7426). It
+-- goes once the quest is handed in.
 -- Abandoning a quest keeps it, as the quest is ahead in the guide again.
 -- So does a guide that has gone past every step for a quest you never accepted:
 -- nothing ahead needs the item, and the mark clears.
@@ -46,7 +47,7 @@ local function isOn()
 	return Q.IsRunning() and ns.Get("qol.questBagMarks") and not ns.Hidden() and true or false
 end
 
--- Whether a quest in the log, or one ahead in the running guide, still asks
+-- Whether a quest in the log, or one ahead in an open guide tab, still asks
 -- for item `itemID`, or a quest in the log handed it over (Q.LogHandsOver: no
 -- objective counts an item a quest gives you to deliver, #5557). Needs only the
 -- quest database: the marks' setting does not turn off the other guards that
