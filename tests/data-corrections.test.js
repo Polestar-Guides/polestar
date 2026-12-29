@@ -604,6 +604,12 @@ test("Henrig Lonebrow's Journal lies where players loot it now, its old spot gon
 	assert.deepEqual(corrections.objects[19861].set.spawns, { 1441: { f: 'e', pts: [[31.29, 28.05]] } });
 });
 
+// #7338: asked for the nearest flight master, the arrow led to Sulhasa. Both are Classic's unused flight masters, with
+// no flight point of the client's within 770 yd.
+test('Sulhasa (14242) and Shaethis Darkoak (1233) are no flight masters (#7338)', () => {
+	for (const id of [14242, 1233]) assert.deepEqual((corrections.npcs[id] || { set: {} }).set.roles, [], `${id}`);
+});
+
 // #2466: the Ancient Egg's world point is inside both The Hinterlands' and Arathi Highlands' map frames, and it was
 // read in Arathi's (81.3,26.2), so the Sunken Temple pick-up guide's collect step led to Hammerfall. Players loot it
 // in The Hinterlands.
