@@ -1854,9 +1854,15 @@ local function nudge(key)
 end
 
 -- The outline every Polestar string is drawn with (ui.fontOutline: "none",
--- "outline", "thick") as font flags: "" | "OUTLINE" | "THICKOUTLINE".
+-- "outline", "thick", "slug", "thickSlug") as font flags: "" | "OUTLINE" |
+-- "THICKOUTLINE" | "OUTLINE, SLUG" | "THICKOUTLINE, SLUG".
 do
-	local OUTLINE_FLAGS = { outline = "OUTLINE", thick = "THICKOUTLINE" }
+	local OUTLINE_FLAGS = {
+		outline = "OUTLINE",
+		thick = "THICKOUTLINE",
+		slug = "OUTLINE, SLUG",
+		thickSlug = "THICKOUTLINE, SLUG",
+	}
 	function Theme.OutlineFlags()
 		return OUTLINE_FLAGS[get("ui.fontOutline")] or ""
 	end
@@ -2551,11 +2557,16 @@ local function paintFont(fs, role, force)
 	scripted[fs] = script or false
 	if script then path = script end
 	if scaled[fs] then size = math.floor(size * scaled[fs] * 2 + 0.5) / 2 end
-	if outlined[fs] then flags = (outlined[fs] == "thick" or flags == "THICKOUTLINE") and "THICKOUTLINE" or "OUTLINE" end
+	local o = outlined[fs]
+	if o then
+		local hasSlug = o == "slug" or o == "thickSlug" or (flags and flags:find("SLUG", 1, true) ~= nil)
+		local thick = o == "thick" or o == "thickSlug" or (flags and flags:find("THICKOUTLINE", 1, true) ~= nil)
+		flags = (thick and "THICKOUTLINE" or "OUTLINE") .. (hasSlug and ", SLUG" or "")
+	end
 	-- Dark ink on an accent fill takes no outline either: a font that follows
 	-- EllesmereUI's brings its OUTLINE, and black round dark glyphs on a
-	-- bright accent smears them (#521). MONOCHROME and the like stay.
-	if flat[fs] and flags then flags = flags:gsub("THICKOUTLINE", ""):gsub("OUTLINE", ""):gsub("^,+", ""):gsub(",+$", ""):gsub(",,+", ",") end
+	-- bright accent smears them (#521). MONOCHROME, SLUG and the like stay.
+	if flat[fs] and flags then flags = flags:gsub("THICKOUTLINE", ""):gsub("OUTLINE", ""):gsub("^[,%s]+", ""):gsub("[,%s]+$", ""):gsub(",[%s,]+", ", ") end
 	local changed = Theme.SetFace(fs, path, size, flags, force)
 	paintShadow(fs)
 	Dot.less[fs] = (not (fs.GetObjectType and fs:GetObjectType() == "EditBox") and not Theme.HasDot(path)) or nil
@@ -2587,11 +2598,12 @@ function Theme.Font(fs, role)
 end
 
 -- Outlined text with a hard shadow, legible over any terrain (the guide
--- window's transparent mode); on = "thick" for the thick outline. Survives
--- theme changes. Asked again for the same outline, the string stays as it is
--- (a font change repaints every string itself: Theme.Refresh).
+-- window's transparent mode); on = "thick" | "slug" | "thickSlug" for those
+-- outline styles. Survives theme changes. Asked again for the same outline,
+-- the string stays as it is (a font change repaints every string itself:
+-- Theme.Refresh).
 function Theme.SetOutline(fs, on)
-	local want = on == "thick" and "thick" or (on and true or nil)
+	local want = (on == "thick" or on == "slug" or on == "thickSlug") and on or (on and true or nil)
 	if outlined[fs] == want and fonted[fs] ~= nil then return end
 	outlined[fs] = want
 	if fonted[fs] then paintFont(fs, fonted[fs]) end
