@@ -1264,7 +1264,7 @@ local slot = GF.RegionFrame("stretch").Row.psOpen
 slot:GetScript("OnUpdate")(slot, 1)
 local b = _G.PolestarOpenProfession
 b:GetScript("OnEnter")(b)
-emit({ words = slot.Label:IsShown(), icon = slot.Icon:GetTexture(), tip = GameTooltip:IsShown() and GameTooltip:GetOwner() == b and GameTooltip.lines[1] or false,
+emit({ words = slot.Label:IsShown(), icon = slot.Icon:GetTexture(), tip = select(2, stub.tip()) == b and stub.tip()[1] or false,
 	glyph = Polestar.Theme.VerbIcon("craft") })`;
 	const out = run(`${ICONS}\nPolestar.Set("ui.compact", true)`, body);
 	assert.equal(out.words, false);

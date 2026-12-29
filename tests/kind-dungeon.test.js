@@ -409,7 +409,7 @@ local function first() for _, r in ipairs(GF.rows) do if r:IsShown() and r.psGoa
 local function tip(r)
 	GameTooltip:Hide(); GameTooltip.lines = {}
 	r:GetScript("OnEnter")(r)
-	local t = GameTooltip:IsShown() and plain(table.concat(GameTooltip.lines or {}, " / ")) or ""
+	local t = plain(table.concat(stub.tip(), " / "))
 	r:GetScript("OnLeave")(r)
 	return t
 end

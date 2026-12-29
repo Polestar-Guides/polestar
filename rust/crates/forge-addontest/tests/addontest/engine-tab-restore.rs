@@ -304,6 +304,7 @@ fn a_tabs_tooltip_counts_its_done_steps_on_hover_and_a_step_change_counts_none()
 		vec![Addon::name("Polestar")],
 		None,
 		r#"
+		Polestar.Set("ui.shortTooltips", false)
 		Polestar.Set("ui.shown", true); flush()
 		E.OpenTab("test/route"); flush()
 		-- play() without its look back: the window stays on the live step, 4.

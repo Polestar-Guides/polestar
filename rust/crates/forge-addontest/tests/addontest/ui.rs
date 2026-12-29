@@ -581,6 +581,7 @@ fn a_click_on_the_header_aims_the_arrow_at_the_group_s_open_goal_through_the_eng
 #[test]
 fn right_click_on_a_quest_line_tick_it_done_or_skip_this_quest_the_banner_undo_or_a_right_click_bring_it_back() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.goal(4, 2).status = "active"
@@ -692,6 +693,7 @@ fn a_quest_line_middle_clicked_opens_the_quest_log_shift_clicked_links_it_in_cha
 		script: format!(
 			"uistub.install()\nstub.login()\nlocal GF, UI, W = Polestar.UI.GuideFrame, Polestar.UI, Polestar.Widgets\nlocal F = PolestarGuideFrame\n{HELPERS}\n{}",
 			r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local C, opened, inserted, typed = Polestar.Compat, {}, {}, {}
 		C.CanOpenQuestLog = function() return true end
 		C.IsOnQuest = function(q) return q == 15 end
@@ -746,6 +748,7 @@ fn a_quest_line_middle_clicked_opens_the_quest_log_shift_clicked_links_it_in_cha
 #[test]
 fn hovering_a_goal_explains_it_detail_quest_npc_location_and_what_clicks_do() {
 	let lines = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.setStep(4)
@@ -775,15 +778,22 @@ fn hovering_a_note_goal_shows_no_redundant_tooltip_2600() {
 		})
 		uistub.setGuide(uistub.elwynn, #g.steps)
 		local function hover(subject)
-			GameTooltip:Hide()
+			W.HideTooltip()
 			GameTooltip.lines = {}
 			stub.RunScript(rowFor(subject), "OnEnter")
-			return { shown = GameTooltip:IsShown() and true or false, lines = #GameTooltip.lines }
+			local card = W.CardShown()
+			return { shown = (card or GameTooltip:IsShown()) and true or false, lines = card and #card.lines or #GameTooltip.lines }
 		end
-		emit({ note = hover("Feed Pet"), detail = hover("Stable") })"#)
+		-- With short tooltips (Polestar's card) and without (the game's tooltip).
+		local short = { note = hover("Feed Pet"), detail = hover("Stable") }
+		Polestar.Set("ui.shortTooltips", false)
+		emit({ short = short, full = { note = hover("Feed Pet"), detail = hover("Stable") } })"#)
 	.remove(0);
-	assert_eq!(out["note"], json!({ "shown": false, "lines": 0 }), "no tooltip on a note row: {out}");
-	assert_eq!(out["detail"]["shown"], true, "a note with a detail keeps its tooltip: {out}");
+	for form in ["short", "full"] {
+		let out = &out[form];
+		assert_eq!(out["note"], json!({ "shown": false, "lines": 0 }), "{form}: no tooltip on a note row: {out}");
+		assert_eq!(out["detail"]["shown"], true, "{form}: a note with a detail keeps its tooltip: {out}");
+	}
 }
 
 // #1247: an accept's tooltip names the level its quest needs (red while the character is below it) and the
@@ -791,6 +801,7 @@ fn hovering_a_note_goal_shows_no_redundant_tooltip_2600() {
 #[test]
 fn an_accept_s_tooltip_shows_the_level_its_quest_needs_and_the_quests_it_still_needs() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.goal(4, 2).status = "active"
@@ -1421,6 +1432,7 @@ fn a_tab_s_close_button_shows_faintly_at_rest_and_in_full_under_the_pointer() {
 #[test]
 fn the_tab_strip_s_tooltips_open_under_their_button_when_the_screen_has_no_room_above_it() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.openTabs(TABS, 1)
 		GameTooltip:SetHeight(60)
 		-- The button's top `gap` under the screen's, in the button's own units.
@@ -1644,6 +1656,7 @@ fn transparent_mode_no_fills_or_borders_outlined_text_chrome_only_while_the_curs
 #[test]
 fn a_goal_with_alternative_trainers_shows_where_it_is_and_cycles_to_the_next() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.openTabs({ { uistub.tailoring, 1 } }, 1)
 		uistub.goal(1, 1).status = "active"
 		uistub.update()
@@ -1890,6 +1903,7 @@ fn non_leveling_guides_name_their_category_and_a_place_only_when_the_guide_has_a
 #[test]
 fn guide_lookup_button_follows_toolbar_skin_and_transparent_chrome_1528() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local nav = GF.parts.nav
 		local B = nav.Lookup
 		assert(type(B) == "table", "the guide window has a Lookup button")
@@ -2103,6 +2117,7 @@ fn by_t<'a>(rows: &'a Value, t: &str) -> Vec<&'a Value> {
 #[test]
 fn profession_reputation_and_achievement_goals_own_colours_icons_progress_bars() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local function snapshot()
 			local out = {}
 			for _, r in ipairs(visibleRows()) do
@@ -2156,6 +2171,7 @@ fn profession_reputation_and_achievement_goals_own_colours_icons_progress_bars()
 #[test]
 fn xp_pace_from_the_qol_tracker_rate_and_time_to_level_hidden_when_off_or_maxed() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, timeToLevel = 3900, maxed = false }
 		Polestar.QoL = {
 			GetXPStats = function() return stats end,
@@ -2198,6 +2214,7 @@ fn xp_pace_from_the_qol_tracker_rate_and_time_to_level_hidden_when_off_or_maxed(
 #[test]
 fn xp_row_puts_boosted_rest_and_the_sleeping_bag_on_their_own_line_that_fits_the_default_width() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, maxed = false }
 		local rest = {}
 		Polestar.QoL = {
@@ -2385,6 +2402,7 @@ fn an_xp_update_that_changes_nothing_in_the_row_does_not_lay_the_window_out_agai
 #[test]
 fn xp_status_ignores_subpixel_height_drift_and_skips_unchanged_redraws() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, maxed = false }
 		local rest = {}
 		local summaryCalls = 0
@@ -3016,6 +3034,7 @@ fn a_gathering_area_goal_s_detail_says_nothing_of_its_farm() {
 #[test]
 fn an_area_objective_says_its_mobs_are_all_over_the_area_and_its_row_button_moves_to_the_next_spot() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		local g = uistub.goal(3, 3)
 		g.spots, g.spread = 12, true

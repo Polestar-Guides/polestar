@@ -695,7 +695,19 @@ GF.Part(function(GF)
 		local lines = {}
 		local id = "  |c" .. Theme.Hex("textMuted") .. "#"
 		local detail = UI.GoalDetail(goal)
-		if detail then lines[#lines + 1] = detail end
+		-- The short form's second line: who and where, on the detail that already names them.
+		local who = goal.npc and (goal.subjectKind == "npc" and goal.subject or goal.npcName) or nil
+		local where = goal.map and goal.x and UI.PlaceLocation(goal) or nil
+		local text = goal.text or ""
+		local told = detail and who and detail:find(who, 1, true)
+		-- "from Marin Noggenfogger" says no more than the name.
+		local plain = told and not detail:find("\194\183", 1, true)
+		local second = (plain and who) or (told and detail) or (who and not text:find(who, 1, true) and who) or nil
+		if where then where = where:gsub("  +", " ") end
+		if where then second = second and (second .. " \194\183 " .. where) or where end
+		if detail then lines[#lines + 1] = { full = true, detail, Theme.TipColor("textDim") } end
+		if detail and not told then lines[#lines + 1] = { short = true, detail, Theme.TipColor("textDim") } end
+		if second then lines[#lines + 1] = { short = true, second, Theme.TipColor("textDim") } end
 		-- A craft row's skill-up arrow, what its colour means ("Orange: every craft gives a point"), under its words.
 		if goal.colourNote then lines[#lines + 1] = goal.colourNote end
 		-- Where the row's spell is ("Professions tab (K by default)"): its tooltip's, never its sub-line's (GF.SpellWhere).
@@ -705,27 +717,57 @@ GF.Part(function(GF)
 		if row.psSubTip then lines[#lines + 1] = { row.psSubTip, Theme.Color("textDim") } end
 		-- Super compact's goal on a dungeon's step or with Hide details: the detail its line leaves out (paintRow).
 		if row.psSubAway then lines[#lines + 1] = { row.psSubAway, Theme.Color("textDim") } end
+		-- What an accept still needs stops the player: first in the short form (its full place is below).
+		local E = Engine()
+		local gate = goal.t == "accept" and view and E and E.AcceptGate and E.AcceptGate(view.index, goal.index)
+		local function level(flags)
+			local need = L["Requires level %d"]:format(gate.level)
+			flags.left, flags.right = L["Level"], gate.short and ("|c" .. Theme.Hex("danger") .. need .. "|r") or need
+			lines[#lines + 1] = flags
+		end
+		lines[#lines + 1] = { gap = true }
+		if gate then
+			if #gate.needs > 0 then
+				lines[#lines + 1] = { short = true, label = true, left = L["Needs"], right = "|c" .. Theme.Hex("danger") .. table.concat(gate.needs, ", ") .. "|r" }
+			end
+			if gate.level and gate.short then level({ short = true, label = true }) end
+		end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
-			lines[#lines + 1] = { left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }
+			lines[#lines + 1] = { full = true, left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }
+			if title and not (text:find(title, 1, true) or detail and detail:find(title, 1, true)) then lines[#lines + 1] = { short = true, label = true, left = L["Quest"], right = title } end
 			local new = ns.NewQuests and ns.NewQuests.TooltipText(goal.quest)
 			if new then lines[#lines + 1] = { new, Theme.Accent() } end
 			-- Where the quest sits in its chain, "Chain: 6 of 11" (Lookup.ChainTooltipText, #2554).
 			local Lk = ns.Lookup
 			local chain = Lk and Lk.ChainTooltipText and Lk.ChainTooltipText(goal.quest)
-			if chain then lines[#lines + 1] = { chain, Theme.Color("textDim") } end
+			if chain then lines[#lines + 1] = { full = true, chain, Theme.Color("textDim") } end
+			-- The short form's one line of the chain: "Chain  Part 1 of 5, ends with “Noggenfogger Elixir”".
+			local opens = not (goal.t == "turnin" and goal.status == "done") and ns.Unlocks and ns.Unlocks.For(goal.quest)
+			local last = opens and opens.last and ns.Quoted(opens.last.title) or nil
+			local ch = chain and ns.Lookup.ChainProgress and ns.Lookup.ChainProgress(goal.quest)
+			if ch and not ch.done then
+				local part = string.format(L["Part %d of %d"], ch.step, ch.total)
+				lines[#lines + 1] = { short = true, label = true, left = L["Chain"], right = last and string.format(L["%s, ends with %s"], part, last) or part }
+			elseif chain then
+				lines[#lines + 1] = { short = true, chain, 1, 1, 1 }
+			elseif last then
+				lines[#lines + 1] = { short = true, label = true, left = L["Chain ends with"], right = last }
+			end
 			-- A dungeon's quest, or one of the nearest prerequisites before one (Dungeons/Mark.lua).
 			local dungeon = ns.Dungeons and ns.Dungeons.MarkTooltip and ns.Dungeons.MarkTooltip(goal.quest)
 			if dungeon then lines[#lines + 1] = { dungeon, Theme.Accent() } end
 		end
 		if goal.npc then
 			local name = goal.subjectKind == "npc" and goal.subject or goal.npcName
-			lines[#lines + 1] = { left = L["NPC"], right = name and (name .. id .. goal.npc .. "|r") or ("#" .. goal.npc) }
+			lines[#lines + 1] = { full = true, left = L["NPC"], right = name and (name .. id .. goal.npc .. "|r") or ("#" .. goal.npc) }
 		end
 		-- An item goal shows the game's tooltip of its item, the guide's lines under it.
 		local recipeItem = GF.RecipeItem(goal)
 		local tipItem = recipeItem or (goal.item and goal.subjectKind == "item" and goal.item) or nil
-		local itemTip = tipItem and W.ItemTip and W.TooltipLines
+		-- A quest's item in the short form: the row's own facts. The game's page of it would say the quest, the step
+		-- and the place a second time.
+		local itemTip = tipItem and not (goal.quest and not recipeItem and W.ShortTips()) and W.ItemTip and W.TooltipLines
 		-- A recipe with no item of its own: the recipe's tooltip.
 		local recipe = not itemTip and W.RecipeTip and W.TooltipLines and GF.RecipeSpell(goal) or nil
 		-- A profession guide's cast or buff (Find Minerals, Camp Benefits): the game's tooltip of its spell.
@@ -733,36 +775,34 @@ GF.Part(function(GF)
 		local spellTip = not (itemTip or recipe) and (goal.t == "cast" or goal.t == "buff") and type(goal.spell) == "number"
 			and W.SpellTip and W.TooltipLines and Eng and Eng.GuideKind and Eng.GuideKind() == "profession" and goal.spell or nil
 		if goal.item and not itemTip then
-			lines[#lines + 1] = { left = L["Item"], right = "#" .. goal.item }
+			lines[#lines + 1] = { full = true, left = L["Item"], right = "#" .. goal.item }
 		end
 		if goal.map and goal.x then
-			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(goal) or "" }
+			lines[#lines + 1] = { full = true, left = L["Location"], right = UI.PlaceLocation(goal) or "" }
 		end
 		-- An accept: the level the quest needs (red while the character is below
 		-- it) and the prerequisites not handed in yet (Engine.AcceptGate, #1247).
-		local E = Engine()
-		local gate = goal.t == "accept" and view and E and E.AcceptGate and E.AcceptGate(view.index, goal.index)
 		if gate then
 			if gate.level then
-				local text = L["Requires level %d"]:format(gate.level)
-				lines[#lines + 1] = { left = L["Level"], right = gate.short and ("|c" .. Theme.Hex("danger") .. text .. "|r") or text }
+				level({ full = true })
+				if not gate.short then level({ more = true, label = true, short = true }) end
 			end
 			if #gate.needs > 0 then
-				lines[#lines + 1] = { left = L["Needs"], right = "|c" .. Theme.Hex("danger") .. table.concat(gate.needs, ", ") .. "|r" }
+				lines[#lines + 1] = { full = true, left = L["Needs"], right = "|c" .. Theme.Hex("danger") .. table.concat(gate.needs, ", ") .. "|r" }
 			end
 		end
 		local rewards = UI.GoalRewards(goal)
-		if rewards then lines[#lines + 1] = { left = L["Reward"], right = rewards } end
+		if rewards then lines[#lines + 1] = { label = true, left = L["Reward"], right = rewards } end
 		-- What the quest opens up: what skipping it gives up (UI.UnlockLines).
 		if goal.quest and not (goal.t == "turnin" and goal.status == "done") then UI.UnlockLines(goal.quest, lines) end
 		if goal.skippedWith then lines[#lines + 1] = L["Left out because you skipped %s"]:format(ns.Quoted(goal.skippedWith)) end
 		local p = goal.progress
 		if type(p) == "table" and p.kind == "skill" and p.max then
-			lines[#lines + 1] = { left = L["Skill"], right = string.format("%s%d/%d", p.label and (p.label .. "  ") or "", p.cur or 0, p.max) }
+			lines[#lines + 1] = { label = true, left = L["Skill"], right = string.format("%s%d/%d", p.label and (p.label .. "  ") or "", p.cur or 0, p.max) }
 		elseif type(p) == "table" and p.kind == "rep" and p.max then
 			local right = string.format("%s%d/%d", p.label and (p.label .. "  ") or "", p.cur or 0, p.max)
 			if goal.standingName then right = right .. "  \226\128\186  " .. goal.standingName end
-			lines[#lines + 1] = { left = L["Reputation"], right = right }
+			lines[#lines + 1] = { label = true, left = L["Reputation"], right = right }
 		elseif type(p) == "table" and p.kind == "pvprank" then
 			if type(p.rankPoints) == "number" then
 				local right = string.format(L["%d RP"], p.rankPoints)
@@ -782,12 +822,12 @@ GF.Part(function(GF)
 			end
 		else
 			local text = UI.GoalProgress(goal)
-			if text then lines[#lines + 1] = { left = L["Progress"], right = text } end
+			if text then lines[#lines + 1] = { label = true, left = L["Progress"], right = text } end
 		end
 		-- Its id only where nothing shows the spell itself (the item's or recipe's tooltip of a recipe row, the spell's).
-		if goal.spell and not (recipe or spellTip or GF.RecipeSpell(goal)) then lines[#lines + 1] = { left = L["Spell"], right = "#" .. goal.spell } end
+		if goal.spell and not (recipe or spellTip or GF.RecipeSpell(goal)) then lines[#lines + 1] = { full = true, left = L["Spell"], right = "#" .. goal.spell } end
 		if goal.achievement then
-			lines[#lines + 1] = { left = L["Achievement"], right = "#" .. goal.achievement .. (goal.criteria and ("  \194\183  " .. L["criterion"] .. " " .. goal.criteria) or "") }
+			lines[#lines + 1] = { more = true, label = true, left = L["Achievement"], right = "#" .. goal.achievement .. (goal.criteria and ("  \194\183  " .. L["criterion"] .. " " .. goal.criteria) or "") }
 		end
 		if type(goal.alternatives) == "number" and goal.alternatives > 0 then
 			lines[#lines + 1] = goal.alternatives == 1 and L["1 other nearby; the arrow button switches to it."]
@@ -795,24 +835,35 @@ GF.Part(function(GF)
 		elseif type(goal.spots) == "number" and goal.spots > 1 then
 			lines[#lines + 1] = string.format(L["%d spawn spots; the arrow button (or a click on the arrow) moves to the next."], goal.spots)
 		end
+		-- The ids, for a report: Shift's.
+		local ids = {}
+		for _, e in ipairs({ { L["Quest"], goal.quest }, { L["NPC"], goal.npc }, { L["Item"], goal.item }, { L["Spell"], goal.spell } }) do
+			if e[2] then ids[#ids + 1] = e[1] .. " " .. e[2] end
+		end
+		if #ids > 0 then lines[#lines + 1] = { short = true, more = true, label = true, left = L["IDs"], right = table.concat(ids, " \194\183 ") } end
 		local ar, ag, ab = Theme.Accent()
 		if goal.x and goal.map and ns.Nav and ns.Nav.SetTarget then
-			lines[#lines + 1] = { L["Click to point the arrow here"], ar, ag, ab }
+			lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], ar, ag, ab }
 		end
 		-- Middle-click: the quest log; shift-click: the quest's link in chat (#2545).
 		if ns.QuestClickTips then ns.QuestClickTips(goal.quest, lines) end
 		if goal.unavailable == "skipped" then
-			lines[#lines + 1] = { L["Right-click to bring this quest back"], ar, ag, ab }
+			lines[#lines + 1] = { hint = L["Right-click: bring it back"], L["Right-click to bring this quest back"], ar, ag, ab }
 		elseif goal.quest and goal.status ~= "done" then
-			lines[#lines + 1] = { L["Right-click to tick it done or skip this quest"], ar, ag, ab }
+			lines[#lines + 1] = { hint = L["Right-click: done or skip"], L["Right-click to tick it done or skip this quest"], ar, ag, ab }
 		elseif goal.tickable and goal.status ~= "skipped" then
 			if goal.ticked then
-				lines[#lines + 1] = { L["Right-click to untick"], ar, ag, ab }
+				lines[#lines + 1] = { hint = L["Right-click: untick"], L["Right-click to untick"], ar, ag, ab }
 			elseif goal.status ~= "done" then
-				lines[#lines + 1] = { L["Right-click to tick it done"], ar, ag, ab }
+				lines[#lines + 1] = { hint = L["Right-click: tick it done"], L["Right-click to tick it done"], ar, ag, ab }
 			end
 		end
-		if goal.unavailable ~= "skipped" then GF.MapTip(lines, goal) end
+		if goal.unavailable ~= "skipped" then
+			local n, menu = #lines, lines[#lines] and lines[#lines].hint and not lines[#lines].more and goal.quest
+			GF.MapTip(lines, goal)
+			-- A quest row's right-click opens a menu with the map in it: the short form has said right-click already, so this waits for Shift.
+			if menu and #lines > n then lines[#lines].more = true end
+		end
 		if goal.optional and goal.status ~= "done" then
 			lines[#lines + 1] = goal.dismissed and L["Skipped. Undo brings it back."] or L["Optional: not needed for the route. Skip it if you pass on it."]
 		end
@@ -840,7 +891,8 @@ GF.Part(function(GF)
 			end, tooltipAnchor())
 			return
 		end
-		if #lines == 0 then return end
+		-- Nothing to add to the row (the short form's gap alone is nothing): no tooltip that repeats it.
+		if #lines == 0 or (#lines == 1 and type(lines[1]) == "table" and lines[1].gap) then return end
 		W.Tooltip(row, tooltipAnchor(), goal.text or "", lines)
 	end
 
@@ -872,7 +924,7 @@ GF.Part(function(GF)
 	function GF.MapTip(lines, place)
 		local M = ns.Maps
 		if M and M.CanShowGuidePoint and M.CanShowGuidePoint(place) then
-			lines[#lines + 1] = { L["Right-click to show on map"], Theme.Accent() }
+			lines[#lines + 1] = { hint = L["Right-click: map"], L["Right-click to show on map"], Theme.Accent() }
 		end
 	end
 
@@ -2030,22 +2082,22 @@ GF.Part(function(GF)
 				if d.zoneName then where[#where + 1] = d.zoneName end
 				if #where > 0 then tips[1] = table.concat(where, "  \194\183  ") end
 				if d.enemy then tips[#tips + 1] = { d.enemy, Theme.TipColor("warning") } end
-				tips[#tips + 1] = { d.take > 0 and L["Click to see its quests in Dungeons"] or L["Click to open it in Dungeons"], Theme.Accent() }
+				tips[#tips + 1] = { hint = L["Click: open it in Dungeons"], d.take > 0 and L["Click to see its quests in Dungeons"] or L["Click to open it in Dungeons"], Theme.Accent() }
 			elseif item then
 				tips[1] = item.text
 				if item.fix and item.fix.kind == "chain" then
-					tips[2] = { L["Click for a guide to it, through what it needs first"], Theme.Accent() }
+					tips[2] = { hint = L["Click: open a guide to it"], L["Click for a guide to it, through what it needs first"], Theme.Accent() }
 				elseif item.fix and item.fix.kind == "unskip" then
-					tips[2] = { L["Unskip it"], Theme.Accent() }
+					tips[2] = { hint = L["Click: unskip it"], L["Unskip it"], Theme.Accent() }
 				end
 			elseif self.psEarlier then
 				tips[1] = L["You were further on in this guide when you started, so the route passed it."]
-				tips[2] = { L["Click to take it back into the route, × to dismiss it"], Theme.Accent() }
+				tips[2] = { hint = L["Click: take it back · ×: dismiss it"], L["Click to take it back into the route, × to dismiss it"], Theme.Accent() }
 			elseif self.psOutFix then
 				tips[1] = L["Brings back the quests it leaves out. Settings, Automation turns it on again."]
 			elseif self.psRoom then
 				for i = 1, min(#self.psRoom, 12) do tips[#tips + 1] = self.psRoom[i].title or ("#" .. self.psRoom[i].quest) end
-				tips[#tips + 1] = { L["Click to see them, each with an Abandon button"], Theme.Accent() }
+				tips[#tips + 1] = { hint = L["Click: see or abandon them"], L["Click to see them, each with an Abandon button"], Theme.Accent() }
 			elseif self.psInfo then
 				tips[1] = L["Too far below the next quests: the guide has you grind to the level they need. Or do what's around you first."]
 			elseif self.psNear then
@@ -2053,22 +2105,22 @@ GF.Part(function(GF)
 					local o = self.psNear[i]
 					tips[#tips + 1] = o.share < 1 and (o.title .. "  " .. string.format(L["%d%% XP"], floor(o.share * 100 + 0.5))) or o.title
 				end
-				tips[#tips + 1] = { L["Click to see its step"], Theme.Accent() }
+				tips[#tips + 1] = { hint = L["Click: see its step"], L["Click to see its step"], Theme.Accent() }
 			elseif self.psBack then
 				tips[1] = L["This guide stays open in its tab and picks up by itself at that level."]
-				tips[2] = { self.psBack.open and L["Click to switch to its tab"] or L["Click to open it in a new tab"], Theme.Accent() }
+				tips[2] = { hint = self.psBack.open and L["Click: switch to its tab"] or L["Click: open it in a new tab"], self.psBack.open and L["Click to switch to its tab"] or L["Click to open it in a new tab"], Theme.Accent() }
 			elseif self.psOut then
 				for i = 1, min(#self.psOut, 12) do
 					local o = self.psOut[i]
 					tips[#tips + 1] = o.title .. ": " .. o.text
 				end
 				local open = model.open[self.psKey]
-				tips[#tips + 1] = { open and L["Click to fold them away"] or L["Click to list them"], Theme.Accent() }
+				tips[#tips + 1] = { hint = open and L["Click: fold them away"] or L["Click: list them"], open and L["Click to fold them away"] or L["Click to list them"], Theme.Accent() }
 			else
 				local list = self.psGoals
 				for i = 1, list and min(#list, 12) or 0 do tips[#tips + 1] = UI.GoalLine(list[i]) end
 				local open = (self.psKey == "done" and model.doneOpen) or (self.psKey ~= "done" and model.open[self.psKey])
-				tips[#tips + 1] = { open and L["Click to fold them away"] or L["Click to list them"], Theme.Accent() }
+				tips[#tips + 1] = { hint = open and L["Click: fold them away"] or L["Click: list them"], open and L["Click to fold them away"] or L["Click to list them"], Theme.Accent() }
 			end
 			W.Tooltip(self, tooltipAnchor(), self.psTitle or "", tips)
 			GF.HoverIn()
@@ -2370,9 +2422,11 @@ GF.Part(function(GF)
 		self.Hover:Show()
 		local lines = {}
 		if self.psPlace then
-			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(self.psPlace) or "" }
+			local where = UI.PlaceLocation(self.psPlace)
+			lines[#lines + 1] = { full = true, left = L["Location"], right = where or "" }
+			if where then lines[#lines + 1] = { short = true, (where:gsub("  +", " ")), Theme.TipColor("textDim") } end
 			local r, g, b = Theme.Accent()
-			lines[#lines + 1] = { L["Click to point the arrow here"], r, g, b }
+			lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], r, g, b }
 			GF.MapTip(lines, self.psPlace)
 		end
 		if view and view.title and view.title ~= self.psLabel then lines[#lines + 1] = view.title end
@@ -2474,7 +2528,7 @@ GF.Part(function(GF)
 			end
 		end))
 		r:SetScript("OnEnter", function(self)
-			W.Tooltip(self, tooltipAnchor(), self.psSummary or "", { { L["Click to jump to this step"], Theme.Accent() } })
+			W.Tooltip(self, tooltipAnchor(), self.psSummary or "", { { hint = L["Click: jump to this step"], L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
 		end)
 		r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
@@ -2573,12 +2627,12 @@ GF.Part(function(GF)
 		end))
 		r:SetScript("OnEnter", function(self)
 			local lines = {}
-			if self.psPlace then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
+			if self.psPlace then lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() } end
 			if self.psAlongPlace then GF.MapTip(lines, self.psAlongPlace) end
 			if self.psPin then lines[#lines + 1] = { L["Pinned by you. Right-click to unpin."], Theme.Color("textDim") } end
 			if self.psBehind then
 				lines[#lines + 1] = { L["You carry this quest; the update moved what is left of it before your place in the guide."], Theme.Color("textDim") }
-				lines[#lines + 1] = { L["Right-click to skip or abandon it."], Theme.Color("textDim") }
+				lines[#lines + 1] = { hint = L["Right-click: skip or abandon it"], L["Right-click to skip or abandon it."], Theme.Color("textDim") }
 			end
 			if self.psCarried then
 				lines[#lines + 1] = { L["The route ahead never hands these in. Click to see who takes each, with a guide there."], Theme.Color("textDim") }
@@ -3063,7 +3117,7 @@ GF.Part(function(GF)
 			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
 		end))
 		r:SetScript("OnEnter", function(self)
-			W.Tooltip(self, tooltipAnchor(), self.psTitle or "", { { L["Click to jump to this step"], Theme.Accent() } })
+			W.Tooltip(self, tooltipAnchor(), self.psTitle or "", { { hint = L["Click: jump to this step"], L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
 		end)
 		r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
@@ -3155,10 +3209,22 @@ GF.Part(function(GF)
 
 	-- What comes after the focus: the next open group in this step, else the
 	-- first group of the next applicable step. -> name, kind | nil
+	-- (after.psNext: its name, place and step, for the line's tooltip.)
+	local function placeOf(v, g)
+		for _, gi in ipairs(g.goals or {}) do
+			local goal = v.goals and v.goals[gi]
+			if goal and goal.map and goal.x then return goal end
+		end
+	end
 	local function nextOf(E, index, groups, focus)
+		after.psNext = nil
 		for gi = (focus or 0) + 1, #groups do
 			local g = groups[gi]
-			if not g.done then return UI.GroupName(view, g), g.kind end
+			if not g.done then
+				local name = UI.GroupName(view, g)
+				after.psNext = { name = name, place = placeOf(view, g) }
+				return name, g.kind
+			end
 		end
 		-- A choice of ways with no pick yet (`way` goals, Own.wayState nil): the steps after it wait for the pick, so
 		-- no later step is named, never one that reads as if the choice could be passed by.
@@ -3204,7 +3270,11 @@ GF.Part(function(GF)
 				end
 				local gs, f = UI.StepGroups(v)
 				local g = gs[f or 1] or gs[1]
-				if g then return UI.GroupName(v, g), g.kind, true end
+				if g then
+					local name = UI.GroupName(v, g)
+					after.psNext = { name = name, place = placeOf(v, g), step = UI.StepNo(s), title = title }
+					return name, g.kind, true
+				end
 				return nil
 			end
 		end
@@ -4377,6 +4447,7 @@ GF.Part(function(GF)
 		readMetrics()
 		handOver()
 		F = CreateFrame("Frame", GF.live and "PolestarGuideFrame" or nil, GF.live and ns.UIParent or GF.parent)
+		W.CardScope(F)
 		-- Its text follows the guide window's own size (Guide window > Window),
 		-- the live window's and every copy's (the settings' preview).
 		Theme.TextScope(F, "ui.guideTextSize")
@@ -4479,7 +4550,7 @@ GF.Part(function(GF)
 		closeGlyph:SetPoint("CENTER", nav.Close, "CENTER", 0, 0)
 		W.Painter(nav.Close, function(b) Theme.Border(b, Theme.Color("closeEdge")) end)
 		nav.Close:SetScript("OnEnter", function(self) W.Tooltip(self, tooltipAnchor(), L["Hide window"]) end)
-		nav.Close:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+		nav.Close:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 		nav.Close:SetScript("OnClick", ns.Hook("click GuideFrame nav.Close", function()
 			ns.Set("ui.shown", false)
 			ns.Print(L["Guide window hidden. Type /polestar to bring it back."])
@@ -4765,10 +4836,15 @@ GF.Part(function(GF)
 		tip:SetScript("OnClick", ns.Hook("click GuideFrame tip", function()
 			if tip.psLine then return end
 			tipOpen = not tipOpen
+			W.HideTooltip(tip)
 			W.SetIcon(tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 			GF.Layout()
 		end))
 		tip:SetScript("OnEnter", function()
+			-- A folded note's whole text, without opening it.
+			if tip.psNote and not (tipOpen or tip.psLine) and W.ShortTips() then
+				W.Tooltip(tip, tooltipAnchor(), L["Guide note"], { tip.psNote, { hint = L["Click: keep it open"] } })
+			end
 			GF.HoverIn()
 		end)
 		tip:SetScript("OnLeave", function() W.HideTooltip(tip) end)
@@ -4777,6 +4853,20 @@ GF.Part(function(GF)
 		-- "Then: Gazrog" on the left, "Person 2 of 8" on the right.
 		after = CreateFrame("Frame", nil, body)
 		after:SetHeight(28)
+		-- Who comes next: their step and where, before the route gets there.
+		after:EnableMouse(true)
+		after:SetScript("OnEnter", function(self)
+			local nx = W.ShortTips() and self.psNext
+			if nx then
+				local lines = {}
+				if nx.step then lines[1] = string.format(L["Step %s"], nx.step) .. (nx.title and nx.title ~= nx.name and " \194\183 " .. nx.title or "") end
+				local where = nx.place and UI.PlaceLocation(nx.place)
+				if where then lines[#lines + 1] = (where:gsub("  +", " ")) end
+				if #lines > 0 then W.Tooltip(self, tooltipAnchor(), nx.name, lines) end
+			end
+			GF.HoverIn()
+		end)
+		after:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 		after.Rule = W.Divider(after)
 		after.Rule:SetPoint("TOPLEFT", after, "TOPLEFT", PAD, 0)
 		after.Rule:SetPoint("TOPRIGHT", after, "TOPRIGHT", -PAD, 0)
@@ -4858,10 +4948,15 @@ GF.Part(function(GF)
 			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
 			if summary or self.psLine then
 				local lines = {}
+				-- The short form: what the row does not say, or cut off.
+				local cut = self.Text:IsTruncated()
+				local short = W.ShortTips()
 				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
-					if l then lines[#lines + 1] = l end
+					if l and (not short or l == summary or (l == self.psLine and cut) or (l == self.psRest and self.Rest:IsTruncated())) then lines[#lines + 1] = l end
 				end
-				if questXP() then lines[#lines + 1] = L["Right-click to choose which quests count"] end
+				if questXP() then
+					lines[#lines + 1] = { hint = L["Right-click: choose which quests count"], L["Right-click to choose which quests count"], Theme.TipColor("textDim") }
+				end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
 			end
 			GF.HoverIn()
@@ -4999,11 +5094,13 @@ GF.Part(function(GF)
 			if self.psTotal and self.psTotal > 0 then
 				local lines = {}
 				if nav.psCountPlain and nav.Steps.Count:GetText() ~= "" and GF.catchingUp ~= "guides" then
-					lines[#lines + 1] = string.format(L["Step %s"], nav.psCountPlain)
+					lines[#lines + 1] = { full = true, string.format(L["Step %s"], nav.psCountPlain), Theme.TipColor("textDim") }
+					lines[#lines + 1] = { short = true, string.format(L["You're on step %s"], nav.psCountPlain:match("^%d+") or nav.psCountPlain), Theme.TipColor("textDim") }
 				end
-				lines[#lines + 1] = string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal)
-				lines[#lines + 1] = L["Progress includes skipped steps and steps completed out of order."]
-				W.Tooltip(self, tooltipAnchor(), L["Guide progress"], lines)
+				local done = string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal)
+				lines[#lines + 1] = { full = true, done, Theme.TipColor("textDim") }
+				lines[#lines + 1] = { full = true, L["Progress includes skipped steps and steps completed out of order."], Theme.TipColor("textDim") }
+				W.Tooltip(self, tooltipAnchor(), W.ShortTips() and done or L["Guide progress"], lines)
 			end
 			GF.HoverIn()
 		end)

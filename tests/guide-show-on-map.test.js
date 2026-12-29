@@ -62,8 +62,10 @@ for _, atlas in ipairs({ false, true }) do
 		for _, r in ipairs(GF.rows) do
 			if r:IsShown() and r.psGoal and r.psGoal.quest == 7 then row = r end
 		end
+		stub.keys.shift = true -- the map hint waits for Shift (UI/GuideFrame.lua goalTooltip)
 		stub.RunScript(assert(row), "OnEnter")
-		tip = GameTooltip.lines
+		stub.keys.shift = false
+		tip = stub.tip()
 		stub.RunScript(row, "OnLeave")
 		local items = menu(row)
 		assert(items["Show in quest log"].psItem.disabled and items["Skip this quest"])
@@ -76,8 +78,8 @@ emit({ tip = tip, opened = opened, selected = selected })`,
 	}).emitted;
 	assert.equal(out.opened, 5);
 	assert.equal(out.selected, 0);
-	assert.ok(out.tip.includes('Right-click to show on map'), out.tip);
-	assert.ok(out.tip.includes('Right-click to tick it done or skip this quest'), out.tip);
+	assert.match(out.tip.join('\n'), /Right-click: map/);
+	assert.match(out.tip.join('\n'), /Right-click: done or skip/);
 });
 
 test('OpenMap can place the preview on its stitched world even outside the host zone', () => {

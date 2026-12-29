@@ -29,14 +29,14 @@ test('rank goal bar and tooltip show current RP and weekly cap data', () => {
 			}
 			local fraction, label = Polestar.UI.GoalBar(row.psGoal)
 			stub.RunScript(row, "OnEnter")
-			emit({ fraction = fraction, label = label, lines = GameTooltip.lines })`,
+			emit({ fraction = fraction, label = label, lines = stub.tip() })`,
 	});
 	const [view] = emitted;
 	assert.ok(view.label.includes('PvP rank 0/4'));
 	assert.ok(view.label.includes('615/750 RP'));
 	assert.equal(view.fraction, 0);
-	assert.ok(view.lines.some((line) => line.startsWith('Rank Points | 615/750 RP (135 remaining)')), view.lines.join('\n'));
-	assert.ok(view.lines.some((line) => line.startsWith('Total Rank Points | 615')), view.lines.join('\n'));
-	assert.ok(view.lines.some((line) => line.startsWith('Weekly rank ceiling | 11')), view.lines.join('\n'));
-	assert.ok(view.lines.some((line) => line.startsWith('Weekly cap | Not reached')), view.lines.join('\n'));
+	assert.ok(view.lines.some((line) => line.startsWith('Rank Points  615/750 RP (135 remaining)')), view.lines.join('\n'));
+	assert.ok(view.lines.some((line) => line.startsWith('Total Rank Points  615')), view.lines.join('\n'));
+	assert.ok(view.lines.some((line) => line.startsWith('Weekly rank ceiling  11')), view.lines.join('\n'));
+	assert.ok(view.lines.some((line) => line.startsWith('Weekly cap  Not reached')), view.lines.join('\n'));
 });

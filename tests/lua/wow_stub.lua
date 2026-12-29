@@ -1059,6 +1059,15 @@ function GameTooltip.ClearLines(self) self.lines = {} end
 function GameTooltip.AddLine(self, text) table.insert(self.lines, tostring(text)) end
 function GameTooltip.AddDoubleLine(self, l, r) table.insert(self.lines, tostring(l) .. " | " .. tostring(r)) end
 function GameTooltip.SetText(self, text) self.lines = { tostring(text) } end
+-- The lines of the tooltip on screen, title first: Polestar's card (W.Card), else the game's; and its owner.
+function stub.tip()
+	local W = Polestar and Polestar.Widgets
+	local c = W and W.CardShown and W.CardShown()
+	if not c then return GameTooltip:IsShown() and GameTooltip.lines or {}, GameTooltip:GetOwner() end
+	local out = { c.title }
+	for _, l in ipairs(c.lines) do out[#out + 1] = l end
+	return out, c.owner
+end
 -- The link the tooltip was last set to (W.QuestTip, W.ItemTip); its lines are the client's, not drawn here.
 function GameTooltip.SetHyperlink(self, link) self.link = link end
 function GameTooltip.GetOwner(self) return self.owner end

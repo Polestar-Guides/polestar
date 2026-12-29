@@ -83,6 +83,7 @@ local function build(parent)
 	f:SetHeight(1)
 	f:Hide()
 	SL.frame = f
+	W.CardScope(f)
 	-- Escape closes it: the game hides the frame, and a hide the layout did
 	-- not ask for closes the list. A parent's hide (Alt-Z, combat, the window
 	-- hidden) runs this too with the list itself still shown: the list hides
@@ -279,7 +280,7 @@ local function row()
 				lines[#lines + 1] = { o.title .. ": " .. o.text, Theme.TipColor("textDim") }
 			end
 			for _, w in ipairs(self.psWhy or {}) do lines[#lines + 1] = w end
-			lines[#lines + 1] = { L["Click to jump to this step"], Theme.Accent() }
+			lines[#lines + 1] = { hint = L["Click: jump to this step"], L["Click to jump to this step"], Theme.Accent() }
 			W.Tooltip(self, G.TooltipAnchor(), self.psSummary or "", lines)
 		end
 		G.HoverIn()

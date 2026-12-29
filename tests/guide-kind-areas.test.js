@@ -285,7 +285,7 @@ test('every way and area row has its tooltip: the way, the item, its line whole 
 local function tip(r)
 	GameTooltip:Hide(); GameTooltip.lines = {}
 	r:GetScript("OnEnter")(r)
-	local t = GameTooltip:IsShown() and table.concat(GameTooltip.lines or {}, " / ") or false
+	local t = #stub.tip() > 0 and table.concat(stub.tip(), " / ")
 	r:GetScript("OnLeave")(r)
 	return t and plain(t) or false
 end
@@ -309,7 +309,7 @@ emit({ smith = smith, near = tip(areas[3]) })`);
 	assert.match(out.smith.ah, /40 more/);
 	assert.match(out.near, /^Near Bael'dun Digsite, Mulgore/);
 	assert.match(out.near, /safe from 8  ·  4 min away/);
-	assert.match(out.near, /Click to point the arrow here/);
+	assert.match(out.near, /Click: arrow/);
 });
 
 test('compact: the goal\'s row and one line for the arrow\'s area: its pin, name and how far, no button', () => {
@@ -625,7 +625,7 @@ Polestar.Fire("AREA_CHANGED")`;
 const TIP = `local function tip(r)
 	GameTooltip:Hide(); GameTooltip.lines = {}
 	r:GetScript("OnEnter")(r)
-	local t = GameTooltip:IsShown() and table.concat(GameTooltip.lines or {}, " / ") or false
+	local t = #stub.tip() > 0 and table.concat(stub.tip(), " / ")
 	r:GetScript("OnLeave")(r)
 	return t and plain(t) or false
 end`;
@@ -652,8 +652,8 @@ emit({ wide = wide, tips = tips, narrow = narrow })`);
 		['Jangolode Mine', false, 'Silverleaf, Earthroot and 4 more  ·  14 herbs  ·  safe from 14  ·  12 min'],
 	]);
 	assert.match(out.tips[0], /^Near Gurubashi Arena, Stranglethorn Vale \/ /);
-	assert.match(out.tips[0], / \/ Herbs \| Stranglekelp, underwater \/ /, 'the tooltip names them on a line of their own');
-	assert.match(out.tips[2], / \/ Herbs \| Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed \/ /, 'every kind in the tooltip');
+	assert.match(out.tips[0], / \/ Herbs  Stranglekelp, underwater \/ /, 'the tooltip names them on a line of their own');
+	assert.match(out.tips[2], / \/ Herbs  Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed \/ /, 'every kind in the tooltip');
 	for (const r of out.narrow) assert.ok(r.two, `two lines at most at the narrowest window: ${r.sub}`);
 	assert.match(out.narrow[0].sub, /^Stranglekelp, underwater  ·  /, 'the kinds stay when the line gives way');
 	assert.match(out.narrow[2].sub, /^Silverleaf/);
@@ -692,11 +692,11 @@ AREAS = { verb = "fish", list = {
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ ore = ore, oreTip = oreTip, fish = rows("areas"), fishTip = tip(f.List[2]) })`);
 	assert.deepEqual(out.ore.slice(1).map((a) => a.sub.split('  ·  ')[0]), ['Copper and Tin Veins', 'Copper and Tin Veins', 'Copper Veins']);
-	assert.match(out.oreTip, / \/ Veins \| Copper and Tin Veins \/ /);
+	assert.match(out.oreTip, / \/ Veins  Copper and Tin Veins \/ /);
 	assert.deepEqual(out.fish.slice(1).map((a) => a.sub.split('  ·  ')[0]), [
 		'Oily Blackmouth School', 'Raw Brilliant Smallfish and Raw Longjaw Mud Snapper', '5 pools',
 	], 'a fish whose name the client does not have yet is left out (the count then leads)');
-	assert.match(out.fishTip, / \/ Pools \| Oily Blackmouth School \/ /);
+	assert.match(out.fishTip, / \/ Pools  Oily Blackmouth School \/ /);
 });
 
 // The shipped gathering guides, every area of every step (the whole class: Herbalism, Mining, the paired guides,

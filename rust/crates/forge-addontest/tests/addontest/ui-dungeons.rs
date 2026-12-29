@@ -2410,6 +2410,7 @@ const WC_LINE: &str = "Or run Wailing Caverns (17–24) with a group: 2 quests t
 fn a_grind_step_offers_a_dungeon_at_your_level_under_its_level_goal_and_a_click_opens_its_page_in_dungeons() {
 	let out = run(&format!(
 		r#"{GRIND}
+		Polestar.Set("ui.shortTooltips", false)
 		grindGuide("t/grind")
 		show("t/grind")
 		local before = said()

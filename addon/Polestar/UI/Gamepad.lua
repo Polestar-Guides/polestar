@@ -1640,6 +1640,7 @@ local function focus(e, w)
 	local old = e.focus
 	e.focus = w
 	if old and old ~= w and GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == old then GameTooltip:Hide() end
+	if old and old ~= w and ns.Widgets then ns.Widgets.CardHide(old) end
 	if w then reveal(w) end
 	if e.spec.onFocus then ns.SafeCall(e.spec.onFocus, w) end
 	if G.entry == e then paint(e) end

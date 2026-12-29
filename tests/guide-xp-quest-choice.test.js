@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const HINT = 'Right-click to choose which quests count';
+const HINT = 'Right-click: choose which quests count';
 
 const run = (setup) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 w = stub.world
@@ -42,7 +42,7 @@ stub.RunScript(GF.xp, "OnMouseUp", "LeftButton")
 stub.RunScript(GF.xp, "OnMouseUp", "RightButton")
 W.ShowMenu = show
 stub.RunScript(GF.xp, "OnEnter")
-emit({ shown = GF.xp:IsShown(), menus = menus, tip = GameTooltip.lines })` }).emitted[0];
+emit({ shown = GF.xp:IsShown(), menus = menus, tip = stub.tip() })` }).emitted[0];
 
 test('a right-click on the guide window\'s XP line opens the quest XP menu, with no game XP bar to click', () => {
 	const out = run('');

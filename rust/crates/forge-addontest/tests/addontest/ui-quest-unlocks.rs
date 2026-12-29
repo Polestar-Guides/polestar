@@ -87,6 +87,8 @@ function row(q, t)
 	end
 end
 -- The tooltip of quest q's line: its lines after the title.
+-- Every line of a tooltip (Short tooltips off): the short form has the chain in one line.
+Polestar.Set("ui.shortTooltips", false)
 function tip(q, t)
 	stub.RunScript(row(q, t), "OnEnter")
 	local out = {}

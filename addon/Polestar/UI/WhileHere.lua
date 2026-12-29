@@ -220,8 +220,9 @@ local function build()
 	end))
 	f:SetScript("OnEnter", function(self)
 		W.Tooltip(self, "ANCHOR_BOTTOM", L["While you're here"], {
-			{ L["Click to point the arrow here"], Theme.Accent() },
-			{ L["Right-click: not now, around here (twice: for the rest of this zone)."], Theme.Color("textDim") },
+			{ hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() },
+			{ hint = L["Right-click: not now"], L["Right-click: not now, around here (twice: for the rest of this zone)."], Theme.Color("textDim") },
+			{ short = true, more = true, hint = L["Right-click twice: not now, for the rest of this zone"] },
 		})
 	end)
 	f:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
