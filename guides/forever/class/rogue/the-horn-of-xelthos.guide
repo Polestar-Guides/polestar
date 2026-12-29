@@ -3,7 +3,7 @@ title The Horn of Xelthos
 category Class
 class Rogue
 folder Rogue
-levels 23-26
+levels 20-26
 zone Silverpine Forest
 keywords The Horn of Xelthos, C's dead drop, Dead Drop, Pyrewood Village, Veenix, Goblin Lockpicks, Venture Co. Work Order, Breaching Charge, Shadowfang Keep, Pyrewood Signet Ring, Rogue, solo dungeon
 reward item 277210
@@ -42,7 +42,7 @@ why The Pyrewood Signet Ring, C's payment for a solo job inside Shadowfang Keep.
 
 step C's dead drop
   tip The Dead Drop is a chest in a house just outside Pyrewood Village in southern Silverpine, south of Shadowfang Keep. C's note in it says the job has to be done alone, out of any group.
-  level 23
+  level 20
   accept 78261 object 410369                  -- Dead Drop
 
 step Veenix
