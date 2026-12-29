@@ -392,13 +392,21 @@ local function spotOf(A)
 	local fy = point:find("TOP") and 1 or point:find("BOTTOM") and 0 or 0.5
 	local s = a:GetEffectiveScale() / UIParent:GetEffectiveScale()
 	local h = a:GetHeight()
-	local reach = a:IsVisible() and A.TextExtent and A.TextExtent() or (h - A.DIAL)
+	local pos = A.TextPos and A.TextPos() or (A.TextAbove() and "above" or "below")
 	local cx = ((x or 0) + (0.5 - fx) * a:GetWidth()) * s
-	if A.TextAbove() then
-		-- The dial at the frame's bottom edge, the text over it.
-		return relPoint or point, cx, ((y or 0) - fy * h + A.DIAL + reach) * s + GAP, true
+	if pos == "left" or pos == "right" then
+		local sideGap = A.SIDE_GAP or 10
+		local stackH = a:IsVisible() and A.TextStackHeight and A.TextStackHeight() or (h - A.DIAL)
+		local cy = ((y or 0) + (0.5 - fy) * h) * s
+		local edgeX = cx + (pos == "left" and -1 or 1) * (A.DIAL / 2 + sideGap) * s
+		return relPoint or point, edgeX, cy - (stackH / 2) * s - GAP, pos
 	end
-	return relPoint or point, cx, ((y or 0) + (1 - fy) * h - A.DIAL - reach) * s - GAP, false
+	local reach = a:IsVisible() and A.TextExtent and A.TextExtent() or (h - A.DIAL)
+	if pos == "above" then
+		-- The dial at the frame's bottom edge, the text over it.
+		return relPoint or point, cx, ((y or 0) - fy * h + A.DIAL + reach) * s + GAP, "above"
+	end
+	return relPoint or point, cx, ((y or 0) + (1 - fy) * h - A.DIAL - reach) * s - GAP, "below"
 end
 
 -- Just past the arrow's text, anchored to the same point of UIParent as the
@@ -407,14 +415,15 @@ end
 -- combat. Out of combat only (secure).
 local function place()
 	local A = Nav.arrow
-	local relPoint, x, y, above
-	if A and A.frame then relPoint, x, y, above = spotOf(A) end
-	if not relPoint then relPoint, x, y, above = "TOP", 0, DEFAULT_Y, false end
+	local relPoint, x, y, pos
+	if A and A.frame then relPoint, x, y, pos = spotOf(A) end
+	if not relPoint then relPoint, x, y, pos = "TOP", 0, DEFAULT_Y, "below" end
 	local w = wantWidth()
-	if placed.relPoint == relPoint and placed.x == x and placed.y == y and placed.w == w and placed.above == above then return end
-	placed.relPoint, placed.x, placed.y, placed.w, placed.above = relPoint, x, y, w, above
+	if placed.relPoint == relPoint and placed.x == x and placed.y == y and placed.w == w and placed.pos == pos then return end
+	placed.relPoint, placed.x, placed.y, placed.w, placed.pos = relPoint, x, y, w, pos
 	button:ClearAllPoints()
-	button:SetPoint(above and "BOTTOM" or "TOP", UIParent, relPoint, x, y)
+	local pt = pos == "above" and "BOTTOM" or pos == "left" and "TOPRIGHT" or pos == "right" and "TOPLEFT" or "TOP"
+	button:SetPoint(pt, UIParent, relPoint, x, y)
 	button:SetSize(w, H)
 	if A and A.frame then button:SetFrameLevel(A.frame:GetFrameLevel() + 10) end
 end
