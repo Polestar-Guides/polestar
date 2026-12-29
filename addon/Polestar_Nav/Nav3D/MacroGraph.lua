@@ -1038,9 +1038,34 @@ function Macro.FindCoarse(st, from, to, opts, whole, job)
 	return points, cost, totalExp
 end
 
+-- Two ordinary border crossings can leave the starting cell and immediately
+-- return to it below a bridge (#7139). Let local search choose the crossing
+-- on the way to the next portal. Never bypass a special or vertical link.
+local function returnsToStart(st, m, seq, span, startCk)
+	if #seq < 5 then return false end
+	local outside, px, py, pz
+	for j = 1, 5 do
+		local _, _, flags, _, tx, ty = nodeMeta(m, seq[j])
+		if flags % 4 ~= 2 then return false end
+		local cell = TileStore.MacroCellKeyOf(span, tx, ty)
+		if j == 2 then outside = cell end
+		if j == 2 or j == 3 then
+			if cell == startCk or cell ~= outside then return false end
+		elseif cell ~= startCk then return false end
+		if j == 2 or j == 4 then
+			local _, _, z = nodeXYZ(st, m, seq[j])
+			if abs(tx - px) + abs(ty - py) ~= 1 or abs(z - pz) > 2.5 then return false end
+		elseif j < 5 then
+			local _, _, z = nodeXYZ(st, m, seq[j])
+			px, py, pz = tx, ty, z
+		end
+	end
+	return true
+end
+
 -- Refine macro corridor segments from `from` through `seq[1..L]` to `to` (streaming REFINE_WINDOW or fullRefine).
 -- Matches `router.rs::refine_macro_corridor`: collapses trivial 1-tile cross-border portal pairs & uses macro-cell box!
-local function refineMacroCorridor(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, seq, opts, fullRefine, job)
+local function refineSegments(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, seq, opts, fullRefine, job, first)
 	local points = { wet = 0 }
 	local map = st.map
 	local span = m.macroSpan
@@ -1078,10 +1103,10 @@ local function refineMacroCorridor(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly
 	local nSeq = #seq
 	local startCk = TileStore.MacroCellKeyOf(span, sTile.tx, sTile.ty)
 	local goalCk = TileStore.MacroCellKeyOf(span, gTile.tx, gTile.ty)
-	local i = 1
+	local i = first
 	-- Skip a first plain-walking border portal when both seq[1] and seq[2] sit in start's macro cell
 	-- (avoids backwards HPA* portal doglegs right at the player's start point).
-	if nSeq >= 2 then
+	if i == 1 and nSeq >= 2 then
 		local _, _, f0, _, tx0, ty0 = nodeMeta(m, seq[1])
 		local _, _, _, _, tx2, ty2 = nodeMeta(m, seq[2])
 		if (f0 % 2 == 0) and (floor(f0 / 2) % 2 == 1)
@@ -1177,6 +1202,19 @@ local function refineMacroCorridor(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly
 
 	Funnel.Finalize(st, points, opts, job)
 	return points, totalExp, (fullRefine and refinedCost or nil)
+end
+
+local function refineMacroCorridor(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, seq, opts, fullRefine, job)
+	local extra = 0
+	local startCk = TileStore.MacroCellKeyOf(m.macroSpan, sTile.tx, sTile.ty)
+	if returnsToStart(st, m, seq, m.macroSpan, startCk) then
+		local points, exp, cost = refineSegments(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, seq, opts, fullRefine, job, 5)
+		if points then return points, exp, cost end
+		-- A real obstruction can require the original excursion.
+		extra = exp
+	end
+	local points, exp, cost = refineSegments(st, m, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, seq, opts, fullRefine, job, 1)
+	return points, exp + extra, cost
 end
 
 -- Full Tier-2 Macro Find (with local portal attachment + streaming or full refinement).
