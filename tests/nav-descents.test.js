@@ -88,3 +88,28 @@ test('every shipped mesh drop has a safe direction, height and landing range', (
 		assert.ok(drops > 0, `map ${map} has no drops`);
 	}
 });
+
+test('the climb to Ogtinc joins the Talrendis walk to the Blackmaw Hold pickup (#7200)', () => {
+	// The source mesh is maintainer-only. Check the walks on either side of
+	// the new link against the shipped map, even before the next repack.
+	const link = require('../data/navmesh-overrides.json').overrides.find(o => o.id === 'azshara-ogtinc-ascent');
+	assert.ok(link && link.kind === 'stitch' && !link.bidir && link.map === 1);
+	const { from, to, map } = link;
+	const span = Math.hypot(to[0] - from[0], to[1] - from[1]);
+	const rise = to[2] - from[2];
+	assert.ok(span < 3 && rise > 0 && rise < span, 'short uphill step');
+	const legs = [
+		{ id: 'talrendis', from: [2722, -3880.6, 100.9], to: from },
+		{ id: 'pickup', from: to, to: [3901.2545, -5422.045359, 154.5] },
+		{ id: 'spawn', from: to, to: [3900.6, -5427.1, 154.5] },
+	];
+	const routes = legs.map(leg => ({ ...leg, map, level: 60, profile: 'Alliance' }));
+	const walks = runRoutes({ navDir: path.join(ADDONS, 'Polestar_Nav'), routes });
+	for (const [i, leg] of legs.entries()) {
+		const { ok, reached, pts } = walks[i];
+		assert.ok(ok && !reached, leg.id);
+		for (const [p, q] of [[pts[0], leg.from], [pts.at(-1), leg.to]]) {
+			assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.1 && Math.abs(p[2] - q[2]) < 1, leg.id);
+		}
+	}
+});
