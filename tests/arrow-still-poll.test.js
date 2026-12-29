@@ -31,9 +31,15 @@ UnitPosition = function(...)
 	end
 	return unitPosition(...)
 end
-local sample = N.Sample
+local sample, onSample = N.Sample
 N.Sample = function(...)
-	if debug.getinfo(2, "S").source:find("Arrow.lua", 1, true) then samples = samples + 1 end
+	if debug.getinfo(2, "S").source:find("Arrow.lua", 1, true) then
+		samples = samples + 1
+		if onSample then
+			local name, elapsed = debug.getlocal(2, 1)
+			if name == "elapsed" and elapsed > 0 then onSample(elapsed) end
+		end
+	end
 	return sample(...)
 end
 N.SetTarget(1429, 60, 60, "Goal A")
@@ -41,6 +47,44 @@ stub.advance(3) -- settled, and still for more than a second
 ${script}`,
 	}).emitted[0];
 }
+
+test('moving keeps the 20 Hz sample cadence and gives each sample its real elapsed time', () => {
+	const out = run(`
+local pos, last, worst, timed = 48, nil, 0, 0
+onSample = function(elapsed)
+	local now = GetTime()
+	if last then worst = math.max(worst, math.abs((now - last) - elapsed)) end
+	last = now
+	timed = timed + 1
+end
+local function walk(dt)
+	pos = pos + 0.1 * dt
+	w.moveTo(1429, pos, 42, 12)
+	stub.advance(dt, dt)
+end
+local counts = {}
+for _, fps in ipairs({ 20, 30, 60, 120, 144 }) do
+	for i = 1, fps do walk(1/fps) end
+	local s0 = samples
+	for i = 1, 3 * fps do walk(1/fps) end
+	counts[#counts+1] = samples - s0
+end
+local s0 = samples
+for i = 1, 90 do walk(1/48) walk(1/80) end -- irregular frame durations, exactly three seconds
+local irregular = samples - s0
+s0 = samples
+walk(0.728) -- a stalled frame may sample once, with its elapsed time intact
+local stalled = samples - s0
+s0 = samples
+walk(1/144)
+emit({ counts = counts, irregular = irregular, stalled = stalled, following = samples - s0, worst = worst, timed = timed })`);
+	assert.deepEqual(out.counts, [60, 60, 60, 60, 60]);
+	assert.equal(out.irregular, 60);
+	assert.equal(out.stalled, 1);
+	assert.equal(out.following, 0);
+	assert.ok(out.timed >= 360, `${out.timed} timed samples observed`);
+	assert.ok(out.worst < 1e-9, `${out.worst} seconds of error in the actual elapsed time`);
+});
 
 test('standing still, the check slows to 4 Hz after a second', () => {
 	const out = run(`
@@ -220,7 +264,7 @@ w.moveTo(1429, 48.01, 42, 12)
 stub.fire("PLAYER_STARTED_MOVING")
 stub.advance(0.2, 1/60)
 local afterSmallJitter = drawn
--- Large 1.0 rad aim swing: critically damped smooth turn (omega = 9) eases calmly (~0.23 rad in 0.1 s, well under half the old omega = 20 jump).
+-- Large 1.0 rad aim swing: the smooth turn still eases in without rushing through the first 0.1 s.
 jitterDelta = 1.0
 w.moveTo(1429, 48.02, 42, 12)
 stub.fire("PLAYER_STARTED_MOVING")
@@ -238,4 +282,49 @@ emit({
 	assert.deepEqual(out.turns, { snappy: 24, smooth: 9, gentle: 5 });
 	assert.ok(out.smallMove < 0.005, `sub-2-degree jitter should be filtered, moved ${out.smallMove} rad`);
 	assert.ok(out.bigStep > 0.05 && out.bigStep <= 0.30, `calm swing over 0.1 s expected in (0.05, 0.30] rad, got ${out.bigStep}`);
+});
+
+test('Smooth catches substantial bearing changes sooner without a snap or a change to the other modes', (t) => {
+	const out = run(`
+local sample, rad = N.Sample, math.pi / 180
+local aim = 170 * rad
+N.Sample = function(...)
+	local state, dist, angle, a, b, measured = sample(...)
+	return state, dist, angle and aim - (w.facing or 0), a, b, measured
+end
+local function measure(turn, degrees, fps)
+	Polestar.Set("nav.arrowTurn", turn)
+	aim = 170 * rad
+	N.SetTarget(1429, 60, 60, "Goal B")
+	stub.advance(0.5)
+	local from, drawn = A.GetTurn(), A.GetAngle()
+	local change, prev, t90 = degrees * rad, 0, nil
+	local furthest, back, maxStep = 0, 0, 0
+	aim = aim + change
+	w.moveTo(1429, w.x + 0.01, 42, 12)
+	stub.fire("PLAYER_STARTED_MOVING")
+	for i = 1, 2 * fps do
+		stub.advance(1/fps, 1/fps)
+		local progress = N.WrapAngle(A.GetTurn() - from) / change
+		local shown = N.WrapAngle(A.GetAngle() - drawn) / change
+		if not t90 and shown >= 0.9 then t90 = i / fps end
+		furthest = math.max(furthest, progress)
+		back = math.max(back, prev - progress)
+		maxStep = math.max(maxStep, math.abs((progress - prev) * change))
+		prev = progress
+	end
+	return { ms = t90 and math.floor(1000 * t90 + 0.5), furthest = furthest, back = back,
+		maxSpeed = maxStep * fps, error = math.abs((1 - prev) * change) }
+end
+emit({ small = measure("smooth", 5, 60), smooth30 = measure("smooth", 30, 60), smooth90 = measure("smooth", -90, 60),
+	fastFrames = measure("smooth", -90, 144), snappy = measure("snappy", -90, 60), gentle = measure("gentle", -90, 60) })`);
+	t.diagnostic(`Time to show 90% of the turn: 30° in ${out.smooth30.ms} ms and 90° in ${out.smooth90.ms} ms at 60 FPS, 90° in ${out.fastFrames.ms} ms at 144 FPS`);
+	assert.ok(out.smooth30.ms <= 367 && out.smooth90.ms <= 467, JSON.stringify(out));
+	assert.ok(Math.abs(out.fastFrames.ms - out.smooth90.ms) <= 20, JSON.stringify(out));
+	assert.equal(out.small.ms, 467);
+	assert.deepEqual([out.snappy.ms, out.gentle.ms], [417, 783]);
+	for (const result of Object.values(out)) {
+		assert.ok(result.furthest <= 1.001 && result.back < 0.001 && result.error < 0.001, JSON.stringify(result));
+		assert.ok(result.maxSpeed <= 3.50001, JSON.stringify(result));
+	}
 });

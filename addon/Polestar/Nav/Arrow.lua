@@ -66,12 +66,12 @@ local SAMPLE_INTERVAL = 0.05 -- seconds between world samples
 local MAX_TURN = 3.5         -- radians a second the bearing may swing (about 200°)
 -- How the arrow on screen eases toward the bearing (nav.arrowTurn), never
 -- where it points: a critically damped spring of natural frequency TURN
--- (1/s, higher is quicker), solved exactly over each frame, so it moves the
--- same at any frame rate (turnStep). Its speed carries over: when the aim
--- moves (20 times a second while walking) the arrow gathers speed into the
--- new direction and slows into it, never past it from rest. Calmed rates
--- glide serenely (~0.40 s for default Smooth) and absorb brief aim jolts,
--- while player facing is subtracted every frame so camera turns stay instant.
+-- (1/s, higher is quicker), solved exactly over each frame (turnStep).
+-- Smooth selects a higher rate for a large change of bearing, once per
+-- new aim so the same turn stays consistent across frame rates. Speed carries over
+-- as the aim moves (20 times a second while walking), and the arrow slows
+-- into the new direction. Player facing is still subtracted every frame so
+-- camera turns stay instant.
 local TURN = { snappy = 24, smooth = 9, gentle = 5 }
 local CLOSE_RANGE = 250      -- yards over which the colour shifts toward success (nav.arrowNearRange)
 local DIAL = 64
@@ -934,7 +934,8 @@ end
 ---------------------------------------------------------------------------
 
 local mode            -- "travel" | "arrived" | "search" | "far" | "instruction" | "nopos" | "idle" | "roam" | "escort" | nil
-local accum = 0       -- time since the last world sample
+local accum = 0       -- time toward the next world check, including any fractional frame left over
+local sampleElapsed = 0 -- actual time since the last sample or skipped still check
 local curAngle = 0    -- displayed rotation (bearing less facing)
 local goalAngle = 0   -- bearing (or, without a facing, rotation) the turn moves toward
 local curBearing = 0  -- the eased bearing
@@ -1683,10 +1684,13 @@ local function sample(elapsed, fromStill)
 			curBearing, hasAngle, turnVel = bearing, true, 0
 			curAngle = angle
 			goalAngle = bearing
+			still.turnBoost = 0
 			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 			setRotation(curAngle)
 		elseif still.goalFresh or curVer ~= still.goalVer or curLeg ~= still.goalLeg
 			or abs(wrap(bearing - goalAngle)) >= 0.035 then
+			-- Leave small corrections alone. Ramp up from 20 to 30 degrees.
+			still.turnBoost = 3 * min(1, max(0, (abs(wrap(bearing - goalAngle)) - 0.35) / 0.17))
 			goalAngle = bearing
 			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 		end
@@ -1802,8 +1806,7 @@ end
 -- The check back at SAMPLE_INTERVAL at the next frame: the client says the player starts to move, turn or look, a
 -- zone or the world changes (Nav.Refresh already clears still.at on those), a mount changes the run speed.
 function still.wake()
-	still.row = nil
-	if accum < SAMPLE_INTERVAL then accum = SAMPLE_INTERVAL end
+	still.row, still.woken = nil, true
 end
 
 frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
@@ -1811,6 +1814,7 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 	-- zone events bring the arrow back (Refresh).
 	if mode == "idle" then return end
 	accum = accum + elapsed
+	sampleElapsed = sampleElapsed + elapsed
 	local sampledF = false
 	-- Standing still for still.AFTER seconds: the check (about ten client calls) runs every still.POLL seconds. The
 	-- facing is still read every frame below, so a turn with no event (the keyboard's, a drag of a button already
@@ -1821,7 +1825,9 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 		still.row = still.row + elapsed
 		slow = still.row >= still.AFTER and still.at ~= nil and still.hasRead
 	end
-	if accum >= (slow and still.POLL or SAMPLE_INTERVAL) then
+	if still.woken or accum + 1e-9 >= (slow and still.POLL or SAMPLE_INTERVAL) then
+		local woken = still.woken
+		still.woken = nil
 		local st = stillState()
 		if st == "still" then
 			still.row = still.row or 0
@@ -1829,14 +1835,21 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 			still.row = nil
 		end
 		if st == "still" then
-			accum = 0
+			accum, sampleElapsed = 0, 0
 			if still.hasRead then sampledF = still.f end
 		elseif st == "hide" then
-			accum = 0
+			accum, sampleElapsed = 0, 0
 			if not sample(0, "hide") then return end
-		elseif st == "active" or accum >= still.interval then
-			local step = accum
-			accum = 0
+		elseif st == "active" or sampleElapsed >= still.interval then
+			local step = sampleElapsed
+			-- Carry one frame's overshoot on regular checks. After a wake, slow poll or stalled frame,
+			-- start a fresh interval so we don't catch up on stale checks.
+			if st == "active" and not slow and not woken and accum < 2 * SAMPLE_INTERVAL then
+				accum = max(0, accum - SAMPLE_INTERVAL)
+			else
+				accum = 0
+			end
+			sampleElapsed = 0
 			if still.hasRead then sampledF = still.f end
 			if not sample(step, true) then return end
 		end
@@ -1851,7 +1864,9 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 			local shown = f and wrap(curBearing - f) or curBearing
 			if abs(wrap(shown - curAngle)) <= 1e-4 then return end
 		end
-		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, look.turnRate)
+		local rate = look.turnRate
+		if rate == TURN.smooth then rate = rate + still.turnBoost end
+		curBearing, turnVel = turnStep(curBearing, turnVel, goalAngle, elapsed, rate)
 		local shown = f and wrap(curBearing - f) or curBearing
 		-- ~0.14 deg deadband while moving; tightens to 5e-4 rad as the bearing settles at rest.
 		local eps = (abs(wrap(goalAngle - curBearing)) < 5e-4 and abs(turnVel) < 0.05) and 5e-4 or 0.0025
@@ -1887,8 +1902,8 @@ end
 
 frame:SetScript("OnShow", function()
 	still.at, still.etaEasing, still.etaLeft = nil, false, nil
-	still.row = nil
-	accum, hasAngle, etaArrive = 0, false, nil -- shown again (after a flight, a loading screen): the time is taken afresh
+	still.row, still.woken = nil, nil
+	accum, sampleElapsed, hasAngle, etaArrive = 0, 0, false, nil -- shown again: take the time afresh
 end)
 -- Another addon taking the arrow out of sight is told once (ns.WatchSight).
 -- After the OnShow above: SetScript drops a hooked script.
