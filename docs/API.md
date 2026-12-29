@@ -199,11 +199,11 @@ data addon has to be loaded.
 ### Items a quest still needs
 
 `Polestar.API.IsItemNeeded(itemID)`: a quest in the quest log, or one ahead in
-the guide the player is running, still asks for this item. A bag, vendor or
-auction addon asks it before the player sells, deletes or lists the item: it
-is what Polestar's own bag marks and item guards go by. Returns `true` or
-`false`, never `nil`. `false` means "not known to be needed", not "safe to
-part with": it is also the answer for an item no quest names, for anything
+a guide the player has open in a tab (selected or not), still asks for this
+item. A bag, vendor or auction addon asks it before the player sells, deletes
+or lists the item: it is what Polestar's own bag marks and item guards go by.
+Returns `true` or `false`, never `nil`. `false` means "not known to be
+needed", not "safe to part with": it is also the answer for an item no quest names, for anything
 that is not a number, and while Polestar's quest database (the
 load-on-demand `Polestar_QuestDB`) is not loaded. The answer changes as
 quests are taken and handed in and as the guide moves on, so ask again when

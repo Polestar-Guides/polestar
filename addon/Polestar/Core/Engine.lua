@@ -13429,6 +13429,27 @@ function Engine.OtherTabPlaces()
 	return out
 end
 
+-- fn(guide, live) for each open tab not complete, the active one first, with
+-- that tab loaded so Engine.Applies reads its guide: what every open guide has
+-- ahead (Quests/Tooltips.lua, the bag marks, #7426).
+function Engine.EachTabLive(fn)
+	local was = loaded
+	sync()
+	if not player and #tabs > 0 then refreshPlayer() end
+	local ok, err = pcall(function()
+		for n = 0, #tabs do
+			local i = n == 0 and activeIndex or n
+			local t = tabs[i]
+			if t and t.computed and (n == 0 or i ~= activeIndex) then
+				use(t)
+				fn(guide, computed)
+			end
+		end
+	end)
+	use(was or tabs[activeIndex])
+	if not ok then error(err, 0) end
+end
+
 local function fireTabs()
 	tabsDirty = false
 	local list, active = Engine.GetTabs()

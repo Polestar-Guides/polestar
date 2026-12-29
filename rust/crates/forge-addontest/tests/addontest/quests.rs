@@ -951,7 +951,7 @@ emit(sq.hoverUnit(6))
 
 // An item a quest still needs is marked in the bags and named on its tooltip
 // until the quest is handed in: through the log, and (not accepted yet) through
-// the running guide's steps from the live one on.
+// an open guide's steps from the live one on.
 #[test]
 fn an_item_a_quest_needs_is_flagged_while_the_quest_is_in_the_log_or_ahead_in_the_guide() {
 	let db = fixture();
@@ -963,6 +963,7 @@ local function guideAhead() E.GetGuide = function() return { id = "test", steps 
 guideAhead()
 E.GetLiveStep = function() return 1 end
 E.Applies = function() return true end
+E.EachTabLive = function(fn) local g, l = E.GetGuide(), E.GetLiveStep(); if g and l then fn(g, l) end end -- the stubbed guide, one tab
 Polestar.Fire("GUIDE_CHANGED", nil); stub.advance(0.3)
 emit({ Q.IsItemNeeded(772), sq.hoverItem(772) })
 w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
@@ -1039,6 +1040,7 @@ local steps = { { goals = { { t = "goto" } } }, { goals = { { t = "accept", ques
 local applies = { true, true, true }
 E.GetGuide = function() return { id = "test", steps = steps } end
 E.Applies = function(i) return applies[i] == true end
+E.EachTabLive = function(fn) local g, l = E.GetGuide(), E.GetLiveStep(); if g and l then fn(g, l) end end -- the stubbed guide, one tab
 local function again() Polestar.Fire("GUIDE_CHANGED", nil); stub.advance(0.3) end
 E.GetStepIndex = function() return 2 end   -- looking back at the accept
 E.GetLiveStep = function() return 3 end    -- the guide has moved past it
@@ -1088,6 +1090,7 @@ local live = 1
 E.GetGuide = function() return { id = "forever/alliance/human/01-elwynn-forest", steps = steps } end
 E.GetLiveStep = function() return live end
 E.Applies = function() return true end
+E.EachTabLive = function(fn) local g, l = E.GetGuide(), E.GetLiveStep(); if g and l then fn(g, l) end end -- the stubbed guide, one tab
 local function at(i) live = i; Polestar.Fire("STEP_CHANGED"); stub.advance(0.3) end
 GetCursorInfo = function() return "item", 4536 end
 local function deleteText()

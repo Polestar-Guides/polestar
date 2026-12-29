@@ -163,46 +163,49 @@ local function addStartLines(tt, itemID)
 	return added
 end
 
--- Quests the running guide still has ahead (from the live step on, whichever
--- step is on screen) that the player has neither accepted nor handed in, by
--- the items their objectives ask for: the log index above only knows quests
--- already accepted. Only steps and goals for this character count (another
--- class's or race's are left out). Built on first use for the live step,
--- dropped when the guide or the database changes.
+-- Quests the open guides still have ahead (each tab's from its live step on,
+-- whichever step is on screen; the active tab's first) that the player has
+-- neither accepted nor handed in, by the items their objectives ask for: the
+-- log index above only knows quests already accepted. A tab not selected
+-- counts too (#7426): its quest's items keep their bag mark and their guards.
+-- Only steps and goals for this character count (another class's or race's
+-- are left out). Built on first use, dropped when the live step, a tab or the
+-- database changes.
 local ahead, aheadFrom
 local function questsAhead()
 	local E = ns.Engine
 	local from = E and E.GetLiveStep and E.GetLiveStep()
 	if ahead and aheadFrom == from then return ahead end
 	ahead, aheadFrom = {}, from
-	local guide = from and E.GetGuide and E.GetGuide()
-	local steps = guide and type(guide.steps) == "table" and guide.steps
-	if not steps or not E.Applies then return ahead end
+	if not (E and E.EachTabLive and E.Applies) then return ahead end
 	local C, seen = ns.Compat, {}
-	for s = from, #steps do
-		local goals = type(steps[s]) == "table" and E.Applies(s) and steps[s].goals
-		for g = 1, goals and #goals or 0 do
-			local q = goals[g].quest
-			if type(q) == "number" and not seen[q] and E.Applies(s, g) then
-				seen[q] = true
-				local rec = not C.IsQuestCompleted(q) and not C.IsOnQuest(q) and Q.GetQuest(q)
-				for _, o in ipairs(rec and rec.objectives or {}) do
-					if o.kind == "item" and o.id then
-						local list = ahead[o.id]
-						if not list then
-							list = {}
-							ahead[o.id] = list
+	E.EachTabLive(function(guide, live)
+		local steps = type(guide.steps) == "table" and guide.steps
+		for s = live, steps and #steps or 0 do
+			local goals = type(steps[s]) == "table" and E.Applies(s) and steps[s].goals
+			for g = 1, goals and #goals or 0 do
+				local q = goals[g].quest
+				if type(q) == "number" and not seen[q] and E.Applies(s, g) then
+					seen[q] = true
+					local rec = not C.IsQuestCompleted(q) and not C.IsOnQuest(q) and Q.GetQuest(q)
+					for _, o in ipairs(rec and rec.objectives or {}) do
+						if o.kind == "item" and o.id then
+							local list = ahead[o.id]
+							if not list then
+								list = {}
+								ahead[o.id] = list
+							end
+							list[#list + 1] = { q = q, n = o.count or 1 }
 						end
-						list[#list + 1] = { q = q, n = o.count or 1 }
 					end
 				end
 			end
 		end
-	end
+	end)
 	return ahead
 end
 
--- Whether the running guide has a quest ahead that wants item itemID.
+-- Whether an open guide has a quest ahead that wants item itemID.
 function Q.IsItemNeededAhead(itemID)
 	return questsAhead()[itemID] ~= nil
 end
@@ -252,6 +255,26 @@ end
 
 ns.On("STEP_CHANGED", function() ahead = nil end)
 ns.On("GUIDE_CHANGED", function() ahead = nil end)
+-- TABS_CHANGED comes after every goal tick too (each kill): only a tab opened,
+-- closed, on another live step or complete, or a guide put in its place
+-- (Guides.Replace, Engine.ReloadTab), builds the ahead list again, and the bags
+-- show it. The active tab's live step is STEP_CHANGED's, left out here.
+local tabSig
+local function aheadAgain()
+	ahead = nil
+	if Q.RedrawBagMarks then Q.RedrawBagMarks() end
+end
+ns.On("TABS_CHANGED", function(_, active)
+	local E, sig = ns.Engine, {}
+	for i, t in ipairs(E and E.TabLiveSteps and E.TabLiveSteps() or {}) do
+		sig[i] = tostring(t.guide) .. (i == active and "" or ":" .. tostring(t.live))
+	end
+	sig = table.concat(sig, ",")
+	if sig == tabSig then return end
+	tabSig = sig
+	aheadAgain()
+end)
+ns.On("GUIDE_REPLACED", aheadAgain)
 ns.On("QUESTDB_UPDATED", function() ahead = nil end)
 -- An item's quests (Q.ItemQuests) are in a few frames after it is first
 -- asked: an item tooltip shown before then gets its lines now.
