@@ -491,6 +491,54 @@ function Backend.DoorPrice(map, from, to, opts)
 	return line and cost or false, yards, exp
 end
 
+-- A stray near a bend can reach a point ahead using a small local search.
+-- Only a previously checked, dry suffix to this exact goal is eligible. Keep
+-- its original turns. Any uncertainty falls back to the normal full query.
+local function rejoin(st, state, sTile, sPoly, sx, sy, sz, rescued)
+	local job, from, to = state.job, state.from, state.to
+	local line = job.rejoin
+	job.rejoin = nil
+	local last = line[#line]
+	if st.trail or not last or last.x ~= to.x or last.y ~= to.y or last.z ~= to.z or rescued then return end
+	local best, at, rest, left = nil, nil, nil, 0
+	for i = #line - 1, 2, -1 do
+		local p, q = line[i], line[i+1]
+		if not p.z or p.rideFrom or p.boarding or p.covered or q.rideFrom or q.boarding or q.detail or q.covered then break end
+		left = left + sqrt((p.x-q.x)^2 + (p.y-q.y)^2)
+		local d = sqrt((p.x-sx)^2 + (p.y-sy)^2)
+		if d <= 80 and abs(p.z-sz) < 6 and left >= 100 and (not job.rejoinLeft or left < job.rejoinLeft)
+			and (not best or d+left < best) then
+			best, at, rest = d+left, i, left
+		end
+	end
+	if not at then return end
+	local p = line[at]
+	local tile, poly, x, y, z, snapped = Spatial.SnapPoly(st, p.x, p.y, p.z, p)
+	if not tile or snapped or abs(z-p.z) > 1 then return end
+	local o = {}
+	for k,v in pairs(state.opts) do o[k] = v end
+	o.maxExp, o.noLifts, o.noCrowdDrop = 256, true, true
+	local trial = Backend.NewFind(st.map, from, p, o)
+	local status, path, cost = solvePair(st, sTile, sPoly, sx, sy, sz, rescued,
+		tile, poly, x, y, z, from, p, o, trial, true, true)
+	state.expansions = state.expansions + trial.expansions
+	if status ~= "ok" or not trial.walkChecked or trial.reached or (trial.hubs and #trial.hubs > 0) or #path < 2
+		or (path.wet or 0) > 0 or trial.yards > 100 then return end
+	local endPt = path[#path]
+	if endPt.x ~= p.x or endPt.y ~= p.y or endPt.z ~= p.z then return end
+	local danger = Polestar and Polestar.Nav and Polestar.Nav.danger
+	local profile = o.report or o.profile
+	for i = at+1, #line do
+		if i % 8 == 0 then ns.Path.Checkpoint() end
+		local a, b = line[i-1], line[i]
+		if st.guards and TileStore.GuardCrossing(st.guards, profile, a.x, a.y, b.x, b.y, 0, from, to) then return end
+		if danger and danger.Blocked and danger.Blocked(st.map, a.x, a.y, b.x, b.y, profile) then return end
+		path[#path+1] = b
+	end
+	state.yards, state.walkChecked, job.rejoined = trial.yards + rest, true, true
+	return path, cost + rest
+end
+
 local function runFind(state)
 	local st = TileStore.State(state.map)
 	if not st then
@@ -548,6 +596,14 @@ local function runFind(state)
 		state.done, state.reason = true, why
 		mirrorJobFields(state)
 		return true, nil, why
+	end
+	if strict and state.job and state.job.rejoin and not state.costOnly then
+		local path, cost = rejoin(st, state, sTile, sPoly, sx, sy, sz, sRescued)
+		if path then
+			state.done = true
+			mirrorJobFields(state)
+			return true, path, cost
+		end
 	end
 	local gTile, gPoly, gx, gy, gz = Spatial.SnapPoly(st, to.x, to.y, to.z, to)
 	if not gTile then

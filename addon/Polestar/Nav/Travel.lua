@@ -5882,11 +5882,10 @@ function Travel.Aim(pc, px, py, inside, fresh)
 						end
 					end
 					-- A piece aims no further than its chokepoint's spot on the path (leg.stop, Walk.Stops).
-					local wc, wx, wy, left, unmapped = W.Aim(pc, px, py, gc, gx, gy, handmade, gz, P and leg.stop, checked, inside, fresh)
-					-- The walk still to come: straight to the leg's end meanwhile, but for a checked detour (a corpse on
-					-- enemy ground, a priced crossing), whose straight way is the one it goes round.
+					local wc, wx, wy, left, unmapped, holdBearing = W.Aim(pc, px, py, gc, gx, gy, handmade, gz, P and leg.stop, checked, inside, fresh)
+					-- Waiting for a walk: a checked detour or an obstructed rejoin has no straight bearing.
 					if unmapped == "routing" then
-						if checked then return "routing" end
+						if checked or holdBearing then return "routing" end
 						return "routing", gc, gx, gy
 					end
 					-- No walk found: straight to the leg's end, and the arrow says why (Nav.noWalk, #3409).
