@@ -6782,6 +6782,7 @@ L["Lively rose sparkles that dance toward the goal."] = "Lebhafte rosa Funken, d
 L["Fel"] = "Teufel"
 L["Green sparkles with a short, fading trail."] = "Grüne Funken mit einer kurzen, verblassenden Spur."
 L["The ground trail can't start: its folder Polestar_GroundTrail is missing or turned off."] = "Die Bodenspur kann nicht starten: ihr Ordner Polestar_GroundTrail fehlt oder ist deaktiviert."
+-- L["trail record: turn the ground trail on and have a route first."] = ""
 L["Usage: /polestar trail [on|off|status|intro|probe]"] = "Verwendung: /polestar trail [on|off|status|intro|probe]"
 L["World trail: %s"] = "Bodenspur: %s"
 L["Open world-trail settings, or turn the trail on or off"] = "Die Einstellungen der Bodenspur öffnen oder die Spur ein- oder ausschalten"
@@ -6832,6 +6833,16 @@ L["Most sparkles shown"] = "Meiste Funken angezeigt"
 -- L["Trail style"] = ""
 -- L["Choose classic sparkles, a continuous 3D ground ribbon, or flat perspective ground chevrons. Works with any colour and slider setting below."] = ""
 -- L["Chevrons"] = ""
+
+-- Render.lua
+-- L["trail record 1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still."] = ""
+-- L["trail record 2 of 4 (12 s): slowly tilt the view down until it stops, and hold it there. Do not turn."] = ""
+-- L["trail record 3 of 4 (12 s): slowly tilt back up, on past level, until it stops looking up, and hold it. Do not turn."] = ""
+-- L["trail record 4 of 4 (10 s): back to a normal view, then turn one slow full circle."] = ""
+-- L["trail record: done, %d samples, the marker inside the picture in %d of them. Type /reload now so the game saves them."] = ""
+-- L["trail record: stopped, nothing kept."] = ""
+-- L["trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again."] = ""
+-- L["trail record: %d seconds in four steps. Follow the lines as they come."] = ""
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "Optionale Funken auf dem Boden vor dir, entlang deiner Route."

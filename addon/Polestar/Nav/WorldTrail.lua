@@ -125,7 +125,7 @@ ns.RegisterCommand("trail", function(rest)
 		if W.Render and W.Render.Record then
 			W.Render.Record()
 		else
-			ns.Print("trail record: turn the ground trail on and have a route first.")
+			ns.Print(L["trail record: turn the ground trail on and have a route first."])
 		end
 		return
 	end

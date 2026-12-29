@@ -1327,6 +1327,24 @@ test("the first tilt is the one the client saved, until a marker measures it", (
  `, 'stub.cvars.cameraSavedPitch="26.5"')>0);
 });
 
+test("trail recording reads the localized instructions when the step starts", () => {
+ assert.ok(runtime(tiltKit + `
+ W.engineClamp="radial"; W.marker=true; W.pin=PIN
+ enable(); frame(2.1)
+ stub.messages={}
+ local L=Polestar.L
+ L["trail record: %d seconds in four steps. Follow the lines as they come."]="duration %d"
+ L["trail record 1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still."]="first instruction"
+ L["trail record: stopped, nothing kept."]="stopped early"
+ SlashCmdList.POLESTAR("trail record")
+ ok(stub.messages[1]:find("duration 44",1,true))
+ frame(1)
+ ok(stub.messages[2]:find("first instruction",1,true))
+ SlashCmdList.POLESTAR("trail record")
+ ok(stub.messages[3]:find("stopped early",1,true))
+ `)>0);
+});
+
 test("/polestar trail record keeps what the marker does through four timed steps, and only watches", () => {
  assert.ok(runtime(tiltKit + `
  W.engineClamp="radial"; W.marker=true; W.pin=PIN

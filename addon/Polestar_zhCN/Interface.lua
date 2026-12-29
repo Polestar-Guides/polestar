@@ -6872,6 +6872,7 @@ L["Lively rose sparkles that dance toward the goal."] = "向目标舞动的活�
 L["Fel"] = "邪能"
 L["Green sparkles with a short, fading trail."] = "带着短短渐隐轨迹的绿色闪光。"
 L["The ground trail can't start: its folder Polestar_GroundTrail is missing or turned off."] = "地面轨迹无法启动：它的文件夹 Polestar_GroundTrail 缺失或已停用。"
+L["trail record: turn the ground trail on and have a route first."] = "记录前请先开启地面轨迹，并确保当前已有路线。"
 L["Usage: /polestar trail [on|off|status|intro|probe]"] = "用法：/polestar trail [on|off|status|intro|probe]"
 L["World trail: %s"] = "地面轨迹：%s"
 L["Open world-trail settings, or turn the trail on or off"] = "打开地面轨迹设置，或开关轨迹"
@@ -6921,6 +6922,16 @@ L["Reset ground trail"] = "重置地面轨迹"
 L["Reset only ground-trail settings and the saved custom look. Turns the ground trail off; map trails and other Polestar settings are unchanged."] = "只重置地面轨迹的设置和保存的自定义外观。会关闭地面轨迹；地图轨迹和 Polestar 的其他设置不变。"
 L["Flow toward goal"] = "流向目标"
 L["Most sparkles shown"] = "最多显示的闪光数"
+
+-- Render.lua
+L["trail record 1 of 4 (10 s): face the tracked marker so it shows on screen, about halfway between the middle and one side. Keep still."] = "地面轨迹记录第1步（共4步，10秒）。面朝追踪标记，让它停在屏幕中心与左侧或右侧边缘之间的中点，然后保持不动。"
+L["trail record 2 of 4 (12 s): slowly tilt the view down until it stops, and hold it there. Do not turn."] = "地面轨迹记录第2步（共4步，12秒）。慢慢把视角向下调到底，然后保持不动。不要转向。"
+L["trail record 3 of 4 (12 s): slowly tilt back up, on past level, until it stops looking up, and hold it. Do not turn."] = "地面轨迹记录第3步（共4步，12秒）。慢慢抬高视角，越过水平位置，抬到最高后保持不动。不要转向。"
+L["trail record 4 of 4 (10 s): back to a normal view, then turn one slow full circle."] = "地面轨迹记录第4步（共4步，10秒）。恢复正常视角，然后缓慢转一整圈。"
+L["trail record: done, %d samples, the marker inside the picture in %d of them. Type /reload now so the game saves them."] = "地面轨迹记录完成。共采样 %d 次，其中 %d 次标记在画面内。请立即输入 /reload 保存记录。"
+L["trail record: stopped, nothing kept."] = "地面轨迹记录已停止，未保留任何数据。"
+L["trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again."] = "当前没有可记录的路径点标记。请在“设置 → 指南 → 箭头与路线”中开启“暴雪路径点”，或追踪一个目标后重试。"
+L["trail record: %d seconds in four steps. Follow the lines as they come."] = "地面轨迹记录共 %d 秒，分为四步。请按屏幕提示依次操作。"
 
 -- Intro.lua
 L["Optional sparkles on the ground ahead of you, along your route."] = "沿你的路线、在你前方地面上的可选闪光。"
