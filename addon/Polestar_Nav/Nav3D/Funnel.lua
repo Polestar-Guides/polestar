@@ -29,7 +29,7 @@ local TURN_COS = 0.8660254 -- cos(30 deg) for terrainTurn flagging
 local Funnel = {}
 ns.Nav3DFunnel = Funnel
 
--- Cooperative yield every 64 portals.
+-- The funnel and height passes check the active search deadline.
 local function checkpoint()
 	local P = ns.Path
 	if P and P.Checkpoint then
@@ -360,7 +360,7 @@ local function runSSFA(points, map, a, pStart, pEnd, sx, sy, sz, gx, gy, gz, wat
 	local ops = 0
 	while i <= endIdx do
 		ops = ops + 1
-		if ops >= 16 then
+		if ops >= 8 then
 			ops = 0
 			checkpoint()
 		end
@@ -484,7 +484,7 @@ local function smoothWalkSubCorridor(points, st, a, segStart, segEnd, sx, sy, sz
 	local prevW = funnelPolyWeight(tbTile[segStart], tbPoly[segStart], opts)
 
 	for k = segStart, segEnd - 1 do
-		if ((k - segStart) % 16) == 15 then
+		if ((k - segStart) % 8) == 7 then
 			checkpoint()
 		end
 		local t1, p1 = tbTile[k], tbPoly[k]
@@ -1238,7 +1238,7 @@ function Funnel.Finalize(st, points, opts, job)
 	local hasRide, allCity, lowZ, highZ = false, true, huge, -huge
 	for i = 1, n do
 		local b = points[i]
-		if i % 16 == 0 then checkpoint() end
+		if i % 8 == 0 then checkpoint() end
 		local under, bc = Spatial.UpperCoverInfo(st, b.x, b.y, b.z)
 		-- Keep the mesh roof flag for indoor route dimming and clearance even on
 		-- walks where the follower suppresses passage marks (rides and level city aisles).
@@ -1294,6 +1294,9 @@ function Funnel.Finalize(st, points, opts, job)
 	local shore = (points.wet and points.wet > 0) and points[n] or nil
 	local map = st.map
 	local turnOps = 0
+	-- A single clearance check can cross several tiles. Leave space for
+	-- the next one on a repeat, even when there are only a few turns.
+	local rayCadence = opts and opts.repeatGoal and 1 or 4
 	for i = 2, n - 1 do
 		local p0, p1, p2 = points[i - 1], points[i], points[i + 1]
 		if not p1.covered and not p1.detail and not p1.rideFrom and not p1.boarding
@@ -1308,14 +1311,14 @@ function Funnel.Finalize(st, points, opts, job)
 				local cosA = (v1x * v2x + v1y * v2y) / (l1 * l2)
 				if cosA < 0.5 then
 					turnOps = turnOps + 1
-					if turnOps >= 4 then turnOps = 0; checkpoint() end
+					if turnOps >= rayCadence then turnOps = 0; checkpoint() end
 					local clear = Raycast and p0.z and p2.z and Raycast.Sight(map, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, nil, true)
 					if not clear then
 						p1.terrainTurn = true
 					end
 				elseif cosA < 0.966 and (not p1.cls or p1.cls == 0) and p0.z and p2.z and abs(p2.z - p0.z) >= 0.15 * (l1 + l2) then
 					turnOps = turnOps + 1
-					if turnOps >= 4 then turnOps = 0; checkpoint() end
+					if turnOps >= rayCadence then turnOps = 0; checkpoint() end
 					if Raycast and not Raycast.SightClear(map, p0.x, p0.y, p0.z, p2.x, p2.y, p2.z, nil, true, 1.0) then
 						p1.terrainTurn = true
 					end

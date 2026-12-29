@@ -29,7 +29,7 @@ local function prefill(t, fromIdx, toIdx, val)
 		for i = fromIdx, toIdx do
 			t[i] = val
 			n = n + 1
-			if n >= 2048 then
+			if n >= 1024 then
 				n = 0
 				cp()
 			end
@@ -163,6 +163,7 @@ local function newArena()
 	prefill(a.ex, 1, INITIAL_SLOTS, 0)
 	prefill(a.ey, 1, INITIAL_SLOTS, 0)
 	prefill(a.ez, 1, INITIAL_SLOTS, 0)
+	if ns.Path and ns.Path.Checkpoint and coroutine and coroutine.running and coroutine.running() then ns.Path.Checkpoint(true) end
 	prefill(a.hk, 1, INITIAL_HEAP, 0)
 	prefill(a.hv, 1, INITIAL_HEAP, 0)
 	prefill(a.hk2, 1, 512, 0)
@@ -219,12 +220,16 @@ function Scratch.Acquire()
 end
 
 -- Swap active arena for PathJobs coroutine slicing (returns previous active or sentinel).
-function Scratch.Swap(saved)
+function Scratch.Swap(saved, lazy)
 	local prev = activeArena or NO_ACTIVE
 	if saved == NO_ACTIVE then
 		activeArena = nil
 	elseif saved ~= nil then
 		activeArena = saved
+	elseif lazy then
+		-- Acquire inside the search coroutine. A cold arena fills thousands
+		-- of entries and can only yield there, never in the pump's swap.
+		activeArena = nil
 	elseif spareArena then
 		activeArena = spareArena
 		spareArena = nil

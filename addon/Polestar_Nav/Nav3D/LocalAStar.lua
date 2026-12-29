@@ -150,9 +150,30 @@ local function prepareCtx(a, st, opts, sx, sy, gx, gy, hasGoal, policyCheck)
 	ctx.bestGoalYards = 0
 	ctx.hasGoal = hasGoal and true or false
 	ctx.policyCheck = policyCheck
+	ctx.repeatGoal = tOpts and tOpts.goalSearch and tOpts.repeatGoal
 	ctx.corridorBox = tOpts and tOpts.corridorBox or nil
 	ctx.readOnly = tOpts and (tOpts.readOnly and true or false) or false
 	return ctx
+end
+
+-- Capture the effective weights, including client Hardcore mode and mutable
+-- zone prices. Neither the start nor a scratch arena belongs in this key.
+function Local.GoalKey(st, opts)
+	local ctx = prepareCtx({ ctx = {} }, st, opts)
+	local prices = {}
+	for zone, cost in pairs(ctx.danger or {}) do prices[zone] = cost end
+	return { style = ctx.style, profile = ctx.profile, report = ctx.report,
+		homeHub = ctx.homeHub, waterWalking = ctx.waterWalking, swimFactor = ctx.swimFactor,
+		shorePenalty = ctx.shorePenalty, walkLevel = ctx.walkLevel, walkOnly = ctx.walkOnly,
+		noLifts = ctx.noLifts, noCrowdDrop = ctx.noCrowdDrop, hardcore = ctx.hardcore, danger = prices }
+end
+
+function Local.SameGoalKey(a, b)
+	for k, v in pairs(a) do if k ~= "danger" and b[k] ~= v then return false end end
+	for k, v in pairs(b) do if k ~= "danger" and a[k] ~= v then return false end end
+	for k, v in pairs(a.danger) do if b.danger[k] ~= v then return false end end
+	for k, v in pairs(b.danger) do if a.danger[k] ~= v then return false end end
+	return true
 end
 
 local function addExpansions(delta)
@@ -753,8 +774,18 @@ local function expandTrailLinks(a, ctx)
 	end
 end
 
+-- An internal step costs at least its planar length times the minimum
+-- terrain price. By the triangle inequality, a new g+h cannot beat uF.
+-- Only skip when the recorded score already meets that lower bound.
+local function settled(a, ctx, slot, uF)
+	if a.stamp[slot] ~= a.gen + 1 then return false end
+	if not ctx.hasGoal then return a.gScore[slot] <= uF end
+	local dx, dy = ctx.gx - a.ex[slot], ctx.gy - a.ey[slot]
+	return a.gScore[slot] + sqrt(dx * dx + dy * dy) * ctx.multMin <= uF
+end
+
 -- Expand all internal, cross-tile, off-mesh, and SetTrail neighbors of (uTile, uPoly).
-local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
+local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse, uF)
 	local ux, uy, uz = a.ex[uSlot], a.ey[uSlot], a.ez[uSlot]
 	local uW, uWater, uArea = polyWeight(ctx, uTile, uPoly, ux, uy, uz)
 	ctx.uId, ctx.uG, ctx.uY = uId, a.gScore[uSlot], a.yScore[uSlot]
@@ -768,11 +799,12 @@ local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
 	local coff = floor(pv / 32)
 	local c = uTile.c
 
+	local prune = ctx.repeatGoal and not ctx.policyCheck and uW >= ctx.multMin
 	-- 1. Internal polygon edges.
 	for e = 0, nv - 1 do
 		local ck = c[coff + e + 1]
 		local nbrPoly = floor(ck / 65536)
-		if nbrPoly > 0 then
+		if nbrPoly > 0 and not (prune and settled(a, ctx, uSlot - uPoly + nbrPoly, uF)) then
 			local vA = ck % 65536
 			local vB = c[coff + ((e + 1) % nv) + 1] % 65536
 			local ax, ay, az = Spatial.VertXYZ(uTile, vA)
@@ -789,14 +821,20 @@ local function expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
 			local ntx = uTile.tx + SIDE_DTX[side]
 			local nty = uTile.ty + SIDE_DTY[side]
 			if tileInBox(ctx, ntx, nty) then
-				local nbrTile
-				if ctx.readOnly then
-					nbrTile = TileStore.GetLoaded(ctx.st, ntx, nty)
+				local nbrTile, xl
+				local linked = ctx.repeatGoal and uTile.xNbr[side]
+				if linked and ctx.st.tiles[linked.key] == linked then
+					nbrTile, xl = linked, uTile.xLinks[side]
+					if not ctx.readOnly then TileStore.Touch(ctx.st, linked) end
 				else
-					nbrTile = TileStore.GetTile(ctx.st, ntx, nty)
+					if ctx.readOnly then
+						nbrTile = TileStore.GetLoaded(ctx.st, ntx, nty)
+					else
+						nbrTile = TileStore.GetTile(ctx.st, ntx, nty)
+					end
+					if nbrTile then xl = TileStore.LinkSide(uTile, side, nbrTile) end
 				end
 				if nbrTile then
-					local xl = TileStore.LinkSide(uTile, side, nbrTile)
 					local pl = xl and xl[uPoly]
 					if pl then
 						local sideBase = 8 + (side * 4) -- 8, 16, 24, 32
@@ -912,6 +950,23 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 	local escalateExp = (opts and opts.escalateExp) or nil
 	local reach = opts and opts.reach or nil
 	local reach2 = reach and reach * reach or nil
+	-- A local walk can stop within reach of an unreachable floor. The XY
+	-- bounds of every tile that could supply such a point depend only on
+	-- the snapped goal. Vertex coordinates are two unsigned bytes (Spatial).
+	local owner = reach and reach >= 0 and opts.goalSearch
+	local box
+	if owner then
+		box = owner.box
+		if not box or box.x ~= gx or box.y ~= gy or box.reach ~= reach then
+			local extent = 255 * TileStore.VOXEL + 1e-6
+			box = { x = gx, y = gy, reach = reach, minX = gx-reach-extent, maxX = gx+reach+1e-6,
+				minY = gy-reach-extent, maxY = gy+reach+1e-6 }
+			owner.box = box
+		end
+	end
+	local skipped = 0
+	-- At the minimum slice check twice as often between expansions.
+	local cadence = opts and opts.repeatGoal and ns.Path.lastSlice and ns.Path.lastSlice <= .5 and 2 or CHECK_CADENCE
 	local bestNearId, bestNearD2, bestNearX, bestNearY, bestNearZ = nil, huge, nil, nil, nil
 
 	local exp = 0
@@ -932,7 +987,7 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 			stamp[uSlot] = closedTag
 			exp = exp + 1
 			ops = ops + 1
-			if ops >= CHECK_CADENCE then
+			if ops >= cadence then
 				checkpoint(ops)
 				ops = 0
 			end
@@ -953,21 +1008,24 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 			else
 				-- Track closest reachable surface within `to.reach` if exact goal is unreachable.
 				if reach2 then
-					local px, py, pz, d2 = Spatial.ClosestPointOnPoly(uTile, uPoly, gx, gy)
-					if d2 <= reach2 and abs(pz - gz) <= Spatial.ZTOL and d2 < bestNearD2
-						and (uTile.p[uPoly] % 32 < 24 or (slideStep(pz - a.ez[uSlot])
-							and not (ctx.hardcore and steepSlide(uTile, uPoly)))) then
-						bestNearD2 = d2
-						bestNearId = uId
-						bestNearX, bestNearY, bestNearZ = px, py, pz
+					if box and (uTile.wx0 < box.minX or uTile.wx0 > box.maxX or uTile.wy0 < box.minY or uTile.wy0 > box.maxY) then
+						skipped = skipped + 1
+					else
+						local px, py, pz, d2 = Spatial.ClosestPointOnPoly(uTile, uPoly, gx, gy)
+						if d2 <= reach2 and abs(pz - gz) <= Spatial.ZTOL and d2 < bestNearD2
+							and (uTile.p[uPoly] % 32 < 24 or (slideStep(pz - a.ez[uSlot])
+								and not (ctx.hardcore and steepSlide(uTile, uPoly)))) then
+							bestNearId, bestNearD2, bestNearX, bestNearY, bestNearZ = uId, d2, px, py, pz
+						end
 					end
 				end
-				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, false)
+				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, false, uF)
 			end
 		end
 	end
 
 	addExpansions(ops)
+	if owner then opts.goalSkips = skipped end
 	if ctx.bestGoalCost < huge then
 		local len = tracebackCorridor(a, startId, goalId)
 		return "ok", ctx.bestGoalCost, ctx.bestGoalYards, len, goalId, exp, nil
@@ -1228,7 +1286,7 @@ function Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, targets, opts, reve
 			end
 
 			if remaining > 0 then
-				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse)
+				expandPoly(a, ctx, uId, uSlot, uTile, uPoly, reverse, uG)
 			end
 		end
 	end

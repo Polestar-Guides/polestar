@@ -141,10 +141,10 @@ function TileStore.WorldToTile(st, wx, wy)
 end
 
 -- Cooperative yield helper matching PathJobs.lua semantics.
-local function checkpoint()
+local function checkpoint(coldTile)
 	local P = ns.Path
 	if P and P.Checkpoint then
-		P.Checkpoint()
+		P.Checkpoint(coldTile)
 	end
 end
 
@@ -157,7 +157,7 @@ local function decompressZlib(raw)
 		return nil
 	end
 	local method = Enum and Enum.CompressionMethod and Enum.CompressionMethod.Zlib or 0
-	checkpoint()
+	checkpoint(true)
 	local out = enc.DecompressString(raw, method)
 	checkpoint()
 	return out
@@ -265,9 +265,12 @@ local function decodeTileRecord(st, blob, base)
 	local polyCz, polySx0, polySx1, polySy0, polySy1 = ds.polyCz, ds.polySx0, ds.polySx1, ds.polySy0, ds.polySy1
 	local areaPalBuf = ds.areaPalBuf
 
+	-- A small tile may finish all its passes without reaching polygon 64.
+	-- Give the sliced search a chance to yield between passes as well.
+	-- Decode scratch belongs to this coroutine across these checkpoints.
 	-- Exact BFS shared-edge reconstruction.
 	for pid = 1, np do
-		if (pid % 64) == 0 then checkpoint() end
+		if (pid % 16) == 0 then checkpoint() end
 		local op = byte(blob, posOp + pid - 1)
 		local isRoot = op >= 128
 		local areaCode = floor(op / 32) % 4
@@ -333,10 +336,11 @@ local function decodeTileRecord(st, blob, base)
 		cornerOff = cornerOff + nvPoly
 	end
 
+	checkpoint()
 	-- One-pass half-edge cycle linking for all remaining internal shared edges.
 	local nEdgeKeys = 0
 	for pid = 1, np do
-		if (pid % 64) == 0 then checkpoint() end
+		if (pid % 16) == 0 then checkpoint() end
 		local pv = p[pid]
 		local nvPoly = (pv % 8) + 3
 		local coff = floor(pv / 32)
@@ -409,13 +413,14 @@ local function decodeTileRecord(st, blob, base)
 		end
 	end
 
+	checkpoint()
 	-- Build 8x8 Flat CSR spatial sub-grid and collect cardinal border edges.
 	for cell = 1, 64 do
 		sgCount[cell] = 0
 	end
 	local bSide = {}
 	for pid = 1, np do
-		if (pid % 64) == 0 then checkpoint() end
+		if (pid % 16) == 0 then checkpoint() end
 		local pv = p[pid]
 		local nvPoly = (pv % 8) + 3
 		local coff = floor(pv / 32)
@@ -480,6 +485,7 @@ local function decodeTileRecord(st, blob, base)
 		end
 	end
 
+	checkpoint()
 	local sgOff = {}
 	local off = 1
 	for cell = 1, 64 do
@@ -491,6 +497,7 @@ local function decodeTileRecord(st, blob, base)
 
 	local sgPolys = {}
 	for pid = 1, np do
+		if (pid % 16) == 0 then checkpoint() end
 		for sx = polySx0[pid], polySx1[pid] do
 			local row = sx * 8
 			for sy = polySy0[pid], polySy1[pid] do
@@ -504,6 +511,7 @@ local function decodeTileRecord(st, blob, base)
 
 	-- Insertion-sort each sub-grid cell ascending by polygon centroid Z.
 	for cell = 1, 64 do
+		if (cell % 16) == 0 then checkpoint() end
 		local a, b = sgOff[cell], sgOff[cell + 1] - 1
 		for i = a + 1, b do
 			local pid = sgPolys[i]
@@ -687,6 +695,13 @@ local function unlinkNeighborMemos(st, tile)
 	end
 end
 
+local function unlinkLRU(st, t)
+	local a, b = t.older, t.newer
+	if a then a.newer = b else st.oldest = b end
+	if b then b.older = a else st.newest = a end
+	t.older, t.newer = nil, nil
+end
+
 local function evictOne(targetKB, keepReader, limit, activeSt, activeChunkKey)
 	local evicted = 0
 	local chunkCapKB = targetKB > 0 and (activeSt and CHUNK_CACHE_KB or 0) or 0
@@ -719,16 +734,20 @@ local function evictOne(targetKB, keepReader, limit, activeSt, activeChunkKey)
 		if not didEvict and totalTileKB > targetKB then
 			-- Evict oldest unpinned tile across all maps (skip hot tiles during active search bursts).
 			local minAge = (targetKB > 0 and activeSt) and 32 or 0
-			local bestSt, bestKey, bestUsed = nil, nil, huge
+			local bestSt, best, bestUsed = nil, nil, lruClock - minAge + 1
 			for _, st in pairs(states) do
-				for tk, t in pairs(st.tiles) do
-					if t and t.pin == 0 and (not keepReader or t ~= readerTile) and (lruClock - t.used) >= minAge and t.used < bestUsed then
-						bestSt, bestKey, bestUsed = st, tk, t.used
+				local t = st.oldest
+				while t and t.used < bestUsed do
+					if t.pin == 0 and (not keepReader or t ~= readerTile) then
+						bestSt, best, bestUsed = st, t, t.used
+						break
 					end
+					t = t.newer
 				end
 			end
 			if bestSt then
-				local t = bestSt.tiles[bestKey]
+				local t, bestKey = best, best.key
+				unlinkLRU(bestSt, t)
 				unlinkNeighborMemos(bestSt, t)
 				totalTileKB = totalTileKB - t.sizeKB
 				if totalTileKB < 0 then totalTileKB = 0 end
@@ -750,6 +769,19 @@ function TileStore.GetLoaded(st, tx, ty)
 	return t or nil
 end
 
+-- Linked neighbors share the same LRU as ordinary tile lookups. Refresh the
+-- access even if this particular polygon has no exit on that side.
+function TileStore.Touch(st, tile)
+	if st.newest ~= tile then
+		if tile.newer then unlinkLRU(st, tile) end
+		if st.newest then st.newest.newer = tile else st.oldest = tile end
+		tile.older, st.newest = st.newest, tile
+	end
+	lruClock = lruClock + 1
+	tile.used = lruClock
+	return tile
+end
+
 -- Read-only O(1) check: true only when tile (tx, ty) has not yet been decoded
 -- or marked absent, and its containing chunk exists in packed data.
 function TileStore.NeedsWarmup(st, tx, ty)
@@ -765,11 +797,7 @@ function TileStore.GetTile(st, tx, ty)
 	local tkey = tileKey(tx, ty)
 	local existing = st.tiles[tkey]
 	if existing ~= nil then
-		if existing then
-			lruClock = lruClock + 1
-			existing.used = lruClock
-			return existing
-		end
+		if existing then return TileStore.Touch(st, existing) end
 		return nil
 	end
 
@@ -825,18 +853,15 @@ function TileStore.GetTile(st, tx, ty)
 		return nil
 	end
 
-	checkpoint()
+	-- Creating the tile arrays can also run a Lua garbage collection step.
+	checkpoint(true)
 	local tile = decodeTileRecord(st, chunk.blob, tileOff)
-	checkpoint()
+	-- Publishing the tile and linking both sides of each border must be
+	-- atomic. Leave space before starting that work, then recheck the cache.
+	checkpoint(true)
 	local existing = st.tiles[tkey]
-	if existing then
-		lruClock = lruClock + 1
-		existing.used = lruClock
-		return existing
-	end
-	lruClock = lruClock + 1
-	tile.used = lruClock
-	st.tiles[tkey] = tile
+	if existing then return TileStore.Touch(st, existing) end
+	st.tiles[tkey] = TileStore.Touch(st, tile)
 	totalTileKB = totalTileKB + tile.sizeKB
 
 	-- Pre-link against any already-resident cardinal neighbors so read-only Sight never allocates.
@@ -1636,6 +1661,7 @@ end
 
 function TileStore.ClearCaches()
 	for _, st in pairs(states) do
+		while st.oldest do unlinkLRU(st, st.oldest) end
 		st.tiles = {}
 		st.chunks = {}
 		dropContinentCaches(st)

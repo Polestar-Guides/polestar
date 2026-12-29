@@ -460,3 +460,106 @@ test('a partial approach or an unchecked line cannot outbid another crossing', (
 		assert.equal(accepted, false);
 	}
 });
+
+test('retargeting while smoothing a repeat answer keeps the new walk intact', () => {
+	const result = run(`
+start(10)
+assert(sample(60,-200,{2.2})[1]==2)
+local job = fake.last()
+job.repeatGoal = true
+local W = N.walk
+local _,x,y = W.LastAim()
+assert(x and y)
+local paused = false
+Polestar_NavEngine.Checkpoint = function()
+	if not paused then paused = true; coroutine.yield() end
+end
+local answer = coroutine.create(function()
+	job.callback({{x=60,y=-200,z=2},{x=56,y=-208,z=2},{x=52,y=-216,z=2},{x=0,y=-600,z=2}},100,job)
+end)
+assert(coroutine.resume(answer))
+assert(paused and coroutine.status(answer)=="suspended", "the answer occupied the whole frame")
+N.Sample()
+local _,oldX,oldY = W.LastAim()
+assert(oldX==x and oldY==y, "smoothing overwrote the running walk")
+target(60,400)
+N.Sample()
+assert(job.cancelled and calls()==3)
+fake.resolve(10,60,-200,60,100,60,400)
+N.Sample()
+local _,newX,newY = W.LastAim()
+assert(newX and newY)
+-- Even a stale callback that runs after cancellation must not install its line.
+assert(coroutine.resume(answer))
+assert(coroutine.status(answer)=="dead")
+N.Sample()
+local _,finalX,finalY = W.LastAim()
+emit({finalX==newX and finalY==newY,calls()})`);
+	assert.deepEqual(result, [true, 3]);
+});
+
+test('a rejoined line can pause to find crossings without smoothing away its checked turns', () => {
+	const result = run(`
+start(10)
+assert(sample(60,-200,{2.2})[1]==2)
+local job = fake.last()
+job.repeatGoal, job.rejoined = true, true
+local packed = {}
+for i=1,130 do packed[i]={kind="passage",wx=2000+i,wy=2000} end
+local crossing = {kind="passage",wx=60,wy=-260,r=5}
+packed[90] = crossing
+PolestarNavChokepoints = {[job.map]=packed}
+local paused, found = false, false
+Polestar_NavEngine.Checkpoint = function()
+	if not paused then paused = true; coroutine.yield() end
+end
+N.follow.Smooth = function() error("a rejoin must keep the checked turns") end
+N.walk.Split = function(near)
+	local stops = N.walk.Stops(job.map,60,-200,near)
+	found = stops and #stops==1 and stops[1].entry==crossing
+end
+local answer = coroutine.create(function()
+	job.callback({{x=60,y=-200,z=2},{x=60,y=-260,z=2},{x=0,y=-600,z=2}},100,job)
+end)
+assert(coroutine.resume(answer))
+assert(paused and not found, "a rejoin published without a checkpoint")
+assert(coroutine.resume(answer))
+emit({coroutine.status(answer),found})`);
+	assert.deepEqual(result, ['dead', true]);
+});
+
+test('a long repeat can pause during the floor check without changing the live walk', () => {
+	const result = run(`
+fake.surfaces = function() return { 2 } end
+start(10)
+assert(sample(60,-200,{2.2})[1]==2)
+local job = fake.last()
+job.repeatGoal, job.rejoined = true, true
+Polestar_NavEngine.Sight = function() return true end
+local W = N.walk
+local _,x,y = W.LastAim()
+assert(x and y)
+local line = {}
+for i=0,40 do line[i+1]={x=60-i*1.5,y=-200-i*10,z=2} end
+local marking, paused, installed = false, false, false
+local mark = N.follow.Mark
+N.follow.Mark = function(...)
+	marking = true
+	mark(...)
+	marking = false
+end
+Polestar_NavEngine.Checkpoint = function()
+	if marking and not paused then paused = true; coroutine.yield() end
+end
+W.Split = function() installed = true end
+local answer = coroutine.create(function() job.callback(line,100,job) end)
+assert(coroutine.resume(answer))
+assert(paused and not installed, "floor checks ran through publication")
+N.Sample()
+local _,oldX,oldY = W.LastAim()
+assert(oldX==x and oldY==y, "floor checks overwrote the running walk")
+assert(coroutine.resume(answer))
+N.Sample()
+emit({coroutine.status(answer),installed,calls(),W.LiveLeft(job.map,job.to.x,job.to.y,job.to.z)~=nil})`);
+	assert.deepEqual(result, ['dead', true, 2, true]);
+});

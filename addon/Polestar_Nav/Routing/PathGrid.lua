@@ -85,8 +85,11 @@ local clock = function()
 	return Path.clock()
 end
 
-local function slice()
-	if deadline < huge and clock() > deadline then
+-- A cold map tile needs a longer uninterrupted step than an expansion.
+local tileDeadline = huge
+local function slice(coldTile)
+	local stop = coldTile and tileDeadline or deadline
+	if stop < huge and clock() > stop then
 		yield()
 	end
 end
@@ -103,8 +106,8 @@ local function tick()
 end
 
 -- Pump and the synchronous searches arm the deadline; math.huge never yields.
-local function Deadline(limit)
-	deadline, ops = limit, 0
+local function Deadline(limit, tileLimit)
+	deadline, tileDeadline, ops = limit, tileLimit or limit, 0
 end
 
 -- The running expansion count, replaced when count is given.
