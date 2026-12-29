@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 37] = [
+const QUEST_FIELDS: [&str; 38] = [
 	"title",
 	"level",
 	"minLevel",
@@ -564,6 +564,8 @@ const QUEST_FIELDS: [&str; 37] = [
 	"limit",
 	// The item the quest hands over when it is taken (a kit, a staff, a bundle of candles to use).
 	"sourceItem",
+	// Items used during the quest that no counted objective asks for (#7229).
+	"requiredItems",
 	// Quests whose being in the log or handed in proves this one done, for a quest the game never flags completed
 	// (#2465: Seeking the Kor Gem once Kor's Fang is taken). The QuestDB's `doneBy`, read by the engine's questDone.
 	"doneBy",
@@ -931,6 +933,7 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 						ck.refers(&a, "quests", &v);
 					}
 				}
+				"requiredItems" => ck.ids(&a, "items", &v),
 				"sourceItem" | "endItem" => {
 					if !v.is_nullish() {
 						ck.refers(&a, "items", &v);
@@ -2525,6 +2528,17 @@ mod tests {
 		let Some(q) = quests.as_obj() else { panic!() };
 		apply(&c, q, &Obj::new(), &Obj::new(), &Obj::new(), false);
 		assert_eq!(q.get("10").get("endItem").num(), 40.0);
+	}
+
+	#[test]
+	fn required_items_must_be_a_list_of_known_items() {
+		let check = |items: &str| {
+			let entry = format!(r#"{{ "quests": {{ "10": {{ "set": {{ "requiredItems": {items} }}, "source": {{ "kind": "client", "ref": "item names" }}, "note": "used during quest" }} }} }}"#);
+			findings(Some(&entry), None, None)
+		};
+		assert_eq!(check("[40]"), Vec::<String>::new());
+		assert!(check("[41]").iter().any(|f| f.contains("quests.10.set.requiredItems[0]")));
+		assert!(check("40").iter().any(|f| f.contains("must be a list")));
 	}
 
 	#[test]

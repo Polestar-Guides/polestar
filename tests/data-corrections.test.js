@@ -15,6 +15,12 @@ const { loadCorrections, loadPublicCorrections, overlayCorrections, PUBLIC_DIR, 
 const corrections = loadPublicCorrections();
 const { blockingPrereqs, closedByOf } = require('../tools/lib/data/prereqs');
 
+test('#7229: the Horde Paladin and Alliance Shaman quests both need the Divination Scryer', () => {
+	for (const id of [97185, 97169]) {
+		assert.ok(corrections.quests[id].set.requiredItems?.includes(18746), `quest ${id} needs the Scryer`);
+	}
+});
+
 test('every public correction names an independent source, and its note cites no web page', () => {
 	const bad = [];
 	for (const section of SECTIONS) {
