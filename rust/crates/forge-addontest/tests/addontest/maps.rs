@@ -274,6 +274,61 @@ end
 "#;
 
 #[test]
+fn hyjal_to_orgrimmar_learns_the_route_without_recalibrating_other_flights() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_maps.lua"],
+		before: r#"stub.world.faction, stub.world.race, stub.world.raceName = "Horde", "Tauren", "Tauren""#.into(),
+		addons: vec![Addon::files("Polestar", &FILES)],
+		saved: vec![],
+		login: true,
+		script: r#"
+		local M, m, w = Polestar.Maps, stub.maps, stub.world
+		local s = Polestar.CharState()
+		w.addMap(9100, { name = "Kalimdor", c = 1, top = 10000, bottom = -10000, left = 5000, right = -5000 })
+		local function stand(id)
+			local n = Polestar.Nav.GetTaxiNode(id)
+			w.moveTo(9100, (5000 - n.wy) / 100, (10000 - n.wx) / 200)
+		end
+		-- Give the client slots French names, keeping the shipped travel graph.
+		m.travel.taxi = {
+			{ [1] = 559, [9] = "Sommet d’Éternité, mont Hyjal" },
+			{ [1] = 3242, [9] = "Contreforts Souillés, mont Hyjal" },
+			{ [1] = 53, [9] = "Long-guet, Berceau-de-l’Hiver" },
+			{ [1] = 23, [9] = "Orgrimmar, Durotar" },
+			{ [1] = 44, [9] = "Valormok, Azshara" },
+		}
+		local function board()
+			stand(559)
+			m.openTaxi(559, { 3242, 53, 23, 44 })
+			TakeTaxiNode(4)
+			m.board()
+			stub.advance(0.5)
+			return M.GetFlight()
+		end
+		s.flightTimes = { ["23>25"] = 112 }
+		local dest, left, source = board()
+		local f = stub.frame("PolestarFlightTimer")
+		assert(dest == "Orgrimmar" and source == "estimate" and f:IsShown())
+		assert(s.flightNow.from == 559 and s.flightNow.to == 23)
+		-- Observed on one character. The graph via Everlook and Valormok estimates 458s.
+		assert(math.abs(left - 458) < 1, tostring(left))
+		stub.advance(269)
+		stand(23)
+		stub.advance(0.5)
+		assert(select(2, M.GetFlight()) > 0 and f:IsShown())
+		m.land()
+		stub.advance(0.5)
+		assert(not M.GetFlight() and not s.flightNow and not f:IsShown())
+		local learned = s.flightTimes["559>23"]
+		local _, again, kind = board()
+		emit({ kind = kind, reused = math.abs(again - learned) < 1, seconds = learned, scale = M.FlightScale(), other = s.flightTimes["23>25"] or false })"#
+			.into(),
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "kind": "learned", "reused": true, "seconds": 270, "scale": 1, "other": 112 }));
+}
+
+#[test]
 fn the_flight_timer_estimates_an_unflown_route_then_learns_and_prefers_the_real_duration() {
 	let out = run(&[
 		FLY,
@@ -311,6 +366,26 @@ fn estimates_route_only_over_known_flight_masters() {
 	assert_eq!(out["all"], 71, "via Mid Camp: 2 x (1000/30 + 2)");
 	assert_eq!(out["direct"], 102, "Mid Camp unknown: the long direct leg");
 	assert_eq!(out["horde"], false, "an Alliance character cannot fly to a Horde node");
+}
+
+#[test]
+fn flight_scale_ignores_old_outliers_but_accepts_a_twenty_percent_speed_bonus() {
+	let out = run(r#"
+		known(1, 2, 3)
+		local s = Polestar.CharState()
+		s.flightScale = 270 / 457.87
+		s.flightTimes = { ["559>23"] = 270 }
+		local normal = M.EstimateFlight(1, 2, 1)
+		local saved = M.FlightSeconds(559, 23)
+		M.LearnFlight(1, 3, nil, nil, M.LegSeconds(1000) / 1.2)
+		local fast = M.EstimateFlight(1, 2, 1)
+		M.LearnFlight(1, 2, nil, nil, 40)
+		emit({ normal = normal, saved = saved, fast = fast, scale = M.FlightScale(), other = M.LearnedFlight(1, 3) })"#);
+	assert_eq!(out["normal"], 71);
+	assert_eq!(out["saved"], 270);
+	assert_eq!(out["fast"], 59);
+	assert!((out["scale"].as_f64().unwrap() - 1.0 / 1.2).abs() < 0.001);
+	assert_eq!(out["other"], 29);
 }
 
 #[test]
