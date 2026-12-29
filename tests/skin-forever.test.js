@@ -202,3 +202,130 @@ emit(out)`,
 	assert.doesNotMatch(out.sep, /Options_HorizontalDivider/, 'separators are plain lines');
 	assert.doesNotMatch(out.barLit, /Options_List_Active/, "the bar's checked toggles lit in the accent");
 });
+
+test('Flight tracker background opacity keeps Forever frame opaque while trimming inner shadow and hides house shadow at 0%', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+local f = _G.PolestarFlightTimer
+assert(f, "expected flight timer")
+
+local function snap()
+	local _, _, _, bgA = f.psSkin.bg:GetVertexColor()
+	local slim = f.psSkin.kit and f.psSkin.kit.slim
+	local slimA = slim and slim[1] and slim[1]:GetAlpha() or nil
+	local topH = slim and slim[2] and slim[2]:GetHeight() or nil
+	local shadow = f.psShadow and f.psShadow:IsShown() or false
+	return { bgA = bgA, slimA = slimA, topH = topH, shadow = shadow }
+end
+
+Polestar.Set("trackers.flight.bgAlpha", 1)
+stub.advance(0.1)
+local full = snap()
+
+Polestar.Set("trackers.flight.bgAlpha", 0.25)
+stub.advance(0.1)
+local quarter = snap()
+
+Polestar.Set("trackers.flight.bgAlpha", 0)
+stub.advance(0.1)
+local zero = snap()
+
+Polestar.Set("ui.skin", "polestar")
+stub.advance(0.2)
+local houseZero = snap()
+
+emit({ full = full, quarter = quarter, zero = zero, houseZero = houseZero })`,
+	}).emitted;
+
+	assert.ok(near(out.full.slimA, 1), `full bgAlpha keeps Forever frame at 1 (got ${out.full.slimA})`);
+	assert.ok(near(out.quarter.slimA, 1), `25% bgAlpha keeps Forever frame at 1 (got ${out.quarter.slimA})`);
+	assert.equal(out.quarter.topH, 6, 'lowered bgAlpha trims Forever top rail to 6px bronze rim');
+	assert.equal(out.zero.bgA, 0, '0% bgAlpha sets body alpha to 0');
+	assert.ok(near(out.zero.slimA, 1), '0% bgAlpha keeps Forever bronze frame at 1');
+	assert.equal(out.zero.topH, 6, '0% bgAlpha trims Forever inner shadow');
+	assert.equal(out.houseZero.bgA, 0, '0% bgAlpha sets house body alpha to 0');
+	assert.equal(out.houseZero.shadow, false, '0% bgAlpha hides house drop shadow');
+});
+
+test('Affected background, border, opacity, and toast settings work across Forever, Blizzard, and House skins', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+local f = _G.PolestarFlightTimer
+local toast = Polestar.Nav.alerts.NewBanner(UIParent)
+local G = _G.PolestarGuideFrame
+assert(f and toast and G, "expected flight timer, alert toast, and guide window")
+
+-- 1. Flight tracker: bgAlpha 0 -> 1 recovery, custom bg color, borderSize, whole alpha
+Polestar.Set("trackers.flight.bgAlpha", 0)
+stub.advance(0.05)
+Polestar.Set("trackers.flight.bgAlpha", 1)
+Polestar.Set("trackers.flight.bg", { 0.2, 0.3, 0.4 })
+Polestar.Set("trackers.flight.borderSize", 2)
+Polestar.Set("trackers.flight.alpha", 0.7)
+stub.advance(0.1)
+local r, g, b, bgA = f.psSkin.bg:GetVertexColor()
+local flightRecovered = {
+	slimA = f.psSkin.kit.slim[1]:GetAlpha(),
+	rgb = { r, g, b }, bgA = bgA,
+	borderShown = f.psBorder and f.psBorder[1] and f.psBorder[1]:IsShown() or false,
+	alpha = f:GetAlpha(),
+}
+
+-- 2. Guide window: guideWindow.bgOpacity trims Forever inner shadow while keeping frame opaque
+Polestar.Set("guideWindow.bgOpacity", 0)
+stub.advance(0.1)
+local guideZeroSlimA = G.psSkin.kit.slim[1]:GetAlpha()
+local guideZeroTopH = G.psSkin.kit.slim[2]:GetHeight()
+Polestar.Set("guideWindow.bgOpacity", false)
+stub.advance(0.1)
+local guideDefaultSlimA = G.psSkin.kit.slim[1]:GetAlpha()
+
+-- 3. Blizzard skin: toastArt frame stays opaque while body fades with bgAlpha=0
+Polestar.Set("ui.skin", "blizzard")
+stub.advance(0.2)
+Polestar.UI.Toasts.PaintGround(toast, function(prop) return prop == "bgAlpha" and 0 or nil end)
+local blizZero = toast.psSkin.kit.toastArt[1]:GetAlpha()
+Polestar.UI.Toasts.PaintGround(toast, function(prop) return prop == "bgAlpha" and 1 or nil end)
+local blizFull = toast.psSkin.kit.toastArt[1]:GetAlpha()
+
+-- 4. House skin: shadow returns when bgAlpha > 0 and respects ui.shadow=false
+Polestar.Set("ui.skin", "polestar")
+Polestar.Set("trackers.flight.bgAlpha", 0.5)
+Polestar.Set("ui.shadow", true)
+stub.advance(0.2)
+local houseHalfShadow = f.psShadow and f.psShadow:IsShown() or false
+Polestar.Set("ui.shadow", false)
+stub.advance(0.1)
+local houseShadowOff = f.psShadow and f.psShadow:IsShown() or false
+
+emit({
+	flightRecovered = flightRecovered,
+	guideZeroSlimA = guideZeroSlimA,
+	guideZeroTopH = guideZeroTopH,
+	guideDefaultSlimA = guideDefaultSlimA,
+	blizZero = blizZero,
+	blizFull = blizFull,
+	houseHalfShadow = houseHalfShadow,
+	houseShadowOff = houseShadowOff,
+})`,
+	}).emitted;
+
+	assert.ok(near(out.flightRecovered.slimA, 1), 'Forever slim frame stays at 1.0 when bgAlpha returns to 1');
+	assert.ok(near(out.flightRecovered.rgb[0], 0.2) && near(out.flightRecovered.rgb[1], 0.3) && near(out.flightRecovered.rgb[2], 0.4), 'custom bg color still applies');
+	assert.equal(out.flightRecovered.borderShown, true, 'custom borderSize still shows border');
+	assert.ok(near(out.flightRecovered.alpha, 0.7), 'whole-frame alpha still applies');
+
+	assert.ok(near(out.guideZeroSlimA, 1), 'guideWindow.bgOpacity=0 keeps Forever frame at 1');
+	assert.equal(out.guideZeroTopH, 6, 'guideWindow.bgOpacity=0 trims Forever inner shadow');
+	assert.ok(near(out.guideDefaultSlimA, 1), 'resetting guideWindow.bgOpacity keeps Forever guide frame at 1');
+
+	assert.ok(near(out.blizZero, 1), 'Blizzard toastArt frame stays at 1 at bgAlpha=0');
+	assert.ok(near(out.blizFull, 1), 'Blizzard toastArt frame stays at 1 at bgAlpha=1');
+
+	assert.equal(out.houseHalfShadow, true, 'House shadow returns when bgAlpha > 0');
+	assert.equal(out.houseShadowOff, false, 'ui.shadow=false still hides house shadow');
+});
