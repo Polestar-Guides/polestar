@@ -255,7 +255,10 @@ local function farmReason(id, count, goal, rec)
 	end
 	if not chance or chance <= 0 then return false end
 	local kills = count / (chance / 100)
-	if kills < AB.LONG_FARM then return false end
+	-- The Instigator's Enchantment is in Dire Maul, but its Dark Runes
+	-- take a separate Scholomance run even at a high drop rate (#6468).
+	local separateRun = id == 20520 and goal and goal.quest == 8950
+	if kills < AB.LONG_FARM and not separateRun then return false end
 	return "farm", floor(kills + 0.5)
 end
 
