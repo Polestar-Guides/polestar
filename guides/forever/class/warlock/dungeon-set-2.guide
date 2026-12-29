@@ -524,7 +524,7 @@ step Mokvar: Bodley's Unfortunate Fate
   level 60
   note Put worn or banked pieces in your bags. Bank any spares you want to keep.
   turnin 84193 npc 230317 map 1454 @34.7,38.1 live
-  accept 9032
+  accept 9032 npc 230317
 
 step Bodley
   when group 9015

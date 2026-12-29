@@ -272,3 +272,16 @@ test('#7019: both gates and the Molten Span reach the Spire ledge on the shipped
 		assert.ok(r.yards < 800, r.id + ' stays inside the mountain');
 	}
 });
+
+test('#7330: every class Dungeon Set 2 guide points Bodley\'s Unfortunate Fate (9032) at Forever Mokvar (230317)', () => {
+	const { parseGuide } = require('../tools/lib/dsl/parse');
+	const { Diagnostics } = require('../tools/lib/dsl/diag');
+	for (const cls of Object.keys(sources)) {
+		const file = path.join(OFFICIAL_DIR, guide(cls));
+		const diag = new Diagnostics();
+		const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+		const accept9032 = ast.steps.flatMap((s) => s.goals).find((g) => g.verb === 'accept' && g.quest === 9032);
+		assert.ok(accept9032, `${cls}: missing accept 9032`);
+		assert.equal(accept9032.npc, 230317, `${cls}: accept 9032 should point at Forever Mokvar (230317)`);
+	}
+});
