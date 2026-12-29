@@ -2429,7 +2429,7 @@ function Pins.PlaceFace()
 			c:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
 			c:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
 		else
-			c:SetAllPoints(Minimap)
+			c:SetAllPoints(c.mapBody or Minimap)
 		end
 	end
 end
