@@ -1,4 +1,21 @@
 {
+	"4182": {
+		"set": {
+			"objectives": [
+				{ "type": "kill", "id": 7047, "count": 15, "text": "Black Broodling" },
+				{ "type": "kill", "id": 7040, "count": 10, "text": "Black Dragonspawn" },
+				{ "type": "kill", "id": 7041, "count": 4, "text": "Black Wyrmkin" },
+				{ "type": "kill", "id": 7044, "count": 1, "text": "Black Drake" }
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "The maintainer's account of the recorded quest log order in 398d36cb19 (#2585), also in the shipped Darnassus and Stormwind reputation guides."
+			}
+		],
+		"note": "Dragonkin Menace (4182) counts Black Wyrmkin on line three and the Black Drake on line four. Without recordings the public build reversed them, so neither reputation guide could compile."
+	},
 	"8746": {
 		"set": {
 			"objectives": [
