@@ -3087,4 +3087,17 @@ describe('Horde 1-30 route flow audit', () => {
 		const ucIdx = u1Steps.findIndex((s) => s.title === 'The Undercity' && s.goals.some((g) => is('turnin', 1473)(g)));
 		assert.ok(ucIdx >= 0 && !u1Steps.slice(ucIdx + 1).some((s) => s.title === 'Back to Tirisfal Glades'), 'no Back to Tirisfal Glades bounce step after the final Undercity stop');
 	});
+
+	test('07-ashenvale: The Broodmother (96261) routes to the Gloomrise cave entrance on Mulgore plateau, not Stonetalon (#7367, #7368)', () => {
+		const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+		const way = fixes.find((f) => f.id === '7367-gloomrise-valraxx-cave-way');
+		const tip = fixes.find((f) => f.id === '7367-gloomrise-valraxx-cave-tip');
+		assert.ok(way && tip, 'guide-fixes.json has separate way and tip records for 7367');
+		assert.equal(way.faction, 'Horde');
+		assert.deepEqual(way.at, { quest: 96261, goal: 'objective', objective: 1 });
+		assert.equal(way.way?.at?.map, 1412);
+		assert.equal(way.way?.at?.frame, 'live');
+		assert.ok(Math.abs(way.way.at.x - 33.43) < 0.05 && Math.abs(way.way.at.y - 7.43) < 0.05, 'cave mouth at 33.43,7.43 on Mulgore (1412)');
+		assert.match(tip.tip || '', /Gloomrise.*Boulderslide Cavern/i);
+	});
 });
