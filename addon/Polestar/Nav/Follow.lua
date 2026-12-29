@@ -237,6 +237,7 @@ function Follow.Reset(S)
 	S.idx, S.along, S.left, S.off, S.sighted, S.aimAlong = 2, 0, nil, nil, false, nil
 	S.parLeadX, S.parLeadY, S.parNext = nil, nil, nil
 	S.sightAt, S.sightX, S.sightY, S.heldX, S.heldY = nil, nil, nil, nil, nil
+	S.climb = nil
 	S.marked = false -- S.dbl is the last path's until Follow.Mark
 	S.reached = 0 -- the furthest floor change come within REACH of, outdoors (blocked)
 	S.bend = nil -- the next turn held after a return directly over the player
@@ -252,6 +253,30 @@ end
 -- side, so a path of a few hundred points costs a few thousand distance
 -- checks, once, when it comes in. A point with no height is never marked.
 function Follow.Mark(xs, ys, zs, left, n, S)
+	-- On a short climb between two terrain turns the approach and exit
+	-- can both fit inside the ordinary corner cut (#7151). Keep the short
+	-- steps into the climb and through the first clear landing. Use the
+	-- same minimum grade as the 3D funnel's sloping terrain turns.
+	S.climb = nil
+	local cov = xs.covered
+	if cov then
+		for i = 2, n do
+			local len = left[i - 1] - left[i]
+			if cov[i - 1] == "terrain" and cov[i] == "terrain" and len > 0 and len <= SHORT
+				and zs[i] and zs[i - 1] and abs(zs[i] - zs[i - 1]) >= 0.15 * len then
+				S.climb = S.climb or {}
+				for j = i - 1, 1, -1 do
+					if left[j] - left[i - 1] > SHORT then break end
+					S.climb[j] = true
+				end
+				S.climb[i] = true
+				for j = i + 1, n do
+					if left[i] - left[j - 1] > SHORT or left[j - 1] - left[j] > SHORT then break end
+					S.climb[j] = true
+				end
+			end
+		end
+	end
 	local dbl = S.dbl
 	if not dbl then
 		dbl = {}
@@ -662,7 +687,10 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 			-- passage pins it to a corner. Leave the approach once there.
 			local descent = hill and not (xs.drops and xs.drops[a + 1])
 				and floorChange(xs, ys, zs, a + 1) and zs[a + 1] < zs[a]
-			if not landing and (passage(xs, a, n) or descent) and not floorChange(xs, ys, zs, a) then radius = PASS_TURN end
+			if not landing and not floorChange(xs, ys, zs, a) then
+				if S.climb and S.climb[a] then radius = LANDING
+				elseif passage(xs, a, n) or descent then radius = PASS_TURN end
+			end
 			atBend = (px - ax)^2 + (py - ay)^2 <= radius * radius
 		end
 		if bestD == nil or d + need < bestD or atBend or (need == 0 and d == bestD and bestT == 1) then
@@ -704,13 +732,14 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 			local at = start - left[j]
 			if at - S.along > SIGHT_AHEAD then break end
 			local isDetail = xs.detail and xs.detail[j]
-			if isDetail or (passage(xs, j, n) and passageTurn(xs, ys, zs, j, n)) then
+			local climb = S.climb and S.climb[j]
+			if isDetail or climb or (passage(xs, j, n) and passageTurn(xs, ys, zs, j, n)) then
 				-- On a gentle curve inside an ordinary covered space (strictly `== true`, never
 				-- `"ramp"` boarding approaches, `"terrain"` turns, tunnel mouths, stops, detail pins,
 				-- or floor changes), release lookahead past `j` only on explicit positive clearance
 				-- (`optReach == true`) with both heights supplied.
 				local releaseNear = false
-				if not isDetail and j < n and not (stop and j >= stop) and optReach
+				if not isDetail and not climb and j < n and not (stop and j >= stop) and optReach
 					and not floorChange(xs, ys, zs, j) and not floorChange(xs, ys, zs, j + 1) then
 					local cov = xs.covered
 					local insideCovered = cov and cov[j - 1] == true and cov[j] == true and cov[j + 1] == true
