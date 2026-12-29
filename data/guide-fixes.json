@@ -26398,6 +26398,33 @@
 				}
 			],
 			"issue": 7078
+		},
+		{
+			"id": "7258-slithering-looters-key",
+			"faction": "Alliance",
+			"at": {
+				"quest": 88917,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"tip": "Sesspira's Hoard, among the eastern Ruins of Eldarath, is locked. Kill Lady Sesspira (52) in the ruins west of it, around 37,52, for Lady Sesspira's Key first.",
+			"note": "Slithering Looters (88917): the step led to Sesspira's Hoard (524759) and never named the key it needs. The key (238345) is no objective of the quest, so the tip says who has it. A tip and not a collect row: whether opening the chest uses the key up is not known, and a row counting the bags would then open again.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#7258: at the chest with no word of a key; the party there said they needed the key"
+				},
+				{
+					"kind": "recording",
+					"ref": "data/codex/recorded.json: item 238345 on 239942 (4 voters, trusted)"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db/data/spawn.jsonl: Lady Sesspira (239942), 24 spots, all west of Sesspira's Hoard (524759)"
+				}
+			],
+			"issue": 7258
 		}
 	]
 }
