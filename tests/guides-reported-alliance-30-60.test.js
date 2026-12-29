@@ -4482,3 +4482,14 @@ test('Arcane Runes (#6869) offers the flare at the island before the hand-in', {
 	assert.equal(step, list[atPilot].step);
 	assert.ok(goal.t === 'use' && goal.item === 10444 && goal.optional && goal.map === 1447);
 });
+
+// #5812: Unfinished Business part 3 (6025, level 58, Hearthglen overlook) puts players among Hearthglen's
+// stealth-detecting level 55-58 elite Scarlets and elite patrols while 50-60/04 passes Kirsta Deepshadow
+// around level 56. A deliberate group record marks it as group work (size 2); generated guides gate it on
+// the next build.
+test('#5812: Unfinished Business part 3 (6025) is marked as a group quest in route-fixes.json', () => {
+	const root = path.join(__dirname, '..');
+	const group = JSON.parse(fs.readFileSync(path.join(root, 'data', 'route-fixes.json'), 'utf8')).deliberate.group.find((g) => g.q === 6025);
+	assert.ok(group, 'a deliberate group record for Unfinished Business (6025)');
+	assert.equal(group.size, 2, 'a group of 2 for Hearthglen elites');
+});
