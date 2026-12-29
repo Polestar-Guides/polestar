@@ -361,13 +361,38 @@ local function decodeItem(group, id, s)
 end
 
 -- An NPC record: level;levelMax;faction;flags;instance;roles;loot;spawn groups...[;z<heights>][;t<subName>]
--- [;v<quest>][;c<count>][;w<wing>]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn
+-- [;v<quest>][;c<count>][;w<wing>][;p<path>...]. flags: r rare, e elite, b boss, g seen only by a dead character (#558: Franclorn
 -- Forgewright), s a rare spawn on a player faction's side, no rare to hunt (#4388: Pexmit);
 -- v: the quest after which it sells (#3138: Zorbin Fandazzle after Zapped Giants); c: how many spawn points it has
 -- (#5242: Lookup prices a drop from few spawns by their respawn); w: the wing of its instance it is in (Dire Maul's
 -- east, west or north, #5460).
+-- p: a line it walks (kind w) or the escort route it leads (kind e), shown where players' recordings
+-- met it on it: kind,1 for a loop|0,map,frame,x,y,x,y... -> paths[i] = { kind, closed, map, f, x1, y1, x2, y2... }.
+local function decodePath(s)
+	local g, m = split(s, ",")
+	if m < 8 or m % 2 ~= 0 or not tonumber(g[3]) or (g[1] ~= "w" and g[1] ~= "e") then return nil end
+	local p = { kind = g[1], closed = g[2] == "1", map = tonumber(g[3]), f = g[4] ~= "" and g[4] or nil }
+	local i = 0
+	for k = 5, m - 1, 2 do
+		local x, y = tonumber(g[k]), tonumber(g[k + 1])
+		if not x or not y then return nil end
+		p[i + 1], p[i + 2] = x / 10, y / 10
+		i = i + 2
+	end
+	return p
+end
+
 local function decodeNpc(group, id, s)
 	local t, n = split(s, ";")
+	local paths
+	local first = n + 1
+	while first > 8 and sub(t[first - 1], 1, 1) == "p" do first = first - 1 end
+	if first <= n then
+		paths = {}
+		for i = first, n do paths[#paths + 1] = decodePath(sub(t[i], 2)) end
+		if #paths == 0 then paths = nil end
+		n = first - 1
+	end
 	local wing
 	if n >= 8 and sub(t[n], 1, 1) == "w" then wing, n = unesc(sub(t[n], 2)), n - 1 end
 	local spawnCount
@@ -402,6 +427,7 @@ local function decodeNpc(group, id, s)
 	}
 	-- Set after: a 17th key in the constructor doubles every record's hash part (16 to 32 slots, about 7 MiB with
 	-- every NPC decoded); set here they take slots nil fields above left free.
+	rec.paths = paths
 	rec.spawnCount = spawnCount
 	rec.wing = wing
 	return rec
