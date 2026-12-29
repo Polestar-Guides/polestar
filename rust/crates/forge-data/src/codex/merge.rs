@@ -592,7 +592,7 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 /// The quest's items that leave the bags a while after the player gets them (data/forever items.json `duration`, the
 /// client's DurationInInventory in seconds): an item objective, or the item the quest hands over. One line each, for
 /// the quest's `how` after any public how-it's-done text (#4691: the Undamaged Venom Sac, 30 minutes from looting).
-fn item_timers(q: &V, items: &V) -> Vec<String> {
+fn item_timers(q: &V, items: &V, facts: &mut Vec<V>) -> Vec<String> {
 	let mut ids: Vec<String> = q.get("objectives").items().iter().filter(|o| o.get("type").as_str() == Some("item")).map(|o| kstr(&o.get("id"))).collect();
 	if !q.get("sourceItem").is_nullish() {
 		ids.push(kstr(&q.get("sourceItem")));
@@ -610,7 +610,9 @@ fn item_timers(q: &V, items: &V) -> Vec<String> {
 		if !(secs >= 60.0) {
 			continue;
 		}
-		out.push(format!("{name} leaves your bags {} after you get it.", timer_span(secs)));
+		let (span, count, unit) = timer_span(secs);
+		out.push(format!("{name} leaves your bags {span} after you get it."));
+		facts.extend([V::Num(str_to_num(&id)), V::Num(count as f64), V::Num(unit as f64)]);
 	}
 	out
 }
@@ -619,20 +621,23 @@ fn item_timers(q: &V, items: &V) -> Vec<String> {
 /// otherwise minutes under 2 hours, "about" so many hours under 3 days, and "about" so many days beyond (Tanaris Field
 /// Sampling's samples last 121 minutes: "about 2 hours"; Mechanical Romance's accelerant 1,426,400 seconds: "about 17
 /// days", never "23773 minutes").
-fn timer_span(secs: f64) -> String {
-	let unit = |n: i64, one: &str| if n == 1 { format!("1 {one}") } else { format!("{n} {one}s") };
+// Keep the displayed number and unit alongside the English. Lookup needs no rounding rules.
+fn timer_span(secs: f64) -> (String, i64, u8) {
 	let (hour, day) = (3600.0, 86400.0);
-	if secs % day == 0.0 && secs >= 3.0 * day {
-		unit((secs / day) as i64, "day")
+	let (n, word, code) = if secs % day == 0.0 && secs >= 3.0 * day {
+		((secs / day) as i64, "day", 3)
 	} else if secs % hour == 0.0 && secs < 3.0 * day {
-		unit((secs / hour) as i64, "hour")
+		((secs / hour) as i64, "hour", 2)
 	} else if secs < 2.0 * hour {
-		unit((secs / 60.0).round() as i64, "minute")
+		((secs / 60.0).round() as i64, "minute", 1)
 	} else if secs < 3.0 * day {
-		format!("about {}", unit((secs / hour).round() as i64, "hour"))
+		((secs / hour).round() as i64, "hour", 4)
 	} else {
-		format!("about {}", unit((secs / day).round() as i64, "day"))
-	}
+		((secs / day).round() as i64, "day", 5)
+	};
+	let prefix = if code >= 4 { "about " } else { "" };
+	let plural = if n == 1 { "" } else { "s" };
+	(format!("{prefix}{n} {word}{plural}"), n, code)
 }
 
 /// The instance whose first visit opens a quest's offer, by our public mechanics (a `delayed-offer` param with
@@ -2594,7 +2599,14 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			// How it is done beyond its objectives, our public words (#2714), for Lookup's quest steps, then how long
 			// a quest item lasts in the bags (#4691).
 			let mut how: Vec<String> = public_how(&inputs.mechanics_public, idf).into_iter().collect();
-			how.extend(item_timers(&q, &fv.items));
+			let mut facts = Vec::new();
+			let timers = item_timers(&q, &fv.items, &mut facts);
+			if !facts.is_empty() {
+				// Byte length of the instruction before the separator, then (item, count, unit) triples.
+				facts.insert(0, V::Num(how.first().map_or(0, String::len) as f64));
+				o.set("itemTimers", V::from(facts));
+			}
+			how.extend(timers);
 			if !how.is_empty() {
 				o.set("how", how.join(" "));
 			}
@@ -3346,13 +3358,17 @@ mod tests {
 		)
 		.unwrap();
 		let codex = merge_codex(&i);
+		let timers = codex.quests.get("2934").get("itemTimers");
+		assert_eq!(timers.items().iter().map(V::num).collect::<Vec<_>>(), vec![0.0, 9322.0, 30.0, 1.0]);
+		assert_eq!(codex.quests.get("5").get("itemTimers").items().len(), 7);
+		assert!(codex.quests.get("6").get("itemTimers").is_nullish());
 		assert_eq!(codex.quests.get("2934").get("how").as_str(), Some("Undamaged Venom Sac leaves your bags 30 minutes after you get it."));
 		assert_eq!(codex.quests.get("5").get("how").as_str(), Some("Ink leaves your bags 1 minute after you get it. Glass Vial leaves your bags 2 hours after you get it."));
 		assert!(codex.quests.get("6").get("how").is_nullish(), "an item with no duration says nothing");
 		// Long or uneven timers read in hours or days, never thousands of minutes (Tanaris Field Sampling's samples,
 		// 7,260 seconds; Mechanical Romance's accelerant, 1,426,400 seconds; Children's Week's whistles, 48 hours).
 		for (secs, want) in [(7260.0, "about 2 hours"), (1426400.0, "about 17 days"), (172800.0, "48 hours"), (259200.0, "3 days"), (5400.0, "90 minutes")] {
-			assert_eq!(timer_span(secs), want, "{secs} seconds");
+			assert_eq!(timer_span(secs).0, want, "{secs} seconds");
 		}
 	}
 

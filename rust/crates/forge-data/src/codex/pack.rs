@@ -519,6 +519,10 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
 	}
+	// An older reader skips D and displays the complete h field.
+	if !rec.get("itemTimers").items().is_empty() {
+		parts.push(format!("D{}", list(&rec.get("itemTimers"))?));
+	}
 	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): q<text>. An older reader
 	// skips it (no objective kind or quest field is q; d is `direct` below, b `byLetter`).
 	if rec.get("howAccept").truthy() {

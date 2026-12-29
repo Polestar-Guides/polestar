@@ -301,6 +301,8 @@ function encodeQuest(rec) {
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
 	// Active-in-log prerequisites (PrevQuestID < 0, #6157): `A<id>,<id>...`.
 	const activePre = Array.isArray(rec.activePre) && rec.activePre.length ? [`A${list(rec.activePre)}`] : [];
+	const how = rec.how ? ['h' + esc(rec.how)] : [];
+	const timers = rec.itemTimers?.length ? ['D' + list(rec.itemTimers)] : [];
 	// No recording has shown it on Forever yet: `n`, as the data build's encoder (forge-data codex/pack.rs) writes it.
 	const unseen = rec.unseen ? ['n'] : [];
 	// The upper-case fields, as the Rust packer (forge-data codex/pack.rs) writes them: K<kind code> (none for solo),
@@ -315,7 +317,7 @@ function encodeQuest(rec) {
 	// Spell required to take it (`Q<spell>`) and spells that bar taking it (`X<spell>,<spell>...`, #5921).
 	const reqSpell = rec.reqSpell > 0 ? [`Q${num(rec.reqSpell)}`] : [];
 	const exclSpells = Array.isArray(rec.exclSpells) && rec.exclSpells.length ? [`X${list(rec.exclSpells)}`] : [];
-	return [...head, ...objectives, ...rep, ...acceptRep, ...xp, ...skill, ...parent, ...activePre, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem, ...reqSpell, ...exclSpells].join(';');
+	return [...head, ...objectives, ...rep, ...acceptRep, ...xp, ...skill, ...parent, ...activePre, ...how, ...timers, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem, ...reqSpell, ...exclSpells].join(';');
 }
 
 // A quest kind's pack code (Codex.lua QUEST_KIND); solo has none.

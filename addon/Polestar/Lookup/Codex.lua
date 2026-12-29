@@ -474,6 +474,10 @@ local function decodeQuest(group, id, s)
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))
+		elseif lead == "D" then
+			-- Length in bytes of the instruction before the timers, then item, count, unit triples.
+			local data = sub(f, 2)
+			if find(data, "^%d[%d,]*%d$") and not find(data, ",,") then rec.itemTimers = numbers(data) end
 		elseif lead == "q" then
 			-- What to know about taking it, on its accept (#4898): q<text>.
 			rec.howAccept = unesc(sub(f, 2))
