@@ -1106,6 +1106,12 @@ test('Lightforge Ingots waits for The Lost Ingots, which does not close it (#199
 	assert.deepEqual(blockingPrereqs(ingots, (id) => (id === 324 ? lost : null)), { all: [], any: [324] });
 });
 
+test("Grik's stable service points to Rog'mar, not the Duskwood waypoint (#5985)", () => {
+	const grik = corrections.npcs[256673].set;
+	assert.ok(grik.roles.includes('stablemaster'));
+	assert.deepEqual(grik.spawns, { 2548: { f: 'l', pts: [[58.19, 44.94]] } });
+});
+
 // #2010: Nearby's stable master search named one on another continent to a Skyborne Hunter on Zephras Isle. Seven
 // Forever NPCs whose title reads Stable Master (Genn Fairweather at the Fairweather Stables in Valanaar among them)
 // had no stable master role in the merged data. Sweep: every spawned NPC titled stable master in data/forever.
