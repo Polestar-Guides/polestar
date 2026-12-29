@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1418} Badlands · {zone:1432} Loch Modan
-	["{zone:1418}, {zone:1432}, Arathi and Alterac clean-up, then Theramore."] = "",
+	["{zone:1418}, {zone:1432}, Arathi and Alterac clean-up, then Theramore."] = "Закончите оставшиеся дела в зонах {zone:1418} и {zone:1432}, в Арати и Альтераке, затем отправляйтесь в Терамор.",
 
 	-- Step 1: Thelsamar
 	-- {npc:1470} Ghak Healtouch · {area:144} Thelsamar · {area:1517} Uldaman · {zone:1418} Badlands
@@ -28,14 +28,14 @@ return {
 
 	-- Step 5: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {area:1877} Valley of Fangs · {npc:2944} Boss Tho'grun
-	["{npc:2921} camps north-west of the {area:1877}, on the way to {npc:2944}'s western loop."] = "",
+	["{npc:2921} camps north-west of the {area:1877}, on the way to {npc:2944}'s western loop."] = "{npc:2921} разбил лагерь к северо-западу от места {area:1877}, по пути к западной петле маршрута, по которому ходит {npc:2944}.",
 
 	-- Step 6: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["Greater Rock Elementals"] = "Большие каменные элементали",
 	-- {zone:1418} Badlands · {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["The Greater Rock Elementals (42-44) roam the rocky hills in the south-west of the {zone:1418}, beside {npc:2944}'s patrol path."] = "",
+	["The Greater Rock Elementals (42-44) roam the rocky hills in the south-west of the {zone:1418}, beside {npc:2944}'s patrol path."] = "Большие каменные элементали (42–44) бродят по каменистым холмам на юго-западе зоны {zone:1418}. Рядом проходит маршрут, по которому патрулирует {npc:2944}.",
 
 	-- Step 7: Boss Tho'grun
 	-- {npc:2944} Boss Tho'grun · {area:342} Camp Boff · {zone:1418} Badlands
@@ -43,7 +43,7 @@ return {
 
 	-- Step 8: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {npc:2888} Garek
-	["Hand the bracers back to {npc:2921} on the ride east to {npc:2888}."] = "",
+	["Hand the bracers back to {npc:2921} on the ride east to {npc:2888}."] = "По пути на восток верните наручи: их ждёт {npc:2921}. Затем вас ждёт {npc:2888}.",
 
 	-- Step 9: Garek
 	-- {area:1898} Dustwind Gulch
@@ -62,11 +62,11 @@ return {
 
 	-- Step 13: The Uldaman dig
 	-- {zone:1418} Badlands · {area:1517} Uldaman
-	["On the ride north out of the {zone:1418}: the Stonevault troggs dig outside {area:1517} at the northern edge. The carved urns and the magenta mushroom clusters sit in their caves and tunnels, outside the dungeon itself."] = "",
+	["On the ride north out of the {zone:1418}: the Stonevault troggs dig outside {area:1517} at the northern edge. The carved urns and the magenta mushroom clusters sit in their caves and tunnels, outside the dungeon itself."] = "Выезжайте из зоны {zone:1418} на север. На её северной окраине, перед входом в подземелье {area:1517}, трогги из племени Каменного Свода ведут раскопки. Резные урны и скопления пурпурных грибов ищите в их пещерах и туннелях. В само подземелье заходить не нужно.",
 	-- {item:8047} Magenta Fungus Cap
 	["{item:8047}; below ground"] = "{item:8047}; под землей",
 	-- {object:2743} Carved Stone Urn
-	["{object:2743}; below ground"] = "",
+	["{object:2743}; below ground"] = "{object:2743} — под землёй",
 
 	-- Step 14: Back to Loch Modan
 	-- {zone:1432} Loch Modan
@@ -74,61 +74,61 @@ return {
 
 	-- Step 15: Ironband's Excavation Site
 	-- {zone:1432} Loch Modan
-	["Ride north through the pass into {zone:1432} and east along the south shore to Ironband's camp."] = "",
+	["Ride north through the pass into {zone:1432} and east along the south shore to Ironband's camp."] = "Скачите на север через перевал в зону {zone:1432}, затем на восток вдоль южного берега к лагерю Сталекрута.",
 
 	-- Step 16: Thelsamar
 	-- {area:144} Thelsamar
-	["Ride west along the loch to {area:144}."] = "",
+	["Ride west along the loch to {area:144}."] = "Скачите на запад вдоль озера. Ваша цель — {area:144}.",
 
 	-- Step 17: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "Летите сюда: {area:271}",
 	-- {area:271} Southshore · {npc:1356} Prospector Stormpike · {npc:2276} Magistrate Henry Maleb
-	["Fly to {area:271} for {npc:1356}'s errand to {npc:2276}."] = "",
+	["Fly to {area:271} for {npc:1356}'s errand to {npc:2276}."] = "Летите в город {area:271} по поручению, которое дал {npc:1356}. Там вас ждёт {npc:2276}.",
 	-- {area:144} Thelsamar
 	["{area:144} flight master"] = "Распорядитель полетов: {area:144}",
 
 	-- Step 18: Southshore: Dark Council
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}, inside the town hall"] = "",
+	["{npc:2276}, inside the town hall"] = "{npc:2276} — в ратуше",
 	-- {quest:537} Dark Council · {npc:2320} Nagaz · {area:280} Strahnbrad
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage
-	["{quest:537}: Argus Shadow Mages and {npc:2320} north of {area:280}"] = "",
+	["{quest:537}: Argus Shadow Mages and {npc:2320} north of {area:280}"] = "{quest:537}: цели — тёмные маги Аргуса и {npc:2320}. Ориентир к югу от них — {area:280}.",
 
 	-- Step 19: Southshore: Dark Council (catch-up)
 	-- {area:271} Southshore · {quest:537} Dark Council
-	["{area:271}: {quest:537} (catch-up)"] = "",
+	["{area:271}: {quest:537} (catch-up)"] = "{area:271}: {quest:537} (если пропустили)",
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "",
+	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "{npc:2276}: наверстайте этот шаг, если сдали задание 525 до начала гайда",
 
 	-- Step 20: Dark Council
 	-- {area:271} Southshore · {area:280} Strahnbrad · {npc:2320} Nagaz · {object:1765} Worn Wooden Chest · {item:3706} Ensorcelled Parchment
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage
-	["Ride north from {area:271} past {area:280}: Argus Shadow Mages (35-36) hold the ridge north-east of the ruins, and {npc:2320} (40) waits at the Syndicate house further north-west. Loot the {object:1765} right beside him for the {item:3706} and right-click it."] = "",
+	["Ride north from {area:271} past {area:280}: Argus Shadow Mages (35-36) hold the ridge north-east of the ruins, and {npc:2320} (40) waits at the Syndicate house further north-west. Loot the {object:1765} right beside him for the {item:3706} and right-click it."] = "Отправная точка — {area:271}. Скачите на север, оставив позади поселение {area:280}. Тёмные маги Аргуса (35–36) заняли гребень к северо-востоку от руин, а дальше к северо-западу, у дома Синдиката, ждёт {npc:2320} (40). Рядом с ним стоит {object:1765}. Внутри — {item:3706}; заберите пергамент и щёлкните по нему правой кнопкой мыши.",
 	-- {object:1765} Worn Wooden Chest · {npc:2320} Nagaz · {item:3706} Ensorcelled Parchment
-	["{object:1765} beside {npc:2320}: {item:3706}"] = "",
+	["{object:1765} beside {npc:2320}: {item:3706}"] = "{object:1765} (рядом стоит {npc:2320}); внутри — {item:3706}",
 
 	-- Step 21: Southshore turn-ins
 	-- {area:271} Southshore
-	["{area:271} turn-ins"] = "",
+	["{area:271} turn-ins"] = "{area:271}: сдача заданий",
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs
-	["Ride back south to {area:271}: {npc:2276} and {npc:2277} both wait inside the town hall."] = "",
+	["Ride back south to {area:271}: {npc:2276} and {npc:2277} both wait inside the town hall."] = "Возвращайтесь на юг в город {area:271}. В ратуше вас ждут {npc:2276} и {npc:2277}.",
 	-- {npc:2276} Magistrate Henry Maleb
 	["{npc:2276}, inside"] = "{npc:2276}, внутри",
 	-- {npc:2277} Loremaster Dibbs
-	["{npc:2277}, inside"] = "",
+	["{npc:2277}, inside"] = "{npc:2277} — внутри",
 	-- {quest:554} Stormpike's Deciphering · {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
-	["{quest:554}: for {npc:1356} in {zone:1455}"] = "",
+	["{quest:554}: for {npc:1356} in {zone:1455}"] = "{quest:554}: задание примет {npc:1356}, город — {zone:1455}",
 
 	-- Step 22: Southshore: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
-	["{npc:2277} stands right here in {area:271}."] = "",
+	["{npc:2277} stands right here in {area:271}."] = "{area:271}: {npc:2277} стоит прямо здесь.",
 	-- {npc:2277} Loremaster Dibbs · {area:301} Savage Coast
-	["{npc:2277}: {area:301} report bundle"] = "",
+	["{npc:2277}: {area:301} report bundle"] = "{npc:2277}: пачка отчётов о местности {area:301}",
 
 	-- Step 23: Southshore: Raleigh the Devout
 	-- {npc:3980} Raleigh the Devout
-	["{npc:3980} preaches upstairs in the inn, a few steps east of the town hall."] = "",
+	["{npc:3980} preaches upstairs in the inn, a few steps east of the town hall."] = "{npc:3980} проповедует на верхнем этаже таверны, в нескольких шагах к востоку от ратуши.",
 	-- {npc:3980} Raleigh the Devout
 	["{npc:3980}, upstairs"] = "{npc:3980}, наверху",
 	-- {area:796} Scarlet Monastery
@@ -136,15 +136,15 @@ return {
 
 	-- Step 24: Fly to Ironforge
 	-- {area:1537} Ironforge
-	["Fly to {area:1537}"] = "",
+	["Fly to {area:1537}"] = "Летите в город {area:1537}",
 
 	-- Step 25: Prospector Stormpike
 	-- {object:32356} Hall of Explorers · {npc:1356} Prospector Stormpike
-	["Ride into the {object:32356} to hand the deciphered parchment to {npc:1356}."] = "",
+	["Ride into the {object:32356} to hand the deciphered parchment to {npc:1356}."] = "Заезжайте внутрь: ваша цель — {object:32356}. Передайте расшифрованный пергамент — его примет {npc:1356}.",
 
 	-- Step 26: Gerrig Bonegrip
 	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
-	["{npc:2786} stands in the {object:32383}."] = "",
+	["{npc:2786} stands in the {object:32383}."] = "{object:32383}: здесь стоит {npc:2786}.",
 
 	-- Step 27: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -153,7 +153,7 @@ return {
 	-- Step 29: Theramore
 	["Theramore"] = "Остров Терамор",
 	-- {npc:4944} Captain Garran Vimes
-	["{npc:4944}, on the top floor"] = "",
+	["{npc:4944}, on the top floor"] = "{npc:4944} — на верхнем этаже",
 
 	-- Step 30: Morgan Stern
 	-- {npc:4794} Morgan Stern

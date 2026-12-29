@@ -124,7 +124,7 @@ return {
 	-- {npc:252383} Valennia Stormfist
 	["{npc:252383}, inside the sanctum"] = "",
 	-- {area:16630} Rohashi Spires
-	["Portal to {area:16630}"] = "",
+	["Portal to {area:16630}"] = "Портал: {area:16630}",
 	-- {npc:251968} Ayessa Dawnsinger · {area:16638} Valanaar
 	["{npc:251968}, back in {area:16638}"] = "",
 

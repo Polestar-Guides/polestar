@@ -10,13 +10,13 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["Fly to {area:2897}"] = "Летите сюда: {area:2897}",
 	-- {area:392} Ratchet · {area:378} Camp Taurajo · {area:2897} Zoram'gar Outpost
-	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "",
+	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "Найдите распорядителя полетов. На выбор три точки вылета: {area:392}, Перекрёсток или {area:378}. Пункт назначения — {area:2897}.",
 
 	-- Step 2: Zoram'gar Outpost
 	-- {npc:12736} Je'neu Sancrea · {npc:12757} Karang Amakkar · {npc:12721} Mitsuwa
 	["{npc:12736}, {npc:12757} and {npc:12721} stand in the outpost."] = "{npc:12736}, {npc:12757} и {npc:12721} стоят в форте.",
 	-- {npc:12721} Mitsuwa
-	["{npc:12721}: the troll charms are in Thistlefur Hold, east of the outpost"] = "",
+	["{npc:12721}: the troll charms are in Thistlefur Hold, east of the outpost"] = "{npc:12721}: обереги троллей ищите в крепости Колючего Меха, к востоку от форта.",
 
 	-- Step 3: Je'neu Sancrea
 	-- {area:2797} Blackfathom Deeps · {npc:12736} Je'neu Sancrea
@@ -35,12 +35,12 @@ return {
 	-- Step 6: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {object:177964} Fathom Stone · {item:16762} Fathom Core · {quest:6922} Baron Aquanis · {item:16782} Strange Water Globe · {item:16790} Damp Note · {npc:12736} Je'neu Sancrea · {npc:4787} Argent Guard Thaelrid · {npc:4832} Twilight Lord Kelris · {npc:9087} Bashana Runetotem · {zone:1456} Thunder Bluff · {area:1639} Elder Rise
 	-- was: ["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside: the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway (clear the crabs first): open it for the {item:16762}, and {quest:6922} comes; open the {item:16782} he drops for a quest for {npc:12736}. The Tide Priestesses sometimes drop a {item:16790}: open it for another quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797} – подземелье для группы из пяти игроков, примерно 22-30-й уровень; полное прохождение занимает около часа. Его портал – чуть дальше по туннелям, где вы находитесь, за сапфирами.\nВнутри: {object:177964} лежит под водой в бассейне руин Лунного святилища, под мостками (сначала перебейте крабов): откройте его ради предмета {item:16762}, и появится {quest:6922}; откройте выпавший из него предмет {item:16782}, чтобы получить задание для NPC {npc:12736}. С жриц прилива иногда падает {item:16790}: откройте его, чтобы получить еще одно задание для NPC {npc:12736}. {npc:4787}, у костра в подводной боковой комнате рядом с залом Гамо-ры, дает задание «Blackfathom Villainy» (голова NPC {npc:4832} для NPC {npc:9087}, {area:1639}, {zone:1456})."
-	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "",
+	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.\nInside, the {object:177964} lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the {item:16762} brings {quest:6922}. His {item:16782} and the {item:16790} the Tide Priestesses sometimes drop each start a quest for {npc:12736}. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy ({npc:4832}' head, for {npc:9087} on {zone:1456}'s {area:1639})."] = "{area:2797} — подземелье для группы из пяти игроков примерно 22–30-го уровня. Полное прохождение занимает около часа. Портал чуть дальше по тому же туннелю, за сапфирами.\nВнутри, в водоёме среди руин Лунного святилища, под мостками среди крабов лежит {object:177964}. Откройте его: внутри {item:16762}, и появится {quest:6922}. С барона выпадает {item:16782}, а со жриц прилива иногда выпадает {item:16790}. Каждый предмет начинает задание, которое принимает {npc:12736}. Из зала Гхаму-ры можно попасть под водой в боковую комнату. Там у костра стоит {npc:4787} и даёт задание «Злодейство в Непроглядной Пучине». Цель — {npc:4832}; его голову ждёт {npc:9087}. Место сдачи: {zone:1456}, {area:1639}.",
 	-- {quest:6921} Amongst the Ruins · {item:16762} Fathom Core · {object:177964} Fathom Stone
 	["{quest:6921}: the {item:16762}, from the {object:177964}"] = "{quest:6921}: {item:16762} ({object:177964})",
 
 	-- Step 7: Thistlefur Village
-	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "",
+	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "К востоку от Зорам'гара фурболги из племени Колючего Меха населяют деревню и холмы вокруг своей крепости.\nОсторожно: когда у шамана остаётся 15% здоровья или меньше, он бежит за помощью и может привести других фурболгов.",
 
 	-- Step 8: Thistlefur Hold
 	["Thistlefur Hold"] = "Логово Колючего Меха",
@@ -69,7 +69,7 @@ return {
 	-- {area:418} Ruins of Stardust
 	["{area:418} fountain"] = "Фонтан: {area:418}",
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
-	["{npc:12678} roams the {area:418}."] = "",
+	["{npc:12678} roams the {area:418}."] = "{npc:12678} бродит по зоне {area:418}.",
 
 	-- Step 15: Ursangous
 	-- {area:415} Astranaar · {npc:12678} Ursangous · {area:418} Ruins of Stardust · {area:421} Mystral Lake
@@ -91,7 +91,7 @@ return {
 	-- Step 19: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners · {npc:12676} Sharptalon
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "Ночные эльфийки (23–24), цели задания {quest:6503}, рыщут в лесу к юго-западу от лесозаготовительного лагеря. Держитесь западнее тропы, по которой ходит {npc:12676}, и западнее отлучённых спящих, которые бродят дальше к юго-востоку. Остерегайтесь разведчиц в незаметности.",
 
 	-- Step 20: Warsong lumber camp
 	-- {npc:12867} Kuray'bin
@@ -111,7 +111,7 @@ return {
 	["Felmusk satyrs"] = "Сатиры из племени Мускуса Скверны",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	-- was: ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "К северо-западу от заставы Расщепленного Дерева в лесу стоит лагерь сатиров из племени Мускуса Скверны. Рога могут упасть с любого сатира. Осторожно: разбойники и ловцы теней из племени Мускуса Скверны передвигаются незаметно и вступают в бой без предупреждения."
-	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "",
+	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "К северо-западу от Заставы Расщеплённого Дерева, в лесу, разбили лагерь сатиры из племени Заблудших (25–27). Рога могут выпасть с любого из них. Осторожно: разбойники и тенеловы племени Заблудших передвигаются в незаметности и могут неожиданно вступить в бой.",
 
 	-- Step 26: Shadumbra
 	-- {npc:12677} Shadumbra · {area:426} Raynewood Retreat
@@ -134,7 +134,7 @@ return {
 
 	-- Step 29: Tideress
 	-- {area:421} Mystral Lake · {npc:12759} Tideress · {item:16408} Befouled Water Globe · {quest:25} Stonetalon Standstill · {npc:12737} Mastok Wrilehiss
-	["Back south-west to {area:421}. {npc:12759}, a corrupted water elemental, drifts around the lake's island and under the water. She drops the {item:16408} only once you have {quest:25} from {npc:12737}; it starts a quest for Splintertree."] = "",
+	["Back south-west to {area:421}. {npc:12759}, a corrupted water elemental, drifts around the lake's island and under the water. She drops the {item:16408} only once you have {quest:25} from {npc:12737}; it starts a quest for Splintertree."] = "Вернитесь на юго-запад, в локацию {area:421}. {npc:12759}, оскверненный элементаль воды, плавает вокруг острова на озере и под водой. С нее выпадает {item:16408}, но только если у вас уже есть задание {quest:25}, которое дает {npc:12737}. Сфера начинает задание для Заставы Расщепленного Дерева.",
 
 	-- Step 30: Mystral Lake
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
@@ -148,9 +148,9 @@ return {
 
 	-- Step 32: Ordanus
 	-- {area:426} Raynewood Retreat · {npc:4273} Keeper Ordanus · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "",
+	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "На обратном пути на северо-восток к Заставе Расщепленного Дерева загляните с группой в башню в локации {area:426}. Там вас ждут {npc:4273} (29) и его стража. Сдайте его голову Брейлин по пути в зону {zone:1443}. Место сдачи — {area:460}.",
 	-- {item:5686} Ordanus' Head · {area:426} Raynewood Retreat
-	["{item:5686}, in the tower at {area:426}"] = "",
+	["{item:5686}, in the tower at {area:426}"] = "{item:5686} — в башне в локации {area:426}",
 
 	-- Step 33: Sharptalon
 	-- {npc:12676} Sharptalon
@@ -170,13 +170,13 @@ return {
 
 	-- Step 43: Skywatcher Plateau
 	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
-	["North of Thunder Bluff"] = "",
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "К северу от города {zone:1456} находится {area:17045}, где стоит лагерь Служителей Земли с тремя заданиями. Из города {zone:1456} спуститесь на подъемнике. Следуйте по стрелке в обход плато до его северного края и поднимитесь по пандусу на плато.",
+	["North of Thunder Bluff"] = "К северу от Громового Утеса",
 
 	-- Step 45: The Earthen Ring
 	["The Earthen Ring"] = "Служители Земли",
 	-- {npc:264074} Mazu'kon · {npc:264072} Yorn Grimtotem · {npc:259118} Muln Earthfury · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo
-	["The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}. From {zone:1456}, take a lift down; coming on foot from {area:378}, keep north past the bluffs."] = "",
+	["The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}. From {zone:1456}, take a lift down; coming on foot from {area:378}, keep north past the bluffs."] = "К северу от утесов, в лагере Служителей Земли, вас ждут {npc:264074}, {npc:264072} и {npc:259118}. Из города {zone:1456} спуститесь на подъемнике. Если идете пешком из локации {area:378}, держите путь на север мимо утесов.",
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother
 	["{npc:259118}: {quest:96261} comes once this is handed in"] = "{npc:259118}: {quest:96261} – после сдачи этого задания",
 
@@ -184,7 +184,7 @@ return {
 	-- {area:17044} Gloomrise
 	["{area:17044}: kill these as you meet them"] = "{area:17044}: убивайте их по пути",
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {quest:96261} The Broodmother · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
-	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "",
+	["{npc:264082} (30, elite) at the north end of {area:17044} is for a group doing {quest:96261}, and her {item:273658} starts {quest:96294}."] = "На северном краю локации {area:17044} вас ждет {npc:264082} (30, элита). Убивайте ее группой по заданию {quest:96261}. С нее выпадает {item:273658} — с него начинается задание {quest:96294}.",
 	-- {item:273181} Crystalline Silk
 	-- plural, as words: Gloomrise Spinners = {npc:264081} Gloomrise Spinner
 	["{item:273181}, from Gloomrise Spinners"] = "{item:273181}, с прядильщиц ({npc:264081})",
@@ -214,16 +214,16 @@ return {
 
 	-- Step 53: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
-	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "",
+	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "Поднимитесь на подъемнике в город {area:1638}. На центральной вершине стоит {npc:2995}, укротитель ветрокрылов. Если маршрут полета еще не открыт, поговорите с ним.",
 
 	-- Step 54: Cairne Bloodhoof
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057} stands in his tent on the central rise."] = "",
+	["{npc:3057} stands in his tent on the central rise."] = "{npc:3057} стоит в своем шатре на центральной вершине.",
 	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
 	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "Поговорите с NPC {npc:3057} ({area:1638}): {quest:93739}"
-	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "{quest:93739}: в городе {zone:1456} вас ждет {npc:3057}. Поговорите с ним.",
 	-- {npc:3057} Cairne Bloodhoof
-	["Talk to {npc:3057}"] = "",
+	["Talk to {npc:3057}"] = "Поговорите с NPC: {npc:3057}",
 
 	-- Step 55: Zangen Stonehoof
 	-- {npc:4721} Zangen Stonehoof · {npc:2995} Tal
@@ -241,11 +241,11 @@ return {
 
 	-- Step 58: Ansekhwa
 	-- {spell:199} Two-Handed Maces · {npc:11869} Ansekhwa
-	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "",
+	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "Пока вы здесь, изучите навык {spell:199} за 10 серебряных. Ему обучает {npc:11869}. С двуручным оружием воин быстрее всего набирает уровни.",
 
 	-- Step 59: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1441} Thousand Needles · {area:2237} Whitereach Post
-	["{npc:3441} stands on {area:1641}, the southern rise, beside the hunter trainers: {quest:1131} prowls the far north-west of {zone:1441}, beyond {area:2237}, later in this guide."] = "",
+	["{npc:3441} stands on {area:1641}, the southern rise, beside the hunter trainers: {quest:1131} prowls the far north-west of {zone:1441}, beyond {area:2237}, later in this guide."] = "{npc:3441} стоит рядом с учителями охотников на южной вершине — это {area:1641}. Цель задания {quest:1131} бродит на крайнем северо-западе зоны {zone:1441}, за локацией {area:2237}. Вы попадете туда позже по гайду.",
 
 	-- Step 60: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -255,7 +255,7 @@ return {
 
 	-- Step 61: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge · {area:2237} Whitereach Post
-	["{npc:3433} works at his forge a few steps from the flight master: his ore sample comes from the Gravelsnout kobolds west of {area:2237}, later in this guide."] = "",
+	["{npc:3433} works at his forge a few steps from the flight master: his ore sample comes from the Gravelsnout kobolds west of {area:2237}, later in this guide."] = "{npc:3433} работает у своего горна в нескольких шагах от распорядителя полетов. Образец руды для него добудете позже по гайду с кобольдов племени Камнерылов к западу от локации {area:2237}.",
 
 	-- Step 62: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:485} Great Lift
@@ -265,17 +265,17 @@ return {
 
 	-- Step 63: Feegly the Exiled
 	-- {area:485} Great Lift · {npc:3421} Feegly the Exiled · {area:359} Bael Modan · {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox · {area:2157} Bael'dun Keep
-	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "",
+	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "{npc:3421} разбил лагерь к югу от локации {area:359}, чуть восточнее дороги в локацию {area:485}. Внутри локации {area:2157} находится {object:3646}: там лежит нужная ему {item:5038}.",
 
 	-- Step 64: The Tear of the Moons
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
-	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "",
+	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "В центральном зале локации {area:2157} рядом со своим сейфом стоит {npc:3414} (30). Сначала убейте ближайших офицеров (26) и ружейников (24–25), затем сразитесь с Двукоссой без его охраны и обыщите сейф.",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
-	["{item:5038}, from {object:3646}"] = "",
+	["{item:5038}, from {object:3646}"] = "{item:5038}. Источник: {object:3646}",
 
 	-- Step 65: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift
-	["Back south to {npc:3421}, then head west to the {area:485}."] = "",
+	["Back south to {npc:3421}, then head west to the {area:485}."] = "Вернитесь на юг — там вас ждет {npc:3421}. Затем идите на запад в локацию {area:485}.",
 
 	-- Step 66: Great Lift
 	-- {npc:12576} Grish Longrunner · {npc:10079} Brave Moonhorn · {area:485} Great Lift · {area:484} Freewind Post
@@ -285,7 +285,7 @@ return {
 
 	-- Step 67: Freewind Post's lift
 	-- {area:484} Freewind Post
-	["{area:484}'s lift"] = "",
+	["{area:484}'s lift"] = "{area:484}: подъемник",
 
 	-- Step 68: Freewind Post
 	-- {area:484} Freewind Post
@@ -295,7 +295,7 @@ return {
 	-- {npc:10537} Cliffwatcher Longhorn
 	["The Wanted poster beside {npc:10537}"] = "Плакат «Разыскивается» рядом с {npc:10537} утесов",
 	-- {npc:4877} Jandia · {area:2237} Whitereach Post
-	["{npc:4877}'s two harpy quests come on the next Freewind stop; their den is on the way back from {area:2237}."] = "",
+	["{npc:4877}'s two harpy quests come on the next Freewind stop; their den is on the way back from {area:2237}."] = "В следующий раз на Заставе Вольного Ветра два задания на гарпий даст {npc:4877}. Их логово будет на обратном пути из локации {area:2237}.",
 
 	-- Step 69: Rau Cliffrunner
 	-- {npc:4722} Rau Cliffrunner · {area:484} Freewind Post · {npc:4721} Zangen Stonehoof
@@ -325,10 +325,10 @@ return {
 
 	-- Step 73: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {quest:1149} Test of Faith
-	["{npc:2986} stands on a mesa top east of the Galak camps. Taking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["{npc:2986} stands on a mesa top east of the Galak camps. Taking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "{npc:2986} стоит на вершине плоскогорья к востоку от лагерей племени Галак. Когда вы примете у него задание {quest:1149}, вы окажетесь на высоком утесе далеко на западе. Пройдите по каменной тропе до самого конца деревянного настила и шагните с края — так вы благополучно приземлитесь. Если прыгнете в любом другом месте, разобьетесь насмерть.",
 	-- {npc:2986} Dorn Plainstalker
 	["{npc:2986}, below ground"] = "{npc:2986}, под землей",
-	["the end of the planks"] = "",
+	["the end of the planks"] = "Край деревянного настила",
 	-- {npc:2986} Dorn Plainstalker · {npc:4490} Grenka Bloodscreech
 	["{npc:2986}: {npc:4490}, in the harpy den west of the post"] = "{npc:2986}: {npc:4490}, в логове гарпий к западу от лагеря",
 	-- {quest:1150} Test of Endurance · {npc:4490} Grenka Bloodscreech
@@ -338,7 +338,7 @@ return {
 	-- {npc:11116} Innkeeper Abeqwa · {npc:4877} Jandia
 	["{npc:11116}, beside {npc:4877}"] = "{npc:11116}, рядом с NPC {npc:4877}",
 	-- {npc:4877} Jandia · {area:487} Roguefeather Den
-	["{npc:4877}, inside the inn: {area:487}, south-west of the post, on the way back from Whitereach"] = "",
+	["{npc:4877}, inside the inn: {area:487}, south-west of the post, on the way back from Whitereach"] = "{npc:4877} ждет в таверне. Цель — {area:487}, к юго-западу от заставы, на обратном пути с Заставы Белого Плеса.",
 
 	-- Step 76: Darkcloud Pinnacle
 	-- {area:2097} Darkcloud Pinnacle
@@ -356,7 +356,7 @@ return {
 	-- {npc:10646} Lakota Windsong · {area:2797} Blackfathom Deeps
 	["Short of 28? The Grimtotem around these camps (25-28) are the right level: kill a few more before the climb to {npc:10646}. Past it, this step skips itself. Or, with a group, run the {area:2797} dungeon instead."] = "Не хватает до 28-го? Зловещие Тотемы вокруг этих лагерей (25-28) как раз по уровню: убейте еще несколько перед подъемом к NPC {npc:10646}. После этого уровня шаг пропускается сам. Или пройдите с группой подземелье {area:2797}.",
 	-- {area:2097} Darkcloud Pinnacle
-	["Grimtotem camps below {area:2097}"] = "",
+	["Grimtotem camps below {area:2097}"] = "Лагеря племени Зловещего Тотема у подножия локации {area:2097}",
 	-- {npc:10759} Grimtotem Stomper
 	["grind on {npc:10759}"] = "убивайте: {npc:10759}",
 
@@ -383,7 +383,7 @@ return {
 
 	-- Step 82: Whitereach Post
 	-- {npc:10428} Motega Firemane · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle
-	["{npc:10428}: the {item:12732} grows among the Grimtotem camps below {area:2097}, on the way back east"] = "",
+	["{npc:10428}: the {item:12732} grows among the Grimtotem camps below {area:2097}, on the way back east"] = "{npc:10428}: на обратном пути на восток вам встретится {item:12732}. Она растет среди лагерей племени Зловещего Тотема у подножия локации {area:2097}.",
 
 	-- Step 83: Kanati Greycloud
 	-- {npc:10617} Galak Messenger · {npc:10638} Kanati Greycloud · {area:2237} Whitereach Post
@@ -391,7 +391,7 @@ return {
 
 	-- Step 85: Hypercapacitor Gizmo
 	-- {npc:10992} Enraged Panther
-	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "",
+	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "{npc:10992} — элитный противник 30-го уровня. На 32-м уровне большинство классов справится в одиночку, но некоторым может понадобиться группа.",
 
 	-- Step 86: Whitereach Post
 	-- {npc:10720} Galak Assassin · {npc:10638} Kanati Greycloud
@@ -399,22 +399,22 @@ return {
 
 	-- Step 89: Gravelsnout kobolds and Steelsnap
 	-- {quest:1131} Steelsnap
-	["Gravelsnout kobolds and {quest:1131}"] = "",
+	["Gravelsnout kobolds and {quest:1131}"] = "Кобольды племени Камнерылов и {quest:1131}",
 	-- {quest:1131} Steelsnap · {npc:3441} Melor Stonehoof
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger · Pesterhide Snarlers = {npc:4249} Pesterhide Snarler
-	["North-west of Whitereach Post the Gravelsnout Diggers and Surveyors dig in the far western hills; one of them drops the ore sample. {quest:1131}, a lone hyena, prowls the same hills with the Pesterhide Snarlers: his rib is {npc:3441}'s.\nCareful: {quest:1131} is level 30 and the kobolds 28-29: pull them one at a time."] = "",
+	["North-west of Whitereach Post the Gravelsnout Diggers and Surveyors dig in the far western hills; one of them drops the ore sample. {quest:1131}, a lone hyena, prowls the same hills with the Pesterhide Snarlers: his rib is {npc:3441}'s.\nCareful: {quest:1131} is level 30 and the kobolds 28-29: pull them one at a time."] = "К северо-западу от Заставы Белого Плеса, в дальних западных холмах, ведут раскопки землекопы и геодезисты племени Камнерылов. С одного из них выпадет образец руды. По тем же холмам среди рычащих гиен-нюхачей бродит одинокая гиена — {quest:1131}. Ее ребро ждет {npc:3441}.\nОсторожно: {quest:1131} — 30-го уровня, а кобольды — 28–29-го. Выманивайте их по одному.",
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger
-	["Ore Sample, from the Gravelsnout Diggers and Surveyors"] = "",
+	["Ore Sample, from the Gravelsnout Diggers and Surveyors"] = "Образец руды — с землекопов и геодезистов племени Камнерылов",
 
 	-- Step 90: Incendia Agave
 	-- {area:2237} Whitereach Post · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle · {npc:216463} Ailgrha Splittusk
-	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "",
+	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "Возвращайтесь на восток через локацию {area:2237}. У подножия локации {area:2097}, вдоль северо-западного края лагерей племени Зловещего Тотема, на земле растет {item:12732}. Собирайте четыре растения на северо-западе и ждите, пока они появятся снова. Дальше на восток не идите.\nОсторожно: к югу и востоку от лагерей, примерно с координат 36,35, обитают разоряющие элементали (38–40) и {npc:216463} (38, элита). Не проходите мимо них в поисках агавы.",
 
 	-- Step 91: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
-	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "",
+	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "К югу от Пика Темного Облака визгливые гарпии заняли {area:487}. Вокруг логова на земле лежат украденные припасы, которые разыскивает {npc:4877}.\nОсторожно: гарпии (28–29) стоят группами, а призывательницы ветра атакуют заклинаниями издалека. Выманивайте крайних. Глубже в логове ждет {npc:4490} (31). Оставьте ее до следующего гайда: примерно на 30-м уровне она понадобится для задания {quest:1150}, которое дает {npc:2986}.",
 	-- {quest:98069} Stolen Freewind Supplies
-	["{quest:98069}, on the ground around the den"] = "",
+	["{quest:98069}, on the ground around the den"] = "{quest:98069} — на земле вокруг логова",
 
 	-- Step 92: Freewind Post
 	-- {area:484} Freewind Post
@@ -424,17 +424,17 @@ return {
 	-- {npc:4877} Jandia
 	["{npc:4877}, inside the inn"] = "{npc:4877}, в таверне",
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
-	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "",
+	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "Не бросайте задание {quest:1150}, которое дает {npc:2986}. За Гренкой отправитесь в следующий раз, когда будете на Заставе Вольного Ветра, примерно на 30-м уровне.",
 
 	-- Step 93: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "Сначала летите в локацию {area:378} и сдайте задание {quest:1153} рядом с распорядителем полетов. Затем летите в город {zone:1456}.",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "Распорядитель полетов: {area:484}",
 
 	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master."] = "",
+	["{npc:3433} takes the ore sample beside the flight master."] = "Образец руды принимает {npc:3433} рядом с распорядителем полетов.",
 
 	-- Step 95: Fly to Thunder Bluff
 	-- {area:378} Camp Taurajo
@@ -442,11 +442,11 @@ return {
 
 	-- Step 96: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "{area:1641}: здесь {npc:3441} примет ребро по заданию {quest:1131}. Ледочрева оставьте на потом, когда остановитесь в городе {zone:1456} прямо перед переходом в зону {zone:1417}.",
 
 	-- Step 97: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "Пройдите на восток по мостам в локацию {area:1639}. Там стоит {npc:4046}. Ее следующее задание «Арикара» ведет обратно в локацию {area:2097} и на Заставу Белого Плеса. Не берите его: маршрут туда не возвращается. Следующий гайд начинается с перелета из города {zone:1456}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237} to {area:484}."] = "Назад на восток мимо места {area:2237} к месту {area:484}.",

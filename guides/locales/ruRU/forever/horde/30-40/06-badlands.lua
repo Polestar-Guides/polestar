@@ -10,7 +10,7 @@ return {
 	-- {zone:1418} Badlands
 	["Into the {zone:1418}"] = "В край {zone:1418}",
 	-- {object:2673} Thandol Span · {zone:1437} Wetlands · {object:1668} Dun Algaz · {zone:1432} Loch Modan · {area:144} Thelsamar · {zone:1418} Badlands · {area:1877} Valley of Fangs
-	["Head for the {object:2673}, the great bridge at Arathi's southern edge, cross it and follow the road south through the {zone:1437} to the {object:1668} tunnel into {zone:1432}. {area:144}, the dwarf town on the road in the middle of {zone:1432}, has guards who attack the Horde: leave the road before it and pass the town on the hills to its west. The road leaves {zone:1432} to the south into the {zone:1418}; follow it to the goblin camp in the {area:1877}."] = "",
+	["Head for the {object:2673}, the great bridge at Arathi's southern edge, cross it and follow the road south through the {zone:1437} to the {object:1668} tunnel into {zone:1432}. {area:144}, the dwarf town on the road in the middle of {zone:1432}, has guards who attack the Horde: leave the road before it and pass the town on the hills to its west. The road leaves {zone:1432} to the south into the {zone:1418}; follow it to the goblin camp in the {area:1877}."] = "На южной границе Арати найдите большой мост — {object:2673}. Перейдите его и идите по дороге на юг через зону {zone:1437} к туннелю {object:1668}, ведущему в зону {zone:1432}. {area:144} — городок дворфов на дороге в центре зоны {zone:1432}. Стражники нападают на Орду: заранее сверните с дороги и обойдите город по холмам с запада. На юге дорога выходит из зоны {zone:1432} в зону {zone:1418}. Следуйте по ней до лагеря гоблинов в местности {area:1877}.",
 
 	-- Step 2: Valley of Fangs
 	-- {quest:1106} Martek the Exiled · {area:439} Shimmering Flats
@@ -19,9 +19,9 @@ return {
 	-- Step 3: Rigglefuzz: Pearl Diving
 	-- {npc:2817} Rigglefuzz
 	-- plural, as words: Blue Pearls = {item:4611} Blue Pearl · Giant Clams = {object:2744} Giant Clam
-	["{npc:2817} buys nine Blue Pearls (Giant Clams on the sea floor, or the Auction House): this step shows only when you carry them."] = "",
+	["{npc:2817} buys nine Blue Pearls (Giant Clams on the sea floor, or the Auction House): this step shows only when you carry them."] = "{npc:2817} покупает девять синих жемчужин. Найдите их в гигантских моллюсках на морском дне или купите на аукционе. Шаг появится, только если жемчужины у вас с собой.",
 	-- {item:4611} Blue Pearl
-	["{item:4611}, in your bags"] = "",
+	["{item:4611}, in your bags"] = "В сумках: {item:4611}",
 
 	-- Step 4: The Dustbowl
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {area:1878} The Dustbowl
@@ -29,31 +29,31 @@ return {
 
 	-- Step 5: Lotwil Veriatus: Coolant Heads Prevail
 	-- {npc:2921} Lotwil Veriatus · {item:3829} Frost Oil · {skill:171} Alchemy
-	["{npc:2921} wants a {item:3829} ({skill:171} or the Auction House): this step shows only when you carry one."] = "",
+	["{npc:2921} wants a {item:3829} ({skill:171} or the Auction House): this step shows only when you carry one."] = "{npc:2921} просит принести масло: {item:3829} ({skill:171} или аукцион). Шаг появится, только если масло у вас с собой.",
 	-- {item:3829} Frost Oil
-	["{item:3829}, in your bags"] = "",
+	["{item:3829}, in your bags"] = "В сумках: {item:3829}",
 
 	-- Step 6: Lotwil Veriatus: Gyro... What?
 	-- {item:4389} Gyrochronatom · {skill:202} Engineering
-	["Then a {item:4389} ({skill:202}, or the engineering supply vendors): this step shows only when you carry one."] = "",
+	["Then a {item:4389} ({skill:202}, or the engineering supply vendors): this step shows only when you carry one."] = "Затем понадобится {item:4389} ({skill:202} или торговцы инженерными припасами). Шаг появится, только если предмет у вас с собой.",
 	-- {item:4389} Gyrochronatom
-	["{item:4389}, in your bags"] = "",
+	["{item:4389}, in your bags"] = "В сумках: {item:4389}",
 
 	-- Step 7: Lucien Tosselwrench: Liquid Stone
 	-- {npc:2921} Lotwil Veriatus · {item:929} Healing Potion · {item:3823} Lesser Invisibility Potion · {skill:171} Alchemy
-	["Lucien, beside {npc:2921}, wants a {item:929} and a {item:3823} ({skill:171} or the Auction House): this step shows only when you carry both."] = "",
+	["Lucien, beside {npc:2921}, wants a {item:929} and a {item:3823} ({skill:171} or the Auction House): this step shows only when you carry both."] = "Люсьену нужны {item:929} и {item:3823} ({skill:171} или аукцион). Рядом с ним стоит {npc:2921}. Шаг появится, только если оба зелья у вас с собой.",
 	-- {item:929} Healing Potion
-	["{item:929}, in your bags"] = "",
+	["{item:929}, in your bags"] = "В сумках: {item:929}",
 	-- {item:3823} Lesser Invisibility Potion
-	["{item:3823}, in your bags"] = "",
+	["{item:3823}, in your bags"] = "В сумках: {item:3823}",
 
 	-- Step 8: Neeka Bloodscar: message from Stonard
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
-	["{quest:1418}: message from {area:75}"] = "",
+	["{quest:1418}: message from {area:75}"] = "{quest:1418}: послание из поселения {area:75}",
 	-- {area:75} Stonard · {quest:1418} Neeka Bloodscar · {area:340} Kargath
-	["If you carry Helgrum's message from {area:75}, hand it in to {quest:1418} on {area:340}'s upper level."] = "",
+	["If you carry Helgrum's message from {area:75}, hand it in to {quest:1418} on {area:340}'s upper level."] = "Если у вас с собой послание Хелгрума из поселения {area:75}, передайте его адресату: {quest:1418} ждёт на верхнем ярусе крепости {area:340}.",
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
-	["{quest:1418}: from Helgrum in {area:75}"] = "",
+	["{quest:1418}: from Helgrum in {area:75}"] = "{quest:1418}: от Хелгрума из поселения {area:75}",
 
 	-- Step 9: Kargath
 	-- {area:340} Kargath · {quest:1418} Neeka Bloodscar
@@ -63,65 +63,65 @@ return {
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}, внутри",
 	-- {npc:269647} Mus'hale · {area:1878} The Dustbowl
-	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "",
+	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "{npc:269647}: огры из клана Гнилобрюх в местности {area:1878}",
 
 	-- Step 10: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Младшие каменные элементали",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
+	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "Малые элементали (37–38) бродят по западной равнине между крепостью {area:340} и лагерем, где стоит {npc:2921} (от 15.1,37.6 до 17.5,38.8). Более крупные каменные элементали держатся восточнее. Осколки каменного элементаля, которые просит {npc:6868}, могут выпасть с любого каменного элементаля в этой зоне.",
 
 	-- Step 12: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418}: убивайте их по пути",
 	-- {area:1878} The Dustbowl · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Starving Buzzards = {npc:2829} Starving Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
+	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "Скальные койоты (35–36) и голодные канюки (35–39) бродят по центральным равнинам к юго-востоку от местности {area:1878} и по восточным холмам к северо-востоку от местности {area:1877}. С койотов выпадают челюсти и клыки, с канюков — желудки и крылья. Осторожно: в других частях зоны {zone:1418} бродят злобные миражи (42, элита) и Зарикотль (55, редкий канюк). Если увидите их, держитесь подальше.",
 
 	-- Step 13: Supplies and Studies
 	-- {area:1878} The Dustbowl · {area:1879} Mirage Flats · {item:278515} Mus'hale's Stolen Supplies
 	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
-	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "",
-	["Small rock rubbing"] = "",
-	["Large rock rubbing"] = "",
+	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "В местности {area:1878}, неподалёку от местности {area:1879}, убивайте огров и головорезов из клана Гнилобрюх. С них выпадают {item:278515}. Оба камня с письменами лежат южнее лагеря: малый — с восточной стороны, большой — с западной.",
+	["Small rock rubbing"] = "Оттиск с малого камня",
+	["Large rock rubbing"] = "Оттиск с большого камня",
 
 	-- Step 14: Valley of Fangs: Barbecued Buzzard Wings
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:340} Kargath
 	-- plural, as words: Buzzard Wings = {item:3404} Buzzard Wing
-	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "",
+	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "Прежде чем сдавать задания в крепости {area:340}, загляните в местность {area:1877}: там вас ждёт {npc:2817}. Отдайте ему крылья канюка.",
 
 	-- Step 15: Kargath: coyotes and ogres
 	-- {area:340} Kargath
-	["{area:340}: coyotes and ogres"] = "",
+	["{area:340}: coyotes and ogres"] = "{area:340}: койоты и огры",
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar · {npc:6868} Jarkal Mossmeld · {npc:269647} Mus'hale
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
-	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "",
+	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "Возвращайтесь на запад в крепость {area:340}. Прежде чем браться за каменных элементалей и троггов из племени Каменного Свода, поговорите с тремя NPC: {npc:5394} (поднимитесь по лестнице на верхнем ярусе крепости {area:340}), {npc:6868} и {npc:269647}.",
 	-- {npc:5394} Neeka Bloodscar
-	["{npc:5394}, upstairs"] = "",
+	["{npc:5394}, upstairs"] = "{npc:5394}, наверху",
 
 	-- Step 16: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
 	["Rock Elementals"] = "Каменные элементали",
 	-- {area:345} Agmond's End
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "",
+	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "Пересеките котловину на юго-восток. На склонах к западу от местности {area:345} стоят более крупные каменные элементали (39). С каждого выпадает каменная глыба. Осторожно: по этим склонам бродят и злобные миражи (42, элита).",
 
 	-- Step 17: Agmond's End
 	-- {area:345} Agmond's End · {area:1517} Uldaman
-	["Theldurin sits among the dwarven ruins at {area:345}, just east of the elementals. His tablet lies just inside {area:1517}'s cave mouth, beside level 38 elites: a quest for a group."] = "",
+	["Theldurin sits among the dwarven ruins at {area:345}, just east of the elementals. His tablet lies just inside {area:1517}'s cave mouth, beside level 38 elites: a quest for a group."] = "Тельдурин сидит среди дворфийских руин в местности {area:345}, чуть восточнее элементалей. Его табличка лежит сразу за входом в пещеру {area:1517}, рядом с элитными противниками 38-го уровня. Это задание для группы.",
 
 	-- Step 18: Stonevault troggs
 	["Stonevault troggs"] = "Трогги Каменного Свода",
 	-- {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
-	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "",
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "Костеглоды из племени Каменного Свода (39–40) ведут раскопки вдоль южного каньона, к северу от местности {area:345}, в стороне от Анатемуса (45, редкий).",
 
 	-- Step 19: Valley of Fangs
 	-- {area:1877} Valley of Fangs · {npc:4618} Martek the Exiled
-	["Back north to the {area:1877} for {npc:4618}."] = "",
+	["Back north to the {area:1877} for {npc:4618}."] = "Вернитесь на север в местность {area:1877}. Там вас ждёт {npc:4618}.",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
-	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "",
+	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "для Пшикса на гоночной трассе {area:2240}, по пути из поселения {area:484} в зону {zone:1446} примерно на 43-м уровне",
 
 	-- Step 20: Ancient Chest
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {npc:2932} Magregan Deepshadow
@@ -131,14 +131,14 @@ return {
 
 	-- Step 21: Agmond's End
 	-- {area:1877} Valley of Fangs
-	["Head back south down the road, past the {area:1877}."] = "",
+	["Head back south down the road, past the {area:1877}."] = "Возвращайтесь по дороге на юг мимо местности {area:1877}.",
 
 	-- Step 22: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus · {quest:711} Study of the Elements: Rock · {area:340} Kargath · {object:3202} Grom'gol
-	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "",
+	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "Пересеките котловину на северо-запад и найдите лагерь, где стоит {npc:2921}, для задания {quest:711}. Затем возвращайтесь на запад в крепость {area:340}. Следующий гайд начинается с перелёта: {area:340} — {object:3202}.",
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {object:3202} Grom'gol
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "",
+	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "Для следующего исследования {npc:2921} просит наручи больших каменных элементалей (42–44) из юго-западных ущелий. Они намного выше вас по уровню, так что пропустите задание. Следующий гайд начинается с перелёта: {area:340} — {object:3202}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Head west back to {area:340}. {npc:5394} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "Возвращайтесь на запад сюда: {area:340}. {npc:5394} стоит на верхнем ярусе ({area:340}), высоко над распорядителем полетов: поднимайтесь по пандусам, стрелка не различает ярусы.",

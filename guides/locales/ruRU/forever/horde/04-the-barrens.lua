@@ -11,7 +11,7 @@ return {
 	["Fly to {area:1638}"] = "Лететь: {area:1638}",
 	-- {area:1638} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
 	-- was: ["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks, and {npc:3419} takes Lydon's toxin."] = "Летите сюда: {area:1638} (без этого маршрута полета стрелка ведет через {area:378} и {zone:1412}): двое старейшин выдают там задания для этого и следующего гайдов, а {npc:3419} примет токсин Лайдона."
-	["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks."] = "",
+	["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks."] = "Летите в город {area:1638}. Если маршрут полета туда ещё не открыт, стрелка покажет путь через {area:378} и зону {zone:1412}. Двое городских старейшин дают задания, которые вы будете выполнять по пути в этом и следующем гайдах.",
 
 	-- Step 2: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
@@ -38,23 +38,23 @@ return {
 	-- Step 5: Grunt Logmar
 	-- {npc:5911} Grunt Logmar · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
-	["{npc:5911} stands by the flight master. His {npc:268623} (23) is elite: grouping up is advised; the two Encroaching Soldiers are not."] = "",
+	["{npc:5911} stands by the flight master. His {npc:268623} (23) is elite: grouping up is advised; the two Encroaching Soldiers are not."] = "{npc:5911} стоит рядом с распорядителем полётов. Цель его задания — {npc:268623} (23-й уровень, элита). Лучше соберите группу. Двое наступающих солдат не элитные.",
 	-- {npc:5911} Grunt Logmar · {npc:3341} Gann Stonespire
-	["{npc:5911}: the soldiers and the pillager camp just east of {npc:3341}, on the way south"] = "",
+	["{npc:5911}: the soldiers and the pillager camp just east of {npc:3341}, on the way south"] = "{npc:5911}: по пути на юг вы найдёте лагерь солдат и погромщика чуть восточнее того места, где стоит {npc:3341}",
 
 	-- Step 6: Field of Giants
 	-- {quest:884} Owatanka · {npc:3387} Jorn Skyseer
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "Силитиды-трутни защищают холмы и выпускают множество мелких насекомых, которые сбивают заклинания. Щиты, наносящие ответный урон, например «Шипы», убивают их с одного удара. По дороге на юг среди громовых ящериц вам может встретиться {quest:884} (24-й уровень). Его хвостовой зубец начинает задание, которое принимает {npc:3387}.",
 	-- {item:5102} Owatanka's Tailspike
-	["{item:5102}, if you meet him"] = "",
+	["{item:5102}, if you meet him"] = "{item:5102} — если встретите Оватанку",
 
 	-- Step 7: Barrens Kodos
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo
-	["Barrens Kodos"] = "",
+	["Barrens Kodos"] = "Кодо Степей",
 	-- {area:390} Field of Giants · {item:4896} Kodo Liver
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo · Greater Barrens Kodos = {npc:3235} Greater Barrens Kodo
-	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "",
+	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "Кодо Степей (19–20-го уровня) и большие кодо Степей (24–25-го уровня) пасутся чуть восточнее зоны {area:390}. Убейте одного-двух: с них выпадает {item:4896}.",
 
 	-- Step 9: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -68,7 +68,7 @@ return {
 
 	-- Step 11: Gann Stonespire
 	-- {npc:3341} Gann Stonespire · {area:359} Bael Modan · {npc:14242} Sulhasa
-	["{npc:3341} walks the road south toward {area:359}, between about 46,75 and 46,81: if he isn't at the arrow, follow the road until you meet him. {npc:14242} sits up in the tree just east of the road at 47.9,77.5."] = "",
+	["{npc:3341} walks the road south toward {area:359}, between about 46,75 and 46,81: if he isn't at the arrow, follow the road until you meet him. {npc:14242} sits up in the tree just east of the road at 47.9,77.5."] = "{npc:3341} ходит по дороге на юг в сторону {area:359}, примерно между точками 46,75 и 46,81. Если у стрелки его нет, идите по дороге, пока не встретите его. {npc:14242} сидит на дереве чуть восточнее дороги, в точке 47.9,77.5.",
 	-- {npc:3341} Gann Stonespire · {area:1701} Blackthorn Ridge
 	["{npc:3341} walks around {area:1701}: look inside the circle on the map"] = "{npc:3341} ходит по месту {area:1701}: ищите внутри круга на карте",
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
@@ -77,36 +77,36 @@ return {
 	-- Step 12: Wrongly Blamed, Justly Corrected
 	-- {npc:14242} Sulhasa · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
-	["A few steps east of {npc:14242}'s tree, a small camp: two Encroaching Soldiers and the {npc:268623} for Logmar. The {npc:268623} is elite: grouping up is advised."] = "",
+	["A few steps east of {npc:14242}'s tree, a small camp: two Encroaching Soldiers and the {npc:268623} for Logmar. The {npc:268623} is elite: grouping up is advised."] = "От дерева, на котором сидит {npc:14242}, пройдите несколько шагов на восток. В небольшом лагере стоят два солдата-захватчика и {npc:268623} для задания Логмара. {npc:268623} — элитный противник, лучше собрать группу.",
 
 	-- Step 13: Blackthorn Ridge
 	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {npc:3387} Jorn Skyseer · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
 	-- was: ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "К западу от Ганна племя Иглогривых занимает {area:1701}. {npc:3436} – на восточной стороне, {npc:3434} – на юге, {npc:3435} – в западном конце. Лок (25) и бешенеры (24-25) на несколько уровней выше вас; по гребню иногда ходит редкий элитный {npc:5859}: не трогайте его. Кинжал падает с землепроходцев и ловчих, жезл – с ясновидцев, боевой щит – с бешенеров. Над гребнем летает редкий красный ветрокрылый змей {quest:885}: его перо начинает задание.\nОсторожно: ловчие Иглогривых передвигаются в незаметности и бьют приемом {spell:1752}, так что могут вмешаться в бой без предупреждения."
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "К западу от Ганна лежит {area:1701}, занятый племенем Иглогривых. {npc:3436} — на восточной стороне, {npc:3434} — на юге, {npc:3435} — на западной оконечности. Лок (25) и разъяренные иглогривы (24–25) примерно вашего уровня. По хребту иногда ходит {npc:5859}, редкий элитный противник: не трогайте его. Со следопытов и ловчих падает нож для удара в спину, с ясновидцев — жезл, с разъяренных иглогривов — боевой щит. Над хребтом иногда летает красный крылатый змей {quest:885} (25). Если встретите его, подберите перо: оно начинает задание, которое принимает {npc:3387}.\nОсторожно: ловчие племени Иглогривых передвигаются незаметно и применяют способность «{spell:1752}», так что могут неожиданно вступить в бой.",
 	-- {item:5103} Washte Pawne's Feather
-	["{item:5103}, if you meet it"] = "",
+	["{item:5103}, if you meet it"] = "{item:5103} — если встретите змея",
 
 	-- Step 14: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
 	-- plural, as words: Hecklefang Stalkers = {npc:4128} Hecklefang Stalker · Qiraji Lieutenants = {npc:15806} Qiraji Lieutenant
-	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "",
+	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "Возвращайтесь на восток туда, где ходит {npc:3341}. Между хребтом и его лагерем по равнине бродят ловчие-хохотуны и ящеры вида «{npc:3238}». Осторожно: на равнине иногда стоят киражские лейтенанты (28, элита). Обходите их по широкой дуге.",
 	-- {npc:4128} Hecklefang Stalker · {area:1156} Southern Barrens
 	["{npc:4128} walks around {area:1156}: look inside the circle on the map"] = "{npc:4128} ходит по месту {area:1156}: ищите внутри круга на карте",
 
 	-- Step 15: Chen's Empty Keg: Stormhides and Thunderhawks
 	-- {quest:822} Chen's Empty Keg
 	-- plural, as words: Stormhides = {npc:3238} Stormhide
-	["{quest:822}: Stormhides and Thunderhawks"] = "",
+	["{quest:822}: Stormhides and Thunderhawks"] = "{quest:822}: грозошкуры и грозовые змеи",
 	-- {area:1701} Blackthorn Ridge · {npc:3341} Gann Stonespire · {item:4897} Thunderhawk Saliva Gland
 	-- plural, as words: Stormhides = {npc:3238} Stormhide · Greater Thunderhawks = {npc:3249} Greater Thunderhawk · Lightning Glands = {item:4898} Lightning Gland
-	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "",
+	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "Грозошкуры (22–23) и большие грозовые змеи (23–24) обитают на одной равнине: с одной стороны — {area:1701}, с другой ходит {npc:3341}. Доберите здесь железы молнии и оставшиеся экземпляры предмета «{item:4897}».",
 
 	-- Step 16: Sulhasa
 	-- {quest:98093} Field to Clear · {npc:14242} Sulhasa · {area:359} Bael Modan
-	["Hand {quest:98093} back to {npc:14242} in her tree on the way south to {area:359}."] = "",
+	["Hand {quest:98093} back to {npc:14242} in her tree on the way south to {area:359}."] = "По пути на юг в сторону {area:359} вернитесь к дереву, на котором сидит {npc:14242}, и сдайте ей {quest:98093}.",
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
-	["{npc:14242}, in the tree just east of {npc:3341}"] = "",
+	["{npc:14242}, in the tree just east of {npc:3341}"] = "{npc:14242} — на дереве чуть восточнее места, где ходит {npc:3341}",
 
 	-- Step 17: Bael Modan
 	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
@@ -118,12 +118,12 @@ return {
 	["Bael'dun fortress"] = "Крепость Бейл'дана",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
-	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "",
+	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Держитесь внешних западных укреплений крепости Бейл'дан. Все три предмета падают с бейл'данских солдат (23–24) и ружейников (24–25). Не заходите в центральный зал и на нижний этаж: там стоят {npc:3414} (30) и его офицеры.\nОсторожно: ружейники (24–25-го уровня) стреляют с расстояния 5–30 м, так что те, кто стоит поблизости, могут вступить в бой издалека.",
 
 	-- Step 21: The flying machine
 	["The flying machine"] = "Летательная машина",
 	-- {item:5021} Explosive Stick of Gann
-	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
+	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "На площадке внутри раскопок стоит воздушная машина дворфов. Уничтожьте её с помощью предмета «{item:5021}».",
 
 	-- Step 23: To Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -133,7 +133,7 @@ return {
 
 	-- Step 28: Grunt Logmar
 	-- {npc:5911} Grunt Logmar
-	["{npc:5911}, beside the flight master"] = "",
+	["{npc:5911}, beside the flight master"] = "{npc:5911} — рядом с распорядителем полетов",
 
 	-- Step 29: Fly to Crossroads
 	["Fly to Crossroads"] = "Летите на Перекрёсток",
@@ -165,11 +165,11 @@ return {
 
 	-- Step 34: Brewmaster Drohn
 	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet
-	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "",
+	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "{area:392}: пройдите немного на запад от распорядителя полетов. У таверны стоит {npc:3292}.",
 
 	-- Step 35: Mebok Mizzyrix: Deepmoss Spider Eggs
 	-- {npc:3446} Mebok Mizzyrix · {npc:3442} Sputtervalve
-	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "",
+	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "{npc:3446} стоит у объявления о розыске. В нескольких шагах от него — {npc:3442}.",
 
 	-- Step 36: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix
@@ -186,7 +186,7 @@ return {
 	["{npc:4049}: {npc:4074} and {npc:4073} roam east of {npc:4201}, on the way back down from Sun Rock"] = "{npc:4049}: {npc:4074} и {npc:4073} бродят к востоку от NPC {npc:4201}, по пути вниз от Солнечной скалы",
 
 	-- Step 39: The road west
-	["The road west"] = "",
+	["The road west"] = "Дорога на запад",
 	-- {npc:4049} Seereth Stonebreak
 	["The road west past {npc:4049}'s camp"] = "Дорога на запад мимо лагеря ({npc:4049})",
 
@@ -210,7 +210,7 @@ return {
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:460} Sun Rock Retreat
 	["On up the {area:1076} from {npc:4201}' hut to {area:460}."] = "Дальше вверх по тропе ({area:1076}) от хижины ({npc:4201}) к месту {area:460}.",
 	-- {npc:11862} Tsunaman · {npc:12736} Je'neu Sancrea
-	["{npc:11862}: {npc:12736} at Zoram'gar, next guide"] = "",
+	["{npc:11862}: {npc:12736} at Zoram'gar, next guide"] = "{npc:11862}: в следующем гайде вас ждёт {npc:12736} в Зорам'гаре",
 	-- {npc:11860} Maggran Earthbinder · {area:1718} Great Lift · {zone:1441} Thousand Needles
 	["{npc:11860}: Grish is at the {area:1718}, on the next guide's way into {zone:1441}"] = "{npc:11860}: Гриш – здесь: {area:1718}, на пути в зону {zone:1441} в следующем гайде",
 	-- {npc:11860} Maggran Earthbinder
@@ -228,7 +228,7 @@ return {
 	["Gaea Seeds"] = "Семена Геи ({item:16205})",
 	-- {area:464} Mirkfallon Lake
 	-- plural, as words: Gaea Seeds = {item:16205} Gaea Seed
-	["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock.\nCareful: Pridewings around the lake can aggro as a linked group."] = "",
+	["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock.\nCareful: Pridewings around the lake can aggro as a linked group."] = "Семена Геи лежат в траве на южном берегу водоёма {area:464}, к северу от Приюта у Солнечного Камня.\nОсторожно: величавые виверны у озера могут напасть сразу всей группой.",
 
 	-- Step 45: Mirkweed
 	-- {object:667362} Mirkweed · {area:464} Mirkfallon Lake
@@ -244,16 +244,16 @@ return {
 
 	-- Step 48: Braelyn Firehand: Ordanus
 	-- {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat
-	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "",
+	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "{area:426}: наверху башни стоит {npc:4273} (29). Рядом несколько кенарийских стражей 25–27-го уровня, которые вступают в бой вместе. Лучше собрать группу. Если вы одни, пропустите этот шаг.",
 	-- {npc:4198} Braelyn Firehand · {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
-	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "",
+	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "{npc:4198}: в следующем гайде вас ждёт {npc:4273}. Место — {area:426}, зона — {zone:1440}",
 
 	-- Step 49: The Charred Vale: kill these as you meet them
 	-- {area:465} The Charred Vale
 	["{area:465}: kill these as you meet them"] = "{area:465}: убивайте их по пути",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
 	-- plural, as words: Burning Destroyers = {npc:4038} Burning Destroyer · Scorched Basilisks = {npc:4041} Scorched Basilisk
-	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "",
+	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "{area:465} лежит к юго-западу от Приюта у Солнечного Камня. С местных огненных элементалей падает {item:16312}. Гарпии и засадницы из стаи Кровавой Ярости гнездятся на севере, душегубки и лихоперые — на юге. Осторожно: пылающие разрушители, опаленные василиски и ведьмы бури из стаи Кровавой Ярости — 27-го уровня, а внизу, в долине, враги стоят плотно.",
 	-- {item:277936} Glittering Sunstone
 	["{item:277936}, from any Bloodfury harpy"] = "{item:277936}, с любой гарпии из стаи Кровавой Ярости",
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
@@ -289,20 +289,20 @@ return {
 
 	-- Step 56: Fly to Ratchet
 	-- {area:378} Camp Taurajo · {area:392} Ratchet · {quest:873} Isha Awak
-	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "",
+	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "Идите по дороге на восток до Перекрестка (или используйте камень возвращения, если он привязан к точке {area:378}). Оттуда летите в пункт назначения {area:392}: теперь {quest:873} (27) вам по уровню.",
 
 	-- Step 57: Merchant Coast
 	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
-	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "",
+	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "{area:392}: к югу от распорядителя полетов на берегу разбила лагерь {quest:874}.",
 
 	-- Step 58: Isha Awak
 	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
 	-- was: ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}, большой трешадон, плавает на мелководье у места {area:391}, к востоку от {npc:3388}."
-	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "",
+	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873} (27-й уровень) — крупный жесткозуб. Он плавает на мелководье у берега в районе {area:391}, к востоку от места, где стоит {npc:3388}.",
 
 	-- Step 59: The Tidus Stair
 	-- {area:2897} Zoram'gar Outpost · {area:392} Ratchet
-	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "",
+	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "В следующем гайде летите от распорядителя полетов: пункт отправления — {area:392}, пункт назначения — {area:2897}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A short walk north of {npc:4073}, {quest:1096} (27) stands at the top of the Venture Co. tower on {area:461}: clear the Venture Co. on the way up. His Mechanical Arm is for Ziz."] = "Чуть севернее NPC {npc:4073}, на вершине башни Торговой компании ({area:461}), стоит {quest:1096} (27): по пути наверх перебейте людей Торговой компании. Его механическая рука нужна Зизу.",

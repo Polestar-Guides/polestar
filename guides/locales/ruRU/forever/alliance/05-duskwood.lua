@@ -19,26 +19,26 @@ return {
 	["Her house stands on the hill south-east of {area:42}, above the {area:121}."] = "Ее дом стоит на холме к юго-востоку от поселка {area:42}, выше, чем {area:121}.",
 	["Inside"] = "Внутри",
 	-- {item:1946} Mary's Looking Glass · {npc:511} Insane Ghoul
-	["{item:1946}: the {npc:511}, in the crypt of the cemetery just below"] = "",
+	["{item:1946}: the {npc:511}, in the crypt of the cemetery just below"] = "{item:1946}: в склепе на кладбище чуть ниже вас ждёт {npc:511}.",
 
 	-- Step 3: Tranquil Gardens Cemetery
 	-- {npc:511} Insane Ghoul · {area:121} Tranquil Gardens Cemetery · {area:42} Darkshire · {quest:101} The Totem of Infliction
 	-- plural, as words: Skeletal Warriors = {npc:48} Skeletal Warrior · Skeleton Fingers = {item:2378} Skeleton Finger
-	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for {quest:101}."] = "",
+	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for {quest:101}."] = "{npc:511} (26-й уровень) прячется в небольшом склепе рядом с {area:121}, к югу от города {area:42}. Зеркальце внутри. Снаружи с воинов-скелетов, магов-скелетов и скелетов-ужасов 20–24-го уровня выпадают пальцы скелетов для задания «{quest:101}».",
 	-- {item:1946} Mary's Looking Glass
-	["{item:1946}; inside"] = "",
+	["{item:1946}; inside"] = "{item:1946} — внутри.",
 	-- {item:2378} Skeleton Finger
-	["{item:2378}, from the Tranquil Gardens skeletons"] = "",
+	["{item:2378}, from the Tranquil Gardens skeletons"] = "{item:2378} выпадает со скелетов на Безмятежном кладбище.",
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}: редкая добыча с существ зоны {zone:1431}",
 
 	-- Step 4: Viktori Prism'Antras
 	-- {area:42} Darkshire · {npc:276} Viktori Prism'Antras
-	["North into {area:42}: {npc:276}'s house stands at the east end of town, on the way in."] = "",
+	["North into {area:42}: {npc:276}'s house stands at the east end of town, on the way in."] = "Идите на север. Впереди {area:42}; у въезда, на восточной окраине города, стоит дом, где живёт {npc:276}.",
 	-- {npc:276} Viktori Prism'Antras
 	["{npc:276}, inside"] = "{npc:276}, внутри",
 	-- {quest:177} Look to the Stars · {zone:1431} Duskwood
-	["{quest:177}: the ogres of Vul'Gol, on your {zone:1431} return"] = "",
+	["{quest:177}: the ogres of Vul'Gol, on your {zone:1431} return"] = "{quest:177}: займитесь ограми Вул'Гола, когда вернётесь в зону {zone:1431}.",
 
 	-- Step 6: Abercrombie
 	["Head west along the road once more."] = "Еще раз идите по дороге на запад.",
@@ -48,17 +48,17 @@ return {
 	["{area:492}: kill these as you meet them"] = "{area:492}: убивайте их по пути",
 	-- {npc:311} Sven Yorgen · {area:94} Raven Hill · {quest:57} The Night Watch · {npc:522} Mor'Ladim
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Ghoul Fangs = {item:1129} Ghoul Fang · Skeletal Fiends = {npc:531} Skeletal Fiend · Skeletal Horrors = {npc:202} Skeletal Horror
-	["On the way west to {npc:311}: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of {area:94} for {quest:57}. {npc:522} (35, elite) wanders the western graves: keep away from him."] = "",
+	["On the way west to {npc:311}: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of {area:94} for {quest:57}. {npc:522} (35, elite) wanders the western graves: keep away from him."] = "Идите на запад, где вас ждёт {npc:311}. По пути добывайте клыки вурдалаков с пожирателей плоти (24–25) на восточном краю кладбища. В южной половине кладбища, к северу от поселения {area:94}, бродят скелеты-губители и скелеты-ужасы (23–25) для задания {quest:57}. Среди западных могил бродит {npc:522} (35, элита): держитесь от него подальше.",
 	-- {item:1129} Ghoul Fang
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater
-	["{item:1129}, from the Flesh Eaters on the eastern edge"] = "",
+	["{item:1129}, from the Flesh Eaters on the eastern edge"] = "{item:1129} — с пожирателей плоти на восточном краю кладбища",
 
 	-- Step 8: Gooey Spider Legs
 	-- plural, as words: Gooey Spider Legs = {item:2251} Gooey Spider Leg
-	["Gooey Spider Legs"] = "",
+	["Gooey Spider Legs"] = "Липкие лапки паука",
 	-- {npc:311} Sven Yorgen
 	-- plural, as words: Carrion Recluses = {npc:949} Carrion Recluse · Venom Web Spiders = {npc:217} Venom Web Spider · Pygmy Venom Web Spiders = {npc:539} Pygmy Venom Web Spider · Green Recluses = {npc:569} Green Recluse
-	["Carrion Recluses lurk in the woods on the way west, and Venom Web Spiders, Pygmy Venom Web Spiders and Green Recluses crawl just south of {npc:311}'s camp: each can drop a leg."] = "",
+	["Carrion Recluses lurk in the woods on the way west, and Venom Web Spiders, Pygmy Venom Web Spiders and Green Recluses crawl just south of {npc:311}'s camp: each can drop a leg."] = "По пути на запад в лесу прячутся пауки-падальщики. Чуть южнее лагеря, где стоит {npc:311}, ползают ядовитые кругопряды, карликовые ядовитые кругопряды и зелёные пауки-отшельники. Лапка может выпасть с любого из них.",
 
 	-- Step 9: Lars
 	-- {npc:893} Lars · {npc:311} Sven Yorgen
@@ -66,7 +66,7 @@ return {
 
 	-- Step 11: Moonbrook
 	-- {quest:67} The Legend of Stalvan · {npc:311} Sven Yorgen · {zone:1436} Westfall · {area:20} Moonbrook · {object:3643} Old Footlocker · {area:42} Darkshire
-	["{quest:67}: west from {npc:311}'s camp over the border into {zone:1436} and on to {area:20}, where the {object:3643} stands among the Defias (15-18). Then hearth back to {area:42}."] = "",
+	["{quest:67}: west from {npc:311}'s camp over the border into {zone:1436} and on to {area:20}, where the {object:3643} stands among the Defias (15-18). Then hearth back to {area:42}."] = "{quest:67}: от лагеря, где стоит {npc:311}, идите на запад через границу в зону {zone:1436}. Дальше по пути — {area:20}; там среди членов Братства Справедливости (15–18) стоит {object:3643}. Затем используйте камень возвращения, чтобы вернуться в город {area:42}.",
 
 	-- Step 12: Moonbrook
 	-- {quest:67} The Legend of Stalvan · {object:3643} Old Footlocker · {area:20} Moonbrook · {area:42} Darkshire
@@ -76,7 +76,7 @@ return {
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "Назад: {area:42}",
 	-- {area:42} Darkshire
-	["Hearth back to {area:42} if you bound at the Scarlet Raven Tavern on the first loop, or head back east along the road."] = "",
+	["Hearth back to {area:42} if you bound at the Scarlet Raven Tavern on the first loop, or head back east along the road."] = "Если во время первого круга вы привязали камень возвращения в таверне «Алый ворон», используйте его, чтобы вернуться в город {area:42}. Иначе возвращайтесь по дороге на восток.",
 	-- {npc:265} Madame Eva
 	["{npc:265}, inside"] = "{npc:265}, внутри",
 	-- {npc:267} Clerk Daltry
@@ -85,21 +85,21 @@ return {
 	["{npc:264}, in the town hall"] = "{npc:264} – в ратуше",
 	-- {npc:264} Commander Althea Ebonlocke · {npc:289} Abercrombie
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader
-	["{npc:264}: the Plague Spreaders, with {npc:289}'s ghouls on the next trip west"] = "",
+	["{npc:264}: the Plague Spreaders, with {npc:289}'s ghouls on the next trip west"] = "{npc:264} поручает убить распространителей чумы. Займитесь ими в следующий поход на запад заодно с вурдалаками, которые нужны по заданию от NPC {npc:289}.",
 	-- {npc:273} Tavernkeep Smitts
 	["{npc:273}, in the tavern"] = "{npc:273} – в таверне",
 
 	-- Step 14: Clerk Daltry
 	-- {quest:68} The Legend of Stalvan · {npc:267} Clerk Daltry
-	["{quest:68}: {npc:267}, in the town hall, takes the footlocker's contents."] = "",
+	["{quest:68}: {npc:267}, in the town hall, takes the footlocker's contents."] = "{quest:68}: содержимое сундучка примет {npc:267} в ратуше.",
 	-- {npc:267} Clerk Daltry · {npc:295} Innkeeper Farley · {area:87} Goldshire · {zone:1453} Stormwind
-	["{npc:267}: for {npc:295} in {area:87}, on the walk north to {zone:1453}"] = "",
+	["{npc:267}: for {npc:295} in {area:87}, on the walk north to {zone:1453}"] = "{npc:267} даёт задание. По пути на север в город {zone:1453} вас ждёт {npc:295} в поселении {area:87}.",
 
 	-- Step 15: Chef Grual
 	-- {npc:272} Chef Grual
 	["{npc:272} is in the Scarlet Raven Tavern too."] = "{npc:272} тоже находится в таверне «Scarlet Raven».",
 	-- {npc:288} Jitters · {area:94} Raven Hill
-	["For {npc:288}, at {area:94} on the way west"] = "",
+	["For {npc:288}, at {area:94} on the way west"] = "По пути на запад в поселении {area:94} вас ждёт {npc:288}.",
 
 	-- Step 16: Chef Grual
 	-- {npc:272} Chef Grual
@@ -120,9 +120,9 @@ return {
 	["Ghoul Ribs"] = "Ребра вурдалака",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:948} Rotted One · {spell:3428} Summon Flesh Eating Worms · {npc:503} Lord Malathrom · {npc:771} Commander Felstrom · {npc:1200} Morbent Fel
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader
-	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "",
+	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}: на северо-восточном краю ребро может выпасть с любого вурдалака. Проще убивать пожирателей плоти и костегрызов (24–27); там же бродят распространители чумы (27–28). Среди южных могил бродит {npc:522} (элита): держитесь от него подальше.\nОсторожно: погибая, {npc:948} применяет заклинание {spell:3428}, и в бой вступают дополнительные противники.\nОсторожно: на севере и западе кладбища встречаются редкие противники {npc:503} (31) и {npc:771} (32), а у дома на западном краю держится {npc:1200} (32, элита). Не трогайте их.",
 	-- {npc:604} Plague Spreader · {quest:58} The Night Watch
-	["{npc:604}, for {quest:58}"] = "",
+	["{npc:604}, for {quest:58}"] = "{npc:604} — для задания {quest:58}",
 
 	-- Step 22: Jitters
 	-- {npc:288} Jitters · {area:94} Raven Hill
@@ -130,22 +130,22 @@ return {
 
 	-- Step 25: Skeletal Raiders
 	-- plural, as words: Skeletal Raiders = {npc:1110} Skeletal Raider
-	["Skeletal Raiders"] = "",
+	["Skeletal Raiders"] = "Скелеты-налетчики",
 	-- {area:492} Raven Hill Cemetery · {npc:311} Sven Yorgen · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Skeletal Raiders = {npc:1110} Skeletal Raider
-	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "",
+	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "С 28-го уровня убивайте скелетов-налетчиков, скелетов-лекарей и скелетов-хранителей в локации {area:492}. Ищите их среди северных могил, чуть восточнее лагеря, где стоит {npc:311}.\nОсторожно: хранители 28–29-го уровня, а скелеты стоят близко друг к другу. Выманивайте их по одному.\nОсторожно: среди южных могил бродит {npc:522} (35, элита), а на западе кладбища встречается {npc:771} (32, редкий). Следите за обоими.",
 	-- {npc:1110} Skeletal Raider
-	["{npc:1110} (northern graves)"] = "",
+	["{npc:1110} (northern graves)"] = "{npc:1110} (северные могилы)",
 	-- {npc:787} Skeletal Healer
-	["{npc:787} (northern graves)"] = "",
+	["{npc:787} (northern graves)"] = "{npc:787} (северные могилы)",
 	-- {npc:785} Skeletal Warder
-	["{npc:785} (northern graves)"] = "",
+	["{npc:785} (northern graves)"] = "{npc:785} (северные могилы)",
 
 	-- Step 26: Sven Yorgen
 	-- {zone:1453} Stormwind · {area:150} Menethil Harbor · {zone:1437} Wetlands
 	["Next: training, then the flight from {zone:1453} to {area:150} for the {zone:1437}."] = "Дальше: обучение, затем полет из города {zone:1453} в {area:150} и дальше в зону {zone:1437}.",
 	-- {npc:1212} Bishop Farthing · {zone:1453} Stormwind
-	["For {npc:1212} in {zone:1453}'s Cathedral, on the walk north"] = "",
+	["For {npc:1212} in {zone:1453}'s Cathedral, on the walk north"] = "По пути на север зайдите в собор города {zone:1453}: там вас ждёт {npc:1212}.",
 
 	-- Step 28: Agent Kearnen
 	-- {area:94} Raven Hill · {zone:1436} Westfall · {npc:7024} Agent Kearnen · {npc:7053} Klaven Mortwake · {npc:7051} Malformed Defias Drone
@@ -155,7 +155,7 @@ return {
 
 	-- Step 29: Elwynn Forest
 	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "",
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "Отправная точка — {area:94}. Идите на север через Элвиннский лес: {area:87} лежит на дороге в город {zone:1453}.",
 
 	-- Step 30: Class trainer
 	["Class trainer"] = "Учитель классовых навыков",
@@ -163,39 +163,39 @@ return {
 
 	-- Step 31: Innkeeper Farley
 	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "",
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: в поселении {area:87}, в таверне «Гордость льва», вас ждёт {npc:295}. Сундук с письмом — наверху.",
 	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "",
+	["{item:910}, from the {object:1560} upstairs"] = "{item:910} лежит наверху. Откройте {object:1560}.",
 
 	-- Step 32: Brother Paxton: Rethban Ore
 	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "Перед тем как идти в город {zone:1453}, ненадолго загляните на север: в локации {area:24} задание {quest:347} примет {npc:951}.",
 	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
+	["{npc:951}, inside {area:24}"] = "{area:24}: {npc:951} внутри",
 	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "{quest:346}: город — {zone:1453}, место — {object:2098}",
 
 	-- Step 33: Brother Paxton: Return to Kristoff
 	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "{quest:346}: возьмите, если сдали задание 347 до начала этого гайда.",
 
 	-- Step 34: Caretaker Folsom
 	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "",
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Дальше — {zone:1453}. Письмо примет {npc:297} (на него указывает стрелка). Рядом стоит {object:1561} со следующей подсказкой.",
 	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "",
+	["{object:1561}, beside him"] = "{object:1561} рядом с ним",
 
 	-- Step 36: Bishop Farthing
 	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "",
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Дальше — {zone:1453}. По пути к распорядителю грифонов зайдите в Собор Света: там стоит {npc:1212}. Его следующее задание примет {npc:1217} в месте посадки грифона — {area:150}.",
 	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "",
+	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212} в Соборе Света",
 	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "",
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Задание примет {npc:1217}. Место — {area:150} (гайд по зоне {zone:1437}).",
 
 	-- Step 37: Gazin Tenorm
 	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "",
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Дальше — {zone:1453}. По пути к распорядителю грифонов зайдите в Собор Света: там вас ждут {npc:6173} и {npc:6171}.",
 	["Cathedral of Light"] = "Собор Света",
 
 	-- Step 38: Gazin Tenorm
@@ -223,7 +223,7 @@ return {
 
 	-- Step 43: Master Mathias Shaw
 	-- {object:2100} Old Town
-	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "{object:2100}: Матиас Шоу находится в штабе ШРУ, прямо рядом с вашим учителем разбойников.",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Яды и {item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -233,12 +233,12 @@ return {
 	-- {item:3372} Leaded Vial · {npc:1313} Maria Lumere
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}: {npc:1313}, товары для алхимиков",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
-	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "",
+	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371} — на аукционе, {object:2096}; также продаёт {npc:5519}, по одной штуке в наличии, но её почти всегда успевают выкупить.",
 
 	-- Step 44: Rogue training
-	["Rogue training"] = "",
+	["Rogue training"] = "Обучение разбойника",
 	-- {zone:1453} Stormwind
-	["Train here, in {zone:1453}, before you go on."] = "",
+	["Train here, in {zone:1453}, before you go on."] = "Прежде чем идти дальше, изучите навыки здесь, в городе {zone:1453}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Continue west to {area:94}. The {object:673515} glows by the ruined house south of the road."] = "Идите дальше на запад, к деревне {area:94}. {object:673515} светится у разрушенного дома к югу от дороги.",

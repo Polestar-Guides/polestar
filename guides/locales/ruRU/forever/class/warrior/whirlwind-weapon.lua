@@ -53,7 +53,7 @@ return {
 
 	-- Step 11: Bloodscalp Tusks
 	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
-	["Bloodscalp Tusks"] = "",
+	["Bloodscalp Tusks"] = "Клыки троллей Кровавого Скальпа",
 	-- {area:117} Grom'gol Base Camp · {area:123} Bal'lal Ruins
 	["You need 30 tusks. Every Bloodscalp troll (level 33-37) of north-west Stranglethorn drops one about one kill in three, so plan on some 80 kills: the camps and ruins north and north-west of {area:117} and around the {area:123} on the coast. They enrage below 30% health and the Warriors disarm; back in 5 minutes."] = "",
 

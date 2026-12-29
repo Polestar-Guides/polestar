@@ -11,26 +11,26 @@ return {
 
 	-- Step 1: Collin Mauren
 	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
-	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "",
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{object:2101} → {object:2164}: внутри вас ждет {npc:4078}.",
 	-- {object:2164} Slaughtered Lamb
-	["In the {object:2164}, if you still carry it"] = "",
+	["In the {object:2164}, if you still carry it"] = "{object:2164}: сдайте, если все еще носите с собой",
 
 	-- Step 2: Archmage Malin
 	-- {npc:2708} Archmage Malin · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter · {area:320} Refuge Pointe
-	["{npc:2708} stands in the {object:2164} in the {object:2101}: his letter goes to Skuerto at {area:320} in the next guide."] = "",
+	["{npc:2708} stands in the {object:2164} in the {object:2101}: his letter goes to Skuerto at {area:320} in the next guide."] = "{object:2101} → {object:2164}: внутри стоит {npc:2708}. В следующем гайде отнесите его письмо Скуэрто. Место назначения — {area:320}.",
 	-- {npc:2708} Archmage Malin · {area:320} Refuge Pointe
-	["{npc:2708}: for Skuerto at {area:320}"] = "",
+	["{npc:2708}: for Skuerto at {area:320}"] = "{npc:2708}: письмо для Скуэрто. Место назначения — {area:320}",
 
 	-- Step 3: Kimberly Grant
 	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
-	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "{zone:1453}: {npc:11827} стоит в той части города, где находятся {object:28027} и {object:2096}.",
 	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
-	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+	["{npc:11827}: {quest:98156} from {area:489}"] = "{npc:11827}: сдайте задание «{quest:98156}», взятое в поселении {area:489}",
 
 	-- Step 4: Class training
 	["Class training"] = "Обучение классовым навыкам",
 	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
-	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "Изучите новые ранги способностей на 34-м уровне. Ориентиры для поиска учителей классовых навыков: {object:2096}, {object:2100}, собор и {object:2101}. Учитель друидов — {npc:5504}; ориентир — {object:2101}, ищите к северо-западу от него. Шаманы обучатся позже по гайду для уровней 30–40, в городе {zone:1455}.",
 
 	-- Step 5: Fly to Darkshire
 	-- {area:42} Darkshire
@@ -44,28 +44,28 @@ return {
 
 	-- Step 7: Rebel Camp
 	-- {zone:1431} Duskwood
-	["From {zone:1431} take the road south; the camp sits in the hills west of the road."] = "",
+	["From {zone:1431} take the road south; the camp sits in the hills west of the road."] = "Из зоны {zone:1431} идите по дороге на юг. Лагерь стоит на холмах к западу от дороги.",
 	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:770}, if the first Stranglethorn loop didn't give it: for {npc:773} in {area:35}"] = "",
+	["{npc:770}, if the first Stranglethorn loop didn't give it: for {npc:773} in {area:35}"] = "{npc:770}: возьмите задание, если не взяли на первом круге по Тернистой долине. Получатель — {npc:773}, место — {area:35}",
 
 	-- Step 8: Nesingwary's Expedition
-	["South along the road: the hunters' tents stand just west of it."] = "",
+	["South along the road: the hunters' tents stand just west of it."] = "Идите по дороге на юг. Палатки охотников стоят чуть западнее дороги.",
 	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
 	["{npc:715}, from {zone:1441}"] = "{npc:715}: из зоны {zone:1441}",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
-	["{npc:717}. Keep it for the later visit if you skip {npc:729} on the raptor hill."] = "",
+	["{npc:717}. Keep it for the later visit if you skip {npc:729} on the raptor hill."] = "{npc:717}. Если решите пропустить бой на холме ящеров (цель — {npc:729}), оставьте задание до следующего визита.",
 	-- {npc:715} Hemet Nesingwary
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["{npc:715}, if the first Stranglethorn loop didn't give it: the Lashtail Raptors, after the jungle ruins"] = "",
+	["{npc:715}, if the first Stranglethorn loop didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}: возьмите задание, если не взяли на первом круге по Тернистой долине. На ящеров-кнутохвостов поохотьтесь после руин в джунглях",
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718}: keep it, the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "",
+	["{npc:718}: keep it, the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "{npc:718}: оставьте задание в журнале. На пантер-тенебрюхов (37–38-й уровень) поохотитесь по гайду для уровней 40–50 в Тернистой долине",
 
 	-- Step 9: Bookie Herod
 	-- {area:101} Kurzen's Compound
 	["East to {area:101}: Herod's records lie in a hut on its west side."] = "На восток к лагерю ({area:101}): записи Херода лежат в хижине на его западной стороне.",
 	-- {object:287} Bookie Herod's Records
-	["{object:287}, upstairs"] = "",
+	["{object:287}, upstairs"] = "{object:287} — наверху",
 
 	-- Step 10: Bookie Herod
 	-- {area:101} Kurzen's Compound · {quest:328} The Hidden Key
@@ -80,13 +80,13 @@ return {
 	-- {npc:941} Kurzen Headshrinker
 	["{npc:941}, below ground"] = "{npc:941}, под землей",
 	-- {object:288} Bookie Herod's Strongbox
-	["{object:288}, below ground"] = "",
+	["{object:288}, below ground"] = "{object:288} — под землей",
 
 	-- Step 12: The jungle ruins
 	["The jungle ruins"] = "Руины в джунглях",
 	["West across the jungle to the troll ruins: each holds one stone tablet of the troll legends, the first two in the ruins south-west of Nesingwary's camp, the last two on the hill in the north-west.\nCareful: the Saltscale murlocs on the shore near the second tablet are elite (35-37): swim to the tablet from the water and keep clear of them."] = "На запад через джунгли к руинам троллей: в каждых лежит одна каменная табличка с легендами троллей, первые две – в руинах к юго-западу от лагеря Эрнестуэя, последние две – на холме на северо-западе.\nОсторожно: мурлоки Соленой Чешуи на берегу у второй таблички – элита (35-37): плывите к табличке по воде и держитесь от них подальше.",
 	-- {item:2006} The Second Troll Legend · {object:58} Gri'lek the Wanderer
-	["{item:2006}: {object:58}; underwater"] = "",
+	["{item:2006}: {object:58}; underwater"] = "{item:2006}: под водой ищите {object:58}",
 
 	-- Step 13: The Ruins of Zul'Kunda
 	-- {area:102} Ruins of Zul'Kunda
@@ -94,7 +94,7 @@ return {
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key · {quest:189} Bloodscalp Ears
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Berserkers = {npc:597} Bloodscalp Berserker
 	-- was: ["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "На север вдоль побережья к руинам на холме: там последние две таблички. {npc:268992}, гоблин, сидит в клетке рядом с третьей табличкой: {item:277957} может выпасть из любого тролля Кровавого Скальпа. Украденные грузы лежат у восточного края руин. Подбирайте страницы «Зеленых холмов», когда они выпадают.\nОсторожно: берсерки, охотники за головами и знахари Кровавого Скальпа (36-37) держат центр руин: выманивайте их по одному."
-	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, though it is a low drop (~5%), so if it still has not dropped once your {quest:189} are done you can skip {npc:268992} and move on. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "",
+	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, though it is a low drop (~5%), so if it still has not dropped once your {quest:189} are done you can skip {npc:268992} and move on. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Идите на север вдоль берега к руинам на холме: там лежат две последние таблички. Гоблин {npc:268992} сидит в клетке у третьей таблички. С любого тролля Кровавого Скальпа может выпасть {item:277957}, но шанс невелик (~5%). Если задание «{quest:189}» уже выполнено, а ключ так и не выпал, можете пропустить спасение пленника {npc:268992} и идти дальше. Украденные грузы лежат на восточном краю руин. Подбирайте выпадающие страницы «Зеленых холмов Тернистой долины».\nОсторожно: в центре руин стоят берсерки, охотники за головами и знахари из племени Кровавого Скальпа (36–37). Выманивайте их по одному.",
 	-- {npc:268992} Zimmix Sputterspark
 	["{npc:268992}, in his cage beside the third tablet"] = "{npc:268992} – в клетке рядом с третьей табличкой",
 	-- {item:277957} Primitive Key
@@ -110,27 +110,27 @@ return {
 
 	-- Step 15: Water Elementals
 	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "Плывите от берега на юго-запад к острову с привидениями. Вокруг него из воды поднимаются малые элементали воды (36–37). Выманивайте их по одному.",
 
 	-- Step 16: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
-	["{npc:729} on the raptor hill"] = "",
+	["{npc:729} on the raptor hill"] = "{npc:729} на холме с ящерами",
 	-- {npc:729} Sin'Dall · {npc:717} Ajeck Rouack
-	["Check the hilltop on your way to the raptors. If {npc:729} isn't here or you can't pull her alone, keep moving; {npc:717} can take the paw on the later visit."] = "",
+	["Check the hilltop on your way to the raptors. If {npc:729} isn't here or you can't pull her alone, keep moving; {npc:717} can take the paw on the later visit."] = "По пути к ящерам проверьте вершину холма. Если {npc:729} не появилась или её не удаётся выманить одну, идите дальше: {npc:717} примет лапу и в следующий раз.",
 	-- {npc:729} Sin'Dall
-	["{npc:729}'s hill"] = "",
+	["{npc:729}'s hill"] = "Холм, где бродит {npc:729}",
 	-- {npc:729} Sin'Dall
-	["{npc:729} (37) prowls the hilltop."] = "",
+	["{npc:729} (37) prowls the hilltop."] = "{npc:729} (37) бродит по вершине холма.",
 
 	-- Step 17: The Lashtail raptors
 	["The Lashtail raptors"] = "Ящеры-кнутохвосты",
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Идите от побережья на восток и охотьтесь на ящеров-кнутохвостов вокруг холма к юго-западу от лагеря Эрнестуэя. Если у вас есть задание «{quest:187}», вы уже 36-го уровня или выше и {npc:729} (37) бродит одна, можете добыть её лапу здесь или отложить охоту до следующего раза.",
 
 	-- Step 18: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
-	["Hand the paw to {npc:717} beside Hemet."] = "",
+	["Hand the paw to {npc:717} beside Hemet."] = "Рядом с Хемингом стоит {npc:717}. Отдайте ей лапу.",
 
 	-- Step 19: Nesingwary's Expedition
 	-- {npc:715} Hemet Nesingwary
@@ -141,7 +141,7 @@ return {
 	-- {area:99} Rebel Camp
 	["North-east up the road to the {area:99}, then back south through the jungle."] = "На северо-восток по дороге к месту {area:99}, затем обратно на юг через джунгли.",
 	-- {npc:733} Sergeant Yohwa
-	["{npc:733}: the Commandos and Headshrinkers fell in the compound"] = "",
+	["{npc:733}: the Commandos and Headshrinkers fell in the compound"] = "{npc:733}: коммандос и усекатели голов убиты на территории базы",
 	-- plural, as words: Skullsplitter Witch Doctors = {npc:670} Skullsplitter Witch Doctor
 	["keep it: the Skullsplitter Witch Doctors (41-42) wait for the 40-50 Stranglethorn guide"] = "сохраните его: знахари из племени Дробителей Черепов (41-42) ждут гайда по Тернистой долине 40-50",
 
@@ -150,13 +150,13 @@ return {
 	["Snapjaw Crocolisks"] = "Кроколиски-хрустогрызы",
 	-- {area:35} Booty Bay
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
-	["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}. Then hearth back to {area:35}: the hearthstone is still bound there from the first loop."] = "",
+	["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}. Then hearth back to {area:35}: the hearthstone is still bound there from the first loop."] = "Хрустогрызы греются на берегах реки в центре джунглей, по пути на юг. Ваша цель — {area:35}. Затем используйте камень возвращения: с первого круга местом привязки остаётся {area:35}.",
 
 	-- Step 22: Tokal
 	-- {npc:215643} Tokal · {object:56910} Salty Sailor Tavern · {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
-	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it in the tavern, a few steps away."] = "",
+	["{npc:215643}, whom Bibbly sent you to find, waits by the {object:56910}. He asks for a {item:4600}: {npc:2832} sells it in the tavern, a few steps away."] = "{npc:215643}, которого вас послал найти Биббли, ждёт у входа в заведение «{object:56910}». Ему нужен {item:4600}. В нескольких шагах, в таверне, его продаёт {npc:2832}.",
 	-- {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
-	["{item:4600}, from {npc:2832}"] = "",
+	["{item:4600}, from {npc:2832}"] = "{item:4600} — продаёт {npc:2832}",
 
 	-- Step 23: Booty Bay
 	-- {npc:2495} Drizzlik
@@ -174,13 +174,13 @@ return {
 	["{npc:773}, upstairs: this optional quest needs four {item:4278}. Mine Lesser Bloodstone Deposits in {zone:1417} with {skill:186} 75, or buy the ore at the Auction House or ask a miner friend. The kobolds do not drop it; skip this quest if you cannot get the ore."] = "{npc:773} – наверху: для этого необязательного задания нужно четыре шт. {item:4278}. Добывайте руду из малых месторождений кровавого камня в зоне {zone:1417} с навыком {skill:186} 75, купите ее на аукционе или попросите друга-шахтера. Кобольды ее не роняют; пропустите задание, если не можете достать руду.",
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, внутри",
-	["\"Sea Wolf\" MacKinley, on the top floor"] = "",
+	["\"Sea Wolf\" MacKinley, on the top floor"] = "«Морской волк» Маккинли, верхний этаж",
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631} – на пристани",
 	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
-	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	["{npc:4631}: {quest:1180} from {area:392}"] = "{npc:4631}: задание «{quest:1180}», место получения — {area:392}",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
-	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "",
+	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}: вас ждёт {npc:2496} наверху в таверне",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["East from the ruins to the hilltop south-west of Nesingwary's camp: the Lashtail Raptors run in the jungle around it. Leave {npc:729}, the great tiger (37) on the hilltop, to the 40-50 Stranglethorn guide: you're about 35 here. Then on to the hunters' tents."] = "На восток от руин к вершине холма к юго-западу от лагеря Эрнестуэя: ящеры-кнутохвосты бегают в джунглях вокруг него. Оставьте NPC {npc:729}, большого тигра (37) на вершине, для гайда по Тернистой долине 40-50: здесь у вас около 35-го уровня. Затем идите к палаткам охотников.",

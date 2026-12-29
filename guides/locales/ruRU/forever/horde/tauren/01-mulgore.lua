@@ -50,7 +50,7 @@ return {
 	-- {area:221} Camp Narache
 	["Back north-west up to {area:221}."] = "Назад на северо-запад, наверх сюда: {area:221}.",
 	-- {npc:3209} Brave Windfeather · {npc:2980} Grull Hawkwind · {area:221} Camp Narache
-	["{npc:3209}, next to {npc:2980}; walks around {area:221}: look inside the circle on the map"] = "",
+	["{npc:3209}, next to {npc:2980}; walks around {area:221}: look inside the circle on the map"] = "{npc:3209} — рядом с тем местом, где стоит {npc:2980}; ходит по территории {area:221}. Ищите внутри круга на карте.",
 
 	-- Step 9: Red Cloud Mesa: kill these as you meet them
 	-- {area:220} Red Cloud Mesa
@@ -62,9 +62,9 @@ return {
 
 	-- Step 10: Deathskip to Red Cloud Mesa
 	-- {area:220} Red Cloud Mesa
-	["Deathskip to {area:220}"] = "",
+	["Deathskip to {area:220}"] = "Через смерть: {area:220}",
 	-- {npc:2954} Bristleback Battleboar · {npc:6491} Spirit Healer
-	["Die to the mobs at 63.7,78.4 ({npc:2954}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "",
+	["Die to the mobs at 63.7,78.4 ({npc:2954}): a death there sends you to this graveyard. Release your spirit and take the {npc:6491}'s resurrection."] = "Дайте мобам в точке 63.7,78.4 ({npc:2954}) убить вас: если умрёте там, попадёте на нужное кладбище. Высвободите дух и примите воскрешение, которое предложит {npc:6491}.",
 
 	-- Step 11: Camp Narache
 	["Back west to the camp."] = "Назад на запад в лагерь.",
@@ -82,14 +82,14 @@ return {
 
 	-- Step 14: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
-	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "",
+	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "На плато к востоку от лагеря появится {npc:5891}, но увидеть его можно только с помощью предмета {item:6635}.",
 	-- {npc:5888} Seer Ravenfeather · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:5888}: {npc:5873} and your {item:5175}"] = "{npc:5888}: {npc:5873} и ваш {item:5175}",
 
 	-- Step 15: Kaga Wildhoof
 	-- {npc:265810} Kaga Wildhoof · {area:222} Bloodhoof Village · {area:220} Red Cloud Mesa · {spell:1229451} Boosted Rest · {zone:1456} Thunder Bluff · {zone:1413} Barrens
 	-- was: ["Follow the road north out of {area:220}. {npc:265810} waits on the road just south of {area:222}; /sit by her campfire until you get {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "Идите по дороге на север от места {area:220}. {npc:265810} ждет на дороге чуть к югу от места {area:222}; /sit у ее костра, пока не получите {spell:1229451}. Если вы изучили профессию, Кага также предлагает ее задание «Основы походной жизни», которое принимает учитель: в Деревне Кровавого Копыта, на остановке {zone:1456} или на западе зоны {zone:1413} для инженерного дела."
-	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "",
+	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "Покиньте {area:220} по дороге на север. Чуть южнее поселения {area:222}, у дороги, вас ждёт {npc:265810}. Присядьте у её костра, чтобы получить эффект «{spell:1229451}». Если вы уже освоили профессию, Кага также даст для неё задание «Основы походного дела». Сдайте его учителю профессии в деревне Кровавого Копыта или во время остановки в городе {zone:1456}, а для инженерного дела — на западе зоны {zone:1413}.",
 	-- {spell:1229451} Boosted Rest
 	["/sit by Kaga's campfire until you get {spell:1229451}"] = "/sit у костра Каги, пока не получите {spell:1229451}",
 
@@ -168,7 +168,7 @@ return {
 
 	-- Step 28: Bloodhoof Village
 	-- {npc:3067} Pyall Silentstride
-	["{npc:3067}: Camping 101 asks you to learn it"] = "",
+	["{npc:3067}: Camping 101 asks you to learn it"] = "{npc:3067} научит вас тому, что требуется для задания «Основы походного дела».",
 
 	-- Step 29: Yonn Deepcut
 	-- {npc:6290} Yonn Deepcut · {npc:3067} Pyall Silentstride · {quest:97936} Camping 101: Skinning
@@ -182,7 +182,7 @@ return {
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop · Adult Plainstriders = {npc:2956} Adult Plainstrider · Elder Plainstriders = {npc:2957} Elder Plainstrider · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["Prairie Wolves, Wiry Swoops and Adult Plainstriders roam the plains around the village; the plains just south of it, toward the well, hold them without the Elder Plainstriders (8-9) and Prairie Wolf Alphas (9-10) that roam farther out."] = "Волки прерий, тощие перепелятники и взрослые равнинные долгоноги бродят по равнинам вокруг деревни; на равнинах чуть южнее, у колодца, нет старых полевых долгоногов (8-9) и могучих волков прерий (9-10), которые бродят дальше.",
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop
-	["Wiry Swoops south-east of the village"] = "",
+	["Wiry Swoops south-east of the village"] = "Жилистые перепелятники к юго-востоку от деревни",
 	-- {object:2910} Well Stone
 	["{object:2910}, 170 yd east"] = "{object:2910}, 170 ярдов к востоку",
 
@@ -190,14 +190,14 @@ return {
 	-- {npc:2988} Morin Cloudstalker · {quest:99079} Longwalker Malah · {area:821} Rolling Plains
 	["The well lies south-east of the village. {npc:2988} camps beside it, and {quest:99079} stands on the {area:821} a little east."] = "Колодец – к юго-востоку от деревни. {npc:2988} стоит лагерем рядом с ним, а {quest:99079} – чуть восточнее ({area:821}).",
 	-- {npc:2988} Morin Cloudstalker
-	["{npc:2988} walks around here: look inside the circle on the map"] = "",
+	["{npc:2988} walks around here: look inside the circle on the map"] = "{npc:2988} ходит по окрестностям. Ищите внутри круга на карте.",
 
 	-- Step 37: Mulgore: kill these as you meet them
 	-- {zone:1412} Mulgore
 	["{zone:1412}: kill these as you meet them"] = "{zone:1412}: убивайте их по пути",
 	-- {quest:96130} Chakuyak · {npc:3056} Ghost Howl
 	-- plural, as words: Prairie Stalkers = {npc:2959} Prairie Stalker · Flatland Cougars = {npc:3035} Flatland Cougar
-	["{quest:96130}, a lone wolf, prowls the plains west of the village. Prairie Stalkers and Flatland Cougars roam the plains north and west of it.\nCareful: {npc:3056} (12, a rare white wolf) roams the plains too: leave it be."] = "",
+	["{quest:96130}, a lone wolf, prowls the plains west of the village. Prairie Stalkers and Flatland Cougars roam the plains north and west of it.\nCareful: {npc:3056} (12, a rare white wolf) roams the plains too: leave it be."] = "{quest:96130} — одинокий волк, который рыщет по равнинам к западу от деревни. Степные охотники и равнинные пумы бродят по равнинам к северу и западу от деревни.\nОсторожно: здесь также бродит {npc:3056}, редкий белый волк 12-го уровня. Не трогайте его.",
 
 	-- Step 38: Bloodhoof Village
 	-- {npc:277182} Ahab Wheathoof · {item:287505} Tender Strider Meat
@@ -210,20 +210,20 @@ return {
 
 	-- Step 40: Bloodhoof Village
 	-- {npc:277154} Kyle the Frenzied · {item:287505} Tender Strider Meat
-	["{npc:277154} runs around the village: give him the {item:287505}"] = "",
+	["{npc:277154} runs around the village: give him the {item:287505}"] = "{npc:277154} бегает по деревне. Отдайте ему {item:287505}.",
 	-- {npc:277182} Ahab Wheathoof
 	["{npc:277182}, at the north end of the village"] = "{npc:277182}, на северной окраине деревни",
 
 	-- Step 41: Dwarven Digging
 	-- {area:222} Bloodhoof Village · {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "",
+	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "От поселения {area:222} идите на запад. Ваша цель — {area:404}: с дворфов 7–9-го уровня выпадают кирки геолога.",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703} – у кузницы на раскопках",
 
 	-- Step 42: Sharing the Land
 	-- {area:818} Palemane Rock · {npc:272203} Perith Stormhoof
-	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "",
+	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "К югу от раскопок находится {area:818}. Там обосновались гноллы из стаи Бледногривов (5–8-й уровень). У них в плену {npc:272203}: выведите его из лагеря.",
 	-- {npc:2950} Palemane Skinner · {area:16677} Bristleback Retreat
 	["{npc:2950} walks around {area:16677}: look inside the circle on the map"] = "{npc:2950} ходит по месту {area:16677}: ищите внутри круга на карте",
 	-- {npc:2951} Palemane Poacher
@@ -231,27 +231,27 @@ return {
 
 	-- Step 44: The Ravaged Caravan
 	-- {zone:1456} Thunder Bluff
-	["The wrecked caravan lies north-east of the village, east of the road to {zone:1456}."] = "",
+	["The wrecked caravan lies north-east of the village, east of the road to {zone:1456}."] = "Разграбленный караван находится к северо-востоку от деревни, восточнее дороги в {zone:1456}.",
 
 	-- Step 45: Morin Cloudstalker
 	-- {area:396} Winterhoof Water Well
-	["South to the {area:396}, south-east of the village."] = "",
+	["South to the {area:396}, south-east of the village."] = "Идите на юг. Ваша цель — {area:396}, к юго-востоку от деревни.",
 
 	-- Step 46: Venture Co. Workers
 	-- plural, as words: Venture Co. Workers = {npc:2978} Venture Co. Worker
-	["Venture Co. Workers"] = "",
+	["Venture Co. Workers"] = "Рабочие Торговой компании",
 	-- {quest:764} The Venture Co. · {npc:3051} Supervisor Fizsprocket
 	-- plural, as words: Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
-	["The goblins work the hills north-east of the well, around the mine's mouth: the Workers and Supervisors outside are all {quest:764} needs. Prairie Wolf Alphas roam among the wolves on the plains on the way.\nCareful: stay out of the mine itself, where the goblins stand close together and {npc:3051} is level 12."] = "",
+	["The goblins work the hills north-east of the well, around the mine's mouth: the Workers and Supervisors outside are all {quest:764} needs. Prairie Wolf Alphas roam among the wolves on the plains on the way.\nCareful: stay out of the mine itself, where the goblins stand close together and {npc:3051} is level 12."] = "Гоблины работают на холмах к северо-востоку от колодца, у входа в шахту. Для задания «{quest:764}» достаточно рабочих и надсмотрщиков снаружи. По пути на равнинах среди волков встречаются вожаки степных волков.\nОсторожно: не заходите в шахту. Там гоблины стоят близко друг к другу, а {npc:3051} — 12-го уровня.",
 
 	-- Step 47: Galak centaurs
 	["Galak centaurs"] = "Кентавры из племени Галак",
 	-- {npc:275767} Herak the Pillager
-	["South-east to the Galak camp on the plains east of the well; Herak leads them.\nCareful: {npc:275767} is level 11: clear the centaurs around him first and fight him alone."] = "",
+	["South-east to the Galak camp on the plains east of the well; Herak leads them.\nCareful: {npc:275767} is level 11: clear the centaurs around him first and fight him alone."] = "Идите на юго-восток к лагерю кентавров из племени Галак на равнинах восточнее колодца. Их вожак — Херак.\nОсторожно: {npc:275767} — 11-го уровня. Сначала убейте кентавров вокруг него, чтобы сразиться с ним один на один.",
 
 	-- Step 48: Morin Cloudstalker
 	-- {area:396} Winterhoof Water Well
-	["Back west to the {area:396}."] = "",
+	["Back west to the {area:396}."] = "Вернитесь на запад. Ваша цель — {area:396}.",
 
 	-- Step 49: Bloodhoof Village
 	-- {npc:2993} Baine Bloodhoof · {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff
@@ -289,17 +289,17 @@ return {
 
 	-- Step 56: Thunder Bluff
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057}'s tent"] = "",
+	["{npc:3057}'s tent"] = "В шатре: {npc:3057}",
 
 	-- Step 57: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3057} Cairne Bloodhoof
 	["Ride a lift up to the mesas. {npc:2995} keeps the wind riders on the central rise; {npc:3057} stands in the great tent there."] = "Поднимитесь на подъемнике на плато. {npc:2995} присматривает за ветрокрылами на центральном холме; {npc:3057} стоит там в большом шатре.",
 	-- {npc:3057} Cairne Bloodhoof · {npc:3058} Arra'chea · {zone:1456} Thunder Bluff
-	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "",
+	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "{npc:3057}: {npc:3058} бродит по равнинам к востоку от города {zone:1456}.",
 
 	-- Step 58: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} просит тауренские благовония. Для них нужны четыре компонента. Их продают травница {npc:3014} и торговцы припасами: {npc:3012} — для наложения чар, {npc:3005} — для кожевничества, {npc:3027} — для кулинарии.",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
 	["{npc:2987}, beside {npc:269068}"] = "{npc:2987}, рядом с {npc:269068}",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof
@@ -311,7 +311,7 @@ return {
 	-- {item:278083} Ceremonial Flint and Tinder · {npc:3027} Naal Mistrunner
 	["{item:278083}, from {npc:3027}"] = "{item:278083}, у персонажа {npc:3027}",
 	-- {npc:6746} Innkeeper Pala · {quest:5922} Moonglade
-	["{npc:6746}, at the south end of the central rise: the hearth from {quest:5922} brings you back here"] = "",
+	["{npc:6746}, at the south end of the central rise: the hearth from {quest:5922} brings you back here"] = "{npc:6746} — на южном краю центральной вершины. Когда будете возвращаться с задания «{quest:5922}», камень возвращения перенесёт вас сюда.",
 	-- {npc:6746} Innkeeper Pala · {quest:5926} Heeding the Call · {npc:3033} Turak Runetotem · {area:1639} Elder Rise
 	["{npc:6746}: {quest:5926}, for {npc:3033} on {area:1639}"] = "{npc:6746}: {quest:5926}, для NPC {npc:3033} ({area:1639})",
 
@@ -327,38 +327,38 @@ return {
 
 	-- Step 67: Ansekhwa
 	-- {spell:199} Two-Handed Maces · {npc:11869} Ansekhwa
-	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "",
+	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "Пока вы здесь, изучите навык {spell:199} за 10 серебряных. Ему обучает {npc:11869}. С двуручным оружием воин быстрее всего набирает уровни.",
 
 	-- Step 68: Ansekhwa
 	-- {npc:11869} Ansekhwa
-	["While you're here: learn Staves from {npc:11869} (10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "",
+	["While you're here: learn Staves from {npc:11869} (10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Пока вы здесь, освойте посохи за 10 серебряных. Учитель — {npc:11869}. Для охотника в оружии ближнего боя важны прежде всего бонусы к характеристикам, а у двуручного оружия они самые высокие.",
 
 	-- Step 69: Class trainer
 	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 70: Rogue trainer
-	["Rogue trainer"] = "",
+	["Rogue trainer"] = "Учитель разбойников",
 	-- {npc:3155} Rwag · {zone:1411} Durotar · {zone:1412} Mulgore
-	["{npc:3155} in {zone:1411}; {zone:1412} has no rogue trainer"] = "",
+	["{npc:3155} in {zone:1411}; {zone:1412} has no rogue trainer"] = "{npc:3155} — в зоне {zone:1411}. В зоне {zone:1412} нет учителя разбойников.",
 
 	-- Step 71: Warlock trainer
-	["Warlock trainer"] = "",
+	["Warlock trainer"] = "Учитель чернокнижников",
 	-- {npc:3156} Nartok · {zone:1411} Durotar · {zone:1412} Mulgore
-	["{npc:3156} in {zone:1411}; {zone:1412} has no warlock trainer"] = "",
+	["{npc:3156} in {zone:1411}; {zone:1412} has no warlock trainer"] = "{npc:3156} — в зоне {zone:1411}. В зоне {zone:1412} нет учителя чернокнижников.",
 
 	-- Step 73: Arra'chea
 	-- {npc:3058} Arra'chea · {zone:1456} Thunder Bluff · {area:225} Red Rocks
-	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "",
+	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "{npc:3058} — чёрный кодо 11-го уровня. Он бродит по равнинам восточнее города {zone:1456}, между местностью {area:225} и обрывами. Убейте его и заберите рог, прежде чем подниматься обратно на подъёмнике.",
 
 	-- Step 74: Clarice Foster
 	-- {npc:5543} Clarice Foster · {area:2197} Pools of Vision · {area:1640} Spirit Rise
 	["{npc:5543} stands in the {area:2197}, the cave under {area:1640}: go down inside, the arrow cannot tell the floors apart."] = "{npc:5543} стоит здесь: {area:2197} – пещера под {area:1640}. Спуститесь внутрь: Стрелка не различает этажи.",
 	-- {npc:5906} Xanis Flameweaver · {npc:5543} Clarice Foster · {area:1640} Spirit Rise
-	["{npc:5906}, a few steps from {npc:5543} on {area:1640}"] = "",
+	["{npc:5906}, a few steps from {npc:5543} on {area:1640}"] = "{npc:5906} — в районе {area:1640}, в нескольких шагах от места, где стоит {npc:5543}.",
 
 	-- Step 75: Eyahn Eagletalon
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057}, in the great tent nearby"] = "",
+	["{npc:3057}, in the great tent nearby"] = "{npc:3057} — в большом шатре неподалёку.",
 
 	-- Step 76: Elder Rise
 	-- {npc:5769} Arch Druid Hamuul Runetotem · {npc:3448} Tonga Runetotem
@@ -366,7 +366,7 @@ return {
 
 	-- Step 77: Turak Runetotem
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise
-	["{npc:3033} trains druids in the Cenarion Circle's tent on {area:1639}."] = "",
+	["{npc:3033} trains druids in the Cenarion Circle's tent on {area:1639}."] = "{npc:3033} учит друидов в шатре Круга Кенария в районе {area:1639}.",
 
 	-- Step 78: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {quest:5930} Great Bear Spirit
@@ -402,7 +402,7 @@ return {
 
 	-- Step 86: The Crossroads
 	-- {zone:1412} Mulgore · {npc:3448} Tonga Runetotem · {quest:860} Sergra Darkthorn · {npc:3615} Devrak · {area:380} The Crossroads · {zone:1421} Silverpine Forest · {zone:1413} Barrens
-	["Leave {zone:1412} by the south-eastern pass and follow the road to the Crossroads. {npc:3448} stands at the south gate, {quest:860} by the inn, {npc:3615} on the tower platform. {area:380}' own quests come after {zone:1421}, in the {zone:1413} guide."] = "",
+	["Leave {zone:1412} by the south-eastern pass and follow the road to the Crossroads. {npc:3448} stands at the south gate, {quest:860} by the inn, {npc:3615} on the tower platform. {area:380}' own quests come after {zone:1421}, in the {zone:1413} guide."] = "Покиньте зону {zone:1412} через юго-восточный перевал и идите по дороге до Перекрестка. {npc:3448} стоит у южных ворот, {quest:860} — у таверны, {npc:3615} — на площадке башни. Задания самого поселения {area:380} оставьте на потом: они идут после зоны {zone:1421}, в гайде «{zone:1413}».",
 	-- {npc:3429} Thork
 	["{npc:3429}, by the wind rider tower"] = "{npc:3429}, у башни ветрокрылов",
 	-- {npc:3615} Devrak
@@ -410,13 +410,13 @@ return {
 
 	-- Step 87: Jahan Hawkwing
 	-- {npc:3483} Jahan Hawkwing · {npc:3615} Devrak · {zone:1456} Thunder Bluff · {npc:3033} Turak Runetotem
-	["{npc:3483} sells armor on the north side of the Crossroads. His bundle goes to {npc:3615}, who sends it with you on the flight to {zone:1456} you take for {npc:3033} anyway."] = "",
+	["{npc:3483} sells armor on the north side of the Crossroads. His bundle goes to {npc:3615}, who sends it with you on the flight to {zone:1456} you take for {npc:3033} anyway."] = "{npc:3483} торгует доспехами на севере Перекрестка. Его свёрток примет {npc:3615} и отправит дальше с вами, когда вы полетите в {zone:1456}. Вам всё равно туда: там вас ждёт {npc:3033}.",
 
 	-- Step 88: Class turn-in in Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Class turn-in in {area:1638}"] = "Сдача классового задания: {area:1638}",
 	-- {npc:8359} Ahanu
-	["{npc:8359}, by the wind riders on the central rise"] = "",
+	["{npc:8359}, by the wind riders on the central rise"] = "{npc:8359} — у виверн на центральной вершине.",
 
 	-- Step 93: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {area:379} Far Watch Post
@@ -438,22 +438,22 @@ return {
 
 	-- Step 97: Rezlak
 	-- {npc:3293} Rezlak · {zone:1454} Orgrimmar · {area:370} Drygulch Ravine
-	["{npc:3293} camps beside the road north to {zone:1454}, below {area:370}. The stolen sacks lie along the road just east of him."] = "",
+	["{npc:3293} camps beside the road north to {zone:1454}, below {area:370}. The stolen sacks lie along the road just east of him."] = "{npc:3293} разбил лагерь у дороги, ведущей на север в {zone:1454}, южнее места {area:370}. Украденные мешки лежат вдоль дороги чуть восточнее него.",
 
 	-- Step 98: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {quest:97281} A Simmering Storm · {area:371} Dustwind Cave · {item:6652} Reagent Pouch · {item:5026} Fire Tar
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
-	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}, which starts {quest:97281}.\nShamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}. The {item:5026} comes from the Razormane on the next guide's first visit to their camp."] = "",
+	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}, which starts {quest:97281}.\nShamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}. The {item:5026} comes from the Razormane on the next guide's first visit to their camp."] = "{area:370} — гнездовье дикарок и ведьм бури, к востоку от лагеря, где стоит {npc:3293}. С ведьмы бури выпадает {item:277661}: этот предмет начинает задание «{quest:97281}».\nШаманам: на южном краю лощины, у входа в {area:371}, с культистов Пылающего Клинка выпадает {item:6652}. Предмет {item:5026} добудете с иглогривых при первом посещении их лагеря по следующему гайду.",
 
 	-- Step 99: Rezlak
 	-- {npc:3293} Rezlak
-	["Back to {npc:3293} by the road."] = "",
+	["Back to {npc:3293} by the road."] = "Вернитесь к дороге, где стоит {npc:3293}.",
 
 	-- Step 100: To Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "В {zone:1454}",
 	-- {npc:3293} Rezlak · {zone:1454} Orgrimmar · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
-	["From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454} and takes the zeppelin to {zone:1420} and {zone:1421}."] = "",
+	["From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454} and takes the zeppelin to {zone:1420} and {zone:1421}."] = "От лагеря, где стоит {npc:3293}, пройдите ещё несколько сотен ярдов до главных ворот города {zone:1454}. Следующий гайд начинается в городе {zone:1454}: оттуда отправляйтесь на дирижабле в {zone:1420} и {zone:1421}.",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{zone:1454}: {object:172982}",
 

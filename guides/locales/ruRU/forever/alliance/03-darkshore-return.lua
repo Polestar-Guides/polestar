@@ -9,18 +9,18 @@ return {
 	-- Step 1: Auberdine
 	-- {npc:3649} Thundris Windweaver · {npc:3702} Alanndarian Nightsong · {npc:2913} Archaeologist Hollee · {npc:3693} Terenthis · {npc:3694} Sentinel Selarin · {quest:990} Trek to Ashenvale · {npc:3692} Volcor
 	-- was: ["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702} by the moonwell, {npc:2913}), then down the main street: the WANTED poster outside the inn, {npc:3693} at its east end, where the road leaves south. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "От причала (или от таверны, если вы использовали Камень возвращения) сначала в северную часть деревни ({npc:3649}, {npc:3702} у лунного колодца, {npc:2913}), затем вниз по главной улице: плакат «Разыскивается» у таверны, {npc:3693} в восточном конце улицы, где дорога уходит на юг. {npc:3694} ({quest:990}) стоит рядом с NPC {npc:3693} лишь несколько минут: она приходит вскоре после того, как кто-то сдаст сопровождение NPC {npc:3692}, и уходит примерно через 5 минут. Если ее нет, не ждите: гайд снова предложит ее задание, когда вы сами сдадите сопровождение NPC {npc:3692} персонажу {npc:3693}. Также найти ее может помочь смена слоя."
-	["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702}, {npc:2913}), then down the main street to the inn and the WANTED poster, and east to {npc:3693}. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "",
+	["From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first ({npc:3649}, {npc:3702}, {npc:2913}), then down the main street to the inn and the WANTED poster, and east to {npc:3693}. {npc:3694} ({quest:990}) is beside {npc:3693} only for a few minutes at a time: she comes shortly after someone hands in {npc:3692}'s escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in {npc:3692}'s escort to {npc:3693} yourself. Changing layer can also find her."] = "От пристани (или от таверны, если вы использовали камень возвращения) сначала поднимитесь на северную окраину деревни: там вас ждут {npc:3649}, {npc:3702} и {npc:2913}. Затем спуститесь по главной улице к таверне и объявлению о розыске. Идите на восток, где стоит {npc:3693}. {npc:3694} даёт задание «{quest:990}» и лишь на несколько минут появляется там, где стоит {npc:3693}. Она приходит вскоре после того, как кто-нибудь сдаст задание на сопровождение (подопечный — {npc:3692}), и уходит примерно через 5 минут. Если её нет, не ждите: гайд снова предложит её задание, когда вы сами закончите сопровождение (подопечный — {npc:3692}, задание принимает {npc:3693}). Можно также поискать её на другом слое.",
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston
-	["{npc:3649}, north end of the village: {npc:1646}'s reply"] = "",
+	["{npc:3649}, north end of the village: {npc:1646}'s reply"] = "{npc:3649} ждёт на северной окраине деревни. Передайте ответ, который прислал {npc:1646}.",
 	["The WANTED poster"] = "Плакат «РАЗЫСКИВАЕТСЯ»",
 	-- {npc:3694} Sentinel Selarin · {npc:3693} Terenthis · {npc:3691} Raene Wolfrunner · {area:415} Astranaar
 	["{npc:3694}, beside {npc:3693} if she is there: for {npc:3691} in {area:415}, in the next guide"] = "{npc:3694} рядом с NPC {npc:3693}, если она там: для NPC {npc:3691} в {area:415}, в следующем гайде",
 
 	-- Step 2: Gershala Nightwhisper
 	-- {npc:8997} Gershala Nightwhisper · {npc:3693} Terenthis
-	["{npc:8997} stands a short walk west of {npc:3693}."] = "",
+	["{npc:8997} stands a short walk west of {npc:3693}."] = "Там, где стоит {npc:3693}, пройдите немного на запад: там вас ждёт {npc:8997}.",
 	-- {npc:8997} Gershala Nightwhisper · {zone:1453} Stormwind
-	["{npc:8997}: Argos's message from {zone:1453}"] = "",
+	["{npc:8997}: Argos's message from {zone:1453}"] = "{npc:8997}: передайте послание Аргоса из города {zone:1453}.",
 
 	-- Step 3: Lunar Fungus and Earthroot
 	-- {item:15851} Lunar Fungus · {item:2449} Earthroot
@@ -31,7 +31,7 @@ return {
 
 	-- Step 5: Onu
 	-- {quest:948} Onu · {npc:270269} Arbal · {npc:11218} Kerlonian Evershade
-	["{quest:948} is the ancient at the Grove; {npc:270269} and {npc:11218} sleep beside him."] = "",
+	["{quest:948} is the ancient at the Grove; {npc:270269} and {npc:11218} sleep beside him."] = "{quest:948} — древень в Роще. Рядом с ним спят {npc:270269} и {npc:11218}.",
 
 	-- Step 6: The Grove of the Ancients
 	-- {quest:952} Grove of the Ancients
@@ -45,7 +45,7 @@ return {
 	-- Step 7: The Master's Glaive
 	-- {object:12666} Twilight Tome · {item:5251} Phial of Scrying · {object:10076} Scrying Bowl · {quest:948} Onu
 	-- plural, as words: Moonstalker Sires = {npc:2237} Moonstalker Sire
-	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "",
+	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "В лесу вокруг меча бродят лунопарды-вожаки. На дне кратера лежит {object:12666}. Используйте предмет «{item:5251}»: появится {object:10076}, через которую можно сдать задание, которое выдал {quest:948}.",
 	-- plural, as words: Fine Moonstalker Pelts = {item:5386} Fine Moonstalker Pelt
 	["Fine Moonstalker Pelts"] = "Прекрасные шкуры лунопарда",
 	-- {item:5352} Book: The Powers Below
@@ -55,7 +55,7 @@ return {
 	-- {object:12666} Twilight Tome
 	["The {object:12666}"] = "{object:12666}",
 	-- {object:12666} Twilight Tome · {quest:949} The Twilight Camp
-	["The {object:12666}, once it has {quest:949}"] = "",
+	["The {object:12666}, once it has {quest:949}"] = "{object:12666} — когда у него появится задание «{quest:949}».",
 	-- {item:279279} Peerless Eye
 	-- plural, as words: Twilight Disciples = {npc:2338} Twilight Disciple
 	["{item:279279}: Twilight Disciples and Thugs"] = "{item:279279}: послушники и лиходеи из культа Сумеречного Молота",
@@ -68,18 +68,18 @@ return {
 
 	-- Step 9: Prospector Remtravel
 	-- {area:450} Remtravel's Excavation · {npc:10323} Murkdeep
-	["{area:450} lies on the coast south of {npc:10323}'s beach. Protect the prospector while he searches for the fossil.\nCareful: Ambushers appear as he passes certain spots: a scout comes out from under the board ramp, and more scouts come out when he checks the tent."] = "",
+	["{area:450} lies on the coast south of {npc:10323}'s beach. Protect the prospector while he searches for the fossil.\nCareful: Ambushers appear as he passes certain spots: a scout comes out from under the board ramp, and more scouts come out when he checks the tent."] = "{area:450} — на побережье к югу от пляжа, где появляется {npc:10323}. Защищайте геолога, пока он ищет окаменелость.\nОсторожно: в определённых местах по пути его ждут засады. Из-под дощатого пандуса выйдет разведчик, а когда геолог осмотрит палатку, появятся ещё разведчики.",
 
 	-- Step 10: Murkdeep's beach
 	-- {npc:10323} Murkdeep
 	["{npc:10323}'s beach"] = "Пляж: {npc:10323}",
 	-- {npc:10323} Murkdeep · {area:450} Remtravel's Excavation
-	["{npc:10323} camps on the beach west of the glaive: kill the murlocs at the camp fire; he comes in the third wave with his hound. Four beached remains lie on the beaches west and south-west of {area:450}: take them on the way north to his camp."] = "",
+	["{npc:10323} camps on the beach west of the glaive: kill the murlocs at the camp fire; he comes in the third wave with his hound. Four beached remains lie on the beaches west and south-west of {area:450}: take them on the way north to his camp."] = "{npc:10323} разбил лагерь на пляже к западу от меча. Убейте мурлоков у костра: он появится в третьей волне вместе со своей гончей. На пляжах к западу и юго-западу от места {area:450} лежат четыре выброшенных на берег останка. Соберите их по пути на север, к его лагерю.",
 
 	-- Step 13: The shore west of the Grove
-	["The shore west of the Grove"] = "",
+	["The shore west of the Grove"] = "Берег к западу от Рощи",
 	-- {area:442} Auberdine · {quest:4728} Beached Sea Creature
-	["On the way north to {area:442}, the last {quest:4728} lies on the shore west of the Grove."] = "",
+	["On the way north to {area:442}, the last {quest:4728} lies on the shore west of the Grove."] = "По пути на север в {area:442} загляните на берег к западу от Рощи: там лежат последние {quest:4728}.",
 
 	-- Step 14: Auberdine
 	["Follow the road north."] = "Идите по дороге на север.",
@@ -93,7 +93,7 @@ return {
 	["For your {area:2797} run, on the {area:414} in the next guide: {npc:8997} stands a short walk west of {npc:3693}."] = "Для подземелья {area:2797}, на побережье ({area:414}) в следующем гайде: {npc:8997} стоит чуть западнее NPC {npc:3693}.",
 
 	-- Step 16: On the way
-	["On the way"] = "",
+	["On the way"] = "По пути",
 
 	-- Step 17: The naga
 	["The naga"] = "Наги",
@@ -124,20 +124,20 @@ return {
 
 	-- Step 22: Volcor
 	-- {area:455} Blackwood Den · {area:449} Master's Glaive
-	["{area:455} is in the hills east of the {area:449}."] = "",
+	["{area:455} is in the hills east of the {area:449}."] = "{area:455} находится в холмах к востоку от места {area:449}.",
 	-- {npc:3692} Volcor · {area:455} Blackwood Den
 	["{npc:3692}, inside {area:455}"] = "{npc:3692}, внутри: {area:455}",
 	-- {npc:12298} Sickly Deer · {item:15826} Curative Animal Salve · {zone:1439} Darkshore
 	["{npc:12298}: use the {item:15826} on them; they roam all of {zone:1439}"] = "{npc:12298}: примените на них {item:15826}; они бродят по всей зоне {zone:1439}",
 	-- {npc:12298} Sickly Deer
-	["Cure {npc:12298}"] = "",
+	["Cure {npc:12298}"] = "Вылечите оленя: ваша цель — {npc:12298}.",
 
 	-- Step 23: Escort Volcor
 	-- {npc:3692} Volcor
 	["Escort {npc:3692}"] = "Сопроводите: {npc:3692}",
 	-- {npc:3692} Volcor · {npc:3693} Terenthis · {area:442} Auberdine
 	["Help {npc:3692} back to the road; he fights on his way out. {npc:3693} takes the escort in {area:442} on the next visit there."] = "Помогите NPC {npc:3692} выбраться к дороге; он сражается по пути. {npc:3693} принимает сопровождение в месте {area:442} при следующем визите туда.",
-	["His walk ends at the road, where Grimclaw waits"] = "",
+	["His walk ends at the road, where Grimclaw waits"] = "Он дойдёт до дороги, где ждёт Мрачнокоготь.",
 
 	-- Step 24: Auberdine
 	-- {quest:990} Trek to Ashenvale · {npc:3694} Sentinel Selarin · {npc:3693} Terenthis · {npc:3692} Volcor
@@ -178,7 +178,7 @@ return {
 
 	-- Step 35: Pendant of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze
-	["{npc:11802} is upstairs in his building, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building, and the arrow cannot tell the floors apart."] = "{npc:11802} находится на верхнем этаже своего дома. Стрелка не различает этажи.",
 
 	-- Step 36: Dendrite Starblaze
 	-- {item:15885} Pendant of the Sea Lion · {npc:11802} Dendrite Starblaze · {quest:5061} Aquatic Form
@@ -194,7 +194,7 @@ return {
 
 	-- Step 40: To Darnassus
 	-- {npc:4217} Mathrengyl Bearwalker · {area:442} Auberdine · {zone:1440} Ashenvale
-	["Take the portal up to {npc:4217}, then fly back to {area:442} for the road south to {zone:1440}. {npc:4217} is a Druid trainer: learn your new spells from him."] = "",
+	["Take the portal up to {npc:4217}, then fly back to {area:442} for the road south to {zone:1440}. {npc:4217} is a Druid trainer: learn your new spells from him."] = "Пройдите через портал наверх: там вас ждёт {npc:4217}. {npc:4217} — учитель друидов, выучите у него новые заклинания. Затем летите обратно в {area:442} и идите по дороге на юг в {zone:1440}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Both half pendants in your bags (the {zone:1436} half from your last {zone:1436} visit, the {zone:1439} half from the north coast): stand by the {area:2362} on the north-west shore of the lake and use a half to join them, then take the pendant to {npc:11802} with the {spell:499} hand-in. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Обе половинки подвески в сумках (половинка из зоны {zone:1436} – с последнего визита в зону {zone:1436}, половинка из зоны {zone:1439} – с северного побережья): встаньте у места {area:2362} на северо-западном берегу озера и используйте половинку, чтобы соединить их, затем отнесите подвеску NPC {npc:11802} вместе со сдачей задания на {spell:499}. {npc:11802} стоит на верхнем этаже своего здания: поднимитесь внутри, стрелка не различает этажи.",

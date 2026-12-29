@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1452} Winterspring · {area:1762} Felpaw Village · {zone:1448} Felwood · {area:392} Ratchet · {zone:1444} Feralas · {zone:1456} Thunder Bluff
-	["{zone:1452}'s owlbeasts and {area:1762}, {zone:1448} turn-ins, {area:392}, {zone:1444} and {zone:1456}."] = "",
+	["{zone:1452}'s owlbeasts and {area:1762}, {zone:1448} turn-ins, {area:392}, {zone:1444} and {zone:1456}."] = "Совухи в зоне {zone:1452}, затем {area:1762}, сдача заданий в зоне {zone:1448}, {area:392}, {zone:1444} и {zone:1456}.",
 
 	-- Step 1: Fly to Everlook
 	-- {area:2255} Everlook
@@ -19,66 +19,66 @@ return {
 	["Raging Owlbeasts"] = "Бешеные совухи",
 	-- {area:2255} Everlook · {area:2251} Lake Kel'Theril
 	-- plural, as words: Raging Owlbeasts = {npc:7451} Raging Owlbeast
-	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "",
+	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "Из города {area:2255} езжайте по дороге на запад. Бешеные совухи бродят по холмам к северу от озера ({area:2251}). На западном склоне выманивайте их по одному, держась в стороне от больших групп.",
 
 	-- Step 3: Salfa
 	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring · {zone:1448} Felwood
-	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "",
+	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "Только если у вас в журнале ещё есть {quest:8465}: сдайте задание прямо у входа в туннель со стороны зоны {zone:1452}, прежде чем ехать на юг через зону {zone:1448}.",
 
 	-- Step 4: Moonglade flight path
 	-- {area:493} Moonglade
-	["{area:493} flight path"] = "",
+	["{area:493} flight path"] = "Маршрут полета: {area:493}",
 	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood
-	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "",
+	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "Если маршрут полета «{area:493}» еще не открыт, пройдите через северо-западное ответвление локации {area:1769}. Рядом с озером {area:656} вас ждет {npc:12740}. Откройте маршрут, прежде чем ехать на юг по зоне {zone:1448}.",
 
 	-- Step 5: Bloodvenom Post
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1997} Bloodvenom Post
-	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "",
+	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "Возвращайтесь через локацию {area:1769}, затем езжайте на юг по дороге через зону {zone:1448}. Ваша цель — {area:1997}.",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
-	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "",
+	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "Для задания, которое дает {npc:10306}, нужны осененные луной совухи 57–58-го уровня. Они обитают в зоне {zone:1452}. Оставьте задание до гайда «{zone:1423}»: в нем будет остановка «{zone:1452}».",
 
 	-- Step 6: Emerald Sanctuary: Shatter Scar
 	-- {area:2479} Emerald Sanctuary
-	["{area:2479}: Shatter Scar"] = "",
+	["{area:2479}: Shatter Scar"] = "{area:2479}: Долина Рваных Ран",
 	-- {area:2479} Emerald Sanctuary · {area:1766} Shatter Scar Vale · {quest:4102} Cleansing Felwood
-	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "",
+	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "Езжайте на юг. Ваша цель — {area:2479}. Сдайте там задания «{area:1766}», «Оскверненные воды», «{quest:4102}» и «Гниющие органы».",
 
 	-- Step 7: Emerald Sanctuary: Greta Mosshoof
 	-- {npc:10922} Greta Mosshoof · {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "",
+	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "{npc:10922}: примите «{quest:5158}». Задание принимает {npc:5901} неподалеку от города {area:392}.",
 
 	-- Step 8: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
-	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "",
+	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "{npc:10922}: если вы уже сдали 5157, возьмите продолжение",
 
 	-- Step 9: Emerald Sanctuary: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}, в западной части святилища",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "",
+	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "{npc:9529}: возьмите предмет «{item:11511}», если позже хотите собирать оскверненные осколки души в локации {area:1770}",
 
 	-- Step 11: Overlord Ror
 	-- {area:1761} Deadwood Village · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1997} Bloodvenom Post
-	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "",
+	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "Чуть южнее святилища находится {area:1761}. Езжайте на самую южную окраину деревни: там {npc:9464}. В разделе 50-60/05 его клыки примет {npc:9620} в локации {area:1997}.",
 
 	-- Step 12: Fly to Ratchet
 	-- {area:392} Ratchet
-	["Fly to {area:392}"] = "",
+	["Fly to {area:392}"] = "Летите: пункт назначения — {area:392}",
 	-- {zone:1448} Felwood · {area:431} Splintertree Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer
-	["Ride south out of {zone:1448} to {area:431} and fly south to {area:392} for {npc:8496} and {npc:5901}."] = "",
+	["Ride south out of {zone:1448} to {area:431} and fly south to {area:392} for {npc:8496} and {npc:5901}."] = "Покиньте зону {zone:1448} по дороге на юг. Ваша первая остановка — {area:431}. Оттуда летите на юг в город {area:392}, где вас ждут {npc:8496} и {npc:5901}.",
 	-- {area:431} Splintertree Post
-	["{area:431} flight master"] = "",
+	["{area:431} flight master"] = "{area:431}: распорядитель полетов",
 
 	-- Step 13: Liv Rizzlefix
 	-- {quest:3444} The Stone Circle · {object:149036} Marvon's Chest · {npc:8496} Liv Rizzlefix · {area:392} Ratchet
-	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "",
+	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "{area:392}: на северном конце причалов найдите мастерскую, где работает {npc:8496}. Снаружи у двери стоит {object:149036}. Внутри — {quest:3444}.",
 	["Inside"] = "Внутри",
 
 	-- Step 14: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
-	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
+	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "{npc:5901} разбила лагерь на берегу чуть южнее города {area:392}, у самой воды.",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
 	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "Очищенную воду нужно отнести сюда: {area:2479} ({zone:1448}) – сохраните на потом.",
 
@@ -90,7 +90,7 @@ return {
 
 	-- Step 17: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
-	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "",
+	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "{item:11242} растет внутри разрушенного здания к северу от лагеря, где стоит {npc:7775}, и к востоку от локации {area:1114}, занятой гарпиями. Заберитесь внутрь через пролом в стене.\nМожно войти и через дверь. Ее охраняет {npc:9467}. Купите наживку у Грегана и используйте рядом со стражем, чтобы отманить его. На наших записях половина игроков вошла через дверь, а половина — через пролом.",
 
 	-- Step 18: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
@@ -106,7 +106,7 @@ return {
 
 	-- Step 22: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
-	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "",
+	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "{npc:10881} и {npc:14728} стоят на центральной вершине. {area:1641} — не та вершина. На каждое пожертвование Румстагу нужно 60 единиц шерсти, шелка или магической ткани из ваших сумок. Сдайте то, что есть, остальное пропустите.",
 
 	-- Step 23: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
@@ -117,27 +117,27 @@ return {
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{npc:3033} ({area:1639}); {npc:246344}",
 	-- {quest:1123} Rabine Saturna · {area:493} Moonglade
 	-- was: ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123} ждет здесь: {zone:1450} – сохраните на потом."
-	["{quest:1123} waits in {area:493}: keep it for later."] = "",
+	["{quest:1123} waits in {area:493}: keep it for later."] = "«{quest:1123}» оставьте на потом: место сдачи — {area:493}.",
 
 	-- Step 25: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise
-	["{npc:5770} stands on {area:1639} beside Hamuul."] = "",
+	["{npc:5770} stands on {area:1639} beside Hamuul."] = "{area:1639}: {npc:5770} стоит рядом с Хамуулом.",
 
 	-- Step 26: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
-	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "",
+	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "{npc:9087} выдает пакеты семян Тарлендриса в обмен на предмет «{item:11103}». Награда за «{quest:3782}» — {item:11020}. Раз в 10 минут с ее помощью можно вырастить случайную траву, иногда это {item:11040}. На одну попытку нужны пакет семян и две единицы предмета «{quest:3761}». Чтобы вырастить десять штук, нужно время, поэтому задание необязательное.",
 
 	-- Step 28: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {zone:1447} Azshara · {area:1237} Valormok
-	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "",
+	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "{area:1639}: здесь стоит {npc:4046}. Отвезите ее плату Джедиге в зону {zone:1447}. Сдайте задание в разделе 50-60/05 на остановке «{area:1237}».",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
-	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "",
+	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "Получатель — {npc:4046}, отправитель — Джедига из зоны {zone:1447}",
 
 	-- Step 29: Magatha Grimtotem: Payment
 	-- {npc:4046} Magatha Grimtotem
-	["{npc:4046}: Payment"] = "",
+	["{npc:4046}: Payment"] = "{npc:4046}: плата",
 	-- {quest:3562} Magatha's Payment to Jediga
-	["{quest:3562}, if 3518 was handed in earlier"] = "",
+	["{quest:3562}, if 3518 was handed in earlier"] = "«{quest:3562}», если вы уже сдали 3518",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any Winterfall furbolg can carry the beads; the camps just south of {npc:11556} are the closest."] = "Бусы может нести любой фурболг Зимней Спячки; ближайшие лагеря – чуть к югу от персонажа {npc:11556}.",

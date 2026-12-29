@@ -8,61 +8,61 @@
 return {
 	-- Guide
 	-- {zone:1457} Darnassus · {zone:1448} Felwood · {area:2255} Everlook · {zone:1444} Feralas
-	["Rut'theran and {zone:1457} deliveries first, then southern {zone:1448}, {area:2255} and {zone:1444}."] = "",
+	["Rut'theran and {zone:1457} deliveries first, then southern {zone:1448}, {area:2255} and {zone:1444}."] = "Сначала развезите посылки: Рут'теран, затем {zone:1457}. Дальше по маршруту — южная часть зоны {zone:1448}, затем {area:2255} и {zone:1444}.",
 
 	-- Step 1: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Летите сюда: {area:702}",
 	-- {area:541} Marshal's Refuge · {area:702} Rut'theran Village · {zone:1438} Teldrassil · {zone:1457} Darnassus · {zone:1448} Felwood
-	["From {area:541}, fly north to {area:702} to clear your {zone:1438} and {zone:1457} hand-ins before heading into {zone:1448}."] = "",
+	["From {area:541}, fly north to {area:702} to clear your {zone:1438} and {zone:1457} hand-ins before heading into {zone:1448}."] = "{area:541} — отправная точка. Летите на север в {area:702} и сдайте задания в зонах {zone:1438} и {zone:1457}, прежде чем отправляться в {zone:1448}.",
 
 	-- Step 2: Rut'theran Village
 	-- {npc:7916} Erelas Ambersky · {quest:3661} Favored of Elune? · {zone:1425} Hinterlands
-	["{npc:7916}: {quest:3661}, the feathers from the {zone:1425}"] = "",
+	["{npc:7916}: {quest:3661}, the feathers from the {zone:1425}"] = "{npc:7916}: {quest:3661}. Сдайте перья из зоны {zone:1425}.",
 
 	-- Step 3: Erelas Ambersky: Handle With Care
 	-- {npc:7916} Erelas Ambersky · {quest:3022} Handle With Care · {npc:7763} Curgle Cranklehop · {zone:1446} Tanaris
-	["{npc:7916}: {quest:3022}, from {npc:7763} in {zone:1446}"] = "",
+	["{npc:7916}: {quest:3022}, from {npc:7763} in {zone:1446}"] = "{npc:7916}: {quest:3022}. Задание даёт {npc:7763} в зоне {zone:1446}.",
 
 	-- Step 4: Daryn Lightwind
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
 	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} стоит этажом выше, над NPC {npc:7916}: поднимитесь внутри, стрелка не различает этажи.",
 	-- {quest:2943} Return to Troyas · {area:1116} Feathermoon Stronghold
-	["{quest:2943}: {area:1116}, later on this guide"] = "",
+	["{quest:2943}: {area:1116}, later on this guide"] = "{quest:2943}: место сдачи — {area:1116}, позже по гайду.",
 
 	-- Step 7: Astarii Starseeker
 	-- {npc:4090} Astarii Starseeker · {quest:3378} Prayer to Elune · {zone:1427} Searing Gorge
-	["{npc:4090}, in the Temple of the Moon: {quest:3378}, from the {zone:1427}"] = "",
+	["{npc:4090}, in the Temple of the Moon: {quest:3378}, from the {zone:1427}"] = "{npc:4090}, храм Луны: сдайте {quest:3378} из зоны {zone:1427}.",
 
 	-- Step 8: Gracina Spiritmight
 	-- {npc:7740} Gracina Spiritmight
-	["{npc:7740} stands beside Tyrande in the Temple of the Moon."] = "",
+	["{npc:7740} stands beside Tyrande in the Temple of the Moon."] = "{npc:7740} стоит рядом с Тирандой в храме Луны.",
 	-- {npc:7740} Gracina Spiritmight · {quest:162} Rise of the Silithid · {area:976} Gadgetzan
 	["{npc:7740}: {quest:162}, from {area:976}"] = "{npc:7740}: {quest:162}, из места {area:976}",
 	-- {npc:5594} Alchemist Pestlezugg · {area:976} Gadgetzan
-	["For {npc:5594} in {area:976}, on the next guide: keep it"] = "",
+	["For {npc:5594} in {area:976}, on the next guide: keep it"] = "Оставьте до следующего гайда: предмет понадобится там, где ждёт {npc:5594}. Место — {area:976}.",
 
 	-- Step 9: Jenal
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
-	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "",
+	["{npc:9047} waits in the {area:1658}, west of the druids' building."] = "{npc:9047} ждёт к западу от здания друидов. Район — {area:1658}.",
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave · {quest:3764} Un'Goro Soil
-	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "",
+	["{npc:9047}, in the {area:1658}: {quest:3764}"] = "{area:1658}, {npc:9047}: {quest:3764}.",
 
 	-- Step 11: Arch Druid Fandral Staghelm: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil · {zone:1457} Darnassus
-	["Fandral stands at the top of the druids' building: take {quest:3764} now if you didn't have it at 47, collect twenty soil on the Un'Goro loop next guide, and hand it in on the next guide's {zone:1457} stop."] = "",
+	["Fandral stands at the top of the druids' building: take {quest:3764} now if you didn't have it at 47, collect twenty soil on the Un'Goro loop next guide, and hand it in on the next guide's {zone:1457} stop."] = "Фэндрал стоит наверху в здании друидов. Если на 47-м уровне у вас не было задания {quest:3764}, возьмите его сейчас. В следующем гайде соберите 20 образцов почвы по пути вокруг Ун'Горо и сдайте задание на остановке «{zone:1457}».",
 	-- {npc:3516} Arch Druid Fandral Staghelm
-	["{npc:3516}, upstairs"] = "",
+	["{npc:3516}, upstairs"] = "{npc:3516} — наверху",
 
 	-- Step 12: Arch Druid Fandral Staghelm
 	-- {npc:4217} Mathrengyl Bearwalker
-	["Fandral stands at the top of the druids' building; {npc:4217}, next, is lower down inside it."] = "",
+	["Fandral stands at the top of the druids' building; {npc:4217}, next, is lower down inside it."] = "Фэндрал стоит наверху в здании друидов. Следующим вас ждёт {npc:4217} — ниже, внутри того же здания.",
 
 	-- Step 14: Mathrengyl Bearwalker: Morrowgrain Research
 	-- {npc:4217} Mathrengyl Bearwalker
 	["{npc:4217}, upstairs"] = "{npc:4217}, наверху",
 	-- {npc:4217} Mathrengyl Bearwalker · {item:11040} Morrowgrain
-	["{npc:4217}'s next task grows ten {item:11040} from a pouch over several hours: skip it."] = "",
+	["{npc:4217}'s next task grows ten {item:11040} from a pouch over several hours: skip it."] = "{npc:4217} предлагает следующее задание: с помощью мешочка вырастить 10 растений «{item:11040}». Это займёт несколько часов, так что пропустите его.",
 
 	-- Step 16: Mathrengyl Bearwalker
 	-- {zone:1455} Ironforge
@@ -74,9 +74,9 @@ return {
 
 	-- Step 18: Erelas Ambersky: Moontouched Wildkin
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky
-	["On the way from the portal to the flight master, take {quest:978} (from level 52) from {npc:7916}."] = "",
+	["On the way from the portal to the flight master, take {quest:978} (from level 52) from {npc:7916}."] = "По пути от портала к распорядителю полетов возьмите задание {quest:978} (с 52-го уровня). Его даёт {npc:7916}.",
 	-- {npc:7916} Erelas Ambersky · {zone:1452} Winterspring
-	["{npc:7916}: the wildkin feathers lie along {zone:1452}'s road, on the next guide; {npc:7916} takes them at the end of 03-winterspring: keep it"] = "",
+	["{npc:7916}: the wildkin feathers lie along {zone:1452}'s road, on the next guide; {npc:7916} takes them at the end of 03-winterspring: keep it"] = "{npc:7916}: оставьте задание. В следующем гайде, в зоне «{zone:1452}», соберите перья диких совухов вдоль дороги. В конце гайда 03-winterspring их примет {npc:7916}.",
 
 	-- Step 19: Fly to Astranaar
 	-- {area:415} Astranaar
@@ -86,13 +86,13 @@ return {
 
 	-- Step 20: Felwood
 	-- {area:415} Astranaar · {zone:1448} Felwood · {area:2479} Emerald Sanctuary · {zone:1440} Ashenvale
-	["From {area:415}, ride east along the road, then north into {zone:1448}: the {area:2479} is the druids' camp on the road just past the {zone:1440} border."] = "",
+	["From {area:415}, ride east along the road, then north into {zone:1448}: the {area:2479} is the druids' camp on the road just past the {zone:1440} border."] = "Начните в поселении {area:415}: поезжайте по дороге на восток, затем поверните на север, в зону «{zone:1448}». {area:2479} — лагерь друидов у дороги, сразу за границей зоны «{zone:1440}».",
 	-- {area:2479} Emerald Sanctuary
 	["The {area:2479}"] = "{area:2479}",
 
 	-- Step 21: The Emerald Sanctuary
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["The {area:2479} is the druids' camp by the road in southern {zone:1448}."] = "",
+	["The {area:2479} is the druids' camp by the road in southern {zone:1448}."] = "{area:2479} — лагерь друидов у дороги на юге зоны «{zone:1448}».",
 	-- {npc:9528} Arathandris Silversky · {npc:11554} Grazle
 	["{npc:9528}, in the ruins just east of {npc:11554}"] = "{npc:9528} – в руинах чуть восточнее (ориентир: {npc:11554})",
 	-- {npc:9116} Eridan Bluewind
@@ -108,7 +108,7 @@ return {
 	-- {npc:11554} Grazle · {npc:15395} Nafien
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	-- was: ["The Deadwood furbolgs live in the village just south-west of {npc:11554}; keep the Deadwood Headdress Feathers they drop."] = "Фурболги из племени Мертвого Леса живут в деревне чуть юго-западнее (ориентир: {npc:11554}); сохраняйте перья из головного убора Мертвого Леса, которые с них падают."
-	["The Deadwood furbolgs live in the village just south-west of {npc:11554}; keep the Deadwood Headdress Feathers they drop: {npc:11554} and {npc:15395} each take five."] = "",
+	["The Deadwood furbolgs live in the village just south-west of {npc:11554}; keep the Deadwood Headdress Feathers they drop: {npc:11554} and {npc:15395} each take five."] = "Фурболги из племени Мертвого Леса живут в деревне чуть юго-западнее места, где стоит {npc:11554}. Сохраняйте добытые с них перья из головных уборов Мертвого Леса: {npc:11554} и {npc:15395} принимают по пять штук.",
 
 	-- Step 24: Grazle
 	-- {npc:15395} Nafien · {zone:1448} Felwood
@@ -117,7 +117,7 @@ return {
 	-- Step 25: Jaedenar
 	-- {area:1763} Jaedenar · {npc:11141} Spirit of Trey Lightforge
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "",
+	["{area:1763} is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the {npc:11141} (53, elite) haunts the west end around 35,60."] = "{area:1763} — разрушенный храм к северу от лощины. У водоёмов Скверны ползают заражённые слизнюки. Осторожно: на западной окраине, примерно у 35,60, бродит {npc:11141} (53-й уровень, элита).",
 	-- {item:11949} Filled Tainted Ooze Jar · {area:1763} Jaedenar
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
 	["{item:11949}: Tainted Oozes slide about {area:1763}'s fel pools"] = "{item:11949}: нечистые слизнюки ползают по озерам скверны ({area:1763})",
@@ -129,75 +129,75 @@ return {
 
 	-- Step 27: Cursed Oozes
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze
-	["Cursed Oozes"] = "",
+	["Cursed Oozes"] = "Проклятые слизнюки",
 	-- {area:1763} Jaedenar
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze
-	["Cursed Oozes roam the streams in the ruins south of {area:1763} on the way back to the Sanctuary: fill the Cursed Ooze Jar here."] = "",
+	["Cursed Oozes roam the streams in the ruins south of {area:1763} on the way back to the Sanctuary: fill the Cursed Ooze Jar here."] = "На обратном пути в святилище остановитесь у ручьёв в руинах к югу от храма {area:1763}. Там водятся проклятые слизнюки: наполните здесь банку для проклятого слизнюка.",
 
 	-- Step 28: The Emerald Sanctuary
 	-- {area:1763} Jaedenar · {npc:10920} Kelek Skykeeper
-	["Ride back south to the Sanctuary to hand in {area:1763} and {npc:10920}'s organs before dipping back into {area:1763}'s moonwell."] = "",
+	["Ride back south to the Sanctuary to hand in {area:1763} and {npc:10920}'s organs before dipping back into {area:1763}'s moonwell."] = "Вернитесь на юг в святилище: сдайте задание на {area:1763} и органы, которые просил {npc:10920}. Затем возвращайтесь к лунному колодцу в храме {area:1763}.",
 
 	-- Step 29: Jaedenar again
 	-- {area:1763} Jaedenar
 	["{area:1763} again"] = "Снова: {area:1763}",
 	-- {item:12922} Empty Canteen · {area:1763} Jaedenar
-	["Use the {item:12922} at the corrupted moonwell in the middle of {area:1763}."] = "",
+	["Use the {item:12922} at the corrupted moonwell in the middle of {area:1763}."] = "В центре храма {area:1763} найдите осквернённый лунный колодец. Используйте рядом с ним предмет «{item:12922}».",
 
 	-- Step 30: The Emerald Sanctuary
 	-- {area:392} Ratchet
-	["Ends in {area:392}, on the next guide: keep it"] = "",
+	["Ends in {area:392}, on the next guide: keep it"] = "Оставьте задание до следующего гайда. Место сдачи — {area:392}.",
 
 	-- Step 31: Shatter Scar Vale
 	-- {quest:5156} Verifying the Corruption · {area:2479} Emerald Sanctuary · {zone:1448} Felwood · {npc:7136} Infernal Sentry
 	-- plural, as words: Entropic Beasts = {npc:9878} Entropic Beast
-	["Follow the road north to the cratered vale and walk to each crater, killing the Entropic Beasts and Horrors between them; hand {quest:5156} in at the {area:2479} on the next guide's {zone:1448} stop.\nCareful: an {npc:7136} (53, elite) stands among the craters: walk round it."] = "",
+	["Follow the road north to the cratered vale and walk to each crater, killing the Entropic Beasts and Horrors between them; hand {quest:5156} in at the {area:2479} on the next guide's {zone:1448} stop.\nCareful: an {npc:7136} (53, elite) stands among the craters: walk round it."] = "Поезжайте по дороге на север в долину с кратерами. Подойдите к каждому кратеру, по пути убивая энтропических зверей и энтропических ужасов. В следующем гайде, когда вернётесь в зону «{zone:1448}», сдайте задание {quest:5156} в лагере {area:2479}.\nОсторожно: среди кратеров стоит {npc:7136} (53-й уровень, элита). Обойдите его.",
 	["First crater"] = "Первый кратер",
 	["Second crater"] = "Второй кратер",
 	["Third crater"] = "Третий кратер",
 
 	-- Step 32: Nafien
 	-- {area:1766} Shatter Scar Vale · {area:1769} Timbermaw Hold · {npc:15395} Nafien · {quest:8461} Deadwood of the North · {area:1762} Felpaw Village · {zone:1448} Felwood
-	["Continue north up the road from {area:1766} to the cave mouth of {area:1769}; {npc:15395} guards it. Take {quest:8461} now and work {area:1762} on the next guide's {zone:1448} return."] = "",
+	["Continue north up the road from {area:1766} to the cave mouth of {area:1769}; {npc:15395} guards it. Take {quest:8461} now and work {area:1762} on the next guide's {zone:1448} return."] = "Оставьте позади {area:1766} и продолжайте путь по дороге на север ко входу в пещеру {area:1769}. Вход охраняет {npc:15395}. Сейчас возьмите задание {quest:8461}. Выполните его в следующем гайде, когда вернётесь в зону «{zone:1448}» и доберётесь до поселения {area:1762}.",
 	-- {zone:1448} Felwood
-	["Worked on 03-winterspring's {zone:1448} return: keep it"] = "",
+	["Worked on 03-winterspring's {zone:1448} return: keep it"] = "Оставьте задание: займитесь им, когда вернётесь в зону «{zone:1448}» в гайде 03-winterspring.",
 
 	-- Step 33: Into Winterspring
 	-- {zone:1452} Winterspring
 	["Into {zone:1452}"] = "В зону {zone:1452}",
 	-- {area:1769} Timbermaw Hold · {zone:1452} Winterspring
-	["Walk through {area:1769}'s tunnel to its {zone:1452} end."] = "",
+	["Walk through {area:1769}'s tunnel to its {zone:1452} end."] = "Пройдите через туннель, где находится {area:1769}, до выхода в зону «{zone:1452}».",
 
 	-- Step 34: Donova Snowden
 	-- {npc:9298} Donova Snowden
-	["Ride south to {npc:9298}'s camp beside the hot springs."] = "",
+	["Ride south to {npc:9298}'s camp beside the hot springs."] = "Поезжайте на юг к лагерю у горячих источников. Там вас ждёт {npc:9298}.",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
-	["Keep it: {npc:7775} in {zone:1444}, next in this guide, brews the elixir"] = "",
+	["Keep it: {npc:7775} in {zone:1444}, next in this guide, brews the elixir"] = "Оставьте задание: дальше по гайду вы попадёте в зону «{zone:1444}». Там эликсир сварит {npc:7775}.",
 
 	-- Step 35: Everlook
 	-- {area:2255} Everlook · {area:1116} Feathermoon Stronghold
-	["Ride east along the road to {area:2255} to learn the flight path and fly south-west to {area:1116}."] = "",
+	["Ride east along the road to {area:2255} to learn the flight path and fly south-west to {area:1116}."] = "Поезжайте на восток по дороге в город {area:2255}. Откройте маршрут полета и летите на юго-запад. Пункт назначения — {area:1116}.",
 
 	-- Step 36: Feathermoon Stronghold
 	-- {area:2255} Everlook · {area:1116} Feathermoon Stronghold
-	["From {area:2255}, fly south-west to {area:1116}."] = "",
+	["From {area:2255}, fly south-west to {area:1116}."] = "Летите на юго-запад. Маршрут: {area:2255} → {area:1116}.",
 	-- {npc:11138} Maethrya
-	["{npc:11138}, the Alliance flight master"] = "",
+	["{npc:11138}, the Alliance flight master"] = "{npc:11138} — распорядитель полетов Альянса",
 
 	-- Step 37: Pratt McGrubben: Improved Quality
 	-- {npc:7852} Pratt McGrubben · {npc:7775} Gregan Brewspewer
 	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti
-	["{npc:7852}: Rage Scar Yetis (46-47) on your ride back south from {npc:7775}"] = "",
+	["{npc:7852}: Rage Scar Yetis (46-47) on your ride back south from {npc:7775}"] = "{npc:7852}: йети Бешеного оврага (46–47-й уровень) встретятся на обратном пути на юг после встречи с NPC {npc:7775}.",
 
 	-- Step 38: Feathermoon Stronghold
 	-- {quest:2879} The Stave of Equinex · {area:1114} Ruins of Ravenwind · {npc:7774} Shay Leafrunner
-	["{quest:2879}: the four flames and monolith stand in the {area:1114} beside {npc:7774}"] = "",
+	["{quest:2879}: the four flames and monolith stand in the {area:1114} beside {npc:7774}"] = "{quest:2879}: четыре огня и монолит находятся в руинах — {area:1114}, рядом с ними стоит {npc:7774}.",
 
 	-- Step 39: Feathermoon Stronghold: Jonespyre's Request
 	-- {npc:7879} Quintis Jonespyre · {area:1116} Feathermoon Stronghold
-	["{npc:7879} stands upstairs in {area:1116}'s keep."] = "",
+	["{npc:7879} stands upstairs in {area:1116}'s keep."] = "{area:1116}: {npc:7879} стоит наверху в главном здании крепости.",
 	-- {npc:7879} Quintis Jonespyre · {area:1116} Feathermoon Stronghold
-	["{npc:7879}, upstairs in {area:1116}"] = "",
+	["{npc:7879}, upstairs in {area:1116}"] = "{area:1116}: {npc:7879} — наверху",
 
 	-- Step 40: Boat to The Forgotten Coast
 	-- {area:1108} The Forgotten Coast
@@ -205,14 +205,14 @@ return {
 
 	-- Step 41: Zorbin Fandazzle
 	-- {npc:14637} Zorbin Fandazzle
-	["Take the boat to the mainland: {npc:14637} waits on the dock where it lands."] = "",
+	["Take the boat to the mainland: {npc:14637} waits on the dock where it lands."] = "Сядьте на корабль до материка. На причале, куда он пристанет, ждёт {npc:14637}.",
 
 	-- Step 42: The Forgotten Coast: kill these as you meet them
 	-- {area:1108} The Forgotten Coast
 	["{area:1108}: kill these as you meet them"] = "{area:1108}: убивайте их по пути",
 	-- {item:18904} Zorbin's Ultra-Shrinker · {npc:14637} Zorbin Fandazzle
 	-- plural, as words: Sea Sprays = {npc:5462} Sea Spray · Water Elemental Cores = {item:18958} Water Elemental Core · Sea Elementals = {npc:5461} Sea Elemental · Deep Striders = {npc:5360} Deep Strider
-	["The Sea Sprays (46-47) wash along the shore just south of the dock: they drop the Water Elemental Cores as well as the Sea Elementals (47) do. The Wave and Deep Striders (47) wade in the water off the same beach: zap them with {item:18904} first, and shrunken they lose their elite strength.\nThe Ultra-Shrinker lasts two hours: hand both quests back to {npc:14637} before you leave the coast."] = "",
+	["The Sea Sprays (46-47) wash along the shore just south of the dock: they drop the Water Elemental Cores as well as the Sea Elementals (47) do. The Wave and Deep Striders (47) wade in the water off the same beach: zap them with {item:18904} first, and shrunken they lose their elite strength.\nThe Ultra-Shrinker lasts two hours: hand both quests back to {npc:14637} before you leave the coast."] = "Чуть южнее причала вдоль берега движутся морские брызгуны (46–47-й уровень). С них, как и с морских элементалей (47-й уровень), падают ядра элементалей воды. В воде у того же пляжа бродят странники волн и глубинные странники (47-й уровень). Сначала примените к ним {item:18904}: уменьшившись, они теряют силу элитного противника.\nУльтрасжиматель действует два часа. Прежде чем покинуть побережье, сдайте оба задания: их принимает {npc:14637}.",
 	-- {item:18958} Water Elemental Core
 	-- plural, as words: Sea Sprays = {npc:5462} Sea Spray
 	["{item:18958}, from the Sea Sprays"] = "{item:18958} – с морских валов",
@@ -226,33 +226,33 @@ return {
 
 	-- Step 44: Gregan Brewspewer
 	-- {area:1119} Twin Colossals · {npc:7775} Gregan Brewspewer · {item:11243} Videre Elixir · {item:11242} Evoroot
-	["Ride north-east from the dock past the {area:1119} to {npc:7775}'s camp. He brews the {item:11243} from an {item:11242}: take his errand for one."] = "",
+	["Ride north-east from the dock past the {area:1119} to {npc:7775}'s camp. He brews the {item:11243} from an {item:11242}: take his errand for one."] = "Поезжайте от причала на северо-восток, минуйте {area:1119} и доберитесь до лагеря, где живёт {npc:7775}. Он варит эликсир «{item:11243}». Для него нужен {item:11242}: возьмитесь принести один корень.",
 
 	-- Step 45: Rockbiter
 	-- {npc:7765} Rockbiter · {npc:7775} Gregan Brewspewer
-	["The giant {npc:7765} sits just north-west of {npc:7775}'s camp."] = "",
+	["The giant {npc:7765} sits just north-west of {npc:7775}'s camp."] = "Великан {npc:7765} сидит чуть северо-западнее лагеря, где живёт {npc:7775}.",
 
 	-- Step 46: Evoroot
 	-- {item:11242} Evoroot · {npc:7765} Rockbiter · {npc:9467} Miblon Snarltooth
-	["The {item:11242} grows inside a ruined building north of {npc:7765}: climb in through the break in its wall from the ledge beside it.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "",
+	["The {item:11242} grows inside a ruined building north of {npc:7765}: climb in through the break in its wall from the ledge beside it.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "{item:11242} растёт в разрушенном здании к северу от места, где сидит {npc:7765}. Заберитесь внутрь с уступа рядом с проломом в стене.\nМожно войти и через дверь. Её охраняет {npc:9467}: чтобы отманить его, используйте рядом с ним наживку, которую продаёт Греган. На наших записях половина игроков вошла через дверь, а половина — через пролом.",
 
 	-- Step 47: The Stave of Equinex
 	-- {area:1114} Ruins of Ravenwind · {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze
-	["On the way into the {area:1114}: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the {object:144063} in the middle, turn it in, and take {quest:2942} for {npc:7764}."] = "",
+	["On the way into the {area:1114}: gather the four Essences from the Flames of Byltan, Lahassa, Imbel and Samha around the ruins, then charge the stave at the {object:144063} in the middle, turn it in, and take {quest:2942} for {npc:7764}."] = "По пути в {area:1114} соберите четыре сути из разбросанных по руинам огней Бильтана, Лахассы, Имбела и Самхи. В центре стоит {object:144063}: зарядите там посох, сдайте его и возьмите задание {quest:2942}. Его примет {npc:7764}.",
 	-- {item:9258} Byltan Essence · {object:142185} Flame of Byltan
-	["{item:9258}, from {object:142185}"] = "",
+	["{item:9258}, from {object:142185}"] = "{item:9258}. Источник: {object:142185}",
 	-- {item:9255} Lahassa Essence · {object:142186} Flame of Lahassa
-	["{item:9255}, from {object:142186}"] = "",
+	["{item:9255}, from {object:142186}"] = "{item:9255}. Источник: {object:142186}",
 	-- {item:9256} Imbel Essence · {object:142187} Flame of Imbel
-	["{item:9256}, from {object:142187}"] = "",
+	["{item:9256}, from {object:142187}"] = "{item:9256}. Источник: {object:142187}",
 	-- {item:9257} Samha Essence · {object:142188} Flame of Samha
-	["{item:9257}, from {object:142188}"] = "",
+	["{item:9257}, from {object:142188}"] = "{item:9257}. Источник: {object:142188}",
 	-- {item:9263} Troyas' Stave · {object:144063} Equinex Monolith
-	["{item:9263} at the {object:144063}"] = "",
+	["{item:9263} at the {object:144063}"] = "{item:9263}. Место зарядки: {object:144063}",
 	-- {object:144063} Equinex Monolith · {quest:2942} The Morrow Stone · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["{object:144063}: {quest:2942}, back to {npc:7764} at {area:1116}"] = "",
+	["{object:144063}: {quest:2942}, back to {npc:7764} at {area:1116}"] = "{object:144063} даёт задание {quest:2942}. Вернитесь в {area:1116}: там его примет {npc:7764}.",
 	-- {item:9307} A Sparkling Stone · {object:144063} Equinex Monolith
-	["{item:9307}, from the {object:144063}"] = "",
+	["{item:9307}, from the {object:144063}"] = "{item:9307}. Источник: {object:144063}",
 
 	-- Step 48: Shay Leafrunner
 	-- {npc:7774} Shay Leafrunner · {item:9189} Shay's Bell
@@ -260,31 +260,31 @@ return {
 
 	-- Step 49: Wandering Shay
 	-- {npc:7774} Shay Leafrunner · {npc:7765} Rockbiter
-	["Lead {npc:7774} back to {npc:7765} at walking pace: she wanders off, so ring the bell to call her back (not in combat), and clear the harpies on the way before she reaches them."] = "",
+	["Lead {npc:7774} back to {npc:7765} at walking pace: she wanders off, so ring the bell to call her back (not in combat), and clear the harpies on the way before she reaches them."] = "Идите шагом: за вами должна вернуться {npc:7774}, а в конце пути ждёт {npc:7765}. Она часто отходит в сторону. Звоните в колокольчик, чтобы подозвать её (только вне боя), и убивайте гарпий на пути, прежде чем она к ним подойдёт.",
 
 	-- Step 50: Gregan Brewspewer
 	-- {npc:7775} Gregan Brewspewer · {npc:7765} Rockbiter · {item:11242} Evoroot · {npc:9298} Donova Snowden · {area:976} Gadgetzan
 	-- plural, as words: Videre Elixirs = {item:11243} Videre Elixir
-	["Back to {npc:7775}'s camp, just south-east of {npc:7765}: the {item:11242} buys three Videre Elixirs. Keep them: {npc:9298} takes one at the start of the next guide, and Gaeriyan in {area:976} shows himself only to someone who has drunk one."] = "",
+	["Back to {npc:7775}'s camp, just south-east of {npc:7765}: the {item:11242} buys three Videre Elixirs. Keep them: {npc:9298} takes one at the start of the next guide, and Gaeriyan in {area:976} shows himself only to someone who has drunk one."] = "Вернитесь в лагерь, где стоит {npc:7775}, чуть к юго-востоку от места, где находится {npc:7765}: за {item:11242} вы получите три эликсира Видере. Сохраните их: в начале следующего гайда один заберёт {npc:9298}, а Гаэриан в городе {area:976} показывается только тому, кто выпил эликсир.",
 
 	-- Step 51: Rage Scar Hold: Improved Quality
 	-- {npc:7775} Gregan Brewspewer · {area:1115} Rage Scar Hold
 	-- plural, as words: Rage Scar Yeti Hides = {item:18947} Rage Scar Yeti Hide · Rage Scar Yetis = {npc:5296} Rage Scar Yeti
-	["Ride south-east from {npc:7775}'s camp to {area:1115} (52.4,29.7) for ten Rage Scar Yeti Hides from the Rage Scar Yetis (46-47)."] = "",
+	["Ride south-east from {npc:7775}'s camp to {area:1115} (52.4,29.7) for ten Rage Scar Yeti Hides from the Rage Scar Yetis (46-47)."] = "От лагеря, где стоит {npc:7775}, езжайте на юго-восток. Ваша цель — {area:1115} (52.4,29.7). Добудьте десять шкур йети Бешеного оврага с местных йети (46–47).",
 
 	-- Step 52: Vale Screechers: Screecher Spirits
 	-- {quest:3520} Screecher Spirits
 	-- plural, as words: Vale Screechers = {npc:5307} Vale Screecher
-	["Vale Screechers: {quest:3520}"] = "",
+	["Vale Screechers: {quest:3520}"] = "Дольные крикуны: {quest:3520}",
 	-- {area:1108} The Forgotten Coast · {area:1114} Ruins of Ravenwind · {area:1105} Feral Scar Vale · {npc:8579} Yeh'kinya · {area:977} Steamwheedle Port
 	-- plural, as words: Vale Screechers = {npc:5307} Vale Screecher
-	["On the ride south back to the {area:1108} dock, Vale Screechers (41-43) glide over the open ground around the {area:1114} and {area:1105}. Kill one, release its spirit before looting, and speak to the friendly spirit that rises — three spirits in all for {npc:8579} in {area:977} on the next guide."] = "",
+	["On the ride south back to the {area:1108} dock, Vale Screechers (41-43) glide over the open ground around the {area:1114} and {area:1105}. Kill one, release its spirit before looting, and speak to the friendly spirit that rises — three spirits in all for {npc:8579} in {area:977} on the next guide."] = "Возвращайтесь на юг к пристани в зоне {area:1108}. По пути над открытой местностью вокруг зон {area:1114} и {area:1105} парят дольные крикуны (41–43). Убейте крикуна, освободите его дух до сбора добычи и поговорите с появившимся дружелюбным духом. Всего нужны три духа: в следующем гайде вас ждёт {npc:8579}, место — {area:977}.",
 
 	-- Step 53: Boat to Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold
 	["Boat to {area:1116}"] = "Корабль: {area:1116}",
 	-- {area:1108} The Forgotten Coast · {area:1116} Feathermoon Stronghold · {quest:2942} The Morrow Stone · {quest:7733} Improved Quality
-	["Ride south-west back to the {area:1108} dock and take the boat to {area:1116} to turn in {quest:2942} and {quest:7733}; the next guide flies straight out from Feathermoon."] = "",
+	["Ride south-west back to the {area:1108} dock and take the boat to {area:1116} to turn in {quest:2942} and {quest:7733}; the next guide flies straight out from Feathermoon."] = "Вернитесь на юго-запад к пристани в зоне {area:1108} и сядьте на корабль: пункт назначения — {area:1116}. Там сдайте задания {quest:2942} и {quest:7733}. Следующий гайд начинается с вылета прямо из Крепости Оперенной Луны.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Below ground"] = "Под землей",

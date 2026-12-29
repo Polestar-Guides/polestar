@@ -18,15 +18,15 @@ return {
 
 	-- Step 2: Learning to Ride to Katie Hunter
 	-- {quest:97170} Learning to Ride · {npc:384} Katie Hunter
-	["{quest:97170} to {npc:384}"] = "",
+	["{quest:97170} to {npc:384}"] = "{quest:97170}: задание принимает {npc:384}",
 	-- {npc:384} Katie Hunter · {quest:97170} Learning to Ride
 	["{npc:384}, at the horse pen, takes {quest:97170} and then gives you your first horse for free through her quest."] = "",
 
 	-- Step 3: Your free horse
-	["Your free horse"] = "",
+	["Your free horse"] = "Ваша бесплатная лошадь",
 	-- {npc:384} Katie Hunter · {quest:97045} Your First Horse · {npc:268313} Black Stallion · {npc:1460} Unger Statforth · {area:150} Menethil Harbor
-	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "",
-	["pick your horse"] = "",
+	["{npc:384}'s {quest:97045}: talk to each of the three horses in her pen, then go back to her and pick the one you like as your reward. It's one free mount per character. Want the {npc:268313}? It isn't one of hers: skip this step and take {npc:1460}'s {quest:97045} in {area:150} instead (the next-but-one step)."] = "{npc:384} дает задание {quest:97045}: поговорите с каждой из трех лошадей в ее загоне, затем вернитесь к ней и выберите в награду ту, что вам понравилась. Бесплатно можно получить только один транспорт на персонажа. Вам нужен {npc:268313}? У нее такого нет. Пропустите этот шаг и возьмите задание {quest:97045}, которое дает {npc:1460} в локации {area:150} (через один шаг).",
+	["pick your horse"] = "Выберите лошадь",
 
 	-- Step 4: Horse Riding for other races
 	-- {spell:824} Horse Riding

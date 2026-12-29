@@ -16,20 +16,20 @@ return {
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
 	["{npc:3649}: for {npc:1646} in {zone:1453}"] = "{npc:3649}: для персонажа {npc:1646} ({zone:1453})",
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
-	["{npc:3649}: {npc:1646}'s reply, if you brought it (Night Elves, from Night Elf Darkshore's {zone:1453} walk)"] = "",
+	["{npc:3649}: {npc:1646}'s reply, if you brought it (Night Elves, from Night Elf Darkshore's {zone:1453} walk)"] = "{npc:3649}: передайте ответ, который прислал {npc:1646}, если принесли его (для ночных эльфов после похода в {zone:1453} по гайду для Тёмных берегов).",
 	-- {npc:3657} Sentinel Elissa Starbreeze · {npc:3693} Terenthis
-	["{npc:3657}, beside {npc:3693}"] = "",
+	["{npc:3657}, beside {npc:3693}"] = "{npc:3657}. Рядом стоит {npc:3693}.",
 	["The WANTED poster outside the inn"] = "Плакат «РАЗЫСКИВАЕТСЯ» у таверны",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666} – на втором этаже таверны",
 	-- {npc:10219} Gwennyth Bly'Leggonde · {zone:1438} Teldrassil
-	["{npc:10219} (Night Elves have it from {zone:1438})"] = "",
+	["{npc:10219} (Night Elves have it from {zone:1438})"] = "{npc:10219} (у ночных эльфов задание уже есть после зоны {zone:1438}).",
 	-- {npc:10216} Gubber Blump
 	["{npc:10216}, on the pier"] = "{npc:10216} – на пристани",
 
 	-- Step 3: Gubber Blump
 	-- {npc:10216} Gubber Blump · {item:12238} Darkshore Grouper
-	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "",
+	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "Только для рыбаков: на пристани стоит {npc:10216}. Нужная ему рыба — {item:12238}; ловите её прямо с пристани.",
 
 	-- Step 4: The beach
 	["The beach"] = "Пляж",
@@ -44,13 +44,13 @@ return {
 	-- Step 5: Auberdine
 	-- {quest:3524} Washed Ashore
 	-- plural, as words: Beached Sea Turtles = {quest:4722} Beached Sea Turtle
-	["{quest:3524}: the Beached Sea Turtles up the coast offer their quests only once it is handed in"] = "",
+	["{quest:3524}: the Beached Sea Turtles up the coast offer their quests only once it is handed in"] = "{quest:3524}: выброшенные на берег морские черепахи дальше по побережью дадут свои задания только после сдачи этого.",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "Скелет черепахи",
 	-- {item:12289} Sea Turtle Remains · {npc:10219} Gwennyth Bly'Leggonde
 	-- plural, as words: Darkshore Threshers = {npc:2185} Darkshore Thresher · Thresher Eyes = {item:5412} Thresher Eye
-	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "",
+	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "Плывите на запад от пристани: там лежат {item:12289}. На мелководье у пристани убейте крепкозубов Тёмных берегов и соберите глаза крепкозубов. Затем сдайте задание: вас ждёт {npc:10219}.",
 	-- {item:12289} Sea Turtle Remains
 	["{item:12289}, on the beach west of the docks; underwater"] = "{item:12289} – на пляже к западу от пристани; под водой",
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
@@ -60,14 +60,14 @@ return {
 	["Plagued bears"] = "Больные медведи",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "",
+	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "Бешеные колючешерстные медведи бродят по холмам сразу к востоку от деревни {area:442}.",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["the Rabid Thistle Bears nearest {npc:3701}"] = "",
+	["the Rabid Thistle Bears nearest {npc:3701}"] = "Бешеные колючешерстные медведи, которые бродят ближе всего к месту, где стоит {npc:3701}.",
 
 	-- Step 8: Rabid Thistle Bear on the way
 	-- {npc:2164} Rabid Thistle Bear
-	["{npc:2164} on the way"] = "",
+	["{npc:2164} on the way"] = "{npc:2164} по пути",
 
 	-- Step 9: Bears and the Blackwood camp
 	["Bears and the Blackwood camp"] = "Медведи и лагерь Чернолесья",
@@ -88,13 +88,13 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "Красный кристалл",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "{object:175524} находится на уступе в горах к востоку от руин {area:447}.",
 
 	-- Step 13: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
 	-- plural, as words: Wild Grells = {npc:2190} Wild Grell · Vile Sprites = {npc:2189} Vile Sprite · Deth'ryll Satyrs = {npc:2212} Deth'ryll Satyr
 	-- was: ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins; a {quest:4723} lies on the shore on the way to him."] = "На север вдоль холмов. {npc:3650} ждет в руинах ({quest:954}); там полно диких греллей и коварных греллей, на восточном краю – сатиры из племени Дет'рилл. {quest:1001} стоит у дороги к западу от руин; по пути к нему на берегу лежит существо ({quest:4723})."
-	["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road north-north-west of {npc:3650}; a {quest:4723} lies on the shore on the way to him."] = "",
+	["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road north-north-west of {npc:3650}; a {quest:4723} lies on the shore on the way to him."] = "Идите на север вдоль холмов. В руинах вас ждёт {npc:3650}; задание — «{quest:954}». В руинах полно диких греллей и злобных духов, а на восточной окраине водятся сатиры из племени Дет'рил. От места, где стоит {npc:3650}, идите на северо-северо-запад: у дороги стоит {quest:1001}. По пути на берегу лежат {quest:4723}.",
 	-- plural, as words: Grell Earrings = {item:5336} Grell Earring
 	["Grell Earrings"] = "Серьги грелля",
 	-- {item:5338} Ancient Moonstone Seal
@@ -103,7 +103,7 @@ return {
 
 	-- Step 14: Auberdine
 	-- {npc:3657} Sentinel Elissa Starbreeze · {npc:3693} Terenthis · {npc:3701} Tharnariun Treetender
-	["{npc:3657}, beside {npc:3693} and {npc:3701}"] = "",
+	["{npc:3657}, beside {npc:3693} and {npc:3701}"] = "{npc:3657}. Рядом стоят {npc:3693} и {npc:3701}.",
 	["Fill the tube at the moonwell in the village"] = "Наполните пробирку у лунного колодца в деревне",
 
 	-- Step 15: A Lesson to Learn
@@ -134,9 +134,9 @@ return {
 	["The half pendants lie in {zone:1439} and {zone:1436}: later on the route"] = "Половинки подвески находятся здесь: {zone:1439} и {zone:1436} – дальше по маршруту",
 
 	-- Step 21: Moonstalkers on the way
-	["Moonstalkers on the way"] = "",
+	["Moonstalkers on the way"] = "Лунопарды по пути",
 	-- {area:456} Cliffspring River · {quest:1002} Buzzbox 323
-	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "",
+	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "Впереди маршрут делает петлю по холмам и заканчивается у реки {area:456}. В холмах и вокруг реки бродят лунопарды 14–15-го уровня. Собирайте их клыки по пути к цели «{quest:1002}».",
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
 	["Moonstalker Fangs"] = "Клыки лунопарда",
 
@@ -157,7 +157,7 @@ return {
 
 	-- Step 25: Cliffspring Falls
 	-- {area:443} Ruins of Mathystra · {quest:954} Bashal'Aran
-	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "",
+	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "На северном берегу лежат ещё два выброшенных на берег останка: рядом с местом {area:443} и к северу от места {quest:954}.",
 	-- {item:12349} Cliffspring River Sample
 	["{item:12349}, at the waterfall"] = "{item:12349} – у водопада",
 	-- {item:15845} Filled Cliffspring Falls Sampler
@@ -168,11 +168,11 @@ return {
 	-- Step 26: Buzzbox 323
 	-- {quest:1002} Buzzbox 323 · {quest:1003} Buzzbox 525
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
-	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "",
+	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "{quest:1002} стоит на холме над водопадом. Соберите у реки недостающие клыки лунопардов и возьмите задание «{quest:1003}» на потом, для южной петли маршрута.",
 
 	-- Step 28: Auberdine
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
-	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "",
+	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: наполните предмет «{item:12346}» водой из объекта {object:174795}.",
 
 	-- Step 29: The bay wrecks
 	["The bay wrecks"] = "Затонувшие корабли в заливе",
@@ -180,24 +180,24 @@ return {
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["Two wrecks lie on the sea floor in the bay north of {area:442}; each holds a lockbox. Reef Crawlers and Encrusted Tide Crawlers line this shore.\nCareful: The murlocs inside the wrecks are close together and fast. They often swim through the hull walls and holes, so you will usually pull extra murlocs."] = "На дне залива к северу (ориентир: {area:442}) лежат два затонувших корабля; в каждом – сундучок. На этом берегу полно рифовых крабов и покрытых илом крабов.\nОсторожно: мурлоки внутри кораблей стоят близко друг к другу и быстро двигаются. Они часто проплывают сквозь стены и пробоины в корпусе, так что обычно вы будете привлекать лишних мурлоков.",
 	-- {item:12191} Silver Dawning's Lockbox
-	["{item:12191}; underwater"] = "",
+	["{item:12191}; underwater"] = "{item:12191} — под водой.",
 	-- {item:12192} Mist Veil's Lockbox
-	["{item:12192}; underwater"] = "",
+	["{item:12192}; underwater"] = "{item:12192} — под водой.",
 	-- {item:12237} Fine Crab Chunks
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
-	["{item:12237} from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them"] = "",
+	["{item:12237} from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them"] = "Если вам ещё нужны {item:12237}, добудьте их из рифовых крабов и панцирных приливных крабов на этом берегу.",
 
 	-- Step 31: Beached Sea Turtle
 	-- {quest:4727} Beached Sea Turtle · {npc:10219} Gwennyth Bly'Leggonde · {area:442} Auberdine
-	["North from the falls to the shore: the {quest:4727} lies on the beach there, for {npc:10219} in {area:442}."] = "",
+	["North from the falls to the shore: the {quest:4727} lies on the beach there, for {npc:10219} in {area:442}."] = "От водопада идите на север к берегу. На пляже лежат {quest:4727}. Получатель — {npc:10219} ({area:442}).",
 
 	-- Step 32: The Tower of Althalaxx
 	-- {npc:3661} Balthule Shadowstrike · {zone:1440} Ashenvale · {npc:3660} Athrikus Narassin
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic · Dark Strand Voidcallers = {npc:2337} Dark Strand Voidcaller
-	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "",
+	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "К востоку от Жужжалки 323 у подножия башни среди фанатиков из клана Темной Нити прячется {npc:3661}. Сохраните его письмо для Делгрена (зона: {zone:1440}).\nОсторожно: в самой башне стоят призыватели Бездны из клана Темной Нити (28–29) со своими демонами Бездны и {npc:3660} (31). Бейте фанатиков на юго-западном склоне ниже башни и держитесь подальше от её верхней части.",
 	-- {item:5348} Worn Parchment
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic
-	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "",
+	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "{item:5348}: бейте фанатиков из клана Темной Нити на юго-западном склоне у подножия башни.",
 
 	-- Step 33: The cave and the Den Mother
 	-- {npc:6788} Den Mother
@@ -206,26 +206,26 @@ return {
 	-- plural, as words: Scaber Stalks = {item:5271} Scaber Stalk
 	["The cave lies south of the falls: Scaber Stalks grow all through it, the {item:5270} at the very back. The {npc:6788} lairs in the hills south of the falls."] = "Пещера – к югу от водопада: ножки струпника растут по всей пещере, {item:5270} – в самой глубине. {npc:6788} живет в холмах к югу от водопада.",
 	-- plural, as words: Scaber Stalks = {item:5271} Scaber Stalk
-	["Scaber Stalks; below ground"] = "",
+	["Scaber Stalks; below ground"] = "Ножки струпника — под землёй",
 	-- {item:5270} Death Cap
 	["{item:5270}; below ground"] = "{item:5270}; под землей",
 
 	-- Step 34: The northern Blackwood camp
-	["The northern Blackwood camp"] = "",
+	["The northern Blackwood camp"] = "Северный лагерь племени Чернолесья",
 	-- {area:456} Cliffspring River · {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell · {item:12355} Talisman of Corruption
-	["The furbolg camp south of the {area:456} keeps its Nut, Fruit and Grain Stores by the bonfires. With a sample of each and the {item:12347} in your bags (the {item:12346} is filled at the {object:174795}), use the bowl by the bonfire closest to the river: it summons Xabraxxis, the satyr corruptor, and the {item:12355} lies in his Demon Bag."] = "",
-	["By the bonfire closest to the river: summons Xabraxxis"] = "",
+	["The furbolg camp south of the {area:456} keeps its Nut, Fruit and Grain Stores by the bonfires. With a sample of each and the {item:12347} in your bags (the {item:12346} is filled at the {object:174795}), use the bowl by the bonfire closest to the river: it summons Xabraxxis, the satyr corruptor, and the {item:12355} lies in his Demon Bag."] = "Ориентир — {area:456}. К югу от реки, в лагере фурболгов, у костров лежат запасы орехов, фруктов и зерна. Соберите по образцу из каждого запаса. В сумках также должна быть {item:12347} (для этого вам понадобится {item:12346}; место наполнения — {object:174795}). Используйте чашу у ближайшего к реке костра: появится сатир-осквернитель Забраксис. В его демонической сумке лежит {item:12355}.",
+	["By the bonfire closest to the river: summons Xabraxxis"] = "У ближайшего к реке костра: призывает Забраксиса",
 	-- {item:12347} Filled Cleansing Bowl
 	["After using the {item:12347}, kill Xabraxxis, then click his Demon Bag on the ground to collect the talisman. If Xabraxxis despawns before you get it, retake the quest for a new bowl."] = "Использовав {item:12347}, убейте Ксабраксиса, затем щелкните по его сумке демона на земле, чтобы забрать талисман. Если Ксабраксис исчезнет раньше, возьмите задание заново, чтобы получить новую чашу.",
 
 	-- Step 35: The cave and the Den Mother
-	["Careful: If you attack one cub, the other cubs and often the mother join the fight, so expect to take on several at the same time."] = "",
+	["Careful: If you attack one cub, the other cubs and often the mother join the fight, so expect to take on several at the same time."] = "Осторожно: если нападёте на одного медвежонка, в бой вступят остальные, а часто и мать. Будьте готовы драться сразу с несколькими.",
 	-- {npc:6788} Den Mother
 	["{npc:6788}, below ground"] = "{npc:6788}, под землей",
 
 	-- Step 36: Auberdine
 	-- {quest:948} Onu · {zone:1439} Darkshore
-	["For {quest:948} at the Grove, on {zone:1439}'s southern loop after the trip east"] = "",
+	["For {quest:948} at the Grove, on {zone:1439}'s southern loop after the trip east"] = "Для задания «{quest:948}» в Роще: загляните туда после поездки на восток, на южном круге по зоне «{zone:1439}».",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back south"] = "Назад на юг",

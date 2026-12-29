@@ -20,13 +20,13 @@ return {
 	-- {area:16622} Thendal Grove
 	["Back to {area:16622}"] = "Назад: {area:16622}",
 	-- {npc:257554} Halaan Hawk-Eye · {npc:263113} Myriaal Mistwake · {npc:251368} Elatrell Featherlight
-	["{npc:257554} and {npc:263113} stand at the top of the watchtower, a few steps north-east of {npc:251368}."] = "",
+	["{npc:257554} and {npc:263113} stand at the top of the watchtower, a few steps north-east of {npc:251368}."] = "{npc:257554} и {npc:263113} стоят наверху сторожевой башни. Башня в нескольких шагах к северо-востоку от места, где стоит {npc:251368}.",
 	-- {npc:257554} Halaan Hawk-Eye
 	["Listen to {npc:257554}"] = "Выслушайте {npc:257554}",
 
 	-- Step 4: Rorian the Dayseeker
 	-- {spell:1259416} Walk on Air · {npc:251361} Rorian the Dayseeker
-	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "",
+	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "Примените заклинание «{spell:1259416}» и плавно спуститесь с вершины сторожевой башни на запад, где стоит {npc:251361}.",
 	-- {npc:251361} Rorian the Dayseeker · {item:4100} Crumpled Note
 	["{npc:251361}: the {item:4100}"] = "{npc:251361}: {item:4100}",
 	-- {npc:251361} Rorian the Dayseeker
@@ -152,7 +152,7 @@ return {
 
 	-- Step 25: Zerril Softbreeze
 	-- {npc:251905} Zerril Softbreeze
-	["{npc:251905}: Camping 101 asks you to learn it"] = "",
+	["{npc:251905}: Camping 101 asks you to learn it"] = "{npc:251905} обучает навыку, который нужен для задания «Основы лагерного дела»",
 
 	-- Step 26: Village quests
 	["Village quests"] = "Задания деревни",
@@ -197,7 +197,7 @@ return {
 	["The Highlands Bandits camp north-east of the village. \"Badwind\" Bennic waits at the far north end of their camp.\nCareful: the bandits stand in close groups and players often died in this camp: pull them one at a time from the edge."] = "Бандиты нагорья стоят лагерем к северо-востоку от деревни. Бенник-Баламут ждет в дальней северной части их лагеря.\nОсторожно: бандиты стоят плотными группами, и игроки часто гибли в этом лагере: выманивайте их по одному с края.",
 	-- plural, as words: Highlands Bandits = {npc:251918} Highlands Bandit
 	["Highlands Bandits"] = "Бандиты нагорья",
-	["\"Badwind\" Bennic, below ground"] = "",
+	["\"Badwind\" Bennic, below ground"] = "Бенник «Дурной Ветер» — под землёй",
 
 	-- Step 43: Shen'dar turn-ins
 	["Shen'dar turn-ins"] = "Сдача заданий в Шен'даре",
@@ -206,14 +206,14 @@ return {
 	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 45: Paladin trainer
-	["Paladin trainer"] = "",
+	["Paladin trainer"] = "Учитель паладинов",
 	-- {npc:5148} Beldruk Doombrow · {zone:1455} Ironforge · {area:16624} Shen'dar Village
-	["{npc:5148} in {zone:1455}; {area:16624} has no paladin trainer"] = "",
+	["{npc:5148} in {zone:1455}; {area:16624} has no paladin trainer"] = "{zone:1455}: {npc:5148}. В поселении {area:16624} учителя паладинов нет",
 
 	-- Step 46: Priest trainer
 	["Priest trainer"] = "Учитель жрецов",
 	-- {zone:1438} Teldrassil · {area:16624} Shen'dar Village
-	["Lariia in {zone:1438}; {area:16624} has no priest trainer"] = "",
+	["Lariia in {zone:1438}; {area:16624} has no priest trainer"] = "{zone:1438}: Лария. В поселении {area:16624} учителя жрецов нет",
 
 	-- Step 47: Shaman trainer
 	["Shaman trainer"] = "Учитель шаманов",
@@ -221,7 +221,7 @@ return {
 	["{npc:258098} in {zone:1455}; {area:16624} has no shaman trainer"] = "{npc:258098} ({zone:1455}); {area:16624}: учителя шаманов нет",
 
 	-- Step 48: Warlock trainer
-	["Warlock trainer"] = "",
+	["Warlock trainer"] = "Учитель чернокнижников",
 	-- {npc:5172} Briarthorn · {zone:1455} Ironforge · {area:16624} Shen'dar Village
 	["{npc:5172} in {zone:1455}; {area:16624} has no warlock trainer"] = "{npc:5172} в городе {zone:1455}; в месте {area:16624} нет учителя чернокнижников",
 
@@ -260,7 +260,7 @@ return {
 	-- {area:16638} Valanaar
 	["{area:16638}, the turncoat"] = "{area:16638}: предатель",
 	-- {npc:252448} Alvarion Windfield · {npc:252359} Lotheluum Starbreeze · {npc:259012} Ealaane Nimbuswalker
-	["Speak to {npc:252448} by the inn on the west side, then cross town to {npc:252359} and {npc:259012}."] = "",
+	["Speak to {npc:252448} by the inn on the west side, then cross town to {npc:252359} and {npc:259012}."] = "На западе у таверны вас ждёт {npc:252448}. Поговорите с ним, затем пройдите через весь город: на другой стороне стоят {npc:252359} и {npc:259012}.",
 	-- {npc:252448} Alvarion Windfield
 	["Listen to {npc:252448}'s story"] = "Выслушайте историю: {npc:252448}",
 
@@ -284,26 +284,26 @@ return {
 	["The road to {area:16638}"] = "Дорога: {area:16638}",
 	-- {npc:257006} Nyalah Brightfire · {npc:252448} Alvarion Windfield · {area:16638} Valanaar · {npc:252377} Seena Skybreaker · {npc:252389} Quel'ana Quickgale
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["{npc:257006} and {npc:252448} stand on {area:16638}'s west side, beside the inn; {npc:252377} and {npc:252389} train just west of {npc:257006}. Windsong Crawlers line the shore further west, around 51,70."] = "",
+	["{npc:257006} and {npc:252448} stand on {area:16638}'s west side, beside the inn; {npc:252377} and {npc:252389} train just west of {npc:257006}. Windsong Crawlers line the shore further west, around 51,70."] = "{npc:257006} и {npc:252448} стоят у таверны в западной части города {area:16638}. Учителя {npc:252377} и {npc:252389} стоят чуть западнее места, где находится {npc:257006}. Ещё дальше на запад, вдоль берега, водятся ветроозерные крабы (около 51,70).",
 	-- {npc:252377} Seena Skybreaker · {npc:257006} Nyalah Brightfire · {npc:257196} Zaal Stormshield · {area:16629} Shrine of Akir
 	["{npc:252377}, beside {npc:257006}: {npc:257196} holds the Bulwark at the {area:16629}"] = "{npc:252377}, рядом с NPC {npc:257006}: {npc:257196} удерживает Бастион здесь: {area:16629}",
 	-- {npc:252389} Quel'ana Quickgale · {npc:257006} Nyalah Brightfire · {item:15908} Taming Rod
-	["{npc:252389}, beside {npc:257006}: the first {item:15908}"] = "",
+	["{npc:252389}, beside {npc:257006}: the first {item:15908}"] = "{npc:252389} выдаёт первый {item:15908}. Рядом стоит {npc:257006}",
 	-- {npc:255940} Donaal Downbreeze
-	["Innkeeper {npc:255940}, by the west gate"] = "",
+	["Innkeeper {npc:255940}, by the west gate"] = "Хозяин таверны {npc:255940} — у западных ворот",
 	-- {npc:257006} Nyalah Brightfire
 	["{npc:257006}, inside"] = "{npc:257006}, внутри",
 
 	-- Step 64: The missing scholar
 	["The missing scholar"] = "Пропавший ученый",
 	-- {object:581822} Bloodstained Satchel · {area:16638} Valanaar
-	["The {object:581822} lies by the path west of {area:16638}."] = "",
+	["The {object:581822} lies by the path west of {area:16638}."] = "{object:581822} лежит у тропы к западу от города {area:16638}.",
 	-- {object:581822} Bloodstained Satchel
 	["The {object:581822}"] = "{object:581822}",
 
 	-- Step 65: Gustberry Lowlands
 	-- {npc:254588} Windsong Crawler · {npc:252389} Quel'ana Quickgale · {item:15908} Taming Rod
-	["{npc:254588}, among the crabs: tame one with {npc:252389}'s first {item:15908} while you are there"] = "",
+	["{npc:254588}, among the crabs: tame one with {npc:252389}'s first {item:15908} while you are there"] = "Среди крабов вам нужен {npc:254588}. Пока вы здесь, приручите одного. Используйте первый {item:15908}, который вам дала {npc:252389}",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "Приручите: {npc:254588}",
 	["Underwater"] = "Под водой",
@@ -329,7 +329,7 @@ return {
 	-- {npc:252800} Aamelia Windfield
 	["{npc:252800} again"] = "Снова {npc:252800}",
 	-- {npc:252800} Aamelia Windfield
-	["Back to {npc:252800} at the farmhouse."] = "",
+	["Back to {npc:252800} at the farmhouse."] = "Вернитесь к фермерскому дому, где вас ждёт {npc:252800}.",
 
 	-- Step 70: Bandit Highwaymen
 	["Bandit Highwaymen"] = "Придорожные бандиты",
@@ -338,7 +338,7 @@ return {
 	-- Step 71: Standing our ground
 	["Standing our ground"] = "Держим оборону",
 	-- {npc:252800} Aamelia Windfield
-	["{npc:252800}, at the farmhouse"] = "",
+	["{npc:252800}, at the farmhouse"] = "{npc:252800} — у фермерского дома",
 	-- {npc:252800} Aamelia Windfield
 	["Tell {npc:252800} you're ready"] = "Скажите NPC {npc:252800}, что вы готовы",
 
@@ -355,7 +355,7 @@ return {
 	-- Step 74: Taming the Beast
 	-- {npc:252389} Quel'ana Quickgale · {item:15908} Taming Rod · {npc:254411} Quel'dora Quickgale · {spell:5149} Beast Training
 	-- plural, as words: Ornery Galestriders = {npc:251707} Ornery Galestrider · Vuldren Alphas = {npc:250874} Vuldren Alpha
-	["{npc:252389} takes back the first {item:15908} and hands you two more, one at a time: Ornery Galestriders and Vuldren Alphas roam the fields just north of her. Tame each with its rod and bring the rod back to her. {npc:254411}, beside her, teaches {spell:5149}."] = "",
+	["{npc:252389} takes back the first {item:15908} and hands you two more, one at a time: Ornery Galestriders and Vuldren Alphas roam the fields just north of her. Tame each with its rod and bring the rod back to her. {npc:254411}, beside her, teaches {spell:5149}."] = "{npc:252389} заберёт первый {item:15908} и по очереди выдаст ещё два. На полях чуть севернее неё бродят задиристые буреноги и лисвены-вожаки. Приручите по одному зверю каждого вида своим хлыстом. После каждого приручения возвращайте ей хлыст. Рядом стоит {npc:254411} и обучает навыку «{spell:5149}».",
 	-- {item:15908} Taming Rod
 	["Tame it with the {item:15908}"] = "Приручите его с помощью предмета {item:15908}",
 	-- {npc:251707} Ornery Galestrider
@@ -369,7 +369,7 @@ return {
 	-- plural, as words: Windstone Formations = {object:697118} Windstone Formation
 	["The Windstone Formations stand on the rise west of Fillion's camp."] = "Огромные ветрокамни стоят на возвышенности к западу от лагеря Филлиона.",
 	-- {item:262668} Wind-Infused Bough
-	["{item:262668}: by the formations"] = "",
+	["{item:262668}: by the formations"] = "{item:262668} — у каменных образований",
 
 	-- Step 77: The eastern watchtower
 	["The eastern watchtower"] = "Восточная сторожевая башня",
@@ -399,11 +399,11 @@ return {
 
 	-- Step 84: Paladin trainer
 	-- {npc:5148} Beldruk Doombrow · {zone:1455} Ironforge · {area:16638} Valanaar
-	["{npc:5148} in {zone:1455}; {area:16638} has no paladin trainer"] = "",
+	["{npc:5148} in {zone:1455}; {area:16638} has no paladin trainer"] = "{zone:1455}: {npc:5148}. В городе {area:16638} учителя паладинов нет",
 
 	-- Step 85: Priest trainer
 	-- {npc:5141} Theodrus Frostbeard · {zone:1455} Ironforge · {area:16638} Valanaar
-	["{npc:5141} in {zone:1455}; {area:16638} has no priest trainer"] = "",
+	["{npc:5141} in {zone:1455}; {area:16638} has no priest trainer"] = "{zone:1455}: {npc:5141}. В городе {area:16638} учителя жрецов нет",
 
 	-- Step 86: Shaman trainer
 	-- {npc:258098} Eldrun Stormbreaker · {zone:1455} Ironforge · {area:16638} Valanaar
@@ -441,7 +441,7 @@ return {
 	-- {npc:258130} Jorel Windsinger
 	["Find {npc:258130}"] = "Найдите персонажа {npc:258130}",
 	-- {item:258771} Al'Aketh Cultist's Ear · {npc:254151} Vayn Moongaze
-	["{item:258771}: the Stormchasers and Footsoldiers around {npc:254151}'s camp"] = "",
+	["{item:258771}: the Stormchasers and Footsoldiers around {npc:254151}'s camp"] = "{item:258771}: добывайте с охотников за бурями и пехотинцев вокруг лагеря, где стоит {npc:254151}",
 
 	-- Step 93: Elegael Thornpaw, the missive
 	-- {npc:257944} Elegael Thornpaw
@@ -482,11 +482,11 @@ return {
 
 	-- Step 100: Portal to Rohashi Spires
 	-- {area:16630} Rohashi Spires
-	["Portal to {area:16630}"] = "",
+	["Portal to {area:16630}"] = "Портал: {area:16630}",
 
 	-- Step 101: High Priestess Lorthuna
 	-- {area:16630} Rohashi Spires · {npc:252475} Elaadrin Evengale · {object:617084} Portal to Valanaar (no name in this language: may be words)
-	["Lorthuna waits up on the {area:16630}, east of the shrine: take the Portal to {area:16630} in the inner sanctum, beside Valennia, and cross the heights east to {npc:252475}. When she falls, the {object:617084} beside her takes you back to town."] = "",
+	["Lorthuna waits up on the {area:16630}, east of the shrine: take the Portal to {area:16630} in the inner sanctum, beside Valennia, and cross the heights east to {npc:252475}. When she falls, the {object:617084} beside her takes you back to town."] = "Лортуна ждёт наверху, к востоку от святилища, в местности {area:16630}. Во внутреннем святилище рядом с Валенией воспользуйтесь порталом в {area:16630} и идите по вершинам на восток, где стоит {npc:252475}. Когда Лортуна падёт, воспользуйтесь порталом рядом с ней — {object:617084}, чтобы вернуться в город.",
 
 	-- Step 102: Valanaar, the fate of Zephras
 	-- {area:16638} Valanaar
@@ -502,7 +502,7 @@ return {
 
 	-- Step 106: Leave Zephras Isle to Alterac Mountains
 	-- {zone:2521} Zephras Isle · {zone:1416} Alterac Mountains
-	["Leave {zone:2521} to {zone:1416}"] = "",
+	["Leave {zone:2521} to {zone:1416}"] = "Покиньте зону {zone:2521} и перейдите в зону {zone:1416}",
 
 	-- Step 107: Denaaris Stargale
 	-- {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:1453} Stormwind
@@ -526,7 +526,7 @@ return {
 
 	-- Step 110: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square · {zone:1436} Westfall
-	["{npc:1646} stands in {object:2098}, on the way from the Keep to the main gate: his compass is in his old house in {zone:1436}, on the way."] = "",
+	["{npc:1646} stands in {object:2098}, on the way from the Keep to the main gate: his compass is in his old house in {zone:1436}, on the way."] = "По пути из крепости к главным воротам вас ждёт {npc:1646}. Место — {object:2098}. Его компас лежит в его старом доме в зоне {zone:1436}, вам по пути.",
 
 	-- Step 111: Stormwind trainers
 	-- {zone:1453} Stormwind

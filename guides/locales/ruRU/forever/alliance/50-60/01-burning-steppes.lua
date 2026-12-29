@@ -8,30 +8,30 @@
 return {
 	-- Guide
 	-- {zone:1455} Ironforge · {zone:1419} Blasted Lands · {zone:1428} Burning Steppes
-	["{zone:1455}, the {zone:1419}, and the {zone:1428} in one Eastern Kingdoms sweep before the Plaguelands."] = "",
+	["{zone:1455}, the {zone:1419}, and the {zone:1428} in one Eastern Kingdoms sweep before the Plaguelands."] = "Перед Чумными землями проедьте одним маршрутом по Восточным королевствам: {zone:1455}, {zone:1419} и {zone:1428}.",
 
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
 	["To {zone:1455}"] = "В таверну: {zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {zone:1457} Darnassus
 	-- was: ["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn."] = "Ваш камень возвращения привязан к городу {zone:1455} (его привязывает там гайд по зоне {zone:1425}): вернитесь в таверну."
-	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn from {zone:1457}."] = "",
+	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn from {zone:1457}."] = "По гайду «{zone:1425}» ваш камень возвращения уже привязан к таверне в городе {zone:1455}. Используйте его в городе {zone:1457}, чтобы вернуться в таверну.",
 	-- {zone:1455} Ironforge
 	["{zone:1455} inn"] = "Таверна: {zone:1455}",
 
 	-- Step 2: Tymor
 	-- {npc:8507} Tymor · {object:32362} Mystic Ward
-	["Hand Arcane Runes' follow-up to {npc:8507} in the {object:32362}."] = "",
+	["Hand Arcane Runes' follow-up to {npc:8507} in the {object:32362}."] = "Сдайте продолжение задания «Чародейские руны». Получатель — {npc:8507}, место — {object:32362}.",
 
 	-- Step 3: Laris Geardawdle
 	-- {zone:1448} Felwood · {npc:9616} Laris Geardawdle · {object:32356} Hall of Explorers
-	["Hand the filled {zone:1448} ooze jars to {npc:9616} in the {object:32356}."] = "",
+	["Hand the filled {zone:1448} ooze jars to {npc:9616} in the {object:32356}."] = "Отнесите банки, наполненные слизью в зоне {zone:1448}, в {object:32356}. Их принимает {npc:9616}.",
 	-- {npc:9616} Laris Geardawdle
-	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "",
+	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "{npc:9616} предложит наполнить его банки в Ун'Горо. Пропустите это задание.",
 
 	-- Step 5: Royal Historian Archesonus
 	-- {object:171709} High Seat · {quest:3701} The Smoldering Ruins of Thaurissan · {area:251} Flame Crest
-	["Archesonus stands beside King Magni in the {object:171709}: take {quest:3701} for the southern ruins below {area:251} (now at level 54-55)."] = "",
+	["Archesonus stands beside King Magni in the {object:171709}: take {quest:3701} for the southern ruins below {area:251} (now at level 54-55)."] = "Аркессон стоит рядом с королём Магни в зале {object:171709}. Возьмите задание «{quest:3701}»: вам нужны южные руины ниже точки {area:251} (теперь там 54–55-й уровень).",
 	-- {zone:1428} Burning Steppes
 	["The relics are in the {zone:1428}: keep it"] = "Реликвии – в зоне {zone:1428}: сохраните",
 
@@ -63,7 +63,7 @@ return {
 
 	-- Step 13: Lieutenant Connar: Into the Darkness
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil
-	["{npc:266524} stands inside {area:1438}: his follow-up sends you into {area:1440} just south of the keep."] = "",
+	["{npc:266524} stands inside {area:1438}: his follow-up sends you into {area:1440} just south of the keep."] = "{npc:266524} находится внутри. Место — {area:1438}. Его следующее задание ведёт в местность {area:1440} сразу к югу от крепости.",
 
 	-- Step 14: Swamp of Sorrows
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:10996} Fallen Hero · {area:75} Stonard
@@ -71,7 +71,7 @@ return {
 
 	-- Step 15: Fallen Hero of the Horde
 	-- was: ["Listen to his tale, then ride back south to Kum'isha."] = "Выслушайте его рассказ, затем езжайте назад на юг к Кум'ише."
-	["Listen to his tale, then ride back south to the bloodmages."] = "",
+	["Listen to his tale, then ride back south to the bloodmages."] = "Выслушайте его рассказ и возвращайтесь на юг к магам крови.",
 
 	-- Step 16: Back to the Blasted Lands
 	-- {zone:1419} Blasted Lands
@@ -79,63 +79,63 @@ return {
 
 	-- Step 17: Bloodmage Lynnore: The Burning Beast
 	-- {quest:81917} Chains That Bind
-	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "",
+	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "{quest:81917}: сектанты Культа Приверженцев Тени в восточном лагере",
 
 	-- Step 19: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
 	["{zone:1419}: kill these as you meet them"] = "{zone:1419}: убивайте их по пути",
 	-- {zone:1419} Blasted Lands · {npc:5982} Black Slayer · {npc:221740} Calefactus the Unleashed · {npc:247015} Vek'zol · {npc:8301} Clack the Reaver · {npc:8298} Akubar the Seer · {area:1440} Serpent's Coil · {item:8244} Flawless Draenethyst Sphere
 	-- plural, as words: Starving Snickerfangs = {npc:5984} Starving Snickerfang · Scorpok Stingers = {npc:5988} Scorpok Stinger · Ashmane Boars = {npc:5992} Ashmane Boar · Redstone Basilisks = {npc:5990} Redstone Basilisk · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
-	["Ride back south into the {zone:1419} for the bloodmages' beasts: Starving Snickerfangs roam the dry hills south of the bloodmages' camp, Scorpok Stingers scuttle across the middle of the north and {npc:5982} vultures circle over all of it. Ashmane Boars and Redstone Basilisks share the slopes south-west of the keep.\nCareful: two elites roam here: {npc:221740} (50) in the middle of the zone around 44,34, and {npc:247015} (55) on the ridge around 39,32. When you see one, hunt somewhere else.\nCareful: {npc:8301} (53, a rare scorpid) walks the north around 47,36, {npc:8298} (54, rare) the middle around 45,48, and Snickerfang Matriarchs (60) roam the ground east of here, between Kum'isha's hill and the {area:1440} (about 54-62, 31-47): give them room.\nAny mob here may drop a {item:8244}: keep it for Kum'isha."] = "",
+	["Ride back south into the {zone:1419} for the bloodmages' beasts: Starving Snickerfangs roam the dry hills south of the bloodmages' camp, Scorpok Stingers scuttle across the middle of the north and {npc:5982} vultures circle over all of it. Ashmane Boars and Redstone Basilisks share the slopes south-west of the keep.\nCareful: two elites roam here: {npc:221740} (50) in the middle of the zone around 44,34, and {npc:247015} (55) on the ridge around 39,32. When you see one, hunt somewhere else.\nCareful: {npc:8301} (53, a rare scorpid) walks the north around 47,36, {npc:8298} (54, rare) the middle around 45,48, and Snickerfang Matriarchs (60) roam the ground east of here, between Kum'isha's hill and the {area:1440} (about 54-62, 31-47): give them room.\nAny mob here may drop a {item:8244}: keep it for Kum'isha."] = "Возвращайтесь на юг в зону {zone:1419} на охоту для магов крови. Голодные хихикающие гиены бродят по засушливым холмам к югу от лагеря магов крови, скорпоки-острожалы снуют в центре северной части зоны, а над всей этой местностью кружат стервятники ({npc:5982}). Пеплогривые вепри и краснокаменные василиски обитают на одних и тех же склонах к юго-западу от крепости.\nОсторожно: здесь бродят два элитных противника. В центре зоны, около 44,34, встречается {npc:221740} (50), а на хребте около 39,32 — {npc:247015} (55). Если заметите кого-то из них, смените место охоты.\nОсторожно: на севере около 47,36 бродит {npc:8301} (53, редкий скорпид), а в центре около 45,48 — {npc:8298} (54, редкий). К востоку отсюда, между холмом Кум'иши и местностью {area:1440} (примерно 54–62, 31–47), бродят матриархи хихикающих гиен (60). Держитесь от всех них подальше.\nС любого противника здесь может выпасть {item:8244}. Сохраните сферу для Кум'иши.",
 	-- {item:8244} Flawless Draenethyst Sphere
-	["{item:8244}, a rare drop"] = "",
+	["{item:8244}, a rare drop"] = "{item:8244} — редкая добыча",
 	-- {item:280181} Redstone Basilisk Scale
 	-- plural, as words: Redstone Basilisks = {npc:5990} Redstone Basilisk
-	["{item:280181}, from the Redstone Basilisks south-west of the keep"] = "",
+	["{item:280181}, from the Redstone Basilisks south-west of the keep"] = "{item:280181} — с краснокаменных василисков к юго-западу от крепости",
 
 	-- Step 20: Shadowsworn Cultists: Chains That Bind
 	-- {quest:81917} Chains That Bind
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
-	["Shadowsworn Cultists: {quest:81917}"] = "",
+	["Shadowsworn Cultists: {quest:81917}"] = "Сектанты Культа Приверженцев Тени: {quest:81917}",
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
-	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south-east of the basilisks."] = "",
+	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south-east of the basilisks."] = "Сектанты, головорезы и адепты Культа Приверженцев Тени (51–53) разбили лагерь на восточных холмах, к юго-востоку от василисков.",
 
 	-- Step 21: Serpent's Coil: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:266508} Sergeant Danneth · {npc:7666} Archmage Allistarj
-	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "",
+	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "Езжайте в пещеры {area:1440}. Ориентир — {area:1438}, пещеры сразу к юго-востоку от крепости. Найдите там {npc:266508} и выведите его невредимым.\nОсторожно: {npc:7666} (58, элита) охраняет дальнюю западную пещеру в стороне от уступа Даннета. До самого Даннета держитесь входного прохода.",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
-	["{npc:266508}, inside {area:1440}"] = "",
+	["{npc:266508}, inside {area:1440}"] = "{npc:266508} — внутри пещер {area:1440}",
 	-- {quest:96811} Escaping the Shadows · {area:1438} Nethergarde Keep
-	["{quest:96811}: escort Danneth out back to {area:1438}"] = "",
+	["{quest:96811}: escort Danneth out back to {area:1438}"] = "{quest:96811}: выведите Даннета из пещер и сопроводите обратно. Место назначения — {area:1438}.",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
-	["Escort {npc:266508} out of {area:1440}"] = "",
+	["Escort {npc:266508} out of {area:1440}"] = "{npc:266508} ждёт сопровождения: выведите его из пещер {area:1440}",
 
 	-- Step 22: Kum'isha the Collector
 	-- {item:10593} Imperfect Draenethyst Fragment · {area:2517} Rise of the Defiler · {npc:7664} Razelikh the Defiler · {npc:247015} Vek'zol
-	["Optional: if an {item:10593} dropped from the beasts you hunted, Kum'isha waits at the {area:2517} south-west of the keep. Approach straight from the keep along the road and leave the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites, and {npc:247015} (55, elite) patrols near Kum'isha's hill (about 50,35): slip in from the keep road and leave without pulling the Dreadmaul or Shadowsworn camps around it."] = "",
+	["Optional: if an {item:10593} dropped from the beasts you hunted, Kum'isha waits at the {area:2517} south-west of the keep. Approach straight from the keep along the road and leave the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites, and {npc:247015} (55, elite) patrols near Kum'isha's hill (about 50,35): slip in from the keep road and leave without pulling the Dreadmaul or Shadowsworn camps around it."] = "Необязательно: если во время охоты со зверей выпал {item:10593}, вас ждёт Кум'иша. Ориентир — {area:2517} к юго-западу от крепости. Езжайте прямо от крепости по дороге и возвращайтесь тем же путём.\nОсторожно: Осквернерр, {npc:7664} и Илифар — элитные противники 60-го уровня, а у холма Кум'иши (около 50,35) патрулирует {npc:247015} (55, элита). Подберитесь со стороны дороги от крепости и уходите, не привлекая врагов из соседних лагерей клана Молота Ужаса и Культа Приверженцев Тени.",
 	-- {npc:7363} Kum'isha the Collector
-	["{npc:7363} walks around here: look inside the circle on the map"] = "",
+	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363} бродит поблизости: ищите внутри круга на карте.",
 
 	-- Step 23: The bloodmages
 	["The bloodmages"] = "Маги крови",
 	-- {zone:1419} Blasted Lands
 	-- was: ["Ride north to the bloodmages' camp beside the road into the {zone:1419}."] = "Езжайте на север к лагерю магов крови у дороги в зону {zone:1419}."
-	["Ride north-west to the bloodmages' camp beside the road into the {zone:1419}."] = "",
+	["Ride north-west to the bloodmages' camp beside the road into the {zone:1419}."] = "Езжайте на северо-запад к лагерю магов Крови у дороги в зону {zone:1419}.",
 	["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "Вторая ступень заданий магов крови платит за те же части предметом-усилением без опыта: пропустите.",
 
 	-- Step 24: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
-	["{npc:7506}: {quest:81917} hand-in"] = "",
+	["{npc:7506}: {quest:81917} hand-in"] = "{npc:7506}: сдайте {quest:81917}.",
 
 	-- Step 25: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten · {npc:266524} Lieutenant Connar · {area:2418} Morgan's Vigil
-	["Back to {area:1438} to hand {npc:3546} his basilisk scales and finish {npc:266524}'s chain before flying north to {area:2418}."] = "",
+	["Back to {area:1438} to hand {npc:3546} his basilisk scales and finish {npc:266524}'s chain before flying north to {area:2418}."] = "Вернитесь в крепость: {area:1438}. Чешую василисков ждёт {npc:3546}. Завершите цепочку, которую даёт {npc:266524}, затем летите на север — в {area:2418}.",
 
 	-- Step 26: Lieutenant Connar: A Heavy Responsibility
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {npc:266593} Sergeant Danneth · {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria · {area:3197} Chillwind Camp
-	["Report back to {npc:266524} inside {area:1438}, then speak with {npc:266593} nearby to take {quest:96812} for {npc:34365} on the way to {area:3197}."] = "",
+	["Report back to {npc:266524} inside {area:1438}, then speak with {npc:266593} nearby to take {quest:96812} for {npc:34365} on the way to {area:3197}."] = "Вернитесь с докладом в {area:1438} — внутри вас ждёт {npc:266524}. Рядом стоит {npc:266593}: примите у него {quest:96812}. По пути в {area:3197} задание примет {npc:34365}.",
 	-- {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria
-	["{quest:96812}: handed in to {npc:34365} on 04-western-plaguelands"] = "",
+	["{quest:96812}: handed in to {npc:34365} on 04-western-plaguelands"] = "{quest:96812}: задание примет {npc:34365} в разделе «04-western-plaguelands».",
 
 	-- Step 27: Fly to Morgan's Vigil
 	-- {area:2418} Morgan's Vigil
@@ -156,100 +156,100 @@ return {
 	-- Step 30: Morgan's Vigil
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9177} Oralius · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Ember Worgs = {npc:9690} Ember Worg
-	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} from {npc:9177}; {quest:4283} is optional if you want to gather fifty Blackrock Medallions from the Ember Worgs and Blackrock orcs across the Steppes."] = "",
+	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} from {npc:9177}; {quest:4283} is optional if you want to gather fifty Blackrock Medallions from the Ember Worgs and Blackrock orcs across the Steppes."] = "{area:2418} находится на юго-востоке Пылающих степей, наверху перевала, ведущего из Красногорья. {npc:9177} даёт задание «{area:249}». Необязательное задание {quest:4283} берите, если хотите собрать пятьдесят медальонов Черной горы с пепельных воргов и орков Черной горы по всем степям.",
 	-- {npc:9177} Oralius · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Ember Worgs = {npc:9690} Ember Worg
-	["{npc:9177}: optional {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "",
+	["{npc:9177}: optional {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "{npc:9177}: необязательное задание {quest:4283}. Медальоны Черной горы выпадают с пепельных воргов и орков Черной горы по всем степям.",
 
 	-- Step 31: Dreadmaul Rock
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9602} Hahk'Zor · {npc:9604} Gorgon'och
 	-- plural, as words: Firegut Ogres = {npc:7033} Firegut Ogre · Firegut Brutes = {npc:7035} Firegut Brute · Escaped Core Hounds = {npc:227746} Escaped Core Hound
-	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "",
+	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "Отправляйтесь на север от точки {area:2418} к точке {area:249}: на ближней стороне и в пещере стоят огры из клана Огненного Чрева (50) и огры-маги (51), а на восточной стороне — громилы того же клана (52–53).\nОсторожно: восточную сторону точки {area:249} занимают громилы (52–53) и вожди клана Огненного Чрева {npc:9602} и {npc:9604} (54). По степям вокруг скалы бродят сбежавшие гончие Недр (60-й уровень) и Волхан (60, редкий). Выманивайте огров на самой скале.",
 	-- {npc:7034} Firegut Ogre Mage
 	["{npc:7034}, below ground"] = "{npc:7034}, под землей",
 
 	-- Step 32: Morgan's Vigil: Gor'tesh
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {quest:3824} Gor'tesh the Brute Lord
-	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "",
+	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "Вернитесь на юг в {area:2418}. Там вас ждёт {npc:9177}: откройте задание {quest:3824}, прежде чем ехать на запад.",
 
 	-- Step 33: Gor'tesh the Brute Lord
 	-- {zone:1428} Burning Steppes · {npc:9176} Gor'tesh · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Worgs = {npc:7055} Blackrock Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
-	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
+	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "Езжайте на запад через зону {zone:1428} к руинам южнее лагеря Черной горы. Там стоит {npc:9176} (54), а вокруг — ворги, солдаты и колдуны Черной горы (54–55). Зачищайте место вокруг него: со всех этих противников выпадают медальоны Черной горы для {quest:4283}. Сначала выманите ближайших душегубов и следите, не появится ли Груклаш (59, редкий): он обходит соседние холмы.",
 
 	-- Step 34: Flame Crest
 	-- {npc:9176} Gor'tesh · {area:251} Flame Crest
-	["Ride north-east from {npc:9176} to the goblin camp on {area:251}."] = "",
+	["Ride north-east from {npc:9176} to the goblin camp on {area:251}."] = "От места, где стоит {npc:9176}, езжайте на северо-восток. Ваша цель — {area:251}, лагерь гоблинов.",
 	-- {npc:9536} Maxwort Uberglint · {quest:4296} Tablet of the Seven · {area:250} Ruins of Thaurissan
-	["{npc:9536}: {quest:4296}, south-west in the {area:250}"] = "",
+	["{npc:9536}: {quest:4296}, south-west in the {area:250}"] = "{npc:9536}: {quest:4296}. Цель на юго-западе, в локации {area:250}.",
 
 	-- Step 35: Tablet of the Seven
 	-- {area:250} Ruins of Thaurissan · {quest:4296} Tablet of the Seven · {npc:8978} Thauris Balgarr
-	["Ride south-west into the {area:250} to the giant dwarf statue and copy the {quest:4296} at its foot. Watch for {npc:8978} (57, rare) nearby."] = "",
+	["Ride south-west into the {area:250} to the giant dwarf statue and copy the {quest:4296} at its foot. Watch for {npc:8978} (57, rare) nearby."] = "Езжайте на юго-запад в локацию {area:250} к гигантской статуе дворфа. У её подножия скопируйте надпись для задания {quest:4296}. Осторожно: поблизости бывает {npc:8978} (57, редкий).",
 
 	-- Step 36: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
 	["{area:250}: kill these as you meet them"] = "{area:250}: убивайте их по пути",
 	-- {item:12284} Draco-Incarcinatrix 900 · {npc:7047} Black Broodling · {area:251} Flame Crest · {npc:8981} Malfunctioning Reaver · {npc:7040} Black Dragonspawn
 	-- was: ["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "Используйте {item:12284} на существе {npc:7047} на склонах к востоку от места {area:251} прямо перед его смертью, затем заберите оставшуюся эссенцию.\nОсторожно: {npc:8981} (56-й уровень, редкий) ходит по склонам у детенышей, а {npc:7040} и драконы вокруг них – элитные: используйте инкарцинатор на детеныше с краю и осматривайтесь перед каждым нападением."
-	["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, Volchan (60, a rare fire elemental) roams the hills east of {area:251}, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "",
+	["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, Volchan (60, a rare fire elemental) roams the hills east of {area:251}, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "На склонах к востоку от точки {area:251} найдите цель: {npc:7047}. Перед самой её гибелью используйте {item:12284}, затем заберите оставшуюся сущность.\nОсторожно: по склонам среди детёнышей ходит {npc:8981} (56-й уровень, редкий), а по холмам к востоку от точки {area:251} бродит Волхан (60, редкий огненный элементаль). Поблизости элитные противники: {npc:7040} и дракониды-змеелюды. Выберите для инкарцинатора детёныша с краю и осматривайтесь перед каждым боем.",
 
 	-- Step 37: Ruins of Thaurissan: Thaurissan Relics
 	-- {area:250} Ruins of Thaurissan
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
-	["{area:250}: Thaurissan Relics"] = "",
+	["{area:250}: Thaurissan Relics"] = "{area:250}: реликвии Тауриссана",
 	-- {area:251} Flame Crest · {npc:8978} Thauris Balgarr
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
-	["Gather twelve Thaurissan Relics in the ruins below {area:251}.\nCareful: watch for {npc:8978} (57, rare) in the western ruins."] = "",
+	["Gather twelve Thaurissan Relics in the ruins below {area:251}.\nCareful: watch for {npc:8978} (57, rare) in the western ruins."] = "Соберите двенадцать реликвий Тауриссана в руинах ниже точки {area:251}.\nОсторожно: в западной части руин бывает {npc:8978} (57, редкий).",
 
 	-- Step 38: Flame Crest
 	-- {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring · {zone:2482} Mount Hyjal
-	["Ends with {quest:4808} in {area:2255}, {zone:1452} (after {zone:2482}): keep it"] = "",
+	["Ends with {quest:4808} in {area:2255}, {zone:1452} (after {zone:2482}): keep it"] = "Не бросайте задание: цепочку завершает {quest:4808}. Место сдачи — {area:2255}, зона {zone:1452} (после зоны {zone:2482}).",
 
 	-- Step 39: Cyrus Therepentous
 	-- {npc:9459} Cyrus Therepentous · {item:10569} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt
 	-- plural, as words: Frenzied Black Drakes = {npc:9461} Frenzied Black Drake
-	["Approach {npc:9459}'s cave from the north-west slope and slip straight inside without pulling the Frenzied Black Drakes (54, elite) outside. Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "",
+	["Approach {npc:9459}'s cave from the north-west slope and slip straight inside without pulling the Frenzied Black Drakes (54, elite) outside. Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "Подойдите по северо-западному склону к пещере, где находится {npc:9459}, и сразу проскользните внутрь, не привлекая бесноватых черных драконов (54, элита) у входа. Откройте предмет {item:10569} из зоны {zone:1427}: внутри лежит {item:10575}. Ваш собеседник — {npc:9459}. Скажите, что принесли доказательство своих деяний, и сражаться с драконом не придётся.\nОсторожно: по холмам вокруг пещеры, где находится {npc:9459}, бродит Волхан (60, редкий огненный элементаль). Если он рядом, подождите, пока пройдёт.",
 	["Below ground"] = "Под землей",
 	-- {item:10575} Black Dragonflight Molt
 	["{item:10575}, from the hoard"] = "{item:10575}, из клада",
 
 	-- Step 41: A Taste of Flame
 	-- {npc:9461} Frenzied Black Drake
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:9461} is a level 54 elite: most classes solo it at level 56, but you may need help. Skip it if you are alone."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:9461} is a level 54 elite: most classes solo it at level 56, but you may need help. Skip it if you are alone."] = "Это элитные противники. Лучше соберите группу: поищите желающих выполнить задание вместе. {npc:9461} — элита 54-го уровня. Большинство классов справляются в одиночку на 56-м уровне, но вам может понадобиться помощь. Если вы одни, пропустите этот шаг.",
 
 	-- Step 43: Morgan's Vigil: Ogre Head On A Stick
 	-- {area:2418} Morgan's Vigil
-	["{area:2418}: Ogre Head On A Stick"] = "",
+	["{area:2418}: Ogre Head On A Stick"] = "{area:2418}: голова огра на палке",
 	-- {area:2418} Morgan's Vigil · {npc:9176} Gor'tesh · {area:249} Dreadmaul Rock
-	["Ride south to {area:2418} to turn in {npc:9176}'s head and take the quick follow-up back atop {area:249}."] = "",
+	["Ride south to {area:2418} to turn in {npc:9176}'s head and take the quick follow-up back atop {area:249}."] = "Езжайте на юг в {area:2418}. Сдайте голову огра по имени {npc:9176} и возьмите короткое продолжение: нужно вернуться на вершину точки {area:249}.",
 
 	-- Step 44: Dreadmaul Rock summit
 	-- {area:249} Dreadmaul Rock
-	["{area:249} summit"] = "",
+	["{area:249} summit"] = "{area:249}: вершина",
 	-- {object:160840} Soft Dirt Mound · {area:249} Dreadmaul Rock · {area:2418} Morgan's Vigil
-	["The {object:160840} waits at the top of {area:249}, north of {area:2418}."] = "",
+	["The {object:160840} waits at the top of {area:249}, north of {area:2418}."] = "{object:160840} находится на вершине точки {area:249}, к северу от точки {area:2418}.",
 
 	-- Step 45: Morgan's Vigil
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
-	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "",
+	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "Вернитесь на юг в {area:2418}, где вас ждёт {npc:9177}. Затем летите прямо на север в {zone:1455}, откуда отправитесь в Чумные земли.",
 
 	-- Step 46: Burning Steppes: FIFTY! YEP!
 	-- {quest:4283} FIFTY! YEP! · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
-	["Optional: if you took {quest:4283} and want to finish the remaining Blackrock Medallions before leaving the Steppes, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can fly straight north to {zone:1455} at any time."] = "",
+	["Optional: if you took {quest:4283} and want to finish the remaining Blackrock Medallions before leaving the Steppes, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can fly straight north to {zone:1455} at any time."] = "Необязательно: если вы взяли {quest:4283} и хотите добрать медальоны Черной горы до ухода из степей, охотьтесь по кругу на воргов 51–54-го уровня. На центральных равнинах водятся слюнявые пепельные ворги (53–54; от 63.1,54.3 до 72.4,46.9), к востоку от точки {area:2418} — пепельные ворги (51–52; от 84.1,60.6 до 89.3,50.7). Держитесь подальше от лагерей Черной горы на севере и драконов чёрной стаи на юго-западе и дальнем востоке. В любой момент можете полететь прямо на север в {zone:1455}.",
 	-- {item:11467} Blackrock Medallion
 	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
-	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
+	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "{item:11467}: выпадает с пепельных воргов и слюнявых пепельных воргов на юге и востоке Пылающих степей.",
 
 	-- Step 47: Morgan's Vigil: FIFTY! YEP!
 	-- {npc:9177} Oralius
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion
-	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "",
+	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "Прежде чем лететь на север, сдайте пятьдесят медальонов Черной горы. Их ждёт {npc:9177}.",
 
 	-- Step 48: Fly to Ironforge
 	-- {area:1537} Ironforge · {zone:1423} Eastern Plaguelands
-	["Fly north to {area:1537} for the Western and {zone:1423}."] = "",
+	["Fly north to {area:1537} for the Western and {zone:1423}."] = "Летите на север в {area:1537}. Дальше по маршруту — Западные Чумные земли и {zone:1423}.",
 
 	-- Step 49: Royal Historian Archesonus
 	-- {object:171709} High Seat

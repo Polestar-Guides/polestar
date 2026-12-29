@@ -12,47 +12,47 @@ return {
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
-	["Back from {zone:2482} in {area:2255}: {npc:11118}'s mail went astray in the hills east of town, where the Ice Thistle yetis carry it off."] = "",
+	["Back from {zone:2482} in {area:2255}: {npc:11118}'s mail went astray in the hills east of town, where the Ice Thistle yetis carry it off."] = "После зоны {zone:2482} вы снова в городе {area:2255}. {npc:11118} недосчиталась почты: её утащили йети Ледополоха в холмах к востоку от города.",
 
 	-- Step 2: Everlook
 	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
-	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "{npc:10307} выдаёт {quest:969}. Возьмите задание, прежде чем ехать на восток и на юг.",
 
 	-- Step 3: Missing Mail
 	-- {item:258323} Missing Mail
-	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "В холмах к востоку от Круговзора убивайте йети Ледополоха: с них выпадает {item:258323}.",
 
 	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
 	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "Из города {area:2255} езжайте на юг, затем вдоль северного края ущелья {area:2249}. Соберите {item:12334} (4 шт.). Держитесь подальше от великанов и хранителей Ледяного Молота в глубине ущелья (элита, уровни 59–60).",
 	-- {item:12334} Frostmaul Shards
-	["{item:12334}, northern lip of the gorge"] = "",
+	["{item:12334}, northern lip of the gorge"] = "{item:12334}, северный край ущелья",
 
 	-- Step 5: Everlook hand-ins
 	-- {area:2255} Everlook
-	["{area:2255} hand-ins"] = "",
+	["{area:2255} hand-ins"] = "{area:2255}: сдача заданий",
 
 	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Летите сюда: {area:541}",
 	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "Летите напрямую: {area:2255} → {area:541} (зона {zone:1449}). Оттуда ведёт путь в {zone:1451}.",
 	["Maethrya, the Alliance flight master"] = "Маэтрия, распорядитель полётов Альянса",
 
 	-- Step 7: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "Летите по маршруту «{area:541}» (зона {zone:1449}). Оттуда ведёт путь в {zone:1451}.",
 
 	-- Step 8: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "В зону {zone:1451}",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "",
+	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "От точки «{area:541}» езжайте на запад к перевалу на северо-западе кратера. Через него вы попадёте в {zone:1451}.",
 
 	-- Step 9: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
-	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "",
+	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "Перевал выводит на {area:3077}, там стоит {npc:13220}.",
 
 	-- Step 12: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
@@ -60,18 +60,18 @@ return {
 	-- {npc:15183} Geologist Larksbane
 	["{npc:15183}: the tablet fragments come from the Twilight dig"] = "{npc:15183}: фрагменты табличек добываются на раскопках Сумеречного Молота",
 	-- {npc:15306} Bor Wildmane
-	["{npc:15306}: his Twilight texts come from the dig"] = "",
+	["{npc:15306}: his Twilight texts come from the dig"] = "{npc:15306}: сумеречные тексты для него ищите на раскопках",
 
 	-- Step 13: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}: убивайте их по пути",
 	-- {npc:15185} Brood of Nozdormu
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "",
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Земляные сокрушители роются в дюнах к северо-западу от крепости. Скорпиды-камнехвосты и песчаные пауки бродят по всей округе.\nОсторожно: на юго-западе, около 21,82, вход в Пещеры Времени охраняют драконы {npc:15185} (элита, уровень 62). Не приближайтесь.",
 
 	-- Step 14: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
-	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "",
+	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Вернитесь в {area:3425}. {npc:15189} стоит наверху в своём доме. Зайдите внутрь и поднимитесь: стрелка не различает этажи.",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189} – наверху",
 
@@ -87,7 +87,7 @@ return {
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
 	["{npc:15190}, upstairs beside {npc:15189}"] = "{npc:15190} – наверху, рядом с {npc:15189}",
 	-- {npc:15181} Commander Mar'alith
-	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "",
+	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "{npc:15181} (с уровня 58): лагерь Бронзоборода посетите позже, по пути на юг",
 
 	-- Step 17: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
@@ -95,7 +95,7 @@ return {
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
 	-- plural, as words: Dust Stormers = {npc:11744} Dust Stormer · Desert Rumblers = {npc:11746} Desert Rumbler · Twilight Avengers = {npc:11880} Twilight Avenger · Twilight Flamereavers = {npc:15201} Twilight Flamereaver
 	-- was: ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait."] = "Раскопки культа Сумеречного Молота занимают северо-западный угол: фрагменты табличек лежат на земле, их также носят пылевихри и пустынные грохотуны. С любого культиста может упасть {item:20404}: сохраните двадцать – десять для персонажа {npc:15306} и десять позже для персонажа {npc:15194}.\nОсторожно: добывайте тексты с мстителей и геолордов из культа Сумеречного Молота; не трогайте пламехватов из культа Сумеречного Молота (60) и не подходите к входу в улей, где ждут элитные мобы ({area:2742}, 59-60)."
-	["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait.\nThe {area:2742} silithids sometimes drop {quest:8308}: keep it for Bronzebeard's Encampment in the south."] = "",
+	["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait.\nThe {area:2742} silithids sometimes drop {quest:8308}: keep it for Bronzebeard's Encampment in the south."] = "Весь северо-западный угол занимают раскопки Сумеречного Молота. Фрагменты таблички лежат на земле и выпадают с пылевых буревиков и пустынных грохотунов. С любого культиста может выпасть {item:20404}. Оставьте двадцать текстов: десять примет {npc:15306}, а позже ещё десять — {npc:15194}.\nОсторожно: собирайте тексты с сумеречных мстителей и геолордов. Не трогайте сумеречных огнехватов (60) и не приближайтесь ко входу в {area:2742}: там ждут элитные противники 59–60-го уровня.\nС силитидов в локации {area:2742} иногда выпадает {quest:8308}. Сохраните письмо для лагеря Бронзоборода на юге.",
 	["Twilight's Hammer cultists"] = "Культисты Сумеречного Молота",
 	-- plural, as words: Twilight Tablet Fragments = {item:20378} Twilight Tablet Fragment
 	["Twilight Tablet Fragments"] = "Фрагменты Сумеречной таблички",
@@ -103,11 +103,11 @@ return {
 	["Ten more for {quest:8323}"] = "Еще десять для задания «{quest:8323}»",
 
 	-- Step 19: Southwind Village
-	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "",
+	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "Истерзанные друиды и часовые бродят по разрушенной деревне к востоку от крепости.",
 
 	-- Step 20: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
-	["Ride north-east to {npc:13220} at {area:3077}."] = "",
+	["Ride north-east to {npc:13220} at {area:3077}."] = "Езжайте на северо-восток. Ваша цель — {area:3077}, там вас ждёт {npc:13220}.",
 
 	-- Step 21: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
@@ -117,7 +117,7 @@ return {
 
 	-- Step 22: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
-	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "{quest:6844}: оставьте до конца гайда, когда посетите {area:2361} (зона {area:493})",
 
 	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
@@ -131,14 +131,14 @@ return {
 
 	-- Step 25: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
-	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "",
+	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "Выпадает с силитида в локации {area:2742}. В лагере Бронзоборода письмо примет {npc:15170}.",
 
 	-- Step 27: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	-- was: ["Careful: the Twilight Keepers are level 60, a level or two over you: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "Осторожно: Сумеречные хранители 60 уровня, на уровень-два выше вас: сначала перебейте культистов вокруг каждого и сражайтесь с хранителем при полном здоровье.\n{npc:11803} занимает лагерь культистов на дальнем юго-западе."
-	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "",
+	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "Осторожно: хранители из культа Сумеречного Молота 60-го уровня. Сначала убейте культистов вокруг каждого хранителя и полностью восстановите здоровье перед боем с ним.\n{npc:11803} командует лагерем культистов на крайнем юго-западе.",
 
 	-- Step 28: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "Езжайте на север вдоль западного края к небольшому лагерю Майны.\nОсторожно: Майна 60 уровня: сначала зачистите ее лагерь и сражайтесь с ней при полном здоровье.",
@@ -157,13 +157,13 @@ return {
 
 	-- Step 32: Fly to Moonglade
 	-- {area:493} Moonglade
-	["Fly to {area:493}"] = "",
+	["Fly to {area:493}"] = "Перелёт: {area:493}",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
-	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "Летите на север, пункт назначения — {area:493}. Затем перелетите в город {zone:1457}, где после 60-го уровня останется сдать последние задания.",
 
 	-- Step 33: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
-	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "{area:2361}: у южной окраины стоит {npc:11939}, а восточнее, в самом поселении, — {npc:11801}.",
 
 	-- Step 34: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
@@ -171,17 +171,17 @@ return {
 
 	-- Step 36: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
-	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "{quest:4902} — принимает {npc:3516}, город {zone:1457}",
 
 	-- Step 40: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm
-	["{npc:3516}, upstairs"] = "",
+	["{npc:3516}, upstairs"] = "{npc:3516} — наверху",
 
 	-- Step 41: Level 60
 	["Level 60"] = "60-й уровень",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
-	["{area:3425}'s last hand-ins can leave a player who followed only this route short of 60 (up to about a level for the slowest; most players less).\nWith a group: run the {area:2057} dungeon or the {area:2279} dungeon, in the Plaguelands by {area:3197} and {area:2268}.\nAlone: the Twilight's Hammer camps of {zone:1451}'s north-west (Twilight Avengers 57-59 and Geolords 58-60; leave the Flamereavers, 60) and the Stonelash Flayers and Rock Stalkers (57-59) around {area:3425} are at your level. {area:3425}'s repeatable quests open only at 60."] = "",
+	["{area:3425}'s last hand-ins can leave a player who followed only this route short of 60 (up to about a level for the slowest; most players less).\nWith a group: run the {area:2057} dungeon or the {area:2279} dungeon, in the Plaguelands by {area:3197} and {area:2268}.\nAlone: the Twilight's Hammer camps of {zone:1451}'s north-west (Twilight Avengers 57-59 and Geolords 58-60; leave the Flamereavers, 60) and the Stonelash Flayers and Rock Stalkers (57-59) around {area:3425} are at your level. {area:3425}'s repeatable quests open only at 60."] = "{area:3425}: если вы шли только этим маршрутом, даже после сдачи последних заданий до 60-го уровня может не хватить опыта. У тех, кто набирал его медленнее всего, — примерно до целого уровня, у большинства — меньше.\nВ группе: пройдите подземелье {area:2057} или {area:2279}. Оба в Чумных землях; ближайшие ориентиры — {area:3197} и {area:2268} соответственно.\nВ одиночку: в зоне {zone:1451} на северо-западе есть лагеря Сумеречного Молота. Там вам по уровню сумеречные мстители (57–59) и сумеречные геолорды (58–60); огнеходов (60) не трогайте. Подойдут и камнехвостые живодеры со скальными пауками-скакунами (57–59); ориентир — {area:3425}. Повторяемые задания в локации {area:3425} доступны только с 60-го уровня.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Andorhal"] = "Андорал",

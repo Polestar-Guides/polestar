@@ -8,47 +8,47 @@
 return {
 	-- Step 1: Sealed Crate
 	-- {object:1561} Sealed Crate · {npc:294} Marshal Haggard · {area:88} Eastvale Logging Camp
-	["The {object:1561} stands in the Canal District (where you finished the previous Legend of Stalvan clue): take the trail east to {npc:294} at {area:88}."] = "",
+	["The {object:1561} stands in the Canal District (where you finished the previous Legend of Stalvan clue): take the trail east to {npc:294} at {area:88}."] = "{object:1561} стоит в районе каналов, где вы нашли предыдущую зацепку по заданию «Легенда о Сталване». Продолжайте поиски на востоке: на лесопилке {area:88} вас ждёт {npc:294}.",
 
 	-- Step 2: Eastvale Logging Camp
 	-- {zone:1453} Stormwind · {area:88} Eastvale Logging Camp · {npc:294} Marshal Haggard
-	["Follow the road east out of {zone:1453} to {area:88}: {npc:294} stands south of the camp, and his chest sits right beside him."] = "",
+	["Follow the road east out of {zone:1453} to {area:88}: {npc:294} stands south of the camp, and his chest sits right beside him."] = "Из города {zone:1453} идите по дороге на восток до лагеря {area:88}. {npc:294} стоит к югу от лагеря, а его сундук — прямо рядом с ним.",
 	-- {item:921} A Faded Journal Page · {object:1562} Marshal Haggard's Chest
-	["{item:921}, from {object:1562}"] = "",
+	["{item:921}, from {object:1562}"] = "{item:921} лежит внутри: откройте {object:1562}",
 	-- {npc:273} Tavernkeep Smitts · {area:42} Darkshire
-	["For {npc:273} in {area:42}"] = "",
+	["For {npc:273} in {area:42}"] = "Передайте получателю: {npc:273}, город {area:42}",
 
 	-- Step 3: Fly to Darkshire from Lakeshire
 	-- {area:42} Darkshire · {area:69} Lakeshire
-	["Fly to {area:42} from {area:69}"] = "",
+	["Fly to {area:42} from {area:69}"] = "Маршрут полета: {area:69} → {area:42}",
 	-- {zone:1433} Redridge Mountains · {area:69} Lakeshire · {area:42} Darkshire
-	["Follow the road east into {zone:1433} to {area:69} and fly south-west to {area:42}."] = "",
+	["Follow the road east into {zone:1433} to {area:69} and fly south-west to {area:42}."] = "Идите по дороге на восток в зону {zone:1433} до города {area:69}, затем летите на юго-запад в город {area:42}.",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Распорядитель полетов: {area:69}",
 
 	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
-	["Fly to {area:42}"] = "",
+	["Fly to {area:42}"] = "Летите в город {area:42}",
 	-- {zone:1453} Stormwind · {area:42} Darkshire · {zone:1434} Stranglethorn Vale
-	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "",
+	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "Из города {zone:1453} летите в город {area:42}, затем направляйтесь на юг в зону {zone:1434}.",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Распорядитель полетов: {zone:1453}",
 
 	-- Step 5: Darkshire: The Legend of Stalvan
 	-- {npc:273} Tavernkeep Smitts · {npc:264} Commander Althea Ebonlocke · {npc:267} Clerk Daltry
-	["{npc:273} waits in the Scarlet Raven Tavern, {npc:264} outside the town hall, and {npc:267} inside it."] = "",
+	["{npc:273} waits in the Scarlet Raven Tavern, {npc:264} outside the town hall, and {npc:267} inside it."] = "{npc:273} ждёт в таверне «Алый ворон», {npc:264} — снаружи у ратуши, а {npc:267} — внутри.",
 	-- {npc:315} Stalvan Mistmantle · {area:1098} Manor Mistmantle · {area:42} Darkshire
-	["{npc:315} waits in {area:1098}, just north of {area:42}"] = "",
+	["{npc:315} waits in {area:1098}, just north of {area:42}"] = "{npc:315} ждёт в местности {area:1098}, чуть севернее города {area:42}",
 
 	-- Step 6: Manor Mistmantle
 	-- {area:42} Darkshire · {npc:315} Stalvan Mistmantle
-	["Just north of {area:42}, {npc:315} (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor."] = "",
+	["Just north of {area:42}, {npc:315} (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor."] = "Чуть севернее города {area:42} перед усадьбой на холме ходит {npc:315} (32). Подойдите с южной дороги и выманите его к себе, подальше от высокоуровневых ночных охотников к северу от усадьбы.",
 	-- {item:3629} Mistmantle Family Ring · {npc:315} Stalvan Mistmantle
-	["{item:3629}, from {npc:315}"] = "",
+	["{item:3629}, from {npc:315}"] = "{item:3629}: убейте {npc:315} и заберите кольцо",
 
 	-- Step 7: Madame Eva
 	-- {area:42} Darkshire · {npc:265} Madame Eva · {zone:1434} Stranglethorn Vale
-	["Back south into {area:42} to hand the ring to {npc:265}, then follow the road south into {zone:1434}."] = "",
+	["Back south into {area:42} to hand the ring to {npc:265}, then follow the road south into {zone:1434}."] = "Вернитесь на юг в город {area:42}: кольцо примет {npc:265}. Затем идите по дороге на юг в зону {zone:1434}.",
 
 	-- Step 8: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -58,18 +58,18 @@ return {
 	-- {zone:1431} Duskwood · {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:738} Private Thorsen · {quest:215} Jungle Secrets · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen's Agents = {npc:775} Kurzen's Agent
 	-- was: ["Take the road north; the camp sits in the hills to the west.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "Идите по дороге на север; лагерь – в холмах к западу.\n{npc:738} предлагает задание {quest:215}, только пока находится вне лагеря: примерно раз в полчаса он спускается по тропе к дороге, где на него из засады нападают двое посланников Курцена. Помогите ему убить их и сразу возьмите задание, пока он не ушел обратно наверх. Его там нет? Оставьте задание: гайд пропустит и {quest:200}, которое из него следует."
-	["Take the road south from {zone:1431}; the {area:99} sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing {area:101}.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "",
+	["Take the road south from {zone:1431}; the {area:99} sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing {area:101}.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "Из зоны {zone:1431} идите по дороге на юг. Чуть западнее дороги, на холмах, стоит {area:99}. Сначала возьмите задания здесь, затем чуть южнее выполните первые охотничьи задания Эрнестуэя и только потом зачистите {area:101}.\n{npc:738} дает задание «{quest:215}» только вне лагеря. Примерно раз в полчаса он спускается по тропе к дороге, где на него из засады нападают два агента Курцена. Помогите ему убить их и сразу возьмите задание, пока он не пошел обратно наверх. Не нашли его? Пропустите: следующее задание цепочки, «{quest:200}», гайд тоже пропускает.",
 	-- {npc:738} Private Thorsen
 	["{npc:738}, at the foot of the path"] = "{npc:738} – у подножия тропы",
 	-- {npc:469} Lieutenant Doren
 	["{npc:469}, in the hut"] = "{npc:469} – в хижине",
 	-- {npc:469} Lieutenant Doren · {quest:200} Bookie Herod · {area:101} Kurzen's Compound
-	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}"] = "",
+	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}"] = "{npc:469}: записи для задания «{quest:200}» лежат на окраине локации {area:101}",
 	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:770}: for {npc:773} in {area:35}, on the way south"] = "",
+	["{npc:770}: for {npc:773} in {area:35}, on the way south"] = "{npc:770}: получатель — {npc:773}, место — {area:35}, по пути на юг",
 
 	-- Step 10: Nesingwary's Expedition
-	["South along the road; the hunters' tents stand just west of it."] = "",
+	["South along the road; the hunters' tents stand just west of it."] = "Идите по дороге на юг. Палатки охотников стоят чуть западнее дороги.",
 
 	-- Step 11: Young tigers and panthers
 	["Young tigers and panthers"] = "Молодые тигры и пантеры",
@@ -82,56 +82,56 @@ return {
 
 	-- Step 16: Ajeck Rouack
 	-- {area:35} Booty Bay
-	["The elder tigers come on the loop north from {area:35}"] = "",
+	["The elder tigers come on the loop north from {area:35}"] = "На старых тигров поохотитесь на круге к северу от локации {area:35}",
 
 	-- Step 17: Panthers and looted crate
-	["Panthers and looted crate"] = "",
-	["Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there."] = "",
+	["Panthers and looted crate"] = "Пантеры и разграбленный ящик",
+	["Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there."] = "Пантеры бродят по полянам к западу от лагеря, в сторону побережья. Там же, на опушке, лежит разграбленный ящик.",
 	-- {item:4614} Pendant of Myzrael
 	-- was: ["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: four levels over you, leave him unless you are grouped"] = "Барабуль (37, редкий) на побережье к западу от лагеря роняет предмет {item:4614}: он на четыре уровня выше вас, не трогайте его без группы"
-	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: leave him unless you are grouped"] = "",
+	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: leave him unless you are grouped"] = "На побережье к западу от лагеря обитает Барабуль (37-й уровень, редкий). С него падает {item:4614}. Без группы не трогайте его",
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words)
-	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
+	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "{object:661516} — разграбленный ящик к западу от лагеря Эрнестуэя. Задание на второй круг по Тернистой долине",
 
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
-	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
+	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "Идите по главной дороге на юг через все джунгли. Цель — {area:35}. Привяжите камень возвращения в таверне: в конце этого круга он вернет вас сюда с севера джунглей, а в конце второго пригодится снова, после зоны {zone:1443}.",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, by the bank; inside"] = "{npc:2495} – у банка; внутри",
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, внутри",
 	-- {npc:6807} Innkeeper Skindle · {object:56910} The Salty Sailor Tavern
-	["{npc:6807}, {object:56910}; upstairs"] = "",
+	["{npc:6807}, {object:56910}; upstairs"] = "{object:56910}: наверху вас ждет {npc:6807}",
 	-- {npc:2832} Nixxrax Fillamug · {object:56910} The Salty Sailor Tavern
 	["{npc:2832}, in the {object:56910}; upstairs"] = "{npc:2832} – {object:56910}; наверху",
 	-- {npc:773} Krazek · {npc:770} Corporal Kaleb
-	["{npc:773}, upstairs: from {npc:770}"] = "",
+	["{npc:773}, upstairs: from {npc:770}"] = "{npc:773} ждет наверху. Задание дал {npc:770}",
 	-- {npc:773} Krazek · {npc:738} Private Thorsen · {area:99} Rebel Camp
-	["{npc:773}: for {npc:738} at the {area:99}, at the end of this loop"] = "",
+	["{npc:773}: for {npc:738} at the {area:99}, at the end of this loop"] = "{npc:773}: в конце этого круга вернитесь в {area:99}. Получатель — {npc:738}",
 	-- {npc:773} Krazek
-	["{npc:773}: Nesingwary's camp, on the way back north"] = "",
+	["{npc:773}: Nesingwary's camp, on the way back north"] = "{npc:773}: загляните в лагерь Эрнестуэя на обратном пути на север",
 	-- {npc:737} Kebok
-	["{npc:737}, in the tavern: for the second Stranglethorn loop"] = "",
+	["{npc:737}, in the tavern: for the second Stranglethorn loop"] = "{npc:737} в таверне: задание на второй круг по Тернистой долине",
 	-- {npc:2496} Baron Revilgaz
 	["{npc:2496}, upstairs in the tavern"] = "{npc:2496} – наверху в таверне",
 	-- {npc:250660} The Baron · {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Agents = {npc:260429} Venture Co. Agent
-	["{npc:250660}'s next errand sends you into the Venture Co. house at {area:37}, among Venture Co. Agents (39): leave it."] = "",
+	["{npc:250660}'s next errand sends you into the Venture Co. house at {area:37}, among Venture Co. Agents (39): leave it."] = "{npc:250660} даст следующее поручение: зайти в дом Торговой компании в районе {area:37}, где стоят агенты Торговой компании (39-й уровень). Пропустите его.",
 
 	-- Step 20: Stranglethorn Vale: kill these as you meet them
 	-- {zone:1434} Stranglethorn Vale
 	["{zone:1434}: kill these as you meet them"] = "{zone:1434}: убивайте их по пути",
 	-- {area:35} Booty Bay
-	["Head north out of {area:35} into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["Head north out of {area:35} into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "От локации {area:35} идите на север, к холмам юго-западнее лагеря Эрнестуэя. Там охотьтесь на старых тигров и ящеров.\nОсторожно: рядом с тиграми стоят лагеря троллей. Если неосторожно выманить противника, тролли могут вступить в бой.\nОсторожно: в гнезде ящеров есть молодняк. Если нападете на взрослых, молодые ящеры тоже вступят в бой.",
 
 	-- Step 21: River crocolisks
 	["River crocolisks"] = "Речные кроколиски",
 	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk
-	["River Crocolisks (30-31) swim the river right beside Nesingwary's camp."] = "",
+	["River Crocolisks (30-31) swim the river right beside Nesingwary's camp."] = "Речные кроколиски (30–31-й уровень) плавают в реке у самого лагеря Эрнестуэя.",
 
 	-- Step 22: Nesingwary's Expedition
 	-- {npc:773} Krazek · {quest:201} Investigate the Camp · {npc:716} Barnil Stonepot · {item:2755} Green Hills of Stranglethorn
-	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
+	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "{npc:773} дал задание «{quest:201}»: достаточно осмотреться у палаток охотников. {npc:716} собирает книгу «{item:2755}». По мере сбора объединяйте страницы в главы.",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: просто осмотритесь в лагере охотников",
 	-- {npc:729} Sin'Dall
@@ -144,41 +144,41 @@ return {
 	-- {area:101} Kurzen's Compound · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen Elites = {npc:939} Kurzen Elite
 	-- was: ["The Kurzen rebels hold the camp east of the {area:99}; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "Повстанцы Курцена занимают лагерь к востоку от места {area:99}; действуйте по его внешнему краю, где стоят партизаны и целители Курцена, и обыскивайте ящики с припасами у палаток. Записи для задания «{quest:200}» лежат в хижине в западной части лагеря. Осторожно: элитные бойцы и знахари Курцена (36) удерживают восточную половину лагеря у пещеры: держитесь западной стороны."
-	["North-east to {area:101}: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "",
+	["North-east to {area:101}: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "Идите на северо-восток в {area:101}. Зачищайте западную окраину, где стоят бойцы джунглей и знахари, и обыщите ящики с припасами у палаток. Записи для задания «{quest:200}» лежат в хижине в западной части лагеря. Осторожно: восточную половину лагеря у пещеры охраняют гвардейцы и колдуны Курцена (36-й уровень). Держитесь западной стороны.",
 	-- {object:287} Bookie Herod's Records
-	["{object:287}, in the hut"] = "",
-	["The strongbox is deeper in, by the cave: on the second loop (04b)"] = "",
+	["{object:287}, in the hut"] = "{object:287} — в хижине",
+	["The strongbox is deeper in, by the cave: on the second loop (04b)"] = "Сейф стоит в глубине лагеря, у пещеры. Вернитесь за ним на втором круге (04b)",
 	-- {item:2633} Jungle Remedy
-	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "",
+	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "{item:2633} падает со знахарей Курцена на западной окраине",
 	-- {item:2634} Venom Fern Extract · {object:263} Kurzen Supplies
 	["{item:2634}, from a {object:263} crate"] = "{item:2634}: из ящика ({object:263})",
 
 	-- Step 24: Rebel Camp
 	-- {npc:738} Private Thorsen · {area:99} Rebel Camp
-	["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "",
+	["{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "{area:99}: обычно {npc:738} стоит у хижин, на верхнем конце тропы. Время от времени он спускается по ней к дороге и возвращается (около восьми минут туда и обратно). Если его нет там, куда указывает стрелка, поищите на тропе.",
 	-- {npc:738} Private Thorsen
-	["{npc:738}: at the top of the path by the huts, or on his walk down it"] = "",
+	["{npc:738}: at the top of the path by the huts, or on his walk down it"] = "{npc:738} стоит наверху у хижин или спускается по тропе",
 
 	-- Step 25: The Savage Coast
 	-- {area:99} Rebel Camp · {area:301} The Savage Coast · {area:310} Crystalvein Mine
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["Follow the northern jungle south-west from {area:99} to the {area:301}: the Crystal Spine Basilisks around the {area:310} drop the shards, and the haunted island lies just off the coast south-west of the mine (just reach its edge). Careful: its Lesser Water Elementals are 36-37: don't stay."] = "",
+	["Follow the northern jungle south-west from {area:99} to the {area:301}: the Crystal Spine Basilisks around the {area:310} drop the shards, and the haunted island lies just off the coast south-west of the mine (just reach its edge). Careful: its Lesser Water Elementals are 36-37: don't stay."] = "От локации {area:99} идите через северную часть джунглей на юго-запад. Цель — {area:301}. Осколки падают с хрустальных василисков в районе {area:310}. Остров с привидениями находится недалеко от берега, к юго-западу от шахты. Достаточно добраться до края острова. Осторожно: малые элементали воды здесь 36–37-го уровня. Не задерживайтесь.",
 	["The haunted island"] = "Остров духов",
 
 	-- Step 26: Booty Bay
 	-- {area:35} Booty Bay
-	["Hearth back to {area:35}."] = "",
+	["Hearth back to {area:35}."] = "Используйте камень возвращения. Место назначения — {area:35}.",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, inside"] = "{npc:2495}, внутри",
 	-- {npc:2495} Drizzlik
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
-	["{npc:2495}: the Snapjaw Crocolisks, on the second loop"] = "",
+	["{npc:2495}: the Snapjaw Crocolisks, on the second loop"] = "{npc:2495}: на втором круге поохотьтесь на кроколисков-хрустогрызов",
 	-- {npc:773} Krazek
 	["{npc:773}, upstairs"] = "{npc:773}, наверху",
 	-- {npc:737} Kebok
 	["{npc:737}'s Bloodscalp ears wait for the second Stranglethorn loop: keep the quest."] = "Уши Кровавого Скальпа для NPC {npc:737} ждут второго круга по Тернистой долине: сохраните задание.",
 	-- {npc:2496} Baron Revilgaz
-	["{npc:2496}: the water elementals rise around the haunted island, on the second loop"] = "",
+	["{npc:2496}: the water elementals rise around the haunted island, on the second loop"] = "{npc:2496}: на втором круге ищите элементалей воды вокруг острова с привидениями",
 
 	-- Step 27: Fly to Stormwind
 	-- {zone:1453} Stormwind

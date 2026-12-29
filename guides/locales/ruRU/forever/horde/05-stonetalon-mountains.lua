@@ -8,10 +8,10 @@
 return {
 	-- Step 1: Taskmaster Fizzule
 	-- {area:382} Sludge Fen · {item:8051} Flare Gun
-	["On the way north from Seereth's camp, the Venture Co. tower is north of the {area:382}, east of the road. Fizzule attacks anyone who comes near without the signal: two flares from {item:8051}, then a /salute."] = "",
-	["/salute at Fizzule"] = "",
+	["On the way north from Seereth's camp, the Venture Co. tower is north of the {area:382}, east of the road. Fizzule attacks anyone who comes near without the signal: two flares from {item:8051}, then a /salute."] = "Идите на север от лагеря Сирит. Башня Торговой компании стоит к востоку от дороги, севернее места {area:382}. Физзул атакует любого, кто приблизится без сигнала: сначала два выстрела из предмета «{item:8051}», затем /salute.",
+	["/salute at Fizzule"] = "Выберите Физзула и выполните /salute",
 	-- {quest:2478} Mission: Possible But Not Probable
-	["{quest:2478} is for level 23 or more: the tower's drones are 25 and Gallywix a 23 elite. Do it when you can, with a group, from the Class guide Poisons (Horde)."] = "",
+	["{quest:2478} is for level 23 or more: the tower's drones are 25 and Gallywix a 23 elite. Do it when you can, with a group, from the Class guide Poisons (Horde)."] = "Задание {quest:2478} рассчитано на уровень 23 и выше: рабочие в башне — 25-го уровня, а Галливикс — элитный противник 23-го уровня. Когда сможете, соберите группу и выполните задание по классовому гайду «Яды (Орда)».",
 
 	-- Step 2: Kadrak
 	-- {zone:1413} Barrens · {npc:8582} Kadrak · {area:1703} Mor'shan Rampart · {zone:1440} Ashenvale
@@ -21,19 +21,19 @@ return {
 	-- {zone:1440} Ashenvale
 	["Into {zone:1440}"] = "В зону {zone:1440}",
 	-- {area:431} Splintertree Post
-	["The road north to {area:431}"] = "",
+	["The road north to {area:431}"] = "Дорога на север: {area:431}",
 
 	-- Step 4: Splintertree Post
 	-- {area:431} Splintertree Post · {npc:12696} Senani Thunderheart · {area:428} Night Run · {npc:12867} Kuray'bin · {quest:6503} Ashenvale Outrunners · {zone:1440} Ashenvale
 	-- was: ["{area:431} is just north up the road. Coming in from the south, the flight master and {npc:12696}'s hunt board at {area:428} come first, then the vendors. {npc:12867} at the lumber camp offers Ashenvale Outrunners: leave it for the next {zone:1440} visit, at 26."] = "{area:431} – чуть севернее по дороге. Если идти с юга, сначала будут распорядитель полетов и доска охоты NPC {npc:12696} ({area:428}), затем торговцы. {npc:12867} в лагере лесорубов предлагает «Вестницы Ясеневого леса»: оставьте это задание до следующего визита в зону {zone:1440}, на 26-м уровне."
-	["{area:431} is just north up the road. Coming in from the south, the flight master and {npc:12696}'s hunt board at {area:428} come first, then the vendors. {npc:12867} at the lumber camp offers {quest:6503}: leave it for the next {zone:1440} visit, at 26."] = "",
+	["{area:431} is just north up the road. Coming in from the south, the flight master and {npc:12696}'s hunt board at {area:428} come first, then the vendors. {npc:12867} at the lumber camp offers {quest:6503}: leave it for the next {zone:1440} visit, at 26."] = "{area:431} — чуть севернее по дороге. Если входить с юга, сначала будет {area:428}: там находятся распорядитель полетов и доска охотничьих заданий, за которую отвечает {npc:12696}. Торговцы стоят дальше. В лесозаготовительном лагере {npc:12867} даёт {quest:6503}. Оставьте задание до следующего посещения зоны {zone:1440} на 26-м уровне.",
 	-- {npc:12696} Senani Thunderheart · {zone:1440} Ashenvale
 	["{npc:12696}'s hunt targets Ursangous and Shadumbra are for the next {zone:1440} visit, at 26; Sharptalon (31) only from level 30."] = "Цели охоты NPC {npc:12696} Топтыжень и Тенумбра – для следующего визита в зону {zone:1440}, на 26-м уровне; Острокоготь (31) – только с 30-го уровня.",
 
 	-- Step 5: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "{quest:6503} (23–24) — ночные эльфийки, которые бродят по лесу к юго-западу от лесозаготовительного лагеря. Держитесь западнее маршрута Острокогтя и отлученных друидов-сноведцев, обитающих дальше к юго-востоку. Остерегайтесь скрытых разведчиц.",
 
 	-- Step 6: Warsong lumber camp
 	["Warsong lumber camp"] = "Лесозаготовки Песни Войны",
@@ -55,7 +55,7 @@ return {
 	-- {zone:1440} Ashenvale · {area:415} Astranaar · {area:2897} Zoram'gar Outpost · {area:414} Zoram Strand · {npc:12719} Marukai · {npc:12717} Muglash · {npc:12863} Warsong Runner
 	["Head west along the main road across {zone:1440}, past {area:415} (Alliance: keep to the road), to the coast. {area:2897} is on the {area:414} in the north-west: {npc:12719} and {npc:12717} stand around it, the {npc:12863} beside the flight master. Its other quests, Thistlefur's among them, are for the next visit, at 26."] = "Идите на запад по главной дороге через зону {zone:1440}, мимо места {area:415} (Альянс: держитесь дороги), к побережью. {area:2897} – {area:414} на северо-западе: вокруг стоят {npc:12719} и {npc:12717}, а {npc:12863} – рядом с распорядителем полетов. Остальные задания там, включая задания про Чертополохов, – для следующего визита, на 26-м уровне.",
 	-- {npc:12717} Muglash
-	["{npc:12717}: take it last, his escort starts at once"] = "",
+	["{npc:12717}: take it last, his escort starts at once"] = "{npc:12717}: возьмите его задание последним — сопровождение начнётся сразу",
 
 	-- Step 10: Vorsha the Lasher
 	-- {npc:12717} Muglash · {npc:12940} Vorsha the Lasher · {npc:12719} Marukai
@@ -74,7 +74,7 @@ return {
 	["Fly to {area:1637}"] = "Летите сюда: {area:1637}",
 	-- {area:1637} Orgrimmar · {area:2897} Zoram'gar Outpost
 	-- was: ["Fly to {area:1637} from the {area:2897} flight master."] = "Летите в {area:1637} от распорядителя полетов ({area:2897})."
-	["Fly direct to {area:1637} from the {area:2897} flight master."] = "",
+	["Fly direct to {area:1637} from the {area:2897} flight master."] = "Обратитесь к распорядителю полетов: пункт отправления — {area:2897}, прямой рейс — {area:1637}.",
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "Распорядитель полетов: {area:2897}",
 
@@ -84,7 +84,7 @@ return {
 
 	-- Step 16: Shenthul
 	-- {quest:2478} Mission: Possible But Not Probable · {npc:3401} Shenthul · {object:172960} Cleft of Shadow
-	["If you did {quest:2478} with a group, {npc:3401} in the {object:172960} takes it now."] = "",
+	["If you did {quest:2478} with a group, {npc:3401} in the {object:172960} takes it now."] = "Если вы выполнили {quest:2478} в группе, теперь его можно сдать. Вас ждёт {npc:3401}, место — {object:172960}.",
 	-- {npc:2391} Serge Hinott · {area:272} Tarren Mill
 	["{npc:2391} in {area:272} teaches Poisons: keep it"] = "{npc:2391} ({area:272}) обучает: Яды – сохраните задание",
 
@@ -112,7 +112,7 @@ return {
 
 	-- Step 22: Strange Lockbox
 	-- {area:240} Dead Field · {object:177844} Strange Lockbox · {item:15882} Half Pendant of Aquatic Endurance · {area:228} The Sepulcher
-	["From the zeppelin towers, run south into Silverpine and west past the {area:240} to the coast: the {object:177844} lies at the bottom of very deep water there, beside an air fissure where you can breathe. Watch your breath on the way down. It holds the {item:15882} for Trial of the Sea Lion. Then on to the {area:228}."] = "",
+	["From the zeppelin towers, run south into Silverpine and west past the {area:240} to the coast: the {object:177844} lies at the bottom of very deep water there, beside an air fissure where you can breathe. Watch your breath on the way down. It holds the {item:15882} for Trial of the Sea Lion. Then on to the {area:228}."] = "От башен дирижаблей бегите на юг в Серебряный бор, затем на запад к побережью, минуя место {area:240}. Там на большой глубине лежит {object:177844}. Рядом на дне есть воздушная расселина, где можно вдохнуть. При погружении следите за запасом воздуха. В сейфе лежит {item:15882} для задания «Испытание Морского Льва». Следующая остановка — {area:228}.",
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177844} Strange Lockbox
 	["{item:15882}, from the {object:177844}"] = "{item:15882}, из ящика ({object:177844})",
 
@@ -120,9 +120,9 @@ return {
 	-- {area:228} The Sepulcher · {object:177844} Strange Lockbox · {npc:2121} Shadow Priest Allister · {npc:1937} Apothecary Renferrel
 	["Down the road through Silverpine to the {area:228}: from the zeppelin towers, south through Tirisfal; from the {object:177844}, south-east from the coast to the road. {npc:2121} and {npc:1937} stand by the crypt entrance."] = "По дороге через Серебряный бор: {area:228}. От башен дирижаблей – на юг через Тирисфальские леса; от предмета {object:177844} – на юго-восток от побережья к дороге. {npc:2121} и {npc:1937} стоят у входа в склеп.",
 	-- {npc:1937} Apothecary Renferrel · {area:272} Tarren Mill
-	["{npc:1937}: Lydon in {area:272}, next guide"] = "",
+	["{npc:1937}: Lydon in {area:272}, next guide"] = "{npc:1937}: в следующем гайде вас ждёт Лидон, место — {area:272}",
 	-- {npc:2121} Shadow Priest Allister · {quest:516} Beren's Peril · {area:233} Ambermill
-	["{npc:2121}: {quest:516}, south-east of {area:233}"] = "",
+	["{npc:2121}: {quest:516}, south-east of {area:233}"] = "{npc:2121}: {quest:516}. Цель — к юго-востоку от поселения {area:233}.",
 	-- {npc:2121} Shadow Priest Allister · {area:233} Ambermill
 	["{npc:2121}: {area:233}'s pendants, on the same roads"] = "{npc:2121}: подвески из места {area:233}, на тех же дорогах",
 
@@ -141,7 +141,7 @@ return {
 	["{zone:1421}: kill these as you meet them"] = "{zone:1421}: убивайте их по пути",
 	-- {area:233} Ambermill · {quest:516} Beren's Peril
 	-- plural, as words: Dalaran Watchers = {npc:1888} Dalaran Watcher · Ravenclaw Drudgers = {npc:1974} Ravenclaw Drudger · High Order Mages = {npc:254294} High Order Mage
-	["South down the road past Pyrewood: Dalaran Watchers and Wizards patrol the roads around {area:233}, and south-west of the town the Ravenclaw Drudgers and Guardians haunt the ruins of {quest:516} in the south-east of the forest. Careful: High Order Mages (30) walk the same roads among the Watchers and Wizards: leave them."] = "",
+	["South down the road past Pyrewood: Dalaran Watchers and Wizards patrol the roads around {area:233}, and south-west of the town the Ravenclaw Drudgers and Guardians haunt the ruins of {quest:516} in the south-east of the forest. Careful: High Order Mages (30) walk the same roads among the Watchers and Wizards: leave them."] = "Идите на юг по дороге мимо Деревни Погребальных Костров. Даларанские дозорные и волшебники патрулируют дороги вокруг поселения {area:233}. К юго-западу от поселения, в юго-восточной части леса, в руинах бродят чернорабочие и стражи Когтя Ворона — цели задания {quest:516}. Осторожно: по тем же дорогам среди дозорных и волшебников ходят маги высшего ордена (30). Не трогайте их.",
 	["Below ground"] = "Под землей",
 
 	-- Step 27: Ambermill
@@ -150,11 +150,11 @@ return {
 
 	-- Step 28: Beren's Peril
 	-- {quest:516} Beren's Peril · {npc:1973} Ravenclaw Guardian · {item:271343} Note Scrap · {object:645153} Offering Stone
-	["The Ravenclaw undead haunt the ruins of {quest:516}, east of the road in the south-east of the forest; a {npc:1973} drops the {item:271343} that leads to the {object:645153}.\nAn elite spirit (20) often stands beside the {object:645153}: pull the Ravenclaws away from the stone before you fight them."] = "",
+	["The Ravenclaw undead haunt the ruins of {quest:516}, east of the road in the south-east of the forest; a {npc:1973} drops the {item:271343} that leads to the {object:645153}.\nAn elite spirit (20) often stands beside the {object:645153}: pull the Ravenclaws away from the stone before you fight them."] = "Нежить Когтя Ворона бродит в руинах на юго-востоке леса, к востоку от дороги. Здесь проходит задание {quest:516}. С {npc:1973} выпадает {item:271343} — записка указывает, где находится {object:645153}.\nРядом с {object:645153} часто стоит элитный дух (20). Перед боем отведите нежить Когтя Ворона подальше от камня.",
 	-- {item:271343} Note Scrap · {npc:1973} Ravenclaw Guardian
 	["{item:271343}, from a {npc:1973}"] = "{item:271343}, с NPC {npc:1973}",
 	-- {object:645153} Offering Stone · {quest:95883} The Tortured Soul · {item:271343} Note Scrap
-	["the {object:645153} offers {quest:95883} once the {item:271343} is in; below ground"] = "",
+	["the {object:645153} offers {quest:95883} once the {item:271343} is in; below ground"] = "Под землёй: когда сдадите {item:271343}, {object:645153} предложит задание {quest:95883}.",
 	-- {item:271350} Tortured Soul
 	-- plural, as words: Tortured Souls = {item:271350} Tortured Soul
 	["{item:271350}, from the Tortured Souls among the ruins; below ground"] = "{item:271350}: с измученных душ среди руин; под землей",
@@ -163,13 +163,13 @@ return {
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone · {quest:95883} The Tortured Soul
 	["The quest hands you a {item:210713}: use it beside the {object:645153} to offer your blood, then kill the elite spirit that answers.\n{quest:95883} is elite: grouping up is advised."] = "Задание дает вам {item:210713}: используйте его у объекта {object:645153}, чтобы принести в жертву свою кровь, затем убейте отозвавшегося элитного духа.\n{quest:95883} – элитное: лучше собрать группу.",
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone
-	["{item:210713}, beside the {object:645153}: summons the elite spirit"] = "",
+	["{item:210713}, beside the {object:645153}: summons the elite spirit"] = "{item:210713}: используйте рядом с {object:645153}, чтобы призвать элитного духа.",
 
 	-- Step 30: Into Hillsbrad
 	-- {area:287} Hillsbrad
-	["Into {area:287}"] = "",
+	["Into {area:287}"] = "Дальше — {area:287}",
 	-- {area:285} Southpoint Tower
-	["The road east to {area:285}"] = "",
+	["The road east to {area:285}"] = "Идите по дороге на восток. Цель — {area:285}.",
 
 	-- Step 31: Southpoint Tower
 	-- {area:287} Hillsbrad · {npc:2214} Deathstalker Lesh · {area:285} Southpoint Tower

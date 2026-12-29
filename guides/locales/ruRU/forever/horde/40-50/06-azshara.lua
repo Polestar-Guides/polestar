@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1444} Feralas · {zone:1446} Tanaris · {zone:1449} Un'Goro Crater
-	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "",
+	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "Сначала {zone:1454} и {zone:1456}, затем {zone:1444} и {zone:1446}. Оттуда — в зону {zone:1449}.",
 
 	-- Step 1: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -27,17 +27,17 @@ return {
 
 	-- Step 5: Orgrimmar
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:4300} Bone-Bladed Weapons · {zone:1456} Thunder Bluff · {zone:1444} Feralas
-	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "",
+	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "В районе {object:172959}, наверху в одном из самых высоких зданий, вас ждёт {npc:8659}. Возьмите у него {quest:4300} на потом. Перед отъездом посетите учителя классовых навыков. Следующие остановки — {zone:1456} и {zone:1444}.",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
-	["{npc:8659}, upstairs in {object:172959}"] = "",
+	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}, наверху в районе {object:172959}",
 
 	-- Step 6: Zor Lonetree
 	-- {npc:4047} Zor Lonetree · {object:172957} Valley of Wisdom · {npc:4791} Nazeer Bloodpike · {zone:1445} Dustwallow Marsh
-	["{npc:4047} stands in the {object:172957}: {npc:4791}'s report from {zone:1445}."] = "",
+	["{npc:4047} stands in the {object:172957}: {npc:4791}'s report from {zone:1445}."] = "В районе {object:172957} стоит {npc:4047}. Передайте ему донесение, которое прислал {npc:4791} из зоны {zone:1445}.",
 
 	-- Step 7: Zilzibin Drumlore
 	-- {quest:4494} March of the Silithid · {npc:7010} Zilzibin Drumlore
-	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "",
+	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "{quest:4494} доступно с 50-го уровня. Задание даёт {npc:7010} на Волоке.",
 
 	-- Step 8: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -59,11 +59,11 @@ return {
 
 	-- Step 11: Melor Stonehoof
 	-- {area:1641} Hunter Rise · {item:5811} Frostmaw's Mane · {npc:3441} Melor Stonehoof · {area:1099} Camp Mojache
-	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "",
+	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "{area:1641}: здесь вас ждёт {npc:3441}. Передайте ему предмет {item:5811}, прежде чем лететь в {area:1099}.",
 
 	-- Step 12: Melor Stonehoof: Deadmire
 	-- {item:5945} Deadmire's Tooth · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise
-	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "",
+	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "{area:1641}: здесь вас ждёт {npc:3441}. Передайте ему {item:5945}.",
 
 	-- Step 13: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
@@ -73,27 +73,27 @@ return {
 
 	-- Step 15: Camp Mojache
 	-- {npc:8115} Witch Doctor Uzer'i
-	["{npc:8115}, if you don't carry it yet: the materials come on this loop"] = "",
+	["{npc:8115}, if you don't carry it yet: the materials come on this loop"] = "{npc:8115}: возьмите задание, если его ещё нет в журнале. Материалы соберёте на этом маршруте.",
 	-- {npc:7776} Talo Thornhoof · {zone:1448} Felwood · {area:1099} Camp Mojache
-	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "",
+	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "{npc:7776}: медведи и волки водятся в зоне {zone:1448} (50–60/02). Сдайте задание на остановке {area:1099} в разделе 50–60/03.",
 	-- {npc:7776} Talo Thornhoof
-	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "",
+	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "{npc:7776}: гарпии из стаи Северного Ключа ждут в дальней точке маршрута",
 
 	-- Step 16: Jangdor Swiftstrider: Improved Quality
 	-- {npc:7854} Jangdor Swiftstrider · {area:1099} Camp Mojache · {quest:7734} Improved Quality
-	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "",
+	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "{area:1099}: здесь {npc:7854} даёт задание {quest:7734} на йети Бешеного оврага. Займитесь ими на обратном пути с побережья.",
 	-- {npc:7854} Jangdor Swiftstrider
-	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "",
+	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "{npc:7854}, внутри: задание на йети Бешеного оврага на этом маршруте",
 
 	-- Step 17: Talo Thornhoof
 	-- {quest:3062} Dark Heart · {npc:8075} Edana Hatetalon
-	["{quest:3062}: {npc:8075} (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone."] = "",
+	["{quest:3062}: {npc:8075} (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone."] = "{quest:3062}: в конце маршрута, выше гарпий из стаи Северного Ключа, гнездится {npc:8075} (50-й уровень, элита). Лучше соберите группу. Если вы одни, пропустите задание.",
 
 	-- Step 18: Frayfeather Hippogryphs
 	-- plural, as words: Frayfeather Hippogryphs = {npc:5300} Frayfeather Hippogryph
 	["Frayfeather Hippogryphs"] = "Блеклоперые гиппогрифы",
 	-- {quest:3128} Natural Materials
-	["The hippogryphs nest on the hills south-west of the camp. Kill one, then use the Muisek Vessel on its body. Nearly every one also drops the sinew and metallic fragments for {quest:3128}."] = "",
+	["The hippogryphs nest on the hills south-west of the camp. Kill one, then use the Muisek Vessel on its body. Nearly every one also drops the sinew and metallic fragments for {quest:3128}."] = "Гиппогрифы гнездятся на холмах к юго-западу от лагеря. Убейте одного и примените к его телу сосуд для муисек. Почти с каждого также падают сухожилия и металлические обломки для задания «{quest:3128}».",
 
 	-- Step 19: Hippogryph nests
 	["Hippogryph nests"] = "Гнезда гиппогрифов",
@@ -105,26 +105,26 @@ return {
 	["Sprite Darters"] = "Летучие хамелеоны",
 	-- {item:9589} Encrusted Minerals
 	-- was: ["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill."] = "Лесные дракончики порхают в лесу чуть западнее лагеря. Используйте сосуд на каждом убитом."
-	["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill; they carry the {item:9589} too."] = "",
+	["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill; they carry the {item:9589} too."] = "Чудесные дракончики порхают в лесу сразу к западу от лагеря. Применяйте сосуд к каждому убитому дракончику. С них также падают {item:9589}.",
 
 	-- Step 23: Wandering Forest Walkers
 	-- plural, as words: Wandering Forest Walkers = {npc:7584} Wandering Forest Walker
 	["Wandering Forest Walkers"] = "Бродячие лесные древни",
 	-- {zone:1444} Feralas · {npc:272401} Vale Screamer
 	-- plural, as words: Splintered Logs = {item:9590} Splintered Log
-	["The treants wander the forest roads between the camp and the middle of {zone:1444}; there are only a few, so look along the paths. They carry the Splintered Logs too.\nCareful: a {npc:272401} (level 60) flies over the forest west of the camp: keep clear of it."] = "",
+	["The treants wander the forest roads between the camp and the middle of {zone:1444}; there are only a few, so look along the paths. They carry the Splintered Logs too.\nCareful: a {npc:272401} (level 60) flies over the forest west of the camp: keep clear of it."] = "Древни бродят по лесным дорогам от лагеря к центру зоны «{zone:1444}». Их мало, так что ищите вдоль троп. С них также падают расщепленные бревна.\nОсторожно: над лесом к западу от лагеря летает {npc:272401} (60-й уровень). Держитесь подальше.",
 
 	-- Step 25: Zorbin Fandazzle
 	-- {area:1108} Forgotten Coast · {npc:14637} Zorbin Fandazzle
 	-- was: ["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "Езжайте на северо-запад: {area:1108}; {npc:14637} ждет на причале."
-	["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "",
+	["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "Езжайте на северо-запад. Ваша цель — {area:1108}. На причале вас ждет {npc:14637}.",
 
 	-- Step 26: Forgotten Coast: the water and the shore
 	-- {area:1108} Forgotten Coast
-	["{area:1108}: the water and the shore"] = "",
+	["{area:1108}: the water and the shore"] = "{area:1108}: вода и берег",
 	-- {item:18904} Zorbin's Ultra-Shrinker · {npc:14637} Zorbin Fandazzle
 	-- plural, as words: Sea Sprays = {npc:5462} Sea Spray · Water Elemental Cores = {item:18958} Water Elemental Core · Sea Elementals = {npc:5461} Sea Elemental · Deep Striders = {npc:5360} Deep Strider
-	["The Sea Sprays (46-48) wash along the shore just south of the dock and drop the Water Elemental Cores, as the Sea Elementals (47-49) do. The Wave and Deep Striders (47-49) wade in the water off the same beach: zap them with {item:18904} first, and shrunken they lose their elite strength.\nThe Ultra-Shrinker lasts two hours: {npc:14637} has a second round once these are done."] = "",
+	["The Sea Sprays (46-48) wash along the shore just south of the dock and drop the Water Elemental Cores, as the Sea Elementals (47-49) do. The Wave and Deep Striders (47-49) wade in the water off the same beach: zap them with {item:18904} first, and shrunken they lose their elite strength.\nThe Ultra-Shrinker lasts two hours: {npc:14637} has a second round once these are done."] = "Морские брызгуны (46–48) движутся вдоль берега сразу к югу от причала. С них, как и с морских элементалей (47–49), падают ядра элементалей воды. У того же пляжа в воде бродят волноходы и глубинные странники (47–49). Сначала примените к ним {item:18904}: уменьшившись, они теряют силу элиты.\nУльтрасжиматель действует два часа. Когда закончите эти задания, {npc:14637} предложит еще одну серию.",
 	-- {item:18958} Water Elemental Core
 	-- plural, as words: Sea Sprays = {npc:5462} Sea Spray
 	["{item:18958}, from the Sea Sprays"] = "{item:18958} – с морских валов",
@@ -134,11 +134,11 @@ return {
 
 	-- Step 28: Forgotten Coast: the giants' hills
 	-- {area:1108} Forgotten Coast
-	["{area:1108}: the giants' hills"] = "",
+	["{area:1108}: the giants' hills"] = "{area:1108}: холмы великанов",
 	-- {item:18904} Zorbin's Ultra-Shrinker
 	-- plural, as words: Land Walkers = {npc:5357} Land Walker · Cliff Giants = {npc:5358} Cliff Giant · Sea Elementals = {npc:5461} Sea Elemental · Sea Sprays = {npc:5462} Sea Spray
 	-- was: ["The Sea Elementals and Sea Sprays wash along the shore around the dock.\nThe Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too."] = "Морские элементали и морские брызги плещутся вдоль берега вокруг причала.\nСухопутные бродяги и скальные великаны бродят по холмам к северу от причала. Сначала ударьте каждого предметом {item:18904}: уменьшенные, они больше не элита. С каждого уменьшенного великана падает осадок; используйте на его теле и сосуд для уменьшенных горных великанов."
-	["The Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too.\nThe Sea Elementals and Sea Sprays along the shore have the last cores."] = "",
+	["The Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too.\nThe Sea Elementals and Sea Sprays along the shore have the last cores."] = "Сухопутные бродяги и утесные великаны бродят по холмам к северу от причала. Сначала применяйте к каждому {item:18904}: уменьшенные великаны перестают быть элитными. С каждого уменьшенного великана падает осадок. Также применяйте к его телу сосуд для муисек.\nНедостающие ядра доберите с морских элементалей и морских брызгунов вдоль берега.",
 
 	-- Step 30: Northspring harpies
 	["Northspring harpies"] = "Гарпии Студеных Ключей",
@@ -146,12 +146,12 @@ return {
 
 	-- Step 31: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
-	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "",
+	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (50-й уровень, элита) сидит на утесе сразу к северу от гнезд гарпий. Вокруг нее тоже гарпии.",
 
 	-- Step 32: Rage Scar yetis
 	["Rage Scar yetis"] = "Йети Бешеного оврага",
 	-- {quest:7738} Perfect Yeti Hide
-	["On the way back south-east towards the camp, the Rage Scar yetis live around the caves in the hills by the road. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "",
+	["On the way back south-east towards the camp, the Rage Scar yetis live around the caves in the hills by the road. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "На обратном пути на юго-восток к лагерю ищите йети из пещеры Бешеного Оврага в холмах у дороги, возле пещер. С любого из них может выпасть {quest:7738} — предмет, который начинает отдельное задание.",
 	-- {quest:7738} Perfect Yeti Hide
 	["{quest:7738}, a rare drop"] = "{quest:7738}, редкая добыча",
 
@@ -172,17 +172,17 @@ return {
 	["{npc:5594}, inside"] = "{npc:5594}, внутри",
 
 	-- Step 38: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Поливалка",
 
 	-- Step 39: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley · {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "",
+	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976} — последняя остановка с аукционом перед Ун'Горо. Возьмите оба задания сейчас: {npc:7876} дает «{quest:3362}», а {npc:11758} — «{quest:5863}». Оба выполните по дороге на юг в Ун'Горо. Там вас ждет {npc:9623} (задание «В поисках Чи-Та 3», цель — {npc:9623}). Перед сопровождением ей понадобится {item:10561}, изготовленная с помощью профессии «{skill:202}». Если планируете пройти эту цепочку, купите одну здесь.",
 	-- {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley
-	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "",
+	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "{npc:7876} стоит рядом с укротителем ветрокрылов. Возьмите «{quest:3362}» на дорогу в Ун'Горо.",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "{npc:7876}, рядом с распорядителем ветрокрылов",
 	-- {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {area:1938} Broken Pillar
-	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "",
+	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "{npc:11758}: «{quest:5863}». Ориентир — {area:1938}, цель к югу оттуда.",
 
 	-- Step 40: The Egg-O-Matic
 	-- {object:142071} Egg-O-Matic
@@ -202,14 +202,14 @@ return {
 
 	-- Step 43: The Dunemaul Compound
 	-- {area:1938} Broken Pillar · {npc:12046} Gor'marok the Ravager · {npc:11758} Andi Lynn · {zone:1446} Tanaris
-	["South of the {area:1938} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end: {npc:11758}'s quest, if you still carry it from {zone:1446}."] = "",
+	["South of the {area:1938} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end: {npc:11758}'s quest, if you still carry it from {zone:1446}."] = "Ориентир — {area:1938}. К югу оттуда стоит поселение огров Песчаного Молота, а на его восточной окраине находится {npc:12046}. Это цель задания, которое дает {npc:11758}, если оно еще осталось у вас после посещения зоны «{zone:1446}».",
 	["Below ground"] = "Под землей",
 
 	-- Step 44: Thistleshrub Valley
 	-- {quest:3362} Thistleshrub Valley · {npc:7876} Tran'rek · {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	-- was: ["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (48-50) are {npc:7876}'s, carried from your first {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop, with {npc:11758}'s."] = "К западу от укрепления, по пути к спуску в Ун'Горо: бугристые шипошкуры и корневеды (48-50) для задания {quest:3362} — от {npc:7876}, взятого при первом визите в зону {zone:1446}. Они много бродят: вытягивайте по одному. {npc:7876} примет их на остановке ({area:976}) в следующем гайде, вместе с заданием от {npc:11758}."
-	["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (49-50) are {npc:7876}'s, carried from your second {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop."] = "",
+	["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (49-50) are {npc:7876}'s, carried from your second {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop."] = "К западу от поселения, по пути к спуску в Ун'Горо, бродят корявые кактусы и кактусы-корнеплеты (49–50). Это цели задания «{quest:3362}», которое дает {npc:7876} при втором посещении зоны «{zone:1446}». Они постоянно перемещаются: выманивайте по одному. В следующем гайде будет остановка «{area:976}», где {npc:7876} примет задание.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["\"Sea Wolf\" MacKinley, on the top floor: Stoley's shipment from {zone:1446}"] = "\"Морской Волк\" Маккинли, на верхнем этаже: груз Стоули из зоны {zone:1446}",

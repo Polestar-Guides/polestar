@@ -8,61 +8,61 @@
 return {
 	-- Guide
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {zone:1448} Felwood · {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {zone:1451} Silithus
-	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "",
+	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "Сразу после зоны «{zone:2482}» начните в городе «{area:2255}». Далее по маршруту: {zone:1448}, {zone:1452} и {area:1769}. Затем летите на юг в зону «{zone:1451}».",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie · {zone:1452} Winterspring
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "",
+	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "После возвращения из зоны «{zone:2482}» в город «{area:2255}» зайдите в таверну. {npc:11118} попросит собрать ещё почту с йети Ледяного Чертополоха к юго-востоку от города. Соберите её на круговом маршруте этого гайда по зоне «{zone:1452}».",
 
 	-- Step 2: Witch Doctor Mau'ari
 	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {item:12334} Frostmaul Shards · {zone:1452} Winterspring
-	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "",
+	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "Пока вы в городе «{area:2255}»: {npc:11755} отправляет вас к {npc:10307} в том же городе за поручением на {item:12334}. Выполните его на круговом маршруте гайда по зоне «{zone:1452}».",
 
 	-- Step 3: Fly to Bloodvenom Post
 	-- {area:1997} Bloodvenom Post
 	["Fly to {area:1997}"] = "Летите сюда: {area:1997}",
-	["Yugrek, the Horde flight master"] = "",
+	["Yugrek, the Horde flight master"] = "Югрек, распорядитель полетов Орды",
 
 	-- Step 4: Rakaiah
 	-- {npc:11019} Jessir Moonbow · {npc:9518} Rakaiah · {item:13140} Blood Red Key · {area:1763} Jaedenar · {area:1770} Shadow Hold · {npc:11020} Remains of Trey Lightforge
-	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "",
+	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "Только если {npc:11019} поручила вам убить демоницу по имени {npc:9518} (цепочка предмета «{item:13140}»): езжайте на юг в локацию «{area:1763}». В глубине лагеря войдите в пещеру «{area:1770}». Сначала убейте цель: {npc:9518} (56-й уровень). Затем найдите {npc:11020}, сдайте там задание и возьмите следующее: его ждёт {npc:11019}.",
 
 	-- Step 6: Trull Failbane
 	-- {area:1997} Bloodvenom Post
-	["Back north to {area:1997}."] = "",
+	["Back north to {area:1997}."] = "Возвращайтесь на север. Цель — {area:1997}.",
 
 	-- Step 7: Bloodvenom Post
 	-- {npc:10306} Trull Failbane · {quest:4721} Wild Guardians · {area:2255} Everlook · {zone:1452} Winterspring
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
-	["{npc:10306}'s last {quest:4721} are the Berserk Owlbeasts north of {area:2255}, on this guide's {zone:1452} loop; he takes them at the end of the guide, back here."] = "",
+	["{npc:10306}'s last {quest:4721} are the Berserk Owlbeasts north of {area:2255}, on this guide's {zone:1452} loop; he takes them at the end of the guide, back here."] = "Последние цели задания «{quest:4721}», которое даёт {npc:10306}, — обезумевшие совухи к северу от города «{area:2255}». Убейте их на круговом маршруте гайда по зоне «{zone:1452}». Сдайте задание здесь, когда вернётесь в конце гайда.",
 
 	-- Step 8: Toxic Horrors
 	-- {zone:1448} Felwood · {area:1767} Irontree Woods · {quest:5086} Toxic Horrors · {npc:14524} Vartrus the Ancient
 	-- plural, as words: Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
-	["Ride north up the {zone:1448} road to {area:1767}; the {quest:5086} ooze between the trees, and most of them drop a droplet.\nCareful: Ancient Irontree Walkers, level 59 elites, walk among the {quest:5086}, and {npc:14524} (63, elite) roams the woods: work the Horrors at the north tip of {area:1767}, one at a time."] = "",
+	["Ride north up the {zone:1448} road to {area:1767}; the {quest:5086} ooze between the trees, and most of them drop a droplet.\nCareful: Ancient Irontree Walkers, level 59 elites, walk among the {quest:5086}, and {npc:14524} (63, elite) roams the woods: work the Horrors at the north tip of {area:1767}, one at a time."] = "Езжайте на север по дороге через зону {zone:1448}. Ваша цель — {area:1767}: между деревьями ползают слизни для задания «{quest:5086}», почти с каждого падает капля.\nОсторожно: среди слизней для задания «{quest:5086}» бродят древние древни Железнолесья (59, элита), а по лесу ходит {npc:14524} (63, элита). Убивайте ужасов по одному на северной оконечности локации {area:1767}.",
 
 	-- Step 9: Class trainer
 	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 11: Donova Snowden
 	-- {zone:1452} Winterspring · {npc:9298} Donova Snowden
-	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "",
-	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "",
+	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "Пройдите тоннелем Древобрюхов до выхода в зону {zone:1452}. Сразу за выходом, у горячих источников, разбила лагерь {npc:9298}.",
+	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "От Кракла из Ун'Горо, если вы ещё не отнесли ей это задание",
 
 	-- Step 12: Donova Snowden: Meet at the Grave
 	-- {quest:3912} Meet at the Grave · {npc:9298} Donova Snowden · {area:976} Gadgetzan
-	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "",
+	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "Сейчас возьмите задание «{quest:3912}»: его даёт {npc:9298}. В следующем гайде его нужно сдать Гаэриану на кладбище города {area:976}.",
 	-- {npc:9298} Donova Snowden · {quest:3912} Meet at the Grave · {area:976} Gadgetzan
-	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "",
+	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "{npc:9298}: «{quest:3912}». В следующем гайде — {area:976}",
 
 	-- Step 13: Donova Snowden: Strange Sources
 	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
-	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "",
+	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "«{quest:4842}»: цель — {area:2256}. Будете там в этом гайде, когда поедете через Теснину Ледяного Шепота",
 
 	-- Step 14: Winterfall Runners
 	-- {area:1769} Timbermaw Hold · {area:2244} Winterfall Village · {npc:9298} Donova Snowden · {spell:5384} Feign Death
-	["The runners walk the road from {area:1769} toward {area:2244} in small groups; wait by the road near {npc:9298} and kill them as they pass. Each one carries a crate.\nCareful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with {spell:5384}, and they then gather by the lake so you can take the next quest."] = "",
+	["The runners walk the road from {area:1769} toward {area:2244} in small groups; wait by the road near {npc:9298} and kill them as they pass. Each one carries a crate.\nCareful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with {spell:5384}, and they then gather by the lake so you can take the next quest."] = "Гонцы идут небольшими группами по дороге {area:1769} → {area:2244}. Подождите у дороги там, где стоит {npc:9298}, и убивайте их, когда они будут проходить мимо. У каждого есть ящик.\nОсторожно: при сдаче задания на вас нападут из засады три или четыре фурболга племени Зимней Спячки 56–57-го уровня. Ускачите верхом, скройтесь в незаметности или используйте «{spell:5384}». Затем фурболги соберутся у озера, и вы сможете взять следующее задание.",
 
 	-- Step 15: Salfa
 	-- {quest:8464} Winterfall Activity · {area:2255} Everlook · {area:2256} Darkwhisper Gorge
@@ -75,47 +75,47 @@ return {
 
 	-- Step 17: Kernda
 	-- {area:1762} Felpaw Village · {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "",
+	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "Если Древобрюхи теперь относятся к вам нейтрально, сдайте тотем Мертвого Леса из локации {area:1762}. У входа в тоннель ({area:1769}) вас ждёт {npc:11558}.",
 	-- {npc:11558} Kernda
-	["{npc:11558} walks around here: look inside the circle on the map"] = "",
+	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} ходит поблизости. Ищите в пределах круга на карте.",
 
 	-- Step 19: Darkwhisper Gorge
 	-- {area:2249} Frostwhisper Gorge · {area:2256} Darkwhisper Gorge
 	-- was: ["Ride east, then south down {area:2249}. The Frostmaul giants there are elite level 59: keep to the middle and keep moving. The strange source is at the mouth of {area:2256}, at the south end."] = "Езжайте на восток, затем на юг через место {area:2249}. Великаны ледяного молота там – элита 59-го уровня: держитесь середины и не останавливайтесь. Странный источник – у входа сюда: {area:2256}, в южном конце."
-	["Ride east, then south down {area:2249}. The Frostmaul giants there are elite level 59-60: keep to the middle and keep moving. The strange source is at the mouth of {area:2256}, at the south end."] = "",
+	["Ride east, then south down {area:2249}. The Frostmaul giants there are elite level 59-60: keep to the middle and keep moving. The strange source is at the mouth of {area:2256}, at the south end."] = "Езжайте на восток, затем на юг через локацию {area:2249}. Там ходят великаны Ледяного Молота (59–60, элита): держитесь середины и не останавливайтесь. Странный источник находится на южном конце, у входа в локацию {area:2256}.",
 
 	-- Step 20: Frostmaul Shards
 	-- {area:2249} Frostwhisper Gorge · {npc:10198} Kashoch the Reaver
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["The shards lie on the ground along the west side of {area:2249}, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave {npc:10198} (60, east side) alone."] = "",
+	["The shards lie on the ground along the west side of {area:2249}, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave {npc:10198} (60, east side) alone."] = "Осколки лежат на земле вдоль западной стороны локации {area:2249}, среди великанов и хранителей Ледяного Молота. Осторожно: великаны элитные, 59–60-го уровня. Дождитесь, пока пройдёт патруль, и подбирайте осколки в стороне от великанов. На восточной стороне бродит {npc:10198} (60) — не трогайте его.",
 
 	-- Step 21: Ice Thistle yetis
 	["Ice Thistle yetis"] = "Йети ледополохов",
 	-- {area:2255} Everlook · {item:258323} Missing Mail
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["On the ride north to {area:2255}, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's {item:258323}: four pieces."] = "",
+	["On the ride north to {area:2255}, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's {item:258323}: four pieces."] = "Езжайте на север в город {area:2255}. По пути, на холмах к юго-востоку от города, убивайте йети Ледяного Чертополоха (55–56): с них падает {item:258323} для Виззи. Соберите четыре штуки.",
 
 	-- Step 22: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
-	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "",
+	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "Только если у вас с собой третий розыгрыш Уми: к северу отсюда, в городе {area:2255}, стоит {npc:10978}.",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "Напугайте {npc:10978} с помощью предмета {item:12928}",
 
 	-- Step 23: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {quest:93406} Unfrozen Deliveries
-	["{npc:11118}, in the inn: {quest:93406}"] = "",
+	["{npc:11118}, in the inn: {quest:93406}"] = "{npc:11118} в таверне: «{quest:93406}»",
 
 	-- Step 25: Winterfall Village
 	-- {area:2255} Everlook · {quest:5121} High Chief Winterfall
 	-- was: ["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {npc:10738} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "Деревня фурболгов занимает долину к северо-востоку от места {area:2255}. Сначала убивайте шаманов – они лечат. {npc:10738} (59, элитный) и Ксандивиус (62) в пещере в глубине: туда не ходите."
-	["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {quest:5121} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "",
+	["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {quest:5121} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "Деревня фурболгов занимает всю долину к северо-востоку от города {area:2255}. Сначала убивайте шаманов: они лечат. В глубине деревни есть пещера, где находятся {quest:5121} (59, элита) и Зандивиус (62). Не заходите туда.",
 
 	-- Step 26: Berserk Owlbeasts
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
-	["Berserk Owlbeasts"] = "",
+	["Berserk Owlbeasts"] = "Бешеные совухи",
 	-- {area:2241} Frostsaber Rock · {area:2255} Everlook · {item:12558} Blue-feathered Necklace · {quest:4882} Guarding Secrets
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
-	["The Berserk Owlbeasts (58-59) roam the slopes of {area:2241}, north of {area:2255} and west of the furbolg valley. Now and then an owlbeast drops a {item:12558}: use it to start {quest:4882}."] = "",
+	["The Berserk Owlbeasts (58-59) roam the slopes of {area:2241}, north of {area:2255} and west of the furbolg valley. Now and then an owlbeast drops a {item:12558}: use it to start {quest:4882}."] = "Бешеные совухи (58–59) бродят по склонам в локации {area:2241}, к северу от города {area:2255} и к западу от долины фурболгов. Иногда с совуха падает {item:12558}: используйте ожерелье, чтобы начать задание «{quest:4882}».",
 
 	-- Step 27: Donova Snowden
 	-- {area:2246} Frostfire Hot Springs
@@ -123,18 +123,18 @@ return {
 
 	-- Step 28: Donova Snowden: turn in Strange Sources
 	-- {npc:9298} Donova Snowden · {quest:4842} Strange Sources
-	["{npc:9298}: turn in {quest:4842}"] = "",
+	["{npc:9298}: turn in {quest:4842}"] = "{npc:9298}: сдайте «{quest:4842}»",
 
 	-- Step 29: High Chief Winterfall
 	-- {npc:9298} Donova Snowden · {quest:5121} High Chief Winterfall · {area:2244} Winterfall Village · {area:2255} Everlook · {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
-	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "",
+	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "Необязательно, для группы: {npc:9298} отправляет вас убить вождя. Ваша цель — {quest:5121} (59, элита, с охраной). Возвращайтесь на восток, проезжайте город {area:2255} и найдите пещеру в глубине локации {area:2244}. В той же пещере стоит Зандивиус (62) — не трогайте его. У вождя заберите журнал: его ждёт {npc:9298}. Её следующее поручение принимает {npc:10920} в локации {area:2479}.",
 	-- {quest:5121} High Chief Winterfall
-	["{quest:5121}, in the cave"] = "",
-	["the log he carries"] = "",
+	["{quest:5121}, in the cave"] = "{quest:5121}, в пещере",
+	["the log he carries"] = "Журнал, который он носит с собой",
 	-- {npc:9298} Donova Snowden
-	["{npc:9298}, back west at the hot springs"] = "",
+	["{npc:9298}, back west at the hot springs"] = "Возвращайтесь на запад к горячим источникам: там {npc:9298}",
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
-	["for {npc:10920} at the {area:2479}"] = "",
+	["for {npc:10920} at the {area:2479}"] = "Получатель — {npc:10920}, место — {area:2479}",
 
 	-- Step 30: Salfa
 	-- {zone:1452} Winterspring
@@ -142,31 +142,31 @@ return {
 
 	-- Step 31: Beads for Salfa
 	-- {item:21383} Winterfall Spirit Beads · {npc:11556} Salfa
-	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "",
+	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "Необязательное повторяемое задание Древобрюхов: если с фурболгов вам выпали {item:21383} (5 шт.), сдайте их сейчас. Их принимает {npc:11556}.",
 
 	-- Step 33: Trull Failbane
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post
-	["Back through the Timbermaw tunnel and south down the {zone:1448} road to {area:1997}."] = "",
+	["Back through the Timbermaw tunnel and south down the {zone:1448} road to {area:1997}."] = "Вернитесь через тоннель Древобрюхов и езжайте на юг по дороге через зону {zone:1448}. Ваша цель — {area:1997}.",
 
 	-- Step 34: Trull Failbane
 	-- {quest:4882} Guarding Secrets · {item:12558} Blue-feathered Necklace
-	["{quest:4882}, from the {item:12558}"] = "",
+	["{quest:4882}, from the {item:12558}"] = "«{quest:4882}»: задание начинает {item:12558}",
 	-- {quest:4882} Guarding Secrets · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
-	["{quest:4882} goes on to {npc:5770} in {zone:1456}, off this route: leave it."] = "",
+	["{quest:4882} goes on to {npc:5770} in {zone:1456}, off this route: leave it."] = "По продолжению задания «{quest:4882}» вас ждёт {npc:5770} в городе {zone:1456}. Это в стороне от маршрута — пропустите.",
 
 	-- Step 35: Jessir Moonbow
 	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
-	["South along the road to the {area:2479}: {npc:11019}, at its east side, takes Trey Lightforge's remains."] = "",
+	["South along the road to the {area:2479}: {npc:11019}, at its east side, takes Trey Lightforge's remains."] = "Езжайте на юг по дороге. Ваша цель — {area:2479}. На восточной стороне стоит {npc:11019}: она примет останки Трея Светогорна.",
 
 	-- Step 36: Kelek Skykeeper
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
-	["{npc:10920}, at the {area:2479}, takes the High Chief's words."] = "",
+	["{npc:10920}, at the {area:2479}, takes the High Chief's words."] = "Слова верховного вождя ждёт {npc:10920} в локации {area:2479}.",
 
 	-- Step 37: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "Летите сюда: {area:976}",
 	-- {area:1997} Bloodvenom Post
-	["{area:1997} flight master"] = "",
+	["{area:1997} flight master"] = "{area:1997}: распорядитель полетов",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {item:13140} dropped: the Jaedenar Enforcers, Darkweavers, Warlocks and Legionnaires of Shadow Hold carry one now and then. Use it to start the quest, then free {npc:11018} from her cage in the cave's south end on your way out."] = "Выпал предмет {item:13140}: его иногда носят джеденарские головорезы, ткачи тьмы, чернокнижники и легионеры Оплота Теней. Используйте его, чтобы начать задание, а на выходе освободите NPC {npc:11018} из клетки в южном конце пещеры.",

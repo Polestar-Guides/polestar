@@ -17,10 +17,10 @@ return {
 	["{npc:4753}, riding trainer"] = "{npc:4753} – учитель верховой езды",
 
 	-- Step 2: Your free saber
-	["Your free saber"] = "",
+	["Your free saber"] = "Ваш бесплатный саблезуб",
 	-- {npc:4730} Lelanai · {quest:97074} Learning to Ride · {quest:95511} Your First Feline Friend
-	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your saber"] = "",
+	["{npc:4730} takes {quest:97074} and offers {quest:95511}: talk to each saber in the riding grounds, then go back to {npc:4730} and pick the one you like as your reward. It's one free mount per character."] = "{npc:4730} принимает {quest:97074} и предлагает {quest:95511}. Поговорите с каждым саблезубом на площадке для верховой езды. Затем вернитесь туда, где вас ждёт {npc:4730}, и выберите в награду понравившегося саблезуба. Каждому персонажу полагается только один бесплатный транспорт.",
+	["pick your saber"] = "Выберите саблезуба",
 
 	-- Step 3: Tiger Riding for other races
 	-- {spell:828} Tiger Riding

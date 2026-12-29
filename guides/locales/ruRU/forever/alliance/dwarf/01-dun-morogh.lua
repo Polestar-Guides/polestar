@@ -102,27 +102,27 @@ return {
 
 	-- Step 15: Grund and Gozwin
 	-- {area:77} Anvilmar · {npc:2756} Grund Drokda · {npc:8416} Felix Whindlebolt
-	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "",
+	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "Идите на север. Ваша цель — {area:77}. У входа рядом стоят {npc:2756} и {npc:8416}.",
 	-- {npc:2756} Grund Drokda
 	["{npc:2756}, inside"] = "{npc:2756}, внутри",
 
 	-- Step 16: Call of Earth
 	-- {npc:257446} Teo Hammerstorm · {area:77} Anvilmar · {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
 	-- plural, as words: Iceclaw Bear Pendants = {item:264356} Iceclaw Bear Pendant
-	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "",
+	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "{area:77}: внутри вас ждёт {npc:257446}. Отдайте ему подвески медведей Ледяного Когтя. На юге долины найдите тропу, отмеченную обломками камней, и поднимитесь по ней на запад к камню духов на гребне. Используйте предмет {item:6635}, и рядом с камнем покажется {npc:5891}.",
 	-- {item:6635} Earth Sapta
 	["{item:6635}, beside the Spirit Stone"] = "{item:6635}, рядом с камнем духов",
 
 	-- Step 17: Gozwin's camp
-	["Gozwin's camp"] = "",
+	["Gozwin's camp"] = "Лагерь Гозвина",
 	-- {area:77} Anvilmar · {npc:269075} Snow Leopard Prowler · {npc:2756} Grund Drokda
-	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "",
+	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "{area:77}: к северо-западу отсюда, в холмах, находится лагерь Гозвина. Вокруг бродит {npc:269075} (6-й уровень). Заберите журнал и убейте леопарда, затем возвращайтесь: вас ждёт {npc:2756}.",
 	-- {item:277976} Gozwin's Mechanic's Log
 	["{item:277976}, in the camp"] = "{item:277976}, в лагере",
 
 	-- Step 18: Teo Hammerstorm
 	-- {item:6656} Rough Quartz · {npc:257446} Teo Hammerstorm · {area:77} Anvilmar
-	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "",
+	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "{area:77}: внутри вас ждёт {npc:257446}. Принесите ему {item:6656}.",
 	-- {npc:257446} Teo Hammerstorm · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:257446}: {npc:5873} and your {item:5175}"] = "{npc:257446}: {npc:5873} и ваш {item:5175}",
 
@@ -201,7 +201,7 @@ return {
 	-- {npc:6806} Tannok Frosthammer
 	["{npc:6806}, inside"] = "{npc:6806}, внутри",
 	-- {npc:1247} Innkeeper Belm
-	["{npc:1247}, upstairs"] = "",
+	["{npc:1247}, upstairs"] = "{npc:1247}, наверху",
 	-- {npc:1226} Maxan Anvol
 	["{npc:1226}, upstairs"] = "{npc:1226}, наверху",
 	-- {npc:1226} Maxan Anvol · {npc:12427} Mountaineer Dolf · {area:131} Kharanos
@@ -253,13 +253,13 @@ return {
 	-- Step 41: Dun Morogh: kill these as you meet them
 	-- {area:1} Dun Morogh
 	-- was: ["{zone:1426}: kill these as you meet them"] = "{zone:1426}: убивайте этих по пути"
-	["{area:1}: kill these as you meet them"] = "",
+	["{area:1}: kill these as you meet them"] = "{area:1}: убивайте этих противников по пути",
 	-- {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Young Black Bears = {npc:1128} Young Black Bear
 	["Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to {area:131} and the depot: kill them on the walk back."] = "Скальные вепри и молодые черные медведи бродят по полям от лагеря Громобоя на северо-восток до места {area:131} и депо: убивайте их на обратном пути.",
 	-- {item:2886} Crag Boar Rib · {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Large Crag Boars = {npc:1126} Large Crag Boar
-	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "",
+	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "{item:2886}: добывается со скальных вепрей и больших скальных вепрей. Ищите их к северо-западу от поселка {area:131}.",
 
 	-- Step 42: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
@@ -339,10 +339,10 @@ return {
 	-- {area:135} Frostmane Hold · {area:137} Brewnall Village
 	-- plural, as words: Frostmane Hideskinners = {npc:1122} Frostmane Hideskinner
 	-- was: ["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth and walk through to its far end.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} — пещера троллей в холмах к юго-западу от места {area:137}. Убивайте охотников за головами у входа и пройдите до самого конца пещеры.\nОсторожно: шкуродеры из племени Мерзлогривов внутри форта 9-10-го уровня и стоят парами: отманивайте их по одному ко входу."
-	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "",
+	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} — пещера троллей в холмах к юго-западу от поселения {area:137}. Убейте охотников за головами у входа и пройдите пещеру до конца. Полное исследование локации {area:135} засчитается только там, а не на холме над пещерой.\nОсторожно: внутри стоят парами свежеватели из племени Мерзлогривов 9–10-го уровня. Выманивайте их по одному ко входу.",
 	-- {npc:1123} Frostmane Headhunter
 	["{npc:1123}, below ground"] = "{npc:1123}, под землей",
-	["walk to the back of the cave"] = "",
+	["walk to the back of the cave"] = "пройдите в дальний конец пещеры",
 
 	-- Step 56: Tundra MacGrann
 	-- {npc:1266} Tundra MacGrann · {area:801} Chill Breeze Valley · {area:131} Kharanos · {npc:1271} Old Icebeard
@@ -364,7 +364,7 @@ return {
 	-- Step 58: Steelgrill's Depot
 	-- {area:131} Kharanos · {area:1} Dun Morogh
 	-- was: ["Follow the road north-east from {area:131} to the depot: the whole east of {zone:1426} is one sweep from here."] = "Идите по дороге на северо-восток от места {area:131} к депо: отсюда можно обойти весь восток зоны {zone:1426} за один заход."
-	["Follow the road north-east from {area:131} to the depot: the whole east of {area:1} is one sweep from here."] = "",
+	["Follow the road north-east from {area:131} to the depot: the whole east of {area:1} is one sweep from here."] = "{area:131}: идите по дороге на северо-восток к складу. Оттуда можно за один заход обойти весь восток зоны {area:1}.",
 	-- {npc:1377} Pilot Stonegear
 	["{npc:1377}, beside him"] = "{npc:1377}, рядом с ним",
 
@@ -398,7 +398,7 @@ return {
 	-- Step 68: Taming the Beast
 	-- {item:15908} Taming Rod · {area:131} Kharanos
 	-- plural, as words: Large Crag Boars = {npc:1126} Large Crag Boar · Snow Leopards = {npc:1201} Snow Leopard · Ice Claw Bears = {npc:1196} Ice Claw Bear
-	["Each of Grif Wildheart's quests comes with a {item:15908} for the beast he names, and the rod goes back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "",
+	["Each of Grif Wildheart's quests comes with a {item:15908} for the beast he names, and the rod goes back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "С каждым заданием Гриф Дикое Сердце выдаёт {item:15908} для приручения зверя, которого он назовёт. Возвращайте хлыст Грифу в кузницу поселка {area:131}. Большие скальные вепри, снежные леопарды и медведи Ледяного Когтя бродят по полям сразу к югу и востоку от поселка {area:131}.",
 	-- {npc:1231} Grif Wildheart
 	["{npc:1231}, at the smithy"] = "{npc:1231}, у кузницы",
 	-- {npc:1126} Large Crag Boar · {item:15908} Taming Rod
@@ -440,7 +440,7 @@ return {
 	-- Step 83: Protecting the Herd
 	-- {npc:1388} Vagash · {area:38} Loch Modan
 	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1388} is a level 12 elite: take him on with a group. Alone, skip it: the {zone:1432} quests ahead make up the experience."] = "Это элитные мобы: лучше собраться в группу, поищите напарников. {npc:1388} — элита 12-го уровня: идите на него группой. В одиночку пропустите: задания в зоне {zone:1432} восполнят опыт."
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1388} is a level 12 elite: take him on with a group. Alone, skip it: the {area:38} quests ahead make up the experience."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1388} is a level 12 elite: take him on with a group. Alone, skip it: the {area:38} quests ahead make up the experience."] = "Это элитные противники, так что поищите группу. {npc:1388} — элитный противник 12-го уровня, сражайтесь с ним вместе. Если вы одни, пропустите задание: дальше вы наверстаете опыт на заданиях в зоне {area:38}.",
 	["Below ground"] = "Под землей",
 
 	-- Step 84: Amberstill Ranch
@@ -462,25 +462,25 @@ return {
 	-- Step 90: Braldir Ashmantle
 	-- {area:38} Loch Modan · {npc:257808} Braldir Ashmantle
 	-- was: ["Go through the tunnel into {zone:1432}. Just past it, a path marked by stones climbs the hills on the right of the road north to {npc:257808}'s camp."] = "Пройдите через туннель в зону {zone:1432}. Сразу за ним тропа, отмеченная камнями, поднимается по холмам справа от дороги на север, к лагерю {npc:257808}."
-	["Go through the tunnel into {area:38}. Just past it, a path marked by stones climbs the hills on the right of the road north to {npc:257808}'s camp."] = "",
+	["Go through the tunnel into {area:38}. Just past it, a path marked by stones climbs the hills on the right of the road north to {npc:257808}'s camp."] = "Пройдите тоннель в зону {area:38}. Сразу за выходом, справа от дороги на север, начинается тропа, отмеченная камнями. Поднимитесь по ней в холмы: в лагере вас ждёт {npc:257808}.",
 
 	-- Step 91: The tunnel post
 	["The tunnel post"] = "Пост у туннеля",
 	-- {area:38} Loch Modan · {npc:1089} Mountaineer Cobbleflint · {npc:1092} Captain Rugelfuss
 	-- was: ["East through the South Gate tunnel into {zone:1432}. {npc:1089} and {npc:1092} stand at the dwarven post just past it."] = "На восток через туннель Южных ворот в зону {zone:1432}. {npc:1089} и {npc:1092} стоят на гномьем посту сразу за ним."
-	["East through the South Gate tunnel into {area:38}. {npc:1089} and {npc:1092} stand at the dwarven post just past it."] = "",
+	["East through the South Gate tunnel into {area:38}. {npc:1089} and {npc:1092} stand at the dwarven post just past it."] = "Идите на восток через тоннель Южных ворот в зону {area:38}. Сразу за тоннелем, на посту дворфов, стоят {npc:1089} и {npc:1092}.",
 
 	-- Step 92: Stonesplinter troggs
 	["Stonesplinter troggs"] = "Трогги из племени Камнедробов",
 	-- plural, as words: Stonesplinter Scouts = {npc:1162} Stonesplinter Scout
-	["North of the post, west of the road: the Stonesplinter troggs and scouts camp in the hills. Both drop the Trogg Stone Teeth.\nCareful: pull the Stonesplinter Scouts and Troggs one at a time. Stay at the north edge of the valley; Headsplitter patrols the deeper camps."] = "",
+	["North of the post, west of the road: the Stonesplinter troggs and scouts camp in the hills. Both drop the Trogg Stone Teeth.\nCareful: pull the Stonesplinter Scouts and Troggs one at a time. Stay at the north edge of the valley; Headsplitter patrols the deeper camps."] = "К северу от поста, в холмах к западу от дороги, разбили лагеря трогги и разведчики из племени Камнедробов. С тех и других падают каменные зубы троггов.\nОсторожно: выманивайте разведчиков и троггов по одному. Держитесь северного края долины: дальние лагеря патрулирует Головорез.",
 
 	-- Step 93: Linen for John Turner
 	-- {npc:6175} John Turner
-	["Linen for {npc:6175}"] = "",
+	["Linen for {npc:6175}"] = "Льняной материал: получатель — {npc:6175}",
 	-- {item:2589} Linen Cloth · {npc:6175} John Turner · {zone:1455} Ironforge
 	-- plural, as words: Stonesplinter Troggs = {npc:1161} Stonesplinter Trogg
-	["Keep ten {item:2589} for {npc:6175} in {zone:1455}. Finish your stack here on the same Stonesplinter Troggs and Scouts; stay in the north camps."] = "",
+	["Keep ten {item:2589} for {npc:6175} in {zone:1455}. Finish your stack here on the same Stonesplinter Troggs and Scouts; stay in the north camps."] = "Отложите 10 шт. материала {item:2589}: их ждёт {npc:6175} в городе {zone:1455}. Недостающее доберите здесь с тех же троггов и разведчиков из племени Камнедробов. Держитесь северных лагерей.",
 
 	-- Step 94: Back to the tunnel post
 	["Back to the tunnel post"] = "Назад к посту у туннеля",
@@ -509,7 +509,7 @@ return {
 	["{item:3173}: Elder Black Bears"] = "{item:3173}: старые черные медведи",
 	-- {item:3174} Spider Ichor · {area:144} Thelsamar
 	-- plural, as words: Forest Lurkers = {npc:1195} Forest Lurker
-	["{item:3174}: Forest Lurkers west of {area:144}"] = "",
+	["{item:3174}: Forest Lurkers west of {area:144}"] = "{item:3174}: падает с лесных скрытней к западу от поселка {area:144}",
 	-- {npc:5413} Furen Longbeard · {zone:1453} Stormwind
 	["{npc:5413} in {zone:1453} takes it"] = "{npc:5413} в городе {zone:1453} примет его",
 
@@ -599,24 +599,24 @@ return {
 	-- Step 114: The Tome of Divinity
 	-- {object:32383} Forlorn Cavern · {object:32362} Mystic Ward · {npc:5149} Brandur Ironhammer · {npc:6179} Tiza Battleforge · {npc:6178} Muiredon Battleforge · {object:32386} Hall of Mysteries · {npc:6175} John Turner · {item:2589} Linen Cloth
 	-- plural, as words: Rockjaw Skullthumpers = {npc:1115} Rockjaw Skullthumper
-	["West from the {object:32383} into the {object:32362}: {npc:5149}, {npc:6179} and {npc:6178} are in the {object:32386}, {npc:6179} and {npc:6178} on its upper floor: the stairs up start just north-east of {npc:5149}. {npc:6175}, a beggar, wanders the city. John needs ten {item:2589}. Bring what you have; if you’re short, Rockjaw Skullthumpers at Gol’Bolar Quarry drop it."] = "",
+	["West from the {object:32383} into the {object:32362}: {npc:5149}, {npc:6179} and {npc:6178} are in the {object:32386}, {npc:6179} and {npc:6178} on its upper floor: the stairs up start just north-east of {npc:5149}. {npc:6175}, a beggar, wanders the city. John needs ten {item:2589}. Bring what you have; if you’re short, Rockjaw Skullthumpers at Gol’Bolar Quarry drop it."] = "{object:32383}: идите отсюда на запад, ваша цель — {object:32362}. Найдите {object:32386}: там находятся {npc:5149}, {npc:6179} и {npc:6178}. Наверху вас ждут {npc:6179} и {npc:6178}; лестница начинается чуть северо-восточнее того места, где стоит {npc:5149}. По городу бродит нищий {npc:6175}. Джону нужно 10 шт. материала {item:2589}. Принесите сколько есть. Если не хватит, добудьте остальное с головорезов из племени Каменной Челюсти у карьера Гол'Болар.",
 	-- {quest:2997} Tome of Divinity
 	["From the {quest:2997} she gives you"] = "Из предмета {quest:2997}, который она вам дает",
 
 	-- Step 115: Linen for The Tome of Divinity
 	-- {quest:1648} The Tome of Divinity
-	["Linen for {quest:1648}"] = "",
+	["Linen for {quest:1648}"] = "Льняной материал для задания «{quest:1648}»",
 	-- {zone:1455} Ironforge · {area:134} Gol'Bolar Quarry
 	-- plural, as words: Rockjaw Skullthumpers = {npc:1115} Rockjaw Skullthumper
-	["If you're short on cloth, leave {zone:1455} through the Commons and follow the road down the mountain, then east to {area:134}. Kill Rockjaw Skullthumpers on the quarry's western edge. If the missing cloth is affordable at the Auction House, you can buy it instead."] = "",
+	["If you're short on cloth, leave {zone:1455} through the Commons and follow the road down the mountain, then east to {area:134}. Kill Rockjaw Skullthumpers on the quarry's western edge. If the missing cloth is affordable at the Auction House, you can buy it instead."] = "Если ткани не хватает, покиньте город {zone:1455} через Общий зал. Спуститесь по дороге с горы и идите на восток, ваша цель — {area:134}. Убивайте головорезов из племени Каменной Челюсти на западном краю карьера. Если цена на аукционе вам по карману, можете просто докупить ткань.",
 
 	-- Step 116: John Turner
 	-- {area:1537} Ironforge · {npc:6175} John Turner
-	["Follow the road back to {area:1537} if you left the city. {npc:6175} walks through the Commons."] = "",
+	["Follow the road back to {area:1537} if you left the city. {npc:6175} walks through the Commons."] = "Если вы вышли из города, вернитесь по дороге в город {area:1537}. {npc:6175} ходит по Общему залу.",
 
 	-- Step 117: Tiza Battleforge and Muiredon Battleforge
 	-- {npc:6179} Tiza Battleforge · {npc:6178} Muiredon Battleforge
-	["{npc:6179} and {npc:6178}"] = "",
+	["{npc:6179} and {npc:6178}"] = "{npc:6179} и {npc:6178}",
 
 	-- Step 118: Narm Faulk
 	-- {zone:1455} Ironforge · {area:212} Helm's Bed Lake · {npc:6177} Narm Faulk · {item:6866} Symbol of Life
@@ -661,7 +661,7 @@ return {
 	-- Step 127: Druid trainer
 	["Druid trainer"] = "Учитель друидов",
 	-- {npc:5505} Theridran · {zone:1453} Stormwind · {area:1} Dun Morogh
-	["{npc:5505} in {zone:1453}; {area:1} has no druid trainer"] = "",
+	["{npc:5505} in {zone:1453}; {area:1} has no druid trainer"] = "{npc:5505}, город {zone:1453}; в зоне {area:1} нет учителя друидов",
 
 	-- Step 128: The Deeprun Tram
 	-- {area:2257} Deeprun Tram
@@ -673,7 +673,7 @@ return {
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Поезд до {zone:1453}",
 	-- {npc:12997} Monty · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {npc:13018} Nipsy · {zone:1453} Stormwind
-	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "",
+	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "{area:2257}: на платформе со стороны города {zone:1455} стоит {npc:12997}, а на другом конце линии, со стороны города {zone:1453}, — его брат {npc:13018}. Внутри карты нет, поэтому метки в городах указывают на входы, а не на самих братьев.",
 	-- {npc:12997} Monty · {zone:1455} Ironforge
 	["{npc:12997}, on the {zone:1455} platform"] = "{npc:12997}, на платформе {zone:1455}",
 	-- {npc:13016} Deeprun Rat · {item:17117} Rat Catcher's Flute
@@ -689,7 +689,7 @@ return {
 
 	-- Step 131: From the tram to Stormwind
 	-- {area:1519} Stormwind
-	["From the tram to {area:1519}"] = "",
+	["From the tram to {area:1519}"] = "С подземного поезда в {area:1519}",
 
 	-- Step 132: Baros Alexston
 	-- {object:28027} Dwarven District · {object:2098} Cathedral Square · {npc:1646} Baros Alexston · {zone:1436} Westfall · {object:2096} Trade District

@@ -17,10 +17,10 @@ return {
 	["{npc:4752}, riding trainer"] = "{npc:4752}, учитель верховой езды",
 
 	-- Step 2: Your free wolf
-	["Your free wolf"] = "",
+	["Your free wolf"] = "Ваш бесплатный волк",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride · {quest:96994} Your First Riding Wolf
-	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "",
-	["pick your wolf"] = "",
+	["{npc:3362} takes {quest:97194} and offers {quest:96994}: talk to each wolf at the kennel, then go back to {npc:3362} and pick the one you like as your reward. It's one free mount per character."] = "{npc:3362} принимает {quest:97194} и даёт {quest:96994}. Поговорите с каждым волком в волчатнике, затем вернитесь туда, где стоит {npc:3362}, и выберите в награду понравившегося волка. Бесплатно можно получить только один транспорт на персонажа.",
+	["pick your wolf"] = "Выберите волка",
 
 	-- Step 3: Wolf Riding for other races
 	-- {spell:825} Wolf Riding

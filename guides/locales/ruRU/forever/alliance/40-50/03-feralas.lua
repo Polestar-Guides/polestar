@@ -29,13 +29,13 @@ return {
 
 	-- Step 4: Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "{area:1116} находится на острове под названием {area:1120}, у побережья {area:1108}. С прибрежной пристани туда ходит корабль. Начните с северного двора: там {npc:7852}, {npc:7941}, таверна и распорядитель полетов. Затем идите на юг, где вас ждут {npc:3936} и {npc:7877}, а оттуда на восток: там {npc:7880} (зайдите в его дом и поднимитесь наверх: стрелка не различает этажи), {npc:7764} и {npc:7900}.",
 	-- {npc:7941} Mardrack Greenwell
-	["{npc:7941}, by the vendor stall"] = "",
+	["{npc:7941}, by the vendor stall"] = "{npc:7941} — у торговой лавки",
 	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
-	["{npc:7877}, beside {npc:3936}"] = "",
+	["{npc:7877}, beside {npc:3936}"] = "{npc:7877}; рядом стоит {npc:3936}",
 	-- {npc:7880} Ginro Hearthkindle
-	["{npc:7880}, upstairs"] = "",
+	["{npc:7880}, upstairs"] = "{npc:7880} — наверху",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}: его ответ ждет в месте {area:702}, позже",
 
@@ -65,9 +65,9 @@ return {
 	-- Step 12: Hippogryph nests
 	["Hippogryph nests"] = "Гнезда гиппогрифов",
 	-- {area:2522} Ruins of Isildien · {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "",
+	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "Скачите на юго-восток. Ориентир — {area:2522}. Гнёзда гиппогрифов находятся на холмах примерно у 56.6,75.9. Вам нужен один предмет: {item:8564} для Яйц-О-Матика в городе {area:976}. Как только возьмёте яйцо, оставьте в покое гиппогрифов с подбитыми крыльями (44–46).",
 	-- {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "",
+	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "{item:8564} — для Яйц-О-Матика в городе {area:976}",
 
 	-- Step 13: Gordunni ogres
 	["Gordunni ogres"] = "Огры из клана Гордунни",
@@ -80,14 +80,14 @@ return {
 
 	-- Step 15: Feathermoon Stronghold
 	-- {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold · {npc:7900} Angelas Moonbreeze · {npc:7880} Ginro Hearthkindle · {npc:7852} Pratt McGrubben
-	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
+	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "Вернитесь на побережье {area:1108} и сядьте на корабль: пункт назначения — {area:1116}. {npc:7900} стоит у здания, в котором находится {npc:7880}. Сам {npc:7880} наверху: зайдите в здание и поднимитесь, стрелка не различает этажи. На пути к выходу, возле распорядителя полетов, стоит {npc:7852}.",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, наверху",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
 	["Fly to {area:489}"] = "Летите сюда: {area:489}",
-	["Feathermoon flight master"] = "",
+	["Feathermoon flight master"] = "Распорядитель полетов крепости Оперенной Луны",
 
 	-- Step 17: Back to the coast
 	["Back to the coast"] = "Обратно на побережье",
@@ -121,7 +121,7 @@ return {
 
 	-- Step 23: Thalanaar
 	-- {area:489} Thalanaar · {zone:1441} Thousand Needles · {zone:2652} Shen'dralas
-	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "",
+	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "Скачите на северо-восток. Ваша цель — {area:489} на границе с зоной {zone:1441}. Сдайте посылку и откройте маршрут полета, если прибыли из зоны {zone:2652}.",
 	-- {npc:4048} Falfindel Waywarder · {area:489} Thalanaar
 	["{npc:4048} walks around {area:489}: look inside the circle on the map"] = "{npc:4048} ходит по месту {area:489}: ищите внутри круга на карте",
 
@@ -134,38 +134,38 @@ return {
 
 	-- Step 26: OOX-22/FE Distress Beacon
 	-- {zone:1444} Feralas
-	["Only with the distress beacon, a rare drop in {zone:1444}: it starts a quest to find the robot it calls for."] = "",
+	["Only with the distress beacon, a rare drop in {zone:1444}: it starts a quest to find the robot it calls for."] = "Только если у вас есть аварийный маяк: он редко выпадает в зоне {zone:1444}. Маяк начинает задание на поиски робота, который подал сигнал бедствия.",
 
 	-- Step 27: Homing Robot OOX-22/FE
 	-- {area:1105} Feral Scar Vale · {area:1108} Forgotten Coast · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay · {zone:1425} Hinterlands
-	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "",
+	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "Робот находится в небольшой пещере в северной части местности {area:1105}, чуть северо-западнее руин. Сопроводите его к пристани на побережье {area:1108}, откуда отходит корабль до крепости Оперенной Луны. Награду выдаст {npc:7406}, место — {area:35}. Заберите её во время остановки в локации {area:35} по гайду для зоны {zone:1425}.\nОсторожно: по пути вас ждут три засады. Перед каждой робот вас предупредит. Сначала нападут 3 йети, сразу после того как робот выйдет из пещеры и начнёт подниматься к дороге. Затем на тропе вдоль утёса нападут 3 гориллы. На повороте к пристани нападут около 4 гноллов, один из них — заклинатель.",
 
 	-- Step 28: Fly to Feathermoon
-	["Fly to Feathermoon"] = "",
+	["Fly to Feathermoon"] = "Летите в крепость Оперенной Луны",
 
 	-- Step 29: Feathermoon Stronghold
 	-- {npc:7880} Ginro Hearthkindle
 	["{npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:7880} стоит наверху в своем здании: поднимитесь внутри, стрелка не различает этажи.",
 	-- {npc:3936} Shandris Feathermoon · {quest:4267} Rise of the Silithid · {zone:1457} Darnassus
-	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "",
+	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "{npc:3936}: {quest:4267} для Тиранды. Зона: {zone:1457}",
 
 	-- Step 30: Angelas Moonbreeze
 	-- {npc:7900} Angelas Moonbreeze · {area:1116} Feathermoon Stronghold · {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {zone:1446} Tanaris
-	["{npc:7900} in {area:1116} sends you to {npc:7771} at the {area:1938} in {zone:1446}, where the {zone:1446} guide stops for his dig."] = "",
+	["{npc:7900} in {area:1116} sends you to {npc:7771} at the {area:1938} in {zone:1446}, where the {zone:1446} guide stops for his dig."] = "{npc:7900} ждёт вас в крепости ({area:1116}) и отправит на раскопки. Там вас ждёт {npc:7771}. Место: {area:1938}, зона: {zone:1446}. В гайде «{zone:1446}» предусмотрена остановка на этих раскопках.",
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {zone:1446} Tanaris
-	["for {npc:7771} at the {area:1938} in {zone:1446}: keep it"] = "",
+	["for {npc:7771} at the {area:1938} in {zone:1446}: keep it"] = "Оставьте задание в журнале. Его примет {npc:7771}. Место: {area:1938}, зона: {zone:1446}",
 
 	-- Step 31: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Летите сюда: {area:702}",
 	-- {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "Летите на север. Маршрут: {area:702} → {zone:1457}. Заберите ответ, который ждёт {npc:7764}, и сдайте задания Тиранде. Затем вернитесь камнем возвращения прямо в крепость ({area:1116}).",
 
 	-- Step 32: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Летите сюда: {area:442}",
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "Летите на север. Первая остановка — {area:442}, оттуда на корабле — {area:702}, затем — {zone:1457}. Заберите ответ, который ждёт {npc:7764}, и сдайте задания Тиранде. Затем вернитесь камнем возвращения прямо в крепость ({area:1116}).",
 
 	-- Step 33: Teldrassil
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {npc:3838} Vesprystus
@@ -175,49 +175,49 @@ return {
 
 	-- Step 34: Rut'theran Village
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
-	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "",
+	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} стоит наверху, этажом ниже — {npc:7916}. Войдите и поднимитесь по лестнице: стрелка не различает этажи.",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands
-	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "",
+	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "{npc:7916}: перья соберите позже в зоне «{zone:1425}»",
 	["the book on her table"] = "книга на ее столе",
 	-- {npc:7763} Curgle Cranklehop · {area:976} Gadgetzan
-	["{npc:7763} in {area:976}: keep it"] = "",
+	["{npc:7763} in {area:976}: keep it"] = "Оставьте задание в журнале. Его примет {npc:7763}. Место: {area:976}",
 
 	-- Step 36: Temple of the Moon
 	["Temple of the Moon"] = "Храм Луны",
 	-- {zone:1457} Darnassus
-	["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "",
+	["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "Пройдите через портал в зону «{zone:1457}». Храм Луны находится на юге города.",
 
 	-- Step 37: Sentinel Dalia Sunblade
 	-- {npc:8396} Sentinel Dalia Sunblade · {npc:239822} Commander Truesong · {area:3137} Talrendis Point · {zone:1447} Azshara
-	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "",
+	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "{npc:8396} стоит в Храме Луны. Доставьте её посылку в следующем гайде. Получатель — {npc:239822}, место — {area:3137}, зона — {zone:1447}.",
 
 	-- Step 41: Cenarion Enclave
 	-- {npc:3516} Arch Druid Fandral Staghelm
 	["{npc:3516}, at the top of the tree"] = "{npc:3516}, на вершине дерева",
 
 	-- Step 42: Class trainer
-	["Class trainer"] = "",
+	["Class trainer"] = "Учитель классовых навыков",
 
 	-- Step 43: Cenarion Enclave
 	-- {zone:1449} Un'Goro Crater
-	["the soil comes from {zone:1449}, later"] = "",
+	["the soil comes from {zone:1449}, later"] = "Землю соберите позже в зоне «{zone:1449}»",
 
 	-- Step 44: To Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold
-	["To {area:1116}"] = "",
+	["To {area:1116}"] = "Пункт назначения: {area:1116}",
 	-- {area:1116} Feathermoon Stronghold · {area:1121} Isle of Dread · {area:489} Thalanaar · {zone:1446} Tanaris
-	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "",
+	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "Ваш камень возвращения привязан к таверне ({area:1116}). Вернитесь туда камнем и отправляйтесь на остров ({area:1121}). Затем летите на восток: {area:489} → {zone:1446}.",
 
 	-- Step 45: Isle of Dread
 	-- {area:1120} Sardor Isle · {area:1121} Isle of Dread · {npc:8136} Lord Shalzaru
 	-- plural, as words: Hatecrest Serpent Guards = {npc:5333} Hatecrest Serpent Guard
-	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "",
+	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "Плывите на юг: {area:1120} → {area:1121}. Остров заняли змеестражи и колдуньи из клана Гребня Ненависти. В пещере на южной оконечности острова вас ждёт {npc:8136} (47-й уровень). Сначала выманите его охрану.",
 	-- {item:9248} Mysterious Relic
 	["{item:9248}; below ground"] = "{item:9248}; под землей",
 
 	-- Step 46: Feathermoon Stronghold
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
-	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
+	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "Плывите обратно на север. Ваша цель — {area:1120}. У входа стоят {npc:7877} и {npc:7878}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to the {area:1108} and ride east into {area:1105}. {npc:14637}'s quests on the coast need level 45."] = "Плывите на корабле сюда: {area:1108}, и езжайте на восток: {area:1105}. Заданиям {npc:14637} на побережье нужен 45-й уровень.",
