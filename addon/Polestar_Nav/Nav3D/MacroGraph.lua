@@ -256,14 +256,7 @@ local function macroHazardMult(st, eOff, style, walkLevel)
 			local sf = byte(blob, o + 5)
 			local s = (sf % 16) * (1 / 15)
 			local elite = floor(sf / 16) % 2 == 1
-			if style == "balanced" then
-				return 1.0 + (elite and 1.5 or 0.8) * s
-			elseif style == "roads" then
-				return 1.0 + (elite and 2.2 or 1.2) * s
-			elseif style == "safest" then
-				return 1.0 + (elite and 4.5 or 2.5) * s
-			end
-			return 1.0
+			return Local.HazardWeight(style, elite, s)
 		elseif k < eOff then
 			lo = mid + 1
 		else
@@ -338,6 +331,7 @@ local function prepareMacroWeights(st, a, opts)
 	mCtx.multMin = mMin
 	mCtx.danger = tOpts and tOpts.danger or nil
 	mCtx.walkLevel = tOpts and tOpts.walkLevel or nil
+	mCtx.mazthoril = Local.MazthorilWeight(st, styleName, mCtx.walkLevel)
 	mCtx.blockedFn = blockedFn
 	mCtx.reportProf = reportProf
 	mCtx.walkOnly = walkOnly
@@ -440,8 +434,16 @@ local function priceEdge(st, m, mCtx, eOff, srcZone, srcFlags, mW, srcNode)
 		cost = cost + mCtx.shorePenalty
 	end
 
-	if st.macroHazBlob and mCtx.style ~= "fastest" then
-		cost = cost * macroHazardMult(st, eOff, mCtx.style, mCtx.walkLevel)
+	if mCtx.style ~= "fastest" then
+		local hazard = st.macroHazBlob and macroHazardMult(st, eOff, mCtx.style, mCtx.walkLevel) or 1
+		if srcZone == 1452 and srcNode and mCtx.mazthoril then
+			local x, y, z = nodeXYZ(st, m, srcNode)
+			local X, Y, Z = nodeXYZ(st, m, dstNode)
+			if Local.InMazthoril((x + X) / 2, (y + Y) / 2, (z + Z) / 2) then
+				hazard = max(hazard, mCtx.mazthoril)
+			end
+		end
+		cost = cost * hazard
 	end
 
 	return dstNode, cost, yards, nextOff
