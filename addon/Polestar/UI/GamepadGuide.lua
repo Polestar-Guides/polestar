@@ -295,6 +295,7 @@ local function bindingClick(row, button)
 				local who = G.WhoUses(row.psBinding, key)
 				if who then
 					row.psArmed, row.psWho = key, who
+					G.FocusBinding(row)
 					local armed = key
 					if C_Timer and C_Timer.After then
 						ns.After(ARM_SECONDS, function() if row.psArmed == armed then disarm(row) end end)

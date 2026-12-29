@@ -1921,6 +1921,16 @@ function G.SetFocus(frame, w)
 	if e then focus(e, w) end
 end
 
+-- A mouse click can start capture before the first navigation button.
+-- Keep the confirmation on that row even when validate checks the page's initial focus.
+function G.FocusBinding(row)
+	local e = G.entry
+	local index = e and indexOf(rowsOf(e), row)
+	if not index then return end
+	e.index, e.settled = index, true
+	if e.focus ~= row then focus(e, row) end
+end
+
 ---------------------------------------------------------------------------
 -- Events
 ---------------------------------------------------------------------------
