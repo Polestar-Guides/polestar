@@ -214,6 +214,27 @@ local function sheltered(attr)
 	return attr % 8 == 4 or floor(attr / 32) % 2 == 1
 end
 
+-- A short uphill turn can clip a steep face even at the portal midpoints
+-- (#6046). Try one yard either side of the chord, only on short faces.
+local function uphillTurn(map, cut, ax, ay, az, bx, by, bz)
+	if cut[7] or (cut[1]-cut[3])^2 + (cut[2]-cut[4])^2 > 25 then return end
+	local dx, dy = bx-ax, by-ay
+	local flat = sqrt(dx*dx + dy*dy)
+	if flat < 1 or flat > 5 then return end
+	-- Both legs have the same horizontal length. Limit each to 50 degrees.
+	local maxRise = sqrt(flat*flat*.25 + 1) * math.tan(math.rad(50))
+	for side = 1, -1, -2 do
+		local x = (ax+bx)*.5 + side*dy/flat
+		local y = (ay+by)*.5 - side*dx/flat
+		local z = Spatial.SurfaceHeight(map, x, y, (az+bz)*.5)
+		if z and z >= az and z <= bz and max(z-az, bz-z) <= maxRise
+			and Raycast.FootprintDrySight(map, ax, ay, az, x, y, z)
+			and Raycast.FootprintDrySight(map, x, y, z, bx, by, bz) then
+			return x, y, z
+		end
+	end
+end
+
 -- Emit straight segment (ax,ay,az) -> (bx,by,bz) spanning portals [iA..iB], preserving hill/bridge
 -- crests (|dz| <= HEIGHT_DEV_MAX) and subdividing outdoor spans > MAX_SEG_LEN (40 yd).
 local function emitSpan(points, map, a, ax, ay, az, bx, by, bz, iA, iB, covered, detail, cls, waterWalking, depth)
@@ -255,8 +276,9 @@ local function emitSpan(points, map, a, ax, ay, az, bx, by, bz, iA, iB, covered,
 		-- A straight span can cut across a forbidden climb even though
 		-- the corridor bends round it. Keep a portal only if both halves
 		-- are clear. The final boundary check still rejects unsafe walks.
-		local cuts = a.spanCuts
-		if not bestJ and cuts and TileStore.CutBlocked(cuts, ax, ay, az, bx, by, bz) then
+		local cuts, blocked, cut = a.spanCuts
+		if not bestJ and cuts then blocked, cut = TileStore.CutBlocked(cuts, ax, ay, az, bx, by, bz) end
+		if blocked then
 			for j = iA + 1, iB - 1 do
 				local x, y, z = (pRx[j]+pLx[j])*.5, (pRy[j]+pLy[j])*.5, (pRz[j]+pLz[j])*.5
 				if not TileStore.CutBlocked(cuts, ax, ay, az, x, y, z)
@@ -265,6 +287,14 @@ local function emitSpan(points, map, a, ax, ay, az, bx, by, bz, iA, iB, covered,
 					and Raycast.SightClear(map, x, y, z, bx, by, bz, nil, true, .25) then
 					bestJ, bestX, bestY, bestZ = j, x, y, z
 					break
+				end
+			end
+			if not bestJ and not covered and (cls == 0 or cls == 1) then
+				local x, y, z = uphillTurn(map, cut, ax, ay, az, bx, by, bz)
+				if x then
+					appendPoint(points, map, x, y, z, covered, true, cls)
+					appendPoint(points, map, bx, by, bz, covered, detail, cls)
+					return
 				end
 			end
 		end
