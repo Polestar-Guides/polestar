@@ -174,6 +174,7 @@ the next rank. GUIDE_FORMAT's Cookbook has a whole one, and a dungeon guide
 | `pvprank <rank>` | Reach rank 1-14; the bar shows current rank and RP toward the next rank, while the tooltip shows available total RP and weekly cap data. RP never gates completion; if rank cannot be read, the player ticks it (needs pack format 14) | `pvprank 4` |
 | `achieve <id> "Name"` | Complete an achievement or Legacy Challenge | `achieve 9001 "Kobold Catcher"` |
 | `criteria <n>` | On `achieve`: one criterion of it | `achieve 9001 "Kobold Catcher" criteria 2` |
+| `achievement <id>` | On `explore`, with `criteria <id>`: the area is that criterion (by its ID) of the zone's Explore achievement | `explore 81.4,18.6 "Twilight Base Camp" achievement 856 criteria 1463` |
 
 ## Conditions
 

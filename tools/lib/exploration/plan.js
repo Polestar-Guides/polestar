@@ -182,6 +182,7 @@ function goalNotes(o, side, maxLevel) {
 	return notes;
 }
 
+
 // One route (list of visits) -> planned visits with ordered overlay tours.
 function planRoute(ctx, guide, route, side) {
 	const visits = route.visits.map((v) => ({ ...v, map: mapOf(ctx, v.zone) }));
