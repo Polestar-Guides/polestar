@@ -42,8 +42,9 @@ test('the Cooking guide asks its way first; every later step is one way\'s, or e
 	assert.deepEqual(choice.goals.filter((g) => g.verb === 'way').map((g) => g.rest.split(' ')[0]), ['meat', 'fish']);
 	assert.ok(choice.goals.filter((g) => g.verb === 'way').every((g) => / either -- /.test(g.rest)), 'one of the set, with its line');
 	assert.ok(read('cooking').indexOf('step Choose how you get your ingredients') < read('cooking').indexOf('\nsection '), 'before the first section');
-	// A rank (its trainer, book, quest and the quest's items) is every way's; everything else is one way's.
-	const rank = (s) => s.goals.some((g) => ['train', 'accept', 'turnin', 'level'].includes(g.verb)) || /^Buy Expert Cookbook /.test(s.title) || /which teaches Artisan Cooking/.test(s.tip);
+	// The normal rank visit is shared. Only the early cookbook stop belongs to the meat way.
+	const earlyBook = rest[rest.findIndex(x => x.goals.some(g => g.rest === '3734 x1 npc 3960')) + 1];
+	const rank = (s) => s.goals.some((g) => ['train', 'accept', 'turnin', 'level'].includes(g.verb)) || (/^Buy Expert Cookbook /.test(s.title) && s !== earlyBook) || /which teaches Artisan Cooking/.test(s.tip);
 	for (const s of rest) {
 		if (rank(s)) assert.equal(wayOf(s), null, `${s.title}: every way's`);
 		else assert.ok(['meat', 'fish'].includes(wayOf(s)), `${s.title}: one way's`);
@@ -138,4 +139,18 @@ test('the guide menu\'s search finds both guides by "cooking meat" and "cook wha
 		end
 		emit(out)` });
 	for (const q of ['cooking meat', 'cook what I kill']) assert.deepEqual(Object.values(emitted[0][q]), ['forever/professions/cooking', 'forever/professions/skinning-cooking'], q);
+});
+
+test('#7215: Alliance buys the Expert Cookbook on the Big Bear Steak trip and can still join at 150', () => {
+	for (const guide of ['cooking', 'skinning-cooking']) {
+		const steps = stepsOf(read(guide));
+		const recipe = steps.findIndex(s => s.goals.some(g => g.verb === 'buy' && g.rest.startsWith('3734 ')));
+		assert.ok(recipe >= 0);
+		const books = steps.filter(s => s.goals.some(g => g.verb === 'buy' && g.rest === '16072 x1 npc 3955'));
+		assert.equal(books.length, 2);
+		assert.equal(steps[recipe + 1], books[0]);
+		assert.equal(books[0].only, 'Alliance');
+		assert.deepEqual(books[0].when, [...(guide === 'cooking' ? ['way meat'] : []), '!done read-expert-cooking']);
+		assert.deepEqual(books[1].when, ['!done read-expert-cooking']);
+	}
 });

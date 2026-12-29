@@ -713,6 +713,10 @@ function routeGuide(name, data, opts = {}) {
 		learned.add(r.spell);
 		if (r.recipeItem && !taught(r)) {
 			recipeBuy(r);
+			// The rank vendor is beside this recipe seller (#7215). Keep the usual rank purchase
+			// for players joining later or taking another way. A book in the bags satisfies it.
+			const rank = route.sections.find((s) => s.by?.book && s.by.buyWithRecipe === r.recipeItem);
+			if (rank) sellerSteps('buy', rank.by.book, rank.by.vendors, { also: [D.bookRead(P, rank.rank).when] });
 			// The recipe item, used from the bags (the guide window's item button); the step passes once known.
 			const lines = useLines(r);
 			taughtAt.set(r.spell, { sec: sectionNo(), skill: band.make ? skill : band.from, lines });
