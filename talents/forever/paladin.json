@@ -3,7 +3,7 @@
 	"source": "ForeverDB",
 	"sourceUrl": "https://foreverdb.net/class/Paladin/talents",
 	"credit": "Builds adapted from ForeverDB's Paladin talent guides (https://foreverdb.net/class/Paladin/talents). Notes rewritten for Polestar.",
-	"checkedOn": "WoW: Forever beta 1.60.1.70450",
+	"checkedOn": "WoW: Forever 1.60.1.71542",
 	"summary": "Level as Retribution (quickest solo, with a two-hander and Seal of Command) or Protection (safe group pulls, dungeon-tank ready). Holy suits raids; it can level through its melee build, more slowly, if you want to heal dungeons on the way.",
 	"order": [
 		"Holy",
@@ -15,37 +15,37 @@
 			"key": "holy",
 			"spec": "Holy",
 			"split": "31/0/20",
-			"link": "https://foreverdb.net/class/Paladin/talents?lvl=60&t=055fe0.05323003025101051--052250312",
+			"link": "https://foreverdb.net/class/Paladin/talents",
 			"picks": [
 				{
 					"level": 10,
 					"tree": "Holy",
-					"talent": "Divine Intellect",
+					"talent": "Divine Strength",
 					"rank": 1,
-					"note": "Start with Divine Intellect: more mana means you can melee and still cover your own (or a group's) healing."
+					"note": "Divine Strength improves your melee damage while you quest between dungeon runs."
 				},
 				{
 					"level": 11,
 					"tree": "Holy",
-					"talent": "Divine Intellect",
+					"talent": "Divine Strength",
 					"rank": 2
 				},
 				{
 					"level": 12,
 					"tree": "Holy",
-					"talent": "Divine Intellect",
+					"talent": "Divine Strength",
 					"rank": 3
 				},
 				{
 					"level": 13,
 					"tree": "Holy",
-					"talent": "Divine Intellect",
+					"talent": "Divine Strength",
 					"rank": 4
 				},
 				{
 					"level": 14,
 					"tree": "Holy",
-					"talent": "Divine Intellect",
+					"talent": "Divine Strength",
 					"rank": 5
 				},
 				{
@@ -84,7 +84,7 @@
 					"tree": "Holy",
 					"talent": "Reverence",
 					"rank": 1,
-					"note": "Reverence keeps a trickle of regen going while casting; three ranks unlock Illumination."
+					"note": "Two ranks of Reverence unlock Illumination and let some mana regeneration continue while casting."
 				},
 				{
 					"level": 21,
@@ -95,8 +95,8 @@
 				{
 					"level": 22,
 					"tree": "Holy",
-					"talent": "Reverence",
-					"rank": 3
+					"talent": "Improved Seals",
+					"rank": 4
 				},
 				{
 					"level": 23,
@@ -107,14 +107,14 @@
 				{
 					"level": 24,
 					"tree": "Holy",
-					"talent": "Spiritual Focus",
-					"rank": 1
+					"talent": "Improved Seals",
+					"rank": 5
 				},
 				{
 					"level": 25,
 					"tree": "Holy",
 					"talent": "Spiritual Focus",
-					"rank": 2
+					"rank": 1
 				},
 				{
 					"level": 26,
@@ -177,7 +177,7 @@
 					"tree": "Holy",
 					"talent": "Holy Power",
 					"rank": 1,
-					"note": "Holy Power raises Holy Shock's crit chance, feeding Illumination and Infusion of Light."
+					"note": "Holy Power increases the healing bonus of critical Holy heals."
 				},
 				{
 					"level": 36,
@@ -215,7 +215,7 @@
 					"tree": "Retribution",
 					"talent": "Benediction",
 					"rank": 1,
-					"note": "The remaining 20 points go to Retribution: cheaper spells and more melee crit while questing, ending in Seal of Command."
+					"note": "Spend the last 20 points in Retribution for cheaper instant spells, more crit and Seal of Command."
 				},
 				{
 					"level": 42,
@@ -274,14 +274,14 @@
 				{
 					"level": 51,
 					"tree": "Retribution",
-					"talent": "Conviction",
-					"rank": 4
+					"talent": "Pursuit of Justice",
+					"rank": 1
 				},
 				{
 					"level": 52,
 					"tree": "Retribution",
-					"talent": "Conviction",
-					"rank": 5
+					"talent": "Pursuit of Justice",
+					"rank": 2
 				},
 				{
 					"level": 53,
@@ -310,26 +310,26 @@
 				{
 					"level": 57,
 					"tree": "Retribution",
-					"talent": "Holy Conduit",
+					"talent": "Deflection",
 					"rank": 1
 				},
 				{
 					"level": 58,
 					"tree": "Retribution",
-					"talent": "Holy Conduit",
+					"talent": "Deflection",
 					"rank": 2
 				},
 				{
 					"level": 59,
 					"tree": "Retribution",
-					"talent": "Pursuit of Justice",
-					"rank": 1
+					"talent": "Deflection",
+					"rank": 3
 				},
 				{
 					"level": 60,
 					"tree": "Retribution",
-					"talent": "Pursuit of Justice",
-					"rank": 2
+					"talent": "Deflection",
+					"rank": 4
 				}
 			]
 		},
@@ -337,7 +337,7 @@
 			"key": "protection",
 			"spec": "Protection",
 			"split": "10/41/0",
-			"link": "https://foreverdb.net/class/Paladin/talents?lvl=60&t=055fe0.50203-5530513321331051",
+			"link": "https://foreverdb.net/class/Paladin/talents",
 			"picks": [
 				{
 					"level": 10,
@@ -375,7 +375,7 @@
 					"tree": "Protection",
 					"talent": "Precision",
 					"rank": 1,
-					"note": "Precision and Anticipation help you land hits and dodge them while questing with a shield."
+					"note": "Precision helps you land melee hits. Sacred Duty shortens the cooldown of your defensive abilities."
 				},
 				{
 					"level": 16,
@@ -392,188 +392,187 @@
 				{
 					"level": 18,
 					"tree": "Protection",
-					"talent": "Anticipation",
+					"talent": "Sacred Duty",
 					"rank": 1
 				},
 				{
 					"level": 19,
 					"tree": "Protection",
-					"talent": "Anticipation",
+					"talent": "Sacred Duty",
 					"rank": 2
 				},
 				{
 					"level": 20,
 					"tree": "Protection",
-					"talent": "Improved Seal of Fury",
+					"talent": "Templar's Bulwark",
 					"rank": 1,
-					"note": "Improved Seal of Fury and Improved Righteous Fury begin the mana and mitigation cycle Forever tanking is built on."
+					"note": "Templar's Bulwark absorbs damage and opens Swift Judgement."
 				},
 				{
 					"level": 21,
 					"tree": "Protection",
-					"talent": "Improved Righteous Fury",
-					"rank": 1
+					"talent": "Shield Specialization",
+					"rank": 1,
+					"note": "Shield Specialization lets blocks restore mana and increases the damage your shield absorbs."
 				},
 				{
 					"level": 22,
 					"tree": "Protection",
-					"talent": "Improved Righteous Fury",
+					"talent": "Shield Specialization",
 					"rank": 2
 				},
 				{
 					"level": 23,
 					"tree": "Protection",
-					"talent": "Improved Righteous Fury",
-					"rank": 3
+					"talent": "Toughness",
+					"rank": 1
 				},
 				{
 					"level": 24,
 					"tree": "Protection",
-					"talent": "Shield Specialization",
-					"rank": 1
+					"talent": "Toughness",
+					"rank": 2
 				},
 				{
 					"level": 25,
 					"tree": "Protection",
-					"talent": "Shield Specialization",
-					"rank": 2
+					"talent": "Improved Righteous Fury",
+					"rank": 1
 				},
 				{
 					"level": 26,
 					"tree": "Protection",
-					"talent": "Shield Specialization",
-					"rank": 3
+					"talent": "Improved Righteous Fury",
+					"rank": 2
 				},
 				{
 					"level": 27,
 					"tree": "Protection",
-					"talent": "Sacred Duty",
-					"rank": 1
+					"talent": "Improved Righteous Fury",
+					"rank": 3
 				},
 				{
 					"level": 28,
 					"tree": "Protection",
-					"talent": "Sacred Duty",
-					"rank": 2
+					"talent": "Swift Judgement",
+					"rank": 1
 				},
 				{
 					"level": 29,
 					"tree": "Protection",
-					"talent": "Swift Judgement",
-					"rank": 1,
-					"note": "Around 20 points in, you match the usual dungeon-tank setup: Shield Specialization, Sacred Duty and Swift Judgement are complete."
+					"talent": "Anticipation",
+					"rank": 1
 				},
 				{
 					"level": 30,
 					"tree": "Protection",
-					"talent": "Anticipation",
-					"rank": 3
+					"talent": "Holy Shield",
+					"rank": 1,
+					"note": "Use Holy Shield against packs to block more attacks and deal Holy damage when you block."
 				},
 				{
 					"level": 31,
 					"tree": "Protection",
 					"talent": "Anticipation",
-					"rank": 4
+					"rank": 2
 				},
 				{
 					"level": 32,
 					"tree": "Protection",
 					"talent": "Anticipation",
-					"rank": 5
+					"rank": 3
 				},
 				{
 					"level": 33,
 					"tree": "Protection",
-					"talent": "Templar's Bulwark",
-					"rank": 1,
-					"note": "Templar's Bulwark is an absorb cooldown that scales with your health, and Holy Shield later in the plan requires it."
+					"talent": "Anticipation",
+					"rank": 4
 				},
 				{
 					"level": 34,
 					"tree": "Protection",
-					"talent": "One-Handed Weapon Specialization",
-					"rank": 1
+					"talent": "Anticipation",
+					"rank": 5
 				},
 				{
 					"level": 35,
 					"tree": "Protection",
-					"talent": "One-Handed Weapon Specialization",
-					"rank": 2
+					"talent": "Iron Creed",
+					"rank": 1,
+					"note": "Iron Creed adds threat to Holy Strike and helps reduce incoming damage with Righteous Fury active."
 				},
 				{
 					"level": 36,
 					"tree": "Protection",
-					"talent": "One-Handed Weapon Specialization",
-					"rank": 3
+					"talent": "Iron Creed",
+					"rank": 2
 				},
 				{
 					"level": 37,
 					"tree": "Protection",
 					"talent": "Iron Creed",
-					"rank": 1,
-					"note": "Iron Creed adds threat and damage reduction to Holy Strike while Righteous Fury is active."
+					"rank": 3
 				},
 				{
 					"level": 38,
 					"tree": "Protection",
-					"talent": "Iron Creed",
-					"rank": 2
+					"talent": "Toughness",
+					"rank": 3
 				},
 				{
 					"level": 39,
 					"tree": "Protection",
-					"talent": "Iron Creed",
-					"rank": 3
+					"talent": "Toughness",
+					"rank": 4
 				},
 				{
 					"level": 40,
 					"tree": "Protection",
-					"talent": "Iron Creed",
-					"rank": 4
+					"talent": "Shieldsworn",
+					"rank": 1,
+					"note": "Shieldsworn lets Holy Strike trigger your shield talents and briefly lets you block spells."
 				},
 				{
 					"level": 41,
 					"tree": "Protection",
-					"talent": "Iron Creed",
+					"talent": "Toughness",
 					"rank": 5
 				},
 				{
 					"level": 42,
 					"tree": "Protection",
-					"talent": "Holy Shield",
-					"rank": 1,
-					"note": "Holy Shield is the capstone: more block uptime, with Holy damage each time you block. Ideal for pulling packs."
+					"talent": "Reckoning",
+					"rank": 1
 				},
 				{
 					"level": 43,
 					"tree": "Protection",
-					"talent": "Toughness",
-					"rank": 1,
-					"note": "Leftover points buy armor, a quicker Hammer of Justice, and Holy Strength and seal damage for leveling."
+					"talent": "Reckoning",
+					"rank": 2
 				},
 				{
 					"level": 44,
 					"tree": "Protection",
-					"talent": "Toughness",
-					"rank": 2
+					"talent": "Reckoning",
+					"rank": 3
 				},
 				{
 					"level": 45,
 					"tree": "Protection",
-					"talent": "Toughness",
-					"rank": 3
+					"talent": "Reckoning",
+					"rank": 4
 				},
 				{
 					"level": 46,
 					"tree": "Protection",
-					"talent": "Toughness",
-					"rank": 4
+					"talent": "Stoicism",
+					"rank": 1
 				},
 				{
 					"level": 47,
 					"tree": "Protection",
-					"talent": "Toughness",
-					"rank": 5
+					"talent": "Stoicism",
+					"rank": 2
 				},
 				{
 					"level": 48,
@@ -659,7 +658,7 @@
 			"key": "retribution",
 			"spec": "Retribution",
 			"split": "10/0/41",
-			"link": "https://foreverdb.net/class/Paladin/talents?lvl=60&t=055fe0.50203--55225331221331021",
+			"link": "https://foreverdb.net/class/Paladin/talents",
 			"picks": [
 				{
 					"level": 10,
@@ -734,7 +733,7 @@
 					"tree": "Retribution",
 					"talent": "Sanctified Judgement",
 					"rank": 1,
-					"note": "Sanctified Judgement gives mana back and is the prerequisite arrow for Vengeance."
+					"note": "Sanctified Judgement gives Judgement a chance to refund some of the mana spent on your seal."
 				},
 				{
 					"level": 22,
@@ -751,14 +750,14 @@
 				{
 					"level": 24,
 					"tree": "Retribution",
-					"talent": "Conviction",
-					"rank": 4
+					"talent": "Deflection",
+					"rank": 1
 				},
 				{
 					"level": 25,
 					"tree": "Retribution",
-					"talent": "Conviction",
-					"rank": 5
+					"talent": "Deflection",
+					"rank": 2
 				},
 				{
 					"level": 26,
@@ -827,7 +826,7 @@
 					"tree": "Retribution",
 					"talent": "Pursuit of Justice",
 					"rank": 1,
-					"note": "Pursuit of Justice adds run speed. Champion of the Light is left out while the Retribution Aura spell-power bug keeps spell damage low."
+					"note": "Pursuit of Justice helps you move between fights faster."
 				},
 				{
 					"level": 37,
@@ -838,40 +837,41 @@
 				{
 					"level": 38,
 					"tree": "Retribution",
-					"talent": "Holy Conduit",
-					"rank": 1
+					"talent": "Repentance",
+					"rank": 1,
+					"note": "Take Repentance to unlock Unsealed Wrath."
 				},
 				{
 					"level": 39,
 					"tree": "Retribution",
-					"talent": "Holy Conduit",
-					"rank": 2
+					"talent": "Champion of the Light",
+					"rank": 1
 				},
 				{
 					"level": 40,
 					"tree": "Retribution",
-					"talent": "Twist of Light",
+					"talent": "Unsealed Wrath",
 					"rank": 1,
-					"note": "Twist of Light makes swapping seals cheaper and adds seal echoes; it is Forever's seal-twisting talent."
+					"note": "Unsealed Wrath stores your active seal as you attack. Hit with a different seal to give the stored seal a chance to trigger for each stack."
 				},
 				{
 					"level": 41,
 					"tree": "Retribution",
-					"talent": "Instrument of Law",
-					"rank": 1
+					"talent": "Champion of the Light",
+					"rank": 2
 				},
 				{
 					"level": 42,
 					"tree": "Retribution",
-					"talent": "Instrument of Law",
-					"rank": 2
+					"talent": "Champion of the Light",
+					"rank": 3
 				},
 				{
 					"level": 43,
 					"tree": "Holy",
 					"talent": "Divine Strength",
 					"rank": 1,
-					"note": "Spare points go to Divine Strength and Holy's Improved Seals for damage, then Deflection for survival."
+					"note": "Divine Strength and Improved Seals add damage before you finish the Retribution tree."
 				},
 				{
 					"level": 44,
@@ -931,36 +931,36 @@
 					"level": 53,
 					"tree": "Retribution",
 					"talent": "Deflection",
-					"rank": 1
+					"rank": 3
 				},
 				{
 					"level": 54,
 					"tree": "Retribution",
 					"talent": "Deflection",
-					"rank": 2
+					"rank": 4
 				},
 				{
 					"level": 55,
 					"tree": "Retribution",
 					"talent": "Deflection",
-					"rank": 3
+					"rank": 5
 				},
 				{
 					"level": 56,
 					"tree": "Retribution",
-					"talent": "Deflection",
+					"talent": "Champion of the Light",
 					"rank": 4
 				},
 				{
 					"level": 57,
 					"tree": "Retribution",
-					"talent": "Deflection",
+					"talent": "Champion of the Light",
 					"rank": 5
 				},
 				{
 					"level": 58,
 					"tree": "Retribution",
-					"talent": "Repentance",
+					"talent": "Unyielding Faith",
 					"rank": 1
 				},
 				{

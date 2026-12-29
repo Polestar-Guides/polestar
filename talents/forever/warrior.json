@@ -3,7 +3,7 @@
 	"source": "ForeverDB's leveling builds, adapted to level 30",
 	"sourceUrl": "https://foreverdb.net/class/Warrior/talents",
 	"credit": "Builds adapted from ForeverDB's Warrior talent guides (https://foreverdb.net/class/Warrior/talents). Notes rewritten for Polestar.",
-	"checkedOn": "WoW: Forever 1.60.1.70959",
+	"checkedOn": "WoW: Forever 1.60.1.71542",
 	"summary": "Level as Arms with a two-hander (Mortal Strike, Sweeping Strikes) or Fury (Enrage, Death Wish, then Flurry and Bloodthirst with two weapons). Protection is slower alone but ready to tank any dungeon on the way.",
 	"order": [
 		"Arms",

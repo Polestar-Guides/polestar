@@ -3,7 +3,7 @@
 	"source": "Polestar, with ForeverDB's talent data",
 	"sourceUrl": "https://foreverdb.net/class/Mage/talents",
 	"credit": "Written for Polestar on Forever's tree (ForeverDB lists no Mage builds yet). ForeverDB's Mage talent page (https://foreverdb.net/class/Mage/talents) is used only as a reference for Forever's changed and new talents; every pick is checked against Forever's own tree.",
-	"checkedOn": "WoW: Forever beta 1.60.1.70450",
+	"checkedOn": "WoW: Forever 1.60.1.71542",
 	"summary": "Level as Frost (the safest: slows, freezes and Ice Barrier) or Fire (more damage, with Pyroblast openers and Blast Wave). Arcane builds around Arcane Blast and Arcane Power and wants more mana between pulls.",
 	"order": [
 		"Arcane",
@@ -22,7 +22,7 @@
 					"tree": "Arcane",
 					"talent": "Improved Channeling",
 					"rank": 1,
-					"note": "Improved Channeling first: Arcane Missiles, and later Arcane Blast, keep going when a mob hits you."
+					"note": "Improved Channeling helps you keep casting Arcane Missiles, Arcane Blast and Arcane Wrath while taking damage."
 				},
 				{
 					"level": 11,
@@ -109,7 +109,7 @@
 					"tree": "Arcane",
 					"talent": "Missile Barrage",
 					"rank": 1,
-					"note": "Missile Barrage: Arcane Blast, Arcane Wrath, Fireball and Frostbolt can make your next Arcane Missiles faster and cheaper."
+					"note": "Missile Barrage: Arcane Blast, Arcane Wrath, Fireball, Frostbolt and Frostfire Bolt can make your next Arcane Missiles faster and cheaper."
 				},
 				{
 					"level": 25,
@@ -299,19 +299,19 @@
 				{
 					"level": 55,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 1
 				},
 				{
 					"level": 56,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 2
 				},
 				{
 					"level": 57,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 3
 				},
 				{
@@ -343,32 +343,32 @@
 				{
 					"level": 10,
 					"tree": "Fire",
-					"talent": "Improved Fireball",
+					"talent": "Accelerant",
 					"rank": 1,
-					"note": "Improved Fireball first: a faster Fireball is more damage every fight."
+					"note": "Accelerant shortens the cast time of Fireball, Frostfire Bolt and Arcane Wrath."
 				},
 				{
 					"level": 11,
 					"tree": "Fire",
-					"talent": "Improved Fireball",
+					"talent": "Accelerant",
 					"rank": 2
 				},
 				{
 					"level": 12,
 					"tree": "Fire",
-					"talent": "Improved Fireball",
+					"talent": "Accelerant",
 					"rank": 3
 				},
 				{
 					"level": 13,
 					"tree": "Fire",
-					"talent": "Improved Fireball",
+					"talent": "Accelerant",
 					"rank": 4
 				},
 				{
 					"level": 14,
 					"tree": "Fire",
-					"talent": "Improved Fireball",
+					"talent": "Accelerant",
 					"rank": 5
 				},
 				{
@@ -498,13 +498,13 @@
 				{
 					"level": 35,
 					"tree": "Fire",
-					"talent": "Critical Mass",
+					"talent": "Incineration",
 					"rank": 4
 				},
 				{
 					"level": 36,
 					"tree": "Fire",
-					"talent": "Critical Mass",
+					"talent": "Incineration",
 					"rank": 5
 				},
 				{
@@ -549,19 +549,19 @@
 				{
 					"level": 43,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 1
 				},
 				{
 					"level": 44,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 2
 				},
 				{
 					"level": 45,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 3
 				},
 				{
@@ -727,19 +727,19 @@
 				{
 					"level": 20,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 1
 				},
 				{
 					"level": 21,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 2
 				},
 				{
 					"level": 22,
 					"tree": "Frost",
-					"talent": "Piercing Ice",
+					"talent": "Precision",
 					"rank": 3
 				},
 				{
@@ -869,19 +869,19 @@
 				{
 					"level": 43,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 1
 				},
 				{
 					"level": 44,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 2
 				},
 				{
 					"level": 45,
 					"tree": "Arcane",
-					"talent": "Arcane Focus",
+					"talent": "Improved Channeling",
 					"rank": 3
 				},
 				{

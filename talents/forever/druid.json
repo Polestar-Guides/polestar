@@ -3,7 +3,7 @@
 	"source": "ForeverDB through level 30, Polestar after",
 	"sourceUrl": "https://foreverdb.net/class/Druid/talents",
 	"credit": "Plans follow ForeverDB's Druid leveling builds (https://foreverdb.net/class/Druid/talents) through level 30 and were extended to 60 for Polestar. Notes rewritten for Polestar.",
-	"checkedOn": "WoW: Forever beta 1.60.1.70450",
+	"checkedOn": "WoW: Forever 1.60.1.71542",
 	"summary": "Level as Feral Combat: Cat Form for quick kills, Bear Form for tough pulls, and no drinking. Balance kills from range with roots and Starfire; Restoration heals any dungeon and quests slowly with Wrath.",
 	"order": [
 		"Balance",
@@ -15,37 +15,37 @@
 			"key": "balance",
 			"spec": "Balance",
 			"split": "31/0/20",
-			"link": "https://foreverdb.net/class/Druid/talents?lvl=60&t=3e3d75.5032223112301051--50501351",
+			"link": "https://foreverdb.net/class/Druid/talents",
 			"picks": [
 				{
 					"level": 10,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 1,
-					"note": "Improved Wrath first: a faster, cheaper Wrath is most of your early damage."
+					"note": "Starlight Wrath speeds up Wrath and Starfire and lowers the mana cost of Wrath."
 				},
 				{
 					"level": 11,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 2
 				},
 				{
 					"level": 12,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 3
 				},
 				{
 					"level": 13,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 4
 				},
 				{
 					"level": 14,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 5
 				},
 				{
@@ -137,8 +137,8 @@
 				{
 					"level": 29,
 					"tree": "Balance",
-					"talent": "Improved Starfire",
-					"rank": 3
+					"talent": "Moon and Stars",
+					"rank": 1
 				},
 				{
 					"level": 30,
@@ -150,56 +150,57 @@
 				{
 					"level": 31,
 					"tree": "Balance",
-					"talent": "Improved Moonfire",
-					"rank": 1
+					"talent": "Moon and Stars",
+					"rank": 2
 				},
 				{
 					"level": 32,
 					"tree": "Balance",
-					"talent": "Improved Moonfire",
-					"rank": 2
+					"talent": "Vengeance",
+					"rank": 1
 				},
 				{
 					"level": 33,
 					"tree": "Balance",
 					"talent": "Vengeance",
-					"rank": 1
+					"rank": 2
 				},
 				{
 					"level": 34,
 					"tree": "Balance",
 					"talent": "Vengeance",
-					"rank": 2
+					"rank": 3
 				},
 				{
 					"level": 35,
 					"tree": "Balance",
-					"talent": "Moonfury",
-					"rank": 1
+					"talent": "Vengeance",
+					"rank": 4
 				},
 				{
 					"level": 36,
 					"tree": "Balance",
-					"talent": "Moonfury",
-					"rank": 2
+					"talent": "Vengeance",
+					"rank": 5
 				},
 				{
 					"level": 37,
 					"tree": "Balance",
-					"talent": "Moonfury",
-					"rank": 3
+					"talent": "Eclipse",
+					"rank": 1,
+					"note": "Cast Wrath to build Eclipse charges, then spend them on faster Starfires."
 				},
 				{
 					"level": 38,
 					"tree": "Balance",
-					"talent": "Moonfury",
-					"rank": 4
+					"talent": "Eclipse",
+					"rank": 2
 				},
 				{
 					"level": 39,
 					"tree": "Balance",
-					"talent": "Moonfury",
-					"rank": 5
+					"talent": "Eclipse",
+					"rank": 3
 				},
 				{
 					"level": 40,
@@ -320,7 +321,7 @@
 				{
 					"level": 59,
 					"tree": "Restoration",
-					"talent": "Gift of the Earthmother",
+					"talent": "Bloom",
 					"rank": 1
 				},
 				{
@@ -335,7 +336,7 @@
 			"key": "feral",
 			"spec": "Feral Combat",
 			"split": "0/31/20",
-			"link": "https://foreverdb.net/class/Druid/talents?lvl=60&t=3e3d75.-55200012020032012051-05503331",
+			"link": "https://foreverdb.net/class/Druid/talents",
 			"picks": [
 				{
 					"level": 10,
@@ -371,31 +372,32 @@
 				{
 					"level": 15,
 					"tree": "Feral Combat",
-					"talent": "Heart of the Wild",
-					"rank": 1
+					"talent": "Furor",
+					"rank": 1,
+					"note": "Furor gives you rage when you shift into Bear Form and helps you recover energy in Cat Form."
 				},
 				{
 					"level": 16,
 					"tree": "Feral Combat",
-					"talent": "Heart of the Wild",
+					"talent": "Furor",
 					"rank": 2
 				},
 				{
 					"level": 17,
 					"tree": "Feral Combat",
-					"talent": "Heart of the Wild",
+					"talent": "Furor",
 					"rank": 3
 				},
 				{
 					"level": 18,
 					"tree": "Feral Combat",
-					"talent": "Heart of the Wild",
+					"talent": "Furor",
 					"rank": 4
 				},
 				{
 					"level": 19,
 					"tree": "Feral Combat",
-					"talent": "Heart of the Wild",
+					"talent": "Furor",
 					"rank": 5
 				},
 				{
@@ -524,39 +526,39 @@
 				{
 					"level": 40,
 					"tree": "Feral Combat",
-					"talent": "Berserk",
+					"talent": "Primal Bite",
 					"rank": 1,
-					"note": "Berserk is the capstone: a cooldown that makes Primal Bite hit several targets."
+					"note": "Primal Bite generates high threat. Use it when you want to keep an enemy attacking you."
 				},
 				{
 					"level": 41,
 					"tree": "Restoration",
-					"talent": "Furor",
+					"talent": "Heart of the Wild",
 					"rank": 1,
-					"note": "The last 20 points go to Restoration: rage when you shift, Naturalist's damage, cheaper shifting and regen while casting."
+					"note": "Heart of the Wild adds Strength in Cat Form and Stamina in Bear Form."
 				},
 				{
 					"level": 42,
 					"tree": "Restoration",
-					"talent": "Furor",
+					"talent": "Heart of the Wild",
 					"rank": 2
 				},
 				{
 					"level": 43,
 					"tree": "Restoration",
-					"talent": "Furor",
+					"talent": "Heart of the Wild",
 					"rank": 3
 				},
 				{
 					"level": 44,
 					"tree": "Restoration",
-					"talent": "Furor",
+					"talent": "Heart of the Wild",
 					"rank": 4
 				},
 				{
 					"level": 45,
 					"tree": "Restoration",
-					"talent": "Furor",
+					"talent": "Heart of the Wild",
 					"rank": 5
 				},
 				{
@@ -628,7 +630,7 @@
 				{
 					"level": 57,
 					"tree": "Restoration",
-					"talent": "Gift of the Earthmother",
+					"talent": "Bloom",
 					"rank": 1
 				},
 				{
@@ -655,14 +657,14 @@
 			"key": "restoration",
 			"spec": "Restoration",
 			"split": "20/0/31",
-			"link": "https://foreverdb.net/class/Druid/talents?lvl=60&t=3e3d75.553020311--5052030113113051",
+			"link": "https://foreverdb.net/class/Druid/talents",
 			"picks": [
 				{
 					"level": 10,
 					"tree": "Restoration",
 					"talent": "Nature's Focus",
 					"rank": 1,
-					"note": "Nature's Focus first: your casts go through while a mob hits you."
+					"note": "Nature's Focus helps you keep casting Arcane and Nature spells while taking damage."
 				},
 				{
 					"level": 11,
@@ -740,7 +742,7 @@
 				{
 					"level": 23,
 					"tree": "Restoration",
-					"talent": "Gift of the Earthmother",
+					"talent": "Bloom",
 					"rank": 1
 				},
 				{
@@ -772,7 +774,7 @@
 					"tree": "Restoration",
 					"talent": "Swiftmend",
 					"rank": 1,
-					"note": "Swiftmend uses up a Rejuvenation or Regrowth for a big instant heal."
+					"note": "Use Swiftmend for an instant heal on a target with your Rejuvenation or Regrowth."
 				},
 				{
 					"level": 29,
@@ -850,32 +852,32 @@
 				{
 					"level": 41,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 1,
 					"note": "The last 20 points go to Balance so you can still kill quest mobs: a faster, cheaper Wrath, roots and more crit."
 				},
 				{
 					"level": 42,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 2
 				},
 				{
 					"level": 43,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 3
 				},
 				{
 					"level": 44,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 4
 				},
 				{
 					"level": 45,
 					"tree": "Balance",
-					"talent": "Improved Wrath",
+					"talent": "Starlight Wrath",
 					"rank": 5
 				},
 				{

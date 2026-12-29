@@ -3,7 +3,7 @@
 	"source": "ForeverDB's leveling builds, adapted to level 30",
 	"sourceUrl": "https://foreverdb.net/class/Rogue/talents",
 	"credit": "Builds adapted from ForeverDB's Rogue talent guides (https://foreverdb.net/class/Rogue/talents). Notes rewritten for Polestar.",
-	"checkedOn": "WoW: Forever beta 1.60.1.70450",
+	"checkedOn": "WoW: Forever 1.60.1.71542",
 	"summary": "Level as Combat with a sword (Riposte, Blade Flurry, Adrenaline Rush) for the steadiest kills, or Assassination with daggers and poisons (Mutilate). Subtlety's Hemorrhage plan suits stealth openers and is slower solo.",
 	"order": [
 		"Assassination",
@@ -15,7 +15,7 @@
 			"key": "assassination",
 			"spec": "Assassination",
 			"split": "31/20/0",
-			"link": "https://foreverdb.net/class/Rogue/talents?lvl=60&t=15dcd1.02532010501501051-320333010005",
+			"link": "https://foreverdb.net/class/Rogue/talents",
 			"picks": [
 				{
 					"level": 10,
@@ -53,7 +53,7 @@
 					"tree": "Assassination",
 					"talent": "Ruthlessness",
 					"rank": 1,
-					"note": "Ruthlessness gives finishers a chance at a free combo point; Murder adds damage against humanoids and giants."
+					"note": "Ruthlessness gives your finishing moves a chance to leave a combo point on the target."
 				},
 				{
 					"level": 16,
@@ -70,114 +70,113 @@
 				{
 					"level": 18,
 					"tree": "Assassination",
-					"talent": "Murder",
+					"talent": "Improved Slice and Dice",
 					"rank": 1
 				},
 				{
 					"level": 19,
 					"tree": "Assassination",
-					"talent": "Murder",
+					"talent": "Improved Slice and Dice",
 					"rank": 2
 				},
 				{
 					"level": 20,
 					"tree": "Assassination",
-					"talent": "Relentless Strikes",
-					"rank": 1,
-					"note": "Relentless Strikes refunds energy from finishers, so fights flow without waiting."
+					"talent": "Lethality",
+					"rank": 1
 				},
 				{
 					"level": 21,
 					"tree": "Assassination",
 					"talent": "Lethality",
-					"rank": 1
+					"rank": 2
 				},
 				{
 					"level": 22,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 2
+					"talent": "Vigor",
+					"rank": 1
 				},
 				{
 					"level": 23,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 3
+					"talent": "Vigor",
+					"rank": 2
 				},
 				{
 					"level": 24,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 4
+					"talent": "Blood Splatter",
+					"rank": 1
 				},
 				{
 					"level": 25,
-					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 5
-				},
-				{
-					"level": 26,
 					"tree": "Assassination",
 					"talent": "Cold Blood",
 					"rank": 1
 				},
 				{
-					"level": 27,
+					"level": 26,
 					"tree": "Assassination",
 					"talent": "Improved Poisons",
 					"rank": 1,
-					"note": "Improved Poisons puts poisons on more often and makes charges last; take them as soon as you train poisons."
+					"note": "Improved Poisons helps poisons land more often and makes the charges last longer."
+				},
+				{
+					"level": 27,
+					"tree": "Assassination",
+					"talent": "Improved Poisons",
+					"rank": 2
 				},
 				{
 					"level": 28,
 					"tree": "Assassination",
 					"talent": "Improved Poisons",
-					"rank": 2
+					"rank": 3
 				},
 				{
 					"level": 29,
 					"tree": "Assassination",
 					"talent": "Improved Poisons",
-					"rank": 3
+					"rank": 4
 				},
 				{
 					"level": 30,
 					"tree": "Assassination",
-					"talent": "Mutilate",
+					"talent": "Venom",
 					"rank": 1,
-					"note": "Mutilate is Forever's dual-wield dagger strike: two combo points a use, and more damage on poisoned targets."
+					"note": "Venom unlocks Mutilate and lets Shank increase poison damage and application chance."
 				},
 				{
 					"level": 31,
 					"tree": "Assassination",
-					"talent": "Remorseless Attacks",
-					"rank": 1
+					"talent": "Improved Poisons",
+					"rank": 5
 				},
 				{
 					"level": 32,
 					"tree": "Assassination",
 					"talent": "Remorseless Attacks",
-					"rank": 2
+					"rank": 1
 				},
 				{
 					"level": 33,
 					"tree": "Assassination",
-					"talent": "Improved Poisons",
-					"rank": 4
+					"talent": "Remorseless Attacks",
+					"rank": 2
 				},
 				{
 					"level": 34,
 					"tree": "Assassination",
-					"talent": "Improved Poisons",
-					"rank": 5
+					"talent": "Improved Slice and Dice",
+					"rank": 3
 				},
 				{
 					"level": 35,
 					"tree": "Assassination",
 					"talent": "Seal Fate",
 					"rank": 1,
-					"note": "Seal Fate turns crits into extra combo points; with Malice and Lethality it is the core of the build."
+					"note": "Seal Fate can grant an extra combo point when a move that builds combo points crits."
 				},
 				{
 					"level": 36,
@@ -194,51 +193,51 @@
 				{
 					"level": 38,
 					"tree": "Assassination",
-					"talent": "Seal Fate",
-					"rank": 4
+					"talent": "Relentless Strikes",
+					"rank": 1
 				},
 				{
 					"level": 39,
 					"tree": "Assassination",
-					"talent": "Seal Fate",
-					"rank": 5
+					"talent": "Relentless Strikes",
+					"rank": 2
 				},
 				{
 					"level": 40,
 					"tree": "Assassination",
-					"talent": "Venom",
+					"talent": "Mutilate",
 					"rank": 1,
-					"note": "Venom is the capstone: a finisher that strengthens your poisons for a while."
+					"note": "Mutilate strikes with both weapons and deals more damage to poisoned targets."
 				},
 				{
 					"level": 41,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 1,
-					"note": "The last 20 points go to Combat: cheaper Sinister Strikes, a stronger Eviscerate, more hit and parry, Riposte and a stronger off-hand."
+					"note": "Spend the last 20 points in Combat for cheaper strikes, stronger finishers, more hit and parry, and Riposte."
 				},
 				{
 					"level": 42,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 2
 				},
 				{
 					"level": 43,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 1
 				},
 				{
 					"level": 44,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 2
 				},
 				{
 					"level": 45,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 3
 				},
 				{
@@ -304,32 +303,32 @@
 				{
 					"level": 56,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 1
 				},
 				{
 					"level": 57,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 2
 				},
 				{
 					"level": 58,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 3
 				},
 				{
 					"level": 59,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 4
+					"talent": "Weapon Expertise",
+					"rank": 1
 				},
 				{
 					"level": 60,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 5
+					"talent": "Weapon Expertise",
+					"rank": 2
 				}
 			]
 		},
@@ -337,37 +336,37 @@
 			"key": "combat",
 			"spec": "Combat",
 			"split": "20/31/0",
-			"link": "https://foreverdb.net/class/Rogue/talents?lvl=60&t=15dcd1.025322105-32033301000515221",
+			"link": "https://foreverdb.net/class/Rogue/talents",
 			"picks": [
 				{
 					"level": 10,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 1,
-					"note": "Improved Sinister Strike first: cheaper Sinister Strikes are the biggest early gain."
+					"note": "Efficient Strikes reduces the energy cost of Sinister Strike and Hemorrhage."
 				},
 				{
 					"level": 11,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 2
 				},
 				{
 					"level": 12,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 1
 				},
 				{
 					"level": 13,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 2
 				},
 				{
 					"level": 14,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 3
 				},
 				{
@@ -375,7 +374,7 @@
 					"tree": "Combat",
 					"talent": "Precision",
 					"rank": 1,
-					"note": "Precision helps you hit more often; it also opens Dual Wield Specialization."
+					"note": "Precision improves your chance to hit and opens Weapon Expertise."
 				},
 				{
 					"level": 16,
@@ -435,32 +434,32 @@
 				{
 					"level": 25,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 1
 				},
 				{
 					"level": 26,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 2
 				},
 				{
 					"level": 27,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 3
 				},
 				{
 					"level": 28,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 4
+					"talent": "Weapon Expertise",
+					"rank": 1
 				},
 				{
 					"level": 29,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 5
+					"talent": "Weapon Expertise",
+					"rank": 2
 				},
 				{
 					"level": 30,
@@ -502,25 +501,25 @@
 				{
 					"level": 36,
 					"tree": "Combat",
-					"talent": "Weapon Expertise",
+					"talent": "Dual Wield Specialization",
 					"rank": 1
 				},
 				{
 					"level": 37,
 					"tree": "Combat",
-					"talent": "Weapon Expertise",
+					"talent": "Dual Wield Specialization",
 					"rank": 2
 				},
 				{
 					"level": 38,
 					"tree": "Combat",
-					"talent": "Aggression",
+					"talent": "Flash of Steel",
 					"rank": 1
 				},
 				{
 					"level": 39,
 					"tree": "Combat",
-					"talent": "Aggression",
+					"talent": "Flash of Steel",
 					"rank": 2
 				},
 				{
@@ -535,7 +534,7 @@
 					"tree": "Assassination",
 					"talent": "Malice",
 					"rank": 1,
-					"note": "The remaining points go to Assassination for crit, free combo points, energy refunds and Lethality."
+					"note": "Spend the last 20 points in Assassination for crit, combo points, more energy and longer Slice and Dice."
 				},
 				{
 					"level": 42,
@@ -582,61 +581,61 @@
 				{
 					"level": 49,
 					"tree": "Assassination",
-					"talent": "Murder",
+					"talent": "Improved Slice and Dice",
 					"rank": 1
 				},
 				{
 					"level": 50,
 					"tree": "Assassination",
-					"talent": "Murder",
+					"talent": "Improved Slice and Dice",
 					"rank": 2
 				},
 				{
 					"level": 51,
 					"tree": "Assassination",
-					"talent": "Relentless Strikes",
+					"talent": "Lethality",
 					"rank": 1
 				},
 				{
 					"level": 52,
 					"tree": "Assassination",
 					"talent": "Lethality",
-					"rank": 1
+					"rank": 2
 				},
 				{
 					"level": 53,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 2
+					"talent": "Vigor",
+					"rank": 1
 				},
 				{
 					"level": 54,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 3
+					"talent": "Vigor",
+					"rank": 2
 				},
 				{
 					"level": 55,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 4
+					"talent": "Improved Slice and Dice",
+					"rank": 3
 				},
 				{
 					"level": 56,
 					"tree": "Assassination",
-					"talent": "Lethality",
-					"rank": 5
+					"talent": "Cold Blood",
+					"rank": 1
 				},
 				{
 					"level": 57,
 					"tree": "Assassination",
-					"talent": "Improved Slice and Dice",
+					"talent": "Improved Poisons",
 					"rank": 1
 				},
 				{
 					"level": 58,
 					"tree": "Assassination",
-					"talent": "Improved Slice and Dice",
+					"talent": "Improved Poisons",
 					"rank": 2
 				},
 				{
@@ -657,14 +656,14 @@
 			"key": "subtlety",
 			"spec": "Subtlety",
 			"split": "0/20/31",
-			"link": "https://foreverdb.net/class/Rogue/talents?lvl=60&t=15dcd1.-320333010005-5023003310013211501",
+			"link": "https://foreverdb.net/class/Rogue/talents",
 			"picks": [
 				{
 					"level": 10,
 					"tree": "Subtlety",
 					"talent": "Opportunity",
 					"rank": 1,
-					"note": "Opportunity adds damage to Backstab, Ambush and Garrote, your stealth openers."
+					"note": "Opportunity improves the damage of Backstab, Garrote and Ambush."
 				},
 				{
 					"level": 11,
@@ -675,44 +674,44 @@
 				{
 					"level": 12,
 					"tree": "Subtlety",
-					"talent": "Camouflage",
-					"rank": 1
+					"talent": "Opportunity",
+					"rank": 3
 				},
 				{
 					"level": 13,
 					"tree": "Subtlety",
-					"talent": "Camouflage",
-					"rank": 2
+					"talent": "Opportunity",
+					"rank": 4
 				},
 				{
 					"level": 14,
 					"tree": "Subtlety",
-					"talent": "Camouflage",
-					"rank": 3
+					"talent": "Opportunity",
+					"rank": 5
 				},
 				{
 					"level": 15,
 					"tree": "Subtlety",
 					"talent": "Camouflage",
-					"rank": 4
+					"rank": 1
 				},
 				{
 					"level": 16,
 					"tree": "Subtlety",
-					"talent": "Setup",
-					"rank": 1
+					"talent": "Camouflage",
+					"rank": 2
 				},
 				{
 					"level": 17,
 					"tree": "Subtlety",
-					"talent": "Setup",
-					"rank": 2
+					"talent": "Camouflage",
+					"rank": 3
 				},
 				{
 					"level": 18,
 					"tree": "Subtlety",
 					"talent": "Setup",
-					"rank": 3
+					"rank": 1
 				},
 				{
 					"level": 19,
@@ -736,26 +735,26 @@
 				{
 					"level": 22,
 					"tree": "Subtlety",
-					"talent": "Ghostly Strike",
+					"talent": "Initiative",
 					"rank": 1
 				},
 				{
 					"level": 23,
 					"tree": "Subtlety",
 					"talent": "Initiative",
-					"rank": 1
+					"rank": 2
 				},
 				{
 					"level": 24,
 					"tree": "Subtlety",
 					"talent": "Initiative",
-					"rank": 2
+					"rank": 3
 				},
 				{
 					"level": 25,
 					"tree": "Subtlety",
-					"talent": "Initiative",
-					"rank": 3
+					"talent": "Ghostly Strike",
+					"rank": 1
 				},
 				{
 					"level": 26,
@@ -810,76 +809,76 @@
 				{
 					"level": 34,
 					"tree": "Subtlety",
-					"talent": "Camouflage",
-					"rank": 5
+					"talent": "Setup",
+					"rank": 2
 				},
 				{
 					"level": 35,
 					"tree": "Subtlety",
-					"talent": "Quietus",
+					"talent": "Boot Knife",
 					"rank": 1,
-					"note": "Quietus adds damage to Hemorrhage and Ghostly Strike on a low-health target, finishing mobs sooner."
+					"note": "Boot Knife gives Shank a chance to add combo points and reduce the energy cost of your next finisher."
 				},
 				{
 					"level": 36,
 					"tree": "Subtlety",
-					"talent": "Quietus",
+					"talent": "Boot Knife",
 					"rank": 2
 				},
 				{
 					"level": 37,
 					"tree": "Subtlety",
-					"talent": "Quietus",
+					"talent": "Boot Knife",
 					"rank": 3
 				},
 				{
 					"level": 38,
 					"tree": "Subtlety",
-					"talent": "Quietus",
+					"talent": "Boot Knife",
 					"rank": 4
 				},
 				{
 					"level": 39,
 					"tree": "Subtlety",
-					"talent": "Quietus",
+					"talent": "Boot Knife",
 					"rank": 5
 				},
 				{
 					"level": 40,
 					"tree": "Subtlety",
-					"talent": "Thousand Cuts",
+					"talent": "Death Mark",
 					"rank": 1,
-					"note": "Thousand Cuts is the capstone: Rupture ticks make your next Hemorrhage cheaper."
+					"note": "Death Mark stores part of your damage and deals it when the mark expires. Garrote and Rupture build it twice as fast."
 				},
 				{
 					"level": 41,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 1,
-					"note": "The last 20 points go to Combat: cheaper Sinister Strikes, a stronger Eviscerate, more hit and parry, Riposte and a stronger off-hand."
+					"note": "Spend the last 20 points in Combat for cheaper strikes, stronger finishers, more hit and parry, and Riposte."
 				},
 				{
 					"level": 42,
 					"tree": "Combat",
-					"talent": "Improved Sinister Strike",
+					"talent": "Efficient Strikes",
 					"rank": 2
 				},
 				{
 					"level": 43,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 1
 				},
 				{
 					"level": 44,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 2
 				},
 				{
 					"level": 45,
 					"tree": "Combat",
-					"talent": "Improved Eviscerate",
+					"talent": "Coup de Grace",
 					"rank": 3
 				},
 				{
@@ -945,32 +944,32 @@
 				{
 					"level": 56,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 1
 				},
 				{
 					"level": 57,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 2
 				},
 				{
 					"level": 58,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
+					"talent": "Aggression",
 					"rank": 3
 				},
 				{
 					"level": 59,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 4
+					"talent": "Weapon Expertise",
+					"rank": 1
 				},
 				{
 					"level": 60,
 					"tree": "Combat",
-					"talent": "Dual Wield Specialization",
-					"rank": 5
+					"talent": "Weapon Expertise",
+					"rank": 2
 				}
 			]
 		}
