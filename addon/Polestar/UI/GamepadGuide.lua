@@ -281,6 +281,10 @@ local function bindingClick(row, button)
 		row:Refresh()
 		return
 	end
+	-- Starting a new capture cancels the previous row's confirmation.
+	for other in pairs(bindingRows) do
+		if other.psArmed then disarm(other) end
+	end
 	row.psWaiting, row.psSay = true, nil
 	row:Refresh()
 	G.Capture({
@@ -297,7 +301,10 @@ local function bindingClick(row, button)
 					row.psArmed, row.psWho = key, who
 					local armed = key
 					if C_Timer and C_Timer.After then
-						ns.After(ARM_SECONDS, function() if row.psArmed == armed then disarm(row) end end)
+						-- A new conflict, even for the same key, gets its own five seconds.
+						ns.After(ARM_SECONDS, function()
+							if row.psArmed == armed and row.psWho == who then disarm(row) end
+						end)
 					end
 				elseif not G.Bind(row.psBinding, key) then
 					row.psSay = L["The game refused that key."]
