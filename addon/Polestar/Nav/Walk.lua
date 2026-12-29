@@ -2121,6 +2121,23 @@ local function ask(P, pc, px, py, flat, terminal, pz, inside, fresh)
 	end
 end
 
+-- The water surface above a swimmer at height z, or nil: the maps hold water as its surface only.
+function Walk.SwimSurface(pc, px, py, z)
+	local C, P = ns.Compat, Nav.Path
+	if not (type(z) == "number" and C and C.IsSwimming and C.IsSwimming() and P and P.SurfacesAt) then return nil end
+	local h = city.levels or {}
+	city.levels = h
+	local ok, n = pcall(P.SurfacesAt, pc, px, py, h)
+	if not ok or type(n) ~= "number" then return nil end
+	local over
+	for i = 1, n do
+		local s = h[i]
+		if abs(s - z) <= 1 then return nil end
+		if s > z and h[-i] % 2 == 1 and (not over or s < over) then over = s end
+	end
+	return over
+end
+
 -- One search for the planner, apart from the arrow's own: Travel's near walk
 -- over a closed zone border (#1543) is planned only once the engine finds that
 -- walk short. From the player at (pc, px, py) to (gx, gy, gz: the target's
@@ -2149,11 +2166,22 @@ function Walk.Probe(pc, px, py, gx, gy, gz, callback, place, originZ, strict, pr
 	if strict and (not gz or not (sz or (floors and floors[1]))) then return callback(false) end
 	local job = {}
 	local to = { x = gx, y = gy, z = gz, reach = gz ~= nil and city.GOAL or nil }
+	-- Asked again after a failed search: a cluster not decoded yet reads as unknown.
+	local swam = false
+	local function surface()
+		if swam or place or tracked or sz == nil then return false end
+		local z = Walk.SwimSurface(pc, px, py, sz)
+		if not z then return false end
+		swam, sz = true, z
+		return true
+	end
+	surface()
 	local function find(from, again)
 		if not place and not from.z then city.StartHints(from, pc, px, py) end
 		local ok, handle = pcall(P.Find, pc, from, to, function(points, reason, answer)
 			if job.cancelled then return end
 			job.handle = nil
+			if reason == "no safe walking route" and surface() then return find({ x = px, y = py, z = sz }, again) end
 			if reason == "no safe walking route" or (type(answer) == "table" and answer.reached) then
 				-- A goal's floor no walk reaches though no policy said no (#2270, #3018: the Damaged Chest on the
 				-- Splithoof Crag cave's floor, 49 yd down): asked once more without its height, as the arrow's own

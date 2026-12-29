@@ -322,3 +322,91 @@ emit({unknown, confirmed, starts, W.TrackedFloor(0,x,y), W.Floor(0,x,y)})`,
 		assert.deepEqual(out, [['unmapped', 1], ['routing', 1], [-41.3], -41.3, -41.3]);
 	});
 }
+
+const SPAN = `
+	local px, py = -2401.492, -2436.614 -- Wetlands 49.5,9.2
+	local gx, gy, gz = -2362.933, -2461.467, -20.9 -- Arathi Highlands 44.3,92.9`;
+
+test('a swimmer under the surface is probed from the water over them, cold maps or decoded', () => {
+	const parts = navParts(path.join(ADDONS, 'Polestar_Nav'));
+	const { emitted: [out] } = runAddon({
+		stubs: ['stub_world.lua', 'stub_encoding.lua', 'stub_packs.lua'],
+		before: parts.map(n => `stub.packs[${JSON.stringify(n)}]={${tocFiles(n).map(p => JSON.stringify(p)).join(',')}}`).join('\n'),
+		addons: ['Polestar', 'Polestar_Nav'], login: true,
+		script: `
+			local p, C, W = Polestar_NavEngine, Polestar.Compat, Polestar.Nav.walk
+			Polestar.Nav.Path = p
+			IsIndoors = function() return false end
+			${SPAN}
+			local depth, swims = -12, true
+			C.GetPlayerUnitPosition = function() return px, py, depth, 0 end
+			C.GetPlayerWorldPosition = function() return 0, px, py end
+			C.IsSwimming = function() return swims end
+			local function probe()
+				local answer = "none"
+				assert(W.Probe(0, px, py, gx, gy, gz, function(along) answer = along end))
+				for _ = 1, 100 do stub.advance(0.1) end
+				return answer
+			end
+			local out = { cold = W.SwimSurface(0, px, py, depth) == nil }
+			out.diving = probe()
+			local surface = W.SwimSurface(0, px, py, depth)
+			out.surface = surface or false
+			out.decoded = probe()
+			depth = -20
+			out.bed = probe()
+			depth = surface
+			out.atSurface, out.kept = probe(), W.SwimSurface(0, px, py, depth) == nil
+			depth, swims = -12, false
+			out.dry, out.noSurface = probe(), W.SwimSurface(0, px, py, depth) == nil
+			emit(out)`,
+	});
+	assert.equal(out.cold, true, 'a cluster not decoded yet says nothing');
+	for (const k of ['diving', 'decoded', 'bed', 'atSurface']) {
+		assert.ok(typeof out[k] === 'number' && out[k] > 45 && out[k] < 70, `${k}: a swim of about 55 yd, got ${out[k]}`);
+	}
+	assert.ok(out.surface > -2 && out.surface < 0, `the river's surface, got ${out.surface}`);
+	assert.equal(out.kept, true, 'a start that has its floor keeps it');
+	assert.equal(out.dry, false, 'not swimming: a height with no floor is refused as before');
+	assert.equal(out.noSurface, true);
+});
+
+test('diving 46 yd from a target under water across a closed zone border, the route is the swim, not the bridge', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_nav.lua', 'stub_encoding.lua'], before: "stub.clientBuild = '70532'",
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }, 'Polestar_Nav', 'Polestar_Nav_EK'],
+		login: true,
+		script: `
+			local N, nav = Polestar.Nav, stub.nav
+			local T, P = N.travel, Polestar_NavEngine
+			N.Path, P.budget = P, math.huge
+			Polestar.CharState().flags.taxiSeen = {[0]=true, [1]=true}
+			${SPAN}
+			nav.faction, nav.level, nav.swimming = "Alliance", 30, true
+			function nav.Compat.GetPlayerMapPosition() return nav.player.map end
+			function nav.Compat.GetPlayerUnitPosition() local q = nav.player; return q.wx, q.wy, q.z, q.c end
+			local target = { c = 0, map = 1417, wx = gx, wy = gy, z = gz, x = 44.3, y = 92.9, f = "e", label = "Waterlogged Envelope" }
+			N.GetTarget = function() return target end
+			N.GetTargetWorld = function() return target.c, target.wx, target.wy, target.z end
+			local function legs()
+				for _ = 1, 60 do stub.advance(0.2) end
+				local out = {}
+				for i, l in ipairs(N.GetRoute() or {}) do out[i] = l.crossing or l.label end
+				return out
+			end
+			for _, depth in ipairs({ -1, -12 }) do
+				nav.player = { c = 0, map = 1417, wx = -2360.533, wy = -2468.667, z = depth }
+				T.Replan()
+				local beside = legs()
+				nav.player = { c = 0, map = 1437, wx = px, wy = py, z = depth }
+				stub.fire("ZONE_CHANGED_NEW_AREA")
+				local across = legs()
+				T.Replan()
+				emit({ beside, across, legs() })
+				target = { c = 0, map = 1417, wx = gx, wy = gy, z = gz, x = 44.3, y = 92.9, f = "e", label = "Waterlogged Envelope" }
+			end`,
+	});
+	const swim = ['Waterlogged Envelope'];
+	assert.deepEqual(emitted[0], [swim, swim, swim], 'at the surface');
+	assert.deepEqual(emitted[1], [swim, swim, swim], '12 yd under it');
+});
