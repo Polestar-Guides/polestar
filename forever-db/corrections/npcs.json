@@ -2313,12 +2313,8 @@
 				"f": "l",
 				"pts": [
 					[
-						50.17,
-						53.19
-					],
-					[
-						51.61,
-						55.43
+						50.13,
+						51.55
 					]
 				]
 			}
@@ -2331,9 +2327,13 @@
 			{
 				"kind": "recording",
 				"ref": "players' recordings to 2026-11-11: quest 94893's giver or ender"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#7357"
 			}
 		],
-		"note": "Abigail Lawson, an NPC of Forever's quest 94893 missing from the merged data."
+		"note": "Abigail Lawson, an NPC of Forever's quest 94893 missing from the merged data. Her one spawn is Forever's own (Stormwind, 50.13, 51.55), not the midpoint of QuestieDB's two points, which put the arrow beside the real spot (#7357)."
 	},
 	"257926": {
 		"addSpawns": {

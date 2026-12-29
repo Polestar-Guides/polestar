@@ -4482,3 +4482,10 @@ test('Arcane Runes (#6869) offers the flare at the island before the hand-in', {
 	assert.equal(step, list[atPilot].step);
 	assert.ok(goal.t === 'use' && goal.item === 10444 && goal.optional && goal.map === 1447);
 });
+
+// yesdog96's report (#7357): the Riverglades hand-in of Delivering Closure sent the arrow to 50.89,54.31, the middle of two
+// QuestieDB points for Abigail Lawson (npc 278088). Forever's own spawn for her is the one point 50.13,51.55 in Stormwind.
+test('Abigail Lawson, who takes Delivering Closure, stands at Forever\'s one spawn in Stormwind (#7357)', { skip }, () => {
+	const npcs = JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8'));
+	assert.deepEqual(npcs['278088'].spawns, { 1453: { f: 'l', pts: [[50.13, 51.55]] } });
+});
