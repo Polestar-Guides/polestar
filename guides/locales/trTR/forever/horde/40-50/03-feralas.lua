@@ -26,7 +26,7 @@ return {
 
 	-- Step 2: Zilzibin Drumlore
 	-- {npc:7010} Zilzibin Drumlore · {quest:7731} Stinglasher
-	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "",
+	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "{npc:7010}, Drag ({quest:7731} görevini zaten bitirdiysen eksikleri tamamlama)",
 
 	-- Step 4: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -45,20 +45,20 @@ return {
 	-- Step 8: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
 	-- was: ["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}, {npc:4502} ve {npc:4501} (yeraltında) köyde; görevleri bu turda {area:511} içindir."
-	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "",
+	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "{npc:4500}, {npc:4502}, {npc:4883} ve {npc:4501} (yer altında) köydedir; görevleri bu yolculuktaki Bloodfen raptorları ve {area:511} içindir.",
 	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
-	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "",
+	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "{npc:4883}: {quest:98192}, güneye, Mudsprocket'a giderken Bloodfen raptorları",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "Yeraltında {npc:4501}",
 
 	-- Step 9: Bloodfen raptors
-	["Bloodfen raptors"] = "",
+	["Bloodfen raptors"] = "Bloodfen raptorları",
 	-- {object:2555} Musty Scroll · {area:498} Bloodfen Burrow
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "",
+	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "Güneybatıya, {object:2555} ve Mudsprocket'a doğru git: Bloodfen Razormaw ve Lashtail'ler (39-40) {area:498} çevresindeki bataklıkta dolaşır.",
 	-- {item:279601} Intact Raptor Hide
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "",
+	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "{item:279601}, Bloodfen Razormaw ve Lashtail'lerden",
 
 	-- Step 10: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
@@ -108,11 +108,11 @@ return {
 
 	-- Step 19: Gizmorium Shipping Crate
 	-- {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate · {area:2240} Mirage Raceway
-	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "",
+	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "Muckshell kıyısının hemen kuzeyinde, {area:2240}'deki Razzeric için {object:20727}'ten {item:5862}'ı al (sonraki rehberde teslim edilir).",
 
 	-- Step 20: Deadmire
 	-- {area:496} Brackenwall Village · {quest:1205} Deadmire · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
-	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "",
+	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "Kuzeybatıya, {area:496}'a dönerken {npc:3441} için orta bataklıktaki {quest:1205}'ı (45) öldür (40-50/06'da {zone:1456}'ta teslim edilir).",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
@@ -128,17 +128,17 @@ return {
 
 	-- Step 23: Camp Mojache
 	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:1101} The Writhing Deep · {area:976} Gadgetzan
-	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "",
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "Hearthstone ile {area:1099}'ye dön (Hearthstone'un {zone:1444} ve {zone:1446} rehberinden beri hâlâ orada bağlı) ya da bekleme süresindeyse {area:496}'dan uç: {npc:8115} teslimatını alır; sonra {zone:1446} rehberi doğruca {area:976}'a uçmadan önce kampın hemen güneydoğusundaki {area:1101}'i temizle.",
 	-- {zone:1425} Hinterlands
 	["for the {zone:1425} owlbeasts, around level 49"] = "{zone:1425} owlbeast'leri için, 49. seviye civarında",
 
 	-- Step 24: The Writhing Deep
 	-- {area:1099} Camp Mojache · {quest:7731} Stinglasher
-	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "",
+	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "Zukk'ash kovanı {area:1099}'nin hemen güneydoğusundaki tepelerin içine uzanır; {quest:7731} (47) en derin odasında bekler. Çevresini temizle ve onu canın tamken tek başına çek.",
 
 	-- Step 26: Hadoken Swiftstrider: Zukk'ash Report
 	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
-	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "",
+	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "{npc:7875}: 40-50/06'da {zone:1454}'daki {npc:7010} için",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Fly to {area:1099}"] = "{area:1099} kampına uç",

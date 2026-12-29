@@ -28,16 +28,16 @@ return {
 
 	-- Step 7: Crimson Whelps
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Crimson Whelps"] = "",
+	["Crimson Whelps"] = "Crimson Whelp'ler",
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Hunt Crimson Whelps on the hills.\nCareful: elite Dragonmaw patrols cross the hills to the south and east."] = "",
+	["Hunt Crimson Whelps on the hills.\nCareful: elite Dragonmaw patrols cross the hills to the south and east."] = "Tepelerde Crimson Whelp'leri avla.\nDikkat: elit Dragonmaw devriyeleri güney ve doğudaki tepelerden geçer.",
 
 	-- Step 8: Maddened Rotclaws
 	-- plural, as words: Maddened Rotclaws = {npc:271334} Maddened Rotclaw
-	["Maddened Rotclaws"] = "",
+	["Maddened Rotclaws"] = "Maddened Rotclaw'lar",
 	-- {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage · {area:205} Dun Modr
 	-- plural, as words: Maddened Rotclaws = {npc:271334} Maddened Rotclaw
-	["Optional: Maddened Rotclaws drop the {item:280331} that calls {quest:98283} out. Bring a group for {quest:98283}.\nCareful: watch for Dragonmaw elites to the south and east and {area:205} elites to the north."] = "",
+	["Optional: Maddened Rotclaws drop the {item:280331} that calls {quest:98283} out. Bring a group for {quest:98283}.\nCareful: watch for Dragonmaw elites to the south and east and {area:205} elites to the north."] = "İsteğe bağlı: Maddened Rotclaw'lar {quest:98283}'ı ortaya çıkaran {item:280331}'i düşürür. {quest:98283} için bir grup getir.\nDikkat: güney ve doğudaki Dragonmaw elitlerine ve kuzeydeki {area:205} elitlerine dikkat et.",
 	-- {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage
 	["{item:280331}, for {quest:98283}"] = "{item:280331}, {quest:98283} için",
 
@@ -45,7 +45,7 @@ return {
 	-- {area:1038} Dragonmaw Gates
 	["{area:1038}: kill these as you meet them"] = "{area:1038}: karşına çıktıkça bunları öldür",
 	-- {area:205} Dun Modr
-	["The Razormaw raptors hunt the highlands on the way north to {area:205}."] = "",
+	["The Razormaw raptors hunt the highlands on the way north to {area:205}."] = "Razormaw raptorları kuzeye, {area:205}'a giden yoldaki yaylalarda avlanır.",
 
 	-- Step 10: Carnage
 	-- {quest:98283} Carnage · {item:280331} Malignant Rotclaw Flesh · {area:1038} Dragonmaw Gates
@@ -72,7 +72,7 @@ return {
 	-- Step 14: Dun Modr
 	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1073} Ashlan Stonesmirk · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
 	-- was: ["North along the road to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "Yol boyunca kuzeye, {area:205}'a git. {npc:1071} ve {npc:1075}, yolun doğu tarafındaki cüce kampında birlikte duruyor; kampın batısındaki {object:147516} harabeleri elitlerle dolu."
-	["North along the road to {area:205}. {npc:1071}, {npc:1073} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "",
+	["North along the road to {area:205}. {npc:1071}, {npc:1073} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "Yol boyunca kuzeye, {area:205}'a git. {npc:1071}, {npc:1073} ve {npc:1075}, yolun doğu tarafındaki dwarf kampında birlikte durur; batıdaki {object:147516} harabeleri elitlerle doludur.",
 
 	-- Step 15: Motley Garmason
 	-- {quest:303} The Dark Iron War
@@ -195,7 +195,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1239} First Mate Fitzsimmons · {area:2104} Deepwater Tavern
 	["{npc:2094} stands by the docks; {npc:1239} sits in the {area:2104}, south of the keep."] = "{npc:2094} rıhtımların yanında duruyor; {npc:1239} kalenin güneyindeki {area:2104}'da oturuyor.",
 	-- {npc:1464} Innkeeper Helbrek · {npc:1239} First Mate Fitzsimmons
-	["{npc:1464}, beside {npc:1239}: the walk back from the wreck"] = "",
+	["{npc:1464}, beside {npc:1239}: the walk back from the wreck"] = "{npc:1464}, {npc:1239}'ın yanında: batıktan dönüş yürüyüşü",
 
 	-- Step 41: Captain Halyndor
 	-- {npc:1160} Captain Halyndor · {npc:270589} Nightveiled Rotheap · {zone:1437} Wetlands
@@ -226,7 +226,7 @@ return {
 	-- {npc:2228} Lieutenant Farren Orinelle
 	["{npc:2228}, inside"] = "{npc:2228}, içeride",
 	-- {npc:2705} Brewmeister Bilger · {area:290} Dun Garok
-	["{npc:2705}, in the inn: {area:290} lies just east of the naga shore"] = "",
+	["{npc:2705}, in the inn: {area:290} lies just east of the naga shore"] = "{npc:2705}, handa: {area:290}, naga kıyısının hemen doğusundadır",
 	-- {npc:2366} Barkeep Kelly · {area:35} Booty Bay · {zone:1434} Stranglethorn Vale
 	["{npc:2366}, in the inn: for {area:35} (the {zone:1434} guide)"] = "{npc:2366}, handa: {area:35} için ({zone:1434} rehberi)",
 	-- {npc:2430} Chef Jessen
@@ -258,14 +258,14 @@ return {
 
 	-- Step 52: Dun Garok
 	-- {area:290} Dun Garok · {item:279389} Sack of Homebrew Hops
-	["East from the naga shore to the Alliance dwarves' fortress at {area:290}: deliver the Fallrook Varietal and pick up the {item:279389} inside."] = "",
-	["Fallrook Varietal"] = "",
+	["East from the naga shore to the Alliance dwarves' fortress at {area:290}: deliver the Fallrook Varietal and pick up the {item:279389} inside."] = "Naga kıyısından doğuya, {area:290}'taki Alliance dwarf'larının kalesine git: Fallrook Varietal'ı teslim et ve içeriden {item:279389}'ı al.",
+	["Fallrook Varietal"] = "Fallrook Varietal",
 
 	-- Step 53: Farren
 	-- {object:2117} Stormwind Keep
 	["A report for {object:2117}; inside"] = "{object:2117} için bir rapor; içeride",
 	-- {npc:2705} Brewmeister Bilger
-	["{npc:2705}, in the same inn"] = "",
+	["{npc:2705}, in the same inn"] = "{npc:2705}, aynı handa",
 
 	-- Step 54: Southshore
 	-- {npc:251493} Captain McManus · {quest:98059} Hillsbrad's Hoard · {item:279386} Sealed Company Request · {area:287} Hillsbrad · {area:271} Southshore
@@ -313,7 +313,7 @@ return {
 
 	-- Step 65: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "{npc:2784}: {zone:1455}'da, yan tarafta duran {npc:2790} için",
 
 	-- Step 67: Tram to Stormwind
 	-- {zone:1453} Stormwind
@@ -338,10 +338,10 @@ return {
 
 	-- Step 74: Mage Quarter
 	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {npc:5081} Connor Rivers · {object:2101} Mage Quarter
-	["{npc:4078} is in the {object:2164} (his scale hunt is optional); {npc:5081} stands south of the {object:2101}."] = "",
+	["{npc:4078} is in the {object:2164} (his scale hunt is optional); {npc:5081} stands south of the {object:2101}."] = "{npc:4078}, {object:2164}'dedir (pul avı isteğe bağlı); {npc:5081}, {object:2101}'ın güneyinde durur.",
 	-- {npc:4078} Collin Mauren · {area:2240} Mirage Raceway
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk
-	["{npc:4078}: optional scales from the Saltstone Basilisks at the {area:2240}"] = "",
+	["{npc:4078}: optional scales from the Saltstone Basilisks at the {area:2240}"] = "{npc:4078}: {area:2240}'deki Saltstone Basilisk'lerden isteğe bağlı pullar",
 
 	-- Step 75: Druid training
 	["Druid training"] = "Druid eğitimi",

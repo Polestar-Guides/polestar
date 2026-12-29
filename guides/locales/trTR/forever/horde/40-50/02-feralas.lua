@@ -14,7 +14,7 @@ return {
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "{area:35}'e uç",
 	-- {zone:2548} Riverglades · {area:340} Kargath · {area:35} Booty Bay · {npc:3945} Caravaneer Ruzzgot · {object:3202} Grom'gol
-	["Coming from the {zone:2548}: {area:340}'s flight master stands at the foot of the fortress. Fly to {area:35} first to clear carried hand-ins and start {npc:3945}'s chain before heading north to {object:3202}."] = "",
+	["Coming from the {zone:2548}: {area:340}'s flight master stands at the foot of the fortress. Fly to {area:35} first to clear carried hand-ins and start {npc:3945}'s chain before heading north to {object:3202}."] = "{zone:2548}'ten geliyorsan: {area:340}'ın uçuş ustası kalenin dibindedir. Kuzeye, {object:3202}'a gitmeden önce üzerindeki teslimleri bitirmek ve {npc:3945}'un zincirini başlatmak için önce {area:35}'e uç.",
 	-- {area:340} Kargath
 	["{area:340} flight master"] = "{area:340} uçuş ustası",
 
@@ -28,24 +28,24 @@ return {
 
 	-- Step 4: Krazek: Dream Dust in the Swamp
 	-- {item:11176} Dream Dust · {zone:1435} Swamp of Sorrows · {npc:773} Krazek · {quest:1117} Rumors for Kravel
-	["Hand the {item:11176} from the {zone:1435} back to {npc:773} upstairs in the inn for {quest:1117}."] = "",
+	["Hand the {item:11176} from the {zone:1435} back to {npc:773} upstairs in the inn for {quest:1117}."] = "{quest:1117} görevi için {zone:1435}'tan aldığın {item:11176}'ı hanın üst katındaki {npc:773}'a teslim et.",
 	-- {npc:773} Krazek
-	["{npc:773}, upstairs in the inn"] = "",
+	["{npc:773}, upstairs in the inn"] = "{npc:773}, hanın üst katında",
 	-- {npc:773} Krazek · {quest:1117} Rumors for Kravel · {area:2240} Mirage Raceway
-	["{npc:773}: {quest:1117}, at the {area:2240} later in this guide"] = "",
+	["{npc:773}: {quest:1117}, at the {area:2240} later in this guide"] = "{npc:773}: {quest:1117}, bu rehberin ilerisinde {area:2240}'de",
 
 	-- Step 5: Krazek: Rumors for Kravel
 	-- {npc:773} Krazek · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway
-	["{npc:773}, upstairs: catch-up for {npc:4452} at the {area:2240}"] = "",
+	["{npc:773}, upstairs: catch-up for {npc:4452} at the {area:2240}"] = "{npc:773}, üst katta: {area:2240}'deki {npc:4452} için eksikleri tamamlama",
 
 	-- Step 6: Whiskey Slim
 	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
-	["{npc:2491} stands inside the inn: his bottles wash up on the {zone:1425} coast later on the route."] = "",
+	["{npc:2491} stands inside the inn: his bottles wash up on the {zone:1425} coast later on the route."] = "{npc:2491} hanın içindedir: şişeleri, rotanın ilerisinde {zone:1425} kıyısına vurur.",
 	-- {npc:2491} Whiskey Slim
 	["{npc:2491}, in the inn"] = "Handa {npc:2491}",
 
 	-- Step 7: "Sea Wolf" MacKinley
-	["\"Sea Wolf\" MacKinley"] = "",
+	["\"Sea Wolf\" MacKinley"] = "\"Sea Wolf\" MacKinley",
 	-- {quest:2872} Stoley's Debt · {npc:7881} Stoley · {zone:1446} Tanaris
 	["MacKinley, on the top floor: {quest:2872}, for {npc:7881} in {zone:1446} on this guide"] = "En üst katta MacKinley: {quest:2872}, bu rehberde {zone:1446} bölgesindeki {npc:7881} için",
 
@@ -57,24 +57,24 @@ return {
 
 	-- Step 9: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
-	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
+	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "{npc:3945}: {quest:95295}, geldiği yer: {zone:2548}'deki Friz",
 
 	-- Step 10: Caravaneer Ruzzgot: Get the Goods
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
-	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
+	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "{quest:95322}: {area:35}'in hemen dışındaki Bloodsail Trunk",
 
 	-- Step 11: Bloodsail Trunk
-	["Bloodsail Trunk"] = "",
+	["Bloodsail Trunk"] = "Bloodsail Trunk",
 	-- {area:35} Booty Bay · {npc:3945} Caravaneer Ruzzgot
-	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk and return to {npc:3945}."] = "",
+	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk and return to {npc:3945}."] = "{area:35} tünelinin hemen dışında, uçurum patikasındaki Bloodsail Trunk'a bak ve {npc:3945}'a dön.",
 
 	-- Step 12: Caravaneer Ruzzgot: We've Been Robbed!
 	-- {quest:95325} We've Been Robbed! · {object:630887} Venture Co. Ledger · {area:37} Lake Nazferiti · {object:3202} Grom'gol
-	["{quest:95325}: {object:630887} near {area:37}, north-east of {object:3202}"] = "",
+	["{quest:95325}: {object:630887} near {area:37}, north-east of {object:3202}"] = "{quest:95325}: {object:3202}'un kuzeydoğusunda, {area:37}'nin yakınındaki {object:630887}",
 
 	-- Step 13: Caravaneer Ruzzgot: We've Been Robbed!
 	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}: catch-up if 95322 was handed in earlier"] = "",
+	["{npc:3945}: catch-up if 95322 was handed in earlier"] = "{npc:3945}: 95322 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 14: Fly to Grom'gol
 	-- {object:3202} Grom'gol
@@ -85,42 +85,42 @@ return {
 	-- Step 15: Zul'Kunda
 	["Zul'Kunda"] = "Zul'Kunda",
 	-- {object:3202} Grom'gol · {npc:1061} Gan'zulah · {npc:1062} Nezzliok the Dire · {npc:2635} Elder Saltwater Crocolisk · {npc:2495} Drizzlik
-	["Ride north from {object:3202} to Zul'Kunda: the Bloodscalp chiefs {npc:1061} and {npc:1062} (41) stand together in the ruins. Clear their guards first, then pull them.\nOn the coast between Zul'Kunda and {object:3202} an {npc:2635} (level 38 elite) shares the spawns of the ordinary crocolisks: kill it if it is up and take its skin for {npc:2495}."] = "",
+	["Ride north from {object:3202} to Zul'Kunda: the Bloodscalp chiefs {npc:1061} and {npc:1062} (41) stand together in the ruins. Clear their guards first, then pull them.\nOn the coast between Zul'Kunda and {object:3202} an {npc:2635} (level 38 elite) shares the spawns of the ordinary crocolisks: kill it if it is up and take its skin for {npc:2495}."] = "{object:3202}'dan kuzeye, Zul'Kunda'ya git: Bloodscalp şefleri {npc:1061} ve {npc:1062} (41) harabelerde birlikte durur. Önce muhafızlarını temizle, sonra onları çek.\nZul'Kunda ile {object:3202} arasındaki kıyıda bir {npc:2635} (38. seviye elit), sıradan crocolisk'lerle aynı noktalarda belirir: oradaysa öldür ve derisini {npc:2495} için al.",
 
 	-- Step 16: Lake Nazferiti: The Big Payback
 	-- {area:37} Lake Nazferiti · {object:630887} Venture Co. Ledger · {item:268810} Ruzzgot's Shipment
 	-- plural, as words: Venture Co. Agents = {npc:260429} Venture Co. Agent
-	["Ride east to the Venture Co. camp by {area:37}: check the {object:630887} and kill Venture Co. Agents (39) until {item:268810} drops."] = "",
+	["Ride east to the Venture Co. camp by {area:37}: check the {object:630887} and kill Venture Co. Agents (39) until {item:268810} drops."] = "Doğuya, {area:37}'nin yanındaki Venture Co. kampına git: {object:630887}'a bak ve {item:268810} düşene kadar Venture Co. Agent'ları (39) öldür.",
 	-- {item:268810} Ruzzgot's Shipment
 	-- plural, as words: Venture Co. Agents = {npc:260429} Venture Co. Agent
-	["{item:268810}, from Venture Co. Agents"] = "",
+	["{item:268810}, from Venture Co. Agents"] = "{item:268810}, Venture Co. Agent'lardan",
 
 	-- Step 17: Grom'gol Base Camp: Bloodscalp Clan Heads
 	-- {object:3202} Grom'gol · {npc:1061} Gan'zulah · {npc:1062} Nezzliok the Dire · {object:2076} Bubbling Cauldron · {npc:2497} Nimboya
-	["Back to {object:3202}: hand {npc:1061} and {npc:1062}'s heads to the {object:2076} beside {npc:2497}. Leave Speaking with {npc:1061} (Ana'thek, 45) for your later Stranglethorn return."] = "",
+	["Back to {object:3202}: hand {npc:1061} and {npc:1062}'s heads to the {object:2076} beside {npc:2497}. Leave Speaking with {npc:1061} (Ana'thek, 45) for your later Stranglethorn return."] = "{object:3202}'a dön: {npc:1061} ve {npc:1062}'un kellelerini {npc:2497}'nın yanındaki {object:2076}'a teslim et. Speaking with {npc:1061} görevini (Ana'thek, 45) sonraki Stranglethorn dönüşüne bırak.",
 	-- {object:2076} Bubbling Cauldron · {npc:2497} Nimboya
 	["the {object:2076}, beside {npc:2497}"] = "{npc:2497}'nın yanındaki {object:2076}",
 
 	-- Step 18: Nimboya: Grim Message
 	-- {npc:2497} Nimboya · {quest:2932} Grim Message · {zone:1425} Hinterlands
-	["Take {npc:2497}'s {quest:2932} now for the {zone:1425} later on the route."] = "",
+	["Take {npc:2497}'s {quest:2932} now for the {zone:1425} later on the route."] = "Rotanın ilerisindeki {zone:1425} için {npc:2497}'nın {quest:2932} görevini şimdi al.",
 	-- {npc:2497} Nimboya · {quest:2932} Grim Message · {zone:1425} Hinterlands
 	["{npc:2497}: {quest:2932}, for the {zone:1425}, around level 48"] = "{npc:2497}: {quest:2932} görevi, {zone:1425} için, 48. seviye civarında",
 
 	-- Step 19: Grom'gol Base Camp: Speaking with Nezzliok
 	-- {object:2076} Bubbling Cauldron · {quest:585} Speaking with Nezzliok
-	["the {object:2076}: {quest:585}"] = "",
+	["the {object:2076}: {quest:585}"] = "{object:2076}: {quest:585}",
 
 	-- Step 20: Zul'Mamwe and Balia'mah trophy skulls
 	["Zul'Mamwe and Balia'mah trophy skulls"] = "Zul'Mamwe ve Balia'mah ganimet kafatasları",
 	-- {object:3202} Grom'gol
-	["Ride east to the Skullsplitter ruins for the trophy skulls in the small ruins north of Zul'Mamwe, then west through Balia'mah on the way back to {object:3202}."] = "",
+	["Ride east to the Skullsplitter ruins for the trophy skulls in the small ruins north of Zul'Mamwe, then west through Balia'mah on the way back to {object:3202}."] = "Zul'Mamwe'nin kuzeyindeki küçük harabelerde bulunan ganimet kafatasları için doğuya, Skullsplitter harabelerine git; sonra {object:3202}'a dönerken Balia'mah'tan batıya geç.",
 
 	-- Step 21: Zul'Mamwe: Skullsplitter Tusks and Split Bone Necklace
 	-- {quest:209} Skullsplitter Tusks · {quest:598} Split Bone Necklace
-	["Zul'Mamwe: {quest:209} and {quest:598}"] = "",
+	["Zul'Mamwe: {quest:209} and {quest:598}"] = "Zul'Mamwe: {quest:209} ve {quest:598}",
 	-- {quest:209} Skullsplitter Tusks · {quest:598} Split Bone Necklace
-	["If you passed Zul'Mamwe under level 39 on the earlier Stranglethorn visit, finish {quest:209} and {quest:598} among the Skullsplitters here."] = "",
+	["If you passed Zul'Mamwe under level 39 on the earlier Stranglethorn visit, finish {quest:209} and {quest:598} among the Skullsplitters here."] = "Önceki Stranglethorn ziyaretinde Zul'Mamwe'yi 39. seviyenin altında geçtiysen {quest:209} ve {quest:598} görevlerini buradaki Skullsplitter'lar arasında bitir.",
 
 	-- Step 22: Grom'gol Base Camp
 	-- {object:3202} Grom'gol
@@ -169,17 +169,17 @@ return {
 
 	-- Step 34: Drizzlik
 	-- {npc:2495} Drizzlik · {item:4105} Elder Crocolisk Skin
-	["{npc:2495}, inside: {item:4105}"] = "",
+	["{npc:2495}, inside: {item:4105}"] = "{npc:2495}, içeride: {item:4105}",
 
 	-- Step 37: Caravaneer Ruzzgot: The Big Payback
 	-- {item:268810} Ruzzgot's Shipment · {npc:3945} Caravaneer Ruzzgot · {area:16727} Powderfuse Port · {area:75} Stonard
-	["Hand {item:268810} back to {npc:3945} and take his return errand for Friz in {area:16727} (40-50/05) before flying to {area:75}."] = "",
+	["Hand {item:268810} back to {npc:3945} and take his return errand for Friz in {area:16727} (40-50/05) before flying to {area:75}."] = "{area:75}'a uçmadan önce {item:268810}'i {npc:3945}'a geri teslim et ve {area:16727}'taki Friz için verdiği dönüş işini al (40-50/05).",
 	-- {quest:95327} All's Well That Ends Well · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
-	["{quest:95327}, for {npc:255897} in {area:16727}"] = "",
+	["{quest:95327}, for {npc:255897} in {area:16727}"] = "{quest:95327}, {area:16727}'taki {npc:255897} için",
 
 	-- Step 38: Caravaneer Ruzzgot: All's Well That Ends Well
 	-- {npc:3945} Caravaneer Ruzzgot
-	["{npc:3945}: catch-up if 95326 was handed in earlier"] = "",
+	["{npc:3945}: catch-up if 95326 was handed in earlier"] = "{npc:3945}: 95326 daha önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 39: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
@@ -191,7 +191,7 @@ return {
 	["Fly to {area:75}"] = "{area:75}'a uç",
 	-- {area:75} Stonard · {area:1978} Misty Reed Post
 	-- was: ["Stranglethorn's errands are done: from {object:3202}'s flight master, fly on to {area:75} for the swamp's coast and {area:1978}, which fit you now."] = "Stranglethorn'daki işler bitti: artık sana uygun olan bataklık kıyısı ve {area:1978} için {object:3202}'un uçuş ustasından {area:75}'a uç."
-	["Stranglethorn's errands are done: fly on to {area:75} for the swamp's coast and {area:1978}, which fit you now."] = "",
+	["Stranglethorn's errands are done: fly on to {area:75} for the swamp's coast and {area:1978}, which fit you now."] = "Stranglethorn'un işleri bitti: bataklığın kıyısı ve artık seviyene uyan {area:1978} için {area:75}'a uç.",
 
 	-- Step 44: To Stonard
 	-- {area:75} Stonard
@@ -240,12 +240,12 @@ return {
 	["Murlocs of the Misty Reed"] = "Misty Reed murlokları",
 	-- {area:300} Misty Reed Strand · {npc:950} Swamp Talker
 	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Marsh Flesheaters = {npc:751} Marsh Flesheater
-	["The Marsh Murlocs and Inkspewers camp along the eastern {area:300} south-east of the post; the Marsh Flesheaters gather around the huts on the western shore (work the eastern edge of the huts to stay clear of {npc:950}, level 50, further west)."] = "",
+	["The Marsh Murlocs and Inkspewers camp along the eastern {area:300} south-east of the post; the Marsh Flesheaters gather around the huts on the western shore (work the eastern edge of the huts to stay clear of {npc:950}, level 50, further west)."] = "Marsh Murloc ve Inkspewer'lar karakolun güneydoğusundaki doğu {area:300} boyunca kamp kurmuş; Marsh Flesheater'lar batı kıyısındaki kulübelerin çevresinde toplanır (daha batıdaki {npc:950}'dan, seviye 50, uzak kalmak için kulübelerin doğu kenarında çalış).",
 
 	-- Step 55: Continued Threat
 	-- {area:300} Misty Reed Strand · {npc:950} Swamp Talker
 	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Marsh Flesheaters = {npc:751} Marsh Flesheater
-	["Take the Marsh Inkspewers and Oracles on the eastern {area:300} and the Marsh Flesheaters on the eastern edge of the western huts (stay clear of patrolling {npc:950}, level 50, further west)."] = "",
+	["Take the Marsh Inkspewers and Oracles on the eastern {area:300} and the Marsh Flesheaters on the eastern edge of the western huts (stay clear of patrolling {npc:950}, level 50, further west)."] = "Doğu {area:300}'daki Marsh Inkspewer ve Oracle'ları ve batıdaki kulübelerin doğu kenarındaki Marsh Flesheater'ları öldür (daha batıda devriye gezen {npc:950}'dan, seviye 50, uzak dur).",
 
 	-- Step 57: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -255,29 +255,29 @@ return {
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "{area:1497}'ye uç",
 	-- {object:3202} Grom'gol · {area:75} Stonard · {area:1497} Undercity
-	["Without {object:3202}'s flight path, fly north from {area:75} to the {area:1497}."] = "",
+	["Without {object:3202}'s flight path, fly north from {area:75} to the {area:1497}."] = "{object:3202} uçuş noktan yoksa {area:75}'dan kuzeye, {area:1497}'ye uç.",
 
 	-- Step 59: Fly to Grom'gol
 	-- {area:75} Stonard · {area:117} Grom'gol Base Camp · {quest:573} Mok'thardin's Enchantment · {zone:1458} Undercity
-	["From {area:75}'s flight master, fly west to {area:117} to hand in {quest:573} and take the {zone:1458} zeppelin (about six minutes faster than the four-hop flight north)."] = "",
+	["From {area:75}'s flight master, fly west to {area:117} to hand in {quest:573} and take the {zone:1458} zeppelin (about six minutes faster than the four-hop flight north)."] = "{quest:573} görevini teslim etmek ve {zone:1458} zeplinine binmek için {area:75} uçuş ustasından batıya, {area:117}'a uç (kuzeye dört aktarmalı uçuştan yaklaşık altı dakika hızlı).",
 
 	-- Step 60: Far Seer Mok'thardin
 	-- {quest:573} Mok'thardin's Enchantment · {object:3202} Grom'gol · {zone:1458} Undercity
-	["Hand {quest:573} in right inside {object:3202} before walking up to the {zone:1458} zeppelin tower."] = "",
+	["Hand {quest:573} in right inside {object:3202} before walking up to the {zone:1458} zeppelin tower."] = "{zone:1458} zeplin kulesine çıkmadan önce {quest:573} görevini {object:3202}'un hemen içinde teslim et.",
 
 	-- Step 61: Zeppelin to the Undercity
 	-- {zone:1458} Undercity
-	["Zeppelin to the {zone:1458}"] = "",
+	["Zeppelin to the {zone:1458}"] = "{zone:1458} zeplini",
 	-- {object:3202} Grom'gol · {npc:12137} Squibby Overspeck · {zone:1458} Undercity
-	["Take the zeppelin from {object:3202}'s tower ({npc:12137}'s side) north to the {zone:1458}."] = "",
+	["Take the zeppelin from {object:3202}'s tower ({npc:12137}'s side) north to the {zone:1458}."] = "{object:3202}'un kulesinden ({npc:12137}'in tarafı) kuzeye, {zone:1458}'ye giden zepline bin.",
 
 	-- Step 62: Genavie Callow
 	-- {npc:4486} Genavie Callow · {zone:1417} Arathi Highlands
-	["{npc:4486} stands right beside the bat handler: hand in the Dabyrie heads from {zone:1417}."] = "",
+	["{npc:4486} stands right beside the bat handler: hand in the Dabyrie heads from {zone:1417}."] = "{npc:4486}, yarasa ustasının hemen yanındadır: {zone:1417}'taki Dabyrie kellelerini teslim et.",
 
 	-- Step 63: Mirelle Tremayne
 	-- {object:36070} War Quarter · {area:16723} Sunnyglade · {npc:5819} Mirelle Tremayne
-	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819}."] = "",
+	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819}."] = "{object:36070}'da: {area:16723}'den aldığın demircilik kitabını {npc:5819}'e teslim et.",
 
 	-- Step 64: Apothecary Zinge
 	-- {npc:2934} Keeper Bel'dugur
@@ -424,7 +424,7 @@ return {
 
 	-- Step 98: Chief Engineer Bilgewhizzle
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {npc:5204} Apothecary Zinge · {item:8523} Field Testing Kit
-	["{npc:7407}: {npc:5204}'s {item:8523}, if you carry it"] = "",
+	["{npc:7407}: {npc:5204}'s {item:8523}, if you carry it"] = "{npc:7407}: üzerindeyse {npc:5204}'nin {item:8523}'i",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}: the water pouches come from the same Wastewander camps"] = "{npc:7407}: su keseleri aynı Wastewander kamplarından çıkar",
 
@@ -442,15 +442,15 @@ return {
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
 	["{npc:4706}, beside {npc:4630}"] = "{npc:4630}'in yanında {npc:4706}",
 	-- {quest:1187} Razzeric's Tweaking · {item:5862} Seaforium Booster · {zone:1445} Dustwallow Marsh
-	["{quest:1187}: {item:5862} in {zone:1445} (40-50/03), handed in on 40-50/04"] = "",
+	["{quest:1187}: {item:5862} in {zone:1445} (40-50/03), handed in on 40-50/04"] = "{quest:1187}: {zone:1445}'taki {item:5862} (40-50/03), 40-50/04'te teslim edilir",
 
 	-- Step 101: Kravel Koalbeard
 	-- {npc:4452} Kravel Koalbeard · {npc:4630} Pozzik · {area:2240} Mirage Raceway
-	["{npc:4452} stands beside {npc:4630} at the {area:2240}."] = "",
+	["{npc:4452} stands beside {npc:4630} at the {area:2240}."] = "{npc:4452}, {area:2240}'de {npc:4630}'in yanındadır.",
 	-- {npc:4452} Kravel Koalbeard · {quest:1117} Rumors for Kravel · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:4452}: {quest:1117}, from {npc:773} in {area:35}"] = "",
+	["{npc:4452}: {quest:1117}, from {npc:773} in {area:35}"] = "{npc:4452}: {quest:1117}, veren: {npc:773}, yer: {area:35}",
 	-- {npc:4452} Kravel Koalbeard · {quest:1118} Back to Booty Bay · {npc:2498} Crank Fizzlebub · {zone:1425} Hinterlands · {area:35} Booty Bay
-	["{npc:4452}: {quest:1118}, for {npc:2498} on the {zone:1425} guide's {area:35} stop"] = "",
+	["{npc:4452}: {quest:1118}, for {npc:2498} on the {zone:1425} guide's {area:35} stop"] = "{npc:4452}: {quest:1118}, {zone:1425} rehberinin {area:35} durağında {npc:2498} için",
 
 	-- Step 102: To Gadgetzan
 	-- {area:976} Gadgetzan
@@ -461,7 +461,7 @@ return {
 	["{area:976} is the walled goblin town just past the {zone:1446} border."] = "{area:976}, {zone:1446} sınırının hemen ötesindeki surlarla çevrili goblin kasabası.",
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {npc:5204} Apothecary Zinge · {item:8523} Field Testing Kit
 	-- was: ["{npc:7407}: {npc:5204}'s {item:8523}, from the {zone:1458}"] = "{npc:7407}: {zone:1458}'den getirdiğin, {npc:5204}'nin {item:8523}'i"
-	["{npc:7407}: {npc:5204}'s {item:8523}"] = "",
+	["{npc:7407}: {npc:5204}'s {item:8523}"] = "{npc:7407}: {npc:5204}'nin {item:8523}'i",
 
 	-- Step 105: Noonshade Ruins: kill these as you meet them
 	-- {area:1937} Noonshade Ruins
@@ -476,7 +476,7 @@ return {
 
 	-- Step 107: Steamwheedle Port
 	-- {npc:7847} Caliph Scorpidsting · {npc:7883} Andre Firebeard · {zone:1446} Tanaris · {zone:1444} Feralas · {zone:2652} Shen'dralas
-	["Ride north-east to the goblin harbour on the coast. {npc:7847}, {npc:7883} and Dunemaul Dues wait for the next {zone:1446} visit so they do not fill your quest log through {zone:1444} and {zone:2652}."] = "",
+	["Ride north-east to the goblin harbour on the coast. {npc:7847}, {npc:7883} and Dunemaul Dues wait for the next {zone:1446} visit so they do not fill your quest log through {zone:1444} and {zone:2652}."] = "Kuzeydoğuya, kıyıdaki goblin limanına git. {npc:7847}, {npc:7883} ve Dunemaul Dues, {zone:1444} ve {zone:2652} boyunca görev günlüğünü doldurmasınlar diye sonraki {zone:1446} ziyaretini bekler.",
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}, içeride",
 	-- {npc:7881} Stoley
@@ -488,39 +488,39 @@ return {
 
 	-- Step 108: Steamwheedle Port: Tazzik
 	-- {npc:260857} Tazzik · {quest:95312} Coming to Collect · {npc:220984} Fizbuz Mithril · {area:976} Gadgetzan
-	["{npc:260857}: {quest:95312}, for {npc:220984} in {area:976}"] = "",
+	["{npc:260857}: {quest:95312}, for {npc:220984} in {area:976}"] = "{npc:260857}: {quest:95312}, {area:976}'daki {npc:220984} için",
 
 	-- Step 109: Waterspring Field: kill these as you meet them
 	-- {area:985} Waterspring Field
 	["{area:985}: kill these as you meet them"] = "{area:985}: karşına çıktıkça bunları öldür",
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting · {zone:1446} Tanaris
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["Ride south-west to the Wastewander camps south-east of {area:976}: shadow mages, rogues and assassins (43-45). Leave {npc:7847} (46) in the eastern camp for your next {zone:1446} visit at 47+.\nCareful: Wastewander Rogues keep Sneak up while out of combat, so hidden rogues can join a fight you start at a camp."] = "",
+	["Ride south-west to the Wastewander camps south-east of {area:976}: shadow mages, rogues and assassins (43-45). Leave {npc:7847} (46) in the eastern camp for your next {zone:1446} visit at 47+.\nCareful: Wastewander Rogues keep Sneak up while out of combat, so hidden rogues can join a fight you start at a camp."] = "Güneybatıya, {area:976}'ın güneydoğusundaki Wastewander kamplarına git: shadow mage, rogue ve assassin'ler (43-45). Doğu kampındaki {npc:7847}'i (46) 47+ seviyedeki sonraki {zone:1446} ziyaretine bırak.\nDikkat: Wastewander Rogue'lar dövüş dışında Sneak kullanır, bu yüzden bir kampta başlattığın dövüşe gizlenmiş rogue'lar katılabilir.",
 
 	-- Step 111: Fizbuz Mithril
 	-- {npc:220984} Fizbuz Mithril · {quest:95321} Tazzik's Dues · {area:977} Steamwheedle Port
-	["{npc:220984}: {quest:95321}, back at {area:977}"] = "",
+	["{npc:220984}: {quest:95321}, back at {area:977}"] = "{npc:220984}: {quest:95321}, {area:977}'a dönünce",
 
 	-- Step 112: Lost Rigger Cove: kill these as you meet them
 	-- {area:1336} Lost Rigger Cove
 	["{area:1336}: kill these as you meet them"] = "{area:1336}: bunları karşına çıktıkça öldür",
 	-- {npc:7883} Andre Firebeard · {zone:1446} Tanaris · {item:9276} Pirate's Footlocker · {item:9250} Ship Schedule · {area:977} Steamwheedle Port
-	["Ride south-east to the coast, where the Southsea pirates hold the cove. The stolen cargo lies upstairs on the docks at its far end; leave {npc:7883} (45) for your next {zone:1446} visit at 46.5+. Any pirate can drop a hat, the kidnappers most often.\nThe cove's pirates sometimes drop a {item:9276}: open it, and if it holds a {item:9250}, read it to start a quest for the Security Chief in {area:977}."] = "",
+	["Ride south-east to the coast, where the Southsea pirates hold the cove. The stolen cargo lies upstairs on the docks at its far end; leave {npc:7883} (45) for your next {zone:1446} visit at 46.5+. Any pirate can drop a hat, the kidnappers most often.\nThe cove's pirates sometimes drop a {item:9276}: open it, and if it holds a {item:9250}, read it to start a quest for the Security Chief in {area:977}."] = "Güneydoğuya, Southsea korsanlarının koyu tuttuğu kıyıya git. Çalınan yük, uzak ucundaki iskelelerde, üst kattadır; {npc:7883}'ı (45) 46.5+ seviyedeki sonraki {zone:1446} ziyaretine bırak. Her korsan şapka düşürebilir, en sık kidnapper'lar düşürür.\nKoydaki korsanlar bazen bir {item:9276} düşürür: aç; içinde bir {item:9250} varsa {area:977}'taki Security Chief için bir görev başlatmak üzere oku.",
 	["Upstairs"] = "Üst kat",
 	-- {item:9250} Ship Schedule · {item:9276} Pirate's Footlocker
 	["{item:9250}, from a {item:9276}"] = "{item:9250}, bir {item:9276} içinden",
 
 	-- Step 113: Steamwheedle Port
 	-- {npc:7881} Stoley · {npc:15165} Haughty Modiste · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
-	["Ride north back to the port: {npc:7881}, the {npc:15165} and the Security Chief take what {area:1336} gave you. Then ride west to {area:976}'s flight master."] = "",
+	["Ride north back to the port: {npc:7881}, the {npc:15165} and the Security Chief take what {area:1336} gave you. Then ride west to {area:976}'s flight master."] = "Kuzeye, limana geri dön: {area:1336}'da topladıklarını {npc:7881}, {npc:15165} ve Security Chief alır. Sonra batıya, {area:976} uçuş ustasına git.",
 	-- {area:35} Booty Bay · {zone:1425} Hinterlands
-	["for {area:35}, on the {zone:1425} guide's {area:35} stop"] = "",
+	["for {area:35}, on the {zone:1425} guide's {area:35} stop"] = "{zone:1425} rehberinin {area:35} durağında, {area:35} için",
 	-- {npc:7882} Security Chief Bilgewhizzle · {item:9250} Ship Schedule
 	["{npc:7882}: the {item:9250}, if the cove gave you one"] = "{npc:7882}: koydan çıktıysa {item:9250}",
 
 	-- Step 114: Steamwheedle Port: Tazzik's Dues
 	-- {npc:260857} Tazzik · {zone:2548} Riverglades
-	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "",
+	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "{npc:260857}'in devam görevi {zone:2548}'e geri gönderir: atla.",
 
 	-- Step 115: Fly to Freewind Post
 	-- {area:976} Gadgetzan
@@ -564,7 +564,7 @@ return {
 
 	-- Step 125: Camp Mojache
 	-- {npc:7875} Hadoken Swiftstrider · {quest:7731} Stinglasher · {zone:1445} Dustwallow Marsh · {quest:7730} Zukk'ash Infestation · {area:1101} The Writhing Deep · {area:1099} Camp Mojache
-	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first. Keep {quest:7730} and {quest:7731} (47): you clear {area:1101} on your {area:1099} hearth at the end of the Dustwallow guide (at 46.5+)."] = "",
+	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first. Keep {quest:7730} and {quest:7731} (47): you clear {area:1101} on your {area:1099} hearth at the end of the Dustwallow guide (at 46.5+)."] = "Tabetha's Task üzerinde mi? Görev günlüğündeyken {npc:7875}, {quest:7731} görevini sunmaz: önce {zone:1445}'taki Tabetha'ya teslim et ya da iptal et. {quest:7730} ve {quest:7731} (47) görevlerini elinde tut: {area:1101}'i, Dustwallow rehberinin sonunda Hearthstone ile {area:1099}'ye döndüğünde (46.5+ seviyede) temizlersin.",
 	-- {zone:1454} Orgrimmar
 	["for {zone:1454}, around level 47"] = "{zone:1454} için, 47. seviye civarında",
 
@@ -598,11 +598,11 @@ return {
 
 	-- Step 131: Camp Mojache
 	-- {npc:7854} Jangdor Swiftstrider · {area:1099} Camp Mojache
-	["{npc:7854}, inside (Improved Quality waits for your next {area:1099} stop right before the Rage Scar yetis)"] = "",
+	["{npc:7854}, inside (Improved Quality waits for your next {area:1099} stop right before the Rage Scar yetis)"] = "{npc:7854}, içeride (Improved Quality, Rage Scar yetilerinden hemen önceki sonraki {area:1099} durağını bekler)",
 	-- {zone:1454} Orgrimmar · {zone:2652} Shen'dralas
 	["for {zone:1454}, after {zone:2652}"] = "{zone:1454} için, {zone:2652}'tan sonra",
 	-- {zone:2652} Shen'dralas · {area:1099} Camp Mojache · {zone:1443} Desolace · {zone:1454} Orgrimmar · {npc:4485} Belgrom Rockmaul · {npc:7311} Uthel'nay · {quest:7730} Zukk'ash Infestation · {quest:7731} Stinglasher
-	["{zone:2652} is next, a ride north from {area:1099} into {zone:1443}: keep your {zone:1454} hand-ins (Neeru, {npc:4485}, {npc:7311}) for the flight there after it, and keep {quest:7730} and {quest:7731} for your {area:1099} hearth at the end of the Dustwallow guide."] = "",
+	["{zone:2652} is next, a ride north from {area:1099} into {zone:1443}: keep your {zone:1454} hand-ins (Neeru, {npc:4485}, {npc:7311}) for the flight there after it, and keep {quest:7730} and {quest:7731} for your {area:1099} hearth at the end of the Dustwallow guide."] = "Sırada, {area:1099}'den kuzeye, {zone:1443}'a doğru bir yolculukla {zone:2652} var: {zone:1454} teslimlerini (Neeru, {npc:4485}, {npc:7311}) ondan sonraki oraya uçuşa, {quest:7730} ile {quest:7731} görevlerini de Dustwallow rehberinin sonunda Hearthstone ile {area:1099}'ye dönüşüne sakla.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Below ground"] = "Yer altında",

@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "{area:279}'dan gök gemisi",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "{spell:5487}, {zone:2521}'da öğretilir. {area:279}'ın kuzey tarafındaki skyboat'a bin.",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "{zone:2521}'a gök gemisi",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "{zone:1456}'tan gök gemisi",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487}, {zone:2521}'da öğretilir. {zone:1456}'ın kuzeyinde, {area:17045}'nun güneyindeki kayalıklardan kalkan skyboat'a bin.",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -109,9 +109,9 @@ return {
 
 	-- Step 28: Skycutter to Dalaran
 	-- {area:279} Dalaran
-	["Skycutter to {area:279}"] = "",
+	["Skycutter to {area:279}"] = "{area:279} skycutter'ı",
 	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
-	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "{npc:270459}, {zone:2521}'dan gelen skycutter'ın indiği yerde, {area:279}'ın batısındaki Skyborne Portal'ın yanında bekler. Ona {area:16638}'ın güneydoğusundaki iskele kulesinden bin: kayalıklardan atlamak yerine {area:16638} içindeki patikaları izle.",
 
 	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver

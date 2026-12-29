@@ -15,7 +15,7 @@ return {
 	["{npc:217588} in {zone:1434}"] = "{zone:1434} bölgesinde {npc:217588}",
 	-- {item:213565} Entomology Starter Kit
 	-- plural, as words: Arbor Tarantulas = {npc:217588} Arbor Tarantula
-	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "",
+	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "Arbor Tarantula'lar kuzey Stranglethorn'dadır. Birini öldürmek yerine {item:213565}'indeki ağla canlı yakala.",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula
 	["{item:213562}, on an {npc:217588}"] = "{item:213562}, bir {npc:217588} üzerinde",
 
@@ -24,7 +24,7 @@ return {
 	["{npc:217589} in {zone:1417}"] = "{zone:1417} bölgesinde {npc:217589}",
 	-- {zone:1417} Arathi Highlands
 	-- plural, as words: Hay Weevils = {npc:217589} Hay Weevil
-	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "",
+	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "Hay Weevil'lar {zone:1417}'ın kuzeybatısında dolaşır; birini canlı yakala.",
 	-- {item:213562} Bug Catching Net · {npc:217589} Hay Weevil
 	["{item:213562}, on a {npc:217589}"] = "{item:213562}, bir {npc:217589} üzerinde",
 
@@ -33,7 +33,7 @@ return {
 	["{npc:217590} in {zone:1443}"] = "{zone:1443} bölgesinde {npc:217590}",
 	-- {area:596} Kodo Graveyard · {zone:1443} Desolace
 	-- plural, as words: Flesh Pickers = {npc:217590} Flesh Picker
-	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "",
+	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "Flesh Picker'lar güney {zone:1443}'un ortasındaki {area:596}'da beslenir; birini canlı yakala.",
 	-- {item:213562} Bug Catching Net · {npc:217590} Flesh Picker
 	["{item:213562}, on a {npc:217590}"] = "{item:213562}, bir {npc:217590} üzerinde",
 

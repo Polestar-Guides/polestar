@@ -8,34 +8,34 @@
 return {
 	-- Step 1: Wildhammer Keep
 	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {area:348} Aerie Peak
-	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "",
+	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "{npc:270054}'un kayıp diplomatik çantası, {area:348}'in hemen yanındaki {area:349}'in içindedir.",
 
 	-- Step 2: Lost Gryphon Eggs
 	-- plural, as words: Lost Gryphon Eggs = {item:279229} Lost Gryphon Egg
 	["Lost Gryphon Eggs"] = "Lost Gryphon Eggs",
-	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "",
+	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "Kuşhanenin hemen doğusuna git: kayıp gryphon yumurtaları 16.5,50.0 civarındaki tepelerdedir.",
 
 	-- Step 3: Rhapsody Shindigger
 	-- {quest:1451} Rhapsody Shindigger
-	["Continue east along the road to {quest:1451}'s camp."] = "",
+	["Continue east along the road to {quest:1451}'s camp."] = "Yol boyunca doğuya, {quest:1451}'ın kampına devam et.",
 	-- {npc:5634} Rhapsody Shindigger
-	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
+	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "{npc:5634}'ın Kalimdor Kocktail görevini atla (seni Kalimdor'un öbür ucuna geri gönderir).",
 
 	-- Step 4: Witherbark villages
 	["Witherbark villages"] = "Witherbark köyleri",
 	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
-	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "",
+	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "İlk iki kafes, {npc:5634}'ın güneyindeki {area:352}'da yan yanadır; üçüncüsü hemen doğudaki {area:1885}'dadır.\nDikkat: {npc:270772} (49) ve Hexed Larva'ları (45) batı köyünün 25,64 civarındaki kulübelerinden ayrılmaz: o kulübelerden uzak dur.",
 
 	-- Step 5: Witherbark villages: Troll Tribal Necklaces
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Witherbark villages: Troll Tribal Necklaces"] = "",
+	["Witherbark villages: Troll Tribal Necklaces"] = "Witherbark köyleri: Troll Tribal Necklace'lar",
 	-- {area:352} Zun'watha · {npc:270772} Witch Doctor Ti'ik · {area:355} Altar of Zul
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "",
+	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "{area:352} çevresindeki Witherbark trollerinden Troll Tribal Necklace toplamayı bitir.\nDikkat: güneydeki {npc:270772}'e ve doğudaki {area:355}'daki elitlere dikkat et.",
 
 	-- Step 6: Aerie Peak
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
-	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
+	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "Batı döngüsünü teslim etmek ve {quest:2989} görevini almak için {area:348}'e dön.",
 	-- {npc:7884} Fraggar Thundermantle
 	["{npc:7884}, inside"] = "{npc:7884}, içeride",
 	-- {npc:5636} Gryphon Master Talonaxe
@@ -43,21 +43,21 @@ return {
 
 	-- Step 7: Sprinkle's Secret Ingredient
 	-- {area:355} Altar of Zul · {item:8526} Violet Tragan
-	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "",
+	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "Güneydoğuya, {area:355}'a giderken 40.5,59.8'deki göle dal ve dipten {item:8526}'ı al.",
 	-- {item:8526} Violet Tragan
-	["{item:8526}, underwater"] = "",
+	["{item:8526}, underwater"] = "{item:8526}, su altında",
 
 	-- Step 8: Vilebranch Soothsayers
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
 	["Vilebranch Soothsayers"] = "Vilebranch Soothsayers",
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer · Vilebranch Totems = {item:279225} Vilebranch Totem
-	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "",
+	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "Güneydoğuya, {area:355}'un batı tarafına git. Sunağın dibinde Vilebranch Soothsayer'lar (46-47) dolaşır: totemleri Maret Firetend içindir ve aralarında yerde başka Vilebranch Totem'ler de vardır. Dikkat: {npc:7996} ve {npc:8636} (50, elit) sunağın tepesinde ve güneydoğu tarafındadır: Soothsayer'ları batıdan, 44.6,65.5'ten çek ve dokunup kaçmaya hazır olana kadar tepeden uzak dur.",
 
 	-- Step 9: The Altar of Zul
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
-	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "",
+	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "{area:355}'a batı tarafından yaklaş, görevin sayılması için üst platforma koşup dokun ve elitlerle dövüşmeden hemen batı tarafından geri in.\nDikkat: üst platformu {npc:7996} ve {npc:8636} (50, elit) dahil elit troller ve birlikte saldıran Vilebranch Soothsayer'lar korur.",
 
 	-- Step 10: Skulk Rock
 	-- {area:351} Skulk Rock · {zone:1425} The Hinterlands
@@ -72,21 +72,21 @@ return {
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	-- was: ["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Robot, {area:351}'un batısındaki nehrin başında duruyor. Ona doğuya, {area:307}'in ötesindeki kıyıya kadar eskortluk et, sonra {area:348} için batıya geri dön; ödülünü bu rehberde daha sonra {area:35}'deki {npc:7406} verir.\nDikkat: Eskort sırasında iki pusu çıkar: önce üç wildkin owlbeast, sonra üç troll. Her birinden önce robot durur ve tehlike sezdiğini söyler. Yol boyunca ooze'lar, gizlenmiş kurtlar ve büyük bir kaplumbağa savaşlara katılabilir; önceden temizlenmiş olsalar bile yeniden doğarlar."
-	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
+	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "Robot, {area:351}'un batısında, nehrin başındadır. Ona doğuya, {area:307}'ın ötesindeki kıyıya kadar eşlik et, sonra doğu sahilinde çalış; ödülü bu rehberin ilerisinde, {area:35}'deki {npc:7406}'tadır.\nDikkat: eskort sırasında iki pusu kurulur: önce üç wildkin owlbeast, sonra üç trol. Her birinden önce robot durur ve tehlike sezdiğini söyler. Yoldaki ooze'lar, gizlenen kurtlar ve büyük bir kaplumbağa dövüşlere katılabilir; önceden temizlesen bile yeniden doğarlar.",
 
 	-- Step 13: Overlook Cliffs and eastern beach
 	-- {area:307} Overlook Cliffs
-	["{area:307} and eastern beach"] = "",
+	["{area:307} and eastern beach"] = "{area:307} ve doğu sahili",
 	-- {area:307} Overlook Cliffs
-	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "",
+	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "{area:307}'ı geçip doğuya, kıyıya in. Gammerita (48. seviye elit kaplumbağa) sahilin kuzey bölümünde yürür: fotoğrafı için onunla dövüşmeden uzakta kal. Güneye doğru sahil boyunca kumda Pupellyverbos Port şişeleri dağınık durur.",
 	-- {item:9328} Super Snapper FX
-	["{item:9328} on Gammerita: no kill"] = "",
+	["{item:9328} on Gammerita: no kill"] = "Gammerita üzerinde {item:9328}: öldürme yok",
 
 	-- Step 14: Wildkin feathers
 	["Wildkin feathers"] = "Wildkin tüyleri",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} The Hinterlands · {area:348} Aerie Peak
 	-- plural, as words: Wildkin Feathers = {item:10819} Wildkin Feather
-	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "",
+	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "{npc:7916}'nin Wildkin Feather'ları {zone:1425}'ta, {area:348}'in güney ve doğusunda, owlbeast'lerin dolaştığı yerlerde yerdedir: batıya, {area:348}'e dönerken toplamayı bitir.",
 
 	-- Step 15: Aerie Peak
 	["Inside"] = "İçeride",
@@ -116,9 +116,9 @@ return {
 
 	-- Step 20: Stormwind Old Town
 	-- {object:2100} Old Town
-	["Stormwind {object:2100}"] = "",
+	["Stormwind {object:2100}"] = "Stormwind {object:2100}",
 	-- {object:2100} Old Town · {npc:332} Master Mathias Shaw
-	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "",
+	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "Uçuş ustasına giderken {object:2100}'daki SI:7'ye uğra: {npc:332}'nun, Un'Goro rehberinin başladığı Theramore'da bekleyen kısa bir işi var.",
 
 	-- Step 21: Fly to Booty Bay
 	-- {area:35} Booty Bay
@@ -133,7 +133,7 @@ return {
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}, içeride",
 	-- {npc:2491} Whiskey Slim
-	["{npc:2491}, inside the inn"] = "",
+	["{npc:2491}, inside the inn"] = "{npc:2491}, hanın içinde",
 
 	-- Step 23: Fin Fizracket
 	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
@@ -143,11 +143,11 @@ return {
 
 	-- Step 24: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
-	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
+	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "{npc:3945}: {quest:95295}, geldiği yer: {zone:2548}'deki Friz",
 
 	-- Step 25: Caravaneer Ruzzgot
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
-	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
+	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "{quest:95322}: {area:35}'in hemen dışındaki Bloodsail Trunk",
 
 	-- Step 26: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
@@ -162,40 +162,40 @@ return {
 	["{area:43}: kill these as you meet them"] = "{area:43}: bunları karşına çıktıkça öldür",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "",
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "Haritalar ve emirler, {area:35}'in hemen güneyindeki {area:43}'daki korsan kampındadır; Swashbuckler'ları kıyıda dolaşır. Warlock ve Swashbuckler'lar (41-43) artık senin altındadır ve Warlock'lar {npc:260873} için {quest:95385} düşürebilir (isteğe bağlı: kampta işin bitince devam et). Bu sahile, içinden {area:297}'daki {npc:2634} için {item:4098} çıkabilen Half-Buried Bottle'lar da vurur (isteğe bağlı).",
 	-- {quest:95385} Torn Mystical Scroll
 	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
-	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "",
+	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "{quest:95385}, Bloodsail Warlock'lardan isteğe bağlı düşen eşya",
 	-- {item:4098} Carefully Folded Note
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
+	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "{item:4098}, kıyıdaki Half-Buried Bottle'lardan, isteğe bağlı",
 
 	-- Step 29: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
-	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
+	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "Kanalın karşısına, doğuya, {area:297}'a yüz ve notu {npc:2634}'ya teslim et (51. seviye bir elit olan {npc:1559} için verdiği devam görevini atla).",
 
 	-- Step 30: Booty Bay
 	-- {npc:2487} Fleet Master Seahorn
-	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "",
+	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "Haritaları ve emirleri {npc:2487}'a teslim et. Üç gemiyi ve teslimini atlamak için rehberde devam görevine sağ tıkla ve Skip this quest seçeneğini seç.",
 
 	-- Step 32: The Bloodsail captains
 	["The Bloodsail captains"] = "Bloodsail kaptanları",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
 	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "Üç Bloodsail gemisi {area:35}'in hemen güneyinde, kıyının açıklarında demirli: yakındaki güvertelerde {npc:2550} (45) ve {npc:2548} (46), amiral gemisinde {npc:2546} (48); her birinin 42-45 seviyesinde korsanlardan oluşan bir mürettebatı var. Yüzerek açıl, her güverteyi kenardan temizle ve tek tek çek."
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "Üç Bloodsail gemisi {area:35}'in hemen güneyindeki kıyının açığında demirlidir: yakındaki güvertelerde {npc:2550} (45) ve {npc:2548} (46), amiral gemisinde {npc:2546} (48); her birinin mürettebatı 42-45. seviye korsanlardır. Yüzerek git, her güverteyi kenardan temizle ve tek tek çek; {quest:624} için alt güvertelere bak (isteğe bağlı: üç gemide ortak tek bir parşömen, zaten alındıysa atla).",
 	-- {quest:624} Cortello's Riddle
-	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
+	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "{quest:624}, üç gemiden birinin alt güvertesindeki ortak parşömen (isteğe bağlı)",
 
 	-- Step 33: Bloodsail Trunk
-	["Bloodsail Trunk"] = "",
+	["Bloodsail Trunk"] = "Bloodsail Trunk",
 	-- {area:35} Booty Bay
-	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
+	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "Kıyıdan nagalara çıkmadan önce {area:35} tünelinin hemen dışında, uçurum patikasındaki Bloodsail Trunk'a bak.",
 
 	-- Step 34: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "Naga Explorers",
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer · Akiris Reeds = {item:4029} Akiris Reed
-	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "",
+	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "Bloodsail kampını geçip kıyıyı kuzeye izle. Akiris Reed'leri için sahillerdeki Naga Explorer'ları öldür.",
 
 	-- Step 35: Zanzil's village
 	["Zanzil's village"] = "Zanzil'in köyü",

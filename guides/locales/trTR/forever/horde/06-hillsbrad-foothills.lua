@@ -47,7 +47,7 @@ return {
 	["{area:275}: kill these as you meet them"] = "{area:275}: karşılaştıkça bunları öldür",
 	-- {npc:2238} Tog'thar · {area:275} Durnholde Keep · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key · {area:272} Tarren Mill
 	-- was: ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues, Watchmen and Shadow Mages hold the camps along the way; the Shadow Mages carry Lydon's Vials of Innocent Blood."] = "Drull ve {npc:2238}, {area:275} kalesinin avlu binalarında zincirlidir. Kilitleri için anahtar gerekir: {npc:2427} {item:3467} eşyasını, {npc:2428} de {item:3499} eşyasını taşır; ikisi de kalededir. Onları öldür, sonra iki kilidi de aç.\n{area:272} kasabasından {area:275} kalesine giderken güneydoğuya, tepelere doğru git. Yol boyunca kampları Rogue, Watchman ve Shadow Mage'ler tutar; Lydon'un Vials of Innocent Blood şişeleri Shadow Mage'lerdedir."
-	["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "",
+	["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull ve {npc:2238}, {area:275}'in avlu binalarının içinde zincirlidir. Kilitleri anahtar ister: {item:3467} {npc:2427}'da, {item:3499} {npc:2428}'dedir; ikisi de kaledeki gardiyanlardır. Onları öldür, sonra iki kilidi de aç.\n{area:275}'e giderken {area:272}'den güneydoğuya, tepelere git. Yol üstündeki kampları Rogue ve Watchman'lar tutar.",
 	-- {npc:2261} Syndicate Watchman
 	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} burada dolaşır: haritadaki dairenin içine bak",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
@@ -55,8 +55,8 @@ return {
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, {npc:2428} düşürür",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain, beside the jailors"] = "",
-	["Drull's ball and chain, on the way back west"] = "",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "{npc:2238}'ın prangası, gardiyanların yanında",
+	["Drull's ball and chain, on the way back west"] = "Drull'un prangası, batıya dönüş yolunda",
 
 	-- Step 9: Stanley
 	-- {npc:2274} Stanley · {npc:232} Farmer Ray · {area:286} Hillsbrad Fields
@@ -68,7 +68,7 @@ return {
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
 	-- was: ["The Peasants work the fields south of the farmhouses.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "Peasant'lar çiftlik evlerinin güneyindeki tarlalarda çalışır.\nDikkat: kaçan bir köylü belediye binasına ulaşırsa {area:287} piyadeleri dahil çok sayıda düşman getirebilir; yavaşlatma, kökleme ya da benzeri etkiler kaçmalarını engeller. Kirin Tor Guard'lar (55) çiftliklerin kuzeyinde, Alterac'a çıkan yolda durur: tarlalardan ayrılma."
-	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "",
+	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "{npc:2335}'ın (30) durduğu {area:287} belediye binasından uzakta, yolun kuzeyindeki doğu tarlalarında çalış.\nDikkat: belediye binasına kaçan bir köylü, {area:287} askerleri dahil birçok ek yaratık getirebilir; yavaşlatma, kök salma ve benzeri etkiler kaçmalarını önler. Çiftliklerin kuzeyinde, Alterac'a çıkan yolda Kirin Tor Guard'lar (55) durur: tarlalarda kal.",
 
 	-- Step 11: Tarren Mill
 	-- {quest:528} Battle of Hillsbrad
@@ -96,7 +96,7 @@ return {
 	-- {area:236} Shadowfang Keep · {area:228} The Sepulcher · {area:204} Pyrewood Village · {npc:4444} Deathstalker Vincent · {quest:1098} Deathstalkers in Shadowfang · {npc:3886} Razorclaw the Butcher · {npc:3887} Baron Silverlaine · {npc:4278} Commander Springvale · {npc:4279} Odo the Blindwatcher · {npc:4274} Fenrus the Devourer · {npc:3927} Wolf Master Nandos · {npc:4275} Archmage Arugal · {npc:1938} Dalar Dawnweaver
 	["{area:236} is a dungeon for a group of five, about levels 20 to 30, and a full run takes about an hour. Follow the road south from the {area:228}: the keep stands on the hill above {area:204}, its gate at the top of the path.\nInside: Rethilgore first; the Deathstalker freed from the cells after him opens the courtyard door, and {npc:4444} lies just inside the courtyard, to the right: hand {quest:1098} in to him there. Then {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} and {npc:3927}; {npc:4275} at the top drops his head for {npc:1938}."] = "{area:236}, beş kişilik bir grup için, yaklaşık 20-30. seviyelere yönelik bir zindandır; tam bir tur yaklaşık bir saat sürer. {area:228} kasabasından yolu güneye takip et: kale {area:204} köyünün üstündeki tepede, kapısı patikanın en üstündedir.\nİçeride: önce Rethilgore; ondan sonra hücrelerden kurtarılan Deathstalker avlu kapısını açar ve {npc:4444} avlunun hemen içinde, sağda yatar: {quest:1098} görevini orada ona teslim et. Sonra {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} ve {npc:3927}; en tepedeki {npc:4275}, {npc:1938} için kafasını düşürür.",
 	-- {npc:4444} Deathstalker Vincent
-	["{npc:4444}, inside the courtyard"] = "",
+	["{npc:4444}, inside the courtyard"] = "{npc:4444}, avlunun içinde",
 	-- {quest:1014} Arugal Must Die · {item:5442} Head of Arugal
 	["{quest:1014}: the {item:5442}"] = "{quest:1014}: {item:5442}",
 
@@ -168,7 +168,7 @@ return {
 	-- {area:378} Camp Taurajo
 	["Fly to {area:378}"] = "{area:378}'ya uç",
 	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {area:378} Camp Taurajo
-	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "",
+	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "{npc:3033} ile eğitim al. Uçmadan önce, wind rider ustasının kısa bir yürüyüş doğusundaki {npc:3024} ve {npc:4721}, sonraki rehberlerin yürüyüşlerinde yapılan iki görev verir; sonra doğrudan, sonraki rehberin başladığı {area:378}'ya uç.",
 	-- {npc:3024} Tah Winterhoof · {quest:97538} Pigments for Paints · {area:464} Mirkfallon Lake
 	["{npc:3024}: {quest:97538}, the Mirkweed in {area:464} by Sun Rock"] = "{npc:3024}: {quest:97538}, Sun Rock yakınındaki {area:464} gölünde yetişen Mirkweed",
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {zone:1440} Ashenvale

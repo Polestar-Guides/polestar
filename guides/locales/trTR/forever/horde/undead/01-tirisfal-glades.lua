@@ -145,7 +145,7 @@ return {
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "Dry Branches",
 	-- {area:159} Brill · {npc:36} Harvest Golem
-	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "Dry Branch'ler {area:159}'in batı kenarının çevresinde yerdedir — güneydeki {npc:36}'den uzakta, bu kuzeybatı döngüsünden ayrılma.",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -403,7 +403,7 @@ return {
 	-- {npc:5724} Ageron Kargal · {npc:5675} Carendin Halgar · {zone:1458} Undercity
 	["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}: görevi {zone:1458}'deki {npc:5675} alır",
 	-- {npc:1499} Magistrate Sevren · {area:158} Agamand Family Crypt
-	["{npc:1499}: {area:158}, on the way to Leonid"] = "",
+	["{npc:1499}: {area:158}, on the way to Leonid"] = "{npc:1499}: {area:158}, Leonid'e giderken",
 	-- {npc:1738} Deathguard Terrence · {area:159} Brill
 	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "{npc:1738}, son {area:159} ziyaretinde 10. seviyenin altındaysan",
 
@@ -471,7 +471,7 @@ return {
 	-- Step 83: The Family Crypt
 	-- {area:157} Agamand Mills · {npc:1658} Captain Dargol
 	-- plural, as words: Rotting Ancestors = {npc:1530} Rotting Ancestor
-	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "",
+	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "{area:157}'i geçip kuzeybatıya, Leonid'e giderken: değirmenlerin kuzeyindeki Family Crypt'e gir. Girerken Wailing ve Rotting Ancestor'ları (9-11) temizle, sonra kafatası için içerideki {npc:1658}'u (13) yen.",
 
 	-- Step 84: Leonid Barthalomew the Revered
 	-- {area:159} Brill · {area:157} Agamand Mills · {area:16616} Whispering Forest · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {area:16881} Shadowvale
@@ -524,9 +524,9 @@ return {
 	-- Step 91: The Undercity
 	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {zone:1421} Silverpine Forest · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
 	-- was: ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}, {area:153}'ın altında, zeplin kulelerinin yanında. {npc:5675} {object:36082}'da: yanındaki çağırma dairesinin üzerinde {item:6284}'ı kullan ve voidwalker'ı yen. {npc:4606} {object:36070}'da. {npc:4568} da {object:36082}'da."
-	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "",
+	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}, güneye, {zone:1421}'a inerken zeplin kulelerinin yanındaki {area:153}'un altındadır. {npc:5675}, {object:36082}'dadır: yanındaki çağırma çemberinde {item:6284} kullan ve voidwalker'ı yen. {npc:4606}, {object:36070}'dadır. {npc:4568} da {object:36082}'dadır.",
 	-- {area:1497} Undercity · {zone:1421} Silverpine Forest
-	["The next guide walks south from the {area:1497} into {zone:1421}."] = "",
+	["The next guide walks south from the {area:1497} into {zone:1421}."] = "Sonraki rehber {area:1497}'den güneye, {zone:1421}'a yürür.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Dry Branches, {area:159}'in güneybatı kenarı çevresinde yerde duruyor.",

@@ -26,7 +26,7 @@ return {
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}, hanın üst katında",
 	-- {npc:6737} Innkeeper Shaussiy
-	["{npc:6737}, in the same inn"] = "",
+	["{npc:6737}, in the same inn"] = "{npc:6737}, aynı handa",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "İskelet kaplumbağa",
@@ -103,7 +103,7 @@ return {
 
 	-- Step 16: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw · {npc:3667} Anaya Dawnrunner · {area:447} Ameth'Aran · {zone:1439} Darkshore
-	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "",
+	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "{npc:3644}, iskelenin kıyıyla birleştiği yerde bekler. Kolyesini istediği {npc:3667} (16) {area:447}'da dolaşır: 15. seviyeden itibaren onu ikinci döngüden sonra, yoksa sonraki {zone:1439} ziyaretinde alırsın.",
 	-- {npc:3644} Cerellean Whiteclaw
 	["{npc:3644}, on the pier"] = "{npc:3644}, iskelede",
 
@@ -172,7 +172,7 @@ return {
 	-- Step 30: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {quest:4763} The Blackwood Corrupted · {zone:1439} Darkshore
 	-- was: ["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "15. seviyeden itibaren {npc:3649} sana {quest:4763} görevini de verir: numuneleri bir sonraki {zone:1439} ziyaretinde kuzeydeki Blackwood kampından gelir. Kâsesini şimdi köyün ortasındaki ay kuyusunda doldur."
-	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell as you walk south through the village."] = "",
+	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell as you walk south through the village."] = "15. seviyeden itibaren {npc:3649} ayrıca {quest:4763} görevini verir: örnekleri sonraki {zone:1439} ziyaretinde kuzeydeki Blackwood kampından gelir. Köyün içinden güneye yürürken kâsesini ay kuyusunda doldur.",
 
 	-- Step 31: Elisa Steelhand
 	["talk to the trainer"] = "eğitmenle konuş",
@@ -195,13 +195,13 @@ return {
 
 	-- Step 35: Auberdine Moonwell
 	-- {item:12346} Empty Cleansing Bowl · {npc:10219} Gwennyth Bly'Leggonde
-	["Fill the {item:12346} at the moonwell in the middle of the village before heading south to {npc:10219}."] = "",
+	["Fill the {item:12346} at the moonwell in the middle of the village before heading south to {npc:10219}."] = "Güneye, {npc:10219}'a gitmeden önce {item:12346}'u köyün ortasındaki ay kuyusunda doldur.",
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: {item:12346} eşyasını {object:174795} başında doldur",
 
 	-- Step 37: Anaya's Pendant
 	-- {area:447} Ameth'Aran · {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
-	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "",
+	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "15. seviyeden itibaren: gemiden önce {item:5382} için güneydoğuya, {area:447} harabelerine git.\nDikkat: {npc:3667} (16) harabelerde dolaşır: onu canın tamken tek başına çek. Nadir olan {npc:2184} (17) de harabelerde dolaşır: ona dokunma.",
 	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
 	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: {npc:3667}'ın hayaleti harabelerde dolaşır",
 

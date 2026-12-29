@@ -54,7 +54,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}, rıhtımların yanında",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "{npc:270844}, iskelenin yanında {npc:2094}'ın yanındaki binanın üst katında",
 
 	-- Step 10: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -113,7 +113,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "Kuzeyden gir: rıhtımların yanında {npc:2094}, iskelede {npc:1242}, kalede {npc:2104}, sonra handa {npc:1239}.",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, upstairs in the building beside him"] = "",
+	["{npc:270844}, upstairs in the building beside him"] = "{npc:270844}, onun yanındaki binanın üst katında",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "Bu rehberin gemi yolculuğunda {area:442}'deki {npc:3649} için: elinde tut",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -139,7 +139,7 @@ return {
 	["{area:118}: kill these as you meet them"] = "{area:118}: karşına çıktıkça bunları öldür",
 	-- {npc:1353} Sarltooth · {object:331} Loose Soil
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["The relics lie along the outer northern and western edges of the dig. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: stick to the outer edges and work around them; don't pull them."] = "",
+	["The relics lie along the outer northern and western edges of the dig. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: stick to the outer edges and work around them; don't pull them."] = "Kalıntılar kazı alanının kuzey ve batı dış kenarları boyuncadır. İri bir Razormaw olan {npc:1353}, hemen batısındaki raptor vadisinde dolaşır.\nKalıntıların ve {object:331}'ün arasında Goaz Warder'lar (elit, 32) durur: dış kenarlardan ayrılma ve çevrelerinden dolan; onları çekme.",
 	-- {item:2661} Neru Fragment · {object:331} Loose Soil
 	["{item:2661}: the {object:331}"] = "{item:2661}: {object:331}",
 
@@ -208,10 +208,10 @@ return {
 
 	-- Step 35: Crimson Whelps
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Crimson Whelps"] = "",
+	["Crimson Whelps"] = "Crimson Whelp'ler",
 	-- {npc:1244} Rethiel the Greenwarden · {quest:98283} Carnage · {area:1038} Dragonmaw Gates
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Hunt Crimson Whelps east of {npc:1244}.\nCareful: watch for elite Dragonmaw patrols to the south and east, {quest:98283} to the north and Ados at the {area:1038}."] = "",
+	["Hunt Crimson Whelps east of {npc:1244}.\nCareful: watch for elite Dragonmaw patrols to the south and east, {quest:98283} to the north and Ados at the {area:1038}."] = "{npc:1244}'ın doğusunda Crimson Whelp'leri avla.\nDikkat: güney ve doğudaki elit Dragonmaw devriyelerine, kuzeydeki {quest:98283}'a ve {area:1038}'teki Ados'a dikkat et.",
 
 	-- Step 36: Dragonmaw Gates: kill these as you meet them
 	-- {area:1038} Dragonmaw Gates
@@ -219,7 +219,7 @@ return {
 	-- {area:205} Dun Modr · {quest:98283} Carnage · {npc:270892} Goaz Warder · {area:1038} Dragonmaw Gates · {npc:270637} Howin Kindfeather
 	-- plural, as words: Highland Razormaws = {npc:1018} Highland Razormaw · Perfect Razormaw Eggs = {item:280132} Perfect Razormaw Egg
 	-- was: ["East from {npc:1244}: the Crimson Whelps (25-26) nest in the hills north-east of the {area:1036}, and the Highland Razormaws (27-28) hunt the highlands north of them, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "{npc:1244}'dan doğuya: Crimson Whelps (25-26), {area:1036}'ın kuzeydoğusundaki tepelerde yuvalanır, Highland Razormaws (27-28) da onların kuzeyindeki yaylalarda, {area:205}'a doğru avlanır. Perfect Razormaw Eggs raptor'ların yuvalarında duruyor.\nDikkat: Elit bir raptor olan {quest:98283}, whelp'lerin kuzeyindeki tepelerde dolaşıyor; elit bir {npc:270892} muhafızı olan Ados da {area:1038}'te duruyor: ikisinden de uzak dur. {npc:270637}'ın doğusundaki Dragonmaw'lar da elit."
-	["The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "",
+	["The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "Highland Razormaw'lar (27-28), whelp'lerin kuzeyindeki yaylalarda, {area:205} yönünde avlanır. Perfect Razormaw Egg'ler raptor yuvalarındadır.\nDikkat: elit bir raptor olan {quest:98283} whelp'lerin kuzeyindeki tepelerde dolaşır, elit bir {npc:270892} muhafızı olan Ados da {area:1038}'te durur: ikisine de mesafe bırak. {npc:270637}'ın doğusundaki Dragonmaw'lar da elittir.",
 
 	-- Step 37: Longbraid the Grim
 	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
@@ -252,7 +252,7 @@ return {
 	-- Step 42: Waterlogged Envelope
 	-- {area:880} Thandol Span · {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
-	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "",
+	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "{area:880}'ın Arathi ucunun altından nehre atla ve dipte yatan {item:4433}'u al (bu rehberin sonunda {zone:1455}'daki {npc:2695} onu alır). Dikkat: yukarıdaki köprü ayaklarını Dark Iron Saboteur'lar (28-29, elit) korur — suda kal ve onlardan uzağa yüz.",
 	["Underwater"] = "Su altında",
 
 	-- Step 43: Rhag Garmason again
@@ -437,7 +437,7 @@ return {
 	-- {area:429} Xavian · {npc:3920} Anilia
 	["Follow the road east to the satyr camps of {area:429}; {npc:3920} hides at their edge."] = "Yol boyunca doğuya, {area:429}'ın satyr kamplarına git; {npc:3920} kampların kenarında saklanıyor.",
 	-- {npc:3920} Anilia · {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis · {zone:1443} Desolace · {zone:1440} Ashenvale
-	["{npc:3920}: {quest:1031}, from {npc:4619} (level 32): group here, or solo later on the {zone:1443} guide's {zone:1440} pass"] = "",
+	["{npc:3920}: {quest:1031}, from {npc:4619} (level 32): group here, or solo later on the {zone:1443} guide's {zone:1440} pass"] = "{npc:3920}: {npc:4619}'ten (seviye 32) {quest:1031}: burada grupla ya da sonra {zone:1443} rehberinin {zone:1440} geçişinde tek başına",
 
 	-- Step 79: Geltharis
 	-- {npc:4619} Geltharis · {area:429} Xavian
@@ -451,7 +451,7 @@ return {
 
 	-- Step 81: Talrendis Point
 	-- {zone:1447} Azshara · {area:3137} Talrendis Point · {zone:1440} Ashenvale · {area:392} Ratchet
-	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading south: it lets later {zone:1440} and {zone:1447} guides fly straight here instead of walking from {area:392} or running across {zone:1440}."] = "",
+	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading south: it lets later {zone:1440} and {zone:1447} guides fly straight here instead of walking from {area:392} or running across {zone:1440}."] = "Güneye gitmeden önce {area:3137} uçuş noktası için yolu köprünün ötesine, doğudaki {zone:1447}'ya kadar izle: böylece sonraki {zone:1440} ve {zone:1447} rehberleri {area:392}'ten yürümek ya da {zone:1440}'yi boydan boya geçmek yerine doğrudan buraya uçar.",
 
 	-- Step 82: The Dor'Danil Barrow Den: kill these as you meet them
 	-- {area:432} The Dor'Danil Barrow Den
@@ -475,7 +475,7 @@ return {
 
 	-- Step 85: Kayneth Stillwind
 	-- {npc:3848} Kayneth Stillwind · {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den · {zone:1443} Desolace · {zone:1440} Ashenvale
-	["Optional: {npc:3848} also offers {quest:1012}, three level 32 druids deep in {area:432}, a cave of quickly respawning, stealthed mobs, and back to her afterwards. It is above your level here: take it with a group, or leave it for the {zone:1443} guide's {zone:1440} pass at level 35."] = "",
+	["Optional: {npc:3848} also offers {quest:1012}, three level 32 druids deep in {area:432}, a cave of quickly respawning, stealthed mobs, and back to her afterwards. It is above your level here: take it with a group, or leave it for the {zone:1443} guide's {zone:1440} pass at level 35."] = "İsteğe bağlı: {npc:3848}, {quest:1012} görevini de sunar: çabuk yeniden doğan gizli yaratıklarla dolu bir mağara olan {area:432}'in derinlerinde üç 32. seviye druid, sonra ona dönüş. Buradaki seviyenin üstündedir: grupla al ya da 35. seviyede {zone:1443} rehberinin {zone:1440} geçişine bırak.",
 	-- {npc:221269} Maseara Autumnmoon
 	["{npc:221269}, a few steps east"] = "{npc:221269}, birkaç adım doğuda",
 
@@ -533,10 +533,10 @@ return {
 
 	-- Step 98: Shandrina
 	-- {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg
-	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "",
+	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "{npc:3955}, {npc:3897}'a inen yolda, {area:421}'in doğu kıyısındaki {area:420}'dedir.",
 	-- {npc:3955} Shandrina · {quest:86757} Slowing the Orc Advance · {npc:3897} Krolg
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
-	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "",
+	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "{npc:3955}: {quest:86757}, {npc:3897}'un güneydoğusundaki Horde Grunt ve Scout'lar",
 
 	-- Step 99: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
@@ -549,20 +549,20 @@ return {
 	["{item:5388}, from {npc:3696}"] = "{item:5388}, {npc:3696}'tan",
 
 	-- Step 101: Warsong border camp
-	["Warsong border camp"] = "",
+	["Warsong border camp"] = "Warsong sınır kampı",
 	-- {npc:3696} Ran Bloodtooth · {zone:1413} Barrens
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt · Horde Scouts = {npc:11680} Horde Scout
-	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "",
+	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "{npc:3696}'tan doğuya, güney ormanlarını izle: Horde Grunt'lar (29-30) ve Horde Scout'lar (26-28) {zone:1413} sınırının güney yaklaşımında devriye gezer ve kılıçlarla hançerleri düşürür.",
 	-- {item:279505} Jagged Orcish Sword
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
-	["{item:279505}, from Horde Grunts"] = "",
+	["{item:279505}, from Horde Grunts"] = "{item:279505}, Horde Grunt'lardan",
 	-- {item:279507} Curved Orcish Dagger
 	-- plural, as words: Horde Scouts = {npc:11680} Horde Scout
-	["{item:279507}, from Horde Scouts"] = "",
+	["{item:279507}, from Horde Scouts"] = "{item:279507}, Horde Scout'lardan",
 
 	-- Step 103: Shandrina
 	-- {area:421} Mystral Lake · {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:416} Shrine of Aessina
-	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "",
+	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "{area:421}'i geçip kuzeye, {area:420}'deki {npc:3955}'ya git, sonra güney tepeleri boyunca batıya, {area:416}'ya yönel.",
 
 	-- Step 104: Melyria and Illiyana
 	-- {npc:3897} Krolg · {area:416} Shrine of Aessina · {npc:3901} Illiyana
@@ -578,13 +578,13 @@ return {
 	-- {quest:1031} The Branch of Cenarius
 	["{quest:1031}, taken alone"] = "{quest:1031}, tek başına aldıysan",
 	-- {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis · {zone:1440} Ashenvale · {zone:1443} Desolace
-	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it to free a quest-log slot until the route returns to {zone:1440} at level 35 in the {zone:1443} guide."] = "",
+	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it to free a quest-log slot until the route returns to {zone:1440} at level 35 in the {zone:1443} guide."] = "Grupta değil misin? {quest:1031} ({npc:4619}, 32) bu seviyede grup dövüşüdür: rota 35. seviyede {zone:1443} rehberinde {zone:1440}'ye dönene kadar görev günlüğünde yer açmak için iptal et.",
 
 	-- Step 107: Insane Druids, taken alone
 	-- {quest:1012} Insane Druids
 	["{quest:1012}, taken alone"] = "{quest:1012}, tek başına aldıysan",
 	-- {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den · {zone:1440} Ashenvale · {zone:1443} Desolace
-	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it to free a quest-log slot until the route returns to {zone:1440} at level 35 in the {zone:1443} guide."] = "",
+	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it to free a quest-log slot until the route returns to {zone:1440} at level 35 in the {zone:1443} guide."] = "Grupta değil misin? {quest:1012} ({area:432}) bu seviyede grup dövüşüdür: rota 35. seviyede {zone:1443} rehberinde {zone:1440}'ye dönene kadar görev günlüğünde yer açmak için iptal et.",
 
 	-- Step 108: Delgren the Purifier
 	-- {npc:3663} Delgren the Purifier · {quest:967} The Tower of Althalaxx · {zone:1439} Darkshore
@@ -594,7 +594,7 @@ return {
 	-- {area:413} Maestra's Post
 	["North to {area:413}."] = "Kuzeye, {area:413}'a.",
 	-- {npc:3661} Balthule Shadowstrike · {area:442} Auberdine
-	["For {npc:3661} north of {area:442}, right off your flight back"] = "",
+	["For {npc:3661} north of {area:442}, right off your flight back"] = "{area:442}'in kuzeyindeki {npc:3661} için, dönüş uçuşundan hemen sonra",
 
 	-- Step 110: Dal Bloodclaw
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3987} Dal Bloodclaw
@@ -612,15 +612,15 @@ return {
 
 	-- Step 113: Balthule Shadowstrike
 	-- {area:442} Auberdine · {npc:3661} Balthule Shadowstrike · {area:444} Tower of Althalaxx
-	["Head north-east up the road from {area:442} to {npc:3661} outside the {area:444}."] = "",
+	["Head north-east up the road from {area:442} to {npc:3661} outside the {area:444}."] = "{area:442}'den yolu kuzeydoğuya, {area:444}'ın dışındaki {npc:3661}'a kadar izle.",
 	-- {npc:3660} Athrikus Narassin
-	["{npc:3660} stands inside the tower right beside him"] = "",
+	["{npc:3660} stands inside the tower right beside him"] = "{npc:3660} kulenin içinde, onun hemen yanındadır",
 
 	-- Step 114: The Tower of Althalaxx
 	-- {area:444} Tower of Althalaxx · {npc:3660} Athrikus Narassin · {npc:3661} Balthule Shadowstrike
-	["Clear into the {area:444} for {npc:3660} (31) and take his head back to {npc:3661} outside."] = "",
+	["Clear into the {area:444} for {npc:3660} (31) and take his head back to {npc:3661} outside."] = "{npc:3660} (31) için {area:444}'a girip temizle ve kellesini dışarıdaki {npc:3661}'a geri götür.",
 	-- {npc:3663} Delgren the Purifier · {area:413} Maestra's Post · {zone:1440} Ashenvale
-	["For {npc:3663} at {area:413} on your next {zone:1440} visit: keep it"] = "",
+	["For {npc:3663} at {area:413} on your next {zone:1440} visit: keep it"] = "Sonraki {zone:1440} ziyaretinde {area:413}'taki {npc:3663} için: elinde tut",
 
 	-- Step 116: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
@@ -654,11 +654,11 @@ return {
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
 	["{npc:2784} holds court in the {object:171709}."] = "{npc:2784}, {object:171709}'te divan kuruyor.",
 	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "{npc:2784}: {zone:1455}'da, yan tarafta duran {npc:2790} için",
 
 	-- Step 123: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {object:2714} Alterac Granite · {zone:1455} Ironforge · {area:271} Southshore
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance. You will pick up his {object:2714} follow-up on your next pass through {zone:1455} before {area:271}."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance. You will pick up his {object:2714} follow-up on your next pass through {zone:1455} before {area:271}."] = "{npc:2790}, Commons'ta, {object:32362} girişinin yakınındadır. {object:2714} adlı devam görevini, {area:271}'dan önce {zone:1455}'dan bir sonraki geçişinde alacaksın.",
 
 	-- Step 124: Tram to Stormwind
 	-- {zone:1453} Stormwind

@@ -26,7 +26,7 @@ return {
 
 	-- Step 4: Nijel's Point
 	-- {quest:94841} Lost Shipping Crate · {npc:255897} Friz Frazzlespark · {zone:2548} Riverglades
-	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "",
+	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "{quest:94841}, uçuş ustasının yanında: {zone:2548}'deki {npc:255897} için (elinde tut)",
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace · {npc:11863} Azore Aldamort
 	["{npc:5638}, if the first {zone:1443} visit didn't take it: the wreck lies below {npc:11863}'s tower"] = "{npc:5638}, ilk {zone:1443} ziyaretinde almadıysan: batık {npc:11863}'un kulesinin aşağısında",
 	-- {npc:5396} Captain Pentigast · {zone:1443} Desolace
@@ -35,9 +35,9 @@ return {
 	-- Step 5: Kreldig Ungor: The Karnitol Shipwreck
 	-- {npc:5638} Kreldig Ungor · {area:608} Nijel's Point · {item:6245} Karnitol's Satchel
 	-- plural, as words: Slitherblade Tidehunters = {npc:4716} Slitherblade Tidehunter
-	["{npc:5638} stands in the middle of {area:608}: {item:6245} drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional)."] = "",
+	["{npc:5638} stands in the middle of {area:608}: {item:6245} drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional)."] = "{npc:5638}, {area:608}'ın ortasında durur: {item:6245}, kuzeybatı kıyısındaki Slitherblade Tidehunter ve Sea Witch'lerden ara sıra düşer (isteğe bağlı).",
 	-- {npc:5638} Kreldig Ungor · {area:598} Sar'theris Strand
-	["{npc:5638}: optional drop on {area:598}"] = "",
+	["{npc:5638}: optional drop on {area:598}"] = "{npc:5638}: {area:598}'da isteğe bağlı düşen eşya",
 
 	-- Step 6: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:2405} Ethel Rethor · {zone:1443} Desolace
@@ -48,7 +48,7 @@ return {
 	-- Step 7: Azore Aldamort
 	-- {zone:1443} Desolace · {area:2405} Ethel Rethor · {npc:11863} Azore Aldamort
 	-- was: ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "Yolu izleyerek {zone:1443}'in kuzeyinden batıya, {area:2405} harabelerine git. {npc:11863}'un kulesi oradaki tepede, batığa giden yolun üzerinde."
-	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "",
+	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "Yolu {zone:1443}'ın kuzeyinden batıya, {area:2405} harabelerine kadar izle. {npc:11863}'ın kulesi oradaki tepede, kıyıya giden yolun üzerindedir.",
 	-- {npc:11863} Azore Aldamort · {quest:93464} The Visiting Mage · {zone:1435} Swamp of Sorrows
 	["{npc:11863}: {quest:93464}, from Magtoor in the {zone:1435}"] = "{npc:11863}: {zone:1435} bölgesindeki Magtoor'dan aldığın {quest:93464} görevi",
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
@@ -70,9 +70,9 @@ return {
 	["{area:598}: kill these as you meet them"] = "{area:598}: karşına çıktıkça bunları öldür",
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle · {item:15766} Gem of the Serpent · {object:177673} Serpent Statue · {npc:12369} Lord Kragaru · {quest:6027} Book of the Ancients
 	-- was: ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches, most of them underwater ({spell:131} helps): take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "Slitherblade naga'ları {npc:11863}'un kulesinin kuzeyindeki kuzeybatı kıyısını, hem kıyıda hem de açık suda tutar. Karnitol'un çantası arada bir Tidehunters ve Sea Witches'den düşer, çoğu su altındadır ({spell:131} işe yarar): düşerse al, isteğe bağlı. Rackmore'un altın anahtarını herhangi bir naga düşürebilir. En kuzey ucun açığındaki {area:2406}'a yüz ve {item:15766}'ı {object:177673} üzerinde kullan: {npc:12369} (38) ortaya çıkar; {quest:6027} için onu öldür."
-	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "",
+	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "Slitherblade nagaları {npc:11863}'ın kulesinin kuzeyindeki kuzeybatı kıyısını, hem sahilde hem suda tutar. Karnitol'un heybesi Tidehunter ve Sea Witch'lerinden ara sıra düşer: çıkarsa al, isteğe bağlıdır. Rackmore'un altın anahtarını herhangi bir naga düşürebilir. En kuzey ucun açığındaki {area:2406}'e yüz ve {item:15766}'ı {object:177673} üzerinde kullan: {npc:12369} (38) ortaya çıkar; {quest:6027} için onu öldür.",
 	-- {item:6245} Karnitol's Satchel
-	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "",
+	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "{item:6245}, Slitherblade Sea Witch ve Tidehunter'lardan",
 	-- {item:15881} Rackmore's Golden Key
 	["{item:15881}, from the Slitherblade naga"] = "{item:15881}, Slitherblade naga'larından",
 	-- {item:15766} Gem of the Serpent · {object:177673} Serpent Statue
@@ -91,19 +91,19 @@ return {
 	-- Step 14: Maraudine centaurs
 	["Maraudine centaurs"] = "Maraudine centaur'ları",
 	-- {area:607} Valley of Spears · {npc:11863} Azore Aldamort
-	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "",
+	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "Maraudine centaur'ları {npc:11863}'ın kulesinin güneybatısındaki {area:607}'ı tutar; her türü totemleri düşürür.",
 
 	-- Step 15: Melizza Brimbuzzle
 	-- {npc:11863} Azore Aldamort · {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle · {area:596} Kodo Graveyard
 	-- was: ["{npc:12277} is held in the centaur camp west of the graveyard. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277}, mezarlığın batısındaki centaur kampında tutsak. Onu serbest bırak ve çıkış yolunda hayatta tut; mezarlığın yanında durur.\nDikkat: eskort sırasında altı centaur saldırır ve onları önceden temizleyemezsin: yalnızca eskort sırasında ortaya çıkarlar ve birbirine bağlı gelirler. Oyuncu kayıtlarına göre görevi alan 30 kişiden 14'ü en az bir kez başarısız oldu. Yanına bir arkadaş al ya da yalnızsan atla. Başlamadan önce yol üzerindeki normal centaur'ları temizlemek işe yarar."
-	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "",
+	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:11863}'ın kulesinden güneye, {area:607}'a git: {npc:12277}, {area:596}'ın batısındaki centaur kampında tutuluyor. Onu serbest bırak ve dışarı yürürken hayatta tut; mezarlığın yanında durur.\nDikkat: eskort sırasında altı centaur saldırır ve onları önceden temizleyemezsin: yalnızca eskort sırasında, birbirine bağlı olarak belirirler. Oyuncu kayıtlarında görevi alan 30 kişiden 14'ü en az bir kez başarısız oldu. Bir arkadaşını getir ya da yalnızsan atla. Başlamadan önce yoldaki normal centaur'ları temizlemek işe yarar.",
 	-- {npc:12277} Melizza Brimbuzzle
 	["escort {npc:12277} back toward the graveyard"] = "mezarlığa doğru {npc:12277}'a geri eşlik et",
 
 	-- Step 16: Kodo Graveyard
 	-- {npc:6019} Hornizz Brimbuzzle · {area:596} Kodo Graveyard · {npc:12277} Melizza Brimbuzzle · {object:176751} Kodo Bones
 	-- was: ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "{npc:6019}, {area:2407}'ın güneybatısında, {area:596}'ın kenarında durur; {object:176751} iskeletlerin arasında.\nDikkat: Horde'un şampiyonu Rexxar (62, elit), ayısı Misha ile mezarlığın yanından geçen yolda yürür ve Alliance oyuncularına saldırır: yaklaştığında yoldan iyice uzaklaş ve geçmesine izin ver."
-	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "",
+	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "{npc:6019}, {area:596}'ın kenarında, {npc:12277}'ın durduğu yerin doğusundadır; {object:176751} iskeletlerin arasındadır.\nDikkat: Horde'un şampiyonu Rexxar (62, elit), ayısı Misha ile mezarlığın yanındaki yoldan geçer ve Alliance oyuncularına saldırır: geldiğinde yoldan iyice uzaklaş ve geçmesini bekle.",
 
 	-- Step 17: Flesh Picker
 	-- {npc:217590} Flesh Picker · {area:596} Kodo Graveyard · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
@@ -118,15 +118,15 @@ return {
 
 	-- Step 20: Gelkis Village
 	-- {area:606} Gelkis Village · {area:602} Mannoroc Coven · {npc:5397} Uthek the Wise · {quest:1382} Strange Alliance · {zone:1443} Desolace
-	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes {quest:1382} from the first {zone:1443} visit."] = "",
+	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes {quest:1382} from the first {zone:1443} visit."] = "{area:602}'a giderken güneybatıya, {area:606}'a uğra: {npc:5397}, ilk {zone:1443} ziyaretinden kalan {quest:1382} görevini alır.",
 
 	-- Step 21: Mannoroc Coven
 	-- {area:602} Mannoroc Coven · {item:6252} Doomwarder Blood · {npc:5760} Lord Azrethoc
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Felhound Brains = {item:6250} Felhound Brain · Nether Maidens = {npc:4679} Nether Maiden · Nether Wings = {item:6251} Nether Wing · Doomwarder Captains = {npc:4680} Doomwarder Captain
-	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "",
+	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "Güneydoğuya, {area:602}'a git: kuzey kenarındaki Mana Eater'lar (37-38) ve Mage Hunter'lar (38-39) Felhound Brain, kuzeybatıdaki Nether Maiden'lar (37-38) Nether Wing, güney ucundaki Doomwarder Captain'lar (38) {item:6252} düşürür.\nDikkat: Doomwarder Captain'ların yanında Nether Sorceress'ler (39-40) durur ve 40. seviye elit {npc:5760}, Mage Hunter'ların arasında coven'ın ortasında yürür: yaratıkları kendine çek. Buradaki yaratıkların çoğu devriye gezer, bu yüzden kolayca fazladan yaratık çekebilirsin.",
 	-- {item:6250} Felhound Brain
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter
-	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "",
+	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "{item:6250}, Mana Eater ve Mage Hunter'lardan",
 	-- {item:6251} Nether Wing
 	-- plural, as words: Nether Maidens = {npc:4679} Nether Maiden
 	["{item:6251}, from the Nether Maidens"] = "{item:6251}, Nether Maidens'dan",
@@ -139,16 +139,16 @@ return {
 	["The {area:2657}"] = "{area:2657}",
 	-- {area:2657} Valley of Bones
 	-- plural, as words: Undead Ravagers = {npc:11561} Undead Ravager · Magram Necromancers = {npc:253272} Magram Necromancer
-	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "",
+	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "Coven'ın güney ucundan doğuya, {area:2657}'un batı kenarına git: Undead Ravager'lar buradaki kemik tarlalarında, kuzeydoğudaki Magram Necromancer'lardan (42-43) ve daha doğudaki 45. seviye elitlerden uzakta dolaşır. Ravager'ları batı kenarında kendine çek.",
 
 	-- Step 23: The ghost magnets
 	["The ghost magnets"] = "Hayalet mıknatısları",
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre
-	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "",
+	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "Magrami Spectre'lar tarlaların doğu tarafında belirir; Necrokhan ve Corpsefeeder'lar (45, elit) yakında dolaşır: grubu bir arada tut.",
 
 	-- Step 26: Nijel's Point
 	-- {area:608} Nijel's Point · {npc:5396} Captain Pentigast · {npc:5638} Kreldig Ungor · {npc:1182} Brother Anton
-	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "",
+	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "{area:608}'a dön (Hearthstone'un burada bağlı): {npc:5396} güney ucunda, {npc:5638} ortada, {npc:1182} kuzeydedir.",
 	-- {npc:5637} Roetten Stonehammer · {zone:1455} Ironforge
 	["for {npc:5637} in {zone:1455}: keep it"] = "{zone:1455}'daki {npc:5637} için: görevi elinde tut",
 	-- {npc:3980} Raleigh the Devout · {area:271} Southshore

@@ -124,7 +124,7 @@ return {
 
 	-- Step 28: Buy Expert Fishing - The Bass and You · Old Man Heming, Stranglethorn Vale
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {zone:1434} Stranglethorn Vale
-	["Buy {item:16083} · {npc:2626}, {zone:1434}"] = "",
+	["Buy {item:16083} · {npc:2626}, {zone:1434}"] = "{item:16083} satın al · {npc:2626}, {zone:1434}",
 	["Sold there only, or at the Auction House."] = "Yalnızca orada ya da Auction House'ta satılır.",
 
 	-- Step 29: Read Expert Fishing - The Bass and You
@@ -134,7 +134,7 @@ return {
 	["{npc:2626} sells it; it needs level 20."] = "{npc:2626} satar; 20. seviye gerekir.",
 	-- {item:16083} Expert Fishing - The Bass and You · {skill:356} Fishing
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} kitabını satın al ve oku (Expert {skill:356})"
-	["Read {item:16083} (Expert {skill:356})"] = "",
+	["Read {item:16083} (Expert {skill:356})"] = "{item:16083} oku (Expert {skill:356})",
 
 	-- Step 30: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
@@ -185,7 +185,7 @@ return {
 	["{npc:3955} and {npc:12033} sell it."] = "{npc:3955} ve {npc:12033} satar.",
 	-- {item:16072} Expert Cookbook · {skill:185} Cooking
 	-- was: ["Buy and read {item:16072} (Expert {skill:185})"] = "{item:16072} satın al ve oku (Expert {skill:185})"
-	["Read {item:16072} (Expert {skill:185})"] = "",
+	["Read {item:16072} (Expert {skill:185})"] = "{item:16072} oku (Expert {skill:185})",
 
 	-- Step 43: Fish until Fishing 205 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
@@ -292,7 +292,7 @@ return {
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "12 Giant Egg edin",
 	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
-	["{npc:2929} (54%) in {zone:1425}, or AH."] = "",
+	["{npc:2929} (54%) in {zone:1425}, or AH."] = "{zone:1425}'ta {npc:2929} (%54) ya da AH.",
 
 	-- Step 67: Buy 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
@@ -303,7 +303,7 @@ return {
 	-- Step 68: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "10 {item:7974} edin",
-	["Muckshell crabs by Theramore, or the Auction House."] = "",
+	["Muckshell crabs by Theramore, or the Auction House."] = "Theramore'un yakınındaki Muckshell yengeçleri ya da Auction House.",
 
 	-- Step 69: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise

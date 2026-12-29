@@ -468,7 +468,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} is in the cellar of the {object:2164}, in {area:1519}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
+	["{npc:6122} is in the cellar of the {object:2164}, in {area:1519}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "{npc:6122}, {area:1519}'in {object:2101} bölümündeki {object:2164}'in mahzenindedir. {npc:6122}'ın arkasındaki merdivenlerden in ve parlayan mor çağırma çemberi için en alttaki koridoru soldaki yan merdivenlere kadar izle.",
 	["Subdue the voidwalker"] = "Voidwalker'ı boyun eğdir",
 
 	-- Step 94: Back to Elwynn Forest

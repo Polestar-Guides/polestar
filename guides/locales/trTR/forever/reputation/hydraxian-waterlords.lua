@@ -23,7 +23,7 @@ return {
 	-- Step 2: Pyroguard Emberseer
 	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
 	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}, {area:254} içindeki Upper Blackrock Spire'da bir boss: en fazla on kişilik grup ve kapıyı açmak için birinde {item:12344} olması gerekir. Honored'da 12.000'in 11.999'una kadar öldürme başına 50 itibar verir."
-	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "",
+	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}, {area:254}'in içindeki Upper Blackrock Spire'da bir patrondur: en çok on kişilik bir grup. Honored 11.999/12.000'e kadar her öldürüşte 50 itibar verir.",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}: on kişilik raid",
 

@@ -97,19 +97,19 @@ return {
 	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
 	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+"
-	["{quest:8233}, rogues 50+ (Alliance)"] = "",
+	["{quest:8233}, rogues 50+ (Alliance)"] = "{quest:8233}, 50+ Rogue'lar (Alliance)",
 	-- {area:3486} Ravenholdt Manor
-	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "",
+	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "50. seviyede sınıf eğitmeninde senin için bir mektup daha vardır; {area:3486}'da toplam 360 itibar değerinde kısa bir zincir başlatır.",
 
 	-- Step 13: A Simple Request, rogues 50+ (Horde)
 	-- {quest:8233} A Simple Request
 	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+"
-	["{quest:8233}, rogues 50+ (Horde)"] = "",
+	["{quest:8233}, rogues 50+ (Horde)"] = "{quest:8233}, 50+ Rogue'lar (Horde)",
 
 	-- Step 15: Azshara: Archmage Xylem
 	-- {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman · Forest Oozes = {npc:8766} Forest Ooze
-	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "",
+	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "{quest:8234}, kuzey {zone:1447}'daki Timbermaw Shaman'lardan düşer (yaklaşık 27'de 1, ya da ceplerinden çal); {quest:8235}, {zone:1447}'daki Forest Ooze'lardan düşer (5'te 4).",
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}: Timbermaw Shaman'lar",
@@ -120,15 +120,15 @@ return {
 
 	-- Step 16: Temple of Atal'Hakkar: the Azure Key
 	-- {area:1477} Temple of Atal'Hakkar · {item:20022} Azure Key
-	["{area:1477}: the {item:20022}"] = "",
+	["{area:1477}: the {item:20022}"] = "{area:1477}: {item:20022}",
 	-- {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
-	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "",
+	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "{quest:8236}, {area:1477}'ın derinlerindeki elit bir drake olan Morphaz'dan gelir: beş kişilik bir zindandır, grup kur.",
 	-- {item:20022} Azure Key · {area:1477} Temple of Atal'Hakkar
 	["{item:20022}: Morphaz, {area:1477} (group)"] = "{item:20022}: Morphaz, {area:1477} (grup)",
 
 	-- Step 17: Return to Ravenholdt Manor
 	-- {area:3486} Ravenholdt Manor
-	["Return to {area:3486}"] = "",
+	["Return to {area:3486}"] = "{area:3486}'a dön",
 
 	-- Step 18: Heavy Junkboxes to Exalted
 	["Heavy Junkboxes to Exalted"] = "Exalted'a kadar Heavy Junkbox'lar",

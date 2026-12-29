@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1448} Felwood · {zone:1447} Azshara · {zone:1452} Winterspring · {area:493} Moonglade · {zone:1457} Darnassus
-	["{zone:1448} and Un'Goro first, then one unified {zone:1447} sweep, {zone:1448}, {zone:1452}, {area:493} and {zone:1457}."] = "",
+	["{zone:1448} and Un'Goro first, then one unified {zone:1447} sweep, {zone:1448}, {zone:1452}, {area:493} and {zone:1457}."] = "Önce {zone:1448} ve Un'Goro, sonra tek seferlik bir {zone:1447} turu, {zone:1448}, {zone:1452}, {area:493} ve {zone:1457}.",
 
 	-- Step 1: Fly to Everlook
 	-- {area:2255} Everlook
@@ -24,10 +24,10 @@ return {
 	["{npc:10305}: the Rogue Ice Thistles on the road west carry the furs"] = "{npc:10305}: postlar batıya giden yoldaki Rogue Ice Thistle'larda",
 
 	-- Step 3: The road west: feathers
-	["The road west: feathers"] = "",
+	["The road west: feathers"] = "Batıya giden yol: tüyler",
 	-- {npc:9298} Donova Snowden
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather · Ragged Owlbeasts = {npc:7450} Ragged Owlbeast · Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+."] = "",
+	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride. Leave the Rogue Ice Thistles and Fledgling Chillwinds for the return pass at 54+."] = "Moontouched Feather'lar, Ragged Owlbeast'lerin (53) dolaştığı, batıya, {npc:9298}'e giden yol boyunca yerdedir: giderken topla. Rogue Ice Thistle ve Fledgling Chillwind'leri 54+ seviyedeki dönüş geçişine bırak.",
 
 	-- Step 4: Donova Snowden
 	-- {npc:9298} Donova Snowden
@@ -37,22 +37,22 @@ return {
 
 	-- Step 5: Donova Snowden
 	-- {quest:5082} Threat of the Winterfall · {area:1769} Timbermaw Hold · {area:1998} Talonbranch Glade · {area:392} Ratchet
-	["Take {quest:5082} now and clear the Winterfall camp on the return pass at 54+; head through {area:1769} to {area:1998} for {area:392} and Un'Goro first."] = "",
-	["Worked on the return pass at 54+: keep it"] = "",
+	["Take {quest:5082} now and clear the Winterfall camp on the return pass at 54+; head through {area:1769} to {area:1998} for {area:392} and Un'Goro first."] = "{quest:5082} görevini şimdi al ve Winterfall kampını 54+ seviyedeki dönüş geçişinde temizle; önce {area:392} ve Un'Goro için {area:1769} üzerinden {area:1998}'e git.",
+	["Worked on the return pass at 54+: keep it"] = "54+ seviyedeki dönüş geçişinde yapılır: elinde tut",
 	-- {npc:9299} Gaeriyan · {area:976} Gadgetzan
 	["{npc:9299}, at the graveyard just east of {area:976}, later in this guide"] = "{npc:9299}, bu rehberde daha sonra, {area:976}'ın hemen doğusundaki mezarlıkta",
 
 	-- Step 6: Felwood
 	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden · {zone:1448} Felwood · {area:1998} Talonbranch Glade
 	-- was: ["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448}."] = "{npc:9298}'ın hemen kuzeyindeki {area:1769} tünelinden geçerek {zone:1448}'a git."
-	["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448} and south to {area:1998}."] = "",
+	["Through {area:1769}'s tunnel, just north of {npc:9298}, to {zone:1448} and south to {area:1998}."] = "{npc:9298}'in hemen kuzeyindeki {area:1769} tünelinden {zone:1448}'a geç ve güneye, {area:1998}'e git.",
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood
 	["{area:1769}, {zone:1448} side"] = "{area:1769}, {zone:1448} tarafı",
 
 	-- Step 7: Talonbranch Glade
 	-- {area:1998} Talonbranch Glade
 	-- was: ["Ride south from the cave to {area:1998}, the night elves' camp on the road."] = "Mağaradan güneye, yol üzerindeki Night Elf kampı {area:1998}'e git."
-	["Ride south to {area:1998}, the night elves' camp on the road."] = "",
+	["Ride south to {area:1998}, the night elves' camp on the road."] = "Güneye, gece elflerinin yol üzerindeki kampı {area:1998}'e git.",
 
 	-- Step 8: Fly to Ratchet
 	-- {area:392} Ratchet
@@ -67,19 +67,19 @@ return {
 
 	-- Step 12: The Stone Circle
 	-- {quest:3444} The Stone Circle · {object:149036} Marvon's Chest · {npc:8496} Liv Rizzlefix · {area:392} Ratchet
-	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "",
+	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "{quest:3444}, {area:392} iskelesinin kuzey ucunda, {npc:8496}'in atölyesinin kapısının dışındaki {object:149036}'tedir.",
 
 	-- Step 13: Islen Waterseer
 	-- {npc:5901} Islen Waterseer
 	["{npc:5901} stands on the coast south-east of town."] = "{npc:5901}, kasabanın güneydoğusunda, kıyıda duruyor.",
 	-- {zone:1448} Felwood
-	["For Greta in {zone:1448}, on the single {zone:1448} pass after Un'Goro"] = "",
+	["For Greta in {zone:1448}, on the single {zone:1448} pass after Un'Goro"] = "Un'Goro'dan sonraki tek {zone:1448} geçişinde, {zone:1448}'daki Greta için",
 
 	-- Step 14: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}'a uç",
 	-- {area:392} Ratchet · {area:976} Gadgetzan · {zone:1446} Tanaris · {zone:1449} Un'Goro Crater · {zone:1448} Felwood · {area:2479} Emerald Sanctuary · {quest:4101} Cleansing Felwood
-	["Fly straight south from {area:392} to {area:976} in {zone:1446} for {zone:1449} ({zone:1448}'s {area:2479} hand-ins and {quest:4101} run together on the single {zone:1448} pass after Un'Goro)."] = "",
+	["Fly straight south from {area:392} to {area:976} in {zone:1446} for {zone:1449} ({zone:1448}'s {area:2479} hand-ins and {quest:4101} run together on the single {zone:1448} pass after Un'Goro)."] = "{zone:1449} için {area:392}'ten doğruca güneye, {zone:1446}'teki {area:976}'a uç ({zone:1448}'un {area:2479} teslimleri ve {quest:4101}, Un'Goro'dan sonraki tek {zone:1448} geçişinde birlikte yapılır).",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "{area:392} uçuş ustası",
 
@@ -93,7 +93,7 @@ return {
 
 	-- Step 16: Steamwheedle Port: Screecher Spirits
 	-- {area:977} Steamwheedle Port · {quest:3520} Screecher Spirits · {npc:8579} Yeh'kinya
-	["Quick ride east across the dunes to {area:977} to turn in {quest:3520} to {npc:8579}."] = "",
+	["Quick ride east across the dunes to {area:977} to turn in {quest:3520} to {npc:8579}."] = "{quest:3520} görevini {npc:8579}'ya teslim etmek için kumulların üzerinden kısaca doğuya, {area:977}'a git.",
 
 	-- Step 17: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir
@@ -116,19 +116,19 @@ return {
 	-- Step 21: Marshal's Refuge
 	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9999} Ringo · {npc:9117} J.D. Collie · {npc:9618} Karna Remtravel
 	-- was: ["Fly from {area:976} to {area:541}. {npc:9997}'s friend {npc:9999} has gone missing; {npc:8737} stands at the back of the refuge, with {npc:9117} in the cave behind him; {npc:9618} stands just outside, on the way out east."] = "{area:976}'dan {area:541}'e uç. {npc:9997}'un arkadaşı {npc:9999} kayboldu; {npc:8737} sığınağın arka tarafında, {npc:9117} ise onun arkasındaki mağarada; {npc:9618} hemen dışarıda, doğuya çıkış yolunda duruyor."
-	["Fly from {area:976} to {area:541}. {npc:9997}'s friend {npc:9999} has gone missing; {npc:9117} waits in the cave at the back of the refuge; {npc:9618} stands just outside, on the way out east."] = "",
+	["Fly from {area:976} to {area:541}. {npc:9997}'s friend {npc:9999} has gone missing; {npc:9117} waits in the cave at the back of the refuge; {npc:9618} stands just outside, on the way out east."] = "{area:976}'dan {area:541}'a uç. {npc:9997}'un arkadaşı {npc:9999} kayboldu; {npc:9117}, sığınağın arkasındaki mağarada bekler; {npc:9618} hemen dışarıda, doğuya çıkış yolundadır.",
 	-- {npc:9997} Spraggle Frock
 	["The wooden sign beside {npc:9997}"] = "{npc:9997}'un yanındaki ahşap tabela",
 
 	-- Step 22: J.D. Collie: Northern Pylon
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}: Northern Pylon"] = "",
+	["{npc:9117}: Northern Pylon"] = "{npc:9117}: Northern Pylon",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: catch-up if not done on the first Un'Goro visit"] = "",
+	["{npc:9117}, below ground: catch-up if not done on the first Un'Goro visit"] = "{npc:9117}, yer altında: ilk Un'Goro ziyaretinde yapılmadıysa eksikleri tamamlama",
 
 	-- Step 23: Linken
 	-- {npc:8737} Linken · {npc:9117} J.D. Collie
-	["{npc:8737} stands at the back of the refuge, with {npc:9117} in the cave behind him."] = "",
+	["{npc:8737} stands at the back of the refuge, with {npc:9117} in the cave behind him."] = "{npc:8737} sığınağın arkasındadır, {npc:9117} de arkasındaki mağaradadır.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, yerin altında",
 	-- {npc:9116} Eridan Bluewind · {zone:1448} Felwood
@@ -137,7 +137,7 @@ return {
 	-- Step 24: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9997} Spraggle Frock · {npc:6584} King Mosh
 	-- was: ["The pylon stands on the slope east of the refuge. {npc:9166} circle the slopes around it: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "Pylon, sığınağın doğusundaki yamaçta duruyor. Çevresindeki yamaçlarda {npc:9166}'ler daireler çiziyor: {npc:9997} için sayılırlar.\nDikkat: nadir bir devilsaur olan {npc:6584} (60), kraterin batısında yaklaşık 27,46 civarında dolaşıyor: karşılaşırsan binekle uzaklaş."
-	["{npc:9166} circle the slopes east of the refuge: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "",
+	["{npc:9166} circle the slopes east of the refuge: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "{npc:9166}, sığınağın doğusundaki yamaçların üzerinde döner: {npc:9997} için sayılırlar.\nDikkat: nadir bir devilsaur olan {npc:6584} (60), kraterin batısında 27,46 civarında dolaşır: karşılaşırsan bineğinle uzaklaş.",
 
 	-- Step 25: Northern Pylon
 	["Northern Pylon"] = "Northern Pylon",
@@ -150,15 +150,15 @@ return {
 
 	-- Step 27: A-Me 01, with a Mithril Casing
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing
-	["{npc:9623}, with a {item:10561}"] = "",
+	["{npc:9623}, with a {item:10561}"] = "{npc:9623}, bir {item:10561} ile",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623} senden {item:10561}'i alır, sonra onu {area:541}'daki {npc:9618}'a geri götürmeni ister.",
 
 	-- Step 28: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "{npc:9623}'e eşlik et",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "{area:541}'a inerken {npc:9623}'in yanından ayrılma: platonun gorilleri ve kraterin hayvanları yolda ona saldırır.",
 
 	-- Step 29: Ironstone Plateau: kill these as you meet them
 	-- {area:1943} Ironstone Plateau
@@ -175,14 +175,14 @@ return {
 
 	-- Step 31: J.D. Collie: Eastern Pylon
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}: Eastern Pylon"] = "",
+	["{npc:9117}: Eastern Pylon"] = "{npc:9117}: Eastern Pylon",
 
 	-- Step 32: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder · {quest:4292} The Bait for Lar'korwi · {zone:1422} Western Plaguelands
-	["Ride east across the crater floor to {npc:9619}'s camp at the foot of the ramp. Hold {quest:4292} (level 56) for the {zone:1422} guide's Un'Goro stop at 56+."] = "",
+	["Ride east across the crater floor to {npc:9619}'s camp at the foot of the ramp. Hold {quest:4292} (level 56) for the {zone:1422} guide's Un'Goro stop at 56+."] = "Krater tabanından doğuya, rampanın dibindeki {npc:9619}'ın kampına git. {quest:4292} görevini (seviye 56), {zone:1422} rehberinin 56+ seviyedeki Un'Goro durağına sakla.",
 	-- {quest:4291} The Scent of Lar'korwi
 	["{quest:4291}, if you still carry it from the first visit"] = "{quest:4291}, ilk ziyaretten hâlâ üzerindeyse",
-	["Worked on 04-western-plaguelands at 56+: keep it"] = "",
+	["Worked on 04-western-plaguelands at 56+: keep it"] = "56+ seviyede 04-western-plaguelands'de yapılır: elinde tut",
 	-- {area:1943} Ironstone Plateau
 	["The pelts come from the gorillas on {area:1943}"] = "Postlar {area:1943}'daki gorillerden düşer",
 	-- {quest:87494} Microcrystal Contamination
@@ -199,41 +199,41 @@ return {
 
 	-- Step 37: Torwa Pathfinder
 	-- {quest:4301} The Mighty U'cha · {zone:1422} Western Plaguelands
-	["Hold {quest:4301} (level 55) for the {zone:1422} guide's Un'Goro stop at 56+."] = "",
+	["Hold {quest:4301} (level 55) for the {zone:1422} guide's Un'Goro stop at 56+."] = "{quest:4301} görevini (seviye 55), {zone:1422} rehberinin 56+ seviyedeki Un'Goro durağına sakla.",
 
 	-- Step 38: The abandoned camp
-	["The abandoned camp"] = "",
+	["The abandoned camp"] = "Terk edilmiş kamp",
 	-- {item:11113} Crate of Foodstuffs
-	["The expedition's {item:11113} sits at the abandoned camp in the eastern jungle."] = "",
+	["The expedition's {item:11113} sits at the abandoned camp in the eastern jungle."] = "Keşif ekibinin {item:11113} sandığı, doğu ormanındaki terk edilmiş kamptadır.",
 
 	-- Step 39: Eastern Pylon
 	["Eastern Pylon"] = "Doğu pylon'u",
-	["The pylon stands on the eastern cliffs above the eastern jungle."] = "",
+	["The pylon stands on the eastern cliffs above the eastern jungle."] = "Pilon, doğu ormanının üstündeki doğu kayalıklarındadır.",
 
 	-- Step 40: Eastern Crater: Un'Goro Soil
 	-- {item:11018} Un'Goro Soil
-	["Eastern Crater: {item:11018}"] = "",
+	["Eastern Crater: {item:11018}"] = "Doğu krateri: {item:11018}",
 	-- {item:11018} Un'Goro Soil · {area:537} Fire Plume Ridge
-	["Gather {item:11018} from the dirt piles along the eastern crater right beside the pylon, staying clear of the stegodons in the south-west and the fire elementals on {area:537}."] = "",
+	["Gather {item:11018} from the dirt piles along the eastern crater right beside the pylon, staying clear of the stegodons in the south-west and the fire elementals on {area:537}."] = "Pilonun hemen yanındaki doğu krateri boyunca toprak yığınlarından {item:11018} topla; güneybatıdaki stegodon'lardan ve {area:537}'deki ateş elementallerinden uzak dur.",
 
 	-- Step 41: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil · {npc:9047} Jenal · {zone:1457} Darnassus
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
-	["Gather twenty {quest:3764} from the dirt piles and creatures along the eastern crater (staying clear of the level-60 Venomhide Ravasaurs in the south-east and the stegodons in the south-west) for {npc:9047} in {zone:1457}."] = "",
+	["Gather twenty {quest:3764} from the dirt piles and creatures along the eastern crater (staying clear of the level-60 Venomhide Ravasaurs in the south-east and the stegodons in the south-west) for {npc:9047} in {zone:1457}."] = "{zone:1457}'taki {npc:9047} için doğu krateri boyunca toprak yığınlarından ve yaratıklardan yirmi {quest:3764} topla (güneydoğudaki 60. seviye Venomhide Ravasaur'lardan ve güneybatıdaki stegodon'lardan uzak dur).",
 	-- {quest:3764} Un'Goro Soil · {npc:9047} Jenal · {zone:1457} Darnassus
-	["{quest:3764}, 20 for {npc:9047} in {zone:1457}"] = "",
+	["{quest:3764}, 20 for {npc:9047} in {zone:1457}"] = "{zone:1457}'taki {npc:9047} için 20 {quest:3764}",
 
 	-- Step 42: Lakkari Tar Pits: kill these as you meet them
 	-- {area:538} Lakkari Tar Pits
 	["{area:538}: kill these as you meet them"] = "{area:538}: bunları karşına çıktıkça öldür",
 	-- {area:538} Lakkari Tar Pits · {item:11834} Super Sticky Tar
 	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lords = {npc:6519} Tar Lord
-	["Ride north-west to the {area:538} for {item:11834} from the Tar Beasts and Tar Lords (now at 52+)."] = "",
+	["Ride north-west to the {area:538} for {item:11834} from the Tar Beasts and Tar Lords (now at 52+)."] = "Tar Beast ve Tar Lord'lardan {item:11834} almak için kuzeybatıya, {area:538}'e git (artık 52+ seviyede).",
 
 	-- Step 43: The Slithering Scar: Gorishi Scent Gland
 	-- {area:540} The Slithering Scar
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
-	["Hunt Gorishi wasps in the {area:540} for the scent gland.\nCareful: a level 60 demon roams the north-west. Gorishi Workers below 45% health can call for help from allies within 25 yards."] = "",
+	["Hunt Gorishi wasps in the {area:540} for the scent gland.\nCareful: a level 60 demon roams the north-west. Gorishi Workers below 45% health can call for help from allies within 25 yards."] = "Koku bezi için {area:540}'da Gorishi yaban arılarını avla.\nDikkat: kuzeybatıda 60. seviye bir iblis dolaşır. Canı %45'in altına inen Gorishi Worker'lar 25 yd içindeki yandaşlarından yardım çağırabilir.",
 
 	-- Step 44: The Gorishi hive
 	["The Gorishi hive"] = "Gorishi kovanı",
@@ -275,11 +275,11 @@ return {
 
 	-- Step 52: J.D. Collie: Northern Pylon hand-in
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}: Northern Pylon hand-in"] = "",
+	["{npc:9117}: Northern Pylon hand-in"] = "{npc:9117}: Northern Pylon teslimi",
 
 	-- Step 53: J.D. Collie: Eastern Pylon hand-in
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}: Eastern Pylon hand-in"] = "",
+	["{npc:9117}: Eastern Pylon hand-in"] = "{npc:9117}: Eastern Pylon teslimi",
 
 	-- Step 55: Fly to Gadgetzan
 	-- {area:541} Marshal's Refuge
@@ -287,13 +287,13 @@ return {
 
 	-- Step 56: Gadgetzan
 	-- {zone:1422} Western Plaguelands
-	["Pestlezugg's next task, Pawn Captures Queen, runs on the {zone:1422} guide's Un'Goro stop at 56+."] = "",
+	["Pestlezugg's next task, Pawn Captures Queen, runs on the {zone:1422} guide's Un'Goro stop at 56+."] = "Pestlezugg'ın sonraki görevi Pawn Captures Queen, {zone:1422} rehberinin 56+ seviyedeki Un'Goro durağında yapılır.",
 
 	-- Step 57: Fly to Astranaar: Shadow Hold and Silver Heart
 	-- {area:415} Astranaar · {area:1770} Shadow Hold · {quest:4084} Silver Heart
-	["Fly to {area:415}: {area:1770} and {quest:4084}"] = "",
+	["Fly to {area:415}: {area:1770} and {quest:4084}"] = "{area:415}'a uç: {area:1770} ve {quest:4084}",
 	-- {area:976} Gadgetzan · {area:415} Astranaar · {zone:1448} Felwood · {area:2479} Emerald Sanctuary · {area:1770} Shadow Hold · {area:1767} Irontree Woods · {zone:1447} Azshara
-	["Fly north from {area:976} to {area:415} and ride north into {zone:1448} for one combined {area:2479}, {area:1770} and {area:1767} pass (now at 52-53+) before sweeping {zone:1447}."] = "",
+	["Fly north from {area:976} to {area:415} and ride north into {zone:1448} for one combined {area:2479}, {area:1770} and {area:1767} pass (now at 52-53+) before sweeping {zone:1447}."] = "{area:976}'dan kuzeye, {area:415}'a uç ve {zone:1447}'yı taramadan önce tek bir birleşik {area:2479}, {area:1770} ve {area:1767} geçişi için kuzeye, {zone:1448}'a git (artık 52-53+ seviyede).",
 
 	-- Step 58: Felwood: Silver Heart
 	-- {area:2479} Emerald Sanctuary
@@ -301,22 +301,22 @@ return {
 
 	-- Step 59: The Emerald Sanctuary: Verifying the Corruption
 	-- {area:2479} Emerald Sanctuary · {quest:5156} Verifying the Corruption
-	["The {area:2479}: {quest:5156}"] = "",
+	["The {area:2479}: {quest:5156}"] = "{area:2479}: {quest:5156}",
 
 	-- Step 60: The Emerald Sanctuary: Shadow Hold and Silver Heart
 	-- {area:2479} Emerald Sanctuary · {area:1770} Shadow Hold · {quest:4084} Silver Heart
-	["The {area:2479}: {area:1770} and {quest:4084}"] = "",
+	["The {area:2479}: {area:1770} and {quest:4084}"] = "{area:2479}: {area:1770} ve {quest:4084}",
 	-- {npc:10924} Ivy Leafrunner · {npc:11079} Wynd Nightchaser · {area:2253} Starfall Village
 	["{npc:10924}: for {npc:11079} in {area:2253}, later in this guide; keep it"] = "{npc:10924}: bu rehberde daha sonra, {area:2253}'deki {npc:11079} için; elinde tut",
 	-- {quest:4084} Silver Heart · {item:11172} Silvery Claws · {item:11173} Irontree Heart · {area:1767} Irontree Woods
-	["{quest:4084}: {item:11172} from the bears and {item:11173} from {area:1767}"] = "",
+	["{quest:4084}: {item:11172} from the bears and {item:11173} from {area:1767}"] = "{quest:4084}: ayılardan {item:11172}, {area:1767}'tan {item:11173}",
 
 	-- Step 61: Shadow Hold braziers
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "{area:1770} mangalları",
 	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
 	-- was: ["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "{area:1770}, büyük ve birbirine bağlı gruplar hâlinde, çoğu sersemletme kullanan 53-55. seviye Shadow Council yaratıklarıyla doludur. Darkweaver, Warlock ve Enforcer'lar {item:13140}'i yaklaşık otuz öldürmede bir düşürür; bu anahtar {npc:11018}'in hücresini açar."
-	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills (optional: skip {npc:11018}'s rescue if it does not drop)."] = "",
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills (optional: skip {npc:11018}'s rescue if it does not drop)."] = "{area:1770}, çoğu sersemletme kullanan, büyük bağlı gruplar hâlindeki 53-55. seviye Shadow Council yaratıklarıyla doludur. Darkweaver, Warlock ve Enforcer'lar yaklaşık otuz öldürmede bir {item:13140} düşürür (isteğe bağlı: düşmezse {npc:11018}'ın kurtarılmasını atla).",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, yerin altında",
 	-- {object:176160} Brazier of Suffering
@@ -326,11 +326,11 @@ return {
 	-- {object:176161} Brazier of Hatred
 	["{object:176161}, below ground"] = "{object:176161}, yerin altında",
 	-- {item:13140} Blood Red Key · {area:1770} Shadow Hold
-	["{item:13140}, if one drops while clearing {area:1770}"] = "",
+	["{item:13140}, if one drops while clearing {area:1770}"] = "{item:13140}, {area:1770}'u temizlerken düşerse",
 
 	-- Step 62: A Strange Red Key
 	-- {item:13140} Blood Red Key · {quest:5202} A Strange Red Key · {npc:11018} Arko'narin · {area:1770} Shadow Hold
-	["Use the {item:13140} to start {quest:5202}, then free {npc:11018} from her cage in {area:1770}'s southern chamber."] = "",
+	["Use the {item:13140} to start {quest:5202}, then free {npc:11018} from her cage in {area:1770}'s southern chamber."] = "{quest:5202} görevini başlatmak için {item:13140}'i kullan, sonra {area:1770}'un güney odasındaki kafesinden {npc:11018}'ı serbest bırak.",
 
 	-- Step 63: Captured Arko'narin
 	-- {npc:11016} Captured Arko'narin
@@ -342,88 +342,88 @@ return {
 
 	-- Step 65: Statue of Malorne
 	-- {area:1770} Shadow Hold · {area:1767} Irontree Woods · {object:661778} Statue of Malorne · {quest:86611} Stag Lord's Bauble
-	["Ride north-east out of {area:1770} toward {area:1767} and click the {object:661778} along the way for {quest:86611}."] = "",
+	["Ride north-east out of {area:1770} toward {area:1767} and click the {object:661778} along the way for {quest:86611}."] = "{area:1770}'dan kuzeydoğuya, {area:1767}'a doğru git ve {quest:86611} için yol üstündeki {object:661778}'ye tıkla.",
 	-- {object:661778} Statue of Malorne · {npc:9465} Golhine the Hooded · {area:1998} Talonbranch Glade
-	["{object:661778}: for {npc:9465} at {area:1998}"] = "",
+	["{object:661778}: for {npc:9465} at {area:1998}"] = "{object:661778}: {area:1998}'deki {npc:9465} için",
 
 	-- Step 66: Irontree Woods: Irontree Heart
 	-- {area:1767} Irontree Woods
 	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper · Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
-	["Irontree Stompers in {area:1767} drop the heart.\nCareful: Ancient Irontree Walkers (59, elite) roam the woods."] = "",
+	["Irontree Stompers in {area:1767} drop the heart.\nCareful: Ancient Irontree Walkers (59, elite) roam the woods."] = "{area:1767}'taki Irontree Stomper'lar kalbi düşürür.\nDikkat: ormanda Ancient Irontree Walker'lar (59, elit) dolaşır.",
 	-- {item:11173} Irontree Heart
 	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper
-	["{item:11173}, from Irontree Stompers"] = "",
+	["{item:11173}, from Irontree Stompers"] = "{item:11173}, Irontree Stomper'lardan",
 
 	-- Step 67: Irontree Woods: Cleansing Felwood
 	-- {item:11503} Blood Amber
 	-- plural, as words: Warpwood Moss Flayers = {npc:7100} Warpwood Moss Flayer
-	["Step just east to the Warpwood Moss Flayers (52-53) for {item:11503}."] = "",
+	["Step just east to the Warpwood Moss Flayers (52-53) for {item:11503}."] = "{item:11503} için hemen doğudaki Warpwood Moss Flayer'lara (52-53) git.",
 	-- {item:11503} Blood Amber
 	-- plural, as words: Warpwood Moss Flayers = {npc:7100} Warpwood Moss Flayer
-	["{item:11503}, from Warpwood Moss Flayers"] = "",
+	["{item:11503}, from Warpwood Moss Flayers"] = "{item:11503}, Warpwood Moss Flayer'lardan",
 
 	-- Step 68: Talonbranch Glade: Stag Lord's Bauble
 	-- {area:1998} Talonbranch Glade · {npc:9465} Golhine the Hooded
-	["Step east into {area:1998} to hand the bauble to {npc:9465}."] = "",
+	["Step east into {area:1998} to hand the bauble to {npc:9465}."] = "Tılsımı {npc:9465}'a teslim etmek için doğuya, {area:1998}'e gir.",
 
 	-- Step 69: Silvery Claws
 	-- {item:11172} Silvery Claws
-	["Take {item:11172} from Angerclaw bears and Felpaw wolves along the road back south to the Sanctuary."] = "",
+	["Take {item:11172} from Angerclaw bears and Felpaw wolves along the road back south to the Sanctuary."] = "Güneye, Sanctuary'ye dönerken yol boyunca Angerclaw ayılarından ve Felpaw kurtlarından {item:11172} al.",
 	-- {item:11172} Silvery Claws
 	-- plural, as words: Angerclaw Bears = {npc:8956} Angerclaw Bear
-	["{item:11172}, from Angerclaw Bears and Felpaw Wolves"] = "",
+	["{item:11172}, from Angerclaw Bears and Felpaw Wolves"] = "{item:11172}, Angerclaw Bear ve Felpaw Wolf'lardan",
 
 	-- Step 70: The Emerald Sanctuary: Shadow Hold and Silver Heart hand-ins
 	-- {area:2479} Emerald Sanctuary · {area:1770} Shadow Hold · {quest:4084} Silver Heart
-	["The {area:2479}: {area:1770} and {quest:4084} hand-ins"] = "",
+	["The {area:2479}: {area:1770} and {quest:4084} hand-ins"] = "{area:2479}: {area:1770} ve {quest:4084} teslimleri",
 	-- {area:1770} Shadow Hold · {quest:4084} Silver Heart · {quest:4101} Cleansing Felwood · {zone:1447} Azshara · {quest:5242} A Final Blow · {npc:9517} Shadow Lord Fel'dan · {zone:1422} Western Plaguelands · {zone:1448} Felwood
-	["Ride south to the Sanctuary to hand in {area:1770}, {quest:4084} and {quest:4101} before riding east into {zone:1447}. Hold {quest:5242} ({npc:9517} 57) for the {zone:1422} guide's {zone:1448} pass at 56+."] = "",
+	["Ride south to the Sanctuary to hand in {area:1770}, {quest:4084} and {quest:4101} before riding east into {zone:1447}. Hold {quest:5242} ({npc:9517} 57) for the {zone:1422} guide's {zone:1448} pass at 56+."] = "Doğuya, {zone:1447}'ya gitmeden önce {area:1770}, {quest:4084} ve {quest:4101} görevlerini teslim etmek için güneye, Sanctuary'ye git. {quest:5242} görevini ({npc:9517}, 57) {zone:1422} rehberinin 56+ seviyedeki {zone:1448} geçişine sakla.",
 	-- {quest:5242} A Final Blow
-	["{quest:5242}: worked on 04-western-plaguelands at 56+: keep it"] = "",
+	["{quest:5242}: worked on 04-western-plaguelands at 56+: keep it"] = "{quest:5242}: 56+ seviyede 04-western-plaguelands'de yapılır: elinde tut",
 	-- {npc:9116} Eridan Bluewind
 	["{npc:9116}, inside"] = "{npc:9116}, içeride",
 	-- {quest:4005} Aquementas · {zone:1446} Tanaris · {zone:1422} Western Plaguelands
-	["{quest:4005}: summoned in {zone:1446} on the {zone:1422} guide's southern pass: keep it"] = "",
+	["{quest:4005}: summoned in {zone:1446} on the {zone:1422} guide's southern pass: keep it"] = "{quest:4005}: {zone:1422} rehberinin güney geçişinde {zone:1446}'te çağrılır: elinde tut",
 
 	-- Step 71: Jessir Moonbow
 	-- {npc:11018} Arko'narin · {area:1770} Shadow Hold · {npc:11019} Jessir Moonbow · {quest:5204} Retribution of the Light · {npc:9518} Rakaiah · {zone:1422} Western Plaguelands · {zone:1448} Felwood
-	["If you rescued {npc:11018} from {area:1770}, hand her report to {npc:11019} and hold {quest:5204} ({npc:9518} 56) for the {zone:1422} guide's {zone:1448} pass at 56+."] = "",
+	["If you rescued {npc:11018} from {area:1770}, hand her report to {npc:11019} and hold {quest:5204} ({npc:9518} 56) for the {zone:1422} guide's {zone:1448} pass at 56+."] = "{npc:11018}'ı {area:1770}'dan kurtardıysan raporunu {npc:11019}'a teslim et ve {quest:5204} görevini ({npc:9518}, 56) {zone:1422} rehberinin 56+ seviyedeki {zone:1448} geçişine sakla.",
 	-- {quest:5204} Retribution of the Light
-	["{quest:5204}: worked alongside 5242 on 04-western-plaguelands at 56+: keep it"] = "",
+	["{quest:5204}: worked alongside 5242 on 04-western-plaguelands at 56+: keep it"] = "{quest:5204}: 56+ seviyede 04-western-plaguelands'de 5242 ile birlikte yapılır: elinde tut",
 
 	-- Step 72: Arathandris Silversky: Cleansing Felwood
 	-- {npc:9528} Arathandris Silversky · {item:11511} Cenarion Beacon · {quest:4101} Cleansing Felwood · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["Ask {npc:9528} for a {item:11511} after handing in {quest:4101} if you want to gather optional Corrupted Soul Shards on your later {area:1770} visit."] = "",
+	["Ask {npc:9528} for a {item:11511} after handing in {quest:4101} if you want to gather optional Corrupted Soul Shards on your later {area:1770} visit."] = "Sonraki {area:1770} ziyaretinde isteğe bağlı Corrupted Soul Shard'ları toplamak istersen {quest:4101} görevini teslim ettikten sonra {npc:9528}'dan bir {item:11511} iste.",
 	-- {npc:9528} Arathandris Silversky
-	["{npc:9528}, in the ruins just east of the Sanctuary"] = "",
+	["{npc:9528}, in the ruins just east of the Sanctuary"] = "{npc:9528}, Sanctuary'nin hemen doğusundaki harabelerde",
 
 	-- Step 73: Jadefire Glen: satyrs
 	-- {area:2480} Jadefire Glen
-	["{area:2480}: satyrs"] = "",
+	["{area:2480}: satyrs"] = "{area:2480}: satyr'lar",
 	-- {zone:1448} Felwood · {zone:1440} Ashenvale · {npc:7109} Jadefire Felsworn · {area:2480} Jadefire Glen · {npc:9454} Xavathras · {area:2481} Ruins of Constellas
-	["On your way south out of {zone:1448} toward {zone:1440}, clear the {npc:7109}, Shadowstalkers and Rogues (50-52) in {area:2480} just west of the road, leaving {npc:9454} (54) at the {area:2481} for your return {zone:1448} pass at 53+."] = "",
+	["On your way south out of {zone:1448} toward {zone:1440}, clear the {npc:7109}, Shadowstalkers and Rogues (50-52) in {area:2480} just west of the road, leaving {npc:9454} (54) at the {area:2481} for your return {zone:1448} pass at 53+."] = "{zone:1448}'dan güneye, {zone:1440}'ye çıkarken yolun hemen batısındaki {area:2480}'de {npc:7109}, Shadowstalker ve Rogue'ları (50-52) temizle; {area:2481}'taki {npc:9454}'ı (54) 53+ seviyedeki {zone:1448} dönüşüne bırak.",
 
 	-- Step 74: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "{zone:1447}'ya giriş",
 	-- {zone:1448} Felwood · {zone:1440} Ashenvale · {area:2358} Forest Song · {area:3137} Talrendis Point · {zone:1447} Azshara
-	["Ride south out of {zone:1448} into {zone:1440} and east past {area:2358} to {area:3137} for one unified {zone:1447} sweep."] = "",
+	["Ride south out of {zone:1448} into {zone:1440} and east past {area:2358} to {area:3137} for one unified {zone:1447} sweep."] = "Tek seferlik bir {zone:1447} turu için {zone:1448}'dan güneye, {zone:1440}'ye çık ve doğuya, {area:2358}'u geçerek {area:3137}'a git.",
 
 	-- Step 75: Talrendis Point: Azshara follow-ups
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara
-	["{area:3137}: {zone:1447} follow-ups"] = "",
+	["{area:3137}: {zone:1447} follow-ups"] = "{area:3137}: {zone:1447} devam görevleri",
 
 	-- Step 79: Honey Wasps
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["Honey Wasps"] = "",
+	["Honey Wasps"] = "Honey Wasp'lar",
 	-- {area:3137} Talrendis Point · {item:238503} Wild Honey
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["The Honey Wasps (47-49) swarm the hills north of {area:3137}: knock down the hives and kill the wasps for {item:238503}."] = "",
+	["The Honey Wasps (47-49) swarm the hills north of {area:3137}: knock down the hives and kill the wasps for {item:238503}."] = "Honey Wasp'lar (47-49) {area:3137}'un kuzeyindeki tepelerde kaynaşır: {item:238503} için kovanları düşür ve arıları öldür.",
 
 	-- Step 80: Talrendis Point: Wild Honey
 	-- {npc:240482} Berdun Cliffbrew · {area:3137} Talrendis Point
-	["Back south to {npc:240482} at {area:3137}."] = "",
+	["Back south to {npc:240482} at {area:3137}."] = "Güneye, {area:3137}'taki {npc:240482}'ya dön.",
 
 	-- Step 81: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo · {npc:8379} Archmage Xylem
@@ -436,178 +436,178 @@ return {
 
 	-- Step 83: Saria Fairmoon
 	-- {npc:239831} Saria Fairmoon · {area:1228} Shattered Strand
-	["Ride east across the hills to {npc:239831} overlooking the {area:1228}."] = "",
+	["Ride east across the hills to {npc:239831} overlooking the {area:1228}."] = "Tepelerin üzerinden doğuya, {area:1228}'a bakan {npc:239831}'a git.",
 
 	-- Step 84: Sesspira's Hoard
 	-- {area:1221} Ruins of Eldarath · {object:524759} Sesspira's Hoard
-	["Ride west into the {area:1221} for {object:524759} among the eastern ruins."] = "",
+	["Ride west into the {area:1221} for {object:524759} among the eastern ruins."] = "Doğu harabelerinin arasındaki {object:524759} için batıya, {area:1221}'a gir.",
 
 	-- Step 85: Ruins of Eldarath: Arcane Runes
 	-- {quest:3449} Arcane Runes · {area:1221} Ruins of Eldarath
-	["Take rubbings of the three {quest:3449} scattered through the {area:1221}."] = "",
+	["Take rubbings of the three {quest:3449} scattered through the {area:1221}."] = "{area:1221}'a dağılmış üç {quest:3449}'un kalıbını çıkar.",
 
 	-- Step 86: Ruins of Eldarath: Preserving Eldarath
 	-- {npc:239822} Commander Truesong · {npc:239939} Lord Sarthiss
 	-- plural, as words: Eldarath Relics = {item:280608} Eldarath Relic
-	["Gather {npc:239822}'s Eldarath Relics from the Spitelash naga (50-51) and slay {npc:239939} (52) in the southern ruins."] = "",
+	["Gather {npc:239822}'s Eldarath Relics from the Spitelash naga (50-51) and slay {npc:239939} (52) in the southern ruins."] = "Spitelash nagalarından (50-51) {npc:239822}'un Eldarath Relic'lerini topla ve güney harabelerindeki {npc:239939}'ı (52) öldür.",
 	-- {item:280608} Eldarath Relic
-	["{item:280608}, from the Spitelash naga"] = "",
+	["{item:280608}, from the Spitelash naga"] = "{item:280608}, Spitelash nagalarından",
 
 	-- Step 87: Saria Fairmoon: Highborne Tablets
 	-- {npc:239831} Saria Fairmoon
-	["Back east to {npc:239831}."] = "",
+	["Back east to {npc:239831}."] = "Doğuya, {npc:239831}'a dön.",
 
 	-- Step 88: Southridge Beach: Highborne Tablets
 	-- {quest:88884} Highborne Tablets · {npc:239831} Saria Fairmoon
-	["The three {quest:88884} lie in the ruins along the beach south of {npc:239831}."] = "",
+	["The three {quest:88884} lie in the ruins along the beach south of {npc:239831}."] = "Üç {quest:88884}, {npc:239831}'ın güneyindeki sahil boyunca uzanan harabelerdedir.",
 
 	-- Step 89: Rune of Sael'hai
 	-- {area:1231} Southridge Beach
-	["The fourth Arcane Rune stands just west of {area:1231}."] = "",
+	["The fourth Arcane Rune stands just west of {area:1231}."] = "Dördüncü Arcane Rune, {area:1231}'in hemen batısındadır.",
 
 	-- Step 90: Saria Fairmoon: Murloc Thieves
 	-- {npc:239831} Saria Fairmoon · {quest:89037} Murloc Thieves · {npc:239971} Razorgill
-	["Back north to {npc:239831} to pick up {quest:89037} for {npc:239971} on the eastern shore."] = "",
+	["Back north to {npc:239831} to pick up {quest:89037} for {npc:239971} on the eastern shore."] = "Doğu kıyısındaki {npc:239971} için {quest:89037} görevini almak üzere kuzeye, {npc:239831}'a dön.",
 
 	-- Step 91: Ogtinc
 	-- {npc:8405} Ogtinc · {area:1224} Bear's Head
-	["Ride north-west to {npc:8405} at the {area:1224} in the hills above the road."] = "",
+	["Ride north-west to {npc:8405} at the {area:1224} in the hills above the road."] = "Kuzeybatıya, yolun üstündeki tepelerde {area:1224}'de bulunan {npc:8405}'e git.",
 
 	-- Step 92: Ogtinc: Of Coursers We Know
 	-- {npc:8405} Ogtinc
-	["{npc:8405}: catch-up if 8254 was handed in before this guide"] = "",
+	["{npc:8405}: catch-up if 8254 was handed in before this guide"] = "{npc:8405}: 8254 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 93: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["Mosshoof Coursers"] = "Mosshoof Coursers",
 	-- {area:1224} Bear's Head · {area:1219} Legashi Encampment
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
-	["The nearest Mosshoof Coursers graze the hills north-east of the {area:1224} toward the {area:1219}."] = "",
+	["The nearest Mosshoof Coursers graze the hills north-east of the {area:1224} toward the {area:1219}."] = "En yakın Mosshoof Courser'lar {area:1224}'in kuzeydoğusundaki tepelerde, {area:1219}'a doğru otlar.",
 
 	-- Step 95: Ekkal
 	-- {npc:235903} Ekkal · {npc:8420} Kim'jael
-	["{npc:235903} camps by the road north to {npc:8420}: his satyrs are in {npc:8420}'s western camp."] = "",
+	["{npc:235903} camps by the road north to {npc:8420}: his satyrs are in {npc:8420}'s western camp."] = "{npc:235903}, kuzeye, {npc:8420}'a giden yolun yanında kamp kurmuş: satyr'ları {npc:8420}'in batı kampındadır.",
 
 	-- Step 96: Kim'jael
 	-- {npc:8420} Kim'jael · {area:1219} Legashi Encampment · {area:1220} Thalassian Base Camp
-	["{npc:8420} camps at the {area:1219} in the north; his equipment lies in crates at the eastern edge of the {area:1220} south-east of him."] = "",
+	["{npc:8420} camps at the {area:1219} in the north; his equipment lies in crates at the eastern edge of the {area:1220} south-east of him."] = "{npc:8420}, kuzeydeki {area:1219}'ta kamp kurmuş; ekipmanı, güneydoğusundaki {area:1220}'ın doğu kenarındaki sandıklardadır.",
 
 	-- Step 97: Thalassian Base Camp: Kim'jael's Equipment
 	-- {npc:8420} Kim'jael · {area:1220} Thalassian Base Camp · {npc:6647} Magister Hawkhelm
 	-- plural, as words: Blackmaw Thralls = {npc:250023} Blackmaw Thrall · Blood Elf Surveyors = {npc:6198} Blood Elf Surveyor
-	["Loot {npc:8420}'s four crates strictly along the eastern edge of the {area:1220}, clear of the Blackmaw Thralls (55-57, elite) patrolling the western and northern borders.\nCareful: the Blood Elf Surveyors are 51-52 and the Reclaimers 52-53, with {npc:6647} (53) among them: pull the elves one at a time along the eastern crates."] = "",
+	["Loot {npc:8420}'s four crates strictly along the eastern edge of the {area:1220}, clear of the Blackmaw Thralls (55-57, elite) patrolling the western and northern borders.\nCareful: the Blood Elf Surveyors are 51-52 and the Reclaimers 52-53, with {npc:6647} (53) among them: pull the elves one at a time along the eastern crates."] = "{npc:8420}'in dört sandığını yalnızca {area:1220}'ın doğu kenarı boyunca topla; batı ve kuzey sınırlarında devriye gezen Blackmaw Thrall'lardan (55-57, elit) uzak dur.\nDikkat: Blood Elf Surveyor'lar 51-52, Reclaimer'lar 52-53. seviyedir ve aralarında {npc:6647} (53) vardır: elfleri doğudaki sandıklar boyunca tek tek çek.",
 	-- {item:274966} Silvermoon Shimmerwine
-	["{item:274966}, from the blood elf surveyors and reclaimers"] = "",
+	["{item:274966}, from the blood elf surveyors and reclaimers"] = "{item:274966}, blood elf surveyor ve reclaimer'lardan",
 	-- {item:20028} Glittering Dust
 	["{item:20028}, from the blood elf surveyors and reclaimers"] = "{item:20028}, blood elf surveyor ve reclaimer'lardan",
 
 	-- Step 98: Kim'jael and Legashi satyrs
 	-- {npc:8420} Kim'jael
-	["{npc:8420} and Legashi satyrs"] = "",
+	["{npc:8420} and Legashi satyrs"] = "{npc:8420} ve Legashi satyr'ları",
 	-- {npc:8420} Kim'jael · {area:1228} Shattered Strand · {npc:235903} Ekkal
-	["Hand the equipment back to {npc:8420} (skip his follow-up back south to the {area:1228}), and clear {npc:235903}'s satyrs, rogues and hellcallers (51-53) in the western camp around {npc:8420}."] = "",
+	["Hand the equipment back to {npc:8420} (skip his follow-up back south to the {area:1228}), and clear {npc:235903}'s satyrs, rogues and hellcallers (51-53) in the western camp around {npc:8420}."] = "Ekipmanı {npc:8420}'e geri teslim et (güneye, {area:1228}'a geri gönderen devam görevini atla) ve {npc:8420}'in çevresindeki batı kampında {npc:235903}'ın satyr, rogue ve hellcaller'larını (51-53) temizle.",
 
 	-- Step 99: Ekkal: The Legashi Threat
 	-- {npc:235903} Ekkal
-	["Back south-west to {npc:235903} to hand in his satyrs."] = "",
+	["Back south-west to {npc:235903} to hand in his satyrs."] = "Satyr'larını teslim etmek için güneybatıya, {npc:235903}'a dön.",
 
 	-- Step 100: Ekkal: Report to Rageroar
 	-- {area:1769} Timbermaw Hold · {npc:235903} Ekkal · {quest:86752} Report to Rageroar · {area:1225} Ursolan
-	["Once you are Neutral with {area:1769}, {npc:235903} offers {quest:86752} for {area:1225}."] = "",
+	["Once you are Neutral with {area:1769}, {npc:235903} offers {quest:86752} for {area:1225}."] = "{area:1769} ile Neutral olduğunda {npc:235903}, {area:1225} için {quest:86752} görevini sunar.",
 
 	-- Step 101: Ursolan
 	-- {area:1225} Ursolan · {quest:86799} Encroaching Corruption · {npc:235909} Furze · {npc:235906} Elder Bramblesnap
-	["Ride north-east up the road to the furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} just north-west of him."] = "",
+	["Ride north-east up the road to the furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} just north-west of him."] = "Yolu kuzeydoğuya, {area:1225}'daki furbolg kampına kadar izle: {npc:235909}'den {quest:86799} görevini al ve hemen kuzeybatısındaki {npc:235906} ile konuş.",
 	-- {npc:235906} Elder Bramblesnap · {object:506307} Legashi Cauldron
-	["{npc:235906}: {object:506307} to the east"] = "",
+	["{npc:235906}: {object:506307} to the east"] = "{npc:235906}: doğudaki {object:506307}",
 
 	-- Step 102: Gatekeeper Rageroar
 	-- {npc:236573} Gatekeeper Rageroar · {npc:235906} Elder Bramblesnap
-	["{npc:236573}, beside {npc:235906}"] = "",
+	["{npc:236573}, beside {npc:235906}"] = "{npc:236573}, {npc:235906}'ın yanında",
 	-- {npc:236573} Gatekeeper Rageroar · {npc:236770} Korsa · {area:16234} Legashi Stronghold
-	["{npc:236573}: {npc:236770} at {area:16234}"] = "",
+	["{npc:236573}: {npc:236770} at {area:16234}"] = "{npc:236573}: {area:16234}'daki {npc:236770}",
 
 	-- Step 103: Legashi Encampment
 	-- {object:506307} Legashi Cauldron · {item:235471} Fel Mote
-	["Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather a {item:235471} beside the cauldron."] = "",
+	["Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather a {item:235471} beside the cauldron."] = "Doğuya, satyr kampındaki {object:506307}'a git: Firewater Recipe için yakındaki Legashi satyr'larını (51-54) öldür, sonra kazanın yanından bir {item:235471} al.",
 
 	-- Step 104: Legashi Encampment: Satyrweed
 	-- {item:235470} Satyrweed · {npc:250023} Blackmaw Thrall
-	["Gather five {item:235470} along the northern and eastern side of the camp, well clear of the {npc:250023} (55-57, elite) patrolling to the west."] = "",
+	["Gather five {item:235470} along the northern and eastern side of the camp, well clear of the {npc:250023} (55-57, elite) patrolling to the west."] = "Batıda devriye gezen {npc:250023}'dan (55-57, elit) iyice uzakta, kampın kuzey ve doğu tarafı boyunca beş {item:235470} topla.",
 
 	-- Step 105: Legashi Cauldron: Running Firewater
 	-- {quest:86927} Running Firewater · {npc:235906} Elder Bramblesnap · {area:1225} Ursolan
-	["{quest:86927}: back to {npc:235906} at {area:1225}"] = "",
+	["{quest:86927}: back to {npc:235906} at {area:1225}"] = "{quest:86927}: {area:1225}'daki {npc:235906}'a geri",
 
 	-- Step 106: Korsa: Legashi Stronghold
 	-- {npc:236770} Korsa · {area:16234} Legashi Stronghold · {quest:86777} Master Feardred · {quest:86792} Thinning Their Forces
-	["Step east to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54)."] = "",
+	["Step east to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54)."] = "{quest:86777} (53) ve {quest:86792} (53-54) için doğuya, {area:16234}'un dışındaki {npc:236770}'ya git.",
 
 	-- Step 107: Legashi Stronghold: Blackguards
 	-- {area:16234} Legashi Stronghold
-	["{area:16234}: Blackguards"] = "",
+	["{area:16234}: Blackguards"] = "{area:16234}: Blackguard'lar",
 	-- {npc:235892} Prince Halanox
 	-- plural, as words: Legashi Blackguards = {npc:236876} Legashi Blackguard
-	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "",
+	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "Kalede Legashi Blackguard'ları avla.\nDikkat: içerideki {npc:235892}'a (55, elit) dikkat et.",
 
 	-- Step 108: Graal: Later, Satyr
 	-- {npc:237007} Graal · {area:16234} Legashi Stronghold · {npc:236770} Korsa
-	["Find {npc:237007} caged along the northern edge of {area:16234} and escort him back to {npc:236770} outside the camp."] = "",
+	["Find {npc:237007} caged along the northern edge of {area:16234} and escort him back to {npc:236770} outside the camp."] = "{area:16234}'un kuzey kenarında kafeste tutulan {npc:237007}'ı bul ve kampın dışındaki {npc:236770}'ya dönene kadar ona eşlik et.",
 	-- {npc:237007} Graal · {area:16234} Legashi Stronghold
-	["Help {npc:237007} break out of {area:16234}"] = "",
+	["Help {npc:237007} break out of {area:16234}"] = "{npc:237007}'ın {area:16234}'dan kaçmasına yardım et",
 
 	-- Step 109: Korsa: hand-in
 	-- {npc:236770} Korsa
-	["{npc:236770}: hand-in"] = "",
+	["{npc:236770}: hand-in"] = "{npc:236770}: teslim",
 	-- {quest:86797} Return to Rageroar · {area:1225} Ursolan
-	["{quest:86797} at {area:1225}"] = "",
+	["{quest:86797} at {area:1225}"] = "{area:1225}'da {quest:86797}",
 
 	-- Step 110: Elder Bramblesnap and Rageroar
 	-- {npc:235906} Elder Bramblesnap
-	["{npc:235906} and Rageroar"] = "",
+	["{npc:235906} and Rageroar"] = "{npc:235906} ve Rageroar",
 	-- {area:1225} Ursolan · {npc:235906} Elder Bramblesnap · {npc:236573} Gatekeeper Rageroar · {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["Ride west back to {area:1225}: test {npc:235906}'s tincture and panacea on the beasts beside camp, and report back to {npc:236573} for {npc:11555} in {area:1769}."] = "",
+	["Ride west back to {area:1225}: test {npc:235906}'s tincture and panacea on the beasts beside camp, and report back to {npc:236573} for {npc:11555} in {area:1769}."] = "Batıya, {area:1225}'a geri dön: {npc:235906}'ın tentürünü ve panzehrini kampın yanındaki hayvanlarda dene ve {area:1769}'daki {npc:11555} için {npc:236573}'a rapor ver.",
 
 	-- Step 111: Gatekeeper Rageroar: Timbermaw Reinforcements
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["For {npc:11555} in {area:1769}, ahead on this guide: keep it"] = "",
+	["For {npc:11555} in {area:1769}, ahead on this guide: keep it"] = "Bu rehberin ilerisinde, {area:1769}'daki {npc:11555} için: elinde tut",
 
 	-- Step 112: Razorgill
 	-- {area:1229} Tower of Eldara · {npc:239971} Razorgill · {item:238385} Memory Crystal
-	["Ride south-east to the coast near the {area:1229}: {npc:239971} (52) leads the murlocs there and drops the {item:238385}."] = "",
+	["Ride south-east to the coast near the {area:1229}: {npc:239971} (52) leads the murlocs there and drops the {item:238385}."] = "Güneydoğuya, {area:1229}'nın yakınındaki kıyıya git: oradaki murloc'lara {npc:239971} (52) önderlik eder ve {item:238385}'ı düşürür.",
 
 	-- Step 113: Saria Fairmoon: A Monumental Task
 	-- {npc:239831} Saria Fairmoon · {item:238385} Memory Crystal · {quest:89038} A Monumental Task · {area:1232} Ravencrest Monument
-	["Ride south-west to {npc:239831} with the {item:238385} and pick up {quest:89038} for {area:1232}."] = "",
+	["Ride south-west to {npc:239831} with the {item:238385} and pick up {quest:89038} for {area:1232}."] = "{item:238385} ile güneybatıya, {npc:239831}'a git ve {area:1232} için {quest:89038} görevini al.",
 	-- {quest:89038} A Monumental Task · {item:238517} Mark of the Queen · {area:1232} Ravencrest Monument
-	["{quest:89038}: {item:238517} at {area:1232}"] = "",
+	["{quest:89038}: {item:238517} at {area:1232}"] = "{quest:89038}: {area:1232}'te {item:238517}",
 
 	-- Step 114: Pilot Xiggs Fuselighter
 	-- {zone:1447} Azshara · {item:10444} Standard Issue Flare Gun · {npc:8392} Pilot Xiggs Fuselighter · {zone:1455} Ironforge
-	["Swim to the small island off the southern tip of {zone:1447}. The {item:10444} calls {npc:8392} if he isn't there. If you lost it, Xiggs in {zone:1455} gives you another through Signal for Pickup."] = "",
+	["Swim to the small island off the southern tip of {zone:1447}. The {item:10444} calls {npc:8392} if he isn't there. If you lost it, Xiggs in {zone:1455} gives you another through Signal for Pickup."] = "{zone:1447}'nın güney ucunun açığındaki küçük adaya yüz. Orada değilse {item:10444}, {npc:8392}'ı çağırır. Onu kaybettiysen {zone:1455}'daki Xiggs, Signal for Pickup ile yenisini verir.",
 	-- {quest:3461} Return to Tymor · {zone:1455} Ironforge
-	["{quest:3461}: handed in on {zone:1455} arrival in 01-burning-steppes"] = "",
+	["{quest:3461}: handed in on {zone:1455} arrival in 01-burning-steppes"] = "{quest:3461}: 01-burning-steppes'te {zone:1455}'a varınca teslim edilir",
 
 	-- Step 115: Pilot Xiggs Fuselighter: Return to Tymor
 	-- {npc:8392} Pilot Xiggs Fuselighter
-	["{npc:8392}: catch-up if 3449 was handed in before this guide"] = "",
+	["{npc:8392}: catch-up if 3449 was handed in before this guide"] = "{npc:8392}: 3449 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 116: Ravencrest Monument: Mark of the Queen
 	-- {area:1232} Ravencrest Monument · {item:238517} Mark of the Queen · {quest:88812} Reclaiming Ravencrest
 	-- plural, as words: Spitelash Battlemasters = {npc:7885} Spitelash Battlemaster
-	["Ride north-east to {area:1232} to clear both {item:238517} and {quest:88812} in one visit: loot the {item:238517} while slaying the Spitelash Battlemasters and Enchantresses around the monument."] = "",
+	["Ride north-east to {area:1232} to clear both {item:238517} and {quest:88812} in one visit: loot the {item:238517} while slaying the Spitelash Battlemasters and Enchantresses around the monument."] = "{item:238517} ve {quest:88812} görevlerini tek ziyarette bitirmek için kuzeydoğuya, {area:1232}'e git: anıtın çevresindeki Spitelash Battlemaster ve Enchantress'leri öldürürken {item:238517}'i al.",
 
 	-- Step 117: Ravencrest Monument: Reclaiming Ravencrest
 	-- {area:1232} Ravencrest Monument · {npc:239822} Commander Truesong · {item:238449} Nullifying Ward · {npc:239831} Saria Fairmoon · {area:3137} Talrendis Point
 	-- plural, as words: Spitelash Battlemasters = {npc:7885} Spitelash Battlemaster
-	["Finish slaying five Spitelash Battlemasters (53-54) and five Enchantresses (54-55) and nullify the three Naga Power Stones around {area:1232} with {npc:239822}'s {item:238449} before riding back to {npc:239831} and {area:3137}."] = "",
+	["Finish slaying five Spitelash Battlemasters (53-54) and five Enchantresses (54-55) and nullify the three Naga Power Stones around {area:1232} with {npc:239822}'s {item:238449} before riding back to {npc:239831} and {area:3137}."] = "{npc:239831}'a ve {area:3137}'a dönmeden önce {area:1232} çevresinde beş Spitelash Battlemaster (53-54) ve beş Enchantress (54-55) öldürmeyi bitir ve üç Naga Power Stone'u {npc:239822}'un {item:238449}'ı ile etkisiz hâle getir.",
 	-- {item:238449} Nullifying Ward · {area:1232} Ravencrest Monument
-	["{item:238449} on the three Naga Power Stones around {area:1232}"] = "",
-	["finish nullifying all three Naga Power Stones"] = "",
+	["{item:238449} on the three Naga Power Stones around {area:1232}"] = "{area:1232} çevresindeki üç Naga Power Stone üzerinde {item:238449}",
+	["finish nullifying all three Naga Power Stones"] = "üç Naga Power Stone'u da etkisiz hâle getirmeyi bitir",
 
 	-- Step 118: Saria Fairmoon: Your Final Reward
 	-- {npc:239831} Saria Fairmoon · {quest:89053} Your Final Reward · {npc:239822} Commander Truesong
-	["Ride back north-west to {npc:239831}: she springs an ambush on {quest:89053}, then loot her knapsack beside camp for {npc:239822}."] = "",
+	["Ride back north-west to {npc:239831}: she springs an ambush on {quest:89053}, then loot her knapsack beside camp for {npc:239822}."] = "Kuzeybatıya, {npc:239831}'a geri dön: {quest:89053} görevinde pusu kurar; sonra {npc:239822} için kampın yanındaki sırt çantasını al.",
 
 	-- Step 119: Ichor of Undeath
 	-- {item:7972} Ichor of Undeath · {npc:7864} Lingering Highborne
@@ -615,7 +615,7 @@ return {
 
 	-- Step 120: Sanath Lim-yo: Magic Dust
 	-- {npc:8395} Sanath Lim-yo
-	["Ride west to {npc:8395}'s camp and get off your mount: he teleports you up to Xylem again."] = "",
+	["Ride west to {npc:8395}'s camp and get off your mount: he teleports you up to Xylem again."] = "Batıya, {npc:8395}'nun kampına git ve bineğinden in: seni yeniden yukarıya, Xylem'e ışınlar.",
 
 	-- Step 122: The Temple of Zin-Malor
 	-- {area:1223} Temple of Zin-Malor
@@ -636,57 +636,57 @@ return {
 
 	-- Step 125: Ogtinc: Ichor hand-in
 	-- {npc:8405} Ogtinc
-	["{npc:8405}: Ichor hand-in"] = "",
+	["{npc:8405}: Ichor hand-in"] = "{npc:8405}: Ichor teslimi",
 
 	-- Step 126: Talrendis Point: Eldarath and Ill Tidings
 	-- {area:3137} Talrendis Point · {quest:89470} Ill Tidings
-	["{area:3137}: Eldarath and {quest:89470}"] = "",
+	["{area:3137}: Eldarath and {quest:89470}"] = "{area:3137}: Eldarath ve {quest:89470}",
 	-- {area:3137} Talrendis Point · {npc:239822} Commander Truesong · {zone:1448} Felwood
-	["Ride west to {area:3137} to turn in all three {npc:239822} quests together before riding west into {zone:1448}."] = "",
+	["Ride west to {area:3137} to turn in all three {npc:239822} quests together before riding west into {zone:1448}."] = "{zone:1448}'a gitmeden önce üç {npc:239822} görevini birlikte teslim etmek için batıya, {area:3137}'a git.",
 
 	-- Step 127: Talrendis Point: Reclaiming Ravencrest hand-in
 	-- {area:3137} Talrendis Point · {quest:88812} Reclaiming Ravencrest
-	["{area:3137}: {quest:88812} hand-in"] = "",
+	["{area:3137}: {quest:88812} hand-in"] = "{area:3137}: {quest:88812} teslimi",
 
 	-- Step 128: Commander Truesong: The Head of the Serpent
 	-- {npc:8408} Warlord Krellian · {area:1221} Ruins of Eldarath · {zone:1448} Felwood
-	["Optional: {npc:8408} in the {area:1221} is level 55; take him on if you are 54+ or skip straight west into {zone:1448}."] = "",
+	["Optional: {npc:8408} in the {area:1221} is level 55; take him on if you are 54+ or skip straight west into {zone:1448}."] = "İsteğe bağlı: {area:1221}'taki {npc:8408} 55. seviyedir; 54+ isen onunla dövüş ya da doğruca batıya, {zone:1448}'a geç.",
 	-- {npc:239822} Commander Truesong · {npc:8408} Warlord Krellian · {area:1221} Ruins of Eldarath
-	["{npc:239822}: {npc:8408} in the {area:1221}"] = "",
+	["{npc:239822}: {npc:8408} in the {area:1221}"] = "{npc:239822}: {area:1221}'taki {npc:8408}",
 
 	-- Step 129: Warlord Krellian
 	-- {area:1221} Ruins of Eldarath · {npc:8408} Warlord Krellian
-	["Optional: ride east into the {area:1221} and slay {npc:8408} (55) for his head."] = "",
+	["Optional: ride east into the {area:1221} and slay {npc:8408} (55) for his head."] = "İsteğe bağlı: doğuya, {area:1221}'a git ve kellesi için {npc:8408}'ı (55) öldür.",
 
 	-- Step 130: Talrendis Point: The Head of the Serpent
 	-- {npc:239822} Commander Truesong · {zone:1448} Felwood
-	["Back west to {npc:239822} before riding west into {zone:1448}."] = "",
+	["Back west to {npc:239822} before riding west into {zone:1448}."] = "{zone:1448}'a gitmeden önce batıya, {npc:239822}'a dön.",
 
 	-- Step 131: Into Felwood
 	-- {zone:1448} Felwood
-	["Into {zone:1448}"] = "",
+	["Into {zone:1448}"] = "Şuraya gir: {zone:1448}",
 	-- {area:3137} Talrendis Point · {zone:1440} Ashenvale · {zone:1448} Felwood · {area:2480} Jadefire Glen
-	["Ride west from {area:3137} across {zone:1440} and north up the road into {zone:1448} to {area:2480}."] = "",
+	["Ride west from {area:3137} across {zone:1440} and north up the road into {zone:1448} to {area:2480}."] = "{area:3137}'tan batıya, {zone:1440} üzerinden git ve yolu kuzeye, {zone:1448}'daki {area:2480}'e kadar izle.",
 
 	-- Step 132: Ruins of Constellas: Xavathras
 	-- {area:2481} Ruins of Constellas · {npc:9454} Xavathras · {quest:4421} The Corruption of the Jadefire
-	["Ride north to the back of the {area:2481} around 32.2,67.1 for {npc:9454} (54), finishing {quest:4421}. Clear the stealthed Shadowstalkers around him first, then pull {npc:9454} alone at full health."] = "",
+	["Ride north to the back of the {area:2481} around 32.2,67.1 for {npc:9454} (54), finishing {quest:4421}. Clear the stealthed Shadowstalkers around him first, then pull {npc:9454} alone at full health."] = "{quest:4421} görevini bitirmek için kuzeye, {area:2481}'ın arkasında 32.2,67.1 civarındaki {npc:9454}'a (54) git. Önce çevresindeki gizlenmiş Shadowstalker'ları temizle, sonra {npc:9454}'ı canın tamken tek başına çek.",
 
 	-- Step 133: The Emerald Sanctuary
 	-- {npc:9116} Eridan Bluewind · {quest:4421} The Corruption of the Jadefire · {quest:4906} Further Corruption · {area:2618} Jadefire Run · {area:1762} Felpaw Village · {npc:10648} Xavaric
-	["Ride south to {npc:9116} at the Sanctuary to turn in {quest:4421} and take {quest:4906}: clear the satyrs at {area:2618} on your ride north to {area:1762}, and leave {npc:10648} (55) for your return at 57+."] = "",
+	["Ride south to {npc:9116} at the Sanctuary to turn in {quest:4421} and take {quest:4906}: clear the satyrs at {area:2618} on your ride north to {area:1762}, and leave {npc:10648} (55) for your return at 57+."] = "{quest:4421} görevini teslim etmek ve {quest:4906} görevini almak için güneye, Sanctuary'deki {npc:9116}'e git: kuzeye, {area:1762}'a giderken {area:2618}'daki satyr'ları temizle ve {npc:10648}'i (55) 57+ seviyedeki dönüşüne bırak.",
 	-- {quest:4906} Further Corruption · {npc:10648} Xavaric
-	["{quest:4906}: clear the satyrs now; {npc:10648} (55) waits for 04-western-plaguelands"] = "",
+	["{quest:4906}: clear the satyrs now; {npc:10648} (55) waits for 04-western-plaguelands"] = "{quest:4906}: satyr'ları şimdi temizle; {npc:10648} (55), 04-western-plaguelands'i bekler",
 
 	-- Step 134: Jadefire Run: satyrs
 	-- {area:2618} Jadefire Run
-	["{area:2618}: satyrs"] = "",
+	["{area:2618}: satyrs"] = "{area:2618}: satyr'lar",
 	-- {area:2618} Jadefire Run · {area:1762} Felpaw Village · {npc:10648} Xavaric
-	["Ride north up the road to {area:2618} on your way to {area:1762} and clear the level 52-54 Jadefire satyrs; skip {npc:10648} (55) at the back of the camp until your return pass at 57+."] = "",
+	["Ride north up the road to {area:2618} on your way to {area:1762} and clear the level 52-54 Jadefire satyrs; skip {npc:10648} (55) at the back of the camp until your return pass at 57+."] = "{area:1762}'a giderken yolu kuzeye, {area:2618}'a kadar izle ve 52-54. seviye Jadefire satyr'larını temizle; kampın arkasındaki {npc:10648}'i (55) 57+ seviyedeki dönüş geçişine kadar atla.",
 
 	-- Step 135: Felpaw Village
 	-- {area:1762} Felpaw Village · {area:1769} Timbermaw Hold · {quest:86798} Timbermaw Reinforcements · {npc:11555} Gorn One Eye · {quest:87346} Chieftain Bloodmaw · {zone:1422} Western Plaguelands
-	["Ride north up the road to {area:1762}, west of {area:1769}'s cave mouth. Hand {quest:86798} to {npc:11555} inside the tunnel, and hold {quest:87346} (level 55-56) for the {zone:1422} guide's return through {area:1769} at 56+.\nCareful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%."] = "",
+	["Ride north up the road to {area:1762}, west of {area:1769}'s cave mouth. Hand {quest:86798} to {npc:11555} inside the tunnel, and hold {quest:87346} (level 55-56) for the {zone:1422} guide's return through {area:1769} at 56+.\nCareful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%."] = "Yolu kuzeye, {area:1769}'un mağara ağzının batısındaki {area:1762}'a kadar izle. {quest:86798} görevini tünelin içindeki {npc:11555}'a teslim et ve {quest:87346} görevini (seviye 55-56) {zone:1422} rehberinin 56+ seviyedeki {area:1769} dönüşüne sakla.\nDikkat: Den Watcher'lar 53-54, Avenger'lar 54-55. seviyedir; canları %50'nin altına inince 25 yd içindeki yandaşlarını çağırır, %15'in altında yardım için kaçarlar.",
 
 	-- Step 136: Deadwood Ritual Totem
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
@@ -698,11 +698,11 @@ return {
 
 	-- Step 138: Nafien: Feathers
 	-- {npc:15395} Nafien
-	["{npc:15395}: Feathers"] = "",
+	["{npc:15395}: Feathers"] = "{npc:15395}: Tüyler",
 
 	-- Step 139: Timbermaw Hold
 	-- {area:1769} Timbermaw Hold
-	["Step into the cave mouth of {area:1769}."] = "",
+	["Step into the cave mouth of {area:1769}."] = "{area:1769}'un mağara ağzına gir.",
 
 	-- Step 140: Kernda
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
@@ -712,16 +712,16 @@ return {
 
 	-- Step 141: Gorn One Eye: Timbermaw Reinforcements
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold · {quest:87346} Chieftain Bloodmaw
-	["Hand Rageroar's letter to {npc:11555} inside {area:1769} and hold {quest:87346} for your return pass at 56+."] = "",
+	["Hand Rageroar's letter to {npc:11555} inside {area:1769} and hold {quest:87346} for your return pass at 56+."] = "Rageroar'ın mektubunu {area:1769}'un içindeki {npc:11555}'a teslim et ve {quest:87346} görevini 56+ seviyedeki dönüş geçişine sakla.",
 	-- {quest:87346} Chieftain Bloodmaw
-	["{quest:87346}, worked on 04-western-plaguelands at 56+"] = "",
+	["{quest:87346}, worked on 04-western-plaguelands at 56+"] = "{quest:87346}, 56+ seviyede 04-western-plaguelands'de yapılır",
 
 	-- Step 142: Meilosh
 	-- {npc:11557} Meilosh · {npc:11558} Kernda · {quest:6031} Runecloth
 	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "Mağaranın hemen girişinde, {npc:11558}'nın yanındaki {npc:11557}, otuz {quest:6031}'u yalnızca Timbermaw ile Friendly isen alır; değilsen bunu atla.",
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	-- was: ["{item:14047}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "{item:14047}, {npc:11557} için, Timbermaw ile Friendly isen"
-	["{quest:6031}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "",
+	["{quest:6031}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "Timbermaw ile Friendly isen {npc:11557} için {quest:6031}",
 	-- {npc:11557} Meilosh
 	["{npc:11557}; below ground"] = "{npc:11557}; yerin altında",
 
@@ -737,27 +737,27 @@ return {
 
 	-- Step 145: Donova Snowden
 	-- {npc:9298} Donova Snowden · {npc:10302} Krakle · {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge · {area:2255} Everlook · {quest:5250} Starfall
-	["Ride on to {npc:9298}'s camp beside the hot springs: hand in {npc:10302}'s note and take {quest:4842} (worked at {area:2256} later in this guide), then ride east along the road for {area:2255} and {quest:5250} before clearing the Winterfall camp at 56+."] = "",
+	["Ride on to {npc:9298}'s camp beside the hot springs: hand in {npc:10302}'s note and take {quest:4842} (worked at {area:2256} later in this guide), then ride east along the road for {area:2255} and {quest:5250} before clearing the Winterfall camp at 56+."] = "Kaplıcaların yanındaki {npc:9298}'in kampına devam et: {npc:10302}'nin notunu teslim et ve {quest:4842} görevini al (bu rehberin ilerisinde {area:2256}'da yapılır), sonra 56+ seviyede Winterfall kampını temizlemeden önce {area:2255} ve {quest:5250} için yol boyunca doğuya git.",
 	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
-	["{quest:4842}: worked at {area:2256} later in this guide"] = "",
+	["{quest:4842}: worked at {area:2256} later in this guide"] = "{quest:4842}: bu rehberin ilerisinde {area:2256}'da yapılır",
 
 	-- Step 146: The road to Everlook: yeti furs
 	-- {area:2255} Everlook
-	["The road to {area:2255}: yeti furs"] = "",
+	["The road to {area:2255}: yeti furs"] = "{area:2255} yolu: yeti kürkleri",
 	-- {area:2255} Everlook
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["The Rogue Ice Thistles (53-55) live along the road east toward {area:2255}. The hills east of {area:2255} hold the higher Ice Thistle Yetis (55-56), Matriarchs and Patriarchs: hunt the Rogue Ice Thistles here along the road."] = "",
+	["The Rogue Ice Thistles (53-55) live along the road east toward {area:2255}. The hills east of {area:2255} hold the higher Ice Thistle Yetis (55-56), Matriarchs and Patriarchs: hunt the Rogue Ice Thistles here along the road."] = "Rogue Ice Thistle'lar (53-55) doğuya, {area:2255}'a giden yol boyunca yaşar. {area:2255}'ın doğusundaki tepelerde daha yüksek seviyeli Ice Thistle Yeti'ler (55-56), Matriarch ve Patriarch'lar vardır: Rogue Ice Thistle'ları burada, yol boyunca avla.",
 	-- {item:12366} Thick Yeti Fur
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
 	["{item:12366}, from the Rogue Ice Thistles"] = "{item:12366}, Rogue Ice Thistle'lardan",
 
 	-- Step 147: Everlook
 	-- {area:2255} Everlook · {quest:977} Are We There, Yeti? · {zone:1422} Western Plaguelands
-	["Ride east into {area:2255}: hold {quest:977} part 2 (Matriarchs 56-58) for the {zone:1422} guide's {area:2255} pass at 56+."] = "",
+	["Ride east into {area:2255}: hold {quest:977} part 2 (Matriarchs 56-58) for the {zone:1422} guide's {area:2255} pass at 56+."] = "Doğuya, {area:2255}'a git: {quest:977} görevinin 2. bölümünü (Matriarch'lar 56-58) {zone:1422} rehberinin 56+ seviyedeki {area:2255} geçişine sakla.",
 	-- {npc:11755} Harlo Wigglesworth · {npc:10301} Jaron Stoneshaper · {area:2253} Starfall Village
 	["{npc:11755}: for {npc:10301} in {area:2253}, just back up the road"] = "{npc:11755}: yolun hemen gerisindeki {area:2253}'deki {npc:10301} için",
 	-- {npc:10431} Gregor Greystone · {zone:1428} Burning Steppes
-	["{npc:10431}: keep it for the Plaguelands, after {zone:1428}; inside"] = "",
+	["{npc:10431}: keep it for the Plaguelands, after {zone:1428}; inside"] = "{npc:10431}: {zone:1428}'ten sonra Plaguelands için elinde tut; içeride",
 
 	-- Step 148: Starfall Village
 	-- {area:2253} Starfall Village · {npc:11079} Wynd Nightchaser · {npc:10301} Jaron Stoneshaper
@@ -768,52 +768,52 @@ return {
 	-- Step 149: The Ruins of Kel'Theril
 	-- {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
 	-- was: ["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "{zone:1423} bölgesindeki {npc:10304} dört kalıntı parçasını sonraki rehberde alır."
-	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the Plaguelands guide."] = "",
+	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the Plaguelands guide."] = "{zone:1423}'deki {npc:10304}, Plaguelands rehberinde dört kalıntı parçasını alır.",
 
 	-- Step 150: Jaron Stoneshaper's camp
 	-- {npc:10301} Jaron Stoneshaper
 	["{npc:10301}'s camp"] = "{npc:10301}'ın kampı",
 	-- {npc:10301} Jaron Stoneshaper · {area:2245} Mazthoril · {quest:4861} Enraged Wildkin · {zone:1422} Western Plaguelands · {area:2255} Everlook
-	["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it. Leave {quest:4861} (56-58 owlbeasts) for the {zone:1422} guide's {area:2255} pass at 56+."] = "",
+	["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it. Leave {quest:4861} (56-58 owlbeasts) for the {zone:1422} guide's {area:2255} pass at 56+."] = "Vadiden güneydoğuya, {area:2245}'de karın içindeki {npc:10301}'ın hasarlı sandığına in; parçalanmış arabası hemen doğusundadır. {quest:4861} görevini (56-58 owlbeast'ler) {zone:1422} rehberinin 56+ seviyedeki {area:2255} geçişine bırak.",
 
 	-- Step 151: Darkwhisper Gorge
 	-- {area:2245} Mazthoril · {area:2256} Darkwhisper Gorge · {quest:4842} Strange Sources · {area:2249} Frostwhisper Gorge
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Skirt the road south from {area:2245} to {area:2256}'s mouth for {quest:4842}, and turn back as soon as discovery ticks.\nCareful: Frostmaul Giants and Preservers (59-60, elite) flank {area:2249} and Hederine demons (59-60, elite) hold {area:2256}: stay at the mouth."] = "",
+	["Skirt the road south from {area:2245} to {area:2256}'s mouth for {quest:4842}, and turn back as soon as discovery ticks.\nCareful: Frostmaul Giants and Preservers (59-60, elite) flank {area:2249} and Hederine demons (59-60, elite) hold {area:2256}: stay at the mouth."] = "{quest:4842} için {area:2245}'den güneye giden yolun kenarından {area:2256}'un ağzına git ve keşif sayılır sayılmaz geri dön.\nDikkat: {area:2249}'un iki yanında Frostmaul Giant ve Preserver'lar (59-60, elit), {area:2256}'da Hederine iblisleri (59-60, elit) vardır: ağzında kal.",
 	-- {area:2256} Darkwhisper Gorge
-	["Discover {area:2256}"] = "",
+	["Discover {area:2256}"] = "{area:2256}'u keşfet",
 
 	-- Step 152: Donova Snowden: Strange Sources
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs · {npc:11556} Salfa
-	["Ride north-west back to {npc:9298} beside {area:2246} on your way to {npc:11556}."] = "",
+	["Ride north-west back to {npc:9298} beside {area:2246} on your way to {npc:11556}."] = "{npc:11556}'ya giderken kuzeybatıya, {area:2246}'in yanındaki {npc:9298}'e geri dön.",
 
 	-- Step 153: Salfa: Winterfall Activity
 	-- {npc:9298} Donova Snowden · {npc:11556} Salfa · {quest:5082} Threat of the Winterfall · {zone:1422} Western Plaguelands · {area:2255} Everlook
-	["Ride north-west back past {npc:9298} to {npc:11556} at the tunnel mouth (hold {quest:5082} 5082 for the {zone:1422} guide's {area:2255}-to-{npc:9298} pass at 56+)."] = "",
+	["Ride north-west back past {npc:9298} to {npc:11556} at the tunnel mouth (hold {quest:5082} 5082 for the {zone:1422} guide's {area:2255}-to-{npc:9298} pass at 56+)."] = "Kuzeybatıya, {npc:9298}'i geçerek tünelin ağzındaki {npc:11556}'ya geri dön ({quest:5082} görevini, 5082, {zone:1422} rehberinin 56+ seviyedeki {area:2255} - {npc:9298} geçişine sakla).",
 	-- {area:2255} Everlook
-	["Worked from {area:2255} on 04-western-plaguelands at 56+: keep it"] = "",
+	["Worked from {area:2255} on 04-western-plaguelands at 56+: keep it"] = "56+ seviyede 04-western-plaguelands'de {area:2255}'tan yapılır: elinde tut",
 
 	-- Step 154: Sindrayl
 	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:10897} Sindrayl · {area:2361} Nighthaven
-	["Take the {area:493} branch of {area:1769}'s tunnel down to {area:493}. {npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn."] = "",
+	["Take the {area:493} branch of {area:1769}'s tunnel down to {area:493}. {npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn."] = "{area:1769} tünelinin {area:493} kolundan {area:493}'a in. {area:493}'ın uçuş ustası {npc:10897}, gölün güneyinde, {area:2361}'in dışındadır: uçuş noktasını ondan öğren. {area:2361}'in içindeki uçuş ustası yalnızca Druid'leri, konuşma penceresinden uçurur ve öğrenilecek bir uçuş noktası yoktur.",
 
 	-- Step 155: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}'e uç",
 	-- {area:493} Moonglade · {area:702} Rut'theran Village · {zone:1455} Ironforge · {zone:1419} Blasted Lands · {zone:1428} Burning Steppes
-	["Fly west from {area:493} to {area:702} for your final Kalimdor deliveries before hearthing to {zone:1455} for the {zone:1419} and {zone:1428}."] = "",
+	["Fly west from {area:493} to {area:702} for your final Kalimdor deliveries before hearthing to {zone:1455} for the {zone:1419} and {zone:1428}."] = "{zone:1419} ve {zone:1428} için Hearthstone ile {zone:1455}'a dönmeden önce son Kalimdor teslimatların için {area:493}'dan batıya, {area:702}'a uç.",
 
 	-- Step 156: Rut'theran Village
 	-- {area:702} Rut'theran Village · {npc:7916} Erelas Ambersky
 	["The flight lands in {area:702}. {npc:7916} stands a short walk north-west of the flight master."] = "Uçuş {area:702} köyüne iner. {npc:7916}, uçuş ustasından kısa bir yürüme mesafesinde, kuzeybatıda durur.",
 	-- {quest:979} Find Ranshalla · {area:2255} Everlook
-	["{quest:979}: worked from {area:2255} on 04-western-plaguelands at 56+: keep it"] = "",
+	["{quest:979}: worked from {area:2255} on 04-western-plaguelands at 56+: keep it"] = "{quest:979}: 56+ seviyede 04-western-plaguelands'de {area:2255}'tan yapılır: elinde tut",
 
 	-- Step 158: Erelas Ambersky: Moontouched Wildkin
 	-- {zone:1448} Felwood · {quest:978} Moontouched Wildkin · {zone:1452} Winterspring · {zone:1422} Western Plaguelands · {zone:2482} Mount Hyjal
-	["If you were under 52 on the {zone:1448} guide's stop, take {quest:978} now for your {zone:1452} pass on the {zone:1422} guide before {zone:2482}."] = "",
+	["If you were under 52 on the {zone:1448} guide's stop, take {quest:978} now for your {zone:1452} pass on the {zone:1422} guide before {zone:2482}."] = "{zone:1448} rehberinin durağında 52'nin altındaysan, {zone:2482}'dan önce {zone:1422} rehberindeki {zone:1452} geçişin için {quest:978} görevini şimdi al.",
 	-- {npc:7916} Erelas Ambersky · {zone:1452} Winterspring
-	["{npc:7916}: feathers along {zone:1452}'s road on 04-western-plaguelands"] = "",
+	["{npc:7916}: feathers along {zone:1452}'s road on 04-western-plaguelands"] = "{npc:7916}: 04-western-plaguelands'de {zone:1452} yolu boyunca tüyler",
 
 	-- Step 160: Herald Moonstalker
 	-- {npc:10878} Herald Moonstalker
@@ -833,15 +833,15 @@ return {
 
 	-- Step 164: Fandral: Morrowgrain Research
 	-- {quest:3781} Morrowgrain Research
-	["Fandral: {quest:3781}"] = "",
+	["Fandral: {quest:3781}"] = "Fandral: {quest:3781}",
 
 	-- Step 166: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker · {zone:1455} Ironforge · {zone:1419} Blasted Lands · {zone:1428} Burning Steppes
-	["After {npc:4217}, the next guide hearths straight back to {zone:1455} for the {zone:1419} and {zone:1428}."] = "",
+	["After {npc:4217}, the next guide hearths straight back to {zone:1455} for the {zone:1419} and {zone:1428}."] = "{npc:4217}'dan sonra, sonraki rehber {zone:1419} ve {zone:1428} için Hearthstone ile doğruca {zone:1455}'a döner.",
 	-- {npc:4217} Mathrengyl Bearwalker
 	["{npc:4217}, upstairs"] = "{npc:4217}, üst katta",
 	-- {quest:6762} Rabine Saturna · {area:493} Moonglade · {zone:2482} Mount Hyjal
-	["{quest:6762} in {area:493}: {zone:2482}'s {area:493} errand takes you to her; keep it"] = "",
+	["{quest:6762} in {area:493}: {zone:2482}'s {area:493} errand takes you to her; keep it"] = "{area:493}'daki {quest:6762}: {zone:2482} rehberinin {area:493} işi seni ona götürür; elinde tut",
 	-- {zone:1455} Ironforge
 	["{zone:1455} has no druid trainer"] = "{zone:1455}'da Druid eğitmeni yok",
 

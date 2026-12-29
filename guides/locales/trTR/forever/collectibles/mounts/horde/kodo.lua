@@ -20,12 +20,12 @@ return {
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "{quest:97204} görevini {npc:3685}'a götür",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "",
+	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "{npc:3685}, {quest:97204} görevini alır ve sonra göreviyle sana ilk kodonu bedava verir.",
 
 	-- Step 3: Your free kodo
 	["Your free kodo"] = "Ücretsiz kodon",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {zone:1442} Stonetalon Mountains
-	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "",
+	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "{npc:3685}, {quest:96982} görevini sunar: yanındaki her kodoyla konuş, sonra {npc:3685}'a dön ve beğendiğini ödül olarak seç. Karakter başına bir bedava binektir. {item:277960}'yu mu istiyorsun? Onunkilerden biri değil: bu adımı atla ve onun yerine {zone:1442}'taki {npc:269152}'tan {quest:96982} görevini al.",
 	["pick your kodo"] = "kodonu seç",
 
 	-- Step 4: Kodo Riding for other races
@@ -44,15 +44,15 @@ return {
 	["{item:15290}, 20g"] = "{item:15290}, 20g",
 	["new in Forever, 20g; beta players found it here"] = "Forever'da yeni, 20g; beta oyuncuları onu burada buldu",
 	-- {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {quest:96982} Your First Riding Kodo · {zone:1442} Stonetalon Mountains
-	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "",
+	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "{item:277960}, aşağıda, {zone:1442}'taki {npc:269152}'un {quest:96982} görevindeki bedava seçeneklerden biridir (onu 20 altına da satıp satmadığı verilerde henüz doğrulanmadı).",
 
 	-- Step 6: Your free Lavender Kodo
 	-- {item:277960} Lavender Kodo
-	["Your free {item:277960}"] = "",
+	["Your free {item:277960}"] = "Bedava {item:277960}'n",
 	-- {npc:269152} Tylana Clawhoof · {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains · {quest:97446} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:3685} Harb Clawhoof
-	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "",
+	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "{zone:1442}'taki {area:460}'te bulunan {npc:269152}, seçenekleri arasında {item:277960} olan kendi {quest:97446} görevini verir: dört kodosunu tek tek incele, sonra ona dön ve onu seç. Karakter başına aynı tek bedava binektir, yani yalnızca {npc:3685}'un görevini atladıysan.",
 	-- {item:277960} Lavender Kodo
-	["pick the {item:277960}"] = "",
+	["pick the {item:277960}"] = "{item:277960}'yu seç",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{item:277960} is a new Forever kodo (level 40, 20g in the client) whose source is not known yet."] = "{item:277960}, kaynağı henüz bilinmeyen yeni bir Forever kodosudur (40. seviye, istemcide 20 altın).",

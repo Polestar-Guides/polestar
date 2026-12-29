@@ -12,30 +12,30 @@ return {
 
 	-- Step 1: Everlook
 	-- {area:616} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie · {npc:256222} Ketharas · {area:493} Moonglade
-	["New in Forever: this guide follows what players did on {area:616}. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\n{area:616} lies south of {zone:1452}, reached through {area:2256}. Fly to {area:2255} (both routes end here) and bind your Hearthstone at {npc:11118} — partway through this guide {npc:256222} sends you to {area:493}, and the way there starts in {area:2255}."] = "",
+	["New in Forever: this guide follows what players did on {area:616}. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\n{area:616} lies south of {zone:1452}, reached through {area:2256}. Fly to {area:2255} (both routes end here) and bind your Hearthstone at {npc:11118} — partway through this guide {npc:256222} sends you to {area:493}, and the way there starts in {area:2255}."] = "Forever'da yeni: bu rehber, oyuncuların {area:616}'da yaptıklarını izler. Bir adım yanlışsa Polestar'ın Discord'unda ya da GitHub'ında adımın adını vererek bize bildir.\n{area:616}, {zone:1452}'in güneyindedir ve {area:2256} üzerinden ulaşılır. {area:2255}'a uç (iki rota da orada biter) ve Hearthstone'unu {npc:11118} yanında bağla — bu rehberin ortasında {npc:256222} seni {area:493}'a gönderir ve oraya giden yol {area:2255}'tan başlar.",
 
 	-- Step 2: Shroud of the Winter Wilds
 	-- {area:2256} Darkwhisper Gorge · {quest:92859} Shroud of the Winter Wilds · {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {zone:1452} Winterspring · {area:616} Mount Hyjal
-	["{area:2256} is lined with level 57-61 elite demons. Take {quest:92859} from {npc:11188} in {area:2255} — it rewards three Potions of Winterspring Shrouding, which shrink enemies' detection range in {zone:1452} while mounted so you can cross into {area:616} safely (skip this step if you plan to stealth or take a summon)."] = "",
+	["{area:2256} is lined with level 57-61 elite demons. Take {quest:92859} from {npc:11188} in {area:2255} — it rewards three Potions of Winterspring Shrouding, which shrink enemies' detection range in {zone:1452} while mounted so you can cross into {area:616} safely (skip this step if you plan to stealth or take a summon)."] = "{area:2256}, 57-61. seviye elit iblislerle doludur. {area:2255}'taki {npc:11188}'dan {quest:92859} görevini al — ödülü olan üç Potion of Winterspring Shrouding, {zone:1452}'de binekteyken düşmanların seni fark etme menzilini kısaltır, böylece {area:616}'a güvenle geçebilirsin (gizlenerek geçecek ya da çağrılacaksan bu adımı atla).",
 
 	-- Step 3: Chimaera Fur and Owl Feathers
-	["Chimaera Fur and Owl Feathers"] = "",
+	["Chimaera Fur and Owl Feathers"] = "Chimaera Fur ve Owl Feather'lar",
 	-- {item:281241} Chillwind Chimaera Fur · {area:2255} Everlook
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Winterspring Owl Feathers = {item:281242} Winterspring Owl Feather · Winterspring Owls = {npc:7455} Winterspring Owl
-	["Collect five {item:281241} from Chillwind Chimaeras around {area:2255} and five Winterspring Owl Feathers from Winterspring Owls just west of town."] = "",
+	["Collect five {item:281241} from Chillwind Chimaeras around {area:2255} and five Winterspring Owl Feathers from Winterspring Owls just west of town."] = "{area:2255} çevresindeki Chillwind Chimaera'lardan beş {item:281241}, kasabanın hemen batısındaki Winterspring Owl'lardan beş Winterspring Owl Feather topla.",
 
 	-- Step 4: Evie Whirlbrew: Shroud of the Winter Wilds
 	-- {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {area:2256} Darkwhisper Gorge
-	["Hand the fur and feathers to {npc:11188} in {area:2255} for three Potions of Winterspring Shrouding. Save them for the mouth of {area:2256} next."] = "",
+	["Hand the fur and feathers to {npc:11188} in {area:2255} for three Potions of Winterspring Shrouding. Save them for the mouth of {area:2256} next."] = "Kürkleri ve tüyleri {area:2255}'taki {npc:11188}'a teslim edip üç Potion of Winterspring Shrouding al. Onları sıradaki {area:2256} girişi için sakla.",
 	-- {npc:11188} Evie Whirlbrew · {item:281234} Potion of Winterspring Shrouding
-	["{npc:11188}: rewards 3x {item:281234} (281234)"] = "",
+	["{npc:11188}: rewards 3x {item:281234} (281234)"] = "{npc:11188}: ödül olarak 3 {item:281234} (281234) verir",
 
 	-- Step 5: Ride to Darkwhisper Gorge
 	-- {area:2256} Darkwhisper Gorge
-	["Ride to {area:2256}"] = "",
+	["Ride to {area:2256}"] = "Binekle git: {area:2256}",
 	-- {area:2249} Frostwhisper Gorge · {area:2256} Darkwhisper Gorge
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south down the road through {area:2249} to the mouth of {area:2256}. Frostmaul Giants and Preservers (59-60, elite) flank the road through {area:2249}: stay on the road and keep moving."] = "",
+	["Ride south down the road through {area:2249} to the mouth of {area:2256}. Frostmaul Giants and Preservers (59-60, elite) flank the road through {area:2249}: stay on the road and keep moving."] = "{area:2249} içinden geçen yolu güneye, {area:2256}'un ağzına kadar izle. {area:2249} boyunca yolun iki yanında Frostmaul Giant'lar ve Preserver'lar (59-60, elit) durur: yoldan ayrılma ve durmadan ilerle.",
 	-- {area:2249} Frostwhisper Gorge
 	["The road through {area:2249}"] = "{area:2249}'dan geçen yol",
 	-- {area:2256} Darkwhisper Gorge
@@ -43,14 +43,14 @@ return {
 
 	-- Step 6: Winterspring Shroud
 	-- {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
-	["Best timed right here at the mouth of {area:2256}: the shroud lasts 10 minutes in {zone:1452} and works while mounted, shrinking enemies' detection range rather than giving full invisibility. Dismiss your pet first (pets do not get the shroud and will pull the elites), and still steer clear of patrols."] = "",
+	["Best timed right here at the mouth of {area:2256}: the shroud lasts 10 minutes in {zone:1452} and works while mounted, shrinking enemies' detection range rather than giving full invisibility. Dismiss your pet first (pets do not get the shroud and will pull the elites), and still steer clear of patrols."] = "En iyi zamanı tam burası, {area:2256}'un ağzı: örtü {zone:1452}'de 10 dakika sürer ve binekteyken de çalışır; tam görünmezlik vermez, düşmanların seni fark etme menzilini kısaltır. Önce pet'ini gönder (pet'ler örtüyü almaz ve elitleri çeker), yine de devriyelerden uzak dur.",
 
 	-- Step 7: Into Mount Hyjal
 	-- {area:616} Mount Hyjal
 	["Into {area:616}"] = "{area:616}'a giriş",
 	-- {area:2256} Darkwhisper Gorge · {npc:10201} Lady Hederine · {spell:1310655} Winterspring Shroud · {area:616} Mount Hyjal · {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {quest:92859} Shroud of the Winter Wilds
 	-- plural, as words: Hederine Slayers = {npc:7463} Hederine Slayer
-	["Careful: Hederine Slayers, Initiates and Manastalkers (57-58, elite) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. With {spell:1310655} active (or stealth), follow the arrows' line straight through the western tunnel into {area:616} and give patrols room. If you already spent all three potions, {npc:11188} in {area:2255} offers a repeatable turn-in of {quest:92859} for more."] = "",
+	["Careful: Hederine Slayers, Initiates and Manastalkers (57-58, elite) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. With {spell:1310655} active (or stealth), follow the arrows' line straight through the western tunnel into {area:616} and give patrols room. If you already spent all three potions, {npc:11188} in {area:2255} offers a repeatable turn-in of {quest:92859} for more."] = "Dikkat: Hederine Slayer'lar, Initiate'ler ve Manastalker'lar (57-58, elit) {area:2256}'u ağzından bölge sınırına kadar doldurur; doğu tarafında da {npc:10201} (61) bulunur. {spell:1310655} etkinken (ya da gizliyken) okların çizdiği yolu izleyip batı tünelinden doğruca {area:616}'a gir ve devriyelere mesafe bırak. Üç iksiri de harcadıysan {area:2255}'taki {npc:11188}, yenilerini almak için tekrarlanabilir {quest:92859} teslimini sunar.",
 	["Turn west here"] = "Burada batıya dön",
 
 	-- Step 8: The road in
@@ -178,16 +178,16 @@ return {
 	-- Step 36: Prickly pinecones
 	["Prickly pinecones"] = "Dikenli çam kozalakları",
 	-- {npc:257753} Curious Crow
-	["The pinecones lie under the healthy trees on the scar's south-western rim, west of the {npc:257753}."] = "",
+	["The pinecones lie under the healthy trees on the scar's south-western rim, west of the {npc:257753}."] = "Kozalaklar, yanık alanın güneybatı kenarındaki sağlıklı ağaçların altında, {npc:257753}'un batısındadır.",
 
 	-- Step 37: Velician
 	-- {npc:278305} Velician
-	["West across the slope from the pinecones: {npc:278305} waits alone."] = "",
+	["West across the slope from the pinecones: {npc:278305} waits alone."] = "Kozalaklardan batıya, yamacın karşısına: {npc:278305} tek başına bekler.",
 
 	-- Step 38: Finish the slime ooze
 	["Finish the slime ooze"] = "Balçık sızıntısını tamamla",
 	-- {npc:257753} Curious Crow
-	["The slimes are thickest in the scar's south-western corner, on your way back east to the {npc:257753}."] = "",
+	["The slimes are thickest in the scar's south-western corner, on your way back east to the {npc:257753}."] = "Slime'lar en çok yanık alanın güneybatı köşesindedir; doğuya, {npc:257753}'a dönerken yolunun üzerinde.",
 
 	-- Step 41: The warlocks
 	["The warlocks"] = "Warlock'lar",
@@ -196,21 +196,21 @@ return {
 	["The three warlocks and {npc:260440} are in and around the Ashen camp at the north of the scar.\nCareful: Awakened Fel Ash Slimes (58, elite) ooze about the scar: keep clear of them."] = "Üç warlock ve {npc:260440}, yarığın kuzeyindeki Ashen kampının içinde ve çevresinde.\nDikkat: yarıkta Awakened Fel Ash Slimes (58, elit) sürünerek dolaşır: onlardan uzak dur.",
 
 	-- Step 42: The Ashen workstations: Slime Workstation
-	["The Ashen workstations: Slime Workstation"] = "",
+	["The Ashen workstations: Slime Workstation"] = "Ashen iş istasyonları: Slime Workstation",
 	-- {item:273323} Slimy Pinecone · {npc:263757} Felflick
-	["All four workstations in the Ashen camp need a {item:273323} before you head back south to {npc:263757}."] = "",
+	["All four workstations in the Ashen camp need a {item:273323} before you head back south to {npc:263757}."] = "Güneye, {npc:263757}'a dönmeden önce Ashen kampındaki dört iş istasyonunun her birine bir {item:273323} gerekir.",
 	["Slime Workstation"] = "Slime Workstation",
 
 	-- Step 43: The Ashen workstations: Alchemy Workstation
-	["The Ashen workstations: Alchemy Workstation"] = "",
+	["The Ashen workstations: Alchemy Workstation"] = "Ashen iş istasyonları: Alchemy Workstation",
 	["Alchemy Workstation"] = "Alchemy Workstation",
 
 	-- Step 44: The Ashen workstations: Disease Workstation
-	["The Ashen workstations: Disease Workstation"] = "",
+	["The Ashen workstations: Disease Workstation"] = "Ashen iş istasyonları: Disease Workstation",
 	["Disease Workstation"] = "Disease Workstation",
 
 	-- Step 45: The Ashen workstations: Vessel Workstation
-	["The Ashen workstations: Vessel Workstation"] = "",
+	["The Ashen workstations: Vessel Workstation"] = "Ashen iş istasyonları: Vessel Workstation",
 	["Vessel Workstation"] = "Vessel Workstation",
 
 	-- Step 47: The bone pile
@@ -275,19 +275,19 @@ return {
 
 	-- Step 60: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {area:2361} Nighthaven · {npc:11802} Dendrite Starblaze · {zone:1456} Thunder Bluff
-	["{quest:1123}'s house stands in {area:2361}, a short walk from {npc:11802}: hand her Arch Druid Hamuul's letter from {zone:1456} on the way to the flight master."] = "",
+	["{quest:1123}'s house stands in {area:2361}, a short walk from {npc:11802}: hand her Arch Druid Hamuul's letter from {zone:1456} on the way to the flight master."] = "{quest:1123}'nın evi {area:2361}'dedir, {npc:11802}'den kısa bir yürüyüş uzakta: uçuş ustasına giderken ona Arch Druid Hamuul'un {zone:1456}'tan gönderdiği mektubu ver.",
 	-- {npc:13220} Layo Starstrike · {zone:1451} Silithus
-	["For {npc:13220} in {zone:1451}: keep it"] = "",
+	["For {npc:13220} in {zone:1451}: keep it"] = "{zone:1451}'taki {npc:13220} için: elinde tut",
 
 	-- Step 61: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {quest:1124} Wasteland · {area:2361} Nighthaven
-	["Arch Druid Hamuul's letter is already with {quest:1123}: take {quest:1124} from her, in her house in {area:2361}."] = "",
+	["Arch Druid Hamuul's letter is already with {quest:1123}: take {quest:1124} from her, in her house in {area:2361}."] = "Arch Druid Hamuul'un mektubu zaten {quest:1123}'da: {area:2361}'deki evinde ondan {quest:1124} görevini al.",
 
 	-- Step 62: Rabine Saturna: A Reliquary of Purity
 	-- {npc:11801} Rabine Saturna · {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul
-	["{npc:11801} offers {quest:5527} from level 56 only after you have been inside {area:2577} once: if she does not offer it, carry on without it."] = "",
+	["{npc:11801} offers {quest:5527} from level 56 only after you have been inside {area:2577} once: if she does not offer it, carry on without it."] = "{npc:11801}, {quest:5527} görevini 56. seviyeden itibaren ve ancak {area:2577}'a bir kez girdikten sonra sunar: sunmuyorsa onsuz devam et.",
 	-- {area:2738} Southwind Village
-	["Worked in {area:2738} on 06-silithus"] = "",
+	["Worked in {area:2738} on 06-silithus"] = "06-silithus rehberinde, {area:2738}'da yapılır",
 
 	-- Step 63: Fly to Everlook
 	-- {area:2255} Everlook
@@ -402,17 +402,17 @@ return {
 	-- Step 87: Mourning's Rest: Fleshflay Raveners
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener
-	["{area:16868}: Fleshflay Raveners"] = "",
+	["{area:16868}: Fleshflay Raveners"] = "{area:16868}: Fleshflay Ravener'lar",
 	-- {area:16868} Mourning's Rest · {area:16848} Elderwild
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener · Scourge Reanimators = {npc:260148} Scourge Reanimator · Death Wailers = {npc:249226} Death Wailer · Spectral Frostwyrms = {npc:255691} Spectral Frostwyrm
-	["The Scourge hold the ruins of {area:16868}, east of {area:16848}. Pull the Fleshflay Raveners along the western edge of the ruins, staying well clear of the patrolling Scourge Reanimators, Death Wailers and Spectral Frostwyrms further east.\nCareful: Death Wailers (61, rare elites) drift over {area:16868} and Grimroot (level 60, elite) walks the slopes west of it: give both room."] = "",
+	["The Scourge hold the ruins of {area:16868}, east of {area:16848}. Pull the Fleshflay Raveners along the western edge of the ruins, staying well clear of the patrolling Scourge Reanimators, Death Wailers and Spectral Frostwyrms further east.\nCareful: Death Wailers (61, rare elites) drift over {area:16868} and Grimroot (level 60, elite) walks the slopes west of it: give both room."] = "{area:16848}'ın doğusundaki {area:16868} harabelerini Scourge tutuyor. Fleshflay Ravener'ları harabelerin batı kenarı boyunca çek; daha doğudaki devriye gezen Scourge Reanimator'lardan, Death Wailer'lardan ve Spectral Frostwyrm'lardan iyice uzak dur.\nDikkat: {area:16868} üzerinde Death Wailer'lar (61, nadir elit) süzülür, batısındaki yamaçlarda da Grimroot (seviye 60, elit) yürür: ikisine de mesafe bırak.",
 
 	-- Step 88: Mourning's Rest: Soldiers and Watchers
 	-- {area:16868} Mourning's Rest
-	["{area:16868}: Soldiers and Watchers"] = "",
+	["{area:16868}: Soldiers and Watchers"] = "{area:16868}: Soldier'lar ve Watcher'lar",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Forgotten Soldiers = {npc:249247} Forgotten Soldier · Death Wailers = {npc:249226} Death Wailer
-	["Forgotten Soldiers and Eternal Sentries hold the northern and western ruins: pull them one at a time along the western edge.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way."] = "",
+	["Forgotten Soldiers and Eternal Sentries hold the northern and western ruins: pull them one at a time along the western edge.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way."] = "Kuzey ve batı harabelerini Forgotten Soldier'lar ve Eternal Sentry'ler tutar: onları batı kenarı boyunca tek tek çek.\nDikkat: {area:16868} üzerinde Death Wailer'lar (61, nadir elit) süzülür: yollarından çekil.",
 
 	-- Step 89: Final Death
 	-- {area:16868} Mourning's Rest · {item:274411} Survivor's Torch · {npc:260148} Scourge Reanimator
@@ -425,7 +425,7 @@ return {
 	-- Step 91: Hyjal Silphium
 	-- {npc:244512} Ortak Lomgok · {area:16868} Mourning's Rest · {npc:264089} Eluneth
 	-- plural, as words: Death Wailers = {npc:249226} Death Wailer
-	["Gather {npc:244512}'s silphium in the meadows up the slope north-east of {area:16868}, then ride south-west to {npc:264089}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "",
+	["Gather {npc:244512}'s silphium in the meadows up the slope north-east of {area:16868}, then ride south-west to {npc:264089}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "{npc:244512}'un silphium'unu {area:16868}'in kuzeydoğusundaki yamacın üstündeki çayırlarda topla, sonra güneybatıya, {npc:264089}'a git.\nDikkat: bu yamaçların üzerinde Death Wailer'lar (61, nadir elit) süzülür: yollarından çekil.",
 
 	-- Step 92: Eluneth and the veteran
 	-- {npc:264089} Eluneth
@@ -528,7 +528,7 @@ return {
 	["Bones and stolen life"] = "Kemikler ve çalınmış yaşam",
 	-- {area:16868} Mourning's Rest
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener · Death Wailers = {npc:249226} Death Wailer · Spectral Frostwyrms = {npc:255691} Spectral Frostwyrm
-	["The sun-bleached bones lie along the western ruins of {area:16868}; the Fleshflay Raveners beside them carry the drop of stolen life. Work the western edge to keep clear of the flying level-61 patrols.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way. Spectral Frostwyrms (61, elites) circle over the meadows around it: keep out from under them."] = "",
+	["The sun-bleached bones lie along the western ruins of {area:16868}; the Fleshflay Raveners beside them carry the drop of stolen life. Work the western edge to keep clear of the flying level-61 patrols.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way. Spectral Frostwyrms (61, elites) circle over the meadows around it: keep out from under them."] = "Güneşte ağarmış kemikler {area:16868}'in batı harabeleri boyunca durur; yanlarındaki Fleshflay Ravener'lar çalınmış yaşam damlasını taşır. Uçan 61. seviye devriyelerden uzak kalmak için batı kenarında ilerle.\nDikkat: {area:16868} üzerinde Death Wailer'lar (61, nadir elit) süzülür: yollarından çekil. Çevredeki çayırların üzerinde Spectral Frostwyrm'lar (61, elit) döner: altlarından uzak dur.",
 
 	-- Step 115: Final Death
 	-- {area:16868} Mourning's Rest · {item:274411} Survivor's Torch · {npc:260148} Scourge Reanimator · {area:16848} Elderwild
@@ -588,28 +588,28 @@ return {
 	["{quest:92446} is elite (level 60 in our data): grouping up is advised. Put {npc:244511}'s rabbit carcass down in the woods at the camps' eastern end, where the Horde players in our recordings fought him, and take his claws."] = "{quest:92446} elittir (verilerimize göre 60. seviye): grup kurman önerilir. {npc:244511}'ın tavşan leşini kampların doğu ucundaki ormana, kayıtlarımızdaki Horde oyuncularının onunla savaştığı yere bırak ve pençelerini al.",
 
 	-- Step 130: Deadwood Den
-	["Deadwood Den"] = "",
+	["Deadwood Den"] = "Deadwood Den",
 	-- {npc:244425} Barkskin Matriarch · {area:17145} Cradle of Tranquility · {area:17144} Malorne's Retreat · {quest:91698} Barkskin Breakout · {npc:259874} Deadwood Warden · {npc:265026} Murkborn Elemental
-	["The caged {npc:244425} is inside Deadwood Den, deep under the {area:17145}: go in at its mouth at the north end of {area:17144} and follow the tunnel north-east to her. Take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "",
-	["the mouth of Deadwood Den"] = "",
+	["The caged {npc:244425} is inside Deadwood Den, deep under the {area:17145}: go in at its mouth at the north end of {area:17144} and follow the tunnel north-east to her. Take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols."] = "Kafesteki {npc:244425}, {area:17145}'nin derinlerindeki Deadwood Den'in içindedir: {area:17144}'in kuzey ucundaki ağzından gir ve tüneli kuzeydoğuya, ona kadar izle. {quest:91698} görevini al, anahtar için yakındaki bir {npc:259874} (seviye 58) öldür, onu serbest bırak ve inden çıkarken ona eşlik et.\nDikkat: inin dibindeki gölcükte 59. seviye elit bir {npc:265026} devriye gezer; onun kuzeyindeki üst yoldan ayrılma.",
+	["the mouth of Deadwood Den"] = "Deadwood Den'in ağzı",
 	-- {item:272936} Deadwood Key · {npc:259874} Deadwood Warden
-	["{item:272936}, from {npc:259874}"] = "",
+	["{item:272936}, from {npc:259874}"] = "{item:272936}, kaynak: {npc:259874}",
 	-- {npc:244425} Barkskin Matriarch
-	["escort the {npc:244425} out of Deadwood Den"] = "",
+	["escort the {npc:244425} out of Deadwood Den"] = "{npc:244425}'a Deadwood Den'den çıkana kadar eşlik et",
 
 	-- Step 131: Barkskin Burrow
 	-- {npc:256978} Brerufa · {quest:91696} Open Season · {npc:260661} Suma Mossmane · {npc:256660} Thobon Sapclaw
-	["Back to {npc:256978} outside the burrow's mouth for {quest:91696}, then inside to the elders, {npc:260661} and {npc:256660}."] = "",
+	["Back to {npc:256978} outside the burrow's mouth for {quest:91696}, then inside to the elders, {npc:260661} and {npc:256660}."] = "{quest:91696} için yuvanın ağzının dışındaki {npc:256978}'ya dön, sonra içeri, yaşlılara git: {npc:260661} ve {npc:256660}.",
 
 	-- Step 132: Malorne's Retreat
 	-- {npc:249549} Fenwick Togglespring
-	["East from Barkskin Burrow on the way back toward the Cradle: {npc:249549}, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.\nCareful: Fenwick's tree overhangs a sheer cliff drop to the north: stay on the south side of the tree when swinging at the branch so you do not fall off the ledge."] = "",
+	["East from Barkskin Burrow on the way back toward the Cradle: {npc:249549}, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.\nCareful: Fenwick's tree overhangs a sheer cliff drop to the north: stay on the south side of the tree when swinging at the branch so you do not fall off the ledge."] = "Barkskin Burrow'dan doğuya, Cradle'a dönerken: gnome test pilotu {npc:249549} bir ağaca dolanmış, asılı duruyor. Hemen güneyinde sağlam bir dal var.\nDikkat: Fenwick'in ağacı kuzeydeki dik uçurumun üzerine sarkar: dalı savururken kenardan düşmemek için ağacın güney tarafında kal.",
 	-- {npc:254501} Tree Branch
 	["{npc:254501}, above Fenwick's head"] = "{npc:254501}, Fenwick'in başının üstünde",
 
 	-- Step 133: Fenwick's survival pack
 	["Fenwick's survival pack"] = "Fenwick'in hayatta kalma çantası",
-	["His pack fell at the bottom of the cliff just north of the tree: ride around down the slope rather than jumping off the ledge. Its safety lock takes half a minute to discharge between the two hand-ins."] = "",
+	["His pack fell at the bottom of the cliff just north of the tree: ride around down the slope rather than jumping off the ledge. Its safety lock takes half a minute to discharge between the two hand-ins."] = "Çantası, ağacın hemen kuzeyindeki uçurumun dibine düşmüş: kenardan atlamak yerine yamaçtan dolanarak in. İki teslim arasında güvenlik kilidinin boşalması yarım dakika sürer.",
 
 	-- Step 134: Galvinquam Leafsyre
 	-- {area:17145} Cradle of Tranquility · {npc:267109} Galvinquam Leafsyre · {npc:255683} Shalla'kal
@@ -648,7 +648,7 @@ return {
 	-- {area:16866} Dae'gun · {npc:259695} Renalard · {npc:265788} Kal'tinzan · {item:253249} Horde Flag · {object:656786} Troll Remains · {quest:96998} Tribal Colors · {npc:255183} Jezerelle the Swaying · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Felguard Sentinels = {npc:249229} Felguard Sentinel · Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
 	-- was: ["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "{area:16866} içinden geri, batıya doğru ilerle: Felguard Sentinels ve Defiling Hounds her yerde; özü tazılar taşır, Horde üssünün molozları (tel, hurda ve gübre) ise her yere dağılmış. Yol üstünde iki şenlik ateşini yak, ortadaki Horde kulesini keşfet, kulenin batısında Azgalor'un küllerini al ve terk edilmiş malzemeleri topla: birkaçı {npc:259695}'ın hemen kuzeybatısında, gerisi batı yarısında. {npc:259695}'ın tutam kürkünü bir iblis üzerinde kullanırsan, sen malzemeleri alırken onun dikkatini dağıtır.\nHorde: buradaki iblisler {npc:265788} için Scraps of Horde Heraldry de düşürür; eski {item:253249} güney şenlik ateşinin kuzeyindeki kampta durur ve kampın doğu kenarındaki {object:656786} {quest:96998} görevini başlatır.\nDikkat: Legion Hulks (60, nadir elitler) {area:16866} kamplarında ağır adımlarla dolaşır: onlardan uzak dur. {npc:255183} (61, nadir) güney şenlik ateşinin kuzeyindeki kampta dolaşır: ondan uzak dur.\nDikkat: iblislerin arasında Doomguards (elitler, 58-59) durur ve {npc:267439} (elit, 61) kampta dolaşır: tazıları ve nöbetçileri onlardan uzağa, kendine çek."
-	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "",
+	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "{area:16866} içinden batıya doğru geri ilerle: Felguard Sentinel'ler ve Defiling Hound'lar her yerdedir, özü tazılar taşır ve Horde üssünün enkazı (tel, hurda ve gübre) her tarafa saçılmıştır. Yol üstünde iki kamp ateşini yak, ortadaki Horde kulesini keşfet, kulenin batısından Azgalor'un küllerini al ve terk edilmiş malzemeleri topla; birkaçı {npc:259695}'ın hemen kuzeybatısında, kalanı batı yarısındadır: {npc:259695}'ın bir iblis üzerinde kullanılan kürk tutamı, sen onları alırken iblisin dikkatini dağıtır.\nHorde: buradaki iblisler {npc:265788} için Scraps of Horde Heraldry de düşürür, eski {item:253249} güney kamp ateşinin kuzeyindeki kampta durur (çevresindeki Felguard Sentinel'leri tek tek çek) ve kampın doğu kenarındaki {object:656786}, {quest:96998} görevini başlatır.\nDikkat: Legion Hulk'lar (60, nadir elit) {area:16866} kamplarında dolaşır: onlara mesafe bırak. {npc:255183} (61, nadir) güney kamp ateşinin kuzeyindeki kampta yürür: ondan uzak dur.\nDikkat: iblislerin arasında Doomguard'lar (elit, 58-59) durur ve {npc:267439} (elit, 61) kampta yürür: tazıları ve sentinel'leri onlardan uzağa, kendine çek.",
 	["light it"] = "yak",
 	["scout the Horde tower"] = "Horde kulesini keşfet",
 	-- {object:656786} Troll Remains · {quest:96998} Tribal Colors · {npc:244511} Zet'gan · {area:16848} Elderwild
@@ -670,9 +670,9 @@ return {
 
 	-- Step 146: Blind Vengeance
 	-- {npc:252457} Mazzogore
-	["South-west to the Horde Mage Tower, on the way to {npc:252457}: climb to the top floor to signal the attack.\nCareful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly."] = "",
+	["South-west to the Horde Mage Tower, on the way to {npc:252457}: climb to the top floor to signal the attack.\nCareful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly."] = "{npc:252457} yolunda, güneybatıdaki Horde Mage Tower'a git: saldırı işaretini vermek için en üst kata çık.\nDikkat: kulenin dibinde Doomguard'lar (elit, 58-59) devriye gezer: onları çekmeden içeri sız.",
 	-- plural, as words: Explosive Runeshards = {item:276145} Explosive Runeshard
-	["Explosive Runeshards detonated"] = "",
+	["Explosive Runeshards detonated"] = "Patlatılan Explosive Runeshard'lar",
 
 	-- Step 147: Mazzogore
 	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
@@ -685,7 +685,7 @@ return {
 
 	-- Step 149: Maerion Thaelemaches
 	-- {area:16866} Dae'gun · {npc:267097} Maerion Thaelemaches · {npc:259695} Renalard
-	["East back across {area:16866} to {npc:267097} before heading south to {npc:259695}."] = "",
+	["East back across {area:16866} to {npc:267097} before heading south to {npc:259695}."] = "Güneye, {npc:259695}'a gitmeden önce {area:16866} üzerinden doğuya, {npc:267097}'a geri dön.",
 
 	-- Step 150: Renalard
 	-- {npc:259695} Renalard
@@ -758,7 +758,7 @@ return {
 
 	-- Step 169: Tiala Whitemane
 	-- {area:16849} Summit of Eternity · {npc:40833} Tiala Whitemane · {npc:254915} Thisalee Crow
-	["Back up to the {area:16849}: {npc:40833} waits indoors next to {npc:254915}."] = "",
+	["Back up to the {area:16849}: {npc:40833} waits indoors next to {npc:254915}."] = "{area:16849}'ye geri çık: {npc:40833}, içeride {npc:254915}'un yanında bekler.",
 
 	-- Step 170: Thisalee Crow
 	-- {npc:254915} Thisalee Crow · {npc:40833} Tiala Whitemane
@@ -766,26 +766,26 @@ return {
 
 	-- Step 171: Cleansing Winds
 	-- plural, as words: Mountain Squallclimbers = {npc:249491} Mountain Squallclimber · Wildbreath Chimaeroks = {npc:249490} Wildbreath Chimaerok
-	["Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north."] = "",
+	["Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north."] = "Summit kampının doğusundaki yamaçlarda Mountain Squallclimber'ları (seviye 58), Blackthorne kamplarının batısında ve güneybatısında Wildbreath Chimaerok'ları (seviye 58) avla; kuzeydeki Blackthorne tarikatçılarından ve elitlerinden uzak dur.",
 
 	-- Step 173: Arch Absolution
 	-- {npc:264795} Marn Euhorn
-	["Ride north-east to Archimonde's remains and let {npc:264795}'s incense ward the air around them, keeping west of the Blackthorne elites."] = "",
+	["Ride north-east to Archimonde's remains and let {npc:264795}'s incense ward the air around them, keeping west of the Blackthorne elites."] = "Kuzeydoğuya, Archimonde'un kalıntılarına git ve {npc:264795}'un tütsüsünün çevrelerindeki havayı korumasını sağla; Blackthorne elitlerinin batısında kal.",
 
 	-- Step 176: The Blackthorne camps
 	["The Blackthorne camps"] = "Blackthorne kampları",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
 	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Blackthorne tarikatçıları Summit'in kuzeydoğusundaki yamaçlarda kamp kurmuştur (60. seviye; aralarında elit Outrunners, Priests ve bir Courier de var: dikkatli çek). Onlara liderlik eden elit (60. seviye) {npc:260674} aralarında durur: ona dokunma. Elit bir kimera (61. seviye) olan Ghansurok da kampların kuzeyindeki sırtta dolaşır.\n{npc:40833}'in asası bir Pact üyesinin korumasını kaldırır; Cultists ve Adepts de Thisalee için sayılır. Kris hançerini Cultists, asayı Adepts taşır; diken tohumları oradaki ormanda bulunur, hipogriflerle kimeralar da çevredeki bütün yamaçlarda dolaşır. Kayıtlarımızda henüz tamamlanmadı: burada bir şey yanlışsa bize bildir."
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "",
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "Blackthorne tarikatçıları Summit'in kuzeydoğusundaki yamaçlarda kamp kurmuş (seviye 60; aralarında elit Outrunner'lar, Priest'ler ve bir Courier var: dikkatli çek). Onlara önderlik eden elit {npc:260674} (seviye 60) aralarında durur: ona dokunma. Elit bir chimaera olan Ghansurok da (seviye 61) kampların kuzeyindeki sırtta dolaşır.\n{npc:40833}'in asası bir Pact üyesinin korumasını kaldırır; Cultist'ler ve Adept'ler Thisalee için de sayılır. Kris'i Cultist'ler, asayı Adept'ler taşır; diken tohumları da oradaki ormandadır.",
 
 	-- Step 177: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp
 	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Blackthorne tarikatçıları Summit'in kuzeydoğusundaki yamaçlarda kamp kurmuştur (60. seviye; aralarında elit Outrunners, Priests ve bir Courier de var: dikkatli çek). Onlara liderlik eden elit (60. seviye) {npc:260674} aralarında durur: ona dokunma. Elit bir kimera (61. seviye) olan Ghansurok da kampların kuzeyindeki sırtta dolaşır.\nKris hançerini Cultists, asayı Adepts taşır; diken tohumları oradaki ormanda bulunur, hipogriflerle kimeralar da çevredeki bütün yamaçlarda dolaşır. Kayıtlarımızda henüz tamamlanmadı: burada bir şey yanlışsa bize bildir."
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "",
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "Blackthorne tarikatçıları Summit'in kuzeydoğusundaki yamaçlarda kamp kurmuş (seviye 60; aralarında elit Outrunner'lar, Priest'ler ve bir Courier var: dikkatli çek). Onlara önderlik eden elit {npc:260674} (seviye 60) aralarında durur: ona dokunma. Elit bir chimaera olan Ghansurok da (seviye 61) kampların kuzeyindeki sırtta dolaşır.\nKris'i Cultist'ler, asayı Adept'ler taşır; diken tohumları da oradaki ormandadır.",
 
 	-- Step 180: Fly to Everlook
 	-- {area:2255} Everlook · {npc:41861} Fayran Elthas
-	["Hearth back to {area:2255} (still bound from the start of this guide), or fly there with {npc:41861}."] = "",
+	["Hearth back to {area:2255} (still bound from the start of this guide), or fly there with {npc:41861}."] = "Hearthstone ile {area:2255}'a dön (bu rehberin başından beri orada bağlı) ya da {npc:41861} ile oraya uç.",
 
 	-- Step 181: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:1452} Winterspring

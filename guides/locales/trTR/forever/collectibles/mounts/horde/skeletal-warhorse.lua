@@ -39,7 +39,7 @@ return {
 	["{item:18791}, 200g"] = "{item:18791}, 200g",
 	-- {npc:276793} Ochre Skeletal Warhorse · {quest:99211} An Epic Ride · {npc:4731} Zachariah Post
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "",
+	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "{npc:276793}, yukarıdaki {quest:99211} görevindeki bedava seçeneklerden biridir ({npc:4731}'un onu 200 altına da satıp satmadığı verilerde henüz doğrulanmadı). Forever'ın yeni 40. seviye Green, Dark ve Purple Skeletal Horse'larının henüz bilinen bir kaynağı yok.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:265653} (60. seviye) için henüz bilinen bir kaynak yok.",

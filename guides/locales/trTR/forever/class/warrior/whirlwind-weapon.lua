@@ -40,12 +40,12 @@ return {
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains · {area:271} Southshore
-	["{npc:6176} camps by ruins on the east bank of the river that runs past {area:272}, a short walk north-east of the town, just over the border in {zone:1416}; his cauldron stands beside him. Horde: fly to {area:272}. Alliance: fly to {area:271} and go north along the river; {area:272}'s guards are level 42 elites, so keep away from the town."] = "",
+	["{npc:6176} camps by ruins on the east bank of the river that runs past {area:272}, a short walk north-east of the town, just over the border in {zone:1416}; his cauldron stands beside him. Horde: fly to {area:272}. Alliance: fly to {area:271} and go north along the river; {area:272}'s guards are level 42 elites, so keep away from the town."] = "{npc:6176}, {area:272}'in yanından geçen nehrin doğu kıyısındaki harabelerin yanında, kasabanın kısa bir yürüyüş kuzeydoğusunda, {zone:1416} sınırının hemen ötesinde kamp kurmuş; kazanı yanındadır. Horde: {area:272}'e uç. Alliance: {area:271}'a uç ve nehir boyunca kuzeye git; {area:272}'in muhafızları 42. seviye elittir, bu yüzden kasabadan uzak dur.",
 
 	-- Step 9: Cyclonian
 	-- {quest:1712} Cyclonian · {item:6929} Bath'rah's Parchment · {item:3357} Liferoot · {item:6851} Essence of the Exile
 	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
-	["Accepting {quest:1712} gives you {item:6929}, the list of what he needs: 8 {item:3357}, 30 Bloodscalp Tusks and the {item:6851} from his cauldron. The cauldron's {item:6851} is not a quest you take: it never shows in your quest log. Come back with its charms and hand them in at the cauldron."] = "",
+	["Accepting {quest:1712} gives you {item:6929}, the list of what he needs: 8 {item:3357}, 30 Bloodscalp Tusks and the {item:6851} from his cauldron. The cauldron's {item:6851} is not a quest you take: it never shows in your quest log. Come back with its charms and hand them in at the cauldron."] = "{quest:1712} görevini kabul edince ihtiyaçlarının listesi olan {item:6929} sana verilir: 8 {item:3357}, 30 Bloodscalp Tusk ve kazanından alınan {item:6851}. Kazanın {item:6851}'i aldığın bir görev değildir: görev günlüğünde hiç görünmez. Tılsımlarıyla geri dön ve kazanda teslim et.",
 
 	-- Step 10: Liferoot
 	-- {item:3357} Liferoot · {zone:1437} Wetlands · {zone:1417} Arathi Highlands · {zone:1434} Stranglethorn Vale · {npc:1302} Bernard Gump · {npc:1313} Maria Lumere · {zone:1453} Stormwind · {npc:844} Antonio Perelli · {area:460} Sun Rock Retreat · {zone:1441} Thousand Needles

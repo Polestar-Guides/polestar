@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Grubthor
 	-- {npc:14477} Grubthor · {zone:1451} Silithus · {area:2744} Hive'Regal
-	["{npc:14477} is a rare level 58 sandworm in southern {zone:1451}, patrolling the sands near {area:2744} where level 59-60 elite silithids roam. Watch your pulls around the hive. In Classic data {npc:14477} takes many hours to come back after a kill, so check the spot whenever you pass through southern {zone:1451} rather than camping."] = "",
+	["{npc:14477} is a rare level 58 sandworm in southern {zone:1451}, patrolling the sands near {area:2744} where level 59-60 elite silithids roam. Watch your pulls around the hive. In Classic data {npc:14477} takes many hours to come back after a kill, so check the spot whenever you pass through southern {zone:1451} rather than camping."] = "{npc:14477}, güney {zone:1451}'ta nadir bir 58. seviye kum solucanıdır; 59-60. seviye elit silithid'lerin dolaştığı {area:2744} yakınındaki kumlarda devriye gezer. Kovanın çevresinde çekişlerine dikkat et. Classic verilerinde {npc:14477}'un öldürüldükten sonra geri gelmesi saatler sürer, bu yüzden kamp kurmak yerine güney {zone:1451}'tan her geçişinde noktaya bak.",
 	-- {npc:14477} Grubthor · {zone:1451} Silithus
-	["{npc:14477}, south {zone:1451}"] = "",
+	["{npc:14477}, south {zone:1451}"] = "{npc:14477}, güney {zone:1451}",
 }

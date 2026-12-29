@@ -8,8 +8,8 @@
 return {
 	-- Guide
 	-- {area:2057} Scholomance · {item:20134} Skyfury Helm
-	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "",
-	["200 faction reputation"] = "",
+	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "60. seviyede fraksiyon itibarı ve XP için bir {area:2057} dövüşü; {item:20134} Forever'da kaldırılmış olabilir.",
+	["200 faction reputation"] = "200 fraksiyon itibarı",
 
 	-- Step 1: Sagorne Creststrider
 	-- {npc:13417} Sagorne Creststrider · {object:172957} Valley of Wisdom
@@ -18,7 +18,7 @@ return {
 	-- Step 2: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond
 	-- plural, as words: Forlorn Caverns = {object:32383} Forlorn Cavern
-	["At 58 {npc:258098}, the shaman trainer in the Forlorn Caverns of Ironforge, asks for two rare diamonds: an {item:12800} and a {item:18335}."] = "",
+	["At 58 {npc:258098}, the shaman trainer in the Forlorn Caverns of Ironforge, asks for two rare diamonds: an {item:12800} and a {item:18335}."] = "58. seviyede, Ironforge'un Forlorn Cavern bölümündeki shaman eğitmeni {npc:258098} iki nadir elmas ister: bir {item:12800} ve bir {item:18335}.",
 
 	-- Step 3: Two diamonds
 	["Two diamonds"] = "İki elmas",
@@ -34,7 +34,7 @@ return {
 
 	-- Step 5: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {object:32381} Forlorn Caverns · {item:18746} Divination Scryer · {area:2057} Scholomance
-	["Hand in the diamonds to {npc:258098} in the {object:32381}; he hands you the {item:18746} for {area:2057}."] = "",
+	["Hand in the diamonds to {npc:258098} in the {object:32381}; he hands you the {item:18746} for {area:2057}."] = "Elmasları {object:32381}'daki {npc:258098}'a teslim et; sana {area:2057} için {item:18746}'ı verir.",
 
 	-- Step 6: The Great Ossuary
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:18746} Divination Scryer · {object:179746} The Great Ossuary · {npc:14516} Death Knight Darkreaver · {spell:686} Shadow Bolt · {spell:6958} Blood Leech
@@ -47,7 +47,7 @@ return {
 
 	-- Step 8: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {item:20134} Skyfury Helm
-	["{npc:258098}: experience and reputation; the {item:20134} may be gone"] = "",
+	["{npc:258098}: experience and reputation; the {item:20134} may be gone"] = "{npc:258098}: XP ve itibar; {item:20134} kaldırılmış olabilir",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["200 Horde reputation"] = "200 Horde itibarı",

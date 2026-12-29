@@ -19,7 +19,7 @@ return {
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
 	-- was: ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602}, Tirisfal'ın batısındaki yarların üzerinde, {area:156} çiftliğinin kuzeybatısındadır: {zone:1458}'den çık ve {area:159}'i geçerek batıya giden yolu izle. {npc:246378} kalenin içinde, üst kattadır."
-	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "",
+	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "{area:16602}, batı Tirisfal'da, {area:156}'ın kuzeybatısındaki kayalıklardadır: {zone:1458}'den çık ve yolu batıya, {area:159}'i geçerek izle. Güney kapısından gir; {npc:246378} kalenin içinde, üst kattadır.",
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse

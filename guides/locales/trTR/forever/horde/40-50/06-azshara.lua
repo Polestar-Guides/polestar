@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1444} Feralas · {zone:1446} Tanaris · {zone:1449} Un'Goro Crater
-	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "",
+	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "Önce {zone:1454} ve {zone:1456}, sonra {zone:1444} ve {zone:1446} üzerinden {zone:1449}'e.",
 
 	-- Step 1: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -28,7 +28,7 @@ return {
 	-- Step 5: Orgrimmar
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:4300} Bone-Bladed Weapons · {zone:1456} Thunder Bluff · {zone:1444} Feralas
 	-- was: ["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1447}."] = "{object:172959} içinde, en yüksek binalarından birinin üst katındaki {npc:8659} sonrası için {quest:4300} görevini veriyor; ardından {zone:1447} bölgesine gitmeden önce sınıf eğitmenine uğra."
-	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "",
+	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "{object:172959}'daki en yüksek binalardan birinin üst katında bulunan {npc:8659}, sonrası için {quest:4300} görevini verir; ardından {zone:1456} ve {zone:1444} için ayrılmadan önce sınıf eğitmenine uğra.",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}, {object:172959} içinde, üst katta",
 
@@ -38,7 +38,7 @@ return {
 
 	-- Step 7: Zilzibin Drumlore
 	-- {quest:4494} March of the Silithid · {npc:7010} Zilzibin Drumlore
-	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "",
+	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "{quest:4494} 50. seviye ister: Drag'daki {npc:7010}, o seviyeden itibaren verir.",
 
 	-- Step 8: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -60,11 +60,11 @@ return {
 
 	-- Step 11: Melor Stonehoof
 	-- {area:1641} Hunter Rise · {item:5811} Frostmaw's Mane · {npc:3441} Melor Stonehoof · {area:1099} Camp Mojache
-	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "",
+	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "{area:1641}'da: {area:1099}'ye uçmadan önce {item:5811}'i {npc:3441}'a teslim et.",
 
 	-- Step 12: Melor Stonehoof: Deadmire
 	-- {item:5945} Deadmire's Tooth · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise
-	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "",
+	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "{item:5945}'u {area:1641}'daki {npc:3441}'a teslim et.",
 
 	-- Step 13: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
@@ -76,15 +76,15 @@ return {
 	-- {npc:8115} Witch Doctor Uzer'i
 	["{npc:8115}, if you don't carry it yet: the materials come on this loop"] = "{npc:8115}, henüz üzerinde yoksa: malzemeler bu turda gelir",
 	-- {npc:7776} Talo Thornhoof · {zone:1448} Felwood · {area:1099} Camp Mojache
-	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "",
+	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "{npc:7776}: ayılar ve kurtlar {zone:1448}'dadır (50-60/02), 50-60/03'ün {area:1099} durağında teslim edilir",
 	-- {npc:7776} Talo Thornhoof
 	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "{npc:7776}: Northspring harpy'leri, bu turun en ucunda",
 
 	-- Step 16: Jangdor Swiftstrider: Improved Quality
 	-- {npc:7854} Jangdor Swiftstrider · {area:1099} Camp Mojache · {quest:7734} Improved Quality
-	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "",
+	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "{area:1099}'nin içindeki {npc:7854}, kıyıdan dönerkenki Rage Scar yetileri için {quest:7734} görevini sunar.",
 	-- {npc:7854} Jangdor Swiftstrider
-	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "",
+	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "{npc:7854}, içeride: bu döngüde Rage Scar yetileri",
 
 	-- Step 17: Talo Thornhoof
 	-- {quest:3062} Dark Heart · {npc:8075} Edana Hatetalon
@@ -170,17 +170,17 @@ return {
 	["{npc:5594}, inside"] = "{npc:5594}, içeride",
 
 	-- Step 38: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Sprinkle",
 
 	-- Step 39: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley · {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "",
+	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976}'ın Auction House'u Un'Goro'dan önceki son Auction House'tur. {npc:7876}'in {quest:3362} görevini ve {npc:11758}'in {quest:5863} görevini, güneye, Un'Goro'ya giderken yapmadan hemen önce şimdi al. Orada {npc:9623} (Chasing {npc:9623}), eskortundan önce bir {skill:202} eşyası olan {item:10561} ister: o zinciri istiyorsan burada bir tane satın al.",
 	-- {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley
-	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "",
+	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "{npc:7876}, wind rider ustasının yanında: Un'Goro yolunda {quest:3362}",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "Wind rider ustasının yanında {npc:7876}",
 	-- {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {area:1938} Broken Pillar
-	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "",
+	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "{npc:11758}: {quest:5863}, {area:1938}'ın güneyinde",
 
 	-- Step 40: The Egg-O-Matic
 	-- {object:142071} Egg-O-Matic

@@ -50,7 +50,7 @@ return {
 	["The skeletal turtle"] = "İskelet kaplumbağa",
 	-- {item:12289} Sea Turtle Remains · {npc:10219} Gwennyth Bly'Leggonde
 	-- plural, as words: Darkshore Threshers = {npc:2185} Darkshore Thresher · Thresher Eyes = {item:5412} Thresher Eye
-	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "",
+	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "{item:12289} için iskelenin batısına yüz ve {npc:10219}'a teslim etmeden önce iskele açığındaki sığ sularda Thresher Eye'lar için Darkshore Thresher'ları öldür.",
 	-- {item:12289} Sea Turtle Remains
 	["{item:12289}, on the beach west of the docks; underwater"] = "{item:12289}, rıhtımların batısındaki sahilde; su altında",
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
@@ -117,7 +117,7 @@ return {
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
 	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802}, {area:2361} içindeki binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:11802} Dendrite Starblaze
-	["{npc:11802}: the welcome from Sheldras"] = "",
+	["{npc:11802}: the welcome from Sheldras"] = "{npc:11802}: Sheldras'ın selamı",
 
 	-- Step 20: Trial of the Lake
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:656} Lake Elune'ara · {area:2362} Shrine of Remulos · {npc:11799} Tajarri · {quest:29} Trial of the Lake · {area:442} Auberdine
@@ -135,7 +135,7 @@ return {
 	-- Step 21: Moonstalkers on the way
 	["Moonstalkers on the way"] = "Yoldaki Moonstalker'lar",
 	-- {area:456} Cliffspring River · {quest:1002} Buzzbox 323
-	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "",
+	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "Moonstalker'lar (14-15) önündeki döngünün tepelerinde ve sonundaki {area:456} çevresinde dolaşır: dişlerini {quest:1002}'e giderken topla.",
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
 	["Moonstalker Fangs"] = "Moonstalker Fangs",
 
@@ -167,7 +167,7 @@ return {
 	-- Step 26: Buzzbox 323
 	-- {quest:1002} Buzzbox 323 · {quest:1003} Buzzbox 525
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
-	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "",
+	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "{quest:1002}, şelalenin üstündeki tepededir. Kalan Moonstalker Fang'ları nehrin çevresinde tamamla ve sonraki güney döngüsü için {quest:1003}'i al.",
 
 	-- Step 28: Auberdine
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
@@ -193,10 +193,10 @@ return {
 	-- Step 32: The Tower of Althalaxx
 	-- {npc:3661} Balthule Shadowstrike · {zone:1440} Ashenvale · {npc:3660} Athrikus Narassin
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic · Dark Strand Voidcallers = {npc:2337} Dark Strand Voidcaller
-	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "",
+	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "Buzzbox 323'ün doğusunda {npc:3661}, Dark Strand Fanatic'lerin arasında kulenin dibinde saklanır. {zone:1440}'deki Delgren için verdiği mektubu sakla.\nDikkat: voidwalker'larıyla Dark Strand Voidcaller'lar (28-29) ve {npc:3660} (31) kulenin içindedir: Fanatic'ler için kulenin altındaki güneybatı yamacında kal ve üst kuleden iyice uzak dur.",
 	-- {item:5348} Worn Parchment
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic
-	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "",
+	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "{item:5348}: güneybatıdaki dip yamacında Dark Strand Fanatic'ler",
 
 	-- Step 33: The cave and the Den Mother
 	-- {npc:6788} Den Mother

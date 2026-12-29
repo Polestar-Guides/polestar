@@ -17,44 +17,44 @@ return {
 	["the {object:2076} beside {npc:2519}: {quest:1261}, for {npc:4791} in {area:496} on the Dustwallow guide, where the crabs drop the pendant"] = "{npc:2519}'in yanındaki {object:2076}: {quest:1261} görevi, Dustwallow rehberinde {area:496} köyündeki {npc:4791} için; kolyeyi orada yengeçler düşürüyor",
 	-- {npc:2464} Commander Aggro'gosh
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["{npc:2464}: Lashtail Raptors"] = "",
+	["{npc:2464}: Lashtail Raptors"] = "{npc:2464}: Lashtail Raptor'lar",
 	-- {npc:2465} Far Seer Mok'thardin · {quest:570} Mok'thardin's Enchantment
-	["{npc:2465}: {quest:570} (deferred from 30-40/03 to run on-level)"] = "",
+	["{npc:2465}: {quest:570} (deferred from 30-40/03 to run on-level)"] = "{npc:2465}: {quest:570} (kendi seviyende yapılsın diye 30-40/03'ten ertelendi)",
 	-- {npc:2519} Kin'weelay · {quest:596} Bloody Bone Necklaces
-	["{npc:2519}: {quest:596} (deferred from 30-40/03 to run on-level)"] = "",
+	["{npc:2519}: {quest:596} (deferred from 30-40/03 to run on-level)"] = "{npc:2519}: {quest:596} (kendi seviyende yapılsın diye 30-40/03'ten ertelendi)",
 	-- {npc:1148} Nerrist · {quest:97453} Weed Whacked
-	["{npc:1148}: {quest:97453} (deferred from 30-40/03 to run on-level)"] = "",
+	["{npc:1148}: {quest:97453} (deferred from 30-40/03 to run on-level)"] = "{npc:1148}: {quest:97453} (kendi seviyende yapılsın diye 30-40/03'ten ertelendi)",
 
 	-- Step 3: Kin'weelay: The Gurubashi Legends of Old
 	-- {npc:2519} Kin'weelay · {quest:95748} The Gurubashi Legends of Old
-	["{npc:2519}: {quest:95748}, in Zul'Kunda"] = "",
+	["{npc:2519}: {quest:95748}, in Zul'Kunda"] = "{npc:2519}: {quest:95748}, Zul'Kunda'da",
 
 	-- Step 4: Lashtail Raptors
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["Lashtail Raptors"] = "Lashtail Raptor'lar",
 	-- {object:3202} Grom'gol · {npc:2464} Commander Aggro'gosh · {npc:715} Hemet Nesingwary
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["Just north of {object:3202}: Lashtail Raptors (35-36) hunt the jungle clearings and count for both {npc:2464} and {npc:715}."] = "",
+	["Just north of {object:3202}: Lashtail Raptors (35-36) hunt the jungle clearings and count for both {npc:2464} and {npc:715}."] = "{object:3202}'un hemen kuzeyinde: Lashtail Raptor'lar (35-36) orman açıklıklarında avlanır ve hem {npc:2464} hem {npc:715} için sayılır.",
 
 	-- Step 5: Nesingwary's camp: Raptor Mastery
 	-- {quest:195} Raptor Mastery
-	["Nesingwary's camp: {quest:195}"] = "",
+	["Nesingwary's camp: {quest:195}"] = "Nesingwary'nin kampı: {quest:195}",
 	["Head north up the road; the hunters camp on the hill above the river."] = "Yoldan kuzeye git; avcılar nehrin üstündeki tepede kamp kurmuş.",
 
 	-- Step 6: Nesingwary's camp
 	["Nesingwary's camp"] = "Nesingwary'nin kampı",
 	-- {object:3202} Grom'gol
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["Take Hemet's next raptor hunt for the Jungle Stalkers south of {object:3202} later on this loop."] = "",
+	["Take Hemet's next raptor hunt for the Jungle Stalkers south of {object:3202} later on this loop."] = "Bu döngünün ilerisinde {object:3202}'un güneyindeki Jungle Stalker'lar için Hemet'in sonraki raptor avını al.",
 
 	-- Step 7: Sir S. J. Erlgadin
 	-- {npc:718} Sir S. J. Erlgadin · {object:3202} Grom'gol
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718}: Shadowmaw Panthers (37-38) east of {object:3202}"] = "",
+	["{npc:718}: Shadowmaw Panthers (37-38) east of {object:3202}"] = "{npc:718}: {object:3202}'un doğusundaki Shadowmaw Panther'lar (37-38)",
 
 	-- Step 8: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
-	["{npc:717}: {npc:729} (37) on the hilltop just south-west of camp"] = "",
+	["{npc:717}: {npc:729} (37) on the hilltop just south-west of camp"] = "{npc:717}: kampın hemen güneybatısındaki tepenin üstünde {npc:729} (37)",
 
 	-- Step 9: Nesingwary's camp
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Rotanın buraya önceki ziyaretinde bunu kaçırdın: şimdi ilk sırada. Kısa sürer ve sonraki görevleri açar.",
@@ -85,126 +85,126 @@ return {
 
 	-- Step 16: Wendel Mathers
 	-- {npc:218230} Wendel Mathers
-	["Head east from Nesingwary's camp into the north-east Kurzen Compound: {npc:218230} sits in a cage at 44.2,8.0."] = "",
+	["Head east from Nesingwary's camp into the north-east Kurzen Compound: {npc:218230} sits in a cage at 44.2,8.0."] = "Nesingwary'nin kampından doğuya, kuzeydoğu Kurzen Compound'a git: {npc:218230}, 44.2,8.0'daki kafestedir.",
 	-- {npc:218230} Wendel Mathers
-	["{npc:218230}, caged in Kurzen Compound"] = "",
+	["{npc:218230}, caged in Kurzen Compound"] = "{npc:218230}, Kurzen Compound'da kafeste",
 
 	-- Step 17: Kurzen Compound: Compound Cage Key
 	-- {item:216616} Compound Cage Key
-	["Kurzen Compound: {item:216616}"] = "",
+	["Kurzen Compound: {item:216616}"] = "Kurzen Compound: {item:216616}",
 	-- {npc:813} Colonel Kurzen · {npc:218230} Wendel Mathers · {item:216616} Compound Cage Key
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
-	["Work the Kurzen Subchiefs and Elites (35-38) inside the cave on the east side of the compound (entrance at 46.1,8.0, staying south of {npc:813}) for {npc:218230}'s {item:216616}, pulling one at a time."] = "",
+	["Work the Kurzen Subchiefs and Elites (35-38) inside the cave on the east side of the compound (entrance at 46.1,8.0, staying south of {npc:813}) for {npc:218230}'s {item:216616}, pulling one at a time."] = "{npc:218230}'ın {item:216616}'i için kampın doğu tarafındaki mağarada (girişi 46.1,8.0; {npc:813}'in güneyinde kal) Kurzen Subchief ve Elite'leri (35-38) tek tek çekerek öldür.",
 	-- {item:216616} Compound Cage Key
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
-	["{item:216616}, from Kurzen Subchiefs and Elites"] = "",
+	["{item:216616}, from Kurzen Subchiefs and Elites"] = "{item:216616}, Kurzen Subchief ve Elite'lerden",
 
 	-- Step 18: Kurzen Compound: Fighter's Uniform
-	["Kurzen Compound: Fighter's Uniform"] = "",
+	["Kurzen Compound: Fighter's Uniform"] = "Kurzen Compound: Fighter's Uniform",
 	-- {npc:218230} Wendel Mathers · {item:216617} Kurzen Fighter's Uniform · {item:4629} Supply Crate
-	["Loot {npc:218230}'s {item:216617} from the {item:4629} at 49.5,7.8, then bring both back to his cage."] = "",
+	["Loot {npc:218230}'s {item:216617} from the {item:4629} at 49.5,7.8, then bring both back to his cage."] = "{npc:218230}'ın {item:216617}'unu 49.5,7.8'deki {item:4629}'ten al, sonra ikisini de kafesine geri getir.",
 	-- {item:216617} Kurzen Fighter's Uniform · {object:424002} Kurzen Supply Crate
-	["{item:216617}, from {object:424002}"] = "",
+	["{item:216617}, from {object:424002}"] = "{item:216617}, kaynak: {object:424002}",
 	-- {npc:218230} Wendel Mathers · {quest:97048} Returning to Port · {npc:218229} Captain Aransas · {area:35} Booty Bay
-	["{npc:218230}: {quest:97048}, for {npc:218229} in {area:35}"] = "",
+	["{npc:218230}: {quest:97048}, for {npc:218229} in {area:35}"] = "{npc:218230}: {quest:97048}, {area:35}'deki {npc:218229} için",
 
 	-- Step 19: Sin'Dall
 	-- {npc:729} Sin'Dall
-	["West past Nesingwary's camp: {npc:729} prowls the hilltop just south-west of the camp."] = "",
+	["West past Nesingwary's camp: {npc:729} prowls the hilltop just south-west of the camp."] = "Batıya, Nesingwary'nin kampını geç: {npc:729}, kampın hemen güneybatısındaki tepenin üstünde dolaşır.",
 
 	-- Step 21: Zul'Kunda: Fall of Gurubashi
 	-- {object:52} Fall of Gurubashi
-	["Zul'Kunda: {object:52}"] = "",
+	["Zul'Kunda: {object:52}"] = "Zul'Kunda: {object:52}",
 	-- {object:52} Fall of Gurubashi
-	["Head west to the southern edge of Zul'Kunda (22.9,12.1) for the {object:52} tablet, clear of the deeper temple."] = "",
+	["Head west to the southern edge of Zul'Kunda (22.9,12.1) for the {object:52} tablet, clear of the deeper temple."] = "{object:52} tableti için batıya, daha içerideki tapınaktan uzakta, Zul'Kunda'nın güney kenarına (22.9,12.1) git.",
 	-- {object:52} Fall of Gurubashi
 	["from the {object:52}, in the ruins"] = "harabelerdeki {object:52} üzerinden",
 
 	-- Step 22: Grom'gol: Lashtail Raptors
 	-- {object:3202} Grom'gol
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["{object:3202}: Lashtail Raptors"] = "",
+	["{object:3202}: Lashtail Raptors"] = "{object:3202}: Lashtail Raptor'lar",
 	-- {object:3202} Grom'gol
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Back south to {object:3202} for the Lashtail and Gurubashi tablet hand-ins, then head out for the reef, Mosh'Ogg and Shadowmaw Panthers."] = "",
+	["Back south to {object:3202} for the Lashtail and Gurubashi tablet hand-ins, then head out for the reef, Mosh'Ogg and Shadowmaw Panthers."] = "Lashtail ve Gurubashi tableti teslimleri için güneye, {object:3202}'a dön, sonra resif, Mosh'Ogg ve Shadowmaw Panther'lar için yola çık.",
 	-- {npc:2464} Commander Aggro'gosh · {object:3202} Grom'gol
-	["{npc:2464}: Mosh'Ogg camp east of {object:3202}"] = "",
+	["{npc:2464}: Mosh'Ogg camp east of {object:3202}"] = "{npc:2464}: {object:3202}'un doğusundaki Mosh'Ogg kampı",
 
 	-- Step 24: Kin'weelay: Locating the Lost City
 	-- {npc:2519} Kin'weelay · {area:104} Vile Reef · {object:3202} Grom'gol
 	-- was: ["{npc:2519}: the cavern entrance under the {area:104}, west of the camp"] = "{npc:2519}: kampın batısında, {area:104} altındaki mağara girişi"
-	["{npc:2519}: the cavern entrance under the {area:104}, west of {object:3202}"] = "",
+	["{npc:2519}: the cavern entrance under the {area:104}, west of {object:3202}"] = "{npc:2519}: {object:3202}'un batısında, {area:104}'in altındaki mağara girişi",
 
 	-- Step 25: Commander Aggro'gosh: Enemies in the Water
 	-- {npc:2464} Commander Aggro'gosh · {quest:95773} Enemies in the Water
-	["{npc:2464}: {quest:95773}, Brinescale naga just off the coast"] = "",
+	["{npc:2464}: {quest:95773}, Brinescale naga just off the coast"] = "{npc:2464}: {quest:95773}, kıyının hemen açığındaki Brinescale nagaları",
 
 	-- Step 26: The Vile Reef
 	-- {quest:95770} Locating the Lost City · {object:3202} Grom'gol · {area:104} Vile Reef
 	-- was: ["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now: the jungle stalkers are south along the coast."] = "{quest:95770} görevi: {object:3202}'un batısında, {area:104} üzerine yüz ve resifteki mağara girişine dal; girişi bulduğunda görev tamamlanıyor. Mağarayı şimdilik bırak: jungle stalker'lar kıyı boyunca güneyde."
-	["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now."] = "",
+	["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now."] = "{quest:95770}: {object:3202}'un batısında, {area:104}'in üzerine yüz ve resifteki mağara girişine dal; görev orayı bulunca tamamlanır. Mağarayı şimdilik bırak.",
 	-- {area:16550} Drowned City
 	["the {area:16550}'s entrance, underwater"] = "{area:16550} girişi, su altında",
 
 	-- Step 27: Enemies in the Water
 	-- {object:3202} Grom'gol
 	-- plural, as words: Brinescale Skirmishers = {npc:262397} Brinescale Skirmisher · Brinescale Tridents = {item:270305} Brinescale Trident
-	["Brinescale Skirmishers off the {object:3202} shore drop Brinescale Tridents.\nCareful: elite Saltscale murlocs patrol the reef further south."] = "",
+	["Brinescale Skirmishers off the {object:3202} shore drop Brinescale Tridents.\nCareful: elite Saltscale murlocs patrol the reef further south."] = "{object:3202} kıyısının açığındaki Brinescale Skirmisher'lar Brinescale Trident düşürür.\nDikkat: elit Saltscale murloc'ları daha güneydeki resifte devriye gezer.",
 
 	-- Step 28: Snapjaw Crocolisks
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
 	["Snapjaw Crocolisks"] = "Snapjaw Crocolisks",
 	-- {npc:2495} Drizzlik
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
-	["East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for {npc:2495}."] = "",
+	["East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for {npc:2495}."] = "Grom'gol'un doğusunda, Snapjaw Crocolisk'ler (35-36) Mosh'Ogg tepelerinin altındaki nehir boyundadır; derilerini {npc:2495} için sakla.",
 
 	-- Step 29: Mosh'Ogg camp, Weeds and Tigresses
-	["Mosh'Ogg camp, Weeds and Tigresses"] = "",
+	["Mosh'Ogg camp, Weeds and Tigresses"] = "Mosh'Ogg kampı, Weed'ler ve Tigress'ler",
 	-- {object:3202} Grom'gol
 	-- plural, as words: Carnivorous Weeds = {npc:269175} Carnivorous Weed · Mosh'Ogg Brutes = {npc:1142} Mosh'Ogg Brute · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Clear the eastern {object:3202} hills in one loop: Carnivorous Weeds west of Mosh'Ogg, Mosh'Ogg Brutes and Witch Doctors along the outer eastern and southern edges (38.2,30.1 to 36.7,31.9), and Shadowmaw Panthers and Tigresses south-east of {object:3202}."] = "",
+	["Clear the eastern {object:3202} hills in one loop: Carnivorous Weeds west of Mosh'Ogg, Mosh'Ogg Brutes and Witch Doctors along the outer eastern and southern edges (38.2,30.1 to 36.7,31.9), and Shadowmaw Panthers and Tigresses south-east of {object:3202}."] = "Doğudaki {object:3202} tepelerini tek döngüde temizle: Mosh'Ogg'un batısındaki Carnivorous Weed'ler, doğu ve güney dış kenarları boyunca (38.2,30.1 ile 36.7,31.9 arası) Mosh'Ogg Brute ve Witch Doctor'lar, {object:3202}'un güneydoğusundaki Shadowmaw Panther ve Tigress'ler.",
 
 	-- Step 30: Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Shadowmaw Panthers"] = "Shadowmaw Panther'lar",
 	-- {object:3202} Grom'gol
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther · Elder Shadowmaw Panthers = {npc:1713} Elder Shadowmaw Panther
-	["Finish the Shadowmaw Panthers (37-38) in the same hills south-east of {object:3202}. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone."] = "",
+	["Finish the Shadowmaw Panthers (37-38) in the same hills south-east of {object:3202}. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone."] = "{object:3202}'un güneydoğusundaki aynı tepelerde Shadowmaw Panther'ları (37-38) tamamla. Sneak kullanırlar, bu yüzden yalnızca yakınlarındayken görünürler: tek tek çek ve Elder Shadowmaw Panther'lara (42-43) dokunma.",
 
 	-- Step 31: Grom'gol: Mosh'Ogg and Mok'thardin
 	-- {object:3202} Grom'gol
-	["{object:3202}: Mosh'Ogg and Mok'thardin"] = "",
+	["{object:3202}: Mosh'Ogg and Mok'thardin"] = "{object:3202}: Mosh'Ogg ve Mok'thardin",
 	-- {object:3202} Grom'gol · {quest:97453} Weed Whacked · {quest:582} Headhunting
-	["Back to {object:3202} to turn in Mosh'Ogg, {quest:97453} and Mok'thardin, then grab {quest:582} for Zul'Kunda."] = "",
+	["Back to {object:3202} to turn in Mosh'Ogg, {quest:97453} and Mok'thardin, then grab {quest:582} for Zul'Kunda."] = "Mosh'Ogg, {quest:97453} ve Mok'thardin görevlerini teslim etmek için {object:3202}'a dön, sonra Zul'Kunda için {quest:582} görevini al.",
 	-- {npc:2465} Far Seer Mok'thardin · {area:35} Booty Bay
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["{npc:2465}: Jungle Stalkers after {area:35}"] = "",
+	["{npc:2465}: Jungle Stalkers after {area:35}"] = "{npc:2465}: {area:35}'den sonra Jungle Stalker'lar",
 
 	-- Step 34: Zul'Kunda: Bloodscalp Headhunters
 	-- plural, as words: Bloodscalp Headhunters = {npc:671} Bloodscalp Headhunter
-	["Zul'Kunda: Bloodscalp Headhunters"] = "",
+	["Zul'Kunda: Bloodscalp Headhunters"] = "Zul'Kunda: Bloodscalp Headhunter'lar",
 	-- {quest:596} Bloody Bone Necklaces
 	-- plural, as words: Bloodscalp Headhunters = {npc:671} Bloodscalp Headhunter
-	["North-west to the southern edge of Zul'Kunda for Bloodscalp Headhunters and {quest:596}."] = "",
+	["North-west to the southern edge of Zul'Kunda for Bloodscalp Headhunters and {quest:596}."] = "Bloodscalp Headhunter'lar ve {quest:596} için kuzeybatıya, Zul'Kunda'nın güney kenarına.",
 
 	-- Step 35: Nesingwary's camp: Panther Mastery
 	-- {quest:192} Panther Mastery
-	["Nesingwary's camp: {quest:192}"] = "",
+	["Nesingwary's camp: {quest:192}"] = "Nesingwary'nin kampı: {quest:192}",
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Quick stop east at Nesingwary's camp to hand in Shadowmaw Panthers to {npc:718}."] = "",
+	["Quick stop east at Nesingwary's camp to hand in Shadowmaw Panthers to {npc:718}."] = "Shadowmaw Panther'ları {npc:718}'e teslim etmek için doğuya, Nesingwary'nin kampına kısaca uğra.",
 
 	-- Step 36: Nesingwary's camp: Bhag'thera
 	-- {npc:728} Bhag'thera
-	["Nesingwary's camp: {npc:728}"] = "",
+	["Nesingwary's camp: {npc:728}"] = "Nesingwary'nin kampı: {npc:728}",
 	-- {npc:718} Sir S. J. Erlgadin · {npc:728} Bhag'thera
-	["{npc:718}: {npc:728} (group)"] = "",
+	["{npc:718}: {npc:728} (group)"] = "{npc:718}: {npc:728} (grup)",
 
 	-- Step 37: Grom'gol Base Camp: Headhunting
 	-- {npc:2497} Nimboya · {quest:584} Bloodscalp Clan Heads · {npc:1061} Gan'zulah · {object:3202} Grom'gol
-	["{npc:2497}: {quest:584} ({npc:1061} 41 waits for 40-50/02's {object:3202} landing at 42.5+)"] = "",
+	["{npc:2497}: {quest:584} ({npc:1061} 41 waits for 40-50/02's {object:3202} landing at 42.5+)"] = "{npc:2497}: {quest:584} ({npc:1061} 41, 40-50/02'nin 42.5+ seviyedeki {object:3202} inişini bekler)",
 	-- {npc:2519} Kin'weelay · {quest:598} Split Bone Necklace
-	["{npc:2519}: {quest:598}, the northern Skullsplitter ruins later in this guide"] = "",
+	["{npc:2519}: {quest:598}, the northern Skullsplitter ruins later in this guide"] = "{npc:2519}: {quest:598}, bu rehberin ilerisinde kuzeydeki Skullsplitter harabeleri",
 
 	-- Step 38: Fly to Booty Bay
 	-- {area:35} Booty Bay
@@ -214,9 +214,9 @@ return {
 
 	-- Step 39: Captain Aransas
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
-	["{npc:218229} stands on the {area:35} docks."] = "",
+	["{npc:218229} stands on the {area:35} docks."] = "{npc:218229}, {area:35} iskelesindedir.",
 	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
-	["{npc:218229}, {area:35} docks"] = "",
+	["{npc:218229}, {area:35} docks"] = "{npc:218229}, {area:35} iskelesi",
 
 	-- Step 40: Drizzlik
 	-- {npc:2495} Drizzlik
@@ -228,7 +228,7 @@ return {
 	-- {area:35} Booty Bay
 	["Gringer, the flight master, waits on {area:35}'s upper deck. The quest givers stand on the boardwalks around the harbour and in the inn."] = "Uçuş ustası Gringer, {area:35}'in üst güvertesinde bekliyor. Görev verenler limanın çevresindeki tahta iskelelerde ve handa duruyor.",
 	-- {npc:2495} Drizzlik · {npc:2635} Elder Saltwater Crocolisk · {object:3202} Grom'gol
-	["{npc:2495}: the {npc:2635} suns on the coast north of {object:3202} (optional)"] = "",
+	["{npc:2495}: the {npc:2635} suns on the coast north of {object:3202} (optional)"] = "{npc:2495}: {npc:2635}, {object:3202}'un kuzeyindeki kıyıda güneşlenir (isteğe bağlı)",
 
 	-- Step 42: Kebok
 	-- {npc:737} Kebok
@@ -245,19 +245,19 @@ return {
 
 	-- Step 44: Krazek: Dream Dust in the Swamp
 	-- {npc:773} Krazek · {item:11176} Dream Dust · {zone:1435} Swamp of Sorrows
-	["{npc:773}, upstairs in the inn, takes Kravel's rumor and wants {item:11176} from the whelps on your way into the {zone:1435}."] = "",
+	["{npc:773}, upstairs in the inn, takes Kravel's rumor and wants {item:11176} from the whelps on your way into the {zone:1435}."] = "Hanın üst katındaki {npc:773}, Kravel'in söylentisini alır ve {zone:1435}'a girerken whelp'lerden {item:11176} ister.",
 	-- {npc:773} Krazek · {quest:1115} The Rumormonger
-	["{npc:773}, upstairs in the inn: {quest:1115}"] = "",
+	["{npc:773}, upstairs in the inn: {quest:1115}"] = "{npc:773}, hanın üst katında: {quest:1115}",
 	-- {npc:773} Krazek · {quest:1116} Dream Dust in the Swamp · {zone:1435} Swamp of Sorrows
-	["{npc:773}: {quest:1116}, from whelps in western {zone:1435}"] = "",
+	["{npc:773}: {quest:1116}, from whelps in western {zone:1435}"] = "{npc:773}: {quest:1116}, batı {zone:1435}'taki whelp'lerden",
 
 	-- Step 45: Krazek: Dream Dust in the Swamp
 	-- {npc:773} Krazek
-	["{npc:773}: catch-up if 1115 was handed in before this guide"] = "",
+	["{npc:773}: catch-up if 1115 was handed in before this guide"] = "{npc:773}: 1115 bu rehberden önce teslim edildiyse eksikleri tamamlama",
 
 	-- Step 46: Krazek: Rumors for Kravel
 	-- {npc:773} Krazek · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1444} Feralas · {zone:1446} Tanaris
-	["{npc:773}, upstairs in the inn, sends word back to {npc:4452} at the {area:2240} (handed in on the {zone:1444} & {zone:1446} guide's raceway stop)."] = "",
+	["{npc:773}, upstairs in the inn, sends word back to {npc:4452} at the {area:2240} (handed in on the {zone:1444} & {zone:1446} guide's raceway stop)."] = "Hanın üst katındaki {npc:773}, {area:2240}'deki {npc:4452}'a haber gönderir ({zone:1444} ve {zone:1446} rehberinin yarış pisti durağında teslim edilir).",
 
 	-- Step 47: Booty Bay
 	-- {npc:4631} Wharfmaster Lozgil
@@ -280,14 +280,14 @@ return {
 	["Jungle Stalkers"] = "Jungle Stalkers",
 	-- {area:35} Booty Bay · {object:3202} Grom'gol · {npc:715} Hemet Nesingwary · {npc:730} Tethis · {quest:196} Raptor Mastery
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["North out of {area:35} and west of the road, the Jungle Stalkers (40-41) hunt the coast south of {object:3202}: take them for both Mok'thardin and {npc:715} in one pass. Pull one at a time and rest between fights.\nCareful: {npc:730}, a level 43 elite raptor, roams among the stalkers: leave him for {quest:196}'s group step."] = "",
+	["North out of {area:35} and west of the road, the Jungle Stalkers (40-41) hunt the coast south of {object:3202}: take them for both Mok'thardin and {npc:715} in one pass. Pull one at a time and rest between fights.\nCareful: {npc:730}, a level 43 elite raptor, roams among the stalkers: leave him for {quest:196}'s group step."] = "{area:35}'den kuzeye çık; yolun batısında Jungle Stalker'lar (40-41) {object:3202}'un güneyindeki kıyıda avlanır: onları tek geçişte hem Mok'thardin hem {npc:715} için öldür. Tek tek çek ve dövüş aralarında dinlen.\nDikkat: 43. seviye elit bir raptor olan {npc:730}, stalker'ların arasında dolaşır: onu {quest:196} görevinin grup adımına bırak.",
 	-- was: ["The naga explorers on the coast south of here (43-44) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 45."] = "Buranın güneyindeki kıyıda bulunan naga kâşifleri (43-44) Bloads ve Mok'thardin için: iki görevi de yaklaşık 45. seviyedeki Stranglethorn durağına kadar elinde tut."
-	["The naga explorers on the coast south of here (42-43) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 43."] = "",
+	["The naga explorers on the coast south of here (42-43) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 43."] = "Buranın güneyindeki kıyıdaki naga kâşifleri (42-43) Bloads ve Mok'thardin içindir: iki görevi de yaklaşık 43. seviyedeki Stranglethorn durağına sakla.",
 
 	-- Step 52: Venture Co. mine
 	["Venture Co. mine"] = "Venture Co. madeni",
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["East of the road, the goblins of the Venture Co. dig at the mine; work the Strip Miners (40-41) on the western slope and leave the level 42 Foremen and Surveyors further inside.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "",
+	["East of the road, the goblins of the Venture Co. dig at the mine; work the Strip Miners (40-41) on the western slope and leave the level 42 Foremen and Surveyors further inside.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "Yolun doğusunda, Venture Co. goblinleri madende kazı yapar; batı yamacındaki Strip Miner'ları (40-41) öldür, daha içerideki 42. seviye Foreman ve Surveyor'lara dokunma.\nDikkat: kampın çevresinde gizlenmiş Shadowmaw Panther ve Stranglethorn Tigress'ler dolaşır.",
 
 	-- Step 53: Foreman Cozzle's house
 	-- {npc:4723} Foreman Cozzle
@@ -295,7 +295,7 @@ return {
 	-- {npc:4723} Foreman Cozzle · {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Agents = {npc:260429} Venture Co. Agent
 	-- was: ["On the way north, a short way east of the road: {npc:4723}'s house stands on the north shore of {area:37}. {npc:4723} (38) carries the key to his footlocker, inside the house; the Venture Co. Agents (39) stand in and around it: pull them one at a time. Then on north-west to Nesingwary's camp."] = "Kuzeye giderken, yolun biraz doğusunda: {npc:4723}'ın evi {area:37} gölünün kuzey kıyısında. {npc:4723} (38), evin içindeki sandığının anahtarını taşıyor; Venture Co. Agent'lar (39) evin içinde ve çevresinde duruyor: tek tek çek. Sonra kuzeybatıya, Nesingwary'nin kampına devam et."
-	["North-east of Grom'gol: {npc:4723}'s house stands on the north shore of {area:37}. {npc:4723} (38) carries the key to his footlocker, inside the house; the Venture Co. Agents (39) stand in and around it: pull them one at a time."] = "",
+	["North-east of Grom'gol: {npc:4723}'s house stands on the north shore of {area:37}. {npc:4723} (38) carries the key to his footlocker, inside the house; the Venture Co. Agents (39) stand in and around it: pull them one at a time."] = "Grom'gol'un kuzeydoğusu: {npc:4723}'ın evi {area:37}'nin kuzey kıyısındadır. {npc:4723} (38), evin içindeki sandığının anahtarını taşır; Venture Co. Agent'lar (39) evin içinde ve çevresindedir: onları tek tek çek.",
 	-- {object:20691} Cozzle's Footlocker
 	["{object:20691}, inside the house"] = "{object:20691}, evin içinde",
 
@@ -303,7 +303,7 @@ return {
 	["Mistvale gorillas"] = "Mistvale gorilleri",
 	-- {area:1737} Mistvale Valley · {quest:348} Stranglethorn Fever · {zone:2548} Riverglades
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["South of Grom'gol into {area:1737}: the Elder Mistvale Gorillas (40-41) roam around Unbagwa and drop both the sinew and the giblets. Any of them can drop a fang: if you will take {quest:348} with a group, keep ten for Unbagwa, whose Mokk (44) waits for your Stranglethorn stop after the {zone:2548}.\nCareful: the Elder Mistvale Gorillas (40-41) stand close together in the valley: pull one at a time."] = "",
+	["South of Grom'gol into {area:1737}: the Elder Mistvale Gorillas (40-41) roam around Unbagwa and drop both the sinew and the giblets. Any of them can drop a fang: if you will take {quest:348} with a group, keep ten for Unbagwa, whose Mokk (44) waits for your Stranglethorn stop after the {zone:2548}.\nCareful: the Elder Mistvale Gorillas (40-41) stand close together in the valley: pull one at a time."] = "Grom'gol'un güneyinden {area:1737}'ye gir: Elder Mistvale Gorilla'lar (40-41) Unbagwa'nın çevresinde dolaşır; hem kirişi hem sakatatı düşürür. Her birinden bir diş düşebilir: {quest:348} görevini bir grupla yapacaksan Unbagwa için on tane sakla; onun Mokk'u (44), {zone:2548}'ten sonraki Stranglethorn durağını bekler.\nDikkat: Elder Mistvale Gorilla'lar (40-41) vadide birbirine yakın durur: tek tek çek.",
 	-- {quest:348} Stranglethorn Fever
 	["Keep fangs from these same elders for Unbagwa ({quest:348}, with a group)."] = "Unbagwa için de aynı yaşlı gorillerden diş sakla ({quest:348}, grupla).",
 
@@ -318,18 +318,18 @@ return {
 	["{npc:737}, upstairs: the tusks come from the Skullsplitters, later on this loop"] = "{npc:737}, üst katta: dişler bu turun ilerisinde Skullsplitter'lardan geliyor",
 	-- {zone:2548} Riverglades
 	-- was: ["MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop at about 45"] = "MacKinley: görevi elinde tut, hayalet korsanlar (43-44) yaklaşık 45. seviyedeki Stranglethorn durağına kalıyor"
-	["MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop after the {zone:2548}"] = "",
+	["MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop after the {zone:2548}"] = "MacKinley: elinde tut, hayalet korsanlar (43-44) {zone:2548}'ten sonraki Stranglethorn durağını bekler",
 	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore · {zone:2548} Riverglades
-	["{npc:2493}: keep it for the {area:43} after the {zone:2548}"] = "",
+	["{npc:2493}: keep it for the {area:43} after the {zone:2548}"] = "{npc:2493}: {zone:2548}'ten sonraki {area:43} için elinde tut",
 	-- {npc:2487} Fleet Master Seahorn · {area:43} Wild Shore · {zone:2548} Riverglades
-	["{npc:2487}: keep it for the {area:43} after the {zone:2548}"] = "",
+	["{npc:2487}: keep it for the {area:43} after the {zone:2548}"] = "{npc:2487}: {zone:2548}'ten sonraki {area:43} için elinde tut",
 	-- {npc:2488} Deeg · {area:43} Wild Shore · {zone:2548} Riverglades
-	["{npc:2488}, on the top floor: keep it for the {area:43} after the {zone:2548}"] = "",
+	["{npc:2488}, on the top floor: keep it for the {area:43} after the {zone:2548}"] = "{npc:2488}, en üst katta: {zone:2548}'ten sonraki {area:43} için elinde tut",
 
 	-- Step 56: "Sea Wolf" MacKinley
-	["\"Sea Wolf\" MacKinley"] = "",
+	["\"Sea Wolf\" MacKinley"] = "\"Sea Wolf\" MacKinley",
 	-- {quest:2872} Stoley's Debt · {npc:2491} Whiskey Slim · {area:35} Booty Bay
-	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40: pick it up now ({npc:2491}'s Lost Grog waits for your next {area:35} stop on 40-50/02)."] = "",
+	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40: pick it up now ({npc:2491}'s Lost Grog waits for your next {area:35} stop on 40-50/02)."] = "En üst kattaki \"Sea Wolf\" MacKinley, 40. seviyeden itibaren {quest:2872} görevini sunar: şimdi al ({npc:2491}'in Lost Grog görevi, 40-50/02'deki sonraki {area:35} durağını bekler).",
 	-- {quest:2872} Stoley's Debt · {zone:1446} Tanaris
 	["MacKinley, on the top floor: {quest:2872}, for Stoley in {zone:1446}"] = "MacKinley, en üst katta: {quest:2872} görevi, {zone:1446} bölgesindeki Stoley için",
 
@@ -354,7 +354,7 @@ return {
 
 	-- Step 61: Zul'Mamwe
 	["Zul'Mamwe"] = "Zul'Mamwe",
-	["Skullsplitter trolls in the ruins drop both tusks and necklaces.\nCareful: pull from the edge and avoid the chief and his two guards to the south."] = "",
+	["Skullsplitter trolls in the ruins drop both tusks and necklaces.\nCareful: pull from the edge and avoid the chief and his two guards to the south."] = "Harabelerdeki Skullsplitter trolleri hem diş hem kolye düşürür.\nDikkat: kenardan çek ve güneydeki şeften ve iki muhafızından kaçın.",
 
 	-- Step 62: Kin'weelay
 	-- {object:3202} Grom'gol
@@ -364,7 +364,7 @@ return {
 	-- {npc:2464} Commander Aggro'gosh · {npc:256418} Krom'rosh · {area:16743} Rog'mar · {zone:2548} Riverglades
 	["{npc:2464}: for {npc:256418} in {area:16743}, the {zone:2548}' Horde fort, in the next guide"] = "{npc:2464}: sonraki rehberde, {zone:2548} bölgesindeki Horde kalesi {area:16743}'daki {npc:256418} için",
 	-- {quest:584} Bloodscalp Clan Heads · {quest:570} Mok'thardin's Enchantment · {quest:621} Zanzil's Secret · {npc:737} Kebok · {area:35} Booty Bay · {zone:2548} Riverglades
-	["Keep {quest:584} (584), {quest:570}, {quest:621} and {npc:737}'s tusks: Zul'Kunda's chiefs (41), Zanzil's camps, the naga coast and {area:35} come on your Stranglethorn stop after the {zone:2548}."] = "",
+	["Keep {quest:584} (584), {quest:570}, {quest:621} and {npc:737}'s tusks: Zul'Kunda's chiefs (41), Zanzil's camps, the naga coast and {area:35} come on your Stranglethorn stop after the {zone:2548}."] = "{quest:584} (584), {quest:570}, {quest:621} ve {npc:737}'un dişlerini elinde tut: Zul'Kunda'nın şefleri (41), Zanzil'in kampları, naga kıyısı ve {area:35}, {zone:2548}'ten sonraki Stranglethorn durağında gelir.",
 
 	-- Step 64: Riding at 40
 	["Riding at 40"] = "40. seviyede binicilik",
@@ -477,24 +477,24 @@ return {
 
 	-- Step 90: Western swamp: Dream Dust in the Swamp
 	-- {quest:1116} Dream Dust in the Swamp
-	["Western swamp: {quest:1116}"] = "",
+	["Western swamp: {quest:1116}"] = "Batı bataklığı: {quest:1116}",
 	-- {zone:1431} Duskwood · {zone:1430} Deadwind Pass · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Dreaming Whelps = {npc:741} Dreaming Whelp
-	["Follow the road east from {zone:1431} through {zone:1430} into the {zone:1435}, and dip south of the road (12.9,66.8 to 11.4,57.3) to kill Adolescent and Dreaming Whelps (34-36) for ten Specks of Dream Dust."] = "",
+	["Follow the road east from {zone:1431} through {zone:1430} into the {zone:1435}, and dip south of the road (12.9,66.8 to 11.4,57.3) to kill Adolescent and Dreaming Whelps (34-36) for ten Specks of Dream Dust."] = "{zone:1431}'dan yolu doğuya, {zone:1430} üzerinden {zone:1435}'a kadar izle ve on Speck of Dream Dust için yolun güneyine (12.9,66.8 ile 11.4,57.3 arası) inip Adolescent ve Dreaming Whelp'leri (34-36) öldür.",
 	-- {item:5803} Speck of Dream Dust
 	-- plural, as words: Dreaming Whelps = {npc:741} Dreaming Whelp
-	["{item:5803}, from Adolescent and Dreaming Whelps"] = "",
+	["{item:5803}, from Adolescent and Dreaming Whelps"] = "{item:5803}, Adolescent ve Dreaming Whelp'lerden",
 
 	-- Step 92: Into the Swamp of Sorrows
 	-- {zone:1435} Swamp of Sorrows
 	["Into the {zone:1435}"] = "{zone:1435} bölgesine",
 	-- {area:657} Harborage · {zone:1430} Deadwind Pass · {npc:254775} Karana · {npc:254770} Pelluk · {npc:1776} Magtoor
-	["Head north-east to the {area:657}, the draenei camp just off the road where it comes in from {zone:1430}: {npc:254775}, {npc:254770} and {npc:1776} stand here."] = "",
+	["Head north-east to the {area:657}, the draenei camp just off the road where it comes in from {zone:1430}: {npc:254775}, {npc:254770} and {npc:1776} stand here."] = "Kuzeydoğuya, yolun {zone:1430}'ten girdiği yerin hemen yanındaki draenei kampı {area:657}'a git: {npc:254775}, {npc:254770} ve {npc:1776} buradadır.",
 	-- {npc:254775} Karana · {quest:93429} Blood of My Blood
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
-	["{npc:254775}: {quest:93429}, Lost Ones to the east"] = "",
+	["{npc:254775}: {quest:93429}, Lost Ones to the east"] = "{npc:254775}: {quest:93429}, doğudaki Lost One'lar",
 	-- {npc:254770} Pelluk · {quest:93430} Taking the Bait Back
-	["{npc:254770}: {quest:93430}, Lost One Fishermen to the east"] = "",
+	["{npc:254770}: {quest:93430}, Lost One Fishermen to the east"] = "{npc:254770}: {quest:93430}, doğudaki Lost One Fisherman'lar",
 
 	-- Step 94: Stonard
 	-- {area:75} Stonard
@@ -518,14 +518,14 @@ return {
 	-- Step 97: Northern swamp: Lost Ones and Draenethyst Crystals
 	-- {quest:1389} Draenethyst Crystals
 	-- plural, as words: Lost Ones = {npc:254797} Lost One
-	["Northern swamp: Lost Ones and {quest:1389}"] = "",
+	["Northern swamp: Lost Ones and {quest:1389}"] = "Kuzey bataklığı: Lost One'lar ve {quest:1389}",
 	-- {area:76} Fallow Sanctuary · {npc:254770} Pelluk · {item:258530} Lucky Lure · {npc:254775} Karana · {quest:1389} Draenethyst Crystals · {npc:5391} Galen Goodward
 	-- plural, as words: Lost One Hunters = {npc:759} Lost One Hunter
-	["Head north-east into the {area:76} and the northern marsh around 55.8,29.1: kill Lost One Fishermen (35-36) for {npc:254770}'s {item:258530}, Lost One Hunters and Muckdwellers (36-37) for {npc:254775}, and gather six {quest:1389} along the way up to {npc:5391}'s cage."] = "",
+	["Head north-east into the {area:76} and the northern marsh around 55.8,29.1: kill Lost One Fishermen (35-36) for {npc:254770}'s {item:258530}, Lost One Hunters and Muckdwellers (36-37) for {npc:254775}, and gather six {quest:1389} along the way up to {npc:5391}'s cage."] = "Kuzeydoğuya, {area:76}'a ve 55.8,29.1 civarındaki kuzey bataklığına git: {npc:254770}'un {item:258530}'u için Lost One Fisherman'ları (35-36), {npc:254775} için Lost One Hunter ve Muckdweller'ları (36-37) öldür ve {npc:5391}'ın kafesine çıkarken altı {quest:1389} topla.",
 	-- {item:258530} Lucky Lure
-	["{item:258530}, from Lost One Fishermen"] = "",
+	["{item:258530}, from Lost One Fishermen"] = "{item:258530}, Lost One Fisherman'lardan",
 	-- plural, as words: Lost One Hunters = {npc:759} Lost One Hunter
-	["Lost One Hunters, Muckdwellers, Seers or Riftseekers"] = "",
+	["Lost One Hunters, Muckdwellers, Seers or Riftseekers"] = "Lost One Hunter, Muckdweller, Seer ya da Riftseeker'lar",
 
 	-- Step 98: Galen's Escape
 	-- {npc:5391} Galen Goodward · {area:76} Fallow Sanctuary
@@ -546,15 +546,15 @@ return {
 	-- Step 105: Misty Reed Post
 	-- {npc:5592} Tok'Kar
 	-- plural, as words: Sawtooth Snappers = {npc:1087} Sawtooth Snapper
-	["Follow the road south-east to the small Horde post on the shore: {npc:5592} takes the crocolisk flanks. The Sawtooth Snappers (41-42) and Katar's murlocs wait for your next swamp visit."] = "",
+	["Follow the road south-east to the small Horde post on the shore: {npc:5592} takes the crocolisk flanks. The Sawtooth Snappers (41-42) and Katar's murlocs wait for your next swamp visit."] = "Yolu güneydoğuya, kıyıdaki küçük Horde karakoluna kadar izle: {npc:5592} crocolisk etlerini alır. Sawtooth Snapper'lar (41-42) ve Katar'ın murloc'ları sonraki bataklık ziyaretini bekler.",
 	-- {npc:5592} Tok'Kar
 	-- plural, as words: Sawtooth Snappers = {npc:1087} Sawtooth Snapper
-	["{npc:5592}: the Sawtooth Snappers (41-42) wait for your next swamp visit"] = "",
+	["{npc:5592}: the Sawtooth Snappers (41-42) wait for your next swamp visit"] = "{npc:5592}: Sawtooth Snapper'lar (41-42) sonraki bataklık ziyaretini bekler",
 
 	-- Step 106: Stonard
 	-- {area:75} Stonard · {npc:1443} Fel'zerul · {quest:698} Lack of Surplus · {quest:1430} Fresh Meat
 	-- was: ["Back north-west along the road to {area:75}: {npc:1443}, on the top floor, takes the artifacts. {quest:1430}'s crawlers and {npc:5593}'s murlocs wait for your next swamp visit."] = "Yol boyunca kuzeybatıya, {area:75}'a dön: eserleri en üst kattaki {npc:1443} alıyor. {quest:1430} görevinin crawler'ları ve {npc:5593}'ın murlokları bir sonraki bataklık ziyaretine kalıyor."
-	["Back north-west along the road to {area:75}: {npc:1443}, on the top floor, takes the artifacts. {quest:698}' snappers, {quest:1430}'s crawlers and Katar's murlocs wait for your next swamp visit."] = "",
+	["Back north-west along the road to {area:75}: {npc:1443}, on the top floor, takes the artifacts. {quest:698}' snappers, {quest:1430}'s crawlers and Katar's murlocs wait for your next swamp visit."] = "Yol boyunca kuzeybatıya, {area:75}'a dön: en üst kattaki {npc:1443} kalıntıları alır. {quest:698} görevinin snapper'ları, {quest:1430} görevinin crawler'ları ve Katar'ın murloc'ları sonraki bataklık ziyaretini bekler.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north-west along the road to {area:75}: {npc:1443}, on the top floor, takes the artifacts. {quest:1430}'s crawlers and {npc:5593}'s murlocs wait for your next swamp visit."] = "Yol boyunca kuzeybatıya, {area:75}'a dön: eserleri en üst kattaki {npc:1443} alıyor. {quest:1430} görevinin crawler'ları ve {npc:5593}'ın murlokları bir sonraki bataklık ziyaretine kalıyor.",

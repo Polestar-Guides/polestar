@@ -32,7 +32,7 @@ return {
 	-- Step 5: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "Gece elfi {quest:6503} (23-24) kereste kampının güneybatısındaki ormanda pusudadır; Sharptalon'un devriye yolunun ve daha güneydoğudaki Severed Sleeper'ların batısında kal, gizlenmiş gözcülere dikkat et.",
 
 	-- Step 6: Warsong lumber camp
 	["Warsong lumber camp"] = "Warsong kereste kampı",
@@ -73,7 +73,7 @@ return {
 	["Fly to {area:1637}"] = "{area:1637}'a uç",
 	-- {area:1637} Orgrimmar · {area:2897} Zoram'gar Outpost
 	-- was: ["Fly to {area:1637} from the {area:2897} flight master."] = "{area:2897} uçuş ustasından {area:1637}'a uç."
-	["Fly direct to {area:1637} from the {area:2897} flight master."] = "",
+	["Fly direct to {area:1637} from the {area:2897} flight master."] = "{area:2897} uçuş ustasından doğrudan {area:1637}'a uç.",
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "{area:2897} uçuş ustası",
 

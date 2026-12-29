@@ -49,7 +49,7 @@ return {
 
 	-- Step 10: Ilkrud Magthrull
 	-- {area:418} The Ruins of Stardust · {area:417} Fire Scar Shrine · {npc:3664} Ilkrud Magthrull
-	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside {npc:3664} (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt {npc:3664} or kill him fast. If your class struggles at this level, bring a friend."] = "",
+	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside {npc:3664} (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt {npc:3664} or kill him fast. If your class struggles at this level, bring a friend."] = "{area:418}'tan kuzeybatıya, {area:417}'a git ve doğu tarafından gir: {npc:3664} ve muhafızları içindeki bir tepeyi tutar. Dikkat: {npc:3664}'un (24) hemen yanında iki Felslayer (22-23) durur; kendisi canı yarının altına inince voidwalker çağıran bir büyücüdür. Önce Felslayer'ları tek tek uzağa çek, sonra {npc:3664}'un büyülerini kes ya da onu hızla öldür. Sınıfın bu seviyede zorlanıyorsa bir arkadaşını getir.",
 
 	-- Step 11: Shrine of Aessina
 	-- {area:417} Fire Scar Shrine · {npc:3585} Therysil · {area:416} Shrine of Aessina
@@ -270,9 +270,9 @@ return {
 	-- Step 50: The Algaz Gauntlet
 	-- {area:1021} Thelgen Rock · {area:836} Dun Algaz · {npc:2086} Valstag Ironjaw · {area:2103} Menethil Keep
 	-- plural, as words: Dragonmaw Scouts = {npc:2103} Dragonmaw Scout
-	["South from {area:1021} to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then head north-east to the Mosshide gnolls. {npc:2086} takes the hand-in back in {area:2103}."] = "",
+	["South from {area:1021} to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then head north-east to the Mosshide gnolls. {npc:2086} takes the hand-in back in {area:2103}."] = "Dragonmaw Scout ve Grunt'lar (19-21) için {area:1021}'tan güneye, {area:836} geçidine git, sonra kuzeydoğuya, Mosshide gnoll'larına yönel. Teslimi {area:2103}'te {npc:2086} alır.",
 	-- {area:836} Dun Algaz
-	["Traverse {area:836}"] = "",
+	["Traverse {area:836}"] = "Şuradan geç: {area:836}",
 
 	-- Step 51: The Mosshide gnolls
 	["The Mosshide gnolls"] = "Mosshide gnoll'ları",
@@ -306,7 +306,7 @@ return {
 
 	-- Step 55: Valstag Ironjaw
 	-- {npc:2086} Valstag Ironjaw · {area:2103} Menethil Keep · {quest:98197} Spoils of War
-	["{npc:2086} stands inside {area:2103}, right beside your {quest:98197} hand-in."] = "",
+	["{npc:2086} stands inside {area:2103}, right beside your {quest:98197} hand-in."] = "{npc:2086}, {area:2103}'in içinde, {quest:98197} görevini teslim ettiğin yerin hemen yanındadır.",
 
 	-- Step 56: Fly to Ironforge
 	-- {area:1537} Ironforge

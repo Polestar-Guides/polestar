@@ -14,7 +14,7 @@ return {
 	["Each robot starts with a distress beacon that mobs in its zone drop, about one kill in 40 to 100 in Classic's data. In {zone:1444} the best are the Coast Crawl Snapclaws and Deepseers (levels 43-45) on the {area:1108} and the Sprite Dragons (47-48), about 2.5%; ogres, harpies, naga and Grimtotems drop it about 1%. You can loot it from level 40."] = "Her robot, kendi bölgesindeki yaratıkların düşürdüğü bir imdat işaretiyle başlar; Classic verilerine göre yaklaşık 40 ila 100 öldürmede bir. {zone:1444} bölgesinde en iyileri {area:1108} kıyısındaki Coast Crawl Snapclaws ve Deepseers (43-45. seviye) ile Sprite Dragons (47-48), yaklaşık %2,5; ogre'lar, harpy'ler, naga'lar ve Grimtotem'ler yaklaşık %1 düşürür. 40. seviyeden itibaren toplayabilirsin.",
 	-- {area:1108} Forgotten Coast
 	-- plural, as words: Coast Crawl Snapclaws = {npc:5327} Coast Crawl Snapclaw
-	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "",
+	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "Coast Crawl Snapclaw ve Deepseer'lar, {area:1108}",
 
 	-- Step 2: OOX-22/FE's beacon
 	["OOX-22/FE's beacon"] = "OOX-22/FE robotunun işareti",
@@ -23,7 +23,7 @@ return {
 
 	-- Step 3: Find OOX-22/FE!
 	-- {area:1105} Feral Scar Vale
-	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "",
+	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "OOX-22/FE, {area:1105} yakınındaki bir mağarada, yetiler ve maymunların arasındadır.",
 
 	-- Step 4: Rescue OOX-22/FE
 	["Rescue OOX-22/FE"] = "OOX-22/FE robotunu kurtar",
@@ -36,10 +36,10 @@ return {
 	["{item:8623} in {zone:1446}"] = "{zone:1446} bölgesinde {item:8623}",
 	-- {zone:1446} Tanaris · {area:981} Gaping Chasm · {area:1336} Lost Rigger Cove
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "",
+	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "{zone:1446} yaratıkları OOX-17/TN'in işaret vericisini yaklaşık 80-200 öldürmede bir düşürür. {area:981} çevresindeki Hazzali silithid'leri (47-50, en çok %1,2) ve Living Storm'lar (47-49, %3) sıktır ve robotun hemen yanındadır; {area:1336}'daki Southsea korsanları (44-45, yaklaşık %0,5-0,6) düşük seviyelerde daha kolay bir seçenektir. 43. seviyeden itibaren alabilirsin.",
 	-- {zone:1446} Tanaris
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "",
+	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "Hazzali silithid'leri ve Living Storm'lar, güney-orta {zone:1446}",
 
 	-- Step 6: OOX-17/TN's beacon
 	["OOX-17/TN's beacon"] = "OOX-17/TN robotunun işareti",
@@ -48,7 +48,7 @@ return {
 
 	-- Step 7: Find OOX-17/TN!
 	-- {area:981} Gaping Chasm · {zone:1446} Tanaris
-	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "",
+	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "OOX-17/TN, güneydoğu {zone:1446}'teki {area:981} yakınındaki tepelerdedir.",
 
 	-- Step 8: Rescue OOX-17/TN
 	["Rescue OOX-17/TN"] = "OOX-17/TN robotunu kurtar",
@@ -61,9 +61,9 @@ return {
 	["{item:8704} in the {zone:1425}"] = "{zone:1425} bölgesinde {item:8704}",
 	-- {zone:1425} Hinterlands · {area:352} Zun'watha
 	-- was: ["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Silvermane wolves, owlbeasts, Highvale elves, Witherbark and Vilebranch trolls. You can loot it from level 43."] = "{zone:1425} bölgesindeki yaratıkların çoğu OOX-09/HL robotunun işaretini yaklaşık 100 öldürmede bir düşürür: Silvermane kurtları, owlbeast'ler, Highvale elfleri, Witherbark ve Vilebranch trolleri. 43. seviyeden itibaren toplayabilirsin."
-	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "",
+	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "Çoğu {zone:1425} yaratığı OOX-09/HL'nin işaret vericisini yaklaşık 100 öldürmede bir düşürür: {area:352}'daki Witherbark trolleri, Silvermane kurtları, owlbeast'ler, Highvale elfleri ve Vilebranch trolleri. 43. seviyeden itibaren alabilirsin.",
 	-- {area:352} Zun'watha
-	["Witherbark trolls and Silvermane wolves, {area:352}"] = "",
+	["Witherbark trolls and Silvermane wolves, {area:352}"] = "Witherbark trolleri ve Silvermane kurtları, {area:352}",
 
 	-- Step 10: OOX-09/HL's beacon
 	["OOX-09/HL's beacon"] = "OOX-09/HL robotunun işareti",
@@ -72,7 +72,7 @@ return {
 
 	-- Step 11: Find OOX-09/HL!
 	-- {area:351} Skulk Rock
-	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "",
+	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "OOX-09/HL, {area:351}'un batısındaki gölün en büyük adasında bekler.",
 
 	-- Step 12: Rescue OOX-09/HL
 	["Rescue OOX-09/HL"] = "OOX-09/HL robotunu kurtar",

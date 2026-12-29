@@ -17,15 +17,15 @@ return {
 
 	-- Step 2: Archmage Malin
 	-- {npc:2708} Archmage Malin · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter · {area:320} Refuge Pointe
-	["{npc:2708} stands in the {object:2164} in the {object:2101}: his letter goes to Skuerto at {area:320} in the next guide."] = "",
+	["{npc:2708} stands in the {object:2164} in the {object:2101}: his letter goes to Skuerto at {area:320} in the next guide."] = "{npc:2708}, {object:2101}'daki {object:2164}'dedir: mektubu sonraki rehberde {area:320}'teki Skuerto'ya gider.",
 	-- {npc:2708} Archmage Malin · {area:320} Refuge Pointe
-	["{npc:2708}: for Skuerto at {area:320}"] = "",
+	["{npc:2708}: for Skuerto at {area:320}"] = "{npc:2708}: {area:320}'teki Skuerto için",
 
 	-- Step 3: Kimberly Grant
 	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
-	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "{npc:11827}, {zone:1453}'in {object:28027} / {object:2096} tarafındadır.",
 	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
-	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+	["{npc:11827}: {quest:98156} from {area:489}"] = "{npc:11827}: {quest:98156}, geldiği yer: {area:489}",
 
 	-- Step 4: Class training
 	["Class training"] = "Sınıf eğitimi",
@@ -49,7 +49,7 @@ return {
 	["{npc:770}, if the first Stranglethorn loop didn't give it: for {npc:773} in {area:35}"] = "{npc:770}, ilk Stranglethorn turunda vermediyse: {area:35}'deki {npc:773} için",
 
 	-- Step 8: Nesingwary's Expedition
-	["South along the road: the hunters' tents stand just west of it."] = "",
+	["South along the road: the hunters' tents stand just west of it."] = "Yol boyunca güneye: avcıların çadırları hemen batısındadır.",
 	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
 	["{npc:715}, from {zone:1441}"] = "{npc:715}, {zone:1441}'dan",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
@@ -59,7 +59,7 @@ return {
 	["{npc:715}, if the first Stranglethorn loop didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}, ilk Stranglethorn turunda vermediyse: Lashtail Raptors, orman harabelerinden sonra",
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718}: keep it, the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "",
+	["{npc:718}: keep it, the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "{npc:718}: elinde tut, Shadowmaw Panther'lar (37-38) 40-50 Stranglethorn rehberini bekler",
 
 	-- Step 9: Bookie Herod
 	-- {area:101} Kurzen's Compound
@@ -94,7 +94,7 @@ return {
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key · {quest:189} Bloodscalp Ears
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Berserkers = {npc:597} Bloodscalp Berserker
 	-- was: ["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Kıyı boyunca kuzeye, tepedeki harabelere git: son iki tablet orada. Bir goblin olan {npc:268992} üçüncü tabletin yanında kafeste: onun {item:277957} eşyasını herhangi bir Bloodscalp düşürebilir. Stolen Shipments harabelerin doğu ucunda. Green Hills sayfaları düştükçe topla.\nDikkat: Bloodscalp Berserkers, Headhunters ve Witch Doctors (36-37) harabelerin merkezini tutar: onları tek tek çek."
-	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, though it is a low drop (~5%), so if it still has not dropped once your {quest:189} are done you can skip {npc:268992} and move on. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "",
+	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, though it is a low drop (~5%), so if it still has not dropped once your {quest:189} are done you can skip {npc:268992} and move on. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Kıyı boyunca kuzeye, tepedeki harabelere: son iki tablet oradadır. Goblin {npc:268992}, üçüncü tabletin yanında kafestedir: {item:277957} herhangi bir Bloodscalp'tan düşebilir ama düşme şansı azdır (~%5); {quest:189} tamamlandığında hâlâ düşmediyse {npc:268992}'ı atlayıp devam edebilirsin. Stolen Shipment'lar harabelerin doğu kenarındadır. Green Hills sayfalarını düştükçe topla.\nDikkat: harabelerin iç kısmını Bloodscalp Berserker, Headhunter ve Witch Doctor'lar (36-37) tutar: onları tek tek çek.",
 	-- {npc:268992} Zimmix Sputterspark
 	["{npc:268992}, in his cage beside the third tablet"] = "{npc:268992}, üçüncü tabletin yanındaki kafesinde",
 	-- {item:277957} Primitive Key
@@ -110,7 +110,7 @@ return {
 
 	-- Step 15: Water Elementals
 	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "Kıyıdan güneybatıya, perili adaya: Lesser Water Elemental'lar (36-37) çevresindeki sudan yükselir. Onları tek tek çek.",
 
 	-- Step 16: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
@@ -127,7 +127,7 @@ return {
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	-- was: ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Harabelerden doğuya git, Nesingwary'nin kampının güneybatısındaki tepenin çevresinde Lashtail Raptors avla. {quest:187} görevin varsa, en az 36. seviyedeysen ve {npc:729}'ı (37) yalnız görürsen pençesini burada alabilir ya da avı bir sonraki ziyaretine bırakabilirsin."
-	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Kıyıdan doğuya, Nesingwary'nin kampının güneybatısındaki tepenin çevresinde Lashtail Raptor'ları avla. {quest:187} görevi sendeyse, en az 36. seviyeysen ve {npc:729}'ı (37) yalnız görürsen pençesini burada alabilir ya da avı sonraki ziyaretine bırakabilirsin.",
 
 	-- Step 18: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
@@ -179,7 +179,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}, rıhtımda",
 	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
-	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	["{npc:4631}: {quest:1180} from {area:392}"] = "{npc:4631}: {quest:1180}, geldiği yer: {area:392}",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
 	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}: hanın üst katındaki {npc:2496} için",
 

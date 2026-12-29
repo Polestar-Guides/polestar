@@ -27,7 +27,7 @@ return {
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
 	["{npc:5892} stands in the {object:172957}."] = "{npc:5892}, {object:172957} içinde durur.",
 	-- {npc:5892} Searn Firewarder · {npc:5905} Prate Cloudseer · {area:484} Freewind Post
-	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "",
+	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "{npc:5892}: sırada {area:484}'un yanındaki {npc:5905} için",
 
 	-- Step 5: Orgrimmar flight master
 	-- {zone:1454} Orgrimmar
@@ -98,18 +98,18 @@ return {
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {npc:4499} Rok'Alim the Pounder
-	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "",
+	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "Kasabanın kuzeydoğusundaki {npc:2986}'ın mesasına geri geç. {npc:2986}'ın sonraki sınavı {npc:4499} bir elittir: bırak.",
 
 	-- Step 18: Freewind Post: Family Tree
 	-- {npc:10537} Cliffwatcher Longhorn
-	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "",
+	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "32. seviyeye ulaştıysan {npc:10537}, kanyon tabanına inen asansöre giderken kasabanın ortasındadır.",
 	-- {npc:10537} Cliffwatcher Longhorn · {npc:11259} Nataka Longhorn · {zone:1443} Desolace
-	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "",
+	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "{npc:10537}: ikinci ziyarette {zone:1443}'daki {npc:11259} için",
 
 	-- Step 20: Stormheart
 	-- {npc:270094} Stormheart · {area:484} Freewind Post
 	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone: the route has you grind the XP back.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "Bunlar elit yaratıklardır: grup kurman önerilir, birlikte yapacak kişiler ara. {npc:270094} 30. seviye bir elittir: çoğu sınıf onu 32. seviyede tek başına yener, ama yardıma ihtiyacın olabilir. Yalnızsan atla: rota bu XP'yi sana yaratık kestirerek geri kazandırır.\n{npc:270094}, tuz düzlüklerine giderken {area:484} asansörünün doğusundaki kanyon yolunda dolaşır: kalbi için onu öldür."
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "Bunlar elit yaratıklardır: grup kurman önerilir, birlikte yapacak insanlar ara. {npc:270094} 30. seviye bir elittir: çoğu sınıf onu 32. seviyede tek başına öldürür, ama yardıma ihtiyacın olabilir. Yalnızsan atla.\n{npc:270094}, tuz düzlüklerine giderken {area:484} asansörünün doğusundaki kanyon yolunda yürür: kalbi için onu öldür.",
 	-- {item:279186} Stormheart's Still-beating Heart · {npc:270094} Stormheart
 	["{item:279186}, from {npc:270094}"] = "{item:279186}, {npc:270094} düşürür",
 
@@ -132,7 +132,7 @@ return {
 	["{area:439}: kill these as you meet them"] = "{area:439}: karşılaştıkça bunları öldür",
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk · Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise · Salt Flats Scavengers = {npc:4154} Salt Flats Scavenger · Sparkleshell Snappers = {npc:4143} Sparkleshell Snapper · Scorpid Terrors = {npc:4139} Scorpid Terror
 	-- was: ["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east and are over you here: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "Pistin kuzeydoğusundan düzlüklere çık. Saltstone Basilisk'ler (30-31) pistin kuzeybatısında güneşlenir, Sparkleshell Tortoise'lar (30-31) da batı düzlüklerinde aralarında dolaşır; Salt Flats Scavenger ve Vulture'lar doğu düzlüklerinin üstünde döner. Her akbaba bir kemik, yaklaşık üç kaplumbağadan biri bir kabuk düşürür.\nDikkat: Scavenger ve Vulture'lar canın azaldığında Execute kullanır. Sparkleshell Snapper'lar (34-35) kuzeydoğuda yarı gömülü bir geminin çevresinde toplanır ve burada senden yüksektir: batı düzlüklerindeki Tortoise'lar da kabukları aynı sıklıkla düşürür, onlarla kal. Zehri kuzey yarıdaki Reaver'lardan (31-32) al, daha güneydeki Scorpid Terror'lara (33-34) bulaşma."
-	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "",
+	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "Yarış pistinin kuzeydoğusuna, düzlüklere. Saltstone Basilisk'ler (30-31) pistin kuzeybatısında güneşlenir, batı düzlüklerinde aralarında Sparkleshell Tortoise'lar (30-31) dolaşır; Salt Flats Scavenger ve Vulture'lar doğu düzlüklerinin üzerinde döner. Her akbaba bir kemik, yaklaşık üç kaplumbağadan biri bir kabuk düşürür.\nDikkat: Scavenger ve Vulture'lar canın azaldığında Execute kullanır. Sparkleshell Snapper'lar (34-35) kuzeydoğuda yarı gömülü bir geminin çevresine toplanır: batı düzlüklerindeki Tortoise'lar kabukları aynı sıklıkta düşürür, bu yüzden onlardan şaşma. Zehri kuzey yarısındaki Reaver'lardan (31-32) al, daha güneydeki Scorpid Terror'lara (33-34) dokunma.",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
 	["{item:5795}, from the Sparkleshell Tortoises of the western flats"] = "{item:5795}, batı düzlüklerindeki Sparkleshell Tortoise'lardan",
@@ -145,15 +145,15 @@ return {
 	-- Step 25: Mirage Raceway
 	-- {area:479} Rustmaul Dig Site · {zone:1443} Desolace · {area:976} Gadgetzan
 	-- plural, as words: Saltstone Gazers = {npc:4150} Saltstone Gazer · Silithid Invaders = {npc:4131} Silithid Invader
-	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "",
+	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "Güneybatıya, yarış pistine dön. Güney düzlükleri (Saltstone Gazer'lar 34-35) ve {area:479} (Silithid Invader'lar 34-35), seviyelerine geldiğinde {area:976} üzerinden Dustwallow ve {zone:1443} rehberini bekler.",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
-	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "",
+	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "{npc:4452}: parça siparişi sonraki rehberde {area:392}'teki {quest:1111}'e gider",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
-	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "",
+	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "{npc:4630}: sonraki rehberde {area:392}'teki Gazlowe için",
 
 	-- Step 26: Gadgetzan
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "",
+	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "Yarış pistinden güneye, {zone:1446} sınırını geçip surlarla çevrili goblin kasabası {area:976}'a: uçuş noktasını öğren ve {zone:1443} için doğruca {area:460}'e uç.",
 
 	-- Step 27: Fly to Sun Rock Retreat
 	-- {area:460} Sun Rock Retreat
@@ -161,15 +161,15 @@ return {
 
 	-- Step 28: Braelyn Firehand
 	-- {npc:4198} Braelyn Firehand · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "",
+	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "{npc:4198}, güneye, {zone:1443}'a çıkarken {area:460}'in hemen dışındadır.",
 
 	-- Step 29: Desolace
 	-- {zone:1443} Desolace · {area:597} Ghost Walker Post
-	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "",
+	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "Stonetalon'dan güneye, {zone:1443}'a çık ve yolu güneybatıya, {area:597}'a kadar izle. Smeed'in Kodo Roundup görevi 36-37. seviyedeki ikinci {zone:1443} ziyaretini bekler.",
 
 	-- Step 30: Takata Steelblade
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter · {area:597} Ghost Walker Post · {area:596} Kodo Graveyard
-	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "",
+	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "{npc:5641} ve {npc:4498}, {area:597}'un batısındaki yükseltide, {area:596}'ın üstünde bekler.",
 
 	-- Step 31: Takata Steelblade and Maurin Bonesplitter
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter
@@ -177,65 +177,65 @@ return {
 
 	-- Step 32: Extinguished Campfire
 	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "",
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "{area:597}'un hemen batısında, {area:596}'ın kenarındaki {object:417353}'e tıkla: {npc:11438}, kuzeydoğuya, {area:603}'a yürürken {area:2407}'ta alır.",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire
 	["{quest:79229}: the {object:417353}"] = "{quest:79229}: {object:417353}",
 
 	-- Step 33: Thunder Axe Fortress
 	-- {area:597} Ghost Walker Post · {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "",
+	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "{area:597}'tan kuzeye, {area:599}'e git. Her tarikatçı ölmeden önce {item:6436}'i doldurmak için kuzeydeki dış avlu boyunca Burning Blade Augur'larla (30-31) çalış; ana salonun içindeki kırmızı {object:176581}'dan uzak dur, onun {npc:11876}'i (37) bu rotada atlanır. Dıştaki Augur ve Reaver'lar ara sıra (yaklaşık %5, isteğe bağlı) {npc:4498} için {quest:1480} görevini başlatan bir {item:20310} düşürür: {item:6436} dolunca onun için kasma.",
 	-- {item:20310} Flayed Demon Skin
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "",
+	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "{item:20310}, dıştaki Burning Blade Augur ve Reaver'lardan düşerse",
 
 	-- Step 34: Flayed Demon Skin
 	-- {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
-	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "",
+	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "{npc:4498} için {quest:1480} görevini başlatmak üzere {item:20310}'e sağ tıkla.",
 
 	-- Step 35: Ghost Walker Post: The Burning of Spirits
 	-- {area:597} Ghost Walker Post · {item:6436} Burning Gem · {npc:4498} Maurin Bonesplitter · {area:603} Sargeron
-	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "",
+	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "Kuzeydoğuya, {area:603}'a gitmeden önce {item:6436}'i {npc:4498}'a geri teslim etmek için güneye, {area:597}'a git.",
 
 	-- Step 36: Ghost Walker Post: The Corrupter
 	-- {item:20310} Flayed Demon Skin · {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "",
+	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "{item:20310}'i {npc:4498}'a teslim et: devam görevi, sıradaki {area:603}'daki Hatefury satyr'larından bir {item:6441} ister.",
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["{npc:4498}: {item:6441} at {area:603}, next"] = "",
+	["{npc:4498}: {item:6441} at {area:603}, next"] = "{npc:4498}: sırada {area:603}'daki {item:6441}",
 
 	-- Step 37: Kormek's Hut
 	-- {area:597} Ghost Walker Post · {area:603} Sargeron · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "",
+	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "{area:597}'tan kuzeydoğuya, {area:603}'a doğru yürürken {npc:11438}, tam yol üstündeki {area:2407}'un yanında bekler.",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "{npc:11438}: sonraki rehberde {area:35}'deki Tokal için",
 
 	-- Step 38: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
+	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "Kuzey tepeleri boyunca kuzeydoğuya, satyr'ların {area:603} harabelerine devam et. Harabelerin içinde, dışarıdaki tepelerde dolaşan daha yüksek seviyeli hayvanlardan uzakta kal.\nDikkat: Hatefury Rogue ve Shadowstalker'lar gizlenir, bu yüzden uyarı vermeden bir dövüşe katılabilirler.",
 
 	-- Step 39: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "",
+	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "Hatefury Shadowstalker'lar (32-33) harabelerde görünmeden dolaşır ve {npc:4498} için {item:6441} düşürür.",
 	-- {item:6441} Shadowstalker Scalp
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["{item:6441}, from Hatefury Shadowstalkers"] = "",
+	["{item:6441}, from Hatefury Shadowstalkers"] = "{item:6441}, Hatefury Shadowstalker'lardan",
 
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
-	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "",
+	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "Yoldan güneybatıya, {area:597}'un batısındaki yükseltiye in. Felgur'un {npc:5600} ve Centaur Bounty, Smeed'in Kodo Roundup görevleri ile Gurda'nın totemleri, yaklaşık 36-37. seviyedeki ikinci {zone:1443} ziyaretini bekler.",
 	-- {npc:5641} Takata Steelblade · {npc:5640} Keldran · {zone:1454} Orgrimmar
 	["{npc:5641}: for {npc:5640} in {zone:1454}, next guide"] = "{npc:5641}: sonraki rehberde {zone:1454}'daki {npc:5640} için",
 	-- {npc:5641} Takata Steelblade
-	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "",
+	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "{npc:5641}'in sonraki işi seni elit muhafızı olan bir iblis lordunun peşine gönderir: bırak.",
 
 	-- Step 41: Ghost Walker Post: The Corrupter hand-in
 	-- {area:597} Ghost Walker Post · {quest:1481} The Corrupter
-	["{area:597}: {quest:1481} hand-in"] = "",
+	["{area:597}: {quest:1481} hand-in"] = "{area:597}: {quest:1481} teslimi",
 	-- {npc:4498} Maurin Bonesplitter · {item:6442} Oracle Crystal · {zone:1443} Desolace
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "",
+	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "{npc:4498}: ikinci {zone:1443} ziyaretinde Slitherblade Oracle'lardan {item:6442}",
 
 	-- Step 42: Shadowprey Village
 	-- {area:606} Gelkis Village
@@ -247,19 +247,19 @@ return {
 
 	-- Step 43: Ethel Rethor
 	-- {npc:11863} Azore Aldamort · {quest:5741} Sceptre of Light · {area:599} Thunder Axe Fortress
-	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "",
+	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "Doğuya, {area:599}'in en üst katına dönmeden önce {quest:5741} için kıyı boyunca kuzeye, sonra içeriye, {npc:11863}'ın kulesine git.",
 
 	-- Step 44: Thunder Axe Fortress: Sceptre of Light
 	-- {area:2405} Ethel Rethor · {area:599} Thunder Axe Fortress · {npc:13019} Burning Blade Seer · {quest:5741} Sceptre of Light
-	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "",
+	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "{area:2405}'dan hemen doğuya, {area:599}'e git: {npc:13019} (33), {quest:5741} ile kalenin en üst katındadır.",
 	["On the top floor"] = "En üst katta",
 
 	-- Step 45: Ethel Rethor: Sceptre of Light
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle
 	-- was: ["North along the coast, then inland to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "Kıyı boyunca kuzeye, sonra iç kesime, {npc:11863}'un kulesine git. Kıyının midyeleri ve nagaları sırada; hepsi {area:2406} adasına doğru tek bir kuzey yürüyüşünde."
-	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "",
+	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "Batıya, {npc:11863}'ın kulesine dön. Sırada, kuzeye, {area:2406}'e tek bir yürüyüşte kıyının midyeleri ve nagaları var.",
 	-- {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru · {area:2406} Ranazjar Isle · {zone:1443} Desolace
-	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "",
+	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "{npc:11863}'ın sonraki işi {item:15803}, açıktaki {area:2406}'deki {npc:12369}'yu (38) ister: ikinci {zone:1443} ziyaretine bırak.",
 
 	-- Step 46: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
@@ -281,9 +281,9 @@ return {
 	-- Step 48: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key · {zone:1443} Desolace
 	-- was: ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at about 37."] = "{item:15881} için kuzeye, {area:598} kıyısına devam et: herhangi bir Slitherblade düşürebilir.\nDikkat: Myrmidon'lar (34-35), Sea Witch ve Oracle'larla (34-36, büyücüler) birlikte sahilin kuzey yarısını tutar; 33. seviyedeyken senden iki seviyeye kadar yüksektirler: anahtar düşene kadar güney yarıdaki Naga ve Sorceress'lerle (32-33) uğraş, kuzeyi yaklaşık 37. seviyedeki ikinci {zone:1443} ziyaretine bırak."
-	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "",
+	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "{item:15881} için kuzeye, {area:598}'a devam et: her Slitherblade düşürebilir.\nDikkat: sahilin kuzey yarısını Sea Witch ve Oracle'larla (34-36, büyücü) birlikte Myrmidon'lar (34-35) tutar: anahtar düşene kadar güney yarısındaki Naga ve Sorceress'leri (32-33) öldür ve Other Fish to Fry görevini yaklaşık 36-37. seviyedeki ikinci {zone:1443} ziyaretine bırak.",
 	-- {item:15881} Rackmore's Golden Key
-	["{item:15881}, from the southern Slitherblade naga"] = "",
+	["{item:15881}, from the southern Slitherblade naga"] = "{item:15881}, güneydeki Slitherblade nagalarından",
 
 	-- Step 49: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
@@ -291,9 +291,9 @@ return {
 
 	-- Step 50: Shadowprey Village
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff
-	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "",
+	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "Hearthstone ile Shadowprey'e dön (gelirken orada bağladın) ya da kıyı boyunca güneye geri yürü. Sonraki rehber buradan doğruca {zone:1454}'a (Druid'ler için {zone:1456}'a) uçar.",
 	-- {zone:1443} Desolace
-	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "",
+	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "Drulzegar'ın Other Fish to Fry görevi ve {zone:1443}'un öteki 36-40. seviye görevleri, yaklaşık 36-37. seviyedeki ikinci ziyareti bekler.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back across to {npc:2986}'s mesa north-east of the post, then take the lift down to the canyon floor. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "Karakolun kuzeydoğusundaki {npc:2986}'ın mesasına geri geç, sonra asansörle kanyon tabanına in. {npc:2986}'ın sonraki sınavı {npc:4499} elittir: alma.",

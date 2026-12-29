@@ -34,7 +34,7 @@ return {
 
 	-- Step 7: Silverpine Forest
 	-- {quest:78127} The Dalaran Digest · {area:233} Ambermill · {item:210177} Ataeric: On Arcane Curiosities · {area:228} Sepulcher
-	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "",
+	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "{quest:78127}, güneydoğu Silverpine'daki büyücü köyü {area:233}'dedir. Horde: {item:210177}, {area:228}'nin ana binasının içindedir.",
 
 	-- Step 8: Tirisfal Glades
 	-- {area:159} Brill
@@ -116,7 +116,7 @@ return {
 	-- Step 27: Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
 	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "20. seviyeden itibaren, 20 farklı kitap teslim ettiğinde {npc:211033} sana {quest:79536} görevini verir: {item:281634} ya da {item:281635}."
-	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "",
+	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "20. seviyeden itibaren, 20 farklı kitap teslim edilince kütüphaneci {quest:79536} görevini sunar: {item:281634} ya da {item:281635}.",
 
 	-- Step 28: The Hinterlands
 	-- {area:353} Shadra'Alor · {zone:1425} The Hinterlands
@@ -147,7 +147,7 @@ return {
 	["The second {quest:79536}"] = "İkinci {quest:79536} görevi",
 	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
 	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "35. seviyeden itibaren, 25 farklı kitap teslim ettiğinde {npc:211033} sana ikinci {quest:79536} görevini verir: {item:277254}, {item:277258} ya da {item:277260} (kuşanmak için 40. seviye gerekir)."
-	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "",
+	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "35. seviyeden itibaren, 25 farklı kitap teslim edilince kütüphaneci ikinci {quest:79536} görevini sunar: {item:277254}, {item:277258} ya da {item:277260} (kuşanmak için seviye 40).",
 
 	-- Step 37: Level 60 books: Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -183,13 +183,13 @@ return {
 	-- {npc:5497} Jennea Cannon
 	["The level 60 books: {npc:5497}"] = "60. seviye kitaplar: {npc:5497}",
 	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell
-	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "Wizard's Sanctum'da {npc:211033}'in yanındaki mage eğitmeni {npc:5497}, 60. seviye kitapları alır: her kitabın görevini, kitap çantandayken sunar. Onları tek tek alıp teslim et ve bulamadığın kitapları atla.",
 
 	-- Step 43: The level 60 books: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe
 	["The level 60 books: {npc:7825}"] = "60. seviye kitaplar: {npc:7825}",
 	-- {npc:7825} Oran Snakewrithe · {npc:211022} Owen Thadd · {object:36082} Magic Quarter
-	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "{object:36082}'da {npc:211022}'in yanındaki {npc:7825}, 60. seviye kitapları alır: her kitabın görevini, kitap çantandayken sunar. Onları tek tek alıp teslim et ve bulamadığın kitapları atla.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At {area:233}, the mage village in south-eastern Silverpine."] = "Silverpine'ın güneydoğusundaki büyücü köyü {area:233}'de.",

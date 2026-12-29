@@ -60,7 +60,7 @@ return {
 
 	-- Step 11: Half Pendant of Aquatic Agility
 	-- {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar · {zone:1413} Barrens · {area:382} Sludge Fen · {object:177794} Strange Lockbox
-	["From {zone:1450}, you can take {npc:11798}'s flight to {zone:1456} and fly on to {zone:1454}. If you are already in the {zone:1413}, go straight to the {area:382}. The {object:177794} lies underwater in the pond in front of a wooden wall. Approach from the west to avoid most of the Venture Co."] = "",
+	["From {zone:1450}, you can take {npc:11798}'s flight to {zone:1456} and fly on to {zone:1454}. If you are already in the {zone:1413}, go straight to the {area:382}. The {object:177794} lies underwater in the pond in front of a wooden wall. Approach from the west to avoid most of the Venture Co."] = "{zone:1450}'dan {npc:11798}'ın uçuşuyla {zone:1456}'a gidip oradan {zone:1454}'a uçabilirsin. Zaten {zone:1413}'taysan doğruca {area:382}'e git. {object:177794}, ahşap duvarın önündeki gölette su altındadır. Venture Co.'nun çoğundan kaçınmak için batıdan yaklaş.",
 	-- {item:15883} Half Pendant of Aquatic Agility · {object:177794} Strange Lockbox
 	["{item:15883}, from the {object:177794}"] = "{item:15883}, {object:177794}'tan",
 
@@ -69,7 +69,7 @@ return {
 	["Zeppelin to {zone:1458}"] = "{zone:1458}'ye zeplin",
 	-- {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
 	-- was: ["Back through {area:1637} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "{area:1637}'ın içinden geçerek ana kapısının dışındaki zeplin kulelerine dön: {zone:1458} zeplini {zone:1420}'e iner, {zone:1421} de {zone:1458}'nin güneyindedir."
-	["Back through {zone:1454} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "",
+	["Back through {zone:1454} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "{zone:1454} üzerinden ana kapısının dışındaki zeplin kulelerine geri dön: {zone:1458} zeplini {zone:1420}'e iner, {zone:1421} da {zone:1458}'nin güneyindedir.",
 
 	-- Step 13: Half Pendant of Aquatic Endurance
 	-- {object:177844} Strange Lockbox · {area:228} Sepulcher · {spell:18960} Teleport: Moonglade

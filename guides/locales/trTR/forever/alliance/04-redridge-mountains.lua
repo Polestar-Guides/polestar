@@ -13,9 +13,9 @@ return {
 	-- {item:4371} Bronze Tube · {quest:174} Look to the Stars · {area:42} Darkshire
 	["{item:4371}: the Auction House, for {quest:174} in {area:42}"] = "{item:4371}: {area:42}'daki {quest:174} görevi için Auction House'tan",
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
-	["{npc:1440}, {object:2117}'s Royal Library"] = "",
+	["{npc:1440}, {object:2117}'s Royal Library"] = "{npc:1440}, {object:2117}'teki Royal Library",
 	-- {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "",
+	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "{npc:1440}: doğuya giderken {area:24}'deki {quest:344} için",
 
 	-- Step 2: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
@@ -39,15 +39,15 @@ return {
 
 	-- Step 6: Brother Paxton
 	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:91} Tower of Azora
-	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "",
+	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "Doğuya, {area:91}'ya ve Redridge'e gitmeden önce kuzeye, {area:24}'e kısaca uğrayıp {npc:1440}'in mesajını {quest:344}'a ver.",
 	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{quest:344}, inside {area:24}"] = "",
+	["{quest:344}, inside {area:24}"] = "{quest:344}, {area:24}'in içinde",
 	-- {quest:345} Ink Supplies · {npc:341} Foreman Oslow · {area:69} Lakeshire
-	["{quest:345}: for {npc:341} in {area:69}"] = "",
+	["{quest:345}: for {npc:341} in {area:69}"] = "{quest:345}: {area:69}'daki {npc:341} için",
 
 	-- Step 7: Theocritus
 	-- {area:91} Tower of Azora
-	["On the top floor of the {area:91}"] = "",
+	["On the top floor of the {area:91}"] = "{area:91}'nın en üst katında",
 
 	-- Step 8: Henze Faulk
 	-- {area:91} Tower of Azora · {area:86} Stone Cairn Lake · {npc:6172} Henze Faulk · {item:6866} Symbol of Life · {item:6846} Defias Script
@@ -143,7 +143,7 @@ return {
 
 	-- Step 21: Abercrombie
 	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
-	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "Münzevinin kulübesi {area:492}'nin kuzeydoğusundaki ormandadır. Mezarlığın ghoul ve iskeletlerini sonraki {zone:1431} rehberine bırak.",
 
 	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
@@ -190,7 +190,7 @@ return {
 	-- {npc:341} Foreman Oslow
 	["{npc:341}, beside him"] = "{npc:341}, onun yanında",
 	-- {npc:341} Foreman Oslow · {quest:347} Rethban Ore · {area:98} Rethban Caverns
-	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "",
+	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "{npc:341}: {quest:347}, kasabanın kuzeybatısındaki {area:98} içinde",
 	-- {npc:900} Bailiff Conacher
 	["{npc:900}, in the town hall"] = "{npc:900}, belediye binasında",
 	["The Wanted poster by the inn"] = "Hanın yanındaki Wanted afişi",
@@ -205,7 +205,7 @@ return {
 
 	-- Step 32: Rethban Caverns
 	-- {npc:342} Martie Jainrose · {area:98} Rethban Caverns · {quest:347} Rethban Ore
-	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "",
+	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "{npc:342}'un bahçesinden yolu kuzeybatıya, {area:98}'e kadar izle: içerideki Redridge gnoll'ları (20-21) {quest:347} düşürür.",
 
 	-- Step 33: Lakeshire
 	-- {npc:342} Martie Jainrose
@@ -242,7 +242,7 @@ return {
 
 	-- Step 39: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "Batıya, {area:2099}'in yanındaki sağlam gözetleme kulesine git ve Glyph'i tepedeki boş kavanoza bırak. Dikkat: kaleyi ve kulenin merdivenlerini 24-27. seviye Blackrock elitleri korur — bir arkadaşını getir ya da dikkatlice yanlarından geç.",
 
 	-- Step 40: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg

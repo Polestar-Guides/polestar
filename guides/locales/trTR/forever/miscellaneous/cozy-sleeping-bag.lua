@@ -43,11 +43,11 @@ return {
 
 	-- Step 6: North into Ashenvale
 	-- {zone:1440} Ashenvale
-	["North into {zone:1440}"] = "",
+	["North into {zone:1440}"] = "Kuzeye, {zone:1440}'a",
 	-- {area:458} Gold Road · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:1276} Talondeep Path · {area:1702} Honor's Stand · {area:1703} Mor'shan Rampart
-	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "",
+	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "{area:458}'u kuzeye, {zone:1413}'tan çıkıp {zone:1440}'a kadar izle; {area:1276} oradan batıya bir yürüyüştür. Batıya, Stonetalon'a giden geçide girme: {area:1702}'dan geçer.\nDikkat: sınırda yol, 40. seviye muhafızları Alliance'a saldıran {area:1703}'tan geçer. Rampart'tan önce yoldan ayrıl, iyice doğusundan geç ve {zone:1440}'a oradan gir.",
 	-- {zone:1440} Ashenvale
-	["The road into {zone:1440}"] = "",
+	["The road into {zone:1440}"] = "{zone:1440}'a giden yol",
 
 	-- Step 7: Stonetalon from the north
 	["Stonetalon from the north"] = "Kuzeyden Stonetalon'a",

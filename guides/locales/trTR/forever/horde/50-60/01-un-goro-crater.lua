@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1449} Un'Goro Crater · {area:976} Gadgetzan · {zone:1448} Felwood · {zone:1447} Azshara
-	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "",
+	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "{zone:1449} ve {area:976}; {zone:1448} ve {zone:1447} için Kalimdor'da kal.",
 
 	-- Step 2: Into Un'Goro Crater
 	-- {zone:1449} Un'Goro Crater
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50-52) kraterin doğusunda, sığınağın aşağısındaki yamaçlardan güneye doğru uçar; perdeli pulları {npc:9998} için, {npc:9997}'un tabelası da onlardan on tane istiyor. Batıdaki {npc:9167} yaratıklarını pylon turuna bırak."
-	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50-52) ve {npc:9165} (48-50), sığınağın altındaki yamaçlardan güneye doğru kraterin doğusunun üzerinde uçar; perdeli pulları {npc:9998} içindir, {npc:9997}'un tabelası da on {npc:9166} ister. Batının üzerindeki {npc:9167}'ı pilon döngüsüne bırak.",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -44,7 +44,7 @@ return {
 	["Lashers and Threshers"] = "Lasher'lar ve Thresher'lar",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	-- was: ["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Doğu tarafı boyunca kuzeye git. Orman Bloodpetal Lasher ve Thresher'larla dolu."
-	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "",
+	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "Doğu tarafı boyunca güneye git. Ormanı Bloodpetal Lasher ve Thresher'lar doldurur.",
 
 	-- Step 7: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
@@ -53,12 +53,12 @@ return {
 
 	-- Step 8: Muculent Oozes
 	-- plural, as words: Muculent Oozes = {npc:6556} Muculent Ooze
-	["Muculent Oozes"] = "",
+	["Muculent Oozes"] = "Muculent Ooze'lar",
 	-- {npc:10136} Chemist Fuely · {object:174848} Testing Equipment · {zone:1458} Undercity
 	-- plural, as words: Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample
-	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "",
+	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "{zone:1458}'deki {npc:10136}'nin {object:174848}'ı için ooze'lardan on beş Un'Goro Slime Sample topla. Doğudaki orman göletlerinden başla.",
 	-- {item:12235} Un'Goro Slime Sample
-	["{item:12235}, from Un'Goro oozes"] = "",
+	["{item:12235}, from Un'Goro oozes"] = "{item:12235}, Un'Goro ooze'larından",
 
 	-- Step 9: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -99,20 +99,20 @@ return {
 
 	-- Step 18: The Slithering Scar: Scent Gland
 	-- {area:540} The Slithering Scar
-	["{area:540}: Scent Gland"] = "",
+	["{area:540}: Scent Gland"] = "{area:540}: Scent Gland",
 	-- {area:540} The Slithering Scar
 	-- plural, as words: Gorishi Wasps = {npc:6551} Gorishi Wasp · Gorishi Workers = {npc:6552} Gorishi Worker
-	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
+	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "Kovanın sık merkezinden uzakta, {area:540}'ın kuzey dış kenarı boyunca Gorishi Wasp'ları öldür. Dikkat: canı %45'in altına inen Gorishi Worker'lar 25 yd içindeki yandaşlarını çağırabilir.",
 
 	-- Step 19: Research Equipment
 	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "Güneybatı ormanındaki ekipmanın yakınında elit Plated Stegodon'lara (52-54) dikkat et. Onlarla 53-55. seviye Elder Diemetradon'lar arasında bir boşluk bekle.",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
-	["Western jungle and hot springs: kill these as you meet them"] = "",
+	["Western jungle and hot springs: kill these as you meet them"] = "Batı ormanı ve kaplıcalar: bunları karşılaştıkça öldür",
 	-- {area:537} Fire Plume Ridge · {area:543} Golakka Hot Springs · {npc:9998} Shizzle
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "",
+	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "Kuzeybatıya, {area:537} ve {area:543}'i geçerek git. Bloodpetal Flayer'lar sırtın çevresinde yetişir; Dinosaur Bone'lar Stegodon'ların arasında yerdedir ve {npc:9998}'ın pullarını da taşıyan daha küçük Diemetradon'lardan (51-52) düşer. Dikkat: Stegodon'lar elittir (52-53), Elder Diemetradon'lar 53-55. seviyedir ve Gruff 57. seviye bir Stegodon'dur: küçük Diemetradon'lardan şaşma.",
 
 	-- Step 21: Marshal's Refuge
 	-- {npc:9998} Shizzle
@@ -122,12 +122,12 @@ return {
 	-- {npc:9997} Spraggle Frock · {npc:9999} Ringo
 	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "Uçuş ustasının yanında {npc:9997}: {npc:9999}'yu bu turun sonunda bulacaksın",
 	-- {npc:8737} Linken
-	["Keep {npc:8737}'s letter for later guides."] = "",
+	["Keep {npc:8737}'s letter for later guides."] = "{npc:8737}'in mektubunu sonraki rehberler için sakla.",
 
 	-- Step 22: Lakkari Tar Pits
 	-- {item:11834} Super Sticky Tar
 	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
-	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "Sığınağın güneydoğusunda, daha kuzeydeki yüksek seviyeli Tar Lurker ve Tar Lord'lardan uzak durarak {item:11834} için katran çukurlarının güney kenarındaki Tar Beast'leri (50-51) öldür.",
 
 	-- Step 23: Northern Pylon
 	["Northern Pylon"] = "Northern Pylon",
@@ -140,22 +140,22 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "Platodaki robot {npc:9623}; yeraltında",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "{npc:9623} sonra bir {skill:202} eşyası olan {item:10561} ister: çantanda varsa sonraki adım onu alır.",
 
 	-- Step 25: A-Me 01
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623} senden {item:10561}'i alır, sonra onu {area:541}'daki {npc:9618}'a geri götürmeni ister.",
 
 	-- Step 26: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "{npc:9623}'e eşlik et",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "{area:541}'a inerken {npc:9623}'in yanından ayrılma: platonun gorilleri ve kraterin hayvanları yolda ona saldırır.",
 
 	-- Step 27: Un'Goro Crater: Un'Goro Soil
 	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
-	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "Bu doğu krateri döngüsünde kalan {quest:3761} yığınlarını topla ({area:537}'deki Living Blaze'lerden ve güneydeki ravasaur'lardan iyice uzakta).",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "Doğu pylon'u",
@@ -176,14 +176,14 @@ return {
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167}: karşına çıktıkça bunları öldür",
 	-- {npc:9167} Frenzied Pterrordax · {npc:6584} King Mosh
-	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "",
+	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "{npc:9167}, pilonun kuzeyindeki batı kayalıklarının üzerinde uçar. Dikkat: en büyükleri 54. seviyedir (daha seyrek olan kuzey yamacında tek tek çek) ve {npc:6584} (60, nadir) aşağıdaki batı tabanında dolaşır.",
 
 	-- Step 34: Bloodpetal Trappers
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
-	["Bloodpetal Trappers"] = "",
+	["Bloodpetal Trappers"] = "Bloodpetal Trapper'lar",
 	-- {npc:6584} King Mosh
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "",
+	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "Pilonun kuzeyinde Bloodpetal Trapper avını bitir.\nDikkat: Elder Diemetradon'lara ve {npc:6584}'a dikkat et.",
 
 	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
@@ -193,7 +193,7 @@ return {
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
 	-- was: ["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the path up has the fewest."] = "{area:537} yamaçlarında Living Blaze'ler (54-55) ve Scorching Elemental'ler (53-54) dolaşır; en azı yukarı çıkan patikadadır."
-	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "",
+	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "Living Blaze'ler (54-55) ve Scorching Elemental'lar (53-54) {area:537} yamaçlarında dolaşır; en seyrek oldukları yer tepenin kuzey kenarıdır.",
 
 	-- Step 37: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
@@ -207,16 +207,16 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "{npc:9999}'ya eskortluk et",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen · {area:537} Fire Plume Ridge
-	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "",
+	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "{npc:9999}, kuzeye, {area:541}'a giden yolda bayılır; onu {item:11804} uyandırır. {area:537}'in elementallerinden uzakta, kuzey yolunu izle.",
 
 	-- Step 40: J.D. Collie
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9118} Larion · {npc:9117} J.D. Collie
-	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "",
+	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "{area:541}: {npc:9997} uçuş ustasının yanında, {npc:9118} girişte, {npc:9117} yer altındadır.",
 	-- {npc:9997} Spraggle Frock
 	["{npc:9997}, beside the flight master"] = "Uçuş ustasının yanında {npc:9997}",
 	["Below ground"] = "Yer altında",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {area:392} Ratchet
-	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "",
+	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "{npc:9118}'ın {quest:4147} görevini {area:392} için sakla.",
 
 	-- Step 41: To Gadgetzan
 	-- {area:976} Gadgetzan

@@ -13,67 +13,67 @@ return {
 
 	-- Step 1: Merchant Coast: first win
 	-- {area:391} Merchant Coast
-	["{area:391}: first win"] = "",
+	["{area:391}: first win"] = "{area:391}: ilk galibiyet",
 	-- {zone:2524} Darkspear Islands · {zone:1445} Dustwallow Marsh · {area:391} Merchant Coast · {area:392} Ratchet · {npc:275276} Nizook Boof
 	-- was: ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta, buradaki portaldan geç. {npc:275276} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler."
-	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
-	["30-39 bracket"] = "",
-	["40-49 bracket"] = "",
-	["50-60 bracket"] = "",
+	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açığındadır: 30. seviyeden itibaren 15'e 15. Puan kazanmak için dört ele geçirme noktasını tut, ne kadar çok tutarsan o kadar hızlı kazanırsın; daha fazlası için ortadaki bayrağı takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir Battlemaster yanında sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta bulunan portaldan geç. {npc:275276}, ilk galibiyetin için karakter başına bir kez, ilk hangi seviye aralığında oynarsan oyna 200 itibar verir (aralık başına bir kez değil). Kendi aralığının sürümünü al. Forever'ın Legacy Diplomat yetisi bu rehberdeki her sayıya en çok %10 ekler.",
+	["30-39 bracket"] = "30-39 seviye aralığı",
+	["40-49 bracket"] = "40-49 seviye aralığı",
+	["50-60 bracket"] = "50-60 seviye aralığı",
 
 	-- Step 2: Merchant Coast: first win (30-39)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (30-39)"] = "",
+	["{area:391}: first win (30-39)"] = "{area:391}: ilk galibiyet (30-39)",
 	-- {zone:2524} Darkspear Islands
 	["win a {zone:2524} battleground"] = "bir {zone:2524} savaş alanı kazan",
 	["after a win"] = "bir galibiyetten sonra",
 
 	-- Step 3: Merchant Coast: first win (40-49)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (40-49)"] = "",
+	["{area:391}: first win (40-49)"] = "{area:391}: ilk galibiyet (40-49)",
 
 	-- Step 4: Merchant Coast: first win (50-60)
 	-- {area:391} Merchant Coast
-	["{area:391}: first win (50-60)"] = "",
+	["{area:391}: first win (50-60)"] = "{area:391}: ilk galibiyet (50-60)",
 
 	-- Step 5: Horde Warbringer: first marks
 	-- {npc:15350} Horde Warbringer
-	["{npc:15350}: first marks"] = "",
+	["{npc:15350}: first marks"] = "{npc:15350}: ilk nişanlar",
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "",
-	["50-59 bracket"] = "",
-	["level 60 bracket"] = "",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15350}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98887}: kendi seviye aralığının sürümünü al; bütün aralıklar tek bir tamamlamayı paylaşır), sonra her 3 nişan için 100. Forever'ın PvP ekipmanı da honor'ın yanında Mark of Honor ister: teslim etmeden önce ne istediğine karar ver. En çok 30 {zone:2524} nişanı taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	["50-59 bracket"] = "50-59 seviye aralığı",
+	["level 60 bracket"] = "60. seviye aralığı",
 
 	-- Step 6: Horde Warbringer (30-39)
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98887}), sonra her 3 nişan için 100. Biri burada, {area:391}'ta, portalın yanındadır; ötekiler {zone:1413}'ın kuzeyindeki Mor'shan'da, {zone:1454}, {zone:1456} ve {zone:1458}'de, {area:321}'da ve {zone:1459} kapısının yanındadır. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 	-- {zone:2524} Darkspear Islands
-	["Queue for the {zone:2524} battleground: earn 3 Darkspear Islands Marks of Honor"] = "",
+	["Queue for the {zone:2524} battleground: earn 3 Darkspear Islands Marks of Honor"] = "{zone:2524} savaş alanı için sıraya gir: 3 Darkspear Islands Mark of Honor kazan",
 
 	-- Step 7: Horde Warbringer (40-49)
 	-- {npc:15350} Horde Warbringer · {quest:98889} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98889}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98889}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98889}), sonra her 3 nişan için 100. Biri burada, {area:391}'ta, portalın yanındadır; ötekiler {zone:1413}'ın kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 8: Horde Warbringer (50-59)
 	-- {npc:15350} Horde Warbringer · {quest:98891} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98891}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98891}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98891}), sonra her 3 nişan için 100. Biri burada, {area:391}'ta, portalın yanındadır; ötekiler {zone:1413}'ın kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 9: Horde Warbringer (60)
 	-- {npc:15350} Horde Warbringer · {quest:98893} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98893}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98893}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98893}), sonra her 3 nişan için 100. Biri burada, {area:391}'ta, portalın yanındadır; ötekiler {zone:1413}'ın kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 10: Darkspear Raiders to Friendly
 	-- {faction:2798} Darkspear Raiders
 	["{faction:2798} to Friendly"] = "Friendly'ye kadar {faction:2798}",
 	-- {npc:275276} Nizook Boof · {quest:98888} Conflict at Darkspear Islands
-	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275276} (200) and the first-mark quest for the Warbringer (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98888} quest for your bracket as often as you like."] = "",
+	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275276} (200) and the first-mark quest for the Warbringer (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98888} quest for your bracket as often as you like."] = "Neutral'dan Friendly'ye 3000 itibardır. Forever, bir oyunun tek başına ne kadar verdiğini açıklamadı; kesin olan, Warbringer'ın her 3 nişan, yani bir galibiyet için verdiği 100'dür; oyunların kendi itibarı sayılmadan bile Neutral'dan en çok 30 galibiyet eder. {npc:275276}'un ilk galibiyet görevi (200) ile Warbringer'ın ilk nişan görevi (150) bütün aralıklarda karakter başına bir kezdir; ilk nişan tesliminden sonra kendi aralığının tekrarlanabilir {quest:98888} görevini istediğin kadar teslim et.",
 	-- {npc:15350} Horde Warbringer · {quest:98888} Conflict at Darkspear Islands
 	-- was: ["{npc:15350}: {quest:98887} again, 100 for 3 marks"] = "{npc:15350}: yine {quest:98887}, 3 mark için 100"
-	["{npc:15350}: {quest:98888} again, 100 for 3 marks"] = "",
-	["repeatable (30-39): 100 for 3 marks"] = "",
-	["repeatable (40-49): 100 for 3 marks"] = "",
-	["repeatable (50-59): 100 for 3 marks"] = "",
-	["repeatable (60): 100 for 3 marks"] = "",
+	["{npc:15350}: {quest:98888} again, 100 for 3 marks"] = "{npc:15350}: yine {quest:98888}, 3 nişan için 100",
+	["repeatable (30-39): 100 for 3 marks"] = "tekrarlanabilir (30-39): 3 nişan için 100",
+	["repeatable (40-49): 100 for 3 marks"] = "tekrarlanabilir (40-49): 3 nişan için 100",
+	["repeatable (50-59): 100 for 3 marks"] = "tekrarlanabilir (50-59): 3 nişan için 100",
+	["repeatable (60): 100 for 3 marks"] = "tekrarlanabilir (60): 3 nişan için 100",
 
 	-- Step 11: Darkspear Raiders to Honored
 	-- {faction:2798} Darkspear Raiders
@@ -109,53 +109,53 @@ return {
 
 	-- Step 15: Northwatch Hold: first win
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win"] = "",
+	["{area:385}: first win"] = "{area:385}: ilk galibiyet",
 	-- {zone:2524} Darkspear Islands · {zone:1445} Dustwallow Marsh · {area:385} Northwatch Hold · {area:392} Ratchet · {npc:275273} Brelinda McFarry
 	-- was: ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in güneyindeki {area:385}'da, buradaki portaldan geç. {npc:275273} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler."
-	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açığındadır: 30. seviyeden itibaren 15'e 15. Puan kazanmak için dört ele geçirme noktasını tut, ne kadar çok tutarsan o kadar hızlı kazanırsın; daha fazlası için ortadaki bayrağı takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir Battlemaster yanında sıraya gir ya da {area:392}'in güneyindeki {area:385}'da bulunan portaldan geç. {npc:275273}, ilk galibiyetin için karakter başına bir kez, ilk hangi seviye aralığında oynarsan oyna 200 itibar verir (aralık başına bir kez değil). Kendi aralığının sürümünü al. Forever'ın Legacy Diplomat yetisi bu rehberdeki her sayıya en çok %10 ekler.",
 
 	-- Step 16: Northwatch Hold: first win (30-39)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (30-39)"] = "",
+	["{area:385}: first win (30-39)"] = "{area:385}: ilk galibiyet (30-39)",
 
 	-- Step 17: Northwatch Hold: first win (40-49)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (40-49)"] = "",
+	["{area:385}: first win (40-49)"] = "{area:385}: ilk galibiyet (40-49)",
 
 	-- Step 18: Northwatch Hold: first win (50-60)
 	-- {area:385} Northwatch Hold
-	["{area:385}: first win (50-60)"] = "",
+	["{area:385}: first win (50-60)"] = "{area:385}: ilk galibiyet (50-60)",
 
 	-- Step 19: Alliance Brigadier General: first marks
 	-- {npc:15351} Alliance Brigadier General
-	["{npc:15351}: first marks"] = "",
+	["{npc:15351}: first marks"] = "{npc:15351}: ilk nişanlar",
 	-- {npc:15351} Alliance Brigadier General · {quest:98895} Darkspear Islands Clash · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15351}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98895}: kendi seviye aralığının sürümünü al; bütün aralıklar tek bir tamamlamayı paylaşır), sonra her 3 nişan için 100. Forever'ın PvP ekipmanı da honor'ın yanında Mark of Honor ister: teslim etmeden önce ne istediğine karar ver. En çok 30 {zone:2524} nişanı taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
 
 	-- Step 20: Alliance Brigadier General (30-39)
 	-- {npc:15351} Alliance Brigadier General · {quest:98895} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98895}), sonra her 3 nişan için 100. Biri burada, {area:385}'da, portalın yanındadır; ötekiler {zone:1453}, {zone:1455} ve {zone:1457}'ta, güney {zone:1440}'daki {area:3319}'da, {zone:1417}'taki {area:320}'de ve {zone:1459}'nin iki kapısındadır. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 21: Alliance Brigadier General (40-49)
 	-- {npc:15351} Alliance Brigadier General · {quest:98897} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98897}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98897}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98897}), sonra her 3 nişan için 100. Biri burada, {area:385}'da, portalın yanındadır; ötekiler {zone:1453}, {zone:1455} ve {zone:1457}'ta, güney {zone:1440}'daki {area:3319}'da ve {area:320}'dedir. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 22: Alliance Brigadier General (50-59)
 	-- {npc:15351} Alliance Brigadier General · {quest:98899} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98899}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98899}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98899}), sonra her 3 nişan için 100. Biri burada, {area:385}'da, portalın yanındadır; ötekiler {zone:1453}, {zone:1455} ve {zone:1457}'ta, güney {zone:1440}'daki {area:3319}'da ve {area:320}'dedir. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 23: Alliance Brigadier General (60)
 	-- {npc:15351} Alliance Brigadier General · {quest:98901} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98901}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98901}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, 3 Darkspear Islands Mark of Honor karşılığında karakter başına bir kez 150 itibar verir ({quest:98901}), sonra her 3 nişan için 100. Biri burada, {area:385}'da, portalın yanındadır; ötekiler {zone:1453}, {zone:1455} ve {zone:1457}'ta, güney {zone:1440}'daki {area:3319}'da ve {area:320}'dedir. En çok 30 {zone:2524} nişanı taşıyabilirsin.",
 
 	-- Step 24: Theramore Expeditionary Force to Friendly
 	-- {faction:2799} Theramore Expeditionary Force
 	["{faction:2799} to Friendly"] = "Friendly'ye kadar {faction:2799}",
 	-- {npc:275273} Brelinda McFarry · {quest:98896} Darkspear Islands Clash
-	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275273} (200) and the first-mark quest for the Brigadier General (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98896} quest for your bracket as often as you like."] = "",
+	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275273} (200) and the first-mark quest for the Brigadier General (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98896} quest for your bracket as often as you like."] = "Neutral'dan Friendly'ye 3000 itibardır. Forever, bir oyunun tek başına ne kadar verdiğini açıklamadı; kesin olan, Brigadier General'ın her 3 nişan, yani bir galibiyet için verdiği 100'dür; oyunların kendi itibarı sayılmadan bile Neutral'dan en çok 30 galibiyet eder. {npc:275273}'nin ilk galibiyet görevi (200) ile Brigadier General'ın ilk nişan görevi (150) bütün aralıklarda karakter başına bir kezdir; ilk nişan tesliminden sonra kendi aralığının tekrarlanabilir {quest:98896} görevini istediğin kadar teslim et.",
 	-- {npc:15351} Alliance Brigadier General · {quest:98896} Darkspear Islands Clash
 	-- was: ["{npc:15351}: {quest:98895} again, 100 for 3 marks"] = "{npc:15351}: yine {quest:98895}, 3 mark için 100"
-	["{npc:15351}: {quest:98896} again, 100 for 3 marks"] = "",
+	["{npc:15351}: {quest:98896} again, 100 for 3 marks"] = "{npc:15351}: yine {quest:98896}, 3 nişan için 100",
 
 	-- Step 25: Theramore Expeditionary Force to Honored
 	-- {faction:2799} Theramore Expeditionary Force

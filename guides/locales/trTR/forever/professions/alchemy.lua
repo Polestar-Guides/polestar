@@ -26,7 +26,7 @@ return {
 
 	-- Step 5: Buy 45 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 45 Empty Vials"] = "",
+	["Buy 45 Empty Vials"] = "45 Empty Vial satın al",
 	["For 45 Elixirs of Minor Defense."] = "45 Elixir of Minor Defense için.",
 
 	-- Step 6: Get 45 Silverleaf
@@ -74,7 +74,7 @@ return {
 
 	-- Step 16: Buy 28 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 28 Empty Vials"] = "",
+	["Buy 28 Empty Vials"] = "28 Empty Vial satın al",
 	["For 28 Elixirs of Minor Fortitude."] = "28 Elixir of Minor Fortitude için.",
 
 	-- Step 17: Get 28 Peacebloom
@@ -94,7 +94,7 @@ return {
 
 	-- Step 21: Buy 30 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 30 Empty Vials"] = "",
+	["Buy 30 Empty Vials"] = "30 Empty Vial satın al",
 	["For 30 Elixirs of Wisdom."] = "30 Elixir of Wisdom için.",
 
 	-- Step 22: Get 30 Mageroyal
@@ -114,7 +114,7 @@ return {
 
 	-- Step 26: Buy 10 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 10 Empty Vials"] = "",
+	["Buy 10 Empty Vials"] = "10 Empty Vial satın al",
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
 	["For 10 Lesser Mana Potions."] = "10 Lesser Mana Potion için.",
 
@@ -132,7 +132,7 @@ return {
 
 	-- Step 31: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 20 Empty Vials"] = "",
+	["Buy 20 Empty Vials"] = "20 Empty Vial satın al",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "20 Fire Oil için.",
 
@@ -169,28 +169,28 @@ return {
 
 	-- Step 39: Get 30 Firefin Snapper
 	-- {item:6359} Firefin Snapper
-	["Get 30 {item:6359}"] = "",
+	["Get 30 {item:6359}"] = "30 {item:6359} edin",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["For 15 Fire Oils, if yours are gone."] = "",
+	["For 15 Fire Oils, if yours are gone."] = "15 Fire Oil için, seninkiler bittiyse.",
 
 	-- Step 40: Buy 15 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 15 Empty Vials"] = "",
+	["Buy 15 Empty Vials"] = "15 Empty Vial satın al",
 
 	-- Step 41: Learn Fire Oil
-	["Taught at 130, earlier in the guide."] = "",
+	["Taught at 130, earlier in the guide."] = "Rehberin önceki kısmında, beceri 130 iken öğrenildi.",
 
 	-- Step 42: Craft 15 Fire Oils
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["Craft 15 Fire Oils"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 15 Fire Oils"] = "15 Fire Oil üret",
+	["Only if the ones made earlier are gone."] = "Yalnızca daha önce yaptıkların bittiyse.",
 
 	-- Step 43: Craft 15 Elixirs of Fire Power until 165
 	["Craft 15 Elixirs of Fire Power until 165"] = "165'e kadar 15 Elixir of Fire Power üret",
 
 	-- Step 44: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 36 Leaded Vials"] = "",
+	["Buy 36 Leaded Vials"] = "36 Leaded Vial satın al",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "36 Mana Potion için.",
 
@@ -270,7 +270,7 @@ return {
 
 	-- Step 65: Buy 15 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 15 Crystal Vials"] = "",
+	["Buy 15 Crystal Vials"] = "15 Crystal Vial satın al",
 	["For 15 Elixirs of Greater Intellect."] = "15 Elixir of Greater Intellect için.",
 
 	-- Step 66: Get 15 Khadgar's Whisker
@@ -290,7 +290,7 @@ return {
 
 	-- Step 70: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 47 Leaded Vials"] = "",
+	["Buy 47 Leaded Vials"] = "47 Leaded Vial satın al",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "47 Stonescale Oil için.",
 
@@ -308,7 +308,7 @@ return {
 
 	-- Step 74: Buy 10 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 10 Crystal Vials"] = "",
+	["Buy 10 Crystal Vials"] = "10 Crystal Vial satın al",
 	["For 10 Elixirs of Greater Intellect."] = "10 Elixir of Greater Intellect için.",
 
 	-- Step 75: Get 10 Khadgar's Whisker
@@ -327,7 +327,7 @@ return {
 
 	-- Step 79: Buy 44 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 44 Crystal Vials"] = "",
+	["Buy 44 Crystal Vials"] = "44 Crystal Vial satın al",
 	["For 44 Elixirs of Greater Defense."] = "44 Elixir of Greater Defense için.",
 
 	-- Step 80: Get 44 Sungrass
@@ -336,20 +336,20 @@ return {
 
 	-- Step 81: Get 44 Stonescale Eel
 	-- {item:13422} Stonescale Eel
-	["Get 44 {item:13422}"] = "",
+	["Get 44 {item:13422}"] = "44 {item:13422} edin",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["For 44 Stonescale Oils, if yours are gone."] = "",
+	["For 44 Stonescale Oils, if yours are gone."] = "44 Stonescale Oil için, seninkiler bittiyse.",
 
 	-- Step 82: Buy 44 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 44 Leaded Vials"] = "",
+	["Buy 44 Leaded Vials"] = "44 Leaded Vial satın al",
 
 	-- Step 83: Learn Stonescale Oil
 	["Taught at 250, earlier in the guide."] = "Bunu rehberde daha önce, 250'de öğrendin.",
 
 	-- Step 84: Craft 44 Stonescale Oils
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["Craft 44 Stonescale Oils"] = "",
+	["Craft 44 Stonescale Oils"] = "44 Stonescale Oil üret",
 
 	-- Step 85: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz

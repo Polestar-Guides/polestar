@@ -38,7 +38,7 @@ return {
 	-- {npc:15395} Nafien
 	["Back to {npc:15395}"] = "{npc:15395}'e dön",
 	-- {quest:8460} Timbermaw Ally
-	["These quests and their kills bring you just past Unfriendly (500 from the start). Forever pays {quest:8460} in full at any level. From Unfriendly the Timbermaw in the tunnel leave you alone."] = "",
+	["These quests and their kills bring you just past Unfriendly (500 from the start). Forever pays {quest:8460} in full at any level. From Unfriendly the Timbermaw in the tunnel leave you alone."] = "Bu görevler ve öldürmeleri seni Unfriendly'nin biraz ötesine getirir (baştan 500). Forever {quest:8460} görevini her seviyede tam öder. Unfriendly'den itibaren tüneldeki Timbermaw'lar sana dokunmaz.",
 
 	-- Step 7: Salfa
 	-- {zone:1452} Winterspring · {npc:11556} Salfa
@@ -48,7 +48,7 @@ return {
 	["Unfriendly to Neutral"] = "Unfriendly'den Neutral'a",
 	-- {quest:8464} Winterfall Activity · {npc:11558} Kernda · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village · {item:21383} Winterfall Spirit Beads
 	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
-	["Unfriendly to Neutral is 3,000 (the bar counts up through Unfriendly from 0 to 3,000 before turning Neutral): about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). The Deadwood and Winterfall Ritual Totems can drop and be accepted while you are still Unfriendly, but {npc:11558} will not take them until your Unfriendly bar reaches 3,000/3,000 (Neutral). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers; {item:21383} do not drop until {quest:8464} is handed in."] = "",
+	["Unfriendly to Neutral is 3,000 (the bar counts up through Unfriendly from 0 to 3,000 before turning Neutral): about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). The Deadwood and Winterfall Ritual Totems can drop and be accepted while you are still Unfriendly, but {npc:11558} will not take them until your Unfriendly bar reaches 3,000/3,000 (Neutral). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers; {item:21383} do not drop until {quest:8464} is handed in."] = "Unfriendly'den Neutral'a 3.000'dir (çubuk, Neutral'a dönmeden önce Unfriendly boyunca 0'dan 3.000'e sayar): bu görevlerden sonra yaklaşık 570 öldürme daha ({quest:8464} görevinin 150'si sonradan, 58'de gelir). Deadwood ve Winterfall Ritual Totem'leri sen hâlâ Unfriendly iken düşebilir ve kabul edilebilir, ama {npc:11558} onları Unfriendly çubuğun 3.000/3.000 (Neutral) olana kadar almaz. Üç kamp var: tünelin {zone:1448} ağzının yanındaki kuzey Deadwood; {npc:11556}'nın hemen güneyinde ve güneydoğusunda, {area:2246} ve {area:2243} çevresindeki Winterfall kampları (Pathfinder'lar öldürme başına 6, Den Watcher ve Totemic'ler 5 verir; teslime en kısa yürüyüş); ve doğudaki {area:2244}. En az kalabalık olanı seç. Bütün tüyleri sakla; {item:21383}, {quest:8464} teslim edilene kadar düşmez.",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "Deadwood Headdress Feather'lar: sakla",
 	-- {area:2246} Frostfire Hot Springs
@@ -161,22 +161,22 @@ return {
 
 	-- Step 38: Blackmaw Counter-Offensive
 	-- {npc:11555} Gorn One Eye · {zone:1447} Azshara · {npc:235892} Prince Halanox
-	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "",
+	["{npc:11555}'s next task sends you back to {zone:1447} against {npc:235892}, a level 55 elite: grouping up is advised."] = "{npc:11555}'ın sonraki işi seni 55. seviye bir elit olan {npc:235892}'a karşı {zone:1447}'ya geri gönderir: grup kurman önerilir.",
 
 	-- Step 39: Prince Halanox
 	-- {npc:235892} Prince Halanox · {area:16234} Legashi Stronghold · {area:1225} Ursolan
-	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "",
+	["{npc:235892} is elite (level 55) and waits in the {area:16234}, east of {area:1225}: grouping up is advised."] = "{npc:235892} elittir (seviye 55) ve {area:1225}'ın doğusundaki {area:16234}'da bekler: grup kurman önerilir.",
 	-- {item:235518} Timbermaw War Banner
-	["{item:235518}: where players' recordings saw the objective done"] = "",
+	["{item:235518}: where players' recordings saw the objective done"] = "{item:235518}: oyuncu kayıtlarında hedefin tamamlandığı görülen yer",
 
 	-- Step 40: Gatekeeper Rageroar
 	-- {area:1225} Ursolan · {npc:236573} Gatekeeper Rageroar · {area:1216} Blackmaw Hold
-	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "",
+	["Back west to {area:1225}. {npc:236573} takes the victory and then offers Blackmaw Reclamation, the {area:1216} dungeon quest."] = "Batıya, {area:1225}'a dön. {npc:236573} zaferi teslim alır, sonra {area:1216} zindan görevi Blackmaw Reclamation'ı sunar.",
 
 	-- Step 41: Winterfall Village
 	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
 	-- was: ["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244}, {zone:1452} bölgesinin doğusunda, {area:2255} kasabasının hemen ötesindedir. Topladığın her {item:21383} eşyasını sakla (sonra her biri 10 itibar). Shaman, Den Watcher ve Ursa'lar aynı doğma noktalarını paylaşır; ihtiyacın olanların çıkması için köydeki her furbolg'u öldür. Köyün hemen güneybatısındaki sırtta da Ursa'lar dolaşır. {npc:10199} (nadir) ve arkadaki mağarada bulunan {npc:10738}, Exalted'a kadar 25 verir. Alliance: Wintersaber Trainers'ın Winterfall Intrusion görevi de aynı Shaman ve Ursa'ları ister."
-	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "",
+	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244}, {zone:1452}'in doğusunda, {area:2255}'u geçince hemen oradadır. Shaman, Den Watcher ve Ursa'lar doğma noktalarını paylaşır, bu yüzden sana gerekenler belirsin diye köydeki her furbolgu öldür; köyün hemen güneybatısındaki sırtta daha çok Ursa yürür. {npc:10199} (nadir) ve arkadaki mağarada bulunan {npc:10738}, Exalted olana kadar 25 verir. Alliance: Wintersaber Trainers'ın Winterfall Intrusion görevi aynı Shaman ve Ursa'ları ister.",
 	-- {npc:10199} Grizzle Snowpaw
 	["{npc:10199}, rare"] = "{npc:10199}, nadir",
 	-- {npc:10738} High Chief Winterfall
@@ -187,7 +187,7 @@ return {
 	["Back to {npc:11556}"] = "{npc:11556}'ya dön",
 	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa · {item:21383} Winterfall Spirit Beads
 	-- was: ["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} ve {quest:8469} görevleri artık açık: 5 tüy ya da 5 boncuk karşılığında 50 itibar, istediğin kadar. Henüz teslim etme."
-	["{quest:8466}, {quest:8467} and {quest:8469} are open now, so {item:21383} start dropping: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "",
+	["{quest:8466}, {quest:8467} and {quest:8469} are open now, so {item:21383} start dropping: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "{quest:8466}, {quest:8467} ve {quest:8469} artık açık, bu yüzden {item:21383} düşmeye başlar: istediğin kadar, 5 tüy ya da 5 boncuk için 50 itibar. Onları henüz teslim etme.",
 
 	-- Step 43: Neutral to Friendly
 	["Neutral to Friendly"] = "Neutral'dan Friendly'ye",
