@@ -4,11 +4,51 @@
 		"192": { "x": 57, "y": 55.4, "source": "#4755, The Venture Co. Mine discovery recording" },
 		"200": { "x": 36.3, "y": 52.2, "source": "#4755, Bael'dun Digsite discovery recording" }
 	},
+	"1413": {
+		"5476": { "x": 57.4, "y": 52.14, "source": "#6816, Raptor Grounds discovered at the reported position" }
+	},
+	"1416": {
+		"5044": { "x": 25.3, "y": 50.61, "outsideHitRect": true, "source": "#7191, Misty Shore discovered at the reported position, south of the hit rect but inside the texture" },
+		"5050": { "x": 32.02, "y": 31.92, "outsideHitRect": true, "outsideTexture": true, "tourAtPoint": true, "source": "#7192, client named The Uplands at the reported position and discovered it there, west of its map art" }
+	},
+	"1417": {
+		"5089": { "x": 66.38, "y": 31.89, "source": "#7194, Circle of East Binding discovered at the reported position" },
+		"5092": { "x": 23.67, "y": 29.06, "source": "#7193, Circle of West Binding discovered at the reported position" },
+		"5094": { "x": 22.15, "y": 79.94, "source": "#7195, Faldir's Cove discovered at the reported position" }
+	},
+	"1423": {
+		"5051": { "x": 44.34, "y": 43.75, "outsideHitRect": true, "source": "#7282, client named Blackwood Lake at the reported position and discovered it there, west of the hit rect but inside the texture" },
+		"5062": { "x": 44.89, "y": 16.18, "outsideHitRect": true, "source": "#7278, client named Quel'Lithien Lodge at the reported position and discovered it there, west of the hit rect but inside the texture" },
+		"5065": { "x": 31.11, "y": 47.13, "outsideHitRect": true, "source": "#7286, client named The Fungal Vale at the reported position and discovered it there, west of the hit rect but inside the texture" },
+		"5066": { "x": 42.64, "y": 62.93, "outsideHitRect": true, "outsideTexture": true, "source": "#7280, client named The Infectis Scar at the reported position and discovered it there, west of its map art" },
+		"5073": { "x": 56.3, "y": 16.77, "outsideHitRect": true, "source": "#7277, client named Zul'Mashar at the reported position and discovered it there, west of the hit rect but inside the texture" }
+	},
 	"1440": {
 		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
 		"5333": { "x": 52.75, "y": 37.59, "source": "#6566, The Howling Vale discovered at the reported position" }
 	},
+	"1441": {
+		"5491": { "x": 14.06, "y": 32.59, "outsideHitRect": true, "source": "#6820, Highperch discovered at the reported position" }
+	},
+	"1446": {
+		"5438": { "x": 62.68, "y": 72.79, "outsideHitRect": true, "outsideTexture": true, "source": "#6828, client named Land's End Beach at the reported position and discovered it there" }
+	},
 	"1447": {
-		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" }
+		"5341": { "x": 35.98, "y": 70.53, "source": "#6900, Forlorn Ridge discovered at the reported position" },
+		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" },
+		"5346": { "x": 66.39, "y": 82.88, "source": "#6899, Ravencrest Monument discovered at the reported position" }
+	},
+	"1449": {
+		"5499": { "x": 76.88, "y": 38.92, "source": "#6831, Ironstone Plateau discovered at the reported position" }
+	},
+	"1451": {
+		"5415": { "x": 48.79, "y": 80.04, "outsideHitRect": true, "source": "#6890, Hive'Regal discovered at the reported position, just west of the hit rect but inside the texture" },
+		"5416": { "x": 27.91, "y": 43.37, "outsideHitRect": true, "source": "#6886, Hive'Zora discovered at the reported position, north of the hit rect but inside the texture" },
+		"5418": { "x": 27.56, "y": 15.32, "source": "#6885, The Crystal Vale discovered at the reported position" },
+		"5419": { "x": 29.16, "y": 87.36, "outsideHitRect": true, "source": "#6889, The Scarab Wall discovered at the reported position, north of the hit rect but inside the texture" }
+	},
+	"1452": {
+		"5508": { "x": 62.12, "y": 67, "source": "#7014, Frostwhisper Gorge discovered at the reported position, above the gorge" },
+		"5514": { "x": 65.04, "y": 18.7, "source": "#7013, The Hidden Grove discovered at the reported position" }
 	}
 }
