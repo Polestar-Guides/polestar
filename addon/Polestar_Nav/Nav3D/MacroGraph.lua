@@ -1192,11 +1192,12 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 		return "unreachable", nil, nil, 0
 	end
 
+	local nearCap, wideCap = 6000, 24000
 	local attOpts = makeSubOpts(opts)
 	attOpts.corridorBox = macroCellBox(span, sTile.tx, sTile.ty, 2)
-	local scMap, syMap, exp1 = Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, startPortals, attOpts, false, nil, 6000, nil, nil, 1500)
+	local scMap, syMap, exp1 = Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, startPortals, attOpts, false, nil, nearCap, nil, nil, 1500)
 	attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, 2)
-	local gcMap, gyMap, exp2 = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 6000, nil, nil, 1500)
+	local gcMap, gyMap, exp2 = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, nearCap, nil, nil, 1500)
 	local totalExp = exp1 + exp2
 
 	local sNodes, sCosts, sYards = {}, {}, {}
@@ -1210,7 +1211,7 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 	if #sNodes == 0 then
 		startPortals = collectCellPortals(st, m, sTile.tx, sTile.ty, true)
 		attOpts.corridorBox = macroCellBox(span, sTile.tx, sTile.ty, span + 2)
-		local sc2, sy2, e1b = Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, startPortals, attOpts, false, nil, 24000, nil, nil, 4000)
+		local sc2, sy2, e1b = Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, startPortals, attOpts, false, nil, wideCap, nil, nil, 4000)
 		totalExp = totalExp + e1b
 		for i = 1, #startPortals do
 			local id = startPortals[i].id
@@ -1232,7 +1233,7 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 	if #gNodes == 0 then
 		goalPortals = collectCellPortals(st, m, gTile.tx, gTile.ty, true)
 		attOpts.corridorBox = macroCellBox(span, gTile.tx, gTile.ty, span + 2)
-		local gc2, gy2, e2b = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, 24000, nil, nil, 4000)
+		local gc2, gy2, e2b = Local.DijkstraTargets(st, gTile, gPoly, gx, gy, gz, goalPortals, attOpts, true, nil, wideCap, nil, nil, 4000)
 		totalExp = totalExp + e2b
 		for i = 1, #goalPortals do
 			local id = goalPortals[i].id
@@ -1243,7 +1244,14 @@ function Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 		end
 	end
 	if #sNodes == 0 or #gNodes == 0 then
-		return "unreachable", nil, nil, totalExp
+		-- At the Pool of Tears (#7197) the reverse search exhausts the shore's
+		-- component early. When one end attached, offer the unused work from
+		-- the two near searches and one wide retry to the forward walk.
+		local spare = 0
+		if #sNodes > 0 or #gNodes > 0 then
+			spare = max(0, 2 * nearCap + wideCap - totalExp)
+		end
+		return "unreachable", nil, nil, totalExp, spare
 	end
 
 	local a = Scratch.Acquire()

@@ -320,7 +320,8 @@ local function solvePair(st, sTile, sPoly, sx, sy, sz, sRescued, gTile, gPoly, g
 	end
 
 	if status ~= "ok" then
-		status, res, cost, exp =
+		local spare
+		status, res, cost, exp, spare =
 			Macro.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts, state.costOnly, state.fullRefine, state)
 		state.expansions = (state.expansions or 0) + (exp or 0)
 		if status == "unsafe" then
@@ -337,7 +338,7 @@ local function solvePair(st, sTile, sPoly, sx, sy, sz, sRescued, gTile, gPoly, g
 			end
 			if to.reach then fbOpts.reach = to.reach end
 			fbOpts.escalateExp = nil
-			fbOpts.maxExp = fbOpts.maxExp or 32000
+			fbOpts.maxExp = fbOpts.maxExp or (32000 + (spare or 0))
 			fbOpts.corridorBox = {
 				minTx = min(sTile.tx, gTile.tx) - 12,
 				maxTx = max(sTile.tx, gTile.tx) + 12,
