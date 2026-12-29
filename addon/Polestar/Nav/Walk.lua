@@ -1130,18 +1130,21 @@ function city.AreaName(pc, id)
 	return name
 end
 
-local function named(P, pc, n, inside)
+local function named(P, pc, n, inside, px, py)
 	if not (P.AreaFormat and P.AreaFormat(pc)) then return nil end
 	local C = ns.Compat
 	local sub = C and C.GetZoneText and select(2, C.GetZoneText())
 	if not sub then return nil end
 	local lo, hi, area = huge, -huge, nil
+	local openZ, namedOutside = -huge, false
 	for i = 1, n do
+		if surf[-i] == 0 and surf[i] > openZ then openZ = surf[i] end
 		local id = surfArea[i]
 		isNamed[i] = false
 		if id and id ~= 0 then
 			if city.AreaName(pc, id) == sub then
 				isNamed[i] = true
+				if surf[-i] % (2 * INDOOR) < INDOOR then namedOutside = true end
 				if not area then area = id elseif area ~= id then area = 0 end
 				local z = surf[i]
 				if z < lo then lo = z end
@@ -1150,6 +1153,9 @@ local function named(P, pc, n, inside)
 		end
 	end
 	if lo == huge then return nil end
+	-- Sunnyglade names the tunnels but also the open ground above them (#7249).
+	-- Outside capitals, don't let that name alone put an outdoor player underground.
+	if inside == false and not namedOutside and openZ > hi + ZTOL and not city.Here(pc, px, py) then return nil end
 	if area == 0 then area = nil end
 	if hi - lo > (inside and RISE or ZTOL) then return nil, true, area end
 	return lo, false, area
@@ -1511,7 +1517,7 @@ local function track(P, pc, px, py, inside, fresh, pz)
 		-- Candidates being followed decide (a cell whose one level is the hall above, the street missing under it,
 		-- is no seed for a player followed on the street); else seed, and the candidates start where it cannot tell.
 		-- The client's subzone first, where the map names each floor's area; else movement.
-		local z, several, area = named(P, pc, n, inside)
+		local z, several, area = named(P, pc, n, inside, px, py)
 		city.subzoneId = area
 		if deck then
 			local gap = RISE
@@ -1563,7 +1569,7 @@ local function track(P, pc, px, py, inside, fresh, pz)
 		-- Known: followed, unless the client's subzone names another floor here (a floor found by elimination on
 		-- the wrong level, or a fall the follow missed). A read with no surface to follow keeps the floor within
 		-- KEEP yards of where it was last on one (a cliff's foot, a ridge-only cell, #1650); farther, unknown.
-		local z, several = named(P, pc, n, inside)
+		local z, several = named(P, pc, n, inside, px, py)
 		if not z then city.Levels(n, inside, several) end
 		if z ~= nil and abs(z - floorZ) > (inside and RISE or ZTOL) then
 			floorZ, onX, onY = z, px, py

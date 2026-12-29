@@ -50,6 +50,45 @@ test('Riverglades outdoor starts stay above the underground route (#6227)', () =
 	for (const [height] of underground) assert.ok(Math.abs(height + 48.787) < 0.1);
 });
 
+test('Sunnyglade outdoors shares its name with the tunnels below Fuzzle (#7249)', () => {
+	const parts = navParts(path.join(ADDONS, 'Polestar_Nav'));
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_encoding.lua', 'stub_packs.lua'],
+		before: parts.map(n => `stub.packs[${JSON.stringify(n)}]={${tocFiles(n).map(p => JSON.stringify(p)).join(',')}}`).join('\n'),
+		addons: ['Polestar', 'Polestar_Nav'], login: true,
+		script: `
+			local p,C,W = Polestar_NavEngine,Polestar.Compat,Polestar.Nav.walk
+			Polestar.Nav.Path = p
+			-- Riverglades live 47.17,50.97 to the compiled turn-in at 47.2,51.2.
+			local x,y = -8114.696,-4179.411
+			local goal = {x=-8122.133,y=-4180.866,z=32.1}
+			C.GetPlayerUnitPosition = function() end
+			C.GetPlayerWorldPosition = function() return 0,x,y end
+			C.GetZoneText = function() return "Riverglades","Sunnyglade" end
+			local opts = {profile="Horde",style="balanced",walkLevel=40}
+			p.FindSync(0,{x=x,y=y},goal,opts) -- load the tile
+			local function sample(inside)
+				IsIndoors = function() return inside end
+				stub.advance(.55)
+				W.Track(0,x,y)
+				local from
+				p.Find = function(_,a) from=a end
+				W.Probe(0,x,y,goal.x,goal.y,goal.z,function() end)
+				local line,why,_,job = p.FindSync(0,assert(from),goal,opts)
+				assert(line,why)
+				emit({line[1].z,job.yards})
+			end
+			sample(false)
+			x = x + 2 -- a second read follows the known floor
+			sample(false)
+			x = x - 2
+			sample(true)`,
+	});
+	const [[z, yards], [nextZ], [below]] = emitted;
+	assert.ok(z > 0 && nextZ > 0 && yards < 30, JSON.stringify(emitted));
+	assert.ok(Math.abs(below + 53.16) < .1, JSON.stringify(emitted));
+});
+
 test('Undercity starts stay on the right deck across the ruins, lifts and quarters', () => {
 	const parts = navParts(path.join(ADDONS, 'Polestar_Nav'));
 	const { emitted } = runAddon({
