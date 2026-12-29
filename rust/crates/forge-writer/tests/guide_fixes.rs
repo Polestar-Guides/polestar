@@ -299,6 +299,49 @@ fn elwynn_binding_sends_the_warlock_down_to_the_circle_before_using_the_choker()
 	}
 }
 
+// Bluefissure (#7402): the Alliance guide's Lake Nazferiti step asked for Cozzle's Key (5851), which is tied to no
+// quest, from a player without Goblin Sponsorship (1182). Every record on the step's three quests is applied, as a
+// build does: the crystals' older tip record must not take the oil drums' words off on the second write.
+#[test]
+fn cozzles_key_waits_for_goblin_sponsorship_on_the_alliance_guide_7402() {
+	let file = "forever/alliance/40-50/01-stranglethorn-vale.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+	let quests = [213, 1182, 97420];
+	let all = document("data/guide-fixes.json");
+	let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["at"]["quest"].as_u64().is_some_and(|q| quests.contains(&(q as u32)))).collect::<Vec<_>>() });
+	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from(quests), Some("Alliance"), Records { places: None, guide_fixes: Some(&fixes) }, None);
+	let rows = write(&mut tree);
+	assert!(rows.iter().filter(|r| r.issues == [7402]).all(|r| r.state == "applied" || r.state == "redundant"), "{rows:?}");
+	let after = tree[file].clone();
+	let step = |goal: &str| after.split("\nstep ").find(|s| s.lines().any(|l| l.trim_start().starts_with(goal))).unwrap().to_string();
+	let collects = |s: &str| s.lines().filter_map(|l| l.trim_start().strip_prefix("collect ")).map(|l| l.split_whitespace().next().unwrap().to_string()).collect::<Vec<_>>();
+	let has = |s: &str, line: &str| s.lines().any(|l| l.trim() == line);
+	let tip = |s: &str| s.lines().find_map(|l| l.trim_start().strip_prefix("tip ")).unwrap().to_string();
+	// Cozzle's step comes right after the drums' step, so 1182 taken there still leads to it: the key first, then
+	// the footlocker, and only with 1182 in the log.
+	let key = step("collect 5851 ");
+	assert_eq!(collects(&key), ["5851", "5852"], "{key}");
+	assert!(has(&key, "when !has 5852") && has(&key, "when onquest 1182") && tip(&key).contains("Foreman Cozzle"), "{key}");
+	assert!(!key.lines().any(|l| l.contains("collect 5851") && l.contains(" quest ")), "the arrow would skip the key (#1953): {key}");
+	// The drums and the crystals are for everyone, with no word of Cozzle.
+	let lake = step("collect 277986 ");
+	assert_eq!(collects(&lake), ["277986", "4106"], "{lake}");
+	assert!(after.contains(&format!("{lake}\nstep {key}")), "Cozzle's step follows the drums' step");
+	assert!(!lake.lines().any(|l| l.trim_start().starts_with("when ")), "{lake}");
+	assert!(!tip(&lake).contains("Cozzle") && tip(&lake).contains("Crude Oil") && tip(&lake).contains("Tumbled Crystals"), "{lake}");
+	// No goal is lost, and a second write changes nothing.
+	let goals = |text: &str| {
+		let mut all: Vec<String> = text.lines().map(str::trim).filter(|l| l.starts_with("collect ") || l.starts_with("accept ") || l.starts_with("turnin ")).map(str::to_string).collect();
+		all.sort();
+		all
+	};
+	assert_eq!(goals(&before), goals(&after));
+	write(&mut tree);
+	assert_eq!(tree[file], after);
+}
+
 // BigEasy (#6517): Supplies and Studies (97663) pointed at the Dustbelcher camp in the east of the Badlands
 // (62.0,70.2), which has the ogres but neither Etched Stone. The quest asks for ogres in the Dustbowl, where
 // both stones stand beside the ogre camp (players' recordings: 30.21,58.25, 31.68,60.9 and 28.85,60.4).

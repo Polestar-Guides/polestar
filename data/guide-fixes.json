@@ -9515,8 +9515,8 @@
 				"goal": "objective",
 				"objective": 1
 			},
-			"tip": "Head south from the compound to Lake Nazferiti. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake.",
-			"note": "Review (0.3.6, 30-40/04b): Venture Co. Geologist (1096) spawns 42-48,16-24 (two at 28,8); Shadowmaw Panther (684) 45-51,20-30 and 35-42,32-45. Both were listed on the north-west tablets' step, where there are none but two geologists (the Horde guide had the same fault, fixed in #1109). Since the 0.4.3 route round the crystals are taken on 40-50/01's ride from Kurzen's Compound to Zul'Mamwe at about 41, where the Agents (39) are under the player: the tip names them without the old Careful line.",
+			"tip": "Head south from the compound to Lake Nazferiti. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Collect four Drums of Crude Oil around the base camp on the east side for Gnaz Blunderflame. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake.",
+			"note": "Review (0.3.6, 30-40/04b): Venture Co. Geologist (1096) spawns 42-48,16-24 (two at 28,8); Shadowmaw Panther (684) 45-51,20-30 and 35-42,32-45. Both were listed on the north-west tablets' step, where there are none but two geologists (the Horde guide had the same fault, fixed in #1109). Since the 0.4.3 route round the crystals are taken on 40-50/01's ride from Kurzen's Compound to Zul'Mamwe at about 41, where the Agents (39) are under the player: the tip names them without the old Careful line. The oil drums (97420) share the step (#7402): 7402-lake-nazferiti-oil-and-crystals carries the same tip.",
 			"source": [
 				{
 					"kind": "pfquest",
@@ -13800,6 +13800,114 @@
 				}
 			],
 			"issue": 1893
+		},
+		{
+			"id": "7402-lake-nazferiti-oil-and-crystals",
+			"faction": "Alliance",
+			"at": {
+				"quest": 97420,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"split": {
+				"title": "Lake Nazferiti",
+				"tip": "Head south from the compound to Lake Nazferiti. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Collect four Drums of Crude Oil around the base camp on the east side for Gnaz Blunderflame. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."
+			},
+			"note": "#7402 (Bluefissure): Lake Nazferiti held Cozzle's Key (5851), not tied to a quest, beside three quests' goals, so a player without Goblin Sponsorship (1182) was sent to Foreman Cozzle. The oil drums, and the crystals with them (the next record), get their own step, so 1182's gate (7402-cozzle-waits-for-goblin-sponsorship) does not hide them. The tip is ba3040-stv-lake-nazferiti-crystals-and-panthers' own, which a later build sets on this step.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#7402: the arrow led to Cozzle's Key with 1182 hidden by the guide and not in the log"
+				}
+			],
+			"issue": 7402
+		},
+		{
+			"id": "7402-lake-nazferiti-crystals-with-the-oil",
+			"faction": "Alliance",
+			"at": {
+				"quest": 213,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"follows": {
+				"quest": 97420,
+				"goal": "objective",
+				"objective": 1
+			},
+			"note": "#7402: Hostile Takeover's Tumbled Crystals leave the step 1182's gate holds and join the oil drums' step.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#7402: the arrow led to Cozzle's Key with 1182 hidden by the guide and not in the log"
+				}
+			],
+			"issue": 7402
+		},
+		{
+			"id": "7402-cozzle-after-the-oil",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1182,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"step": {
+				"after": {
+					"quest": 97420,
+					"goal": "objective",
+					"objective": 1
+				}
+			},
+			"note": "#7402: Cozzle's step comes after the oil drums' step, so a player who takes 1182 with the guide on the drums or the crystals is still led to the key.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#7402: the arrow led to Cozzle's Key with 1182 hidden by the guide and not in the log"
+				}
+			],
+			"issue": 7402
+		},
+		{
+			"id": "7402-cozzle-waits-for-goblin-sponsorship",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1182,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"tip": "Kill Foreman Cozzle (38) at Lake Nazferiti's base camp on the east side for Cozzle's Key, then loot Cozzle's Footlocker nearby for the blueprints. Venture Co. Agents (39) walk among the camps.",
+			"when": "onquest 1182",
+			"note": "#7402: as #1893 on the Horde guide. The key drops only while 1182 is in the log, so the key and the Fuel Regulator Blueprints (5852) show only then. The key's line keeps no quest: with one, the arrow goes to the footlocker before the key (#1953).",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "#1893, maintainer's reply: in players' recordings every Cozzle's Key drop came with 1182 in the log, and the one player who killed Foreman Cozzle without it got no key, twice"
+				},
+				{
+					"kind": "cmangos",
+					"ref": "creature_loot_template entry 4723 (Foreman Cozzle), item 5851 (Cozzle's Key): ChanceOrQuestChance -100, a quest-only drop"
+				}
+			],
+			"issue": 7402
+		},
+		{
+			"id": "7402-cozzle-skip-held-blueprints",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1182,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"when": "!has 5852",
+			"note": "With the Fuel Regulator Blueprints in the bags, the player no longer needs the key to the footlocker, even with the quest database off.",
+			"source": [{ "kind": "client", "ref": "Goblin Sponsorship (1182), objective 1: Fuel Regulator Blueprints (5852)" }],
+			"issue": 7402
 		},
 		{
 			"id": "1705-old-habits",
