@@ -1642,6 +1642,15 @@ test('Daniel Bartlett (4561) does not sell Crystal Vial (8925) (#6782)', () => {
 	assert.ok(corrections.items[8925].removeVendors.includes(4561), '4561 removed from 8925 vendors');
 });
 
+// #7212 (dBlitZc): the same goal in Orgrimmar led to Shimra (5817), whose recorded windows never list the vial either.
+// No merchant the correction takes off was recorded selling it.
+test('Shimra (5817) does not sell Crystal Vial (8925) (#7212)', () => {
+	const removed = corrections.items[8925].removeVendors;
+	assert.ok(removed.includes(5817), '5817 removed from 8925 vendors');
+	const { vendors } = require('../data/codex/recorded.json');
+	assert.deepEqual(removed.filter((npc) => vendors[npc]?.[8925]), [], 'no removed merchant was recorded selling it');
+});
+
 // #5709 (Sagar): Screecher Spirits (3520) requires killing Vale Screechers (5307) or Rogue Vale Screechers (5308)
 // and using Yeh'kinya's Bramble on their corpse to summon Screecher Spirit (8612).
 test('Screecher Spirits (3520) ties Vale Screecher (5307) and Rogue Vale Screecher (5308) to Screecher Spirit (8612) via raises (#5709)', () => {
