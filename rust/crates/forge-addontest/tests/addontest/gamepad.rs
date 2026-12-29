@@ -93,7 +93,8 @@ fn focus_mode_the_d_pad_picks_a_line_a_points_the_arrow_there_x_shows_its_detail
 		emit({ aim = uistub.aim, game = #pad.ran })
 		local row = G.Focused(PolestarGuideFrame)
 		stub.press("PAD3")
-		local opened = GameTooltip.owner == row and row.Hover:IsShown() and table.concat(GameTooltip.lines, "\n"):find("Kobold Camp Cleanup", 1, true) ~= nil
+		local card = Polestar.Widgets.CardShown()
+		local opened = card ~= nil and card.owner == row and row.Hover:IsShown() and (card.title .. "\n" .. table.concat(card.lines, "\n")):find("Kobold Camp Cleanup", 1, true) ~= nil
 		stub.press("PAD3")
 		emit({ opened = opened, closed = not row.Hover:IsShown() })
 		stub.press("PADRSHOULDER")

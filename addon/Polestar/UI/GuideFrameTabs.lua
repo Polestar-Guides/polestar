@@ -70,7 +70,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- pushes a tooltip that does not fit above down over its owner (#4369).
 	local function tipFitsAbove(owner)
 		local top, screenTop = owner:GetTop(), UIParent:GetTop()
-		if not (top and screenTop and GameTooltip) then return true end
+		-- (Polestar's card finds its own side.)
+		if W.CardShown() or not (top and screenTop and GameTooltip) then return true end
 		return top * owner:GetEffectiveScale() + GameTooltip:GetHeight() * GameTooltip:GetEffectiveScale()
 			<= screenTop * UIParent:GetEffectiveScale()
 	end
@@ -93,7 +94,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local t = (tabsOf(Engine(), true) or {})[self.psIndex]
 		local total = t and (t.total or t.stepCount)
 		if t and t.done and total and total > 0 then lines[#lines + 1] = string.format(L["%d of %d steps done"], t.done, total) end
-		lines[#lines + 1] = { L["Right-click for tab options"], Theme.Accent() }
+		lines[#lines + 1] = { hint = L["Right-click: tab options"], L["Right-click for tab options"], Theme.Accent() }
 		if (anchor or "ANCHOR_TOP") == "ANCHOR_TOP" then
 			tipAbove(self, self.psTitle or "", lines)
 		else

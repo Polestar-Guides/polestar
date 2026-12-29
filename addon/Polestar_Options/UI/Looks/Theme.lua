@@ -327,6 +327,8 @@ local function buildPreview(view)
 	f.Stage = stage
 	local G = UI.GuideWindowScene and UI.GuideWindowScene(f)
 	f.Scene, f.Guide = G, G and G.Window
+	-- Its head and goals only: the step's note, between the two, would make it too tall for the band.
+	if G then G.Copy.noNote = true end
 	f.StepTitle = G and G.Copy.parts.person.Name
 	if G and G.FadeTo then G:FadeTo(stageColor, CUT_FADE) end
 	local heads = TS and TS.Sandbox and TS.Sandbox("headsup", f)

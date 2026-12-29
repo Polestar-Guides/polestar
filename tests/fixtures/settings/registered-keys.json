@@ -693,6 +693,7 @@
 	"ui.scheme",
 	"ui.shadow",
 	"ui.shadowStrength",
+	"ui.shortTooltips",
 	"ui.showNotes",
 	"ui.shown",
 	"ui.sidebarColor",

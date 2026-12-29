@@ -6,7 +6,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-test('hovering an item goal shows its item tooltip, the guide lines under it', () => {
+test('a quest item goal: the guide\'s own short tooltip; with short tooltips off, the item\'s with the guide lines under it', () => {
 	const { emitted } = runAddon({
 		stubs: ['stub_ui.lua'],
 		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] }],
@@ -23,18 +23,26 @@ test('hovering an item goal shows its item tooltip, the guide lines under it', (
 					local g = row.psGoal
 					if row:IsShown() and type(g) == "table" and g.t == kind then
 						stub.RunScript(row, "OnEnter")
-						local out = { lines = GameTooltip.lines, owner = GameTooltip:GetOwner() == row }
+						local lines, owner = stub.tip()
+						local out = { lines = lines, owner = owner == row }
 						stub.RunScript(row, "OnLeave")
 						return out
 					end
 				end
 			end
 			emit(hover("collect"))
+			local none = #links
+			Polestar.Set("ui.shortTooltips", false)
+			emit(hover("collect"))
+			Polestar.Set("ui.shortTooltips", true)
+			assert(none == 0, "no item page in the short form")
 			emit(hover("kill"))
 			emit(links)
 		`,
 	});
-	const [item, kill, links] = emitted;
+	const [short, item, kill, links] = emitted;
+	assert.equal(short.lines[0], 'Kill Young Wolf for Tough Wolf Meat');
+	assert.ok(short.lines.includes('for Wolves Across the Border'), short.lines.join('\n'));
 	assert.deepEqual(links, ['item:750']);
 	assert.equal(item.owner, true);
 	assert.equal(item.lines[0], 'ITEM item:750');

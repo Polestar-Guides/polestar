@@ -116,6 +116,7 @@ fn a_right_click_offers_show_in_quest_log_and_not_now() {
 	let out = run(
 		"",
 		r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local opened = {}
 		local selected
 		C_QuestLog.SetSelectedQuest = function(q) selected = q end
@@ -159,6 +160,7 @@ fn a_middle_click_opens_the_quest_log_at_the_line_s_quest_2545() {
 	let out = run(
 		"",
 		r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local opened = {}
 		local selected
 		C_QuestLog.SetSelectedQuest = function(q) selected = q end

@@ -418,14 +418,57 @@ end
 -- An empty left half is drawn as a space: the game gives a double line with
 -- no left text no height, so the next one is drawn over it ("Leads to" with
 -- several follow-ups, #2698).
+-- Short tooltips (ui.shortTooltips, on by default): what it is, what the player
+-- needs to know, then one dim line with what the clicks do. Holding Shift adds
+-- the rest; with the setting off every line shows, as written. A line says
+-- which it is:
+--   hint = "Click: arrow"   its words on the short form's line of clicks
+--   more = true             only while Shift is held (a hint too)
+--   full = true             only with the setting off
+--   short = true            only with it on
+--   label = true            a pair whose labels line up in the short form
+--   gap = true              no line: an empty one before the next (short form)
 -- W.TooltipLines(tip, lines): W.Tooltip's lines added to `tip` (no title, no
--- Show), for lines under a game tooltip (W.ItemTip's `extra`).
+-- Show), for lines under a game tooltip (W.ItemTip's `extra`) and on Polestar's
+-- own card (W.Card), which W.Tooltip draws while short tooltips are on (W.CardScope).
 function W.TooltipLines(tip, lines)
 	if not (tip and lines) then return end
+	local short = W.ShortTips()
+	local all = short and ns.Compat.IsShiftKeyDown()
+	local hints, extra, gap, waits
 	for i = 1, #lines do
 		local l = lines[i]
+		local skip
 		if type(l) == "table" then
-			if l.right ~= nil then
+			if not short then
+				skip = l.short or l.gap
+			elseif l.gap then
+				gap, skip = true, true
+			elseif l.full then
+				skip = true
+			else
+				if l.more then W.tipMore, waits = true, not all end
+				skip = l.more and not all
+				if l.hint and not skip then
+					skip = true
+					if l.more then extra = extra and (extra .. " \194\183 " .. l.hint) or l.hint
+					else hints = hints and (hints .. " \194\183 " .. l.hint) or l.hint end
+				end
+			end
+		end
+		if gap and not skip then
+			gap = nil
+			if tip.AddGap then tip:AddGap() else tip:AddLine(" ") end
+		end
+		if tip.AddHints then tip.more = short and type(l) == "table" and l.more end
+		if skip then
+			-- (its words are on the line of clicks, or wait for Shift)
+		elseif type(l) == "table" then
+			if l.right ~= nil and short and l.label and not tip.AddHints then
+				local r, g, b = Theme.TipColor("textDim")
+				local left = (l.left or "") ~= "" and ("|cff%02x%02x%02x%s|r  "):format(r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5, l.left) or "   "
+				tip:AddLine(left .. l.right, 1, 1, 1, true)
+			elseif l.right ~= nil then
 				local r, g, b = Theme.TipColor("textDim")
 				local left = l.left
 				if left == nil or left == "" then left = " " end
@@ -438,10 +481,50 @@ function W.TooltipLines(tip, lines)
 			tip:AddLine(l, r, g, b, true)
 		end
 	end
+	if waits and not (ns.GamepadUI and ns.GamepadUI()) then
+		hints = hints and (hints .. " \194\183 " .. L["Shift: more"]) or L["Shift: more"]
+	end
+	if tip.AddHints then
+		if hints then tip:AddHints(hints) end
+		if extra then tip:AddHints(extra, true) end
+	elseif hints or extra then
+		local r, g, b = Theme.TipColor("textDim")
+		tip:AddLine(" ")
+		if hints then tip:AddLine(hints, r, g, b, true) end
+		if extra then tip:AddLine(extra, r, g, b, true) end
+	end
+end
+
+function W.ShortTips() return ns.Get("ui.shortTooltips") ~= false end
+
+-- W.CardScope(frame): every tooltip under `frame` on the card (the guide window, its step list), so
+-- its rows' never change looks from one to the next. Elsewhere only lines that say which they are.
+local cardScopes = setmetatable({}, { __mode = "k" })
+function W.CardScope(frame) cardScopes[frame] = true end
+function W.CardFor(owner)
+	local f = owner
+	while f do
+		if cardScopes[f] then return true end
+		f = f.GetParent and f:GetParent()
+	end
+	return false
 end
 
 function W.Tooltip(owner, anchor, title, lines)
 	if not GameTooltip then return end
+	W.tipMore = nil
+	W.tipOpen = { owner = owner, anchor = anchor, title = title, lines = lines }
+	if owner and W.ShortTips() then
+		local card = W.CardFor(owner)
+		for _, l in ipairs(not card and lines or {}) do
+			if type(l) == "table" and (l.hint or l.short or l.more or l.label or l.full) then card = true break end
+		end
+		if card then
+			GameTooltip:Hide()
+			return W.Card(owner, anchor, title, lines)
+		end
+	end
+	W.CardHide()
 	GameTooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT")
 	GameTooltip:SetText(title or "", 1, 1, 1, 1, true)
 	W.TooltipLines(GameTooltip, lines)
@@ -454,6 +537,7 @@ end
 function W.HideTooltip(owner)
 	if GameTooltip and (not owner or GameTooltip:GetOwner() == owner) then GameTooltip:Hide() end
 	if W.TipHide then W.TipHide(owner) end
+	W.CardHide(owner)
 end
 
 ---------------------------------------------------------------------------
@@ -593,6 +677,190 @@ function W.TipShown()
 	return out
 end
 
+---------------------------------------------------------------------------
+-- W.Card: a short tooltip (W.TooltipLines) on Polestar's own ground. The
+-- game's tooltip draws every line at one size with no room between them; the
+-- card sets the title apart, lines the labels up in a column, and keeps the
+-- clicks small at its foot, with what Shift adds under a hairline.
+---------------------------------------------------------------------------
+
+do
+	local PAD_X, PAD_Y, GAP, LEAD, COL, WIDTH, OFF = 14, 12, 9, 5, 12, 360, 12
+	local card
+
+	local function frame()
+		if card then return card end
+		card = CreateFrame("Frame", "PolestarCard", ns.UIParent)
+		card:SetFrameStrata("TOOLTIP")
+		card:SetClampedToScreen(true)
+		card:EnableMouse(false)
+		card:Hide()
+		-- It reads at the guide window's text size.
+		if Theme.TextScope then Theme.TextScope(card, "ui.guideTextSize") end
+		-- An owner hidden under the cursor sends no OnLeave.
+		card:SetScript("OnUpdate", ns.Hook("update W.Card", function(self)
+			local o = self.psOwner
+			if not (o and o.IsVisible and o:IsVisible()) then W.CardHide() end
+		end))
+		card.Ground = card:CreateTexture(nil, "BACKGROUND")
+		card.Ground:SetTexture(WHITE)
+		card.Ground:SetAllPoints(card)
+		W.Painter(card.Ground, function(t)
+			local r, g, b = Theme.Color("menuBg")
+			t:SetVertexColor(r, g, b, 1)
+		end)
+		card.Rule = card:CreateTexture(nil, "ARTWORK")
+		card.Rule:SetTexture(WHITE)
+		card.Rule:SetHeight(1)
+		W.Painter(card, function(f)
+			local r, g, b = Theme.Color("text")
+			Theme.Border(f, r, g, b, 0.15)
+			f.Rule:SetVertexColor(r, g, b, 0.15)
+		end)
+		card.Pools, card.Used = {}, {}
+		return card
+	end
+
+	-- The next free string of `role`, in `color` or r, g, b.
+	local function text(role, words, color, r, g, b)
+		local pool = card.Pools[role]
+		if not pool then
+			pool = {}
+			card.Pools[role] = pool
+		end
+		local n = (card.Used[role] or 0) + 1
+		card.Used[role] = n
+		local fs = pool[n]
+		if not fs then
+			fs = W.Text(card, role, "text")
+			fs:SetWordWrap(true)
+			fs:SetJustifyV("TOP")
+			fs:SetSpacing(3)
+			pool[n] = fs
+		end
+		if r then
+			W.Uncolor(fs)
+			fs:SetTextColor(r, g, b, 1)
+		else
+			W.Color(fs, color or "text")
+		end
+		fs:SetText(words)
+		fs:ClearAllPoints()
+		fs:Show()
+		return fs
+	end
+
+	-- W.TooltipLines writes to this as to a tooltip: rows for the facts, rows for what Shift adds.
+	local sink = {}
+	local function add(row)
+		local list = sink.more and sink.extra or sink.facts
+		list[#list + 1] = row
+	end
+	function sink.AddLine(_, words, r, g, b) add({ words = words, r = r, g = g, b = b }) end
+	function sink.AddDoubleLine(_, left, right) add({ left = left, words = right }) end
+	function sink.AddGap() add({ gap = true }) end
+	function sink.AddHints(_, words, more)
+		local list = more and sink.extra or sink.facts
+		if not more then list[#list + 1] = { gap = true } end
+		list[#list + 1] = { words = words, hint = true }
+	end
+
+	function W.Card(owner, anchor, title, lines)
+		local f = frame()
+		sink.facts, sink.extra, sink.more = {}, {}, nil
+		W.TooltipLines(sink, lines)
+		sink.more = nil
+		f.psOwner = owner
+		f:SetScale(max(0.01, owner:GetEffectiveScale() / UIParent:GetEffectiveScale()))
+		for role in pairs(f.Used) do f.Used[role] = 0 end
+		f.psLines = {}
+		local w, y = 0, PAD_Y
+		-- `x` in, `room` wide at most; the string's height moves the next one down.
+		local function place(fs, x, room)
+			fs:SetWidth(room)
+			local tw = min(room, math.ceil(fs:GetUnboundedStringWidth() + 1))
+			fs:SetWidth(max(1, tw))
+			fs:SetPoint("TOPLEFT", f, "TOPLEFT", PAD_X + x, -y)
+			w = max(w, x + tw)
+			return fs:GetStringHeight()
+		end
+		local function write(list)
+			-- The labels' column: as wide as the widest.
+			local col = 0
+			for _, row in ipairs(list) do
+				if row.left and row.left ~= "" then
+					row.fs = text("body", row.left, "textDim")
+					col = max(col, math.ceil(row.fs:GetUnboundedStringWidth() + 1))
+				end
+			end
+			for i, row in ipairs(list) do
+				if row.gap then
+					if i > 1 or list == sink.facts then y = y + GAP end
+				else
+					local h
+					if row.left then
+						h = row.fs and place(row.fs, 0, col) or 0
+						h = max(h, place(text("body", row.words, "text"), col + COL, WIDTH - col - COL))
+						f.psLines[#f.psLines + 1] = row.left .. "  " .. row.words
+					else
+						h = place(text(row.hint and "note" or "body", row.words, row.hint and "textMuted" or "textDim", row.r, row.g, row.b), 0, WIDTH)
+						f.psLines[#f.psLines + 1] = row.words
+					end
+					y = y + h + LEAD
+				end
+			end
+		end
+		f.psTitle = title or ""
+		y = y + place(text("name", f.psTitle, "text"), 0, WIDTH) + LEAD
+		write(sink.facts)
+		f.Rule:SetShown(#sink.extra > 0)
+		if #sink.extra > 0 then
+			y = y + GAP - LEAD
+			f.Rule:ClearAllPoints()
+			f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", PAD_X, -y)
+			f.Rule:SetPoint("RIGHT", f, "RIGHT", -PAD_X, 0)
+			y = y + GAP
+			write(sink.extra)
+		end
+		for role, pool in pairs(f.Pools) do
+			for i = (f.Used[role] or 0) + 1, #pool do pool[i]:Hide() end
+		end
+		f:SetSize(math.ceil(w + 2 * PAD_X), math.ceil(y - LEAD + PAD_Y))
+		-- Beside its row, its top on the row's; a button's over it, or under it where the screen's top would cut it.
+		f:ClearAllPoints()
+		local side = anchor or "ANCHOR_RIGHT"
+		local k = owner:GetEffectiveScale() / UIParent:GetEffectiveScale()
+		if side:find("TOP", 1, true) then
+			local top = owner:GetTop()
+			if top and (top + f:GetHeight() + TIP_GAP) * k > (UIParent:GetTop() or UIParent:GetHeight()) then side = "ANCHOR_BOTTOM" end
+		end
+		if side:find("TOP", 1, true) then
+			f:SetPoint("BOTTOM", owner, "TOP", 0, TIP_GAP)
+		elseif side:find("BOTTOM", 1, true) then
+			f:SetPoint("TOP", owner, "BOTTOM", 0, -TIP_GAP)
+		elseif side == "ANCHOR_LEFT" then
+			f:SetPoint("TOPRIGHT", owner, "TOPLEFT", -OFF, 0)
+		else
+			f:SetPoint("TOPLEFT", owner, "TOPRIGHT", OFF, 0)
+		end
+		f:Show()
+		return f
+	end
+
+	-- Hide the card (only `owner`'s, when given).
+	function W.CardHide(owner)
+		if not (card and card:IsShown()) or (owner and card.psOwner ~= owner) then return end
+		card.psOwner = nil
+		card:Hide()
+	end
+
+	-- The card on screen: { owner, title, lines = { text, ... } } | nil
+	function W.CardShown()
+		if not (card and card:IsShown() and card.psOwner) then return nil end
+		return { owner = card.psOwner, title = card.psTitle, lines = card.psLines }
+	end
+end
+
 local function simpleTip(self)
 	if self.psTip then W.Tooltip(self, self.psTipAnchor or "ANCHOR_TOP", self.psTip, self.psTipLines) end
 end
@@ -622,6 +890,8 @@ local function setGameTip(owner, kind, id, extra, place)
 	local tip = GameTooltip
 	local link = kind == "item" and type(id) == "string" and id or nil
 	if not (tip and owner and (link or type(id) == "number")) then return end
+	W.tipOpen, W.tipMore = nil, nil
+	W.CardHide()
 	local C = ns.Compat
 	if kind == "item" then
 		if not link and C.RequestItem then C.RequestItem(id) end
@@ -695,6 +965,22 @@ local function arrived(kind, id)
 end
 
 if ns.RegisterEvent then
+	-- Shift pressed or let go over a short tooltip with more to say: written again.
+	ns.RegisterEvent("MODIFIER_STATE_CHANGED", function(_, key)
+		if not W.tipMore or (key ~= "LSHIFT" and key ~= "RSHIFT") then return end
+		local o, g = W.tipOpen, gameTip
+		local shown = W.CardShown()
+		if shown then
+			if o and o.owner == shown.owner then W.Tooltip(o.owner, o.anchor, o.title, o.lines) end
+			return
+		end
+		if not (GameTooltip and GameTooltip:IsShown()) then return end
+		if o then
+			if owns(o.owner) then W.Tooltip(o.owner, o.anchor, o.title, o.lines) end
+		elseif g and owns(g.owner) then
+			setGameTip(g.owner, g.kind, g.id, g.extra, g.place)
+		end
+	end)
 	ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, itemID) arrived("item", itemID) end)
 	ns.RegisterEvent("SPELL_DATA_LOAD_RESULT", function(_, spellID) arrived("spell", spellID) end)
 end

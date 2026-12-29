@@ -48,8 +48,9 @@ local same = line()
 off[4] = { quest = 104, title = "D" }
 step(2)
 local more = line()
-emit({ before = before ~= nil, closeShown = closeShown, after = after ~= nil, same = same ~= nil, more = more ~= nil })` }).emitted;
-	assert.deepEqual(out, { before: true, closeShown: true, after: false, same: false, more: true });
+local _, rel = more:GetPoint(1)
+emit({ before = before ~= nil, closeShown = closeShown, after = after ~= nil, same = same ~= nil, more = more ~= nil, foot = more:GetParent() == GF.parts.body and rel == GF.parts.body })` }).emitted;
+	assert.deepEqual(out, { before: true, closeShown: true, after: false, same: false, more: true, foot: true }, 'at the window\'s foot, not among the goals');
 });
 
 test('the off-route count updates on QUEST_LOG_REFRESH while staying on the same step (#6141)', () => {

@@ -266,28 +266,34 @@ fn an_accept_the_game_does_not_confirm_says_so_on_its_line_first() {
 }
 
 #[test]
-fn with_expand_step_tips_off_the_tip_is_one_line_until_clicked() {
+fn with_expand_step_tips_off_the_tip_is_short_and_the_pointer_shows_all_of_it() {
 	let out = run(r#"
 		Polestar.Set("ui.width", 300)
 		Polestar.Set("ui.notesOpen", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		local tip = GF.parts.tip
 		local closed = { open = tip.psOpen, h = tip:GetHeight() }
+		stub.RunScript(tip, "OnEnter")
+		local card = W.CardShown()
+		local over = { whole = card ~= nil and table.concat(card.lines, "\n"):find(tip.psNote, 1, true) ~= nil, h = tip:GetHeight() }
+		stub.RunScript(tip, "OnLeave")
+		-- No picture to open: a click leaves it as it is.
 		tip:Click()
-		local open = { open = tip.psOpen, h = tip:GetHeight() }
+		local clicked = { open = tip.psOpen, h = tip:GetHeight() }
 		uistub.setStep(4)
 		uistub.setStep(3)
-		emit({ closed = closed, open = open, reset = { open = tip.psOpen, h = tip:GetHeight() } })"#)
+		emit({ closed = closed, over = over, gone = W.CardShown() == nil, clicked = clicked, reset = { open = tip.psOpen, h = tip:GetHeight() } })"#)
 	.remove(0);
 	assert_eq!(out["closed"]["open"], false);
-	assert_eq!(out["open"]["open"], true);
-	assert!(f(&out["open"]["h"]) > f(&out["closed"]["h"]), "opened, the tip shows in full");
+	assert_eq!(out["over"], json!({ "whole": true, "h": out["closed"]["h"] }), "the whole note beside the window, nothing in the window moved: {out}");
+	assert_eq!(out["gone"], true);
+	assert_eq!(out["clicked"], out["closed"]);
 	assert_eq!(out["reset"], out["closed"], "a new step starts with the tip collapsed");
 }
 
 // A note of several lines (a where line, then "Careful: …") folded showed every line in the one line the tip makes
-// room for, drawn over "Next step" under it. Folded, the tip shows its first line and its caution lines (a safety
-// line is never folded away), each with its room; opened, all of it; either way the text fits its tip.
+// room for, drawn over "Next step" under it. Folded, the tip shows its first line; its caution lines have a strip of
+// their own over it (a safety line is never folded away); in full (Expand step tips), all of it. The text fits its tip.
 #[test]
 fn a_tip_of_several_lines_folds_to_its_first_and_caution_lines_and_never_runs_past_its_room_folded_or_opened() {
 	let out = run(r#"
@@ -297,12 +303,14 @@ fn a_tip_of_several_lines_folds_to_its_first_and_caution_lines_and_never_runs_pa
 		uistub.setGuide(uistub.elwynn, 3)
 		local tip = GF.parts.tip
 		local function state()
-			return { text = tip.Text:GetText(), textH = tip.Text:GetStringHeight(), h = tip:GetHeight(), open = tip.psOpen }
+			local strip = tip.Careful and tip.Careful:IsShown() and tip.Careful or nil
+			return { text = tip.Text:GetText(), textH = tip.Text:GetStringHeight(), h = tip:GetHeight(), open = tip.psOpen,
+				careful = strip and strip.Text:GetText() or false, stripH = strip and strip:GetHeight() or 0 }
 		end
 		local folded = state()
-		tip:Click()
+		Polestar.Set("ui.notesOpen", true)
 		local opened = state()
-		tip:Click()
+		Polestar.Set("ui.notesOpen", false)
 		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nThe foreman waits inside."
 		uistub.setStep(4)
 		uistub.setStep(3)
@@ -310,12 +318,17 @@ fn a_tip_of_several_lines_folds_to_its_first_and_caution_lines_and_never_runs_pa
 	.remove(0);
 	let pads = 12.0; // GF.Space "tipPad", above and below the text
 	assert_eq!(out["folded"]["open"], false);
-	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine.\nCareful: they come in pairs.", "folded: the first line and the caution line");
-	assert!(f(&out["folded"]["textH"]) + pads <= f(&out["folded"]["h"]) + 0.5, "folded: the text fits its tip: {}", out["folded"]);
+	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine", "folded: the first line");
+	for k in ["folded", "opened"] {
+		assert_eq!(out[k]["careful"], "Careful: they come in pairs.", "{k}: the caution in its strip");
+		assert!(f(&out[k]["stripH"]) > 0.0, "{k}: {out}");
+	}
+	assert!(f(&out["folded"]["stripH"]) + f(&out["folded"]["textH"]) + pads <= f(&out["folded"]["h"]) + 0.5, "folded: the text fits its tip: {}", out["folded"]);
 	assert_eq!(out["opened"]["open"], true);
-	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nThe foreman waits inside.\nCareful: they come in pairs.", "opened: all of it");
-	assert!(f(&out["opened"]["textH"]) + pads <= f(&out["opened"]["h"]) + 0.5, "opened: the text fits its tip: {}", out["opened"]);
-	assert_eq!(text(&out["plain"]["text"]), "Kobolds by the mine.", "no caution line: the first line alone");
+	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nThe foreman waits inside.", "in full: all of it");
+	assert!(f(&out["opened"]["stripH"]) + f(&out["opened"]["textH"]) + pads <= f(&out["opened"]["h"]) + 0.5, "opened: the text fits its tip: {}", out["opened"]);
+	assert_eq!(text(&out["plain"]["text"]), "Kobolds by the mine", "no caution line: the first line alone");
+	assert_eq!(out["plain"]["careful"], false);
 	assert!(f(&out["plain"]["textH"]) + pads <= f(&out["plain"]["h"]) + 0.5, "{}", out["plain"]);
 }
 
@@ -581,6 +594,7 @@ fn a_click_on_the_header_aims_the_arrow_at_the_group_s_open_goal_through_the_eng
 #[test]
 fn right_click_on_a_quest_line_tick_it_done_or_skip_this_quest_the_banner_undo_or_a_right_click_bring_it_back() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.goal(4, 2).status = "active"
@@ -692,6 +706,7 @@ fn a_quest_line_middle_clicked_opens_the_quest_log_shift_clicked_links_it_in_cha
 		script: format!(
 			"uistub.install()\nstub.login()\nlocal GF, UI, W = Polestar.UI.GuideFrame, Polestar.UI, Polestar.Widgets\nlocal F = PolestarGuideFrame\n{HELPERS}\n{}",
 			r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local C, opened, inserted, typed = Polestar.Compat, {}, {}, {}
 		C.CanOpenQuestLog = function() return true end
 		C.IsOnQuest = function(q) return q == 15 end
@@ -746,6 +761,7 @@ fn a_quest_line_middle_clicked_opens_the_quest_log_shift_clicked_links_it_in_cha
 #[test]
 fn hovering_a_goal_explains_it_detail_quest_npc_location_and_what_clicks_do() {
 	let lines = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.setStep(4)
@@ -775,15 +791,22 @@ fn hovering_a_note_goal_shows_no_redundant_tooltip_2600() {
 		})
 		uistub.setGuide(uistub.elwynn, #g.steps)
 		local function hover(subject)
-			GameTooltip:Hide()
+			W.HideTooltip()
 			GameTooltip.lines = {}
 			stub.RunScript(rowFor(subject), "OnEnter")
-			return { shown = GameTooltip:IsShown() and true or false, lines = #GameTooltip.lines }
+			local card = W.CardShown()
+			return { shown = (card or GameTooltip:IsShown()) and true or false, lines = card and #card.lines or #GameTooltip.lines }
 		end
-		emit({ note = hover("Feed Pet"), detail = hover("Stable") })"#)
+		-- With short tooltips (Polestar's card) and without (the game's tooltip).
+		local short = { note = hover("Feed Pet"), detail = hover("Stable") }
+		Polestar.Set("ui.shortTooltips", false)
+		emit({ short = short, full = { note = hover("Feed Pet"), detail = hover("Stable") } })"#)
 	.remove(0);
-	assert_eq!(out["note"], json!({ "shown": false, "lines": 0 }), "no tooltip on a note row: {out}");
-	assert_eq!(out["detail"]["shown"], true, "a note with a detail keeps its tooltip: {out}");
+	for form in ["short", "full"] {
+		let out = &out[form];
+		assert_eq!(out["note"], json!({ "shown": false, "lines": 0 }), "{form}: no tooltip on a note row: {out}");
+		assert_eq!(out["detail"]["shown"], true, "{form}: a note with a detail keeps its tooltip: {out}");
+	}
 }
 
 // #1247: an accept's tooltip names the level its quest needs (red while the character is below it) and the
@@ -791,6 +814,7 @@ fn hovering_a_note_goal_shows_no_redundant_tooltip_2600() {
 #[test]
 fn an_accept_s_tooltip_shows_the_level_its_quest_needs_and_the_quests_it_still_needs() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		for g = 1, 3 do uistub.goal(4, g).status = "done" end
 		uistub.goal(4, 2).status = "active"
@@ -1421,6 +1445,7 @@ fn a_tab_s_close_button_shows_faintly_at_rest_and_in_full_under_the_pointer() {
 #[test]
 fn the_tab_strip_s_tooltips_open_under_their_button_when_the_screen_has_no_room_above_it() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.openTabs(TABS, 1)
 		GameTooltip:SetHeight(60)
 		-- The button's top `gap` under the screen's, in the button's own units.
@@ -1644,6 +1669,7 @@ fn transparent_mode_no_fills_or_borders_outlined_text_chrome_only_while_the_curs
 #[test]
 fn a_goal_with_alternative_trainers_shows_where_it_is_and_cycles_to_the_next() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.openTabs({ { uistub.tailoring, 1 } }, 1)
 		uistub.goal(1, 1).status = "active"
 		uistub.update()
@@ -1890,6 +1916,7 @@ fn non_leveling_guides_name_their_category_and_a_place_only_when_the_guide_has_a
 #[test]
 fn guide_lookup_button_follows_toolbar_skin_and_transparent_chrome_1528() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local nav = GF.parts.nav
 		local B = nav.Lookup
 		assert(type(B) == "table", "the guide window has a Lookup button")
@@ -2103,6 +2130,7 @@ fn by_t<'a>(rows: &'a Value, t: &str) -> Vec<&'a Value> {
 #[test]
 fn profession_reputation_and_achievement_goals_own_colours_icons_progress_bars() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local function snapshot()
 			local out = {}
 			for _, r in ipairs(visibleRows()) do
@@ -2156,6 +2184,7 @@ fn profession_reputation_and_achievement_goals_own_colours_icons_progress_bars()
 #[test]
 fn xp_pace_from_the_qol_tracker_rate_and_time_to_level_hidden_when_off_or_maxed() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, timeToLevel = 3900, maxed = false }
 		Polestar.QoL = {
 			GetXPStats = function() return stats end,
@@ -2198,6 +2227,7 @@ fn xp_pace_from_the_qol_tracker_rate_and_time_to_level_hidden_when_off_or_maxed(
 #[test]
 fn xp_row_puts_boosted_rest_and_the_sleeping_bag_on_their_own_line_that_fits_the_default_width() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, maxed = false }
 		local rest = {}
 		Polestar.QoL = {
@@ -2385,6 +2415,7 @@ fn an_xp_update_that_changes_nothing_in_the_row_does_not_lay_the_window_out_agai
 #[test]
 fn xp_status_ignores_subpixel_height_drift_and_skips_unchanged_redraws() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		local stats = { rate = 3400, maxed = false }
 		local rest = {}
 		local summaryCalls = 0
@@ -3016,6 +3047,7 @@ fn a_gathering_area_goal_s_detail_says_nothing_of_its_farm() {
 #[test]
 fn an_area_objective_says_its_mobs_are_all_over_the_area_and_its_row_button_moves_to_the_next_spot() {
 	let out = run(r#"
+		Polestar.Set("ui.shortTooltips", false)
 		uistub.setGuide(uistub.elwynn, 3)
 		local g = uistub.goal(3, 3)
 		g.spots, g.spread = 12, true

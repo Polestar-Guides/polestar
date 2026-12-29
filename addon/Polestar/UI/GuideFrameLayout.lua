@@ -98,19 +98,138 @@ ns.UI.GuideFrame.Part(function(GF)
 		local ascii, wide = line:match("^%s*(.-)%s*:"), line:match("^%s*(.-)：")
 		return (ascii ~= nil and CAUTION[ascii] == true) or (wide ~= nil and CAUTION[wide] == true)
 	end
-	-- A folded tip: the note's first line and every caution line after it (a safety line is never folded
-	-- away), each on a line of its own -> the text, how many lines.
-	local fold = {}
-	local function foldNote(note)
-		local n = 0
+	-- A note's own words and its caution lines, apart: a caution is never folded away, so it has a strip of its
+	-- own (below). In one string with the note it was never seen: the client draws only the first line of a string
+	-- that does not wrap. -> the words | nil, the cautions | nil
+	function GF.SplitNote(note)
+		local plain, careful
 		for line in (note .. "\n"):gmatch("([^\n]*)\n") do
-			if n == 0 or caution(line) then
-				n = n + 1
-				fold[n] = line
+			if line:find("%S") then
+				if caution(line) then careful = careful and (careful .. "\n" .. line) or line
+				else plain = plain and (plain .. "\n" .. line) or line end
 			end
 		end
-		for i = #fold, n + 1, -1 do fold[i] = nil end
-		return table.concat(fold, "\n"), n
+		return plain, careful
+	end
+
+	-- The sentences of a paragraph, one by one: a stop, then a capital (or the wide stop of Chinese and Japanese).
+	local function sentences(text)
+		local out, from = {}, 1
+		while from <= #text do
+			local at = from
+			local stop
+			repeat
+				local _, e = text:find("[%.!%?] +%u", at)
+				local _, w = text:find("。", at, true)
+				if w and (not e or w < e) then stop = w break end
+				if not e then break end
+				local word = text:sub(from, e):match("(%a+)[%.!%?] +%u$")
+				if not (word and #word <= 3 and word:find("^%u")) then stop = e - 1 else at = e end
+			until stop
+			out[#out + 1] = strtrim(text:sub(from, stop or #text))
+			if not stop then break end
+			from = stop + 1
+		end
+		return out
+	end
+
+	-- A note in short: where to go, up to the first colon or stop; and what to look out for, its "Careful:" line or its
+	-- "Watch for ..." sentence. The rest is on the note's card, under the mouse. -> the way | nil, the warning | nil
+	function GF.NoteBrief(note)
+		local plain, careful = GF.SplitNote(note)
+		local list = plain and sentences(plain:match("^[^\n]*")) or {}
+		local way
+		for _, line in ipairs(list) do
+			if line:find("^Watch for ") or line:find("^Watch out") then careful = careful or line
+			else way = way or line end
+		end
+		if way then
+			local head = way:match("^(.-): ")
+			if head and #head >= 15 and not head:find("^For ") then way = head end
+			way = way:gsub("%.$", "")
+		end
+		return way, careful and sentences(careful:match("^[^\n]*"))[1]
+	end
+
+	-- Play an animation group `times` through as a note arrives, once for each note, then rest: nothing to hover or
+	-- click away.
+	local function announce(ag, note, times)
+		if ag.psNote == note then return end
+		ag.psNote = note
+		ag:Stop()
+		if note == nil or Theme.ReduceMotion() then return end
+		ag.psLeft = times
+		ag:Play()
+	end
+	local function countLoops(ag)
+		ag:SetScript("OnLoop", function(self)
+			self.psLeft = (self.psLeft or 1) - 1
+			if self.psLeft <= 0 then self:Stop() end
+		end)
+	end
+
+	-- The caution strip: a solid block of the warning colour, a "!" and the lines in full, never folded away. A shine
+	-- crosses it three times as it arrives.
+	local function cautionStrip(tip)
+		local s = tip.Careful
+		if s then return s end
+		s = CreateFrame("Frame", nil, tip)
+		s:EnableMouse(false)
+		if s.SetClipsChildren then s:SetClipsChildren(true) end -- the shine stays inside the block
+		s.Wash = W.Tex(s, "BACKGROUND")
+		s.Wash:SetAllPoints(s)
+		W.Color(s.Wash, "warning")
+		-- The shine: a soft light from past the left end to past the right one.
+		s.Shine = s:CreateTexture(nil, "BORDER")
+		s.Shine:SetTexture(Theme.Media("glow"))
+		s.Shine:SetBlendMode("ADD")
+		s.Shine:SetPoint("CENTER", s, "LEFT", -60, 0)
+		local ag = s.Shine:CreateAnimationGroup()
+		ag:SetLooping("REPEAT")
+		s.Move = ag:CreateAnimation("Translation")
+		s.Move:SetDuration(0.8)
+		s.Move:SetSmoothing("IN_OUT")
+		s.Move:SetEndDelay(0.5)
+		countLoops(ag)
+		s.psAnim = ag
+		s.Mark = GF.SizeAs(W.Text(s, "name", "onAccent"), "title")
+		s.Mark:SetJustifyH("CENTER")
+		s.Mark:SetText("!")
+		s.Text = GF.SizeAs(W.Text(s, "note", "onAccent"), "note", 3)
+		s.Text:SetJustifyV("TOP")
+		s.Text:SetWordWrap(true)
+		s.Text:SetSpacing(3)
+		s.Text:SetShadowOffset(0, 0) -- dark ink on a light block: a shadow only smears it
+		s.Mark:SetShadowOffset(0, 0)
+		tip.Careful = s
+		return s
+	end
+
+	-- Lay the strip out at the tip's top, `w` wide. -> the height it takes, 0 without a caution
+	local function layoutCareful(tip, careful, w)
+		if not careful then
+			if tip.Careful then
+				announce(tip.Careful.psAnim, nil)
+				tip.Careful:Hide()
+			end
+			return 0
+		end
+		local s = cautionStrip(tip)
+		local inset, pad = TEXT_X - PAD + 6, 8
+		s.Text:SetText(careful)
+		s.Text:SetWidth(w - inset - 8)
+		s.Text:SetPoint("TOPLEFT", s, "TOPLEFT", inset, -pad)
+		s.Mark:SetWidth(inset - 6)
+		s.Mark:SetPoint("LEFT", s, "LEFT", 4, 0)
+		local h = floor(s.Text:GetStringHeight() + 2 * pad + 0.5)
+		s.Shine:SetSize(70, h * 6) -- tall, so its middle reads as an upright band
+		s.Move:SetOffset(w + 120, 0)
+		s:ClearAllPoints()
+		s:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 6, -4)
+		s:SetSize(w, h)
+		s:Show()
+		announce(s.psAnim, tip.psNote, 3)
+		return h + 6
 	end
 
 	-- Super compact: the menu button (Polestar's star). On a step, a small badge over the card's top-left corner, the
@@ -253,6 +372,79 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = y + h
 		end
 		GF.Pill(person, pill and person:IsShown(), false)
+		-- The step's note goes with the step: right under its title. Without a title over it, in full (ui.notesOpen) or
+		-- in a profession guide, under the goals.
+		local tip, below = card.Tip, goals
+		local tipTop = person:IsShown() and not tip.psLine and not tipOpen
+		local function layoutTip()
+			-- A profession guide's tip is always open (UI/GuideFrame.lua).
+			local open = tipOpen or tip.psLine and true or false
+			-- A profession guide's tip is part of the step's task: in by the areas' indent (TIP_IN), under the title row.
+			local tipIn = tip.psLine and TIP_IN or 0
+			tip.Text:SetWidth(cw - 18 - tipIn)
+			-- Its caution lines ("Careful: …") first, in a strip of their own; then the note, all of it, or its first
+			-- line while the player keeps notes folded (ui.notesOpen off).
+			local note = tip.psNote
+			local lines, careful = 1, nil
+			if note and not tip.psLine then
+				local plain
+				if open then plain, careful = GF.SplitNote(note) else plain, careful = GF.NoteBrief(note) end
+				tip.Text:SetText(plain or "")
+				if not plain then lines = 0 end
+				W.Color(tip.Text, "text")
+			elseif note then
+				tip.Text:SetText(note)
+				W.Color(tip.Text, "textDim")
+			end
+			tip.Toggle:SetShown(lines > 0)
+			local top = layoutCareful(tip, careful, width - tipIn - PAD * 2 + 12)
+			tip.Text:SetWordWrap(true)
+			tip.Text:SetMaxLines(open and 0 or 2)
+			tip.psOpen = open
+			local lh = tip.Text:GetLineHeight()
+			local th = tip.Text:GetStringHeight()
+			if not open then th = min(th, 2 * lh + (tip.Text.GetSpacing and tip.Text:GetSpacing() or 0)) end
+			-- Its room above and below the text, and its gap under the goals
+			-- (GF.Space "tipPad", "tipGap").
+			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
+			tip.Text:SetPoint("TOPLEFT", tip, "TOPLEFT", TEXT_X, -top - pad)
+			tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, 3 - top - pad)
+			tip.psGap = gap
+			local h = lines > 0 and floor(pad + th + pad + 0.5) or 0
+			h = top + h
+			-- The step's picture, under the opened tip: as wide as the text
+			-- column, its aspect kept, no taller than PICTURE_MAX_H.
+			local pic = open and tip.psImage or nil
+			if pic then
+				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
+				local iw = max(1, width - TEXT_X - PAD - tipIn)
+				local ih = iw / aspect
+				if ih > PICTURE_MAX_H then ih, iw = PICTURE_MAX_H, PICTURE_MAX_H * aspect end
+				iw, ih = floor(iw + 0.5), floor(ih + 0.5)
+				tip.Image:SetSize(iw, ih)
+				tip.Image:ClearAllPoints()
+				tip.Image:SetPoint("TOPLEFT", tip, "TOPLEFT", TEXT_X, -h)
+				tip.Image:Show()
+				h = h + ih + 6
+			else
+				tip.Image:Hide()
+			end
+			tip:SetHeight(h)
+			if not claimed("tip", tip, width, h) then
+				tip:ClearAllPoints()
+				if tipTop then
+					tip:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
+					tip:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
+					y = y + h + gap
+				else
+					tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", tipIn, -gap)
+					tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
+					y = y + gap + h
+					below = tip
+				end
+			end
+		end
+		if tip:IsShown() and tipTop then layoutTip() end
 		-- The goals area: its rows and lines, each under the one before.
 		goals:ClearAllPoints()
 		goals:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
@@ -310,61 +502,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			while d > 0 and (gx - d) ^ 2 + (gy - d) ^ 2 < clear * clear do d = d - 0.5 end
 			GF.badgeIn = d
 		end
-		local tip, below = card.Tip, goals
-		if tip:IsShown() then
-			-- A profession guide's tip is always open (UI/GuideFrame.lua).
-			local open = tipOpen or tip.psLine and true or false
-			-- A profession guide's tip is part of the step's task: in by the areas' indent (TIP_IN), under the title row.
-			local tipIn = tip.psLine and TIP_IN or 0
-			tip.Text:SetWidth(cw - 18 - tipIn)
-			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
-			-- room they take: a line break used to draw lines past the one line the tip made room for, over
-			-- the rows under it ("Next step"). Opened, all of it.
-			local note = tip.psNote
-			local lines = 1
-			if note then
-				local text
-				if open then text = note else text, lines = foldNote(note) end
-				tip.Text:SetText(text)
-			end
-			tip.Text:SetWordWrap(open)
-			tip.psOpen = open
-			local lh = tip.Text:GetLineHeight()
-			local th = open and tip.Text:GetStringHeight()
-				or min(tip.Text:GetStringHeight(), lines * lh + (lines - 1) * (tip.Text.GetSpacing and tip.Text:GetSpacing() or 0))
-			-- Its room above and below the text, and its gap under the goals
-			-- (GF.Space "tipPad", "tipGap").
-			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
-			tip.Text:SetPoint("TOPLEFT", tip, "TOPLEFT", TEXT_X, -pad)
-			tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, 3 - pad)
-			tip.psGap = gap
-			local h = floor(pad + th + pad + 0.5)
-			-- The step's picture, under the opened tip: as wide as the text
-			-- column, its aspect kept, no taller than PICTURE_MAX_H.
-			local pic = open and tip.psImage or nil
-			if pic then
-				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
-				local iw = max(1, width - TEXT_X - PAD - tipIn)
-				local ih = iw / aspect
-				if ih > PICTURE_MAX_H then ih, iw = PICTURE_MAX_H, PICTURE_MAX_H * aspect end
-				iw, ih = floor(iw + 0.5), floor(ih + 0.5)
-				tip.Image:SetSize(iw, ih)
-				tip.Image:ClearAllPoints()
-				tip.Image:SetPoint("TOPLEFT", tip, "TOPLEFT", TEXT_X, -h)
-				tip.Image:Show()
-				h = h + ih + 6
-			else
-				tip.Image:Hide()
-			end
-			tip:SetHeight(h)
-			if not claimed("tip", tip, width, h) then
-				tip:ClearAllPoints()
-				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", tipIn, -gap)
-				tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
-				y = y + gap + h
-				below = tip
-			end
-		end
+		if tip:IsShown() and not tipTop then layoutTip() end
 		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
 		y = GF.LayoutRegionsAfter(width, y, below)
 		-- Its room under the last row: none in compact and super compact, where the rows (or a guide kind's regions)
@@ -1132,6 +1270,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			GF.xp:Hide()
 		end
+		-- The quest log's cleanup line, last: it is about the log, not the step.
+		local off = GF.offRouteLine
+		if off then
+			local show = off.psRoom ~= nil and state == "steps" and not list
+			off:SetShown(show)
+			if show then
+				off.Text:SetWidth(max(40, width - TEXT_X - PAD - 18))
+				local _, oh = twoLines(off.Text, CARD.lineH)
+				off:SetHeight(oh)
+				y = place("offRoute", off, y, oh, width)
+			end
+		end
 		-- A skin's own room under the window's parts (Skin API 2,
 		-- hooks.guideLayout(parts, width, y)): it may place its frames from y
 		-- down; its answer is the height they take.
@@ -1238,7 +1388,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			local tip = card.Tip
 			local _, under = tip:GetPoint(1)
-			if under == goals then add("tip", tip, goalsTop + goals:GetHeight() + (tip.psGap or 2), tip:GetHeight()) end
+			if under == card then add("tip", tip, inCard(tip), tip:GetHeight())
+			elseif under == goals then add("tip", tip, goalsTop + goals:GetHeight() + (tip.psGap or 2), tip:GetHeight()) end
 		end
 		for _, part in ipairs({ { "here", GF.here }, { "after", after }, { "along", along }, { "upnext", upnext }, { "party", GF.party }, { "xp", GF.xp } }) do
 			inBody(part[1], part[2])

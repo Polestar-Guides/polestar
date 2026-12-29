@@ -420,28 +420,35 @@ ns.UI.GuideFrame.Part(function(GF)
 			if self.psOff then
 				local lines = {
 					L["This guide's route doesn't hand this quest in: go there yourself before the time runs out, or let it go."],
-					{ L["Click to point the arrow here"], Theme.Accent() },
+					{ hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() },
 				}
 				if ns.QuestClickTips then ns.QuestClickTips(self.psOff, lines) end
-				lines[#lines + 1] = { L["Right-click: hide this until the timer ends."], Theme.Color("textDim") }
+				lines[#lines + 1] = { hint = L["Right-click: hide until the timer ends"], L["Right-click: hide this until the timer ends."], Theme.Color("textDim") }
 				W.Tooltip(self, tooltipAnchor(), self.Text:GetText() or "", lines)
 				GF.HoverIn()
 				return
 			end
 			local v = self.psView
 			if not v then return end
-			local lines = { UI.HereStep(v, true) }
+			local where = UI.HereStep(v)
+			local lines = {
+				{ short = true, L["While you're here"] .. (where and where ~= "" and (" \194\183 " .. where) or ""), Theme.TipColor("textDim") },
+				{ more = true, UI.HereStep(v, true), Theme.TipColor("textDim") },
+			}
 			if v.tracking then lines[#lines + 1] = L["Tracking is on: your minimap shows the ones that are up."] end
 			local new = (v.here == "turnin" or v.here == "take") and ns.NewQuests and ns.NewQuests.TooltipText(v.quest)
 			if new then lines[#lines + 1] = { new, Theme.Accent() } end
 			local dungeon = v.quest and ns.Dungeons and ns.Dungeons.MarkTooltip and ns.Dungeons.MarkTooltip(v.quest)
 			if dungeon then lines[#lines + 1] = { dungeon, Theme.Accent() } end
-			lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() }
+			lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() }
 			if ns.QuestClickTips then ns.QuestClickTips(v.quest, lines) end
 			local menu = ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
-			lines[#lines + 1] = { menu and not menu.disabled and L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."]
+			local log = menu and not menu.disabled
+			lines[#lines + 1] = { hint = log and L["Right-click: quest log or not now"] or L["Right-click: not now"], log and L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."]
 				or L["Right-click: not now, around here (twice: for the rest of this zone)."], Theme.Color("textDim") }
-			W.Tooltip(self, tooltipAnchor(), L["While you're here:"] .. " " .. UI.HereText(v), lines)
+			lines[#lines + 1] = { short = true, more = true, hint = L["Right-click twice: not now, for the rest of this zone"] }
+			local title = UI.HereText(v)
+			W.Tooltip(self, tooltipAnchor(), W.ShortTips() and title or (L["While you're here:"] .. " " .. title), lines)
 			GF.HoverIn()
 		end)
 		r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)

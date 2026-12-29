@@ -474,9 +474,8 @@ fn the_quest_log_notices_switch_hides_the_cleanup_line_and_the_finished_quests_r
 		GF.Render(); flush()
 		local function shown()
 			local r = { off = false, carried = false, behind = false }
-			for _, l in ipairs(GF.lines) do
-				if l:IsShown() and l.psRoom then r.off = plain(l.Text:GetText()) end
-			end
+			local l = GF.offRouteLine
+			if l and l:IsShown() and l.psRoom then r.off = plain(l.Text:GetText()) end
 			for _, x in ipairs(GF.alongRows) do
 				if x:IsShown() and x.psCarried then r.carried = plain(x.Text:GetText()) end
 				if x:IsShown() and x.psBehind then r.behind = plain(x.Text:GetText()) end

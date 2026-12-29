@@ -18,6 +18,7 @@ local format, type = string.format, type
 ns.RegisterDefaults("ui", {
 	shown = true,
 	locked = false,
+	shortTooltips = true, -- Polestar's own tooltips: the facts, one line of clicks, the rest while Shift is held (W.TooltipLines)
 	lockHud = false, -- the arrow, the action buttons and the timers move only on a Shift-drag (ns.DragLocked)
 	growUp = false, -- pin the guide window by its bottom edge, so it grows upward
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
@@ -53,7 +54,7 @@ ns.RegisterDefaults("ui", {
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
-	notesOpen = false, -- a step's tip starts on one line until clicked; on, it starts in full (Fitz, 2026-11-07: the full tip was a wall of text)
+	notesOpen = false, -- a step's tip in full on its card instead of in short (the full tip was a wall of text: Fitz, 2026-11-07)
 	combat = "show", -- "show" | "fade" | "hide"; steady by default, a fade on every pull distracts
 	instance = "hide", -- "show" | "hide": in dungeons, raids, battlegrounds and arenas, until the player opens it there; hidden by default, a healer asked for it out of the way
 	reduceMotion = false,
@@ -765,7 +766,8 @@ end
 
 -- A turn-in's rewards on one line, already escaped: "Choose: Catacomb Cloak or
 -- Deepgrave Trousers  ·  1,050 XP  ·  7s", item names in quality colours.
-function UI.GoalRewards(goal)
+-- `plain`: under a label that says it already, the items without "Get:".
+function UI.GoalRewards(goal, plain)
 	local r = goal.rewards
 	if type(r) ~= "table" then return nil end
 	local parts = {}
@@ -773,7 +775,8 @@ function UI.GoalRewards(goal)
 		parts[#parts + 1] = format(L["Choose: %s"], itemList(r.choices, L["or"]))
 	end
 	if type(r.items) == "table" and #r.items > 0 then
-		parts[#parts + 1] = format(L["Get: %s"], itemList(r.items, L["and"]))
+		local list = itemList(r.items, L["and"])
+		parts[#parts + 1] = plain and list or format(L["Get: %s"], list)
 	end
 	if type(r.xp) == "number" and r.xp > 0 then parts[#parts + 1] = format(L["%s XP"], thousands(r.xp)) end
 	if type(r.money) == "number" and r.money > 0 then parts[#parts + 1] = money(r.money) end
@@ -785,7 +788,9 @@ end
 -- `lines`: "Leads to" with up to UNLOCKS_SHOWN follow-ups ("The Defias
 -- Brotherhood (part 2 of 7)", "Solomon's Law, from Magistrate Solomon"),
 -- "+N more", then the chain's last quest and its reward. Nothing when the
--- quest opens nothing known.
+-- quest opens nothing known. Each is a line of the full tooltip or of Shift's
+-- (`more`) but the reward at the end; the short one names the last quest on
+-- its chain line (GuideFrame's goalTooltip).
 local UNLOCKS_SHOWN = 4
 local function unlockLabel(e)
 	local label = ns.Quoted(e.title)
@@ -799,16 +804,20 @@ function UI.UnlockLines(quest, lines)
 	if not u then return lines end
 	for i, e in ipairs(u.next) do
 		if i > UNLOCKS_SHOWN then
-			lines[#lines + 1] = { left = "", right = format(L["+%d more"], #u.next - UNLOCKS_SHOWN) }
+			lines[#lines + 1] = { left = "", right = format(L["+%d more"], #u.next - UNLOCKS_SHOWN), label = true, more = true }
 			break
 		end
-		lines[#lines + 1] = { left = i == 1 and L["Leads to"] or "", right = unlockLabel(e) }
+		lines[#lines + 1] = { left = i == 1 and L["Leads to"] or "", right = unlockLabel(e), full = true }
+			lines[#lines + 1] = { left = i == 1 and L["Next"] or "", right = unlockLabel(e), label = true, more = true, short = true }
 	end
 	local last = u.last
 	if last then
-		lines[#lines + 1] = { left = L["Chain ends with"], right = format(L["%s (part %d)"], ns.Quoted(last.title), last.part) }
+		lines[#lines + 1] = { left = L["Chain ends with"], right = format(L["%s (part %d)"], ns.Quoted(last.title), last.part), full = true }
 		local rewards = last.rewards and UI.GoalRewards({ rewards = last.rewards })
-		if rewards then lines[#lines + 1] = { left = L["Final reward"], right = rewards } end
+		if rewards then
+			lines[#lines + 1] = { left = L["Final reward"], right = rewards, full = true }
+			lines[#lines + 1] = { left = L["Reward"], right = format(L["%s, at the end"], UI.GoalRewards({ rewards = last.rewards }, true)), label = true, short = true }
+		end
 	end
 	return lines
 end

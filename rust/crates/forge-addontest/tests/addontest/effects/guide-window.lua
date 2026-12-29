@@ -24,6 +24,16 @@ return {
 			Polestar.Print("Reply to a command.")
 			return { notice, #stub.messages - before - notice }
 		end,
+		-- A goal row's tooltip: Polestar's short card, or every line in the game's tooltip.
+		["ui.shortTooltips"] = function()
+			local W, row = Polestar.Widgets, nil
+			for _, r in ipairs(GF.rows) do if r:IsShown() and r.psGoal and r.psGoal.quest then row = row or r end end
+			stub.RunScript(row, "OnEnter")
+			local card = W.CardShown()
+			local read = { card = card ~= nil, game = GameTooltip:IsShown() and true or false }
+			stub.RunScript(row, "OnLeave")
+			return read
+		end,
 		-- The step's goals: the one person's, or the whole step's.
 		["ui.wholeStep"] = rows,
 		-- The step's tip: one line, or all of it.

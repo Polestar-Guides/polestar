@@ -90,7 +90,8 @@ end
 function ns.QuestClickTips(questID, lines)
 	if type(questID) ~= "number" or (ns.GamepadUI and ns.GamepadUI()) then return lines end
 	local text = ns.Compat.CanOpenQuestLog() and L["Middle-click: show in quest log. Shift-click: link in chat."] or L["Shift-click: link in chat."]
-	lines[#lines + 1] = { text, ns.Theme.Color("textDim") }
+	local hint = ns.Compat.CanOpenQuestLog() and L["Middle-click: quest log \194\183 Shift-click: link in chat"] or L["Shift-click: link in chat"]
+	lines[#lines + 1] = { more = true, hint = hint, text, ns.Theme.Color("textDim") }
 	return lines
 end
 

@@ -41,14 +41,16 @@ local function read()
 	local done, total = E.GetProgress()
 	local tab = E.GetTabs(true)[1]
 	local foot = GF.parts.foot
-	local tooltip, original = nil, Polestar.Widgets.Tooltip
-	Polestar.Widgets.Tooltip = function(_, _, _, lines) tooltip = lines end
+	local tooltip, title, original = nil, nil, Polestar.Widgets.Tooltip
+	Polestar.Widgets.Tooltip = function(_, _, t, lines) title, tooltip = t, lines end
 	foot:GetScript("OnEnter")(foot)
 	Polestar.Widgets.Tooltip = original
 	foot:GetScript("OnLeave")(foot)
-	assert(tooltip[1] == "Step " .. GF.parts.nav.Steps.Count:GetText(), tooltip[1])
-	assert(tooltip[2] == string.format("%d of %d steps done", done, total), tooltip[2])
-	assert(tooltip[3]:find("skipped"), tooltip[3])
+	assert(tooltip[1][1] == "Step " .. GF.parts.nav.Steps.Count:GetText(), tostring(tooltip[1][1]))
+	assert(tooltip[2][1] == "You're on step " .. GF.parts.nav.Steps.Count:GetText():match("^%d+"), tostring(tooltip[2][1]))
+	assert(title == string.format("%d of %d steps done", done, total), title)
+	assert(tooltip[3][1] == title, tostring(tooltip[3][1]))
+	assert(tooltip[4][1]:find("skipped"), tostring(tooltip[4][1]))
 	return { live = E.GetLiveStep(), counter = GF.parts.nav.Steps.Count:GetText(), progress = { done, total },
 		tab = { tab.done, tab.total }, bar = { foot.psDone, foot.psTotal } }
 end

@@ -1079,7 +1079,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if zone then lines[#lines + 1] = { left = L["Location"], right = zone } end
 		local sub = waySub(w, e and max(0, (e.need or 0) - (e.have or 0)) or 0)
 		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
-		if w.way ~= "buy" or not searchable() then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
+		if w.way ~= "buy" or not searchable() then lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() } end
 		W.Tooltip(r, tipAnchor(), wayText(w), lines)
 	end
 	local function areaTip(r)
@@ -1090,7 +1090,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if a.kinds and not a.out then lines[#lines + 1] = { left = a.kinds.label, right = a.kinds.all } end
 		local sub = a.out and areaOutText(areas) or areaSub(areas.pair and "pair" or areas.verb, a, true)
 		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
-		if r.psArea then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
+		if r.psArea then lines[#lines + 1] = { hint = L["Click: arrow"], L["Click to point the arrow here"], Theme.Accent() } end
 		W.Tooltip(r, tipAnchor(), r.psAreaName or a.name or "", lines)
 	end
 

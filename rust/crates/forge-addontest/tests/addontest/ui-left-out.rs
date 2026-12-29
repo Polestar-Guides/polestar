@@ -107,13 +107,19 @@ fn three_quests_off_the_route_bring_the_cleanup_nudge_two_do_not() {
 		OFF = { { quest = 1, title = "A" }, { quest = 2, title = "B" } }
 		uistub.setGuide(uistub.elwynn, 2)
 		local two = lines()
+		local quiet = not (GF.offRouteLine and GF.offRouteLine:IsShown())
 		OFF = { { quest = 1, title = "A" }, { quest = 2, title = "B" }, { quest = 3, title = "C" } }
 		uistub.setStep(1)
 		local three = lines()
-		stub.RunScript(lineFor("part of your route"), "OnClick", "LeftButton")
-		emit({ two = two, three = three, room = ROOM })"#);
+		-- At the window's foot, not among the step's goals.
+		local l = GF.offRouteLine
+		local foot = { text = plain(l.Text:GetText()), shown = l:IsShown(), body = l:GetParent() == GF.parts.body }
+		stub.RunScript(l, "OnClick", "LeftButton")
+		emit({ foot = foot, quiet = quiet, two = two, three = three, room = ROOM })"#);
 	assert!(!strings(&out["two"]).iter().any(|s| s.contains("route")), "{out}");
-	assert_eq!(strings(&out["three"]).last().unwrap(), "3 quests aren't part of your route>", "{out}");
+	assert_eq!(out["quiet"], true, "two bring none: {out}");
+	assert_eq!(out["three"], out["two"], "nothing about the log among the goals: {out}");
+	assert_eq!(out["foot"], json!({ "text": "3 quests aren't part of your route", "shown": true, "body": true }), "{out}");
 	assert_eq!(out["room"], json!(["offroute"]));
 }
 
