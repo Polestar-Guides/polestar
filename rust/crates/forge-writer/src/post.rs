@@ -2349,8 +2349,61 @@ pub fn riding_at_level(files: &mut [String], data: &Data) {
 			}
 			i = j;
 		}
-		*f = riding_trips(out, &gate, &mine).join("\n");
+		let trains = |step: &str, l: &str| (titled(step) && head_ws(l) == Some("train") && !re!(r"^\s+train\s+class\b").is_match(l)) || rider(l);
+		*f = riding_gold(riding_trips(out, &gate, &mine), &trains).join("\n");
 	}
+}
+
+/// What learning to ride costs: Apprentice Riding is 100 gold (the riding steps' tips; 90 at Honored).
+const RIDING_GOLD: &str = "100g";
+
+/// [`riding_at_level`]'s gold: a riding step that trains (`trains`: its step line and a line of it)
+/// holds only for a player with the gold to pay (`when money>=100g`, #7459): one without it passes
+/// the step instead of going to a trainer who will not teach them (the step stays passed: the engine
+/// stores a failed `when money`), and the Feralas guide's riding stop offers it again. Not a step with a trip of
+/// its own right before or after it (travel-only steps with its `only`: the Humans' boat and flight
+/// to Elwynn Forest, the Taurens' flight to Thunder Bluff): the trip is gated on level alone, a gold
+/// gate there would drop out as the flights are paid, and the riding step gated alone would leave
+/// the player where the way there ends. Never the steps after training (the hand-in, the free
+/// mount): paying takes the player under the gate.
+fn riding_gold(mut out: Vec<String>, trains: &dyn Fn(&str, &str) -> bool) -> Vec<String> {
+	let mut steps: Vec<(usize, usize)> = Vec::new();
+	let mut i = 0;
+	while i < out.len() {
+		if !is_step(&out[i]) {
+			i += 1;
+			continue;
+		}
+		let mut j = i + 1;
+		while j < out.len() && !is_step(&out[j]) && !starts_nonspace(&out[j]) {
+			j += 1;
+		}
+		steps.push((i, j));
+		i = j;
+	}
+	let only = |s: (usize, usize)| (s.0 + 1..s.1).take_while(|&k| !is_goal(&out[k])).find(|&k| head_ws(&out[k]) == Some("only")).map(|k| out[k].clone());
+	let travel = |s: (usize, usize)| {
+		let g: Vec<usize> = (s.0 + 1..s.1).filter(|&k| is_goal(&out[k])).collect();
+		!g.is_empty() && g.iter().all(|&k| matches!(head_ws(&out[k]), Some("goto" | "fly" | "hearth")))
+	};
+	let gold = format!("  when money>={RIDING_GOLD}");
+	let mut at: Vec<usize> = Vec::new();
+	for n in 0..steps.len() {
+		let (a, b) = steps[n];
+		if !(a + 1..b).any(|k| trains(&out[a], split_comment(&out[k]).0)) || (a + 1..b).any(|k| re!(r"^\s+when\s+money\b").is_match(&out[k])) {
+			continue;
+		}
+		let o = only(steps[n]);
+		let trip = |m: usize| o.is_some() && travel(steps[m]) && only(steps[m]) == o;
+		if (n > 0 && trip(n - 1)) || (n + 1 < steps.len() && trip(n + 1)) {
+			continue;
+		}
+		at.push((a + 1..b).take_while(|&k| matches!(head_ws(&out[k]), Some("only" | "zone" | "when"))).last().map_or(a + 1, |k| k + 1));
+	}
+	for &k in at.iter().rev() {
+		out.insert(k, gold.clone());
+	}
+	out
 }
 
 /// [`riding_at_level`]'s trips: the travel-only steps right before and after each riding step it
@@ -4723,12 +4776,43 @@ mod tests {
 		riding_at_level(&mut files, &data);
 		assert_eq!(
 			files[0],
-			"guide a\n\nstep Riding at 40\n  only Orc\n  zone Orgrimmar\n  when level>=40\n  tip Riding needs level 40.\n  train 4752 optional -- Kildar\n  note \"Wolves\"\n\nstep Grezz\n  zone Orgrimmar\n  train 3353\n  accept 1718\n\nstep Riding at 40\n  zone Orgrimmar\n  when level>=40\n  train 4752 optional only Orc -- Kildar\n\nstep Fly\n  fly \"Crossroads\""
+			"guide a\n\nstep Riding at 40\n  only Orc\n  zone Orgrimmar\n  when level>=40\n  when money>=100g\n  tip Riding needs level 40.\n  train 4752 optional -- Kildar\n  note \"Wolves\"\n\nstep Grezz\n  zone Orgrimmar\n  train 3353\n  accept 1718\n\nstep Riding at 40\n  zone Orgrimmar\n  when level>=40\n  when money>=100g\n  train 4752 optional only Orc -- Kildar\n\nstep Fly\n  fly \"Crossroads\""
 		);
 		// (Already gated: as it is.)
 		let again = files.clone();
 		riding_at_level(&mut files, &data);
 		assert_eq!(files, again);
+	}
+
+	#[test]
+	fn a_riding_lesson_holds_only_with_the_gold_to_pay_for_it() {
+		// #7459 (BusyDad, Horde Skyborne at 40 in Stranglethorn): the riding step sent the player to Genn
+		// Fairweather on Zephras Isle whether or not they had the 100 gold the lesson costs. The steps as
+		// the seed writes them: gated on level already, the trip in the tip.
+		let mut data = Data::default();
+		data.npcs.insert(4773, serde_json::from_value(serde_json::json!({ "name": "Velma Warnam", "subName": "Undead Horse Riding Instructor" })).unwrap());
+		let stv = "guide a\n\nstep Your free kodo\n  only Tauren\n  zone Mulgore\n  when level>=40\n  when turnedin 97204\n  accept 96982\n  turnin 96982\n\nstep Riding at 40\n  only Skyborne,!Warlock\n  zone Zephras Isle\n  when level>=40\n  when !skill Riding 1\n  tip Riding costs 100 gold.\n  train 265756 -- Genn Fairweather\n\nstep Riding at 40\n  only Undead,!Warlock\n  zone Tirisfal Glades\n  when level>=40\n  when !skill Riding 1\n  accept 97203\n  train 4773\n\nstep Learning to Ride to Zachariah Post\n  only Undead,!Warlock\n  zone Tirisfal Glades\n  when level>=40\n  when complete 97203\n  turnin 97203\n\nstep Your mount at 40\n  only Warlock\n  when level>=40\n  note \"Felsteed\"";
+		let mut files = vec![stv.to_string()];
+		riding_at_level(&mut files, &data);
+		assert_eq!(files[0], stv.replace("when !skill Riding 1\n", "when !skill Riding 1\n  when money>=100g\n"));
+		// (Already gated: as it is.)
+		let again = files.clone();
+		riding_at_level(&mut files, &data);
+		assert_eq!(files, again);
+		// (A riding step with its own trip right before it, the Humans' walk to Eastvale, or right after
+		// it: the trip holds on level alone, so the step does too.)
+		data.npcs.insert(4732, serde_json::from_value(serde_json::json!({ "name": "Randal Hunter", "subName": "Horse Riding Instructor" })).unwrap());
+		let human = "guide a\n\nstep Elwynn Forest\n  only Human\n  zone Elwynn Forest\n  when level>=40\n  goto 84.6,64.5 \"Eastvale Logging Camp\"\n\nstep Riding at 40\n  only Human\n  zone Elwynn Forest\n  when level>=40\n  train 4732 optional\n\nstep Into Deadwind Pass\n  zone Deadwind Pass\n  goto 33.1,36.0 \"Into Deadwind Pass\"";
+		let back = "guide a\n\nstep Booty Bay\n  turnin 627\n\nstep Riding at 40\n  only Human\n  zone Elwynn Forest\n  when level>=40\n  train 4732 optional\n\nstep Fly to Booty Bay\n  only Human\n  when level>=40\n  fly \"Booty Bay\"\n\nstep Next\n  kill 5477";
+		for g in [human, back] {
+			let mut files = vec![g.to_string()];
+			riding_at_level(&mut files, &data);
+			assert!(!files[0].contains("when money"), "{}", files[0]);
+		}
+		// (Notes alone, the Alliance Skyborne's: nothing to pay there.)
+		let mut files = vec!["guide a\n\nstep Riding at 40\n  only Skyborne\n  zone Elwynn Forest\n  when level>=40\n  note \"Genn\"".to_string()];
+		riding_at_level(&mut files, &data);
+		assert!(!files[0].contains("when money"), "{}", files[0]);
 	}
 
 	#[test]
