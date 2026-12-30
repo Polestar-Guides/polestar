@@ -30,14 +30,14 @@ return {
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
 	["Crimson Whelps"] = "深红雏龙",
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Hunt Crimson Whelps on the hills.\nCareful: elite Dragonmaw patrols cross the hills to the south and east."] = "",
+	["Hunt Crimson Whelps on the hills.\nCareful: elite Dragonmaw patrols cross the hills to the south and east."] = "在山丘上击杀深红雏龙。\n小心，龙喉精英巡逻队会经过南边和东边的山丘。",
 
 	-- Step 8: Maddened Rotclaws
 	-- plural, as words: Maddened Rotclaws = {npc:271334} Maddened Rotclaw
 	["Maddened Rotclaws"] = "疯狂的腐爪",
 	-- {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage · {area:205} Dun Modr
 	-- plural, as words: Maddened Rotclaws = {npc:271334} Maddened Rotclaw
-	["Optional: Maddened Rotclaws drop the {item:280331} that calls {quest:98283} out. Bring a group for {quest:98283}.\nCareful: watch for Dragonmaw elites to the south and east and {area:205} elites to the north."] = "",
+	["Optional: Maddened Rotclaws drop the {item:280331} that calls {quest:98283} out. Bring a group for {quest:98283}.\nCareful: watch for Dragonmaw elites to the south and east and {area:205} elites to the north."] = "可选：击杀疯狂的腐爪，拾取{item:280331}，用它引出{quest:98283}。请组队对付{quest:98283}。\n小心南边和东边的龙喉精英怪，以及北边{area:205}的精英怪。",
 	-- {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage
 	["{item:280331}, for {quest:98283}"] = "{item:280331}，用于{quest:98283}",
 

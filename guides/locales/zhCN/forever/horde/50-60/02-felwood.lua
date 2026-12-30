@@ -177,7 +177,7 @@ return {
 	["Legashi Blackguards"] = "雷加斯黑卫士",
 	-- {npc:235892} Prince Halanox
 	-- plural, as words: Legashi Blackguards = {npc:236876} Legashi Blackguard
-	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "",
+	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "在要塞击杀雷加斯黑卫士。\n小心要塞内的{npc:235892}（55级精英）。",
 
 	-- Step 29: Graal: Later, Satyr
 	-- {npc:237007} Graal · {area:16234} Legashi Stronghold · {npc:236770} Korsa
@@ -310,7 +310,7 @@ return {
 	-- {item:277958} Putrescent Bear Organs
 	["{item:277958}, from the Angerclaw bears"] = "{item:277958}，来自怒爪灰熊",
 	-- {item:277959} Putrescent Wolf Organs
-	["{item:277959}, from Felpaw wolves"] = "",
+	["{item:277959}, from Felpaw wolves"] = "{item:277959}，由魔爪狼掉落",
 
 	-- Step 54: Irontree Woods
 	-- {area:1768} Irontree Cavern

@@ -63,7 +63,7 @@ return {
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}：在屋内",
 	-- {npc:269647} Mus'hale · {area:1878} The Dustbowl
-	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "",
+	["{npc:269647}: Dustbelcher ogres in the {area:1878}"] = "{npc:269647}：目标是{area:1878}的火烟食人魔",
 
 	-- Step 10: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
@@ -82,9 +82,9 @@ return {
 	-- Step 13: Supplies and Studies
 	-- {area:1878} The Dustbowl · {area:1879} Mirage Flats · {item:278515} Mus'hale's Stolen Supplies
 	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
-	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "",
-	["Small rock rubbing"] = "",
-	["Large rock rubbing"] = "",
+	["In the {area:1878} near {area:1879}, kill Dustbelcher Ogres and Brutes for {item:278515}. Both Etched Stones lie south of the camp, the small one to the east and the large one to the west."] = "到{area:1878}靠近{area:1879}的一带，击杀火烟食人魔和火烟蛮兵，取回{item:278515}。两块石刻都在营地南边，小的在东，大的在西。",
+	["Small rock rubbing"] = "拓印小石块上的刻纹",
+	["Large rock rubbing"] = "拓印大石块上的刻纹",
 
 	-- Step 14: Valley of Fangs: Barbecued Buzzard Wings
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:340} Kargath

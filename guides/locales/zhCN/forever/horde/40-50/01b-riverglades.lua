@@ -96,7 +96,7 @@ return {
 	-- Step 17: The lions
 	["The lions"] = "狮子",
 	-- {area:16743} Rog'mar · {npc:263315} Ombassa · {npc:263380} Ghostmaw · {npc:257079} Cavalry Scout Alturin
-	["Hunt Wildplains lions south-east of {area:16743}.\nCareful: watch for {npc:263315} (41, elite), {npc:263380} along the river and {npc:257079} to the north-west."] = "",
+	["Hunt Wildplains lions south-east of {area:16743}.\nCareful: watch for {npc:263315} (41, elite), {npc:263380} along the river and {npc:257079} to the north-west."] = "在{area:16743}东南方猎杀狂野平原狮。\n小心{npc:263315}（41级精英）、河边的{npc:263380}和西北方的{npc:257079}。",
 
 	-- Step 18: Ombassa
 	-- {npc:263315} Ombassa · {item:271779} Tallstrider Call
@@ -207,13 +207,13 @@ return {
 
 	-- Step 43: Sunnyglade forge entrance
 	-- {area:16723} Sunnyglade
-	["{area:16723} forge entrance"] = "",
+	["{area:16723} forge entrance"] = "{area:16723}铁匠铺入口",
 
 	-- Step 44: Armory of Sunnyglade
 	-- {area:16723} Sunnyglade · {item:278868} Tremayne Family Blacksmithing Techniques · {npc:5819} Mirelle Tremayne · {zone:1458} Undercity
-	["Go downstairs in {area:16723}'s forge to recover the {item:278868} for {npc:5819} in {zone:1458}."] = "",
+	["Go downstairs in {area:16723}'s forge to recover the {item:278868} for {npc:5819} in {zone:1458}."] = "到{area:16723}的铁匠铺下楼，替{zone:1458}的{npc:5819}找回{item:278868}。",
 	-- {area:16723} Sunnyglade
-	["In the basement of {area:16723}'s forge. Take the stairs down from the entrance."] = "",
+	["In the basement of {area:16723}'s forge. Take the stairs down from the entrance."] = "在{area:16723}铁匠铺的地下室，从入口沿楼梯下去即可。",
 
 	-- Step 46: Twilight No More!
 	-- {npc:256899} Chogg'Zac · {area:16723} Sunnyglade · {npc:260931} Clubtoe · {quest:95420} Land of Giants · {npc:255829} Clugfist · {quest:94668} Bloodmaster's Ring · {area:16726} Bolder'ok · {npc:258570} Da'grosh
@@ -369,7 +369,7 @@ return {
 	["{item:268632} as you go"] = "顺路收集{item:268632}",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Young Paletusks and Plains Prowlers.\nCareful: {npc:257001} wanders the south shore and {npc:263380} patrols the river."] = "",
+	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Young Paletusks and Plains Prowlers.\nCareful: {npc:257001} wanders the south shore and {npc:263380} patrols the river."] = "{zone:2548}的大多数野兽都会掉落{npc:260231}要的{item:268632}，包括幼年苍牙野猪和原野徘徊狮。\n小心，{npc:257001}在南岸游荡，{npc:263380}沿河巡逻。",
 
 	-- Step 77: Trapclaw
 	-- {npc:260235} Trapclaw · {npc:259758} Gul'gash
@@ -408,7 +408,7 @@ return {
 	["Finish the {item:268632}"] = "收集完{item:268632}",
 	-- {item:268632} Beast Entrails · {npc:259758} Gul'gash
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Finish gathering {item:268632} near the mushroom camp. Young Paletusks and Plains Prowlers roam the ridge.\nCareful: watch for {npc:259758} and the port bruisers."] = "",
+	["Finish gathering {item:268632} near the mushroom camp. Young Paletusks and Plains Prowlers roam the ridge.\nCareful: watch for {npc:259758} and the port bruisers."] = "在蘑菇营地附近收齐{item:268632}。山脊上有幼年苍牙野猪和原野徘徊狮出没。\n小心{npc:259758}和港口卫兵。",
 
 	-- Step 85: Powderfuse Port
 	-- {npc:255897} Friz Frazzlespark · {area:35} Booty Bay · {area:977} Steamwheedle Port · {npc:260231} Argo Brinewhistle

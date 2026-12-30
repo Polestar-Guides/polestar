@@ -65,7 +65,7 @@ return {
 
 	-- Step 12: The Stone Circle
 	-- {quest:3444} The Stone Circle · {object:149036} Marvon's Chest · {npc:8496} Liv Rizzlefix · {area:392} Ratchet
-	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "",
+	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "{quest:3444}在{object:149036}里。箱子就在{npc:8496}的工坊门外，工坊位于{area:392}码头北端。",
 
 	-- Step 13: Islen Waterseer
 	-- {npc:5901} Islen Waterseer
@@ -229,7 +229,7 @@ return {
 	-- Step 43: The Slithering Scar: Gorishi Scent Gland
 	-- {area:540} The Slithering Scar
 	-- plural, as words: Gorishi Workers = {npc:6552} Gorishi Worker
-	["Hunt Gorishi wasps in the {area:540} for the scent gland.\nCareful: a level 60 demon roams the north-west. Gorishi Workers below 45% health can call for help from allies within 25 yards."] = "",
+	["Hunt Gorishi wasps in the {area:540} for the scent gland.\nCareful: a level 60 demon roams the north-west. Gorishi Workers below 45% health can call for help from allies within 25 yards."] = "在{area:540}击杀格里什异种蝎，收集格里什信息素。\n小心，西北边有60级恶魔出没。格里什工蝎的生命值低于45%时，可能会向25码内的同伴求援。",
 
 	-- Step 44: The Gorishi hive
 	["The Gorishi hive"] = "格里什虫巢",
@@ -344,7 +344,7 @@ return {
 	-- Step 66: Irontree Woods: Irontree Heart
 	-- {area:1767} Irontree Woods
 	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper · Ancient Irontree Walkers = {npc:235912} Ancient Irontree Walker
-	["Irontree Stompers in {area:1767} drop the heart.\nCareful: Ancient Irontree Walkers (59, elite) roam the woods."] = "",
+	["Irontree Stompers in {area:1767} drop the heart.\nCareful: Ancient Irontree Walkers (59, elite) roam the woods."] = "{area:1767}的铁木践踏者会掉落铁木之心。\n小心，远古铁木漫步者（59级精英）在林中游荡。",
 	-- {item:11173} Irontree Heart
 	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper
 	["{item:11173}, from Irontree Stompers"] = "{item:11173}由铁木践踏者掉落",
@@ -543,7 +543,7 @@ return {
 	["{area:16234}: Blackguards"] = "{area:16234}的黑卫士",
 	-- {npc:235892} Prince Halanox
 	-- plural, as words: Legashi Blackguards = {npc:236876} Legashi Blackguard
-	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "",
+	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "在要塞击杀雷加斯黑卫士。\n小心要塞内的{npc:235892}（55级精英）。",
 
 	-- Step 108: Graal: Later, Satyr
 	-- {npc:237007} Graal · {area:16234} Legashi Stronghold · {npc:236770} Korsa
@@ -579,7 +579,7 @@ return {
 
 	-- Step 114: Pilot Xiggs Fuselighter
 	-- {zone:1447} Azshara · {item:10444} Standard Issue Flare Gun · {npc:8392} Pilot Xiggs Fuselighter · {zone:1455} Ironforge
-	["Swim to the small island off the southern tip of {zone:1447}. The {item:10444} calls {npc:8392} if he isn't there. If you lost it, Xiggs in {zone:1455} gives you another through Signal for Pickup."] = "",
+	["Swim to the small island off the southern tip of {zone:1447}. The {item:10444} calls {npc:8392} if he isn't there. If you lost it, Xiggs in {zone:1455} gives you another through Signal for Pickup."] = "游到{zone:1447}最南端外海的小岛上。如果{npc:8392}不在，就用{item:10444}召他过来。若丢了信号枪，可回{zone:1455}找希格斯·熔火，通过任务“信号发射器”再领一把。",
 	-- {quest:3461} Return to Tymor · {zone:1455} Ironforge
 	["{quest:3461}: handed in on {zone:1455} arrival in 01-burning-steppes"] = "{quest:3461}，按燃烧平原指南抵达{zone:1455}时交还",
 

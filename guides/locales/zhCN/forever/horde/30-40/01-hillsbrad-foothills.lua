@@ -410,7 +410,7 @@ return {
 	-- Step 72: Northfold Manor
 	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
 	-- plural, as words: Bloodstone Amulets = {item:4495} Bloodstone Amulet
-	["Syndicate Highwaymen in the yards of {area:313} drop Bloodstone Amulets for {npc:2706}.\nCareful: watch for Singer, a rare enemy at the manor."] = "",
+	["Syndicate Highwaymen in the yards of {area:313} drop Bloodstone Amulets for {npc:2706}.\nCareful: watch for Singer, a rare enemy at the manor."] = "{area:313}院子里的辛迪加路霸会掉落{npc:2706}要的血石护符。\n小心庄园里的稀有怪歌唱者。",
 	-- {item:4495} Bloodstone Amulet
 	["{item:4495}, north-west Northfold Manor Syndicate"] = "{item:4495}，由诺斯弗德农场西北部的辛迪加成员掉落",
 

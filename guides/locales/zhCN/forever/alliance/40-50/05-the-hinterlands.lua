@@ -31,7 +31,7 @@ return {
 	["Witherbark villages: Troll Tribal Necklaces"] = "枯木巨魔村落：巨魔部族项链",
 	-- {area:352} Zun'watha · {npc:270772} Witch Doctor Ti'ik · {area:355} Altar of Zul
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "",
+	["Finish gathering Troll Tribal Necklaces from Witherbark trolls around {area:352}.\nCareful: watch for {npc:270772} to the south and the elites at the {area:355} to the east."] = "击杀{area:352}周围的枯木巨魔，凑齐巨魔部族项链。\n小心南边的{npc:270772}和东边{area:355}的精英怪。",
 
 	-- Step 6: Aerie Peak
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
@@ -175,7 +175,7 @@ return {
 
 	-- Step 30: Booty Bay
 	-- {npc:2487} Fleet Master Seahorn
-	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "",
+	["Turn in the charts and orders to {npc:2487}. To skip the three ships and their hand-in, right-click the follow-up quest in the guide and choose Skip this quest."] = "把血帆海图和血帆计划书交给{npc:2487}。若不想去三艘船上做任务再回来交，右键点击指南里的后续任务，选择“跳过该任务”。",
 
 	-- Step 32: The Bloodsail captains
 	["The Bloodsail captains"] = "血帆船长",
@@ -193,7 +193,7 @@ return {
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "纳迦探险者",
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer · Akiris Reeds = {item:4029} Akiris Reed
-	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "",
+	["Follow the coast north past the Bloodsail camp. Kill Naga Explorers on the beaches for Akiris Reeds."] = "沿海岸向北走，经过血帆营地后，在沙滩上击杀纳迦探险者，收集海蛇草。",
 
 	-- Step 35: Zanzil's village
 	["Zanzil's village"] = "赞吉尔的村子",

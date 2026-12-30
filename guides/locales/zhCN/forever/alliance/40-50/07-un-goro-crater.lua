@@ -160,9 +160,9 @@ return {
 
 	-- Step 32: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil
-	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
+	["Pick up {quest:3764} from creatures and dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "如果你在47级时接了范达尔的任务，就在东部丛林击杀怪物、搜寻土堆，收集{quest:3764}。",
 	-- {quest:3764} Un'Goro Soil
-	["{quest:3764}, from creatures and dirt piles"] = "",
+	["{quest:3764}, from creatures and dirt piles"] = "{quest:3764}，可从怪物身上和土堆里获得",
 
 	-- Step 33: Lakkari Tar Pits
 	-- plural, as words: Tar Lords = {npc:6519} Tar Lord

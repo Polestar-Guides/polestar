@@ -54,9 +54,9 @@ return {
 	["Muculent Oozes"] = "胶质软泥怪",
 	-- {npc:10136} Chemist Fuely · {object:174848} Testing Equipment · {zone:1458} Undercity
 	-- plural, as words: Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample
-	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "",
+	["Gather fifteen Un'Goro Slime Samples from oozes for {npc:10136}'s {object:174848} in {zone:1458}. Start at the eastern jungle ponds."] = "先在东部丛林的池塘边击杀软泥怪。收集十五份安戈洛泥浆怪样本，带到{zone:1458}用{npc:10136}的{object:174848}检测。",
 	-- {item:12235} Un'Goro Slime Sample
-	["{item:12235}, from Un'Goro oozes"] = "",
+	["{item:12235}, from Un'Goro oozes"] = "{item:12235}，由安戈洛的软泥怪掉落",
 
 	-- Step 9: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -181,7 +181,7 @@ return {
 	["Bloodpetal Trappers"] = "血瓣花捕兽者",
 	-- {npc:6584} King Mosh
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "",
+	["Finish hunting Bloodpetal Trappers north of the pylon.\nCareful: watch for Elder Diemetradons and {npc:6584}."] = "在水晶塔北边继续击杀血瓣花捕兽者，凑够任务所需的数量。\n小心老双帆龙和{npc:6584}。",
 
 	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs

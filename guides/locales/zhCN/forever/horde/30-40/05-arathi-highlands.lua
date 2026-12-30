@@ -340,7 +340,7 @@ return {
 
 	-- Step 56: The Drowned Reef: Elven Gems
 	-- {item:4493} Elven Gems · {npc:2779} Prince Nazjak
-	["Swim past the wrecks to gather ten {item:4493} on the sea floor.\nCareful: watch for {npc:2779} on patrol."] = "",
+	["Swim past the wrecks to gather ten {item:4493} on the sea floor.\nCareful: watch for {npc:2779} on patrol."] = "游过沉船，到海底收集十颗{item:4493}。\n小心巡逻的{npc:2779}。",
 	-- {item:4491} Goggles of Gem Hunting
 	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 

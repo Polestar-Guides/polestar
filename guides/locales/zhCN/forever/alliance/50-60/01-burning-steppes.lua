@@ -196,7 +196,7 @@ return {
 	["{area:250}: Thaurissan Relics"] = "{area:250}：索瑞森遗物",
 	-- {area:251} Flame Crest · {npc:8978} Thauris Balgarr
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
-	["Gather twelve Thaurissan Relics in the ruins below {area:251}.\nCareful: watch for {npc:8978} (57, rare) in the western ruins."] = "",
+	["Gather twelve Thaurissan Relics in the ruins below {area:251}.\nCareful: watch for {npc:8978} (57, rare) in the western ruins."] = "在{area:251}下方的废墟里收集十二件索瑞森遗物。\n小心废墟西部的{npc:8978}（57级稀有）。",
 
 	-- Step 38: Flame Crest
 	-- {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring · {zone:2482} Mount Hyjal

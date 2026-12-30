@@ -84,14 +84,14 @@ return {
 	["{zone:1427}: Heavy War Golems (Cauldron rim)"] = "{zone:1427}：大熔炉边缘的重型作战傀儡",
 	-- {item:10511} Golem Oil · {npc:8283} Slave Master Blackheart · {npc:14621} Overseer Maltorius
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "",
+	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "重型作战傀儡在大熔炉边缘和底部巡逻，也会掉落{item:10511}。\n小心，一次只引一只。留意边缘的{npc:8283}和底部的黑铁斥候、{npc:14621}及斯卡尔德。",
 
 	-- Step 18: Searing Gorge: Hearts of Flame
 	-- {zone:1427} Searing Gorge
 	["{zone:1427}: Hearts of Flame"] = "{zone:1427}：烈焰之心",
 	-- {area:1443} Slag Pit
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental · Infernus Siege Giants = {npc:228722} Infernus Siege Giant
-	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "",
+	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "大熔炉东边熔岩平地上的熔岩元素和炽热元素会掉落烈焰之心。\n小心巡逻的炼狱攻城巨人和{area:1443}的精英怪。",
 
 	-- Step 19: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
@@ -342,7 +342,7 @@ return {
 	-- {npc:10136} Chemist Fuely · {zone:1449} Un'Goro Crater · {zone:1448} Felwood · {npc:8390} Chemist Cuely · {zone:1447} Azshara · {zone:1458} Undercity
 	["In the Apothecarium: {npc:10136} wants slime samples from {zone:1449} and {zone:1448}, and {npc:8390} beside him wants tide-pool samples from {zone:1447} — all gathered on the Kalimdor loop before your next {zone:1458} stop."] = "在炼金房里，{npc:10136}需要{zone:1449}的泥浆怪样本和{zone:1448}的软泥怪样本，旁边的{npc:8390}需要{zone:1447}海潮之池的水样。下次回{zone:1458}前，沿卡利姆多的路线就能收齐。",
 	-- {npc:10136} Chemist Fuely
-	["{npc:10136}: collect slime samples from oozes in Un'Goro"] = "",
+	["{npc:10136}: collect slime samples from oozes in Un'Goro"] = "{npc:10136}：击杀安戈洛的软泥怪，收集泥浆怪样本",
 	-- {npc:8390} Chemist Cuely · {quest:3568} Seeping Corruption · {zone:1447} Azshara
 	["{npc:8390}: {quest:3568} ({zone:1447} tide pools)"] = "找{npc:8390}接取“{quest:3568}”（去{zone:1447}的海潮之池取样）",
 
