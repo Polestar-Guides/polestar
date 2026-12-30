@@ -110,10 +110,8 @@ local function skipped()
 	return out
 end
 local function prompt()
-	local last = stub.popups[#stub.popups]
-	return last and last.which == "POLESTAR_PARTY_SYNC" and last or nil
+	if Polestar.Widgets.ModalShown() then return PolestarModal.Box end
 end
-local dialog = function() return StaticPopupDialogs.POLESTAR_PARTY_SYNC end
 p.join("Ana")
 p.set("Ana", { class = ANA_CLASS, classID = ANA_ID, race = "Human", raceID = 1 })
 stub.advance(1)
@@ -288,8 +286,8 @@ local before = { live = E.GetLiveStep(), skipped = skipped(), ticked = E.GoalDon
 p.sent = {}
 p.receive("Ana-TestRealm", "2G|" .. at(4))
 local pr = prompt()
-emit({ before = before, prompt = pr and pr.args[1] or false, live = E.GetLiveStep(), sent = #texts() })
-dialog().OnAccept(nil, pr.args[3])
+emit({ before = before, prompt = pr and pr.Text:GetText() or false, live = E.GetLiveStep(), sent = #texts() })
+pr.Action:Click()
 stub.advance(0.5)
 emit({ live = E.GetLiveStep(), skipped = skipped(), ticked = E.GoalDone(6, 1), sent = texts() })
 E.Unskip(2)
@@ -319,7 +317,7 @@ w.accept(783, {}, "A Threat Within")
 w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
 stub.advance(1)
 p.receive("Ana-TestRealm", "2G|" .. at(4))
-dialog().OnAccept(nil, prompt().args[3])
+prompt().Action:Click()
 stub.advance(0.5)
 emit({ live = E.GetLiveStep(), skipped = skipped() })"#,
 	);
@@ -336,7 +334,7 @@ local W, GP = Polestar.Widgets, Polestar.Gamepad
 p.sent = {}
 p.receive("Ana-TestRealm", "2G|" .. at(4))
 local f = _G.PolestarModal
-emit({ gamepad = Polestar.GamepadUI(), popup = prompt() ~= nil, shown = W.ModalShown(), text = f.Box.Text:GetText(), focused = GP.Focused(f.Box) ~= nil, sent = texts() })
+emit({ gamepad = Polestar.GamepadUI(), popup = #stub.popups > 0, shown = W.ModalShown(), text = f.Box.Text:GetText(), focused = GP.Focused(f.Box) ~= nil, sent = texts() })
 -- The player takes it, then B: declined.
 emit({ GP.TakeWaiting(), GP.Focused(f.Box) ~= nil })
 stub.press("PAD2")
@@ -370,25 +368,26 @@ fn sync_declined_changes_nothing_and_requests_are_rate_limited_and_party_only() 
 		r#"
 p.sent = {}
 p.receive("Ana-TestRealm", "2G|" .. at(4))
+local first = prompt().Text:GetText()
 p.receive("Ana-TestRealm", "2G|" .. at(5))
-local shown = #stub.popups
-dialog().OnCancel(nil, prompt().args[3], "clicked")
+local shown = prompt() and prompt().Text:GetText() == first and #stub.popups == 0
+prompt().Cancel:Click()
 stub.advance(0.5)
 emit({ shown = shown, live = E.GetLiveStep(), skipped = #skipped(), sent = texts() })
 -- Not in the party: never heard.
 p.receive("Zed-TestRealm", "2G|" .. at(4))
 p.receive("Ana-TestRealm", "2G|" .. at(4), "WHISPER")
-emit(#stub.popups)
+emit(prompt() ~= nil)
 stub.advance(30)
 p.receive("Ana-TestRealm", "2G|" .. at(4))
-emit(#stub.popups)
+emit(prompt() ~= nil)
 -- The old prompt's buttons no longer answer for the new request.
 p.sent = {}
 emit({ P.AcceptSync({}), #texts() })"#,
 	);
-	assert_eq!(out[0], json!({ "shown": 1, "live": 1, "skipped": 0, "sent": ["2A|n"] }), "the second request within 30 s is ignored");
-	assert_eq!(out[1], 1, "a sender outside the party, or off the party channel, is ignored");
-	assert_eq!(out[2], 2, "30 s later she may ask again");
+	assert_eq!(out[0], json!({ "shown": true, "live": 1, "skipped": 0, "sent": ["2A|n"] }), "the second request within 30 s is ignored");
+	assert_eq!(out[1], false, "a sender outside the party, or off the party channel, is ignored");
+	assert_eq!(out[2], true, "30 s later she may ask again");
 	assert_eq!(out[3], json!([false, 0]));
 }
 
@@ -403,8 +402,8 @@ E.SetGuide("forever/alliance/human/01-elsewhere")
 stub.advance(0.5)
 p.receive("Ana-TestRealm", "2G|" .. at(1))
 local pr = prompt()
-emit(pr.args[1])
-dialog().OnAccept(nil, pr.args[3])
+emit(pr.Text:GetText())
+pr.Action:Click()
 stub.advance(0.5)
 emit({ guide = E.GetGuide().id, live = E.GetLiveStep() })"#,
 	);
@@ -655,8 +654,8 @@ p.sent = {}
 p.receive("Ana-TestRealm", "2K|0|w7")
 p.receive("Ana-TestRealm", "2G|deadbeef|" .. G)
 local pr = prompt()
-emit(pr and pr.args[1] or false)
-dialog().OnCancel(nil, pr.args[3], "clicked")
+emit(pr and pr.Text:GetText() or false)
+pr.Cancel:Click()
 -- An older client sends no hint: a key not in your copy can't be followed.
 stub.advance(31)
 p.sent = {}
@@ -711,7 +710,7 @@ fn sync_leaving_the_party_with_a_request_open_closes_it_without_an_error() {
 			MAGE_ANA,
 			r#"
 p.receive("Ana-TestRealm", "2G|" .. at(4))
-local open = prompt() ~= nil or Polestar.Widgets.ModalShown()
+local open = prompt() ~= nil and #stub.popups == 0
 local ok, err = pcall(p.disband)
 stub.advance(1)
 emit({ open = open, ok = ok, err = tostring(err), modal = Polestar.Widgets.ModalShown() })"#,

@@ -41,14 +41,15 @@ local function sale()
 	local real = { C.NumBags, C.NumSlots, C.SlotInfo }
 	local bag = { { itemID = 772, stackCount = 8 } }
 	C.NumBags, C.NumSlots, C.SlotInfo = function() return 0 end, function() return #bag end, function(_, slot) return bag[slot] end
-	local before = #stub.popups
+	local W = Polestar.Widgets
+	W.HideModal()
 	Q.SellWarningOpen(true)
 	bag[1] = nil
 	buyback = { { link = "|cffffffff|Hitem:772::::::::|h[Large Candle]|h|r", price = 24 } }
 	Q.CheckSold()
 	stub.advance(0.5)
-	local asked = 0
-	for i = before + 1, #stub.popups do if stub.popups[i].which == "POLESTAR_QUEST_BUYBACK" then asked = asked + 1 end end
+	local asked = W.ModalShown() and PolestarModal.Box.Text:GetText():find(buyback[1].link, 1, true) ~= nil
+	W.HideModal()
 	Q.SellWarningOpen(false)
 	buyback = {}
 	C.NumBags, C.NumSlots, C.SlotInfo = real[1], real[2], real[3]

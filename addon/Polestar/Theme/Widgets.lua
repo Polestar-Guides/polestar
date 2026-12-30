@@ -4131,13 +4131,14 @@ local function buildModal()
 	box.Word = word
 	W.Rim(box, { width = MODAL_W * 0.7 })
 	-- Escape closes the dialog alone; Enter takes the action of one that
-	-- destroys nothing (or whose word is typed); every other key goes on to
+	-- the player opened and that destroys nothing (or whose word is typed).
+	-- Enter must not accept an unexpected request. Other keys go on to
 	-- the game.
 	box:EnableKeyboard(true)
 	box:SetScript("OnKeyDown", function(self, key)
 		local esc = key == "ESCAPE"
 		local spec = modal.psSpec
-		local enter = (key == "ENTER" or key == "NUMPADENTER") and spec and (not spec.danger or spec.typeToConfirm ~= nil) and wordTyped()
+		local enter = (key == "ENTER" or key == "NUMPADENTER") and spec and not spec.unasked and (not spec.danger or spec.typeToConfirm ~= nil) and wordTyped()
 		if self.SetPropagateKeyboardInput and not (InCombatLockdown and InCombatLockdown()) then
 			self:SetPropagateKeyboardInput(not (esc or enter))
 		end

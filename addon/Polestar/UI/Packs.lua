@@ -139,7 +139,6 @@ end
 -- (its focus owns the game's dialogs): the guide window's button stays.
 -- The same question covers the needed parts, and opening Options or Lookup
 -- while one is off asks again whatever the answer was.
-local POPUP = "POLESTAR_GUIDES_OFF"
 local askPending = false
 
 -- The addons' titles as the AddOns list shows them ("Polestar Settings").
@@ -176,21 +175,15 @@ local function question()
 end
 
 local function showQuestion()
-	if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then return false end
+	if ns.GamepadUI() or W.ModalShown() then return false end
 	local text = question()
 	if not text then return false end
 	ns.DB().guidesOffAsked = true
-	StaticPopupDialogs[POPUP] = StaticPopupDialogs[POPUP] or {
-		text = "%s",
-		button1 = L["Turn on and reload"],
-		button2 = L["Not now"],
-		OnAccept = function() P.TurnOnOwnGuides() end,
-		timeout = 0,
-		whileDead = true,
-		hideOnEscape = true,
-		preferredIndex = 3,
-	}
-	StaticPopup_Show(POPUP, text)
+	W.Modal({
+		title = "Polestar", text = text, unasked = true,
+		action = L["Turn on and reload"], cancel = L["Not now"],
+		onAccept = function() P.TurnOnOwnGuides() end,
+	})
 	return true
 end
 

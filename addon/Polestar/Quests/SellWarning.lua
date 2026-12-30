@@ -20,7 +20,7 @@ local L = ns.L
 
 local type, pairs, tonumber = type, pairs, tonumber
 
-local WHICH = "POLESTAR_QUEST_BUYBACK"
+local frame, prompt
 local DELAY = 0.3 -- seconds: the buyback list follows the bag update
 
 local open = false
@@ -79,22 +79,24 @@ local function buyBack(itemID)
 end
 
 local function ask(itemID)
-	if not (StaticPopupDialogs and StaticPopup_Show and open) then return end
+	if not open then return end
 	local i, link, price = buybackFor(itemID)
 	if not i then return end
 	local titles = Q.ItemNeededTitles and Q.ItemNeededTitles(itemID) or {}
 	if #titles == 0 then return end
-	StaticPopupDialogs[WHICH] = StaticPopupDialogs[WHICH] or {
-		text = "%s",
-		button1 = YES,
-		button2 = NO,
-		OnAccept = function(_, data) buyBack(data) end,
-		timeout = 0,
-		whileDead = false,
-		hideOnEscape = true,
-		preferredIndex = 3,
+	local quests = table.concat(titles, ", ")
+	local W = ns.Widgets
+	if W.ModalShown() and not (frame and frame.psSpec == prompt) then
+		ns.Print(L["You sold %s, which %s still needs. You can buy it back at the vendor."]:format(link, quests))
+		return
+	end
+	prompt = {
+		title = L["Quest items"], unasked = true,
+		text = L["You sold %s, which %s still needs. Buy it back for %s?"]:format(link, quests, coins(price)),
+		action = YES, cancel = NO,
+		onAccept = function() if open then buyBack(itemID) end end,
 	}
-	StaticPopup_Show(WHICH, L["You sold %s, which %s still needs. Buy it back for %s?"]:format(link, table.concat(titles, ", "), coins(price)), nil, itemID)
+	frame = W.Modal(prompt)
 end
 
 local function check()
@@ -128,7 +130,8 @@ end
 
 local function onClosed()
 	open, snap, pending = false, nil, false
-	if StaticPopup_Hide then StaticPopup_Hide(WHICH) end
+	if frame and frame.psSpec == prompt and frame:IsShown() then ns.Widgets.HideModal() end
+	frame, prompt = nil, nil
 end
 
 ns.RegisterEvent("MERCHANT_SHOW", onShow)

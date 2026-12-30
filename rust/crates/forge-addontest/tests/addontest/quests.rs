@@ -1185,9 +1185,9 @@ Polestar.QoL = { Client = {
 	NumSlots = function() return #bag end,
 	SlotInfo = function(_, slot) return bag[slot] end,
 } }
-local shown, bought, money = {}, {}, 1000
-StaticPopupDialogs = {}
-StaticPopup_Show = function(which, text, _, data) shown[#shown + 1] = { which, (text:gsub("|c%x+|Hitem[^|]*|h", ""):gsub("|h|r", "")), data } end
+local bought, money, W = {}, 1000, Polestar.Widgets
+local hidden = 0
+StaticPopup_Hide = function() hidden = hidden + 1 end
 local buyback = {}
 GetNumBuybackItems = function() return #buyback end
 GetBuybackItemLink = function(i) return buyback[i].link end
@@ -1197,35 +1197,56 @@ GetMoney = function() return money end
 GetCoinTextureString = function(c) return c .. "c" end
 w.accept(60, { { text = "Large Candle: 0/8", type = "item", required = 8 } })
 stub.advance(0.3)
+local function sell()
+	bag[1] = { itemID = 772, stackCount = 8 }
+	Q.SellWarningOpen(true)
+	bag[1] = nil
+	buyback[1] = { link = "|cffffffff|Hitem:772::::::::|h[Large Candle]|h|r", price = 24 }
+	Q.CheckSold()
+end
 Q.SellWarningOpen(true)
-emit(#shown)
-bag[1] = nil                         -- the candles are sold
-buyback[1] = { link = "|cffffffff|Hitem:772::::::::|h[Large Candle]|h|r", price = 24 }
-Q.CheckSold()
-emit(shown)
-local data = shown[1] and shown[1][3]
-emit(#bought)                        -- asked, not bought
-StaticPopupDialogs.POLESTAR_QUEST_BUYBACK.OnAccept(nil, data)
+emit(W.ModalShown())
+sell()
+emit({ #stub.popups, W.ModalShown() })
+if not W.ModalShown() then return end
+local box = PolestarModal.Box
+emit(box.Text:GetText())
+box:GetScript("OnKeyDown")(box, "ENTER")
+emit(#bought)
+box.Action:Click()
 emit(bought)
 money = 5
-shown[1] = nil
-StaticPopupDialogs.POLESTAR_QUEST_BUYBACK.OnAccept(nil, data)
+sell()
+box.Action:Click()
 emit(bought)
+money = 1000
+sell()
+box.Cancel:Click()
+emit({ #bought, W.ModalShown() })
+sell()
+stub.fire("MERCHANT_CLOSED")
+emit({ #bought, W.ModalShown(), hidden })
+sell()
+local other = { title = "Other", text = "A different question" }
+W.Modal(other)
+sell()
+stub.fire("MERCHANT_CLOSED")
+emit({ #bought, W.ModalShown(), PolestarModal.psSpec == other, hidden })
 "#,
 		"w.complete({ 783 })",
 	);
-	assert_eq!(out[0], 0, "nothing asked while the bags are unchanged");
-	let shown = arr(&out[1]);
-	assert_eq!(shown.len(), 1);
-	assert_eq!(shown[0][0], "POLESTAR_QUEST_BUYBACK");
-	assert_eq!(shown[0][2], 772);
-	let text = shown[0][1].as_str().unwrap();
+	assert_eq!(out[0], false, "nothing asked while the bags are unchanged");
+	assert_eq!(out[1], json!([0, true]), "only Polestar's own dialog opens");
+	let text = out[2].as_str().unwrap();
 	for want in ["Large Candle", "Kobold Candles", "24c"] {
 		assert!(text.contains(want), "{want} in {text}");
 	}
-	assert_eq!(out[2], 0, "asking buys nothing");
-	assert_eq!(out[3], json!([1]), "accept buys the buyback entry back");
-	assert_eq!(out[4], json!([1]), "too little money: no second buyback");
+	assert_eq!(out[3], 0, "Enter does not buy anything");
+	assert_eq!(out[4], json!([1]), "accept buys the buyback entry back");
+	assert_eq!(out[5], json!([1]), "too little money: no second buyback");
+	assert_eq!(out[6], json!([1, false]), "cancel buys nothing");
+	assert_eq!(out[7], json!([1, false, 0]), "leaving the merchant closes only the buyback dialog");
+	assert_eq!(out[8], json!([1, true, true, 0]), "another dialog stays up through the sale and close");
 }
 
 #[test]

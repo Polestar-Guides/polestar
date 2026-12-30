@@ -824,11 +824,9 @@ local function nextFact(g, byId)
 	return g.next and named(g.next) or nil
 end
 
-local LEAVE_POPUP = "POLESTAR_LEAVE_HANDINS"
-
 -- Loading guide `id` in place of the active leveling guide, while the route
 -- still hands in finished quests before it (RoutePlan.LeftBehind): asks once
--- in the game's own popup (Load / Cancel). True when it asked. With the
+-- in Polestar's dialog (Load / Cancel). True when it asked. With the
 -- gamepad interface, whose focus owns the game's dialogs, chat says it
 -- instead and the guide loads.
 local function askLeave(id)
@@ -845,18 +843,11 @@ local function askLeave(id)
 		ns.Print(what .. ". " .. L["They stay in your log, and the guide lists who takes each in."])
 		return false
 	end
-	if not (StaticPopupDialogs and StaticPopup_Show) then return false end
-	StaticPopupDialogs[LEAVE_POPUP] = StaticPopupDialogs[LEAVE_POPUP] or {
-		text = "%s",
-		button1 = L["Load guide"],
-		button2 = CANCEL,
-		OnAccept = function(_, data) P.Load(data, false, true) end,
-		timeout = 0,
-		whileDead = true,
-		hideOnEscape = true,
-		preferredIndex = 3,
-	}
-	StaticPopup_Show(LEAVE_POPUP, what .. ". " .. L["Load it anyway? They stay in your log, and the guide lists who takes each in."], nil, id)
+	W.Modal({
+		title = L["Guides"], action = L["Load guide"],
+		text = what .. ". " .. L["Load it anyway? They stay in your log, and the guide lists who takes each in."],
+		onAccept = function() P.Load(id, false, true) end,
+	})
 	return true
 end
 
