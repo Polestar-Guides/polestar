@@ -1612,6 +1612,13 @@ test('Return to Rageroar (86797) requires both Master Feardred (86777) and Thinn
 	assert.deepEqual(corrections.quests[86797].set.preAny, []);
 });
 
+test('#5288: The Dying Ancients links the Corrupted Tree to Sunderbark', () => {
+	const q = require('../data/mechanics-public.json').quests[92959];
+	assert.ok(q.params.some(p => p.kind === 'object-click' && p.object === 659742 && p.npc === 248709));
+	assert.deepEqual(q.steps[0].target, { type: 'object', id: 659742 });
+	assert.match(q.steps[0].fact, /Sunderbark/);
+});
+
 test('#6520: Felflick shares the Mount Hyjal guide location with Free mode', () => {
 	const guide = fs.readFileSync(path.join(__dirname, '../guides/forever/50-60/mount-hyjal.guide'), 'utf8');
 	assert.match(guide, /turnin 95379 @49\.3,77\.1/);
@@ -1688,4 +1695,13 @@ test('Lord Banehollow keeps only the Felwood point for quests 7623, 7624 and 762
 
 test("Safety Checks names the helmet's supplies without moving them (#5794)", () => {
 	assert.deepEqual(corrections.objects[667674]?.set, { name: "Explorers' League Supplies" });
+});
+
+// #7046: End of the Dark Horde (84377) hands in to Master Mathias Shaw (332) in Stormwind Old Town SI:7,
+// not General Marcus Jonathan (466) at the Stormwind gates.
+test('End of the Dark Horde (84377) hands in only to Master Mathias Shaw (332) (#7046)', () => {
+	const set = corrections.quests[84377]?.set;
+	assert.ok(set, '84377 correction present');
+	assert.equal(set.races, 4294967373);
+	assert.deepEqual(set.end, { npc: [332], object: [] });
 });
