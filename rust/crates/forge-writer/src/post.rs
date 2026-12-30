@@ -2359,8 +2359,8 @@ const RIDING_GOLD: &str = "100g";
 
 /// [`riding_at_level`]'s gold: a riding step that trains (`trains`: its step line and a line of it)
 /// holds only for a player with the gold to pay (`when money>=100g`, #7459): one without it passes
-/// the step instead of going to a trainer who will not teach them, and the Feralas guide's riding
-/// stop, or the riding reminder once they have the gold, offers it again. Not a step with a trip of
+/// the step instead of going to a trainer who will not teach them (the step stays passed: the engine
+/// stores a failed `when money`), and the Feralas guide's riding stop offers it again. Not a step with a trip of
 /// its own right before or after it (travel-only steps with its `only`: the Humans' boat and flight
 /// to Elwynn Forest, the Taurens' flight to Thunder Bluff): the trip is gated on level alone, a gold
 /// gate there would drop out as the flights are paid, and the riding step gated alone would leave
@@ -4786,8 +4786,8 @@ mod tests {
 
 	#[test]
 	fn a_riding_lesson_holds_only_with_the_gold_to_pay_for_it() {
-		// #7459 (BusyDad, Horde Skyborne at 40 in Stranglethorn): the riding step sent a player without
-		// 100 gold to Genn Fairweather on Zephras Isle, who could not pay for the lesson. The steps as
+		// #7459 (BusyDad, Horde Skyborne at 40 in Stranglethorn): the riding step sent the player to Genn
+		// Fairweather on Zephras Isle whether or not they had the 100 gold the lesson costs. The steps as
 		// the seed writes them: gated on level already, the trip in the tip.
 		let mut data = Data::default();
 		data.npcs.insert(4773, serde_json::from_value(serde_json::json!({ "name": "Velma Warnam", "subName": "Undead Horse Riding Instructor" })).unwrap());
