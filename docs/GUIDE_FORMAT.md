@@ -228,6 +228,11 @@ NPCs the one most players train with is kept (`trainers.json` `visits`, from pla
 recordings), else the first by distance and id.
 Smart targets take no coordinates.
 
+When both factions share a single trainer who only appears in a dungeon,
+`train` for that profession rank and trainer-taught `learn` without `nearest`
+name the trainer directly. For example, `train Enchanting Artisan` names Annora
+without a waypoint. Add a separate `goto` for the Uldaman entrance.
+
 Modifiers, in any order after the positional arguments:
 
 | Modifier | Meaning |

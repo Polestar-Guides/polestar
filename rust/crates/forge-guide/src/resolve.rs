@@ -3422,6 +3422,23 @@ fn add_sides(entries: &mut Vec<V>, by_side: &V, tag_of: impl Fn(&str) -> V) {
 	}
 }
 
+/// Annora in Uldaman has no outdoor point to rank. When both factions have just
+/// that one trainer, resolve as if the author had named the NPC explicitly.
+fn instance_trainer(data: &Data, goal: &V, entries: &[V]) -> bool {
+	let [a, h] = entries else { return false };
+	let id = a.get("npc");
+	if a.get("side").as_str() != Some("A") || h.get("side").as_str() != Some("H") || id.num() != h.get("npc").num() {
+		return false;
+	}
+	let npc = data.npc(&id);
+	if !npc.get("name").truthy() || npc.get("faction").as_str() != Some("AH") || npc.get("instances").items().is_empty() || !npc.get("spawns").keys().is_empty() {
+		return false;
+	}
+	goal.set("npc", id);
+	goal.set("npcName", npc.get("name"));
+	true
+}
+
 /// Leaves out the trainers who don't train at `skill` yet: professions.json's `trainerSkill`
 /// (creature -> the skill its "Train me." option asks for; Doctor Herbert Halsey trains Alchemy from
 /// 125, so Journeyman, taken at 50, is Doctor Marsh's: #1708).
@@ -3539,6 +3556,9 @@ fn train_profession(g: &V, goal: &V, r: &mut R, sm: &Smart) {
 	if rk.get("trainers").truthy() {
 		add_sides(&mut entries, &rk.get("trainers"), tag);
 		trains_at(&full, &mut entries, min_skill(rank));
+		if instance_trainer(data, goal, &entries) {
+			return;
+		}
 	} else if rk.get("book").truthy() && rk.get("book").get("vendors").truthy() {
 		add_sides(&mut entries, &rk.get("book").get("vendors"), tag);
 		what = format!("vendor of the {pname} {rname} book");
@@ -4332,7 +4352,9 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 						});
 						trains_at(&prof, &mut entries, at);
 						let rn = if rank.truthy() && rank.get("name").truthy() { format!(" {}", rank.get("name")) } else { String::new() };
-						smart(&sm, r, &goal, &entries, &format!("{}{} trainer", prof.get("name"), rn));
+						if g.get("nearest").truthy() || !instance_trainer(data, &goal, &entries) {
+							smart(&sm, r, &goal, &entries, &format!("{}{} trainer", prof.get("name"), rn));
+						}
 					} else if g.get("nearest").truthy() && !recipe_item.is_undef() {
 						let it = data.item(&recipe_item);
 						let entries: Vec<V> = vendors_of(&it).iter().map(|id| obj! { "npc" => id.num() }.into()).collect();
