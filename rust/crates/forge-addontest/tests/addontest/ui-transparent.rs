@@ -352,7 +352,8 @@ fn soft_shades_follow_each_string_its_size_its_text_shown_state_and_alpha_and_ne
 	let out = run(r#"
 		uistub.openTabs(TABS, 1)
 		Polestar.Set("ui.style", "transparent")
-		local IX, IY = GF.SHADE_INSET.x, GF.SHADE_INSET.y
+		local IX, FY = GF.SHADE_INSET.x, GF.SHADE_FEATHER.y
+		local STRENGTH = math.min(1, GF.SHADE * 1.15)
 		-- Every string on screen has its shade, sized to its own text (not its box) and anchored to it;
 		-- no shade is shown for a string that is not.
 		local function check()
@@ -368,8 +369,8 @@ fn soft_shades_follow_each_string_its_size_its_text_shown_state_and_alpha_and_ne
 					local m = s.parts[1]
 					local w = math.min(fs:GetStringWidth(), fs:GetWidth() > 0 and fs:GetWidth() or math.huge)
 					local ok = m.points[1].rel == fs and math.abs(m:GetWidth() - math.max(1, w - 2 * IX)) < 0.01
-						and math.abs(m:GetHeight() - math.max(1, fs:GetStringHeight() - 2 * IY)) < 0.01
-						and math.abs(select(4, m:GetVertexColor()) - GF.SHADE) < 1e-6
+						and math.abs(m:GetHeight() - math.max(1, fs:GetStringHeight() + 2 * FY)) < 0.01
+						and math.abs(select(4, m:GetVertexColor()) - STRENGTH) < 1e-6
 					if not ok then wrong[#wrong + 1] = fs:GetText() end
 				end
 			end
@@ -398,9 +399,9 @@ fn soft_shades_follow_each_string_its_size_its_text_shown_state_and_alpha_and_ne
 		-- The string's alpha goes into the shade's vertex colour: in the client a texture's SetAlpha is that same
 		-- value, so SetAlpha(1) on a part drew the 20 % shade solid, a black box behind the line (#1684).
 		fs:SetAlpha(0.3)
-		local faded = { select(4, GF.shades[fs].parts[5]:GetVertexColor()) }
+		local faded = { select(4, GF.shades[fs].parts[3]:GetVertexColor()) }
 		fs:SetAlpha(1)
-		faded[2] = select(4, GF.shades[fs].parts[5]:GetVertexColor())
+		faded[2] = select(4, GF.shades[fs].parts[3]:GetVertexColor())
 		stub.advance(0.1)
 		faded[3] = select(4, GF.shades[fs].parts[1]:GetVertexColor())
 		Polestar.Set("ui.backing", "dark")
@@ -420,9 +421,10 @@ fn soft_shades_follow_each_string_its_size_its_text_shown_state_and_alpha_and_ne
 	assert_eq!(out["back"], true, "and comes back with its text");
 	assert_eq!(out["hidden"], false, "a hidden string's shade goes");
 	let faded = out["faded"].as_array().unwrap();
-	assert!((faded[0].as_f64().unwrap() - 0.2 * 0.3).abs() < 1e-9, "a string's alpha carries to its shade: {}", out["faded"]);
-	assert!((faded[1].as_f64().unwrap() - 0.2).abs() < 1e-9, "and back at full alpha, the shade is at 20 %, not solid: {}", out["faded"]);
-	assert!((faded[2].as_f64().unwrap() - 0.2).abs() < 1e-9, "repainted a frame later, still 20 %: {}", out["faded"]);
+	let strength = 0.2 * 1.15;
+	assert!((faded[0].as_f64().unwrap() - strength * 0.3).abs() < 1e-9, "a string's alpha carries to its shade: {}", out["faded"]);
+	assert!((faded[1].as_f64().unwrap() - strength).abs() < 1e-9, "and back at full alpha, the shade is at the soft strength, not solid: {}", out["faded"]);
+	assert!((faded[2].as_f64().unwrap() - strength).abs() < 1e-9, "repainted a frame later, still at the soft strength: {}", out["faded"]);
 	assert_eq!(out["dark"], 0, "Dark: the box, no line shades");
 	assert_eq!(out["standard"], 0, "Standard: no shades");
 }
