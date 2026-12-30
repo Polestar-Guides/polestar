@@ -347,13 +347,7 @@ local function questCount(d, f)
 		local result = memo.counts[d.key]
 		if not result then
 			local quests = D().JournalQuests(d.key, SIDE[f])
-			result = { count = #quests, complete = #quests > 0 }
-			for _, quest in ipairs(quests) do
-				if not ns.Compat.IsQuestCompleted(quest.id) then
-					result.complete = false
-					break
-				end
-			end
+			result = { count = #quests, complete = D().JournalComplete(quests) }
 			memo.counts[d.key] = result
 		end
 		return result.count, nil, nil, result.complete
