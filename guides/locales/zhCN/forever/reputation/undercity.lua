@@ -35,7 +35,7 @@ return {
 	["Around {area:154}"] = "{area:154}周围",
 	-- {object:164662} Equipment Boxes · {quest:380} Night Web's Hollow · {npc:271961} Webbed Forsaken · {npc:1919} Samuel Fipps
 	-- was: ["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east, and {object:178090} is in the front row of the village graveyard."] = "村子周围到处都有 {object:164662}。{quest:380} 是西北方的矿洞，{npc:271961} 就在里面。{npc:1919} 在东北方路边的废弃营地里，{object:178090} 在村庄墓地的第一排。"
-	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east."] = "",
+	["The {object:164662} are all around the village. {quest:380} is the mine to the north-west, with the {npc:271961} inside. {npc:1919} is at the ruined camp by the road to the north-east."] = "村子四周都有{object:164662}。完成“{quest:380}”需要前往西北边的矿洞，{npc:271961}就在洞里。{npc:1919}在东北边路旁的营地废墟里。",
 	-- {npc:271961} Webbed Forsaken
 	["{npc:271961} freed"] = "解救{npc:271961}",
 	-- {item:16333} Samuel's Remains · {npc:1919} Samuel Fipps
@@ -43,7 +43,7 @@ return {
 
 	-- Step 5: Deathknell: Marla's Grave
 	-- {object:178090} Marla's Grave · {area:154} Deathknell
-	["{object:178090} is in the front row of the {area:154} graveyard."] = "",
+	["{object:178090} is in the front row of the {area:154} graveyard."] = "{object:178090}就在{area:154}墓地的第一排。",
 	-- {object:178090} Marla's Grave · {item:16333} Samuel's Remains
 	["{object:178090}, with {item:16333}"] = "用{item:16333}处理{object:178090}",
 
