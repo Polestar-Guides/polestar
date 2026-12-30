@@ -3415,6 +3415,45 @@ pub fn class_trip_audience(out: Vec<String>) -> Vec<String> {
 	out
 }
 
+/// A step gated on one of the quests it works for is for whoever holds any of them: the Blasted Lands
+/// beast parts served five quests under `when onquest 2581`, so handing that one in dropped the hunt
+/// for the other four (#7486). Only where every goal is a quest's `collect` or `turnin`, and the gate's
+/// quest is one of them: any other gate or goal stays as written.
+pub fn gates_name_every_quest(text: &str) -> String {
+	let mut lines: Vec<String> = text.split('\n').map(str::to_string).collect();
+	let mut i = 0;
+	while i < lines.len() {
+		if !is_step(&lines[i]) {
+			i += 1;
+			continue;
+		}
+		let mut e = i + 1;
+		while e < lines.len() && !is_step(&lines[e]) && !starts_nonspace(&lines[e]) {
+			e += 1;
+		}
+		let mut gate = None;
+		let mut quests = std::collections::BTreeSet::new();
+		let mut every_goal = true;
+		for (k, l) in lines.iter().enumerate().take(e).skip(i + 1) {
+			let code = split_comment(l).0;
+			if let Some(m) = re!(r"^\s+when\s+onquest\s+(\d+)\s*$").captures(code) {
+				gate = m[1].parse::<u32>().ok().map(|q| (k, q));
+			} else if is_goal(code) {
+				match re!(r"^\s+(?:turnin\s+(\d+)\b|collect\s.*\bquest\s+(\d+)\b)").captures(code).and_then(|m| m.get(1).or(m.get(2))).and_then(|m| m.as_str().parse::<u32>().ok()) {
+					Some(q) => _ = quests.insert(q),
+					None => every_goal = false,
+				}
+			}
+		}
+		if let Some((k, q)) = gate.filter(|(_, q)| every_goal && quests.len() > 1 && quests.contains(q)) {
+			let all = std::iter::once(q).chain(quests.into_iter().filter(|&x| x != q)).map(|x| x.to_string()).collect::<Vec<_>>().join(",");
+			lines[k] = lines[k].replacen(&q.to_string(), &all, 1);
+		}
+		i = e;
+	}
+	lines.join("\n")
+}
+
 /// A way step into a zone (`goto x,y "Ashenvale"`, everyone's) right before a step only those who
 /// hold a quest play (`when onquest`) in that zone is that step's way in: it goes into the step, so
 /// the others do not walk out there and back (the route's walk from Talrendis Point to Forest Song
@@ -3755,6 +3794,16 @@ pub fn follow_ups_at_their_giver(mut lines: Vec<String>, data: &Data, world: &Wo
 
 #[cfg(test)]
 mod tests {
+	#[test]
+	fn a_shared_hunt_is_gated_on_every_quest_it_serves() {
+		let hunt = "step Hyenas\n  when onquest 2581\n  zone Blasted Lands\n  collect 8391 x3 quest 2581.1\n  collect 8391 x2 quest 2603.2\n\nstep In\n  when onquest 2581\n  turnin 2585\n  turnin 2581 -- Drazial";
+		assert_eq!(super::gates_name_every_quest(hunt), hunt.replacen("onquest 2581", "onquest 2581,2603", 1).replace("when onquest 2581\n  turnin", "when onquest 2581,2585\n  turnin"));
+		// Another quest's gate, or a goal that is no quest's, stays as written.
+		for kept in ["step A\n  when onquest 1\n  collect 5 x1 quest 2.1", "step B\n  when onquest 1\n  collect 5 x1 quest 1.1\n  collect 6 x1 quest 2.1\n  goto 1,2", "step C\n  when onquest 1\n  turnin 1\n  accept 2"] {
+			assert_eq!(super::gates_name_every_quest(kept), kept);
+		}
+	}
+
 	use super::*;
 
 	#[test]

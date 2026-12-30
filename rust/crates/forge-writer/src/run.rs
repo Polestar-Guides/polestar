@@ -316,6 +316,16 @@ pub fn run(inp: &RunInputs, opts: &RunOpts) -> Result<RunOutput, String> {
 			}
 		}
 	}
+	// (A step that works for several quests is gated on all of them, #7486: after every pass that
+	// reads a one-quest gate.)
+	for rel in &written {
+		if let Some(t) = tree.get(rel) {
+			let t2 = crate::post::gates_name_every_quest(t);
+			if t2 != *t {
+				tree.insert(rel.clone(), t2);
+			}
+		}
+	}
 	// (The seed's notes above each written guide's first step go, once every pass has run.)
 	for rel in &written {
 		if let Some(t) = tree.get(rel) {
