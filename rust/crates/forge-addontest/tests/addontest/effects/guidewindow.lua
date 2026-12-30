@@ -121,7 +121,8 @@ return {
 			probe = function()
 				local c = GF.cloud
 				if not (c and c:IsShown()) then return { false, 0, 0 } end
-				return { true, select(4, c.parts[1]:GetVertexColor()) or 0, select(4, c.parts[2]:GetVertexColor()) or 0 }
+				local t2 = c.parts[2]
+				return { true, select(4, c.parts[1]:GetVertexColor()) or 0, t2 and t2:IsShown() and (select(4, t2:GetVertexColor()) or 0) or 0 }
 			end },
 		["guideWindow.outline"] = { with = TRANSPARENT, value = "thick", probe = function() return flags(firstRow().Text) end },
 		-- The chrome over the world: the tabs and the step bar's buttons, with the cursor away.
