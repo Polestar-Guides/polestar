@@ -3799,7 +3799,11 @@ mod tests {
 		let hunt = "step Hyenas\n  when onquest 2581\n  zone Blasted Lands\n  collect 8391 x3 quest 2581.1\n  collect 8391 x2 quest 2603.2\n\nstep In\n  when onquest 2581\n  turnin 2585\n  turnin 2581 -- Drazial";
 		assert_eq!(super::gates_name_every_quest(hunt), hunt.replacen("onquest 2581", "onquest 2581,2603", 1).replace("when onquest 2581\n  turnin", "when onquest 2581,2585\n  turnin"));
 		// Another quest's gate, or a goal that is no quest's, stays as written.
-		for kept in ["step A\n  when onquest 1\n  collect 5 x1 quest 2.1", "step B\n  when onquest 1\n  collect 5 x1 quest 1.1\n  collect 6 x1 quest 2.1\n  goto 1,2", "step C\n  when onquest 1\n  turnin 1\n  accept 2"] {
+		for kept in [
+			"step A\n  when onquest 1\n  collect 5 x1 quest 2.1",
+			"step B\n  when onquest 1\n  collect 5 x1 quest 1.1\n  collect 6 x1 quest 2.1\n  goto 1,2",
+			"step C\n  when onquest 1\n  turnin 1\n  accept 2",
+		] {
 			assert_eq!(super::gates_name_every_quest(kept), kept);
 		}
 	}
