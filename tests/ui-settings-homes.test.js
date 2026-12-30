@@ -45,6 +45,15 @@ test('the quests-new-in-Forever mark sits with the quest log, the update notices
 	assert.equal(out.on, true, 'on by default');
 });
 
+test('#4739: Skip Install on alts is an opt-in on the Profiles card', () => {
+	const out = run(`UI.ShowOptions("profiles")
+		local row = O.Controls("profiles")["ui.skipAltInstall"]
+		local before = row.checked
+		row:Click()
+		emit({ home = homes("ui.skipAltInstall"), shown = row:IsShown(), before = before, after = Polestar.Get("ui.skipAltInstall") })`);
+	assert.deepEqual(out, { home: ['profiles > Profiles > Install & updates'], shown: true, before: false, after: true });
+});
+
 // The guide window's own settings: what it shows, when it hides and where it sits. Its mode (ui.compact,
 // ui.minimal) is picked on the Layout tab's mode cards, a row with no key.
 const WINDOW_KEYS = ['ui.shown', 'ui.wholeStep', 'ui.maxHeight', 'ui.showNotes', 'ui.notesOpen', 'ui.upcoming',

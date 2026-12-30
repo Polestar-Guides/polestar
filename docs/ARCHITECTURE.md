@@ -247,7 +247,7 @@ keeps yards for whoever reads it.
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
 ("The guide registry", imported guides). `welcomeSeen` (UI/Welcome.lua) is the version of Install (the
 welcome it grew out of, whose flag it keeps) last seen: in `PolestarDB`, the account has had its Install
-(later characters get only their own choices: the stat weights); in `PolestarCharDB`, this character has
+(later characters can skip Install with `ui.skipAltInstall`); in `PolestarCharDB`, this character has
 (0 while due).
 `whatsNewSeen` (`PolestarDB`, UI/WhatsNew.lua) is the version of the release notes last shown; a fresh
 install (`ns.IsNewAccount()`: no saved `PolestarDB` as Polestar loaded) is set to the newest without them.
@@ -12632,8 +12632,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   it up does not repeat it); one the intro cinematic closes comes back on
   its page when the cinematic ends. Every page is in it only while the
   account has not had its Install (`PolestarDB.welcomeSeen`); a later
-  character gets the welcome, the choices that are its own (the stat
-  weights, kept per class) and the last page. The page set is fixed when a
+  character gets the welcome and the last page. With `ui.skipAltInstall` on,
+  a later character is marked seen at login before any window waits. The page set is fixed when a
   showing starts. Any close marks the account (and the character). About's
   Install tile, the settings search's Install result (About, "install", "setup", "wizard", "first
   run") and `/polestar install` (`/polestar welcome` too) open it with every

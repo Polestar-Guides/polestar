@@ -697,6 +697,7 @@
 	"ui.shown",
 	"ui.sidebarColor",
 	"ui.skin",
+	"ui.skipAltInstall",
 	"ui.smallSize",
 	"ui.sounds",
 	"ui.starAlpha",

@@ -16,6 +16,7 @@ local L = ns.L
 local format, type = string.format, type
 
 ns.RegisterDefaults("ui", {
+	skipAltInstall = false,
 	shown = true,
 	locked = false,
 	lockHud = false, -- the arrow, the action buttons and the timers move only on a Shift-drag (ns.DragLocked)
