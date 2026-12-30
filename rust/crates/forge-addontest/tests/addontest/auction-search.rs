@@ -290,3 +290,76 @@ fn nothing_queries_the_auction_house_without_a_click_and_the_search_buttons_wait
 	assert_eq!(out["free"], json!(["Search", true, false]));
 	assert_eq!(out["busy"], json!("Auction House busy, try again"));
 }
+
+#[test]
+fn an_uncached_item_waits_for_the_throttle_and_ignores_other_searches_until_it_opens() {
+	let out = core(
+		r#"
+		local info = C_AuctionHouse.GetItemKeyInfo
+		C_AuctionHouse.GetItemKeyInfo = function() end
+		M.Search(2318, 10)
+		-- The game's own query goes out before the item's key is available.
+		ready = false
+		stub.fire("AUCTION_HOUSE_THROTTLED_MESSAGE_SENT")
+		stub.fire("AUCTION_HOUSE_THROTTLED_MESSAGE_RESPONSE_RECEIVED")
+		C_AuctionHouse.GetItemKeyInfo = info
+		stub.fire("ITEM_KEY_ITEM_INFO_RECEIVED", 2318)
+		r.busy = #selected
+		ready = true
+		stub.fire("AUCTION_HOUSE_THROTTLED_SYSTEM_READY")
+		r.sent = { copy(selected), M.SearchWait() }
+		stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2318)
+		r.done = M.SearchWait()
+		"#,
+	);
+	assert_eq!(out["busy"], json!(0));
+	assert_eq!(out["sent"], json!([[2318], true]));
+	assert_eq!(out["done"], json!(false));
+}
+
+#[test]
+fn another_query_cannot_consume_a_click_while_its_key_loads() {
+	let out = core(
+		r#"
+		local info = C_AuctionHouse.GetItemKeyInfo
+		C_AuctionHouse.GetItemKeyInfo = function() end
+		M.Search(2318, 10)
+		stub.fire("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED")
+		stub.fire("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED")
+		stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2318)
+		stub.advance(0.1)
+		r.loading = { M.SearchWait(), M.SearchFailed(2318) }
+		M.Search(2589, 40)
+		ready = false
+		C_AuctionHouse.GetItemKeyInfo = info
+		stub.fire("ITEM_KEY_ITEM_INFO_RECEIVED", 2318)
+		ready = true
+		stub.fire("AUCTION_HOUSE_THROTTLED_SYSTEM_READY")
+		r.sent = copy(selected)
+		"#,
+	);
+	assert_eq!(out["loading"], json!([true, false]));
+	assert_eq!(out["sent"], json!([2589]));
+}
+
+#[test]
+fn a_browse_update_before_the_gamepad_search_opens_does_not_release_it() {
+	let out = core(
+		r#"
+		Polestar.GamepadUI = function() return true end
+		local info = C_AuctionHouse.GetItemKeyInfo
+		C_AuctionHouse.GetItemKeyInfo = function() end
+		M.Search(2318, 10)
+		stub.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+		r.loading = M.SearchWait()
+		C_AuctionHouse.GetItemKeyInfo = info
+		stub.fire("ITEM_KEY_ITEM_INFO_RECEIVED", 2318)
+		r.sent = { copy(selected), M.SearchWait() }
+		stub.fire("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED")
+		r.done = M.SearchWait()
+		"#,
+	);
+	assert_eq!(out["loading"], json!(true));
+	assert_eq!(out["sent"], json!([["Item 2318"], true]));
+	assert_eq!(out["done"], json!(false));
+}
