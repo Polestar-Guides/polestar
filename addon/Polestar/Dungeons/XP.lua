@@ -176,6 +176,24 @@ function Dungeons.JournalQuests(key, side, focus)
 	return out
 end
 
+-- Keep the full journal on the card, but only one-time quests can earn
+-- its badge. A closed lead-in still in the log needs a hand-in (#6203).
+function Dungeons.JournalComplete(quests)
+	local C, codex = ns.Compat, ns.Codex
+	local handedIn = false
+	for _, q in ipairs(quests) do
+		local rec = codex and codex.Quest and codex.Quest(q.id)
+		if not (rec and rec.repeatable) then
+			if completed(C, q.id) then
+				handedIn = true
+			elseif not closedNow(C, q) or inLog(C, q.id) then
+				return false
+			end
+		end
+	end
+	return handedIn
+end
+
 function Dungeons.QuestXP(key, p)
 	if not Dungeons.Get(key) then return nil end
 	local Levels, C = ns.Levels, ns.Compat

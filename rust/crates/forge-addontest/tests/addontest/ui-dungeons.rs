@@ -2852,6 +2852,101 @@ emit(out)"#
 }
 
 #[test]
+fn dungeon_card_marks_only_a_nonempty_completed_personal_journal_6203() {
+	let f = fixture("dungeons.json");
+	let mut codex = f["codex"].clone();
+	codex["quests"]["1486"]["classes"] = json!(256); // Warlock only, not this Druid.
+	let script = r#"
+		local D = Polestar.Dungeons
+		D.Open()
+		DS.SetBand("all")
+		local function badge()
+			for _, c in ipairs(DS.cards) do
+				if c:IsShown() and c.psKey == "wailing-caverns" then
+					return rawget(c, "psComplete") and c.psComplete:IsShown() and c.psComplete.Text:GetText() or false
+				end
+			end
+			error("Missing Wailing Caverns card")
+		end
+		local out = { initial = badge() }
+		done[959], done[6981] = true, true -- 914 ready, Warlock-only 1486 untouched.
+		Polestar.Compat.IsQuestReadyForTurnIn = function(id) return id == 914 end
+		DS.Render()
+		out.ready = badge()
+		log[914], done[914] = nil, true
+		stub.fire("QUEST_TURNED_IN", 914)
+		stub.advance(0.5)
+		out.complete = badge()
+		DS.SetFaction("All")
+		out.catalog = badge()
+		DS.SetFaction("Alliance")
+		out.opposite = badge()
+		DS.SetFaction("Horde")
+		out.back = badge()
+		local journal = D.JournalQuests
+		D.JournalQuests = function() return {} end
+		stub.fire("SKILL_LINES_CHANGED")
+		stub.advance(0.5)
+		assert(not badge(), "a profession change can remove the last eligible quest")
+		D.JournalQuests = journal
+		stub.fire("SPELLS_CHANGED")
+		stub.advance(0.5)
+		assert(badge(), "spell requirements can change the personal list")
+		D.JournalQuests = function() return {} end
+		stub.fire("QUEST_REMOVED", 914)
+		stub.advance(0.5)
+		out.empty = badge()
+		emit(out)"#;
+	let out = run_pack(script, Some(pack_of(&codex, &f["inputs"]))).remove(0);
+	assert_eq!(
+		out,
+		json!({
+			"initial": false, "ready": false, "complete": "All quests completed",
+			"catalog": false, "opposite": false, "back": "All quests completed", "empty": false
+		})
+	);
+}
+
+#[test]
+fn dungeon_completion_ignores_repeatables_and_closed_lead_ins_but_needs_a_hand_in() {
+	let f = fixture("dungeons.json");
+	let mut codex = f["codex"].clone();
+	codex["quests"]["959"]["repeatable"] = json!(true);
+	let script = r#"
+		local D = Polestar.Dungeons
+		local rows = { { id = 959 }, { id = 914, closedBy = { 6981 } }, { id = 6981 } }
+		local journal = D.JournalQuests
+		D.JournalQuests = function(key, side)
+			if key == "wailing-caverns" then return rows end
+			return journal(key, side)
+		end
+		D.Open()
+		DS.SetBand("all")
+		local function badge(event, id)
+			if event then stub.fire(event, id) end
+			stub.advance(0.5)
+			for _, c in ipairs(DS.cards) do
+				if c:IsShown() and c.psKey == "wailing-caverns" then
+					return rawget(c, "psComplete") and c.psComplete:IsShown() or false
+				end
+			end
+			error("Missing Wailing Caverns card")
+		end
+		done[6981] = true
+		assert(not badge(), "a lead-in still in the log needs a hand-in")
+		log[914] = nil
+		assert(badge("QUEST_REMOVED", 914), "the repeatable and closed lead-in cannot block completion")
+		rows = { { id = 959 }, { id = 914, closedBy = { 6981 } } }
+		assert(not badge("SKILL_LINES_CHANGED"), "nothing left to count is not a completion")
+		rows = { { id = 914, closedBy = { 6981 } }, { id = 1490 } }
+		done[6981] = nil
+		assert(not badge("SKILL_LINES_CHANGED"), "an available lead-in is still unfinished")
+		log[6981] = true
+		emit(badge("QUEST_ACCEPTED", 6981))"#;
+	assert_eq!(run_pack(script, Some(pack_of(&codex, &f["inputs"]))).remove(0), true);
+}
+
+#[test]
 fn personal_card_counts_refresh_when_quest_eligibility_changes_and_leave_catalog_counts_alone() {
 	let out = run(r#"
 		local D, C = Polestar.Dungeons, Polestar.Compat
