@@ -30,6 +30,7 @@
 // the run: `script` replaces SIMULATE when given, after SetGuide). luaValue(v)
 // renders a JSON value as a Lua literal.
 
+const { requiresParty } = require('./dsl/when');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -95,7 +96,7 @@ function mapsLua(data) {
 }
 
 // SIM_WORK: per quest of the packs' guides, the objectives a hand-in cannot
-// take on its own (kill, talk, object, event lines of the quest data), as
+// take on its own (required kill, talk, object and event lines), as
 // { i = line, t = kind, id, map, x, y }. A quest's item lines stay out: an
 // item may come before the accept, from a reward or a vendor, which the stub
 // bags do not follow. The simulated player finishes these lines only through
@@ -110,7 +111,7 @@ function workLua(list, data) {
 		const quest = data.quests[q];
 		const lines = ((quest && quest.objectives) || [])
 			.map((o, i) => ({ o, i: i + 1 }))
-			.filter(({ o }) => o.type === 'kill' || o.type === 'talk' || o.type === 'object' || o.type === 'event')
+			.filter(({ o }) => o.optional !== true && ['kill', 'talk', 'object', 'event'].includes(o.type))
 			.map(({ o, i }) => `{ i = ${i}, t = ${JSON.stringify(o.type)}, id = ${o.id == null ? 'nil' : o.id}, n = ${o.count || 1}, map = ${o.map == null ? 'nil' : o.map}, x = ${o.x == null ? 'nil' : o.x}, y = ${o.y == null ? 'nil' : o.y} }`);
 		if (lines.length) rows.push(`[${q}] = { ${lines.join(', ')} }`);
 	}
@@ -470,9 +471,10 @@ function onlyFits(only, { race, faction, cls }) {
 }
 
 // A step's `when group` predicates with every group quest answered `groups`
-// ("do" or "skip"); its other predicates are left to the play.
+// ("do" or "skip"), and its `when party`: a playtest player is alone, so `party`
+// never holds; its other predicates are left to the play.
 function groupsFit(when, groups) {
-	return !(when || []).some((p) => p.k === 'group' && (groups === 'do') === !!p.neg);
+	return !requiresParty(when) && !(when || []).some((p) => p.k === 'group' && (groups === 'do') === !!p.neg);
 }
 
 // The dungeons a playtest player chose (`--dungeon`, as Options' "Dungeons in
@@ -509,7 +511,9 @@ function dungeonMapsOf(guides, chosen) {
 function chainDone(guides, g, persona, groups = 'skip', chosen = dungeonPicker(null)) {
 	const into = new Map();
 	for (const from of guides) {
-		for (const to of from.nextChoices || (from.next ? [from.next] : [])) into.set(to, [...(into.get(to) || []), from]);
+		for (const to of from.nextChoices || (from.next ? [from.next] : [])) {
+			if (!requiresParty(from.nextWhen?.[to])) into.set(to, [...(into.get(to) || []), from]);
+		}
 	}
 	const turned = new Set();
 	const accepted = new Set();
@@ -980,7 +984,7 @@ for _, s in ipairs(G.steps) do
 		end
 	end
 end
--- A quest's lines: those the guide's goals point at, and its kill, talk,
+-- A quest's lines: those the guide's goals point at, and its required kill, talk,
 -- object and event lines from the data (SIM_WORK), which only their goals
 -- finish: the game takes no hand-in with one open (act's turnin).
 local WORK_KIND = { kill = "monster", talk = "monster", object = "object", event = "event" }
@@ -1244,6 +1248,11 @@ local function act(i, g, r)
 		if want and w.xp < want then w.setXP(want) end
 	elseif t == "money" then
 		if w.money < (r.money or 0) then w.setMoney(r.money) end
+	elseif t == "currency" then
+		local held = w.currencies[r.currency]
+		if (held and held.quantity or 0) < (r.amount or 0) then w.setCurrency(r.currency, r.amount, r.currencyName) end
+	elseif t == "pvprank" then
+		if w.pvpRank < (r.pvpRank or 0) then w.setPvpRank(r.pvpRank) end
 	elseif t == "skill" then
 		local line = r.skillLine or r.skill
 		ensureSkill(r, line)
@@ -1432,8 +1441,18 @@ while guard < 4000 do
 end
 local missing = {}
 for si, s in ipairs(G.steps) do
+	local insideDungeon = false
 	for gi, g in ipairs(s.goals) do
-		if (g.t == "accept" and not g.item or g.t == "turnin") and not (g.map and g.x and g.y) then
+		local located = g.map and g.x and g.y
+		if g.t == "enter" then
+			-- A dungeon choice can also gate outdoor steps. Match the entrance on this step.
+			insideDungeon = false
+			if located and g.location then
+				for _, w in ipairs(s.when or {}) do
+					if w.k == "dungeon" and not w.neg and w.name == g.location then insideDungeon = true; break end
+				end
+			end
+		elseif (g.t == "accept" and not g.item or g.t == "turnin") and not located and not insideDungeon then
 			missing[#missing + 1] = ("step %d goal %d: %s %s"):format(si, gi, g.t, tostring(g.title or g.quest))
 		end
 	end
