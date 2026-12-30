@@ -211,6 +211,23 @@ local why
 local pinned = { foreign = "the game's marker is not one Polestar placed (it is not read)", close = 10, flat = 0.03 }
 local OFF_SCREEN = "the marker is off screen"
 
+-- In instances the client can refuse a marker read or return a secret value.
+-- Keep a readable false separate from a failed read, including in recordings.
+local function markerRead(fn, ...)
+	if not fn then return nil end
+	local ok, a, b = pcall(fn, ...)
+	if ok and not secret(a, b) then return a, b, true end
+end
+
+local function markerCenter(f)
+	local x, y = markerRead(f.GetCenter, f)
+	if not (x and y) then return end
+	local scale, _, ok = markerRead(f.GetEffectiveScale, f)
+	if not ok then return end
+	local k = (scale or 1) / (gr:GetEffectiveScale() or 1)
+	return x * k - (gr.GetLeft and gr:GetLeft() or 0), y * k - (gr.GetBottom and gr:GetBottom() or 0)
+end
+
 local function marker(width, height)
 	local wasOff = pinned.wasOff
 	pinned.off, pinned.x, pinned.y, pinned.clamped, pinned.d, pinned.wasOff = nil, nil, nil, nil, nil, false
@@ -219,12 +236,12 @@ local function marker(width, height)
 	-- Whose marker the game shows: a map pin's has a place on the map.
 	local isPin = true
 	if S then
-		local kind = S.GetHighestPrioritySuperTrackingType and call(S.GetHighestPrioritySuperTrackingType)
+		local kind = markerRead(S.GetHighestPrioritySuperTrackingType)
 		local pinKind = Enum and Enum.SuperTrackingType and Enum.SuperTrackingType.UserWaypoint
-		if kind ~= nil and pinKind ~= nil and not secret(kind) then
+		if kind ~= nil and pinKind ~= nil then
 			isPin = kind == pinKind
 		elseif S.IsSuperTrackingUserWaypoint then
-			isPin = call(S.IsSuperTrackingUserWaypoint) and true or false
+			isPin = markerRead(S.IsSuperTrackingUserWaypoint) and true or false
 		end
 	end
 	-- And only a map pin Polestar itself set is read (Nav/Bridges.lua: the game's waypoint, where the
@@ -235,23 +252,21 @@ local function marker(width, height)
 	local B = P and P.Nav and P.Nav.bridges
 	local own = isPin and B and B.OwnsPin and call(B.OwnsPin) and true or false
 	pinned.pin, pinned.own = isPin, own
-	local f = call(N.GetFrame)
-	if not f or (f.IsShown and not f:IsShown()) then why = "no waypoint marker on screen" return nil end
+	local f = markerRead(N.GetFrame)
+	if not f or (f.IsShown and not markerRead(f.IsShown, f)) then why = "no waypoint marker on screen" return nil end
 	pinned.seen = clock
 	if not own then why = pinned.foreign return nil end
-	local x, y = f:GetCenter()
-	local readable = x and y and not secret(x, y)
-	if readable then
-		local k = (f:GetEffectiveScale() or 1) / (gr:GetEffectiveScale() or 1)
-		x = x * k - (gr.GetLeft and gr:GetLeft() or 0)
-		y = y * k - (gr.GetBottom and gr:GetBottom() or 0)
-	end
+	local x, y = markerCenter(f)
+	local readable = x and y
 	-- Pinned to the screen's edge by the game, or without a place on screen at all.
-	local off = N.WasClampedToScreen and call(N.WasClampedToScreen)
+	local off, _, clampOK = markerRead(N.WasClampedToScreen)
+	local valid, _, validOK = markerRead(N.HasValidScreenPosition)
+	if (N.WasClampedToScreen and not clampOK) or (N.HasValidScreenPosition and not validOK) then
+		why = "the marker's place is unreadable" return nil
+	end
 	local clamped = off and true or false
-	if N.HasValidScreenPosition and call(N.HasValidScreenPosition) == false then off, readable, clamped = true, false, false end
-	local d = call(N.GetDistance)
-	if d ~= nil and secret(d) then d = nil end
+	if valid == false then off, readable, clamped = true, false, false end
+	local d = markerRead(N.GetDistance)
 	pinned.d = d
 	if not off then
 		if not (readable and d) then why = "the marker's place is unreadable" return nil end
@@ -712,7 +727,8 @@ local function trackAir(elapsed)
 	local key = jumpKeyDown()
 	air.keys = key ~= nil
 	if key then air.keyAt = clock end
-	if call(IsFalling, "player") == true then
+	local falling = call(IsFalling, "player")
+	if not secret(falling) and falling == true then
 		if not air.since then
 			air.since = clock - elapsed / 2
 			air.jump = not air.keys or (air.keyAt ~= nil and clock - air.keyAt <= JUMP_KEY)
@@ -1505,7 +1521,8 @@ end
 local function readsAllowed(path, dist, along)
 	-- path.left: what is left of the route itself, where the path is only a sampled stretch of it (Terrain.Strip).
 	if path.kind ~= "walk" or not dist or dist > 25 or (path.left or path.total - along) < 10 then return false end
-	if UnitOnTaxi and UnitOnTaxi("player") then return false end
+	local C = ns.Compat
+	if C and C.IsOnTaxi and C.IsOnTaxi() then return false end
 	-- Polestar reads the floor only from its arrow's updates (Walk.Aim from
 	-- Nav.Sample): not with its arrow off or handed to TomTom's.
 	if setting("nav.navRouting") == false or setting("nav.arrow") == false then return false end
@@ -1571,7 +1588,8 @@ end
 local function evaluateSight(path, px, py, along, maxLen, cam)
 	local fl = heights.floor
 	if not fl then return nil, true end
-	local eyeIndoor = IsIndoors and IsIndoors() and true or false
+	local C = ns.Compat
+	local eyeIndoor = C and C.IsIndoors and C.IsIndoors()
 	local ox, oy, oz, bx, by = px, py, fl + EYE, nil, nil
 	if cam then ox, oy, oz, bx, by = px + cam.x, py + cam.y, fl + cam.z, px, py end
 	local visible, blockedAt = 0, nil
@@ -2933,8 +2951,8 @@ function Render.Probe()
 	end
 	return {
 		zoom = GetCameraZoom and GetCameraZoom(),
-		indoors = IsIndoors and IsIndoors() and true or false,
-		navDistance = N and N.GetDistance and call(N.GetDistance),
+		indoors = C and C.IsIndoors and C.IsIndoors(),
+		navDistance = N and markerRead(N.GetDistance),
 		flat = camState.d2, height = camState.dz, yaw = camState.yaw, pitch = camState.pitch,
 		tilt = camState.lost and "lost" or camState.pinnedAt ~= nil and camState.pinnedAt == lastDraw and "read from the pinned marker"
 			or camState.reckoned and (camState.locked and "followed" or "followed from an assumed tilt")
@@ -3021,26 +3039,21 @@ local function recordSample()
 	if t - r.last < 0.04 then return end
 	r.last = t
 	local N = C_Navigation
-	local f = N and N.GetFrame and call(N.GetFrame)
+	local f = N and markerRead(N.GetFrame)
 	local x, y, shown = false, false, false
 	if f then
-		shown = flag(not f.IsShown or f:IsShown())
-		local cx, cy = f:GetCenter()
-		if cx and cy and not secret(cx, cy) then
-			local k = (f:GetEffectiveScale() or 1) / (gr:GetEffectiveScale() or 1)
-			x = cx * k - (gr.GetLeft and gr:GetLeft() or 0)
-			y = cy * k - (gr.GetBottom and gr:GetBottom() or 0)
-		end
+		shown = flag(not f.IsShown or markerRead(f.IsShown, f))
+		local cx, cy = markerCenter(f)
+		if cx and cy then x, y = cx, cy end
 	end
-	local distance = N and N.GetDistance and call(N.GetDistance)
-	if distance == nil or secret(distance) then distance = false end
+	local distance = N and markerRead(N.GetDistance) or false
 	local facing = ownFacing() or false
 	local c, px, py = playerPosition()
 	local gc, gx, gy = waypointWorld()
 	r.out.samples[#r.out.samples + 1] = {
 		t, step, facing, x, y,
-		flag(N and N.WasClampedToScreen and call(N.WasClampedToScreen)),
-		flag(N and N.HasValidScreenPosition and call(N.HasValidScreenPosition)),
+		flag(N and markerRead(N.WasClampedToScreen)),
+		flag(N and markerRead(N.HasValidScreenPosition)),
 		shown, distance, flag(pinned.pin), -- whose marker it is, as the last paint read it
 		tonumber(cvar("cameraSavedPitch")) or false, tonumber(cvar("cameraSavedDistance")) or false,
 		GetCameraZoom and GetCameraZoom() or false,
@@ -3063,7 +3076,7 @@ function Render.Record()
 	end
 	-- Nothing to watch: the game shows a marker only for what it tracks (a map pin, a quest).
 	local N = C_Navigation
-	if not (N and N.GetFrame and call(N.GetFrame)) then
+	if not (N and markerRead(N.GetFrame)) then
 		ns.Print("trail record: the game shows no waypoint marker to record. Switch Blizzard waypoint on (Settings, Guide, Arrow & routes) or track something, then try again.")
 		return false
 	end
@@ -3144,11 +3157,12 @@ drawGround = function()
 	local db = NS.db
 	if not Render.Settled() or not db or not db.enabled or competing() then pauseCameraTracking(); dropFades(); finish(gr,0); return end
 	local width,height=gr:GetWidth() or 0,gr:GetHeight() or 0
-	local onTaxi=UnitOnTaxi and UnitOnTaxi("player")
+	local C = ns.Compat
+	local onTaxi = C and C.IsOnTaxi and C.IsOnTaxi()
 	local ax,ay,d
 	why=nil
 	if onTaxi then why="on a flight" elseif width>0 and height>0 then ax,ay,d=marker(width,height) end
-	if not db.groundIndoors and IsIndoors and IsIndoors() then why="indoors"; pauseCameraTracking(); dropFades(); finish(gr,0); return end
+	if not db.groundIndoors and C and C.IsIndoors and C.IsIndoors() then why="indoors"; pauseCameraTracking(); dropFades(); finish(gr,0); return end
 	local used, ribUsed, chevUsed = 0, 0, 0
 	if not onTaxi and width>0 and height>0 then
 		local markerWhy=why; why=nil
