@@ -84,7 +84,7 @@ return {
 	["Mirefin murlocs"] = "黑鳍鱼人",
 	-- {area:502} Witch Hill · {npc:14230} Burgle Eye
 	-- plural, as words: Mirefin Puddlejumpers = {npc:4358} Mirefin Puddlejumper · Mirefin Warriors = {npc:4360} Mirefin Warrior
-	["Hunt Mirefin Puddlejumpers along the shore past {area:502}.\nCareful: watch for {npc:14230} and the higher-level Mirefin Warriors."] = "",
+	["Hunt Mirefin Puddlejumpers along the shore past {area:502}.\nCareful: watch for {npc:14230} and the higher-level Mirefin Warriors."] = "经过{area:502}后，沿岸击杀黑鳍污水鱼人。\n小心{npc:14230}和等级较高的黑鳍战士。",
 
 	-- Step 18: Swamp Eye Jarl
 	["Swamp Eye Jarl"] = "“沼泽之眼”加尔",
@@ -122,7 +122,7 @@ return {
 	["Darkmist Spiders"] = "黑雾蜘蛛",
 	-- {npc:4380} Darkmist Widow
 	-- plural, as words: Darkmist Spiders = {npc:4376} Darkmist Spider
-	["Hunt Darkmist Spiders north-west of Brackenwall.\nCareful: watch for {npc:4380} (40, rare) and the higher-level Silkspinners near the cavern."] = "",
+	["Hunt Darkmist Spiders north-west of Brackenwall.\nCareful: watch for {npc:4380} (40, rare) and the higher-level Silkspinners near the cavern."] = "在蕨墙村西北方击杀黑雾蜘蛛。\n小心{npc:4380}（40级稀有）和洞穴附近等级较高的暗雾纺丝者。",
 
 	-- Step 23: Questioning Reethe
 	-- {npc:4983} Ogron · {area:2302} Quagmire · {npc:5045} Private Hallan

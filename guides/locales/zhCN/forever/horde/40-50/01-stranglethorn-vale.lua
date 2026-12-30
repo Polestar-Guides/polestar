@@ -94,7 +94,7 @@ return {
 	["Kurzen Compound: {item:216616}"] = "库尔森的营地：{item:216616}",
 	-- {npc:813} Colonel Kurzen · {npc:218230} Wendel Mathers · {item:216616} Compound Cage Key
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
-	["Work the Kurzen Subchiefs and Elites (35-38) inside the cave on the east side of the compound (entrance at 46.1,8.0, staying south of {npc:813}) for {npc:218230}'s {item:216616}, pulling one at a time."] = "",
+	["Work the Kurzen Subchiefs and Elites (35-38) inside the cave on the east side of the compound (entrance at 46.1,8.0, staying south of {npc:813}) for {npc:218230}'s {item:216616}, pulling one at a time."] = "进入营地东侧的洞穴（入口坐标46.1，8.0），始终留在{npc:813}南边。击杀库尔森副首领和库尔森精英（35-38级），替{npc:218230}收集{item:216616}。一次只引一只。",
 	-- {item:216616} Compound Cage Key
 	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
 	["{item:216616}, from Kurzen Subchiefs and Elites"] = "{item:216616}由库尔森副首领和库尔森精英掉落",
@@ -147,7 +147,7 @@ return {
 	-- Step 27: Enemies in the Water
 	-- {object:3202} Grom'gol
 	-- plural, as words: Brinescale Skirmishers = {npc:262397} Brinescale Skirmisher · Brinescale Tridents = {item:270305} Brinescale Trident
-	["Brinescale Skirmishers off the {object:3202} shore drop Brinescale Tridents.\nCareful: elite Saltscale murlocs patrol the reef further south."] = "",
+	["Brinescale Skirmishers off the {object:3202} shore drop Brinescale Tridents.\nCareful: elite Saltscale murlocs patrol the reef further south."] = "{object:3202}近海的盐鳞游击者会掉落盐鳞三叉戟。\n小心，更南边的礁石一带有精英盐鳞鱼人巡逻。",
 
 	-- Step 28: Snapjaw Crocolisks
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
@@ -349,7 +349,7 @@ return {
 
 	-- Step 61: Zul'Mamwe
 	["Zul'Mamwe"] = "祖玛维废墟",
-	["Skullsplitter trolls in the ruins drop both tusks and necklaces.\nCareful: pull from the edge and avoid the chief and his two guards to the south."] = "",
+	["Skullsplitter trolls in the ruins drop both tusks and necklaces.\nCareful: pull from the edge and avoid the chief and his two guards to the south."] = "废墟里的劈颅巨魔既掉獠牙，也掉项链。\n小心，从外围引怪，避开南边的酋长和他的两名护卫。",
 
 	-- Step 62: Kin'weelay
 	-- {object:3202} Grom'gol

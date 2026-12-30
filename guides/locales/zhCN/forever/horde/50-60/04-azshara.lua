@@ -315,14 +315,14 @@ return {
 	-- plural, as words: Black Broodlings = {npc:7047} Black Broodling
 	["Black Broodlings"] = "黑色小龙",
 	-- {npc:7047} Black Broodling · {npc:10267} Tinkee Steamboil · {npc:7040} Black Dragonspawn · {npc:7044} Black Drake
-	["Bring each {npc:7047} low before capturing its essence with {npc:10267}'s device.\nCareful: Volchan roams the eastern hills. Let him pass and pull broodlings away from the elite {npc:7040} and {npc:7044}."] = "",
+	["Bring each {npc:7047} low before capturing its essence with {npc:10267}'s device.\nCareful: Volchan roams the eastern hills. Let him pass and pull broodlings away from the elite {npc:7040} and {npc:7044}."] = "先把每只{npc:7047}打到残血，再用{npc:10267}的装置收集它的精华。\n小心，沃尔查在东部山丘游荡。等它走远，再把小龙引到远离精英怪{npc:7040}和{npc:7044}的地方打。",
 
 	-- Step 65: War Reavers
 	-- plural, as words: War Reavers = {npc:7039} War Reaver
 	["War Reavers"] = "战争掠夺者",
 	-- {area:250} Ruins of Thaurissan · {npc:8978} Thauris Balgarr
 	-- plural, as words: War Reavers = {npc:7039} War Reaver
-	["Hunt War Reavers on the flats east of the {area:250}.\nCareful: watch for {npc:8978} near the ruins. Give him room when pulling a reaver."] = "",
+	["Hunt War Reavers on the flats east of the {area:250}.\nCareful: watch for {npc:8978} near the ruins. Give him room when pulling a reaver."] = "在{area:250}东边的平地上击杀战争掠夺者。\n小心废墟附近的{npc:8978}，引怪时离他远些。",
 
 	-- Step 66: Tablet of the Seven
 	-- {area:250} Ruins of Thaurissan · {quest:4296} Tablet of the Seven
@@ -403,7 +403,7 @@ return {
 	-- plural, as words: Ashmane Boars = {npc:5992} Ashmane Boar
 	["{zone:1419}: Ashmane Boars"] = "{zone:1419}的灰鬃野猪",
 	-- plural, as words: Ashmane Boars = {npc:5992} Ashmane Boar · Blasted Boar Lungs = {item:8392} Blasted Boar Lung · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
-	["Hunt Ashmane Boars for Blasted Boar Lungs.\nCareful: watch for Grunter, Spiteflayer and the level 60 Snickerfang Matriarchs."] = "",
+	["Hunt Ashmane Boars for Blasted Boar Lungs.\nCareful: watch for Grunter, Spiteflayer and the level 60 Snickerfang Matriarchs."] = "猎杀灰鬃野猪，收集诅咒之地的野猪肺。\n小心格朗特、斯比弗雷尔和60级的弯牙土狼族母。",
 
 	-- Step 88: Shadowsworn Cultists: Chains That Bind
 	-- {quest:81917} Chains That Bind
@@ -417,14 +417,14 @@ return {
 	-- plural, as words: Scorpok Stingers = {npc:5988} Scorpok Stinger
 	["{zone:1419}: Scorpok Stingers"] = "{zone:1419}的厚甲毒刺蝎",
 	-- plural, as words: Scorpok Stingers = {npc:5988} Scorpok Stinger · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
-	["Hunt Scorpok Stingers on the flats.\nCareful: watch for level 60 Snickerfang Matriarchs."] = "",
+	["Hunt Scorpok Stingers on the flats.\nCareful: watch for level 60 Snickerfang Matriarchs."] = "在平地上击杀厚甲毒刺蝎。\n小心60级的弯牙土狼族母。",
 
 	-- Step 90: Blasted Lands: Snickerfang Hyenas
 	-- {zone:1419} Blasted Lands
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena
 	["{zone:1419}: Snickerfang Hyenas"] = "{zone:1419}的弯牙土狼",
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
-	["Hunt Snickerfang Hyenas on the flats.\nCareful: check for level 60 Snickerfang Matriarchs before pulling."] = "",
+	["Hunt Snickerfang Hyenas on the flats.\nCareful: check for level 60 Snickerfang Matriarchs before pulling."] = "在平地上猎杀弯牙土狼。\n小心，引怪前先看附近有没有60级的弯牙土狼族母。",
 
 	-- Step 92: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind

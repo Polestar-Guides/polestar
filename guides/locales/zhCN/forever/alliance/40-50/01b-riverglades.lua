@@ -83,7 +83,7 @@ return {
 	-- plural, as words: Jumbo Crawfish Shells = {item:266157} Jumbo Crawfish Shell
 	["{area:16735}: Jumbo Crawfish Shells"] = "{area:16735}的巨型小龙虾壳",
 	-- {npc:258588} Jumbo Crawfish · {npc:263380} Ghostmaw
-	["Look for {npc:258588} along the riverbanks.\nCareful: {npc:263380} (42, elite) patrols the river. Wait for him to pass before pulling."] = "",
+	["Look for {npc:258588} along the riverbanks.\nCareful: {npc:263380} (42, elite) patrols the river. Wait for him to pass before pulling."] = "沿河岸寻找{npc:258588}。\n小心，{npc:263380}（42级精英）沿河巡逻。等它走远再引怪。",
 
 	-- Step 19: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
@@ -373,7 +373,7 @@ return {
 	["{item:268632} as you go"] = "顺路收集{item:268632}",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler · Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Shore Crawlers, Young Paletusks and Plains Prowlers.\nCareful: watch for {npc:257001}, Komuk and {npc:263380} while hunting."] = "",
+	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}, including Shore Crawlers, Young Paletusks and Plains Prowlers.\nCareful: watch for {npc:257001}, Komuk and {npc:263380} while hunting."] = "{zone:2548}的大多数野兽都会掉落{npc:260231}要的{item:268632}，包括滩行蟹、幼年苍牙野猪和原野徘徊狮。\n狩猎时小心{npc:257001}、科穆克和{npc:263380}。",
 
 	-- Step 68: Shore Crawlers: Crawler Spittle
 	-- {item:271650} Crawler Spittle
@@ -381,7 +381,7 @@ return {
 	["Shore Crawlers: {item:271650}"] = "滩行蟹掉落的{item:271650}",
 	-- {item:271650} Crawler Spittle · {npc:255894} Innkeeper Zizplink · {npc:260231} Argo Brinewhistle · {npc:259758} Gul'gash
 	-- plural, as words: Shore Crawlers = {npc:256807} Shore Crawler
-	["Shore Crawlers along the coast drop {item:271650} for {npc:255894}. Their entrails count for {npc:260231} too.\nCareful: {npc:259758} (49, rare elite) roams the coast north of the docks."] = "",
+	["Shore Crawlers along the coast drop {item:271650} for {npc:255894}. Their entrails count for {npc:260231} too.\nCareful: {npc:259758} (49, rare elite) roams the coast north of the docks."] = "沿海的滩行蟹会掉落{npc:255894}要的{item:271650}，它们的内脏也能交给{npc:260231}。\n小心，{npc:259758}（49级稀有精英）在码头以北的海岸游荡。",
 
 	-- Step 69: Trapclaw
 	-- {npc:260235} Trapclaw · {npc:259758} Gul'gash
@@ -430,7 +430,7 @@ return {
 	["Finish the {item:268632}"] = "收集完{item:268632}",
 	-- {item:268632} Beast Entrails · {npc:259758} Gul'gash
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Finish gathering {item:268632} on the way back to port. Young Paletusks and Plains Prowlers roam the mushroom ridge.\nCareful: give Komuk, the port bruisers and {npc:259758} room."] = "",
+	["Finish gathering {item:268632} on the way back to port. Young Paletusks and Plains Prowlers roam the mushroom ridge.\nCareful: give Komuk, the port bruisers and {npc:259758} room."] = "回港途中收齐{item:268632}。长着蘑菇的山脊上有幼年苍牙野猪和原野徘徊狮出没。\n小心，避开科穆克、港口卫兵和{npc:259758}。",
 
 	-- Step 78: Powderfuse Port
 	["Down to the port."] = "下到港口。",

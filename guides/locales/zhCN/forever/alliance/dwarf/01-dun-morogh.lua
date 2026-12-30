@@ -102,27 +102,27 @@ return {
 
 	-- Step 15: Grund and Gozwin
 	-- {area:77} Anvilmar · {npc:2756} Grund Drokda · {npc:8416} Felix Whindlebolt
-	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "",
+	["Head north to {area:77}. {npc:2756} stands by {npc:8416} at the door."] = "向北前往{area:77}。{npc:2756}就站在门口的{npc:8416}旁边。",
 	-- {npc:2756} Grund Drokda
 	["{npc:2756}, inside"] = "{npc:2756}：在屋内",
 
 	-- Step 16: Call of Earth
 	-- {npc:257446} Teo Hammerstorm · {area:77} Anvilmar · {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
 	-- plural, as words: Iceclaw Bear Pendants = {item:264356} Iceclaw Bear Pendant
-	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "",
+	["Give {npc:257446} the Iceclaw Bear Pendants inside {area:77}. Take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge. The {item:6635} reveals the {npc:5891} beside the stone."] = "在{area:77}内把冰爪熊坠饰交给{npc:257446}。从山谷南边沿有碎石标记的小径向西上山，找到山脊上的灵魂石。喝下{item:6635}就能看到石旁的{npc:5891}。",
 	-- {item:6635} Earth Sapta
 	["{item:6635}, beside the Spirit Stone"] = "{item:6635}，在灵魂石旁",
 
 	-- Step 17: Gozwin's camp
-	["Gozwin's camp"] = "",
+	["Gozwin's camp"] = "戈兹温的营地",
 	-- {area:77} Anvilmar · {npc:269075} Snow Leopard Prowler · {npc:2756} Grund Drokda
-	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "",
+	["Gozwin's camp is in the hills north-west of {area:77}. The {npc:269075} (level 6) prowls around it. Take the log and kill the prowler before returning to {npc:2756}."] = "戈兹温的营地在{area:77}西北方的山丘上，{npc:269075}（6级）在营地周围徘徊。拿上日志，击杀这只雪豹，再回去找{npc:2756}。",
 	-- {item:277976} Gozwin's Mechanic's Log
 	["{item:277976}, in the camp"] = "{item:277976}，在营地里",
 
 	-- Step 18: Teo Hammerstorm
 	-- {item:6656} Rough Quartz · {npc:257446} Teo Hammerstorm · {area:77} Anvilmar
-	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "",
+	["Bring the {item:6656} to {npc:257446} inside {area:77}."] = "把{item:6656}交给{area:77}内的{npc:257446}。",
 	-- {npc:257446} Teo Hammerstorm · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:257446}: {npc:5873} and your {item:5175}"] = "{npc:257446}：{npc:5873}和你的{item:5175}",
 

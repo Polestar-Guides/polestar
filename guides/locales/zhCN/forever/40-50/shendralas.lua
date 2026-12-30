@@ -152,14 +152,14 @@ return {
 	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
 	-- plural, as words: Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	-- was: ["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "可选步骤。从{area:16678}往东南走，通往{npc:255385}的山坡上有潜伏者（41-43级）游荡，通常击杀一两只就能拿到{item:259461}。注意避开路上巡逻的精英怪初生水晶塔保护者。"
-	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills.\nCareful: keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills.\nCareful: keep clear of the elite Nascent Pylon Protectors that wander the road."] = "可选：从{area:16678}向东南走，通往{npc:255385}的山坡上有潜伏者（41-43级）出没，通常击杀一两只就能拿到{item:259461}。\n小心，避开路上游荡的精英怪初生水晶塔保护者。",
 	-- {item:259461} Partially Digested Collar
 	["{item:259461}, from Prowlers"] = "击杀潜伏者，拾取{item:259461}",
 
 	-- Step 24: Liranne
 	-- {npc:255385} Liranne
 	-- was: ["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "神殿北边的{npc:255385}知道{npc:255207}身上的项圈是谁的。"
-	["{npc:255385}, north of the temple, knows whose collar the Prowler carried."] = "",
+	["{npc:255385}, north of the temple, knows whose collar the Prowler carried."] = "神殿北边的{npc:255385}知道潜伏者身上的项圈是谁的。",
 
 	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
@@ -186,7 +186,7 @@ return {
 
 	-- Step 30: A Heart of Crystal
 	-- was: ["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "西部水晶塔修过的那面朝西，比较安全。路上有精英巡逻，塔东的保护者则成群站在一起。"
-	["The west face of the western pylon, where it was repaired, is the quiet side.\nCareful: elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
+	["The west face of the western pylon, where it was repaired, is the quiet side.\nCareful: elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "西部水晶塔的西面比较安全，就是之前修过的那一面。\n小心，路上有精英巡逻队经过，塔东侧还有成群的保护者。",
 
 	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector

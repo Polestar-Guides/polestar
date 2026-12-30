@@ -73,14 +73,14 @@ return {
 	["Heavy War Golems: Cauldron rim"] = "大熔炉边缘的重型作战傀儡",
 	-- {item:10511} Golem Oil · {npc:8283} Slave Master Blackheart · {npc:14621} Overseer Maltorius
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "",
+	["Heavy War Golems patrol the Cauldron rim and floor. They also drop {item:10511}.\nCareful: pull one at a time. Watch for {npc:8283} on the rim and Dark Iron Sentries, {npc:14621} and Scald below."] = "重型作战傀儡在大熔炉边缘和底部巡逻，也会掉落{item:10511}。\n小心，一次只引一只。留意边缘的{npc:8283}和底部的黑铁斥候、{npc:14621}及斯卡尔德。",
 
 	-- Step 19: Magma and Blazing Elementals
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental
 	["Magma and Blazing Elementals"] = "熔岩元素和炽热元素",
 	-- {area:1443} Slag Pit
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental · Infernus Siege Giants = {npc:228722} Infernus Siege Giant
-	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "",
+	["Magma and Blazing Elementals drop Hearts of Flame on the lava flats east of the Cauldron.\nCareful: watch for patrolling Infernus Siege Giants and the elites at the {area:1443}."] = "大熔炉东边熔岩平地上的熔岩元素和炽热元素会掉落烈焰之心。\n小心巡逻的炼狱攻城巨人和{area:1443}的精英怪。",
 
 	-- Step 21: Dark Iron Taskmasters
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster
@@ -109,7 +109,7 @@ return {
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
 	["Searing Lava Spiders"] = "巨型熔岩蜘蛛",
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
-	["Hunt Searing Lava Spiders on the lava plateaus.\nCareful: pull one at a time and watch for Smoldar and the Anvilrage elites."] = "",
+	["Hunt Searing Lava Spiders on the lava plateaus.\nCareful: pull one at a time and watch for Smoldar and the Anvilrage elites."] = "在熔岩高地击杀巨型熔岩蜘蛛。\n小心，一次只引一只，留意斯莫达尔和铁怒精英怪。",
 
 	-- Step 27: Weathered Etching
 	-- {object:441061} Weathered Etching (no name in this language: may be words) · {npc:7506} Bloodmage Lynnore · {area:1438} Nethergarde Keep · {npc:8282} Highlord Mastrogonde · {area:1442} Firewatch Ridge

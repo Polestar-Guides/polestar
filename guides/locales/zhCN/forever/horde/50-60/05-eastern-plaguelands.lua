@@ -20,9 +20,9 @@ return {
 
 	-- Step 2: Argent Dawn Commission at The Bulwark
 	-- {quest:5405} Argent Dawn Commission · {area:152} The Bulwark
-	["{quest:5405} at {area:152}"] = "",
+	["{quest:5405} at {area:152}"] = "在{area:152}领取{quest:5405}",
 	-- {npc:10839} Argent Officer Garush · {quest:5405} Argent Dawn Commission
-	["{npc:10839} offers the {quest:5405}. Wear it to collect Scourgestones."] = "",
+	["{npc:10839} offers the {quest:5405}. Wear it to collect Scourgestones."] = "找{npc:10839}领取{quest:5405}，装备后才能收集天灾石。",
 
 	-- Step 3: Dalson's Tears
 	-- {area:199} Felstone Field · {npc:11077} Cauldron Lord Malvinious · {area:200} Dalson's Tears
@@ -140,9 +140,9 @@ return {
 
 	-- Step 32: Argent Dawn Commission at Light's Hope Chapel
 	-- {quest:5503} Argent Dawn Commission · {area:2268} Light's Hope Chapel
-	["{quest:5503} at {area:2268}"] = "",
+	["{quest:5503} at {area:2268}"] = "在{area:2268}领取{quest:5503}",
 	-- {npc:11039} Duke Nicholas Zverenhoff · {quest:5503} Argent Dawn Commission
-	["{npc:11039} offers the {quest:5503}. Wear it to collect Scourgestones."] = "",
+	["{npc:11039} offers the {quest:5503}. Wear it to collect Scourgestones."] = "找{npc:11039}领取{quest:5503}，装备后才能收集天灾石。",
 
 	-- Step 33: Caretaker Alen
 	-- {npc:11038} Caretaker Alen · {quest:5281} The Restless Souls
