@@ -1056,10 +1056,10 @@ L["Reach PvP rank"] = "达到PvP军衔"
 L["Optional, not handed in"] = "可选，尚未交还任务"
 L["Optional, still open: %s"] = "可选，尚未完成：%s"
 L["Optional, still open"] = "可选，尚未完成"
--- L["Only in a party of fewer than %d players, or none"] = ""
--- L["Only while you are not in a party"] = ""
--- L["Only in a party of %d or more players"] = ""
--- L["Only in a party"] = ""
+L["Only in a party of fewer than %d players, or none"] = "仅限未组队或队伍人数少于%d人时"
+L["Only while you are not in a party"] = "仅限未组队时"
+L["Only in a party of %d or more players"] = "仅限队伍中至少有%d人时"
+L["Only in a party"] = "仅限已组队时"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "选择一个奖励以完成交还。"
@@ -2341,7 +2341,7 @@ L["Feed the Rog'mar Trainees at the training grounds with Gorg's Hearty Stew: us
 -- L["Open the Smokywood Satchel from your bags to get the Pouch of Reindeer Dust. Keep the pouch in your bags and talk to Metzen to free him."] = ""
 -- L["Capture a level 1 critter with the cage before heading to Gharrik in the Badlands; the Badlands has no suitable level 1 critters nearby."] = ""
 -- L["Board each of the three Eastsea ships and plant a Remote Explosive Charge at its marked spot."] = ""
--- L["Click the Corrupted Tree to summon Sunderbark. Kill him and plant the seed in his remains."] = ""
+L["Click the Corrupted Tree to summon Sunderbark. Kill him and plant the seed in his remains."] = "点击被腐化的树召唤裂皮。击杀裂皮后，在他的遗骸中种下种子。"
 
 -- Lookup/Spotter.lua
 L["From"] = "来源"
@@ -2460,7 +2460,7 @@ L["The Black Tome lies on a table up the stairs behind Archmage Arugal."] = "黑
 L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. Alliance characters can enter through the sewer pipe in Cantrips & Crows without a key, or use the sewer grate while holding their Heart of Disruption key."] = "这把钥匙能打开部落通往达拉然城的大门，每个小队只需一把。向大法师茉德拉的影像接取“动乱之源”时即可获得，进本前请保留该任务。联盟玩家可从“咒语和乌鸦”的下水道管道直接进本，无需钥匙。也可以用“动乱之源”提供的钥匙打开下水道格栅。"
 L["Grants access to the Vord'anaar Prison within Barrow Deeps."] = "允许进入深穴内的沃达纳尔牢狱。"
 -- L["Drops from creatures inside %s."] = ""
--- L["Lower %s"] = ""
+L["Lower %s"] = "%s下层"
 
 -- UI/UI.lua
 L["Map %d"] = "地图 %d"
@@ -2567,7 +2567,7 @@ L["Paired guides"] = "配对指南"
 -- L["Community pack: %s"] = ""
 -- L["Community guide pack — not an official Polestar route. Report guide issues to its author."] = ""
 L["%d/%d RP"] = "%d/%d 军衔点数"
--- L["Go to %s with a group."] = ""
+L["Go to %s with a group."] = "组队前往%s。"
 
 -- UI/GuideFrame.lua
 L["You skipped %s, and the steps after it wait on that choice. Undo the skip to pick a way."] = "你跳过了“%s”这一步。请撤销跳过并选择一种方式，才能继续后面的步骤。"
