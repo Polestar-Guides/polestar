@@ -29,9 +29,9 @@ test('the release zip and install take every language folder that is built, afte
 	const { languageAddon } = require('../tools/lib/i18n/toc');
 	const { fakeAddons } = require('./helpers/cli');
 	const { ADDONS } = require('./helpers/lua');
-	const dir = fakeAddons(tmpdir(), ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options', 'Polestar_Codex', 'Polestar_frFR', 'Polestar_Names_deDE', 'Polestar_Guides_deDE']);
+	const dir = fakeAddons(tmpdir(), ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Codex', 'Polestar_frFR', 'Polestar_Names_deDE', 'Polestar_Guides_deDE']);
 	const r = releaseAddons(dir);
-	assert.deepEqual(r.names, ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options', 'Polestar_Codex', 'Polestar_frFR']);
+	assert.deepEqual(r.names, ['Polestar', 'Polestar_Guides', 'Polestar_Nav', 'Polestar_FreeMode', 'Polestar_Options', 'Polestar_Lookup', 'Polestar_Movers', 'Polestar_Codex', 'Polestar_frFR']);
 	assert.ok(r.skipped.includes('Polestar_deDE'), 'one not built is left out');
 	const languages = LOCALE_CODES.map(languageAddon);
 	const shipped = releaseAddons(ADDONS).names.filter((n) => languages.includes(n));
@@ -61,7 +61,6 @@ const NAMED_AS_IN_GAME_KNOWN = {
 		'forever/horde/50-60/03-winterspring.lua': [7451],
 		'forever/horde/50-60/05-eastern-plaguelands.lua': [11064],
 		'forever/horde/tauren/01-mulgore.lua': [3131],
-		'forever/reputation/stormwind.lua': [118],
 	},
 };
 
