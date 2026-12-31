@@ -1265,13 +1265,17 @@ end
 -- ui.goalDropChance on and the quest database running. Shown with Questie too:
 -- Questie has nothing in the guide window to duplicate. From the goal's own
 -- mob (fromId; with fromAlsoId too, the range of the two) when the item lists
--- it, else over the droppers the data places.
+-- it, else over the droppers the data places. None for an item out of an
+-- object: the mobs' chances are not the chest's (#7526).
 function UI.GoalDropChance(goal)
 	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
+	if goal.fromKind == "object" then return nil end
 	if goal.status == "done" or goal.status == "skipped" then return nil end
 	local Q = ns.QuestDB
 	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
 	local from, also = goal.fromId, goal.fromAlsoId
+	-- "A, B or 3 more" stands for more mobs than the two it names.
+	if goal.source and goal.source.more then from, also = nil, nil end
 	-- A goal naming two mobs: the range over the two when the item lists both.
 	if type(from) == "number" and type(also) == "number" and Q.GetDropChance then
 		local a, b = Q.GetDropChance(goal.item, from), Q.GetDropChance(goal.item, also)

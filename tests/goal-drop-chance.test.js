@@ -2,6 +2,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
+const { TEST_PACK } = require('./helpers/packs');
 
 // The guide window's collect goal ends in its item's drop chance (UI.GoalDropChance):
 // the goal's own mob first, else the range over droppers the data places.
@@ -108,4 +109,39 @@ test('an item-starter collect row ("Kill X for its item") shows its mob\'s chanc
 	assert.equal(out.chance, '20%', "the goal's own mob's chance, not the range over every dropper");
 	assert.match(out.sub, /20%/);
 	assert.equal(out.done, false, 'no chance once the item is in');
+});
+
+// The window reads the step view, not the goal: the view left the source's ids out, so every row showed the range over all droppers.
+test('read through the step view, a named mob shows its own chance and an object none (#7526)', () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+		local rows = {
+			{ "mob", { from = "Mob 299", fromKind = "npc", fromId = 299 } },
+			{ "mobs", { from = "Mob 299", fromKind = "npc", fromId = 299, fromAlso = "Mob 300", fromAlsoId = 300 } },
+			-- "Mob 299, Mob 300 or 1 more".
+			{ "more", { from = "Mob 299", fromKind = "npc", fromId = 299, fromAlso = "Mob 300", fromAlsoId = 300, fromMore = 1 } },
+			{ "chest", { from = "Battered Chest", fromKind = "object", fromId = 2849 } },
+			-- An object with the id of a mob that drops the item.
+			{ "sameId", { from = "Battered Chest", fromKind = "object", fromId = 299 } },
+			-- A pick-up guide's drop out of an object (Dungeons/Pickup.lua, collectGoal).
+			{ "pickup", { object = 2849, objName = "Battered Chest" } },
+			{ "unnamed", {} },
+		}
+		local goals = {}
+		for i, row in ipairs(rows) do
+			local goal = { t = "collect", item = 750, itemName = "Tough Wolf Meat", count = 2 }
+			for k, v in pairs(row[2]) do goal[k] = v end
+			goals[i] = goal
+		end
+		${TEST_PACK}
+		assert(Polestar.RegisterGuide({ id = "test/meat", pack = "test", title = "Meat", steps = { { title = "Meat", goals = goals } } }))
+		stub.login()
+		Polestar.Engine.SetGuide("test/meat")
+		local view, out = Polestar.Engine.GetStepView(1), {}
+		for i, row in ipairs(rows) do out[row[1]] = UI.GoalDropChance(view.goals[i]) or false end
+		emit(out)`,
+	}).emitted[0];
+	assert.deepEqual(out, { mob: '20%', mobs: '20–40%', more: '20–90%', chest: false, sameId: false, pickup: false, unnamed: '20–90%' });
 });
