@@ -398,7 +398,7 @@ fn a_full_tab_bar_leaves_the_filter_and_the_current_guide_alone() {
 		false,
 		r#"
 E.SetGuide("test/later"); flush()
-for i = 1, 5 do
+for i = 1, 7 do
 	local id = "test/extra" .. i
 	Polestar.RegisterGuide({ id = id, pack = "test", title = id, minLevel = 1, maxLevel = 30,
 		steps = { { goals = { { t = "level", level = 30 } } } } })

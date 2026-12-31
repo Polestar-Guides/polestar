@@ -170,9 +170,9 @@ fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stay
 			Polestar.RegisterPack({ addon = "ZedAddon", id = "zed", format = 1, title = "Zed", author = "Z", version = "1", license = "MIT" })
 			Polestar.RegisterGuide({ id = "zed/a", pack = "zed", title = "Z", category = "Exploration", ${STEPS} })
 			local G = Polestar.Guides
-			E.OpenTab("joe/a"); for i = 1, 5 do E.OpenTab("test/" .. i) end
+			E.OpenTab("joe/a"); for i = 1, 7 do E.OpenTab("test/" .. i) end
 			G.SetPackShown("joe", false); flush()
-			E.OpenTab("test/6"); flush()
+			E.OpenTab("test/8"); flush()
 			G.SetPackShown("joe", true); flush()
 			local r = { full = ids().tabs, savedFull = PolestarCharDB.tabs }
 			E.SetGuide("joe/a"); flush()
@@ -187,8 +187,8 @@ fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stay
 		"#,
 	);
 	let out = run(true, None, &script);
-	assert_eq!(out["full"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6"]), "full strip: joe/a stays absent");
-	assert_eq!(out["savedFull"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "joe/a"]));
+	assert_eq!(out["full"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "test/8"]), "full strip: joe/a stays absent");
+	assert_eq!(out["savedFull"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "test/8", "joe/a"]));
 	assert!(has(&out["set"], "joe/a"), "{}", joined(&out["set"]));
 	assert_eq!(out["savedSet"].as_array().unwrap().iter().filter(|id| id.as_str() == Some("joe/a")).count(), 1);
 	assert!(!has(&out["closed"], "joe/a"), "{}", joined(&out["closed"]));

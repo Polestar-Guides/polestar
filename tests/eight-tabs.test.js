@@ -161,3 +161,32 @@ local _, active = E.GetTabs()
 emit({ index = index, live = E.TabLiveSteps()[index].live, card = shown and shown.index or false, active = active })`);
 	assert.deepEqual(out, { index: 8, live: 2, card: 8, active: 1 });
 });
+
+test('the glyph stands on the middle of its tab\'s art in every game look, also centred in a tab too narrow for its close', () => {
+	const out = run(`
+for i = 1, 2 do E.OpenTab("test/g" .. i, false) end
+Polestar.Set("guideWindow.tabStyle", "underline")
+local r = {}
+for _, look in ipairs({ "forever", "blizzard", "classic", "polestar" }) do
+	Polestar.Set("ui.skin", look); draw()
+	local function at(i) local p, _, _, _, y = GF.tabs[i].Icon:GetPoint(1) return { p, y, GF.tabs[i].Icon:GetNumPoints() } end
+	local _, active = E.GetTabs()
+	r[look] = { at(active), at(active == 1 and 2 or 1) }
+end
+openAll()
+Polestar.Set("ui.width", 260); Polestar.Set("ui.skin", "forever"); draw()
+local p, _, _, x, y = GF.tabs[3].Icon:GetPoint(1)
+r.bare = { p, x, y, GF.tabs[3].Icon:GetNumPoints() }
+emit(r)`, {
+		before: `C_Texture = { GetAtlasInfo = function(name)
+	return { file = "atlas:" .. name, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1, width = 18, height = 19 }
+end }`,
+	});
+	assert.deepEqual(out, {
+		forever: [['LEFT', -2, 1], ['LEFT', -3.5, 1]],
+		blizzard: [['LEFT', -1, 1], ['LEFT', -2.5, 1]],
+		classic: [['LEFT', -2, 1], ['LEFT', -3.5, 1]],
+		polestar: [['LEFT', 0, 1], ['LEFT', 0, 1]],
+		bare: ['CENTER', 0, -3.5, 1],
+	});
+});

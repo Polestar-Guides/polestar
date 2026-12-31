@@ -127,10 +127,19 @@ ns.UI.GuideFrame.Part(function(GF)
 		return slim() and max(SLIM_CLOSE_REST, rest) or rest
 	end
 	GF.TabCloseRest = closeRest
+	-- The glyph at the tab's left, or centred in a bare tab, on the middle of
+	-- its tab's art (psIconY: GF.PaintTab).
+	function GF.PlaceTabIcon(b)
+		local at = b.psIconBare and "CENTER" or "LEFT"
+		b.Icon:ClearAllPoints()
+		b.Icon:SetPoint(at, b, at, b.psIconBare and 0 or 9, b.psIconY or 0)
+	end
 	local function layoutTab(b)
 		local bare = not b.psActive and b:GetWidth() < TAB_BARE_W
-		b.Icon:ClearAllPoints()
-		if bare then b.Icon:SetPoint("CENTER", b, "CENTER", 0, 0) else b.Icon:SetPoint("LEFT", b, "LEFT", 9, 0) end
+		if bare ~= (b.psIconBare or false) then
+			b.psIconBare = bare
+			GF.PlaceTabIcon(b)
+		end
 		b.Close:SetShown(not bare)
 		-- A skin whose tab outline stands in from the tab's sides (WoW Forever's,
 		-- metric guideTabInset) keeps the close button and the text inside it.
