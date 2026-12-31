@@ -418,6 +418,14 @@
    ]
   },
   {
+   "id": "gear.rollAdvice",
+   "kind": "toggle",
+   "label": "Need or Greed on loot rolls",
+   "at": [
+    "Questing > Rewards & gear > Gear advice"
+   ]
+  },
+  {
    "id": "gear.tooltip",
    "kind": "toggle",
    "label": "Tooltip comparison",
@@ -1174,6 +1182,14 @@
    "id": "party.panel",
    "kind": "toggle",
    "label": "Party panel",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
+   "id": "party.rollResults",
+   "kind": "toggle",
+   "label": "Show who won loot rolls",
    "at": [
     "Questing > Quests > Group"
    ]

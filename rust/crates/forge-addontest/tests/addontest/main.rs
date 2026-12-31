@@ -275,6 +275,10 @@ mod gear;
 mod gear_bags;
 #[path = "gear-flbis.rs"]
 mod gear_flbis;
+#[path = "gear-roll.rs"]
+mod gear_roll;
+#[path = "gear-roll-results.rs"]
+mod gear_roll_results;
 #[path = "gear-upgrades.rs"]
 mod gear_upgrades;
 #[path = "guide-end-quests.rs"]

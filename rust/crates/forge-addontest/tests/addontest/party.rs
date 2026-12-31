@@ -615,6 +615,7 @@ emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Pol
 			"Questing/Group/party.show",
 			"Questing/Group/party.waitForGroup",
 			"Questing/Group/party.lootNeeds",
+			"Questing/Group/party.rollResults",
 			"Questing/Group/party.panel",
 			// What Polestar says in party chat has its own section; your own lines and the Polestar-only quiet under
 			// the objectives' switch, the loot's after them.
