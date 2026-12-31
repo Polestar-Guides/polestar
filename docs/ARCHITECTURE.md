@@ -8302,6 +8302,8 @@ Polestar.Party.EncodePos(pos) / DecodePos(text)  -- "1P|<live step>|<Polestar ve
 Polestar.Party.EncodeUnit(u) / DecodeUnit(text)  -- "2U|<level>|<XP %>|<class id>|<race id>|<Polestar version>" (0.3.6 and older: no version); later fields ignored
 Polestar.Party.EncodeDone(ids) / DecodeDone(text)  -- "2D|<quest>,<quest>,...": quests handed in around the live step -> { [q] = true }
 Polestar.Party.EncodeRest(left) / DecodeRest(text)  -- "2B|<seconds left>", "2B|*" (on, no end), "2B|0" (ended) -> seconds | true | false; later fields ignored
+Polestar.Party.EncodeRoll(item, gain) / DecodeRoll(text)  -- "2R|<item id>:<random suffix>|<gain %, or e>": the item up for a roll is an upgrade for the sender; later fields ignored
+Polestar.Party.SendRoll(link, gain) -> true | false (refused) | nil (nobody to tell); RollGains(link) -> { { name, unit, gain }, ... }; RollSize(gain); ForgetRoll(link)  -- UI/PartyLoot.lua
 Polestar.Party.EncodeAt(pos, request) / DecodeAt(text)  -- "2P|<step key>|<guide id>" (where you are), "2G|" (sync request) -> at, request
 Polestar.Party.EncodeAnswer(code) / DecodeAnswer(text)  -- "2A|<y|n|x|=>": accepted, declined, cannot, already there
 Polestar.Party.EncodeWhy(code) / DecodeWhy(text)  -- "2X|<g|c|s>" before a "2A|x": no such guide shown, not for the character, no such step
@@ -8813,6 +8815,40 @@ Polestar.Gear.SellPrice(link) -> copper | nil
 - `/polestar gear` prints live ForeverLevelingBiS connection status (or
   recommends installing ForeverLevelingBiS / Polesim when absent);
   `/polestar gear <item link>` compares the link via ForeverLevelingBiS.
+
+### Need or Greed on a loot roll — Gear/Roll.lua
+
+```lua
+Polestar.Gear.RollAdvice(link, canNeed) -> pick ("need" | "greed"), why, gain (percent | "e") | nil
+Polestar.UI.PartyLoot.CardFor(link, canNeed) -> { link, pick, why, gain } | nil, your gain   -- what the card says; Cards(): those shown
+Polestar.UI.LootCard.New(parent) -> card; Set(card, d, width) -> its height
+```
+
+- `UI/PartyLoot.lua` shows a card per roll under the game's roll window
+  (`UI/LootCard.lua`; docs/DESIGN.md, "The Loot Roll Card"), above the lines
+  on what a party member still needs, on `START_LOOT_ROLL` with
+  `gear.rollAdvice` on (`gear.enabled` too, not in Lite mode), party sync or
+  not, until `CANCEL_LOOT_ROLL` or the roll's time runs out. It only shows:
+  nothing rolls, passes or confirms.
+- **Need** on an upgrade by ForeverLevelingBiS (`Gear.IsUpgrade`, so
+  `gear.minUpgrade` counts) or a piece for an empty slot.
+- **Greed** on what is no upgrade, what is worn already, what the class can
+  never wear, an upgrade for a later level, and what the game offers no Need
+  on (`GetLootRollItemInfo`).
+- **The party** (party sync): an upgrade goes out once per roll as "2R|"
+  (`party.share`; tried again every 3 s while the roll is up if the client
+  refuses it). With `party.show`, a member who gains more than you turns your
+  answer to Greed, "Best for Ana +62%", so that they win it; when you gain the
+  most it stays Need, "Best for you" ("Also good for Ana" within 5 points,
+  which count as the same). Each gain is the member's own ForeverLevelingBiS's share of what they wear: a
+  hint across classes. Kept 180 s at most, or until the roll ends;
+  `PARTY_ROLL` redraws. With no answer of your own the card names them
+  without a chip.
+- No card where there is nothing useful to say: an item without a score,
+  anything wearable without ForeverLevelingBiS, one whose skill the character
+  may still learn, items nobody wears, profession tools, fishing poles and
+  items a quest in the log hands over. While item data or a score is on its
+  way there is none either; `GEAR_UPDATED` works out every open roll again.
 
 ### Bag upgrade arrows — Gear/Bags.lua
 
