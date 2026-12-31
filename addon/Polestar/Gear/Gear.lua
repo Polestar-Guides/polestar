@@ -142,6 +142,7 @@ ns.RegisterDefaults("gear", {
 	rewards = true,
 	pickTooltip = true, -- "Best pick" on quest reward items' tooltips
 	bagArrows = true, -- the upgrade arrow on bag items (Bags.lua)
+	rollAdvice = true, -- Need or Greed on a loot roll (Roll.lua)
 	hideForPawn = false, -- no bag arrows while Pawn is installed (it draws its own)
 	useFlbis = true, -- ForeverLevelingBiS's answers while it is installed (FLB.lua)
 	minUpgrade = 1, -- percent
