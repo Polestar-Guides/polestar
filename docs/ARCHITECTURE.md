@@ -4013,6 +4013,7 @@ Step view (render-ready; the UI never re-derives status):
       -- A collect's compiled source (GUIDE_FORMAT "What the compiler fills
       -- in"): enemy = an NPC not of the character's faction.
       source = { name, kind = "npc" | "object", rank, enemy } | nil,
+      fromId = nil, fromAlsoId = nil, fromKind = nil,   -- that source's ids and kind
       -- The compiled `group` (group content), shown as the goal's group line.
       party = { kind = "elite" | "dungeon" | "raid" | "group", rank, name, size } | nil,
       -- The reading flow (below): starterOf, starter, folded, header.
@@ -12822,7 +12823,8 @@ over this area: 39 spots  ·  drops 20%", or "Drops 20%" as the line's first
 part. The goal's own line and its count are left alone, so the chance never
 reads as progress. It shows wherever that line does: the guide window's rows
 (in every layout), "while here" rows, the step list and the row tooltips. A
-done or skipped goal has none. An item-starter row (`UI.ReadingGoal`, "Kill
+done or skipped goal has none, nor does one whose item comes out of an object
+(`fromKind`). An item-starter row (`UI.ReadingGoal`, "Kill
 Shadumbra for Shadumbra's Head") is such a collect goal, so it has one until
 the item is in the bags.
 
@@ -12830,7 +12832,8 @@ The number comes from `QuestDB.DropChanceRange(item, goal.fromId)`: the goal's
 own mob when the item lists it, else the lowest and highest chance over the
 listed droppers the data places (`QuestDB.HasSpawns`; an unknown 0 left out).
 A goal naming a second mob (`fromAlsoId`) that the item lists too gives the
-range over the two. `QuestDB.ChanceText` writes it ("20%", "5–40%", "0.25%");
+range over the two; one that reads "A, B or 3 more" (`fromMore`) keeps the
+range over all. `QuestDB.ChanceText` writes it ("20%", "5–40%", "0.25%");
 the quest tooltips use it as well. It needs the quest database running.
 
 It has its own switch, `ui.goalDropChance` (Guide window > Parts > Step text,

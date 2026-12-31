@@ -9731,6 +9731,10 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 		-- A collect's source (compiled `from`); `inText`: the goal's text
 		-- already names it.
 		source = src,
+		-- That source's ids and kind, for its drop chance (UI.GoalDropChance);
+		-- some goals made in the addon name their object in `object` (Dungeons/Pickup.lua).
+		fromId = goal.fromId, fromAlsoId = goal.fromAlsoId,
+		fromKind = goal.fromKind or (goal.t == "collect" and goal.object and "object") or nil,
 		-- A material's counts, way and price (Own.materialView).
 		materials = Own.materialView(goal, status),
 	}
