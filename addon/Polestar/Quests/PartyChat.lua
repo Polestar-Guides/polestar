@@ -2,6 +2,8 @@
 -- the party sees, Polestar or not, each starting with a star marker:
 --   "{rt1} Polestar: [Plagued Lands] Plagued Hide 5/5, Rabid Wolves 8/8"
 --   "{rt1} Polestar: [Plagued Lands] is ready to turn in"
+--   "{rt1} Polestar: accepted [Plagued Lands], [Cleansing the Eye]"
+--   "{rt1} Polestar: turned in [Plagued Lands]"
 --   "{rt1} Polestar: looted [Mysterious Letter], which starts [The Dark Iron War]"
 -- with the client's quest and item links. `{rt1}` is the chat token every
 -- client draws as the Star raid icon (ruRU sends its own star name,
@@ -9,11 +11,17 @@
 -- only inside real links: the server rewrites plain ones. Group play's hidden
 -- addon messages (Quests/Party.lua) are separate and never reach chat.
 --
--- Rules: settings party.chat (objectives and ready quests) and party.chatLoot
--- (a looted item that starts a quest), both on unless the player turned them
--- off; a party or an instance group only, never solo or in a raid; only the
--- QUEST_LOG_UPDATE, PLAYER_ENTERING_WORLD and CHAT_MSG_LOOT listeners while
--- in one. Objectives of one quest finished within BATCH seconds go out as one
+-- Rules: settings party.chat (objectives and ready quests), party.chatQuests
+-- (quests accepted and turned in) and party.chatLoot (a looted item that
+-- starts a quest), all on unless the player turned them off; a party or an
+-- instance group only, never solo or in a raid; only the QUEST_LOG_UPDATE,
+-- PLAYER_ENTERING_WORLD, QUEST_ACCEPTED, QUEST_TURNED_IN, QUEST_REMOVED and
+-- CHAT_MSG_LOOT listeners while in one. A quest accepted or turned in is
+-- said QUICK seconds later; those that come while a line is still going out
+-- share the next one, turn-ins first. Each is said once per party, so a
+-- repeatable hand-in does not fill the chat; a quest abandoned is said again
+-- when it is taken again. Objectives of one quest finished within BATCH
+-- seconds go out as one
 -- line; the read in which the quest becomes ready gives the ready line alone,
 -- and drops the objectives still waiting. Each objective and each quest is
 -- said at most once while the quest stays in the log: a count that drops and
@@ -51,14 +59,15 @@ local SETTLE = 5 -- seconds in which reads only learn the log
 local BATCH = 3 -- seconds a quest's finished objectives wait for more of it
 local GAP = 1.5 -- seconds between two lines
 local LOCK_RETRY = 2 -- seconds between looks while chat is locked
+local QUICK = 0.5 -- seconds a quest accepted or turned in waits for more
 local MAX_AGE = 120 -- seconds a line may wait
 local MAX_QUEUE = 5
 local MAX_BYTES = 255 -- the most a chat message carries
 local ELLIPSIS = "\226\128\166"
 PartyChat.MAX_BYTES = MAX_BYTES
 
-local live = false -- in a party with party.chat or party.chatLoot on
-local logLive, lootLive = false, false -- the log and loot listeners registered
+local live = false -- in a party with one of the settings on
+local logLive, questLive, lootLive = false, false, false -- the log, accept and turn-in, and loot listeners registered
 local state = {} -- quest id -> { done = { [objective index] = true }, ready = bool }
 local batches = {} -- quest id -> { objective text, ... } waiting BATCH seconds
 local queue = {} -- { text, at } lines waiting to go out
@@ -272,6 +281,84 @@ local function settle()
 end
 
 ---------------------------------------------------------------------------
+-- Quests accepted and turned in
+---------------------------------------------------------------------------
+
+local moved = {} -- { { q, kind = "accept" or "turnin", link }, ... } waiting for more
+local movedSaid = {} -- kind .. quest id -> true: said in this party
+local movedPending = false
+
+-- `texts` joined into as few lines of `fmt` as MAX_BYTES allows.
+function PartyChat.ListLines(fmt, texts)
+	local sep = LC("party chat", ", ")
+	local room = MAX_BYTES - #marker() - #fmt:format("")
+	local out, cur = {}, nil
+	for _, t in ipairs(texts) do
+		if cur and #cur + #sep + #t <= room then
+			cur = cur .. sep .. t
+		else
+			if cur then out[#out + 1] = fmt:format(cur) end
+			cur = #t <= room and t or nil
+		end
+	end
+	if cur then out[#out + 1] = fmt:format(cur) end
+	return out
+end
+
+local function flushMoved()
+	movedPending = false
+	if not questLive then return end
+	-- A line waiting, or one just sent: these would only queue behind it, so
+	-- they wait here and go out together.
+	local wait = queue[1] and QUICK or lastSentAt and lastSentAt + GAP - GetTime() or 0
+	if wait > 0 and #moved > 0 then
+		movedPending = true
+		ns.After(wait, flushMoved)
+		return
+	end
+	local list = moved
+	moved = {}
+	local C, texts = ns.Compat, { accept = {}, turnin = {} }
+	for _, e in ipairs(list) do
+		-- One accepted and dropped again meanwhile says nothing; one accepted
+		-- and handed in at once says only that it was turned in.
+		local gone = e.kind == "accept" and not C.IsOnQuest(e.q)
+		local text = not gone and (e.link or ns.QuestChatText(e.q))
+		if text then
+			movedSaid[e.kind .. e.q] = true
+			texts[e.kind][#texts[e.kind] + 1] = text
+		end
+	end
+	for _, line in ipairs(PartyChat.ListLines(L["turned in %s"], texts.turnin)) do say(line) end
+	for _, line in ipairs(PartyChat.ListLines(L["accepted %s"], texts.accept)) do say(line) end
+end
+
+local function onMoved(event, a, b)
+	-- QUEST_ACCEPTED carries the quest id alone, or after its log index.
+	local kind = event == "QUEST_TURNED_IN" and "turnin" or "accept"
+	local q = kind == "accept" and type(b) == "number" and b > 0 and b or a
+	if not questLive or type(q) ~= "number" or ns.Compat.IsSecret(q) or movedSaid[kind .. q] then return end
+	for _, e in ipairs(moved) do
+		if e.q == q and e.kind == kind then return end
+	end
+	-- A quest handed in leaves the log, and its link with it: read it now.
+	moved[#moved + 1] = { q = q, kind = kind, link = kind == "turnin" and ns.QuestChatText(q) or nil }
+	if movedPending then return end
+	movedPending = true
+	ns.After(QUICK, flushMoved)
+end
+
+-- A quest abandoned is news again when it is taken again. One handed in is
+-- not: a repeatable stays said (movedSaid, or its turn-in still waiting).
+local function onRemoved(_, q)
+	if type(q) ~= "number" or ns.Compat.IsSecret(q) or movedSaid["turnin" .. q] then return end
+	for _, e in ipairs(moved) do
+		if e.q == q and e.kind == "turnin" then return end
+	end
+	movedSaid["accept" .. q] = nil
+end
+
+---------------------------------------------------------------------------
 -- Loot that starts a quest
 ---------------------------------------------------------------------------
 
@@ -334,7 +421,8 @@ end
 local function apply()
 	local lite = ns.LiteMode and ns.LiteMode()
 	local chat, loot = not lite and ns.Get("party.chat") and true or false, not lite and ns.Get("party.chatLoot") and true or false
-	local enabled = chat or loot
+	local quests = not lite and ns.Get("party.chatQuests") and true or false
+	local enabled = chat or loot or quests
 	if enabled then
 		ns.RegisterEvent("GROUP_ROSTER_UPDATE", apply)
 		ns.RegisterEvent("GROUP_LEFT", apply)
@@ -357,6 +445,14 @@ local function apply()
 			ns.UnregisterEvent("PLAYER_ENTERING_WORLD", settle)
 			state, batches = {}, {}
 		end
+	end
+	if (on and quests) ~= questLive then
+		questLive = on and quests
+		local set = questLive and ns.RegisterEvent or ns.UnregisterEvent
+		set("QUEST_ACCEPTED", onMoved)
+		set("QUEST_TURNED_IN", onMoved)
+		set("QUEST_REMOVED", onRemoved)
+		moved, movedSaid = {}, {}
 	end
 	if wantLoot ~= lootLive then
 		lootLive = wantLoot

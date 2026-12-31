@@ -106,6 +106,14 @@ return {
 		end },
 		["party.chat"] = finish,
 		["party.chatOnlyNeeded"] = finish,
+		-- Taking a quest: said in party chat.
+		["party.chatQuests"] = function()
+			n = n + 1
+			local before = #p.chat
+			w.accept(7800 + n, { { text = "Large Candle: 0/8", numRequired = 8 } }, "Kobold Candles " .. n)
+			stub.advance(6)
+			return #p.chat - before
+		end,
 		-- Looting an item that starts a quest (the database's word): said in party chat.
 		["party.chatLoot"] = function()
 			n = n + 1

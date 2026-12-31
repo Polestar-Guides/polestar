@@ -8359,7 +8359,7 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   first name alone moves to it) and the instance log, and the Recorder
   scrubs it.
 - Settings (Questing → Quests → Group): `party.share`, `party.show`,
-  `party.waitForGroup`, `party.lootNeeds`, `party.chat` and `party.chatLoot`
+  `party.waitForGroup`, `party.lootNeeds`, `party.chat`, `party.chatQuests` and `party.chatLoot`
   (Quests/PartyChat.lua, below, with its `party.chatEcho`,
   `party.chatHideOthers` and `party.chatOnlyNeeded`, off by default) and
   `party.panel` on by default (the panel opens by itself once a
@@ -8517,6 +8517,8 @@ asks Party.lua only whether every member runs Polestar.
     of the log's text, then the counts), joined by `LC("party chat", ", ")`:
     `[Plagued Lands] Plagued Hide 5/5, Rabid Wolves 8/8`.
   - `L["%s is ready to turn in"]` with the quest's link.
+  - `L["accepted %s"]` and `L["turned in %s"]` with the quests' links, as
+    many as fit a line (`PartyChat.ListLines`), the rest on the next.
   - `L["looted %s, which starts %s"]` with the item's link from the client's
     `CHAT_MSG_LOOT` line for your loot (`LOOT_ITEM_SELF_MULTIPLE`,
     `LOOT_ITEM_SELF` made into patterns) and the quest's link: the first
@@ -8538,15 +8540,23 @@ asks Party.lua only whether every member runs Polestar.
   `INSTANCE_CHAT` in an instance group
   (`IsInGroup(LE_PARTY_CATEGORY_INSTANCE)`), else `PARTY`; never solo or in
   a raid.
-- Settings `party.chat` (objectives and ready quests) and `party.chatLoot`
-  (the loot line), on by default. With either on, `GROUP_ROSTER_UPDATE` and
+- Settings `party.chat` (objectives and ready quests), `party.chatQuests`
+  (quests accepted and turned in) and `party.chatLoot` (the loot line), on by
+  default. With any on, `GROUP_ROSTER_UPDATE` and
   `GROUP_LEFT` are registered; in a party also, for `party.chat`,
   `QUEST_LOG_UPDATE` (one read 0.5 s after a burst) and
-  `PLAYER_ENTERING_WORLD`, and for `party.chatLoot` `CHAT_MSG_LOOT`. Leaving
+  `PLAYER_ENTERING_WORLD`, for `party.chatQuests` `QUEST_ACCEPTED`,
+  `QUEST_TURNED_IN` and `QUEST_REMOVED`, and for `party.chatLoot`
+  `CHAT_MSG_LOOT`. Leaving
   the party drops what it knew and any line waiting. `party.chatOnlyNeeded`
   (off): while `Party.AllRunPolestar()` (every member online has spoken
   Polestar; never with sharing and showing both off, which hear nobody) the
   lines waiting are dropped instead of sent.
+- A quest accepted or turned in goes out 0.5 s later; while a line waits or
+  one went out within 1.5 s, more of them gather and go out together,
+  turn-ins first. Each is said once per party, so a repeatable hand-in does
+  not fill the chat. An abandon says nothing, and the quest is said again
+  when it is taken again (`QUEST_REMOVED` with no turn-in said or waiting).
 - A read walks the log (`C_QuestLog.GetInfo`, `Compat.GetQuestObjectives`)
   and keeps per quest which objectives are `finished` (the client's verdict:
   Forever can report 1/1 on one not done yet) and whether
