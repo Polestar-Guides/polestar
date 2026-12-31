@@ -1222,7 +1222,7 @@ function Dungeons.HandIn(key)
 	local done, pickupId = pickupDone(key)
 	local gid, reason = Lk.Guide(KIND, key)
 	if not gid and reason == "tabs" and done then
-		-- Six tabs: the finished pick-up guide gives up its tab first.
+		-- No room for a tab: the finished pick-up guide gives up its tab first.
 		E.CloseTab(done, true)
 		gid, reason = Lk.Guide(KIND, key)
 		if not gid then return gid, reason end

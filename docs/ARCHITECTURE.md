@@ -3947,7 +3947,7 @@ Polestar.Engine.SelectTab(index)
 Polestar.Engine.MoveTab(from, to)
 ```
 
-Up to 6 tabs per character, persisted as `CharState().tabs = { guideId, ... }` and
+Up to 8 tabs per character (`Engine.MAX_TABS`), persisted as `CharState().tabs = { guideId, ... }` and
 `CharState().activeTab`. Every single-guide call above (`GetGuide`, `SetGuide`,
 `GetStepIndex`, `GetStepView`, `Next`, ..., `GetWaypoint`, `GetProgress`) acts
 on the **active** tab; `SetGuide(id)` replaces the active tab's guide (opening a
@@ -10256,8 +10256,8 @@ Polestar.Lookup.AcceptPre(goal, quest) -> goal         -- the accept with the qu
   learn, craft at the profession's trainer), reputation (rep, then buy from
   the quartermaster). It is registered in pack `lookup`, category `Lookup`, id
   `lookup/<kind>/<id>`, never saved, and opened in a new tab
-  (`Engine.OpenTab`; with six tabs open nil, `"tabs"`, and the caller says
-  "Six tabs is the limit": the active tab is never replaced); a saved tab
+  (`Engine.OpenTab`; with eight tabs open nil, `"tabs"`, and the caller says
+  "Eight tabs is the limit": the active tab is never replaced); a saved tab
   holding one is rebuilt at `ADDON_LOADED`.
   A mount (`Lookup.IsMount`: the Codex's `mount` kind, items teaching a spell
   of the client's Mount table; the one test of "is it a mount") is never built
@@ -10939,7 +10939,7 @@ the last step lists the rest as notes ("Not finished yet: …", "Turned in
 inside the dungeon: …"). Nothing routable: nil, "nothing", and
 `Dungeons.HandinText(plan)` says why in one line. `Dungeons.HandIn` puts the
 guide in the tab of the dungeon's pick-up guide when that one is finished or
-at its last step (its job ends at the entrance; with six tabs open that tab
+at its last step (its job ends at the entrance; with eight tabs open that tab
 is closed first to make room), else in a new tab. A
 finished pick-up guide's "Guide complete" panel (UI/GuideFrame.lua) offers
 "Hand in the quests" while the dungeon has quests in the log. Its way in (the

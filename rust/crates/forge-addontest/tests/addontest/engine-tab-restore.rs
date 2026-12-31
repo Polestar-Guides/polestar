@@ -28,7 +28,7 @@ Polestar.RegisterGuide({ id = "test/route", pack = "test", title = "Goldshire", 
 	{ goals = { { t = "goto", map = 1429, x = 48, y = 68 } } },
 	{ goals = { { t = "goto", map = 1429, x = 50, y = 70 } } },
 } })
-for i = 1, 5 do
+for i = 1, 7 do
 	Polestar.RegisterGuide({ id = "test/f" .. i, pack = "test", title = "Filler " .. i, category = "Exploration", minLevel = 1, maxLevel = 60, steps = {
 		{ goals = { { t = "level", level = 60 } } },
 	} })
@@ -202,7 +202,7 @@ fn a_route_option_changed_for_another_is_closed_and_choosing_it_again_restores_i
 }
 
 #[test]
-fn a_tab_polestar_closes_itself_is_not_kept_and_six_tabs_leave_no_room_to_reopen() {
+fn a_tab_polestar_closes_itself_is_not_kept_and_eight_tabs_leave_no_room_to_reopen() {
 	let out = run(
 		None,
 		r#"
@@ -214,13 +214,13 @@ fn a_tab_polestar_closes_itself_is_not_kept_and_six_tabs_leave_no_room_to_reopen
 		r.quiet = { list = closedIds(), fired = fired, pin = PolestarCharDB.pins and PolestarCharDB.pins["test/route"] or false }
 		E.OpenTab("test/route"); flush()
 		E.CloseTab(at("test/route")); flush()
-		for i = 1, 5 do E.OpenTab("test/f" .. i); flush() end
+		for i = 1, 7 do E.OpenTab("test/f" .. i); flush() end
 		r.full = { n = #E.GetTabs(), reopen = E.ReopenClosedTab() or false, list = closedIds() }
 		emit(r)
 	"#,
 	);
 	assert_eq!(out["quiet"], json!({ "list": {}, "fired": 0, "pin": false }));
-	assert_eq!(out["full"], json!({ "n": 6, "reopen": false, "list": ["test/route"] }));
+	assert_eq!(out["full"], json!({ "n": 8, "reopen": false, "list": ["test/route"] }));
 }
 
 // The full addon: the tab strip's close button closes the route; the window offers "Closed Goldshire" with

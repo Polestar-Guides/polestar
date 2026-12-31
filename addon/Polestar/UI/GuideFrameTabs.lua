@@ -114,6 +114,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	local TAB_RANGE_GAP = 4
 	local TAB_TITLE_MIN = 36 -- a few letters and the ellipsis
 	local TAB_CLOSE_PAD = 20
+	-- Narrower than this, a resting tab has no room for its glyph and its close
+	-- side by side (seven or eight tabs in a narrow window): the glyph alone,
+	-- centred. A middle-click or the tab's menu closes it.
+	local TAB_BARE_W = 30
 	-- The close button at rest: faint, so players find it; in full under the
 	-- pointer (a skin's guideTabCloseRest). The slim strip's smaller glyph
 	-- rests stronger, so it still reads as a close.
@@ -123,7 +127,20 @@ ns.UI.GuideFrame.Part(function(GF)
 		return slim() and max(SLIM_CLOSE_REST, rest) or rest
 	end
 	GF.TabCloseRest = closeRest
+	-- The glyph at the tab's left, or centred in a bare tab, on the middle of
+	-- its tab's art (psIconY: GF.PaintTab).
+	function GF.PlaceTabIcon(b)
+		local at = b.psIconBare and "CENTER" or "LEFT"
+		b.Icon:ClearAllPoints()
+		b.Icon:SetPoint(at, b, at, b.psIconBare and 0 or 9, b.psIconY or 0)
+	end
 	local function layoutTab(b)
+		local bare = not b.psActive and b:GetWidth() < TAB_BARE_W
+		if bare ~= (b.psIconBare or false) then
+			b.psIconBare = bare
+			GF.PlaceTabIcon(b)
+		end
+		b.Close:SetShown(not bare)
 		-- A skin whose tab outline stands in from the tab's sides (WoW Forever's,
 		-- metric guideTabInset) keeps the close button and the text inside it.
 		local room = b:GetWidth() - TAB_TEXT_X - Theme.Metric("guideTabClosePad", TAB_CLOSE_PAD) - Theme.Metric("guideTabInset", 0)
@@ -290,9 +307,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 2, tabH / 2)
 		end
-		local full = n >= 6
+		local E = Engine()
+		local full = n >= (E and E.MAX_TABS or 8)
 		W.SetIconState(strip.Add, false, not full)
-		strip.Add.psTip = full and L["Six tabs is the limit"] or L["Open a guide in a new tab"]
+		strip.Add.psTip = full and L["Eight tabs is the limit"] or L["Open a guide in a new tab"]
 	end
 
 	-- The open tabs as menu entries: each guide with its levels, the one in
@@ -314,7 +332,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if active and tabs and tabs[active] then
 			items[#items + 1] = { text = L["Close tab"], icon = "close", disabled = not E.CloseTab, onClick = function() E.CloseTab(active) end }
 		end
-		items[#items + 1] = { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab) or n >= (E.MAX_TABS or 6),
+		items[#items + 1] = { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab) or n >= (E.MAX_TABS or 8),
 			onClick = function() UI.ShowPicker({ newTab = true }) end }
 		local reopen = GF.ReopenItem and GF.ReopenItem()
 		if reopen then items[#items + 1] = reopen end

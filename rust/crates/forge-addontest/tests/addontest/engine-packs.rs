@@ -14,7 +14,7 @@ const STEPS: &str = r#"steps = { { goals = { { t = "level", level = 50 } } }, { 
 
 const TEST_GUIDES: &str = r#"
 ${TEST_PACK}
-for i = 1, 8 do
+for i = 1, 9 do
 	Polestar.RegisterGuide({ id = "test/" .. i, pack = "test", title = "T" .. i, category = "Exploration", ${STEPS} })
 end
 Polestar.RegisterGuide({ id = "test/x", pack = "test", title = "X", category = "Exploration", ${STEPS} })
@@ -142,25 +142,25 @@ fn switching_a_pack_off_closes_its_tabs_and_keeps_them_saved_on_again_they_retur
 fn saved_absent_tabs_never_take_an_open_tab_s_place_and_at_most_max_tabs_of_them_are_kept_newest_first() {
 	let out = run(
 		false,
-		Some(r#"PolestarCharDB = { schema = 1, tabs = { "test/1", "test/2", "test/3", "test/4", "test/5", "gone/1", "gone/2" }, activeTab = 1 }"#),
+		Some(r#"PolestarCharDB = { schema = 1, tabs = { "test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "gone/1", "gone/2" }, activeTab = 1 }"#),
 		r#"
 			local r = { max = E.MAX_TABS, login = ids().tabs }
-			r.sixth = E.OpenTab("test/6") or false
-			r.seventh = E.OpenTab("test/7") or false
+			r.eighth = E.OpenTab("test/8") or false
+			r.ninth = E.OpenTab("test/9") or false
 			r.saved = PolestarCharDB.tabs
 			emit(r)
 		"#,
 	);
-	assert_eq!(out["max"], 6);
-	assert_eq!(out["login"], json!(["test/1", "test/2", "test/3", "test/4", "test/5"]));
-	assert_eq!(out["sixth"], 6, "five open tabs and two absent ones: a sixth still opens");
-	assert_eq!(out["seventh"], false, "six open tabs: full, as before");
-	assert_eq!(out["saved"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "gone/1", "gone/2"]));
+	assert_eq!(out["max"], 8);
+	assert_eq!(out["login"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7"]));
+	assert_eq!(out["eighth"], 8, "seven open tabs and two absent ones: an eighth still opens");
+	assert_eq!(out["ninth"], false, "eight open tabs: full, as before");
+	assert_eq!(out["saved"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "test/8", "gone/1", "gone/2"]));
 
 	let many = (1..=9).map(|i| format!("\"gone/{i}\"")).collect::<Vec<_>>().join(", ");
 	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ \"test/1\", {many} }}, activeTab = 1 }}");
 	let kept = run(false, Some(&saved), r#"E.OpenTab("test/2", false); emit(PolestarCharDB.tabs)"#);
-	assert_eq!(kept, json!(["test/1", "test/2", "gone/4", "gone/5", "gone/6", "gone/7", "gone/8", "gone/9"]));
+	assert_eq!(kept, json!(["test/1", "test/2", "gone/2", "gone/3", "gone/4", "gone/5", "gone/6", "gone/7", "gone/8", "gone/9"]));
 }
 
 #[test]
@@ -170,9 +170,9 @@ fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stay
 			Polestar.RegisterPack({ addon = "ZedAddon", id = "zed", format = 1, title = "Zed", author = "Z", version = "1", license = "MIT" })
 			Polestar.RegisterGuide({ id = "zed/a", pack = "zed", title = "Z", category = "Exploration", ${STEPS} })
 			local G = Polestar.Guides
-			E.OpenTab("joe/a"); for i = 1, 5 do E.OpenTab("test/" .. i) end
+			E.OpenTab("joe/a"); for i = 1, 7 do E.OpenTab("test/" .. i) end
 			G.SetPackShown("joe", false); flush()
-			E.OpenTab("test/6"); flush()
+			E.OpenTab("test/8"); flush()
 			G.SetPackShown("joe", true); flush()
 			local r = { full = ids().tabs, savedFull = PolestarCharDB.tabs }
 			E.SetGuide("joe/a"); flush()
@@ -187,8 +187,8 @@ fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stay
 		"#,
 	);
 	let out = run(true, None, &script);
-	assert_eq!(out["full"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6"]), "full strip: joe/a stays absent");
-	assert_eq!(out["savedFull"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "joe/a"]));
+	assert_eq!(out["full"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "test/8"]), "full strip: joe/a stays absent");
+	assert_eq!(out["savedFull"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "test/7", "test/8", "joe/a"]));
 	assert!(has(&out["set"], "joe/a"), "{}", joined(&out["set"]));
 	assert_eq!(out["savedSet"].as_array().unwrap().iter().filter(|id| id.as_str() == Some("joe/a")).count(), 1);
 	assert!(!has(&out["closed"], "joe/a"), "{}", joined(&out["closed"]));

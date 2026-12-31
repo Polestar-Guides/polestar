@@ -14,7 +14,7 @@ Goals tick off when the game confirms them: quests taken and handed in, kills, l
 
 ![Northshire Abbey on a new Human: Deputy Willem, Marshal McBride and Eagan Peltskinner one after another, each folding into a done line as their quests are taken and handed in, until the step moves on to the wolves](https://raw.githubusercontent.com/fitzforge/polestar/next/docs/curseforge/media/guide-hub.gif)
 
-Skip a quest with undo, look ahead without losing your place, keep up to six guides open in tabs, and choose a standard, compact or transparent window. Every window answers a gamepad.
+Skip a quest with undo, look ahead without losing your place, keep up to eight guides open in tabs, and choose a standard, compact or transparent window. Every window answers a gamepad.
 
 ## While you're here
 

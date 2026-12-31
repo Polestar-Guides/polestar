@@ -1205,7 +1205,7 @@ fn every_rail_label_shows_on_the_hub_s_first_show_and_on_the_way_back_from_optio
 
 // Fitz's 0.4.4 probe: "Open in new tab" took 312 ms of one frame. The tab change it makes (TABS_CHANGED,
 // GUIDE_CHANGED) drew the whole menu again, every card, right before the menu closed. Loading from the menu draws
-// nothing; when the menu stays open (six tabs already), it is still open and says why.
+// nothing; when the menu stays open (eight tabs already), it is still open and says why.
 #[test]
 fn loading_a_guide_from_the_menu_into_a_new_tab_closes_it_without_drawing_it_again() {
 	let out = run(r#"
@@ -1216,8 +1216,9 @@ fn loading_a_guide_from_the_menu_into_a_new_tab_closes_it_without_drawing_it_aga
 		local call = lastCall("OpenTab")
 		local r = { drew = P.shown ~= before, open = PolestarPicker:IsShown(), opened = call and call[2] }
 		for _, id in ipairs({ "forever/alliance/03-darkshore", "forever/alliance/dwarf-gnome/01-dun-morogh", "forever/professions/cooking",
-			"forever/professions/first-aid", "forever/alliance/nightelf/01-teldrassil", "forever/exploration/eastern-kingdoms-1-30" }) do
-			if #Polestar.Engine.GetTabs() < 6 then Polestar.Engine.OpenTab(id, false) end
+			"forever/professions/first-aid", "forever/alliance/nightelf/01-teldrassil", "forever/exploration/eastern-kingdoms-1-30",
+			uistub.tailoring, uistub.stormwindRep }) do
+			if #Polestar.Engine.GetTabs() < 8 then Polestar.Engine.OpenTab(id, false) end
 		end
 		r.tabs = #Polestar.Engine.GetTabs()
 		UI.ShowPicker({ newTab = true })
@@ -1229,6 +1230,6 @@ fn loading_a_guide_from_the_menu_into_a_new_tab_closes_it_without_drawing_it_aga
 	assert_eq!(out["opened"], "forever/alliance/02-westfall", "the guide opens in a new tab: {out}");
 	assert_eq!(out["open"], false, "the menu closes: {out}");
 	assert_eq!(out["drew"], false, "the menu is not drawn again for the tab it opened: {out}");
-	assert_eq!(out["tabs"], 6, "six tabs open: {out}");
-	assert_eq!(out["full"]["open"], true, "with six tabs open the menu stays open: {out}");
+	assert_eq!(out["tabs"], 8, "eight tabs open: {out}");
+	assert_eq!(out["full"]["open"], true, "with eight tabs open the menu stays open: {out}");
 }

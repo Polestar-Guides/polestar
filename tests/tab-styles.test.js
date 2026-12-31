@@ -614,11 +614,11 @@ test('the side strip cut first made after the transparent style keeps the left l
 // floating tile on curated skins where the strip container is bare; window /
 // kit backing on House and Game skins; individual window-painted tab on edge
 // in every skin) and a high-contrast + glyph in the skin's "icon" / "iconHover"
-// colours; when six tabs are open it disables and dims to 0.35 without
+// colours; when every tab is taken it disables and dims to 0.35 without
 // lighting up on hover; in Transparent style it drops its backing cleanly.
 test('strip and edge + buttons have visible backing, icon contrast, disabled dimming, and transparent parity across skins', () => {
 	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\); draw\(\)[\s\S]*$/, `
-for i = 2, 6 do
+for i = 2, 8 do
 	Polestar.RegisterGuide({ id = "test/tabs" .. i, pack = "test", title = "Tabs " .. i, minLevel = 1, maxLevel = 20,
 		steps = { { goals = { { t = "accept", quest = 30 + i, title = "Quest " .. i } } } } })
 end
@@ -707,10 +707,10 @@ for _, skin in ipairs(SKINS) do
 		}
 	end
 end
--- Disabled state when 6 tabs are open: dimmed to 0.35 and does not brighten on hover.
+-- Disabled state when all 8 tabs are open: dimmed to 0.35 and does not brighten on hover.
 Polestar.Set("ui.skin", "celestial")
 Polestar.Set("ui.style", "standard")
-for i = 2, 6 do Polestar.Engine.OpenTab("test/tabs" .. i, false) end
+for i = 2, 8 do Polestar.Engine.OpenTab("test/tabs" .. i, false) end
 stub.advance(0.6)
 local full = {}
 for _, tabs in ipairs({ "strip", "edge" }) do
@@ -757,7 +757,7 @@ emit({ rows = res, full = full, bottomFoot = bottomFoot })`);
 		assert.equal(r.transIconAlpha, 1000, `${at}: transparent style keeps + glyph visible`);
 	}
 	for (const tabs of ['strip', 'edge']) {
-		assert.equal(out.full[tabs].disabled, true, `${tabs}: + is disabled at 6 tabs`);
+		assert.equal(out.full[tabs].disabled, true, `${tabs}: + is disabled at 8 tabs`);
 		assert.equal(out.full[tabs].restAlpha, 350, `${tabs}: + icon dims to 0.35 when full`);
 		assert.equal(out.full[tabs].hoverAlpha, 350, `${tabs}: + icon stays dimmed on hover when full`);
 		assert.equal(out.full[tabs].selfBg, true, `${tabs}: backing stays intact when full`);

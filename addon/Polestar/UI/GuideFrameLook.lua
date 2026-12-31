@@ -348,7 +348,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local kit, mid = Theme.KitTab(b, b.psActive, nil, true, b.Close, GF.BarsBottom())
 		-- The close at the skin's rest strength (a skin change while it rests).
 		if not b:IsMouseOver() then b.Close:SetAlpha(GF.TabCloseRest()) end
-		b.Icon:SetPoint("LEFT", b, "LEFT", 9, kit and mid or 0)
+		b.psIconY = kit and mid or 0
+		GF.PlaceTabIcon(b)
 		local hearth = Theme.SkinKey() == "hearth"
 		local f = rawget(b, "psFrameTex")
 		if hearth and not f then

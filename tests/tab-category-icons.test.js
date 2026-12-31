@@ -11,7 +11,7 @@ w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top 
 w.moveTo(1429, 48, 42)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.Set("behavior.suggestFrom", "test")
-local cats = { "Class", "Collectibles", "Lookup", "Leveling" } -- six tabs at most (Engine.MAX_TABS)
+local cats = { "Class", "Collectibles", "Lookup", "Leveling" } -- within the tab limit (Engine.MAX_TABS)
 for i, c in ipairs(cats) do
 	Polestar.RegisterGuide({ id = "test/g" .. i, pack = "test", title = "Guide " .. c, category = c, minLevel = 1, maxLevel = 20,
 		steps = { { goals = { { t = "accept", quest = 7 + i, title = "Quest " .. i } } } } })
