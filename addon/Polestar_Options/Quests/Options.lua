@@ -189,7 +189,7 @@ end
 if ns.Party then
 	local SEARCH = "group, party, sync, friends, together"
 	local function notShown() return not ns.Get("party.show") end
-	local function noChat() return not (ns.Get("party.chat") or ns.Get("party.chatLoot")) end
+	local function noChat() return not (ns.Get("party.chat") or ns.Get("party.chatQuests") or ns.Get("party.chatLoot")) end
 	ns.RegisterOptions({
 		page = L["Questing"], tab = L["Group"], section = L["Group"],
 		controls = {
@@ -221,6 +221,8 @@ if ns.Party then
 				help = L["Off: your party sees the lines Polestar says for you, and your chat stays clear of them."] },
 			{ kind = "toggle", key = "party.chatOnlyNeeded", label = L["Only when someone in the party doesn't have Polestar"], search = SEARCH .. ", chat, announce", disabled = noChat, child = true,
 				help = L["Nothing goes to chat while everyone in your party runs Polestar: they see your progress in their guide."] },
+			{ kind = "toggle", key = "party.chatQuests", label = L["Tell my party which quests I take and hand in"], search = SEARCH .. ", chat, announce, accept, turn in, tell",
+				help = L["A party chat line with the quest's link when you take a quest or hand one in; several at once share a line. Everyone in the party sees it, Polestar or not. Never solo or in a raid."] },
 			{ kind = "toggle", key = "party.chatLoot", label = L["Tell my party when I loot an item that starts a quest"], search = SEARCH .. ", chat, announce, loot, item, tell",
 				help = L["A party chat line with the item's link and the quest it starts."] },
 			{ kind = "toggle", key = "party.chatHideOthers", label = L["Hide other players' Polestar lines"], search = SEARCH .. ", chat, announce, hide",

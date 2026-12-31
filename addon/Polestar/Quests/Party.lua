@@ -664,13 +664,13 @@ end
 -- member's Polestar is heard; false once the player closes it (0.3.3 had it
 -- off by default and stored nothing for an untouched one, so those players
 -- get it too). panelPos: its place once dragged.
--- chat: party chat lines for finished objectives and ready quests; chatLoot:
--- for a looted item that starts a quest; chatEcho: your own lines shown to
--- you too; chatHideOthers: other players' Polestar lines hidden;
--- chatOnlyNeeded: nothing said while every member runs Polestar
--- (Quests/PartyChat.lua).
+-- chat: party chat lines for finished objectives and ready quests; chatQuests:
+-- for quests accepted and turned in; chatLoot: for a looted item that starts
+-- a quest; chatEcho: your own lines shown to you too; chatHideOthers: other
+-- players' Polestar lines hidden; chatOnlyNeeded: nothing said while every
+-- member runs Polestar (Quests/PartyChat.lua).
 ns.RegisterDefaults("party", { share = true, show = true, waitForGroup = true, lootNeeds = true, panel = true, panelPos = false, chat = true,
-	chatLoot = true, chatEcho = false, chatHideOthers = false, chatOnlyNeeded = false })
+	chatQuests = true, chatLoot = true, chatEcho = false, chatHideOthers = false, chatOnlyNeeded = false })
 
 local DEBOUNCE = 2 -- seconds after a quest log change
 local JOIN_MIN, JOIN_SPREAD = 3, 3 -- snapshot 3-6 s after the roster gains someone

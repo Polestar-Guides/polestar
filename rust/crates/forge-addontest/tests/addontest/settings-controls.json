@@ -1163,6 +1163,14 @@
    ]
   },
   {
+   "id": "party.chatQuests",
+   "kind": "toggle",
+   "label": "Tell my party which quests I take and hand in",
+   "at": [
+    "Questing > Quests > Group"
+   ]
+  },
+  {
    "id": "party.lootNeeds",
    "kind": "toggle",
    "label": "Say who still needs quest loot",

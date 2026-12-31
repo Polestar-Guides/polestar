@@ -13,7 +13,8 @@ use serde_json::{json, Value};
 
 const FILES: &[&str] = &["Core/Core.xml", "Quests/Party.lua", "Quests/PartyChat.lua", "Quests/QuestLogLink.lua"];
 const STUBS: &[&str] = &["stub_world.lua", "stub_party.lua"];
-const DEFAULTS: &str = "PolestarDB = { schema = 1 }";
+// The lines for quests accepted and turned in (party.chatQuests) are off here: tests/party-chat-quests.test.js has them.
+const DEFAULTS: &str = "PolestarDB = { schema = 1, settings = { party = { chatQuests = false } } }";
 const MARK: &str = "{rt1} Polestar: ";
 
 const HELPERS: &str = r#"
@@ -51,7 +52,7 @@ fn live(script: &str) -> Vec<Value> {
 
 // Logged in with these party settings ("chatEcho = true").
 fn with_settings(script: &str, party: &str) -> Vec<Value> {
-	run_with(script, true, &format!("PolestarDB = {{ schema = 1, settings = {{ party = {{ {party} }} }} }}"))
+	run_with(script, true, &format!("PolestarDB = {{ schema = 1, settings = {{ party = {{ chatQuests = false, {party} }} }} }}"))
 }
 
 // Logged in on a client in `locale`.

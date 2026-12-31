@@ -621,6 +621,7 @@ emit({ Polestar.Get("party.chatEcho"), Polestar.Get("party.chatHideOthers"), Pol
 			"Questing/Party chat/party.chat",
 			"Questing/Party chat/party.chatEcho",
 			"Questing/Party chat/party.chatOnlyNeeded",
+			"Questing/Party chat/party.chatQuests",
 			"Questing/Party chat/party.chatLoot",
 			"Questing/Party chat/party.chatHideOthers",
 			// The panel's switch also heads its look tab (Options > Trackers > Party panel), registered with the
