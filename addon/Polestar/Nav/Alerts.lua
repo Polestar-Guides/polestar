@@ -228,8 +228,13 @@ local function newBanner(parent, name, sandbox)
 	end
 
 	f.Timer = W.ProgressLine(head, 2)
-	f.Timer:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 1, 1)
-	f.Timer:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
+	W.Painter(f.Timer, function(bar)
+		W.SeatProgressLine(f, bar, 2)
+		if bar.psFrac then
+			local inset = bar.psInset or 1
+			W.SetProgress(bar, bar.psFrac, math.max(1, WIDTH - inset * 2))
+		end
+	end)
 	local TS = looks()
 	if TS then TS.Attach("transport", f, { titles = { f.Title }, bodies = { f.When }, accents = { f.Timer.Fill }, sandbox = sandbox, relayout = layout }) end
 	return f
@@ -246,7 +251,10 @@ function Alerts.FillBanner(f, notice, title, line, frac, kind)
 	f.When:SetText(line)
 	paintRing(f)
 	layout(f)
-	ns.Widgets.SetProgress(f.Timer, frac or 1, WIDTH - 2)
+	local W = ns.Widgets
+	W.SeatProgressLine(f, f.Timer, 2)
+	local inset = f.Timer.psInset or 1
+	W.SetProgress(f.Timer, frac or 1, math.max(1, WIDTH - inset * 2))
 end
 
 local function build()
@@ -268,7 +276,8 @@ local function build()
 				self.When:SetText(left > 0 and format(self.whenFormat, Alerts.Countdown(left)) or L["Arriving now"])
 			end
 		end
-		W.SetProgress(self.Timer, left > 0 and left / self.total or 0, WIDTH - 2)
+		local inset = (self.Timer and self.Timer.psInset) or 1
+		W.SetProgress(self.Timer, left > 0 and left / self.total or 0, math.max(1, WIDTH - inset * 2))
 	end))
 	f:Hide()
 	f.Anim = Anim

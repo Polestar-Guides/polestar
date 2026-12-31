@@ -302,33 +302,6 @@ local function tick()
 	if not (flight or pending) then driver:Hide() end
 end
 
--- Forever's compact frame (UI-HUD-ActionBar-Frame) has 45° chamfered corners:
--- the inner flat bottom edge starts 7 units in from each side (2 above the
--- bottom rim) and meets the inner vertical rim 3 units in.
-local FOREVER_BAR_BOT_INSET = 7
-local FOREVER_BAR_MIN_INSET = 3
-local FOREVER_BAR_Y = 2
-
-local function layoutProgress(f, bar, h)
-	local W, T = ns.Widgets, ns.Theme
-	local forever = T and T.SkinKey and T.SkinKey() == "forever" and not f.psBare
-	bar:ClearAllPoints()
-	if forever then
-		h = h or bar:GetHeight() or 2
-		local topInset = math.max(FOREVER_BAR_MIN_INSET, FOREVER_BAR_BOT_INSET - h)
-		local bevel = FOREVER_BAR_BOT_INSET - topInset
-		bar.psInset = topInset
-		bar:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", topInset, FOREVER_BAR_Y)
-		bar:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -topInset, FOREVER_BAR_Y)
-		if W and W.SetProgressBevel then W.SetProgressBevel(bar, bevel) end
-	else
-		bar.psInset = 1
-		bar:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 1, 1)
-		bar:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
-		if W and W.SetProgressBevel then W.SetProgressBevel(bar, 0) end
-	end
-end
-
 -- The timer's parts on f: the live frame (a Maps.CompactFrame) or a sandbox
 -- one for the options' preview (Maps.NewFlightTimer). Its size, type, bar
 -- and ground are the player's (Options > Trackers, UI/Looks/Trackers.lua).
@@ -346,13 +319,13 @@ local function dress(f, sandbox)
 	f.Dest:SetPoint("LEFT", icon, "RIGHT", 8, 0)
 	f.Dest:SetPoint("RIGHT", f.Time, "LEFT", -8, 0)
 	f.Progress = W.ProgressLine(f, 2)
-	layoutProgress(f, f.Progress, 2)
+	W.SeatProgressLine(f, f.Progress, 2)
 	local TR = trackers()
 	if TR then
 		-- Larger type: the timer grows to hold it.
 		TR.Attach("flight", f, { titles = { f.Time }, bodies = { f.Dest }, bar = f.Progress, sandbox = sandbox,
 			refresh = not sandbox and render or nil,
-			layoutBar = layoutProgress,
+			layoutBar = W.SeatProgressLine,
 			relayout = function(self)
 				self:SetHeight(math.floor(34 * math.max(1, self.psTextK or 1) + 0.5))
 				self.psPct = nil

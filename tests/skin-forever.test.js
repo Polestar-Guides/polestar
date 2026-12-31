@@ -273,3 +273,83 @@ emit({ mid = mid, full = full, tall = tall, classic = classic })`,
 	assert.deepEqual(out.classic.t2, [0, 0], 'non-Forever skin resets track vertices');
 	assert.deepEqual(out.classic.f2, [0, 0], 'non-Forever skin resets fill vertices');
 });
+
+test('Forever alert toasts: transport arrival and rare alert progress bars sit inside chamfered corners with beveled ends', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `${SETUP}
+local function snap(bar)
+	local _, _, _, x1, y1 = bar:GetPoint(1)
+	local _, _, _, x2, y2 = bar:GetPoint(2)
+	local tv = bar.Track.vertexOffset or {}
+	local fv = bar.Fill.vertexOffset or {}
+	return {
+		inset = bar.psInset,
+		bevel = bar.psBevel,
+		x1 = x1, y1 = y1, x2 = x2, y2 = y2,
+		t2 = tv[3] and { tv[3], tv[4] } or nil,
+		t4 = tv[7] and { tv[7], tv[8] } or nil,
+		f2 = fv[3] and { fv[3], fv[4] } or nil,
+		f4 = fv[7] and { fv[7], fv[8] } or nil,
+	}
+end
+
+local A = Polestar.Nav.alerts
+local banner = A.NewBanner(UIParent)
+A.FillBanner(banner, false, "Arriving at Undercity", "Docks in 0:15", 0.75, "zeppelin")
+local arrivalMid = snap(banner.Timer)
+A.FillBanner(banner, false, "Arriving at Undercity", "Docks in 0:20", 1.0, "zeppelin")
+local arrivalFull = snap(banner.Timer)
+
+local RT = Polestar.Rares and Polestar.Rares.Toast
+local rare = RT.NewCard(UIParent)
+rare.psTotal, rare.psLeft = 20, 12
+RT.FillCard(rare, { kind = "rare", name = "Hogger", map = 1429, x = 25, y = 75 })
+local rareMid = snap(rare.Timer)
+rare.psTotal, rare.psLeft = 20, 20
+RT.FillCard(rare, { kind = "rare", name = "Hogger", map = 1429, x = 25, y = 75 })
+local rareFull = snap(rare.Timer)
+
+Polestar.Set("ui.skin", "classic")
+stub.advance(0.5)
+local arrivalClassic = snap(banner.Timer)
+local rareClassic = snap(rare.Timer)
+
+emit({
+	arrivalMid = arrivalMid,
+	arrivalFull = arrivalFull,
+	rareMid = rareMid,
+	rareFull = rareFull,
+	arrivalClassic = arrivalClassic,
+	rareClassic = rareClassic,
+})`,
+	}).emitted;
+
+	for (const [label, mid, full, classic] of [
+		['transport arrival toast', out.arrivalMid, out.arrivalFull, out.arrivalClassic],
+		['rare alert toast', out.rareMid, out.rareFull, out.rareClassic],
+	]) {
+		assert.equal(mid.inset, 5, `${label}: 2px bar has topInset 5`);
+		assert.equal(mid.bevel, 2, `${label}: 2px bar has 2px 45-degree bevel`);
+		assert.equal(mid.x1, 5, `${label}: left inset 5`);
+		assert.equal(mid.y1, 2, `${label}: bottom inset 2`);
+		assert.equal(mid.x2, -5, `${label}: right inset -5`);
+		assert.equal(mid.y2, 2, `${label}: bottom-right inset 2`);
+		assert.deepEqual(mid.t2, [2, 0], `${label}: track lower-left beveled`);
+		assert.deepEqual(mid.t4, [-2, 0], `${label}: track lower-right beveled`);
+		assert.deepEqual(mid.f2, [2, 0], `${label}: fill lower-left beveled mid-countdown`);
+		assert.deepEqual(mid.f4, [0, 0], `${label}: fill lower-right vertical mid-countdown`);
+
+		assert.deepEqual(full.f2, [2, 0], `${label}: fill lower-left beveled at 100%`);
+		assert.deepEqual(full.f4, [-2, 0], `${label}: fill lower-right beveled at 100%`);
+
+		assert.equal(classic.inset, 1, `${label}: Classic restores 1px inset`);
+		assert.equal(classic.bevel, 0, `${label}: Classic clears bevel`);
+		assert.equal(classic.x1, 1, `${label}: Classic left inset 1`);
+		assert.equal(classic.y1, 1, `${label}: Classic bottom inset 1`);
+		assert.equal(classic.x2, -1, `${label}: Classic right inset -1`);
+		assert.deepEqual(classic.t2, [0, 0], `${label}: Classic resets track vertices`);
+		assert.deepEqual(classic.f2, [0, 0], `${label}: Classic resets fill vertices`);
+	}
+});

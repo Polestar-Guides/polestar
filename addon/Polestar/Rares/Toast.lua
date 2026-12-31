@@ -336,8 +336,13 @@ local function newCard(parent, name, sandbox)
 	end, { height = 28, icon = "qol-target" })
 
 	c.Timer = W.ProgressLine(c, 2)
-	c.Timer:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 1, 1)
-	c.Timer:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -1, 1)
+	W.Painter(c.Timer, function(bar)
+		W.SeatProgressLine(c, bar, 2)
+		if bar.psFrac then
+			local inset = bar.psInset or 1
+			W.SetProgress(bar, bar.psFrac, max(1, c:GetWidth() - inset * 2))
+		end
+	end)
 	-- The rim's light kept inside the band.
 	if W.Rim then W.Rim(c, { height = BAND_H }) end
 	local TS = looks()
@@ -403,7 +408,9 @@ function fill(c, a)
 	if W.LayoutRim then W.LayoutRim(c) end
 	c.Distance:SetWidth(max(1, width - PAD * 2 - 22 - buttons - 16))
 	c.Band:SetTexCoord(Theme.BandCoords(width - 2, BAND_H))
-	W.SetProgress(c.Timer, c.psTotal and c.psLeft and max(0, c.psLeft) / c.psTotal or 1, width - 2)
+	W.SeatProgressLine(c, c.Timer, 2)
+	local inset = c.Timer.psInset or 1
+	W.SetProgress(c.Timer, c.psTotal and c.psLeft and max(0, c.psLeft) / c.psTotal or 1, max(1, width - inset * 2))
 end
 
 -- A sandbox card for the options' preview, and its paint for a made-up alert:
@@ -437,7 +444,8 @@ local function build()
 		if self:IsMouseOver() then return end
 		self.psLeft = (self.psLeft or 0) - elapsed
 		local total = self.psTotal or 1
-		W.SetProgress(self.Timer, max(0, self.psLeft) / total, self:GetWidth() - 2)
+		local inset = (self.Timer and self.Timer.psInset) or 1
+		W.SetProgress(self.Timer, max(0, self.psLeft) / total, max(1, self:GetWidth() - inset * 2))
 		if self.psLeft <= 0 then T.Hide() end
 	end))
 	f:Hide()
@@ -524,7 +532,8 @@ ns.On("RARE_NAMED", function(key, name)
 	-- T.Show starts the timer over; keep the time left, line included (it
 	-- stands still while the cursor is on the card).
 	f.psLeft = left
-	W.SetProgress(f.Timer, max(0, left) / (f.psTotal or 1), f:GetWidth() - 2)
+	local inset = (f.Timer and f.Timer.psInset) or 1
+	W.SetProgress(f.Timer, max(0, left) / (f.psTotal or 1), max(1, f:GetWidth() - inset * 2))
 end)
 
 -- Not while Polestar is hidden (Rares.lua sends none then either): a

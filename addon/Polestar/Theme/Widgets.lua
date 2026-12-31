@@ -1300,6 +1300,38 @@ do
 		end
 	end
 
+	-- Forever's light/compact frame (UI-HUD-ActionBar-Frame) has 45° chamfered
+	-- corners: the inner flat bottom edge starts 7 units in from each side (2
+	-- above the bottom rim) and meets the inner vertical rim 3 units in.
+	local FOREVER_BAR_BOT_INSET = 7
+	local FOREVER_BAR_MIN_INSET = 3
+	local FOREVER_BAR_Y = 2
+
+	-- Anchor a bottom-edge progress line inside `frame`, seating and beveling
+	-- it into Forever's chamfered rim when active and restoring the 1px square
+	-- edge on all other skins (or bare/transparent frames).
+	function W.SeatProgressLine(frame, bar, h)
+		local T = ns.Theme
+		local forever = T and T.SkinKey and T.SkinKey() == "forever" and not frame.psBare
+		local topInset, y, bevel
+		if forever then
+			h = h or bar:GetHeight() or 2
+			topInset = max(FOREVER_BAR_MIN_INSET, FOREVER_BAR_BOT_INSET - h)
+			y = FOREVER_BAR_Y
+			bevel = FOREVER_BAR_BOT_INSET - topInset
+		else
+			topInset, y, bevel = 1, 1, 0
+		end
+		if bar.psInset ~= topInset or bar.psSeatY ~= y then
+			bar:ClearAllPoints()
+			bar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", topInset, y)
+			bar:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -topInset, y)
+			bar.psInset = topInset
+			bar.psSeatY = y
+		end
+		W.SetProgressBevel(bar, bevel)
+	end
+
 	-- Set a progress line's fraction; animate eases from the old value.
 	function W.SetProgress(f, frac, width, animate)
 		if frac < 0 then frac = 0 elseif frac > 1 then frac = 1 end
