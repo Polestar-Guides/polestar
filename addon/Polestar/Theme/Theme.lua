@@ -2355,6 +2355,22 @@ function Fonts.watchWindow(frame)
 	hooksecurefunc(frame, "Show", Fonts.onWindowShow)
 	if frame.Hide then hooksecurefunc(frame, "Hide", Fonts.onWindowHide) end
 end
+-- Polestar shown again (ns.SetHidden): hiding it hid the layer its windows
+-- stand under, not the windows, so no Show of theirs runs, and the passes
+-- after a login leave out what is not visible. With Polestar hidden at login
+-- the guide window's text stayed blank once it was shown (#7527). So the
+-- layer's strings are set again a frame later and once more after
+-- Fonts.WINDOW_SETTLE, as a window's are on its first showing.
+function Fonts.onHidden(hidden)
+	if hidden or not (C_Timer and C_Timer.After) then return end
+	Theme.RetextLater(ns.UIParent)
+	Fonts.settleFrames[ns.UIParent] = true
+	if not Fonts.settleQueued then
+		Fonts.settleQueued = true
+		ns.After(Fonts.WINDOW_SETTLE, Fonts.settleFlush)
+	end
+end
+if ns.On then ns.On("POLESTAR_HIDDEN", Fonts.onHidden) end
 -- The strings that took an addon face behind the loading screen, plus every
 -- visible Theme.Font string in an addon face (deferred hidden windows shown
 -- after loading, or rows built on first render), set again once each.

@@ -534,3 +534,55 @@ emit({
 	assert.equal(out.modeTitle, 'Full Mode', 'Install Mode page card title draws after page switch');
 	assert.ok(out.modeRow1 && out.modeRow1.length > 0, 'Install Mode page checklist row draws after page switch');
 });
+
+test('#7527: a window left open while Polestar is hidden from login on draws its text when Polestar is shown again', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+local T, W = Polestar.Theme, Polestar.Widgets
+stub.fire("PLAYER_LOGIN")
+-- Hidden the session before (CharState().hidden): the layer under UIParent is hidden, the window itself stays shown.
+Polestar.SetHidden(true)
+local win = CreateFrame("Frame", "PolestarTestHiddenWin", Polestar.UIParent)
+win.psNoShadow = true
+T.Skin(win, "window")
+local early = W.Text(win, "note", "text")
+early:SetText("Sunken Temple")
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.fire("LOADING_SCREEN_DISABLED")
+stub.advance(4)
+local late = W.Text(win, "note", "text")
+late:SetText("Into the Depths")
+stub.advance(1)
+
+-- Forever draws a string only once its text changes in a frame after it first shows.
+local shownAt
+local drawn = {}
+local function watch(fs)
+	drawn[fs] = ""
+	local setText = fs.SetText
+	fs.SetText = function(self, text, ...)
+		local prev = self:GetText()
+		setText(self, text, ...)
+		if prev ~= text and shownAt and stub.now > shownAt and self:IsVisible() then drawn[self] = text end
+	end
+end
+watch(early)
+watch(late)
+local shown, visible = win:IsShown(), win:IsVisible()
+
+shownAt = stub.now
+Polestar.SetHidden(false)
+stub.advance(0.1)
+local first = { drawn[early], drawn[late] }
+-- A face not loaded yet on that frame: a second pass, a moment later, draws it.
+drawn[early], drawn[late] = "", ""
+stub.advance(0.5)
+emit({ shown = shown, visible = visible, first = first, settled = { drawn[early], drawn[late] } })`,
+	}).emitted;
+	assert.equal(out.shown, true, 'the window itself was never hidden');
+	assert.equal(out.visible, false, 'only the layer above it was');
+	assert.deepEqual(out.first, ['Sunken Temple', 'Into the Depths'], 'a frame after Polestar is shown its strings are set again');
+	assert.deepEqual(out.settled, ['Sunken Temple', 'Into the Depths'], 'and once more when the faces have had time to load');
+});
