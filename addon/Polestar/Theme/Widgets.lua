@@ -1239,17 +1239,116 @@ function W.ProgressLine(parent, height)
 	return f
 end
 
--- Set a progress line's fraction; animate eases from the old value.
-function W.SetProgress(f, frac, width, animate)
-	if frac < 0 then frac = 0 elseif frac > 1 then frac = 1 end
-	local w = max(0.01, (width or f:GetWidth()) * frac)
-	if animate and f.psFrac ~= frac and f.Fill:GetWidth() > 0 then
-		Anim.To(f.Fill, "width", f.Fill:GetWidth(), w, Anim.SLOW, "out")
-	elseif not Anim.IsRunning(f.Fill, "width") then
-		f.Fill:SetWidth(w)
+do
+	local function resetVertices(t)
+		if not (t and t.SetVertexOffset) then return end
+		for i = 1, 4 do t:SetVertexOffset(i, 0, 0) end
 	end
-	f.Fill:SetShown(frac > 0)
-	f.psFrac = frac
+
+	local function applyFillBevel(f, totalW, fillW)
+		local fill = f.Fill
+		if not (fill and fill.SetVertexOffset) then return end
+		local bevel = f.psBevel or 0
+		if bevel <= 0 then
+			if f.psBevelApplied or f.psFillX2 ~= nil then
+				resetVertices(fill)
+				f.psFillX2, f.psFillX4, f.psFillDy = nil, nil, nil
+			end
+			return
+		end
+		local x2, x4, dy = 0, 0, 0
+		if fillW > 0 and totalW > 0 then
+			if fillW < bevel then
+				local h = f:GetHeight() or bevel
+				dy = h * (1 - fillW / bevel)
+				x2 = fillW
+			else
+				x2 = bevel
+				x4 = -max(0, min(bevel, fillW - (totalW - bevel)))
+			end
+		end
+		if x2 == f.psFillX2 and x4 == f.psFillX4 and dy == f.psFillDy then return end
+		if f.psFillX2 == nil then
+			fill:SetVertexOffset(1, 0, 0)
+			fill:SetVertexOffset(3, 0, 0)
+		end
+		fill:SetVertexOffset(2, x2, dy)
+		fill:SetVertexOffset(4, x4, dy)
+		f.psFillX2, f.psFillX4, f.psFillDy = x2, x4, dy
+	end
+
+	-- Bevel a progress line's bottom corners inward by `bevel` units (45° miter
+	-- for chamfered frames such as WoW Forever's). 0 restores square ends.
+	function W.SetProgressBevel(f, bevel)
+		bevel = max(0, bevel or 0)
+		f.psBevel = bevel
+		if bevel > 0 then
+			if f.Track and f.Track.SetVertexOffset and f.psTrackBevel ~= bevel then
+				f.Track:SetVertexOffset(1, 0, 0)
+				f.Track:SetVertexOffset(2, bevel, 0)
+				f.Track:SetVertexOffset(3, 0, 0)
+				f.Track:SetVertexOffset(4, -bevel, 0)
+				f.psTrackBevel = bevel
+				f.psBevelApplied = true
+			end
+			local totalW = f.psTotalW or f:GetWidth() or 0
+			applyFillBevel(f, totalW, totalW * (f.psFrac or 0))
+		elseif f.psBevelApplied then
+			resetVertices(f.Track)
+			resetVertices(f.Fill)
+			f.psBevelApplied, f.psTrackBevel, f.psFillX2, f.psFillX4, f.psFillDy = nil, nil, nil, nil, nil
+		end
+	end
+
+	-- Forever's light/compact frame (UI-HUD-ActionBar-Frame) has 45° chamfered
+	-- corners: the inner flat bottom edge starts 7 units in from each side (2
+	-- above the bottom rim) and meets the inner vertical rim 3 units in.
+	local FOREVER_BAR_BOT_INSET = 7
+	local FOREVER_BAR_MIN_INSET = 3
+	local FOREVER_BAR_Y = 2
+
+	-- Anchor a bottom-edge progress line inside `frame`, seating and beveling
+	-- it into Forever's chamfered rim when active and restoring the 1px square
+	-- edge on all other skins (or bare/transparent frames).
+	function W.SeatProgressLine(frame, bar, h)
+		local T = ns.Theme
+		local forever = T and T.SkinKey and T.SkinKey() == "forever" and not frame.psBare
+		local topInset, y, bevel
+		if forever then
+			h = h or bar:GetHeight() or 2
+			topInset = max(FOREVER_BAR_MIN_INSET, FOREVER_BAR_BOT_INSET - h)
+			y = FOREVER_BAR_Y
+			bevel = FOREVER_BAR_BOT_INSET - topInset
+		else
+			topInset, y, bevel = 1, 1, 0
+		end
+		if bar.psInset ~= topInset or bar.psSeatY ~= y then
+			bar:ClearAllPoints()
+			bar:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", topInset, y)
+			bar:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -topInset, y)
+			bar.psInset = topInset
+			bar.psSeatY = y
+		end
+		W.SetProgressBevel(bar, bevel)
+	end
+
+	-- Set a progress line's fraction; animate eases from the old value.
+	function W.SetProgress(f, frac, width, animate)
+		if frac < 0 then frac = 0 elseif frac > 1 then frac = 1 end
+		local totalW = width or f:GetWidth()
+		f.psTotalW = totalW
+		local w = max(0.01, totalW * frac)
+		if animate and f.psFrac ~= frac and f.Fill:GetWidth() > 0 then
+			Anim.To(f.Fill, "width", f.Fill:GetWidth(), w, Anim.SLOW, "out")
+		elseif not Anim.IsRunning(f.Fill, "width") then
+			f.Fill:SetWidth(w)
+		end
+		f.Fill:SetShown(frac > 0)
+		f.psFrac = frac
+		if (f.psBevel and f.psBevel > 0) or f.psBevelApplied then
+			applyFillBevel(f, totalW, frac > 0 and w or 0)
+		end
+	end
 end
 
 ---------------------------------------------------------------------------
