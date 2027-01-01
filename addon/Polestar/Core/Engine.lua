@@ -3828,17 +3828,11 @@ local function pickFor(goal)
 		-- subzone again at a higher level when more of it opens there), the largest one safe for the character. Two
 		-- places of one name apart both stay (a grown patch takes the name of the subzone most of its
 		-- nodes are in, so the Valley of Trials' camp area and an area north of it can share one).
-		local function samePlace(a, b)
-			if a.map ~= b.map or a.area ~= b.area or a.near ~= b.near then return false end
-			local wa, wb = Own.areaWorld(a), Own.areaWorld(b)
-			if not (wa and wb) then return true end
-			return select(4, Own.areaDistance(wa, wb.mx, wb.my)) or select(4, Own.areaDistance(wb, wa.mx, wa.my)) or false
-		end
 		local kept = {}
 		for _, c in ipairs(list) do
 			local placed = false
 			for k, o in ipairs(kept) do
-				if samePlace(c, o) then
+				if Own.sameAreaPlace(c, o) then
 					if (tonumber(c.count) or 0) > (tonumber(o.count) or 0) then kept[k] = c end
 					placed = true
 					break
@@ -4365,7 +4359,31 @@ Own.areaOut = setmetatable({}, { __mode = "k" }) -- goal -> the area it found mi
 Own.areaEntries = setmetatable({}, { __mode = "k" }) -- goal -> the way into its area, where from
 Own.areaSeen = setmetatable({}, { __mode = "k" }) -- goal -> { c, px, py }: where the player was last in that area
 
--- Whether the client puts the player in area c's subzone (its `aid`, in the player's language), or in a smaller
+-- Whether areas a and b are one place: one name, and the outline of one holds the other's middle.
+function Own.sameAreaPlace(a, b)
+	if a.map ~= b.map or a.area ~= b.area or a.near ~= b.near then return false end
+	local wa, wb = Own.areaWorld(a), Own.areaWorld(b)
+	if not (wa and wb) then return true end
+	return select(4, Own.areaDistance(wa, wb.mx, wb.my)) or select(4, Own.areaDistance(wb, wa.mx, wa.my)) or false
+end
+
+-- Whether the player (px, py) is nearer another of the goal's areas in c's subzone, a place apart from c (the
+-- Skittering Dark's two in Silverpine Forest): the subzone alone cannot say which of them they are in.
+function Own.atAreaTwin(goal, c, px, py)
+	local w, d = px and Own.areaWorld(c), nil
+	if not w then return false end
+	for _, o in ipairs(goal and goal.candidates or {}) do
+		if o ~= c and o.aid == c.aid and o.map == c.map and not o.near and not Own.sameAreaPlace(c, o) then
+			local wo = Own.areaWorld(o)
+			d = d or Own.areaDistance(w, px, py)
+			if wo and Own.areaDistance(wo, px, py) < d then return true end
+		end
+	end
+	return false
+end
+
+-- Whether the client puts the player in area c's subzone (its `aid`, in the player's language; of two places in
+-- one subzone, the nearer: Own.atAreaTwin), or in a smaller
 -- subzone lying in it: standing inside its outline (the spread of its own nodes) while the client names a subzone
 -- that is none of the goal's other areas (in Camp Narache, inside Red Cloud Mesa, the arrow asked for 45
 -- yards more). The AreaTable cannot say which subzone lies in which: Camp Narache, Northshire Abbey and Burning
@@ -4375,7 +4393,7 @@ function Own.inAreaSubzone(goal, c, px, py)
 	local place = c.aid and C.GetAreaName and C.GetAreaName(c.aid)
 	if not place then return false end
 	local _, sub = C.GetZoneText()
-	if same(sub, place) then return true end
+	if same(sub, place) then return not Own.atAreaTwin(goal, c, px, py) end
 	local w = px and Own.areaWorld(c)
 	if not (w and select(4, Own.areaDistance(w, px, py))) then return false end
 	for _, o in ipairs(goal and goal.candidates or {}) do
