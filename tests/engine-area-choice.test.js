@@ -415,6 +415,24 @@ emit(r)`);
 	assert.equal(out.choices.minutes[0], 0);
 });
 
+test('a flight over another area neither leads the arrow there nor counts as standing in it', () => {
+	const out = engine([RED_CLOUD, SKYWATCH], { level: 3, at: [1412, 45, 70] }, `
+local flying = false
+UnitOnTaxi = function() return flying end
+local r = { lead = E.GetWaypoint().areaCand.area }
+flying = true -- over each area in turn
+w.moveTo(1412, 45, 84); stub.advance(1)
+r.over = E.AreaRoam() and true or false
+w.moveTo(1412, 24, 35); stub.advance(1)
+r.flown = E.GetWaypoint().areaCand.area
+flying = false -- landed there: the area the player stands in
+stub.advance(1)
+local roam = E.AreaRoam()
+r.landed = roam and roam.name or false
+emit(r)`);
+	assert.deepEqual(out, { lead: 'Red Cloud Mesa', over: false, flown: 'Red Cloud Mesa', landed: 'Skywatcher Plateau' });
+});
+
 test('open ground (no subzone of its own): in it near its nodes, within 150 yards of its outline', () => {
 	const NEAR = withMiddle(area(1412, 'Bael\'dun Digsite', 1, box(20, 30, 28, 40), ', near = true, aid = 405'));
 	const out = engine([NEAR], { level: 3, at: [1412, 24, 42] }, `
