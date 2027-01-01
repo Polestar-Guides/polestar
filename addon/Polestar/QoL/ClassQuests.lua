@@ -157,7 +157,8 @@ end
 -- "Long chain: 6 quests across 4 zones · elite mobs at 28-29: bring a group"
 function ClassQuests.HeadsLine(h, g)
 	local parts = {}
-	if h.quests >= LONG_QUESTS or h.zones >= LONG_ZONES or h.continents >= 2 then
+	-- A guide without quests (the Mage's teleports) crosses zones too, but is no chain (#7539).
+	if h.quests > 0 and (h.quests >= LONG_QUESTS or h.zones >= LONG_ZONES or h.continents >= 2) then
 		if h.continents >= 2 then
 			parts[#parts + 1] = string.format(L["Long chain: %d quests across %d zones on %d continents"], h.quests, h.zones, h.continents)
 		else
