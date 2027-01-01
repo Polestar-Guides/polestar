@@ -4746,10 +4746,12 @@ function Own.areaTick(goal, pc, px, py)
 	local c = chosen(goal)
 	if not c then return false end
 	local now, changed, again, state = GetTime(), false, false, true
-	local inside = Own.areaInside(goal, c, pc, px, py)
+	-- In flight the player stands in no area, whatever lies below.
+	local flying = Compat().IsOnTaxi()
+	local inside = not flying and Own.areaInside(goal, c, pc, px, py)
 	-- Coming into another area of the step (no pick of theirs): the list is ranked again once for it, which puts it
 	-- first while it is close to the best (pickFor); standing on in it asks no more re-ranks.
-	if not inside and not Own.areaPicked(goal) then
+	if not inside and not flying and not Own.areaPicked(goal) then
 		local p = picks[goal]
 		local h = p and Own.areaHere(goal, p.list)
 		if h and h ~= c and Own.areaTried[goal] ~= h then
@@ -4955,8 +4957,11 @@ end
 -- as spots of an area objective, without its hold (see the header). True if
 -- the spot changed.
 function Spots.repick(goal, c, px, py, moveOn)
+	-- In flight the spot holds until the landing, and no spot flown over is reached (none lies within -1 yards).
+	local flying = Compat().IsOnTaxi()
+	if flying and not moveOn and Spots.chosen[goal] then return false end
 	local exact = Spots.exact(goal)
-	local now, spread, reach = GetTime(), goal.spread or exact, goal.r or DEFAULT_RADIUS
+	local now, spread, reach = GetTime(), goal.spread or exact, flying and -1 or goal.r or DEFAULT_RADIUS
 	local spots = goal.spots
 	local cur = Spots.chosen[goal]
 	local manual = moveOn == true

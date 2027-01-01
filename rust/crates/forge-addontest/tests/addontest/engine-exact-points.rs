@@ -77,6 +77,30 @@ fn the_arrow_leads_to_the_nearest_unchecked_point_and_moves_on_once_the_player_h
 }
 
 #[test]
+fn a_flight_over_the_points_checks_none_and_reaches_no_pick() {
+	let out = run(r#"
+		local flying = false
+		UnitOnTaxi = function() return flying end
+		E.SetGuide("test/traps"); stub.advance(0.25)
+		local goal = Polestar.Guides.Get("test/traps").steps[1].goals[1]
+		local r = { start = at(30) }
+		flying = true                          -- over the first two traps, landing short of the first
+		at(40); at(46)
+		r.flown = { E.SpotChecked(goal.spots[1]), E.SpotChecked(goal.spots[2]) }
+		at(35)
+		flying = false
+		r.landed = at(35)                      -- the nearest trap, none checked from the air
+		r.picked = E.CycleSpot(1, 1, 3)        -- the third by hand, flown over and back
+		flying = true
+		at(52); at(35)
+		flying = false
+		r.held = at(35)                        -- the pick holds until the player stands there
+		r.reached = at(52)
+		emit(r)"#);
+	assert_eq!(out, json!({ "start": 40, "flown": [false, false], "landed": 40, "picked": 3, "held": 52, "reached": 46 }));
+}
+
+#[test]
 fn a_point_picked_by_hand_holds_until_reached_then_the_arrow_moves_on() {
 	let out = run(r#"
 		E.SetGuide("test/traps"); stub.advance(0.25)
