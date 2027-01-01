@@ -847,7 +847,13 @@ Nearby.AddMenu = addMenu
 -- weapon master are pages of their own (`page`, `weapons`).
 local BUTTON_ORDER = { "vendor", "repair", "innkeeper", "flight", "class", "trainer", "riding", "weapon", "-", "reagents", "bank", "mailbox", "anvil", "auction", "stable", "battlemaster", "transmogrifier" }
 local ICONS = { vendor = "icon-vendor", repair = "icon-buy", innkeeper = "icon-sethome", flight = "icon-fly",
-	class = "icon-train", trainer = "icon-skill", riding = "icon-train", weapon = "icon-train" }
+	class = "icon-train", trainer = "icon-skill", riding = "icon-mount", weapon = "icon-weapon" }
+
+-- A profession's glyph, its guide tab's own (UI.PROFESSION_GLYPH).
+local function professionIcon(line)
+	local name = ns.UI and ns.UI.PROFESSION_GLYPH and ns.UI.PROFESSION_GLYPH[line]
+	return name and ("prof-" .. name) or ICONS.trainer
+end
 
 function Nearby.MenuItems()
 	local items = {}
@@ -860,7 +866,7 @@ function Nearby.MenuItems()
 				local rank = ns.Compat.GetSkillRank(line)
 				if rank and rank > 0 then
 					known = known + 1
-					items[#items + 1] = { key = key, line = line, label = kindLabel(key, line), icon = ICONS.trainer }
+					items[#items + 1] = { key = key, line = line, label = kindLabel(key, line), icon = professionIcon(line) }
 				end
 			end
 			if known == 0 then items[#items + 1] = { key = key, label = BY_KEY[key].label, icon = ICONS.trainer } end

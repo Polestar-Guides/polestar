@@ -284,6 +284,17 @@ const GLYPHS = {
 			...[160, 212, 328, 20].map((a) => dot(...polar(12, 12.4, 7, a), 0.8)),
 		),
 	),
+	// The weapon master (Nearby services): two swords crossed, points up, the one behind cut clear of the one in front.
+	'icon-weapon': (() => {
+		const sword = union(
+			poly([[12, 0.6], [14, 3.4], [14, 15], [10, 15], [10, 3.4]]),
+			box(12, 16.2, 5, 1.25, 0.6),
+			box(12, 19.4, 1.25, 2.6),
+			dot(12, 22.2, 1.8),
+		);
+		const front = rotate(sword, 45);
+		return union(front, subtract(rotate(sword, -45), sdf.offset(front, g(1.1))));
+	})(),
 	// Treasure: a chest, its arched lid over the body, the clasp on the seam.
 	'icon-treasure': union(
 		subtract(
