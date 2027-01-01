@@ -183,6 +183,23 @@ emit(r)`);
 	assert.deepEqual(out, { robe: false, robePrompted: false, robeIfWorth: true, whirlwind: true, whirlwindAt46: false });
 });
 
+// lordp's report (#7539): the notice over Teleports and Portals, a guide of trainers in three cities, read "Long
+// chain: 0 quests across 3 zones on 2 continents".
+test('the Mage\'s teleport guides are offered at 20 with no "Long chain" line: they have no quests (#7539)', () => {
+	for (const [faction, race] of [['Alliance', 'Human'], ['Horde', 'Scourge']]) {
+		const out = shipped(faction, `
+local CQ, w = Polestar.QoL.ClassQuests, stub.world
+w.class, w.className, w.race, w.raceName = "MAGE", "Mage", "${race}", "${race}"
+stub.world.setLevel(19); stub.advance(2)
+CQ.Resolve() -- nothing pending from the login as another class
+local r = {}
+Polestar.On("CLASS_QUEST_READY", function(o) r[#r + 1] = { id = o.guideId, heads = o.heads or false } end)
+stub.world.setLevel(20); stub.advance(2)
+emit(r)`);
+		assert.deepEqual(out, [{ id: `forever/class/mage/teleports-${faction.toLowerCase()}`, heads: false }]);
+	}
+});
+
 test('the class card: none over an optional chain\'s accept in a leveling guide, its line a row; in its own Class guide, the card', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
