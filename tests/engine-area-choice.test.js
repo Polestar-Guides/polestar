@@ -519,6 +519,26 @@ emit(r)`);
 	assert.equal(out.place, 'Northwest Brambleblade Ravine', 'and the journey\'s last walk');
 });
 
+test('two places in one subzone: the player is in the one they stand at, and the arrow leads on to the other when it is picked', () => {
+	// Both in Red Cloud Mesa's subzone (SUBZONE), apart, as the Skittering Dark's two in Silverpine Forest.
+	const west = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(38, 80, 40, 84), ', aid = 404'));
+	const east = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(49, 80, 51, 84), ', aid = 404'));
+	const out = engine([west, east], { level: 3, at: [1412, 39, 82], spawns: false }, `
+E.PickArea(1, 1, 2); stub.advance(1)
+local r = { west = choices() }
+local a = arrow()
+r.restsWest, r.x = a.roam and true or false, a.x
+w.moveTo(1412, 50, 82); stub.advance(1)
+r.east, r.rests = choices(), E.AreaRoam() and true or false
+emit(r)`);
+	assert.equal(out.west.names[0], 'East Red Cloud Mesa', 'the pick first');
+	assert.deepEqual(out.west.here, [false, true], 'at the west one: in that one alone');
+	assert.equal(out.restsWest, false, 'the arrow does not rest at the west one');
+	assert.ok(out.x > 48, `into the east one: ${out.x}`);
+	assert.deepEqual(out.east.here, [true, false], 'at the east one: in that one alone');
+	assert.equal(out.rests, true, 'and the arrow rests there');
+});
+
 test('three or more places of one name take their compass words from their middles\' centre; a name of its own takes none', () => {
 	const at = (x1, y1) => withMiddle(area(1412, 'Brambleblade Ravine', 1, box(x1, y1, x1 + 4, y1 + 4)));
 	const out = engine([at(20, 20), at(60, 20), at(40, 70), SKYWATCH], { level: 3, at: [1412, 45, 60] });
