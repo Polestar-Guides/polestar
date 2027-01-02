@@ -15,11 +15,11 @@ return {
 	-- {item:2589} Linen Cloth
 	["Get 144 {item:2589}"] = "Obtenha 144 {item:2589}",
 	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage · Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["For 50 Linen Bandages and 47 Heavy Linen Bandages."] = "Para 50 Ataduras de Linho e 47 Ataduras de Linho Grossas.",
+	["For 50 Linen Bandages and 47 Heavy Linen Bandages."] = "Para 50 Bandagens de Linho e 47 Bandagens de Linho Grossas.",
 
 	-- Step 3: Craft 50 Linen Bandages until 40
 	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage
-	["Craft 50 Linen Bandages until 40"] = "Produza 50 Ataduras de Linho até 40",
+	["Craft 50 Linen Bandages until 40"] = "Produza 50 Bandagens de Linho até 40",
 
 	-- Step 4: Learn Heavy Linen Bandage
 	-- {spell:3276} Heavy Linen Bandage
@@ -27,13 +27,13 @@ return {
 
 	-- Step 5: Craft 47 Heavy Linen Bandages until 75
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["Craft 47 Heavy Linen Bandages until 75"] = "Produza 47 Ataduras de Linho Grossas até 75",
+	["Craft 47 Heavy Linen Bandages until 75"] = "Produza 47 Bandagens de Linho Grossas até 75",
 
 	-- Step 6: Get 26 Linen Cloth
 	-- {item:2589} Linen Cloth
 	["Get 26 {item:2589}"] = "Obtenha 26 {item:2589}",
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["For 13 Heavy Linen Bandages."] = "Para 13 Ataduras de Linho Grossas.",
+	["For 13 Heavy Linen Bandages."] = "Para 13 Bandagens de Linho Grossas.",
 
 	-- Step 7: Train Journeyman First Aid
 	-- {skill:129} First Aid
@@ -44,13 +44,13 @@ return {
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
-	["Craft 13 Heavy Linen Bandages until 80"] = "Produza 13 Ataduras de Linho Grossas até 80",
+	["Craft 13 Heavy Linen Bandages until 80"] = "Produza 13 Bandagens de Linho Grossas até 80",
 
 	-- Step 10: Get 154 Wool Cloth
 	-- {item:2592} Wool Cloth
 	["Get 154 {item:2592}"] = "Obtenha 154 {item:2592}",
 	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage · Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
-	["For 52 Wool Bandages and 51 Heavy Wool Bandages."] = "Para 52 Ataduras de Lã e 51 Ataduras de Lã Grossas.",
+	["For 52 Wool Bandages and 51 Heavy Wool Bandages."] = "Para 52 Bandagens de Lã e 51 Bandagens Grossas de Lã.",
 
 	-- Step 11: Learn Wool Bandage
 	-- {spell:3277} Wool Bandage
@@ -58,7 +58,7 @@ return {
 
 	-- Step 12: Craft 52 Wool Bandages until 115
 	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage
-	["Craft 52 Wool Bandages until 115"] = "Produza 52 Ataduras de Lã até 115",
+	["Craft 52 Wool Bandages until 115"] = "Produza 52 Bandagens de Lã até 115",
 
 	-- Step 13: Learn Heavy Wool Bandage
 	-- {spell:3278} Heavy Wool Bandage
@@ -66,13 +66,13 @@ return {
 
 	-- Step 14: Craft 51 Heavy Wool Bandages until 150
 	-- plural, as words: Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
-	["Craft 51 Heavy Wool Bandages until 150"] = "Produza 51 Ataduras de Lã Grossas até 150",
+	["Craft 51 Heavy Wool Bandages until 150"] = "Produza 51 Bandagens Grossas de Lã até 150",
 
 	-- Step 15: Get 132 Silk Cloth
 	-- {item:4306} Silk Cloth
 	["Get 132 {item:4306}"] = "Obtenha 132 {item:4306}",
 	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage · Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
-	["For 44 Silk Bandages and 44 Heavy Silk Bandages."] = "Para 44 Ataduras de Seda e 44 Ataduras de Seda Grossas.",
+	["For 44 Silk Bandages and 44 Heavy Silk Bandages."] = "Para 44 Bandagens de Seda e 44 Bandagens Grossas de Seda.",
 
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
@@ -111,7 +111,7 @@ return {
 
 	-- Step 24: Craft 44 Silk Bandages until 180
 	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage
-	["Craft 44 Silk Bandages until 180"] = "Produza 44 Ataduras de Seda até 180",
+	["Craft 44 Silk Bandages until 180"] = "Produza 44 Bandagens de Seda até 180",
 
 	-- Step 25: Use Manual: Heavy Silk Bandage
 	-- {item:16112} Manual: Heavy Silk Bandage
@@ -121,13 +121,13 @@ return {
 
 	-- Step 26: Craft 44 Heavy Silk Bandages until 210
 	-- plural, as words: Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
-	["Craft 44 Heavy Silk Bandages until 210"] = "Produza 44 Ataduras de Seda Grossas até 210",
+	["Craft 44 Heavy Silk Bandages until 210"] = "Produza 44 Bandagens Grossas de Seda até 210",
 
 	-- Step 27: Get 19 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 19 {item:4338}"] = "Obtenha 19 {item:4338}",
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["For 19 Mageweave Bandages."] = "Para 19 Ataduras de Magitrama.",
+	["For 19 Mageweave Bandages."] = "Para 19 Bandagens de Magitrama.",
 
 	-- Step 30: Use Manual: Mageweave Bandage
 	-- {item:16113} Manual: Mageweave Bandage
@@ -137,7 +137,7 @@ return {
 
 	-- Step 31: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 19 Mageweave Bandages until 225"] = "Produza 19 Ataduras de Magitrama até 225",
+	["Craft 19 Mageweave Bandages until 225"] = "Produza 19 Bandagens de Magitrama até 225",
 
 	-- Step 32: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -156,7 +156,7 @@ return {
 	-- Step 35: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "Conclua {quest:6624}",
-	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "Use as ataduras dele, não as suas: salvar 15 vence, 6 mortes falham.",
+	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "Use as bandagens dele, não as suas: salvar 15 vence, 6 mortes falham.",
 
 	-- Step 36: Hand in Triage
 	-- {quest:6624} Triage
@@ -181,7 +181,7 @@ return {
 
 	-- Step 43: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
-	["Craft 26 Mageweave Bandages until 240"] = "Produza 26 Ataduras de Magitrama até 240",
+	["Craft 26 Mageweave Bandages until 240"] = "Produza 26 Bandagens de Magitrama até 240",
 	["The doctor teaches the next ones at 240, 260 and 290."] = "O médico ensina as próximas no 240, 260 e 290.",
 
 	-- Step 44: Learn Heavy Mageweave Bandage
@@ -190,11 +190,11 @@ return {
 
 	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
-	["Craft 30 Heavy Mageweave Bandages until 260"] = "Produza 30 Ataduras de Magitrama Grossas até 260",
+	["Craft 30 Heavy Mageweave Bandages until 260"] = "Produza 30 Bandagens Grossas de Magitrama até 260",
 
 	-- Step 46: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
-	["Get 71 Runecloths"] = "Obtenha 71 Panos de Runa",
+	["Get 71 Runecloths"] = "Obtenha 71 Runatramas",
 	["For the crafts to 300."] = "Para as produções até 300.",
 
 	-- Step 47: Learn Runecloth Bandage
@@ -203,7 +203,7 @@ return {
 
 	-- Step 48: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
-	["Craft 47 Runecloth Bandages until 290"] = "Produza 47 Ataduras de Pano de Runa até 290",
+	["Craft 47 Runecloth Bandages until 290"] = "Produza 47 Bandagens de Runatrama até 290",
 
 	-- Step 49: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
@@ -211,7 +211,7 @@ return {
 
 	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
-	["Craft 12 Heavy Runecloth Bandages until 300"] = "Produza 12 Ataduras de Pano de Runa Grossas até 300",
+	["Craft 12 Heavy Runecloth Bandages until 300"] = "Produza 12 Bandagens Grossas de Runatrama até 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:129} trainer of your faction teaches Apprentice {skill:129} (any character level, 1s); the arrow picks the nearest. Forever teaches {item:118} with it: {item:2447}, {item:2678} and an {item:3371}, orange to 55. With {skill:182} it can replace the Linen Bandages below."] = "Qualquer instrutor de {skill:129} da sua facção ensina {skill:129} Aprendiz (qualquer nível de personagem, 1s); a seta escolhe o mais próximo. O Forever ensina {item:118} junto: {item:2447}, {item:2678} e uma {item:3371}, laranja até 55. Com {skill:182}, pode substituir as Bandagens de Linho abaixo.",

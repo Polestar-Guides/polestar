@@ -81,7 +81,7 @@ return {
 	-- {item:4234} Heavy Leather
 	["{item:4234}, if you skin (Horde)"] = "{item:4234}, se você esfola (Horda)",
 	-- {item:4234} Heavy Leather
-	["Only if you take the {item:4234} turn-in below and skin it yourself: the wyverns, basilisks and scorpids here (level 28 to 40) yield it. Ten per turn-in."] = "Só se você fizer a entrega de {item:4234} abaixo e esfolar você mesmo: as viverns, basiliscos e escorpiídeos daqui (nível 28 a 40) dão o material. Dez por entrega.",
+	["Only if you take the {item:4234} turn-in below and skin it yourself: the wyverns, basilisks and scorpids here (level 28 to 40) yield it. Ten per turn-in."] = "Só se você fizer a entrega de {item:4234} abaixo e esfolar você mesmo: as mantícoras, os basiliscos e os escorpídeos daqui (nível 28 a 40) dão o material. Dez por entrega.",
 
 	-- Step 9: Fiery Flux to Friendly
 	-- {item:18942} Fiery Flux
