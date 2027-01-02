@@ -73,7 +73,7 @@ return {
 
 	-- Step 13: Liv Rizzlefix
 	-- {quest:3444} The Stone Circle · {object:149036} Marvon's Chest · {npc:8496} Liv Rizzlefix · {area:392} Ratchet
-	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "",
+	["{quest:3444} is in {object:149036} outside the door of {npc:8496}'s workshop at the north end of {area:392}'s docks."] = "{quest:3444} liegt in {object:149036} vor der Tür der Werkstatt von {npc:8496}, am Nordende der Docks von {area:392}.",
 	["Inside"] = "Drinnen",
 
 	-- Step 14: Islen Waterseer
