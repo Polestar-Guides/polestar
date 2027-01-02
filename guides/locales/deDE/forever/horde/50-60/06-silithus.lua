@@ -15,7 +15,7 @@ return {
 	["Back from {zone:2482}"] = "Zurück aus {zone:2482}",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {area:541} Marshal's Refuge · {zone:1451} Silithus
 	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}."
-	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Falls du direkt von {zone:2482} kommst: Flieg von {area:2255} nach {area:976} zu {npc:9299}, Sprinkle und Pestlezugg, dann weiter: {area:541} und {zone:1451}.",
 	["Yugrek, the Horde flight master"] = "Yugrek, der Horde-Flugmeister",
 
 	-- Step 2: Gaeriyan
@@ -28,16 +28,16 @@ return {
 
 	-- Step 4: Gaeriyan
 	-- {area:976} Gadgetzan · {object:148504} A Conspicuous Gravestone · {npc:8737} Linken
-	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
+	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Wieder am Leben auf dem Friedhof gleich östlich von {area:976}: Benutze das Grab direkt neben dir ({object:148504}), bevor du in die Stadt reitest. Das Schwert von {npc:8737} geht zurück an {npc:8737} in Un'Goro: Behalte es.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} geht zurück zu {npc:8737} in Un'Goro: Behalte sie.",
 
 	-- Step 5: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Sprinkle",
 	-- {area:976} Gadgetzan
-	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "",
+	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "Nur falls du Umis dritten Streich hast: Sprinkle steht in {area:976}.",
 	-- {item:12928} Umi's Mechanical Yeti
-	["Scare Sprinkle with {item:12928}"] = "",
+	["Scare Sprinkle with {item:12928}"] = "Erschreck Sprinkle: {item:12928}",
 
 	-- Step 6: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
@@ -62,11 +62,11 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, unter der Erde",
 	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
-	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "Der nächste Auftrag von {npc:8737} führt nach Norden zu {npc:9116} im {zone:1448}, abseits dieser letzten Route im Süden: Lass ihn liegen.",
 
 	-- Step 12: Quixxil
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "Nur falls du Umis dritten Streich hast: Erschreck {npc:10977} ({item:12928}).",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "Benutze {item:12928} auf {npc:10977}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -83,14 +83,14 @@ return {
 	-- Step 16: Cenarion Hold
 	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg · {npc:15306} Bor Wildmane · {quest:8318} Secret Communication · {npc:15181} Commander Mar'alith · {quest:8304} Dearest Natalia
 	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text
-	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "",
+	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "Reite von der {area:3077} nach Westen zur ummauerten Feste mitten in der Wüste. {npc:15189} steht oben im Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden. Nimm {quest:8318} von {npc:15306} und {quest:8304} von {npc:15181} jetzt an, damit Verschlüsselte Texte der Twilight nebenbei fallen, während du die Twilight-Lager räumst.",
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}, auf der Westseite der Burg",
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
 	-- was: ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Wirt, bei dem du gerade deinen Ruhestein gebunden hast, will vom Sandwurm-Rezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich des Hold, wohin dieser Führer später führt."
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Gastwirt, will vom Sandwurmrezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich der Feste, wohin dieser Guide später führt.",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -213,7 +213,7 @@ return {
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Reite nach Nordosten zur {area:3077}; du verlässt {zone:1451} durch den Pass daneben.",
 	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
-	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "Der nächste Auftrag von {npc:13220} schickt dich nach Norden zu Umber in {area:493}, abseits dieser letzten Route im Süden: Lass ihn liegen.",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -281,15 +281,15 @@ return {
 
 	-- Step 67: Fly to Everlook: Are We There, Yeti?
 	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
-	["Fly to {area:2255}: {quest:5163}"] = "",
+	["Fly to {area:2255}: {quest:5163}"] = "Flieg nach {area:2255}: {quest:5163}",
 	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "Nur falls du Umis dritten Streich durch {zone:1451} getragen hast: Flieg nach Norden nach {area:2255} und gib ihn bei {npc:10305} ab.",
 
 	-- Step 69: Fly to Moonglade: A Reliquary of Purity
 	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
-	["Fly to {area:493}: {quest:5527}"] = "",
+	["Fly to {area:493}: {quest:5527}"] = "Flieg nach {area:493}: {quest:5527}",
 	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
-	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "Nur falls du {quest:5527} nach einem Besuch im {area:2577} angenommen hast: Flieg nach Norden nach {area:493} und bring {npc:11801} das Reliquiar zurück.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "Eine zerrissene Schriftrolle liegt am Eingang von {area:2261}, der Gruft südlich von {area:2260}.",

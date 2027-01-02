@@ -8,16 +8,16 @@
 return {
 	-- Guide
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {zone:1448} Felwood · {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {zone:1451} Silithus
-	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "",
+	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "Direkt von {zone:2482} nach {area:2255}: {zone:1448}, {zone:1452} und {area:1769}, dann der Flug nach Süden nach {zone:1451}.",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie · {zone:1452} Winterspring
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "",
+	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "Zurück von {zone:2482} in {area:2255}: {npc:11118} im Gasthaus hat weitere Post für dich, von den Eisdistelyetis südöstlich der Stadt; du holst sie auf der Runde durch {zone:1452} in diesem Guide.",
 
 	-- Step 2: Witch Doctor Mau'ari
 	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {item:12334} Frostmaul Shards · {zone:1452} Winterspring
-	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "",
+	["While you are already in {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in town, for {item:12334} on this guide's {zone:1452} loop."] = "Wenn du schon in {area:2255} bist: {npc:11755} schickt dich zu {npc:10307} in der Stadt, für {item:12334} auf der Runde durch {zone:1452} in diesem Guide.",
 
 	-- Step 3: Fly to Bloodvenom Post
 	-- {area:1997} Bloodvenom Post
@@ -26,11 +26,11 @@ return {
 
 	-- Step 4: Rakaiah
 	-- {npc:11019} Jessir Moonbow · {npc:9518} Rakaiah · {item:13140} Blood Red Key · {area:1763} Jaedenar · {area:1770} Shadow Hold · {npc:11020} Remains of Trey Lightforge
-	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "",
+	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "Nur falls {npc:11019} dich auf {npc:9518} angesetzt hat (die Questreihe um {item:13140}): Reite nach Süden nach {area:1763} und betritt die {area:1770}, die Höhle hinten im Lager. Töte zuerst {npc:9518} (56), gib dann die Quest direkt daneben ab ({npc:11020}) und nimm dort die nächste für {npc:11019} an.",
 
 	-- Step 6: Trull Failbane
 	-- {area:1997} Bloodvenom Post
-	["Back north to {area:1997}."] = "",
+	["Back north to {area:1997}."] = "Zurück nach Norden zum {area:1997}.",
 
 	-- Step 7: Bloodvenom Post
 	-- {npc:10306} Trull Failbane · {quest:4721} Wild Guardians · {area:2255} Everlook · {zone:1452} Winterspring
@@ -47,18 +47,18 @@ return {
 
 	-- Step 11: Donova Snowden
 	-- {zone:1452} Winterspring · {npc:9298} Donova Snowden
-	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "",
+	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "Durch den Tunnel der Holzschlundfeste zum Ausgang nach {zone:1452}; {npc:9298} lagert bei den heißen Quellen gleich davor.",
 	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "Von Krakle in Un'Goro, falls du es ihr nicht früher mitgebracht hast",
 
 	-- Step 12: Donova Snowden: Meet at the Grave
 	-- {quest:3912} Meet at the Grave · {npc:9298} Donova Snowden · {area:976} Gadgetzan
-	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "",
+	["Take {quest:3912} from {npc:9298} now for Gaeriyan at the {area:976} graveyard in the next guide."] = "Nimm {quest:3912} jetzt von {npc:9298} an, für Gaeriyan auf dem Friedhof von {area:976} im nächsten Guide.",
 	-- {npc:9298} Donova Snowden · {quest:3912} Meet at the Grave · {area:976} Gadgetzan
-	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "",
+	["{npc:9298}: {quest:3912}, in {area:976} next guide"] = "{npc:9298}: {quest:3912}, in {area:976} im nächsten Guide",
 
 	-- Step 13: Donova Snowden: Strange Sources
 	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
-	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "",
+	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "{quest:4842}: {area:2256}, wenn du in diesem Guide zu den Frostwhisper kommst",
 
 	-- Step 14: Winterfall Runners
 	-- {area:1769} Timbermaw Hold · {area:2244} Winterfall Village · {npc:9298} Donova Snowden · {spell:5384} Feign Death
@@ -96,7 +96,7 @@ return {
 
 	-- Step 22: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
-	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "",
+	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "Nur falls du Umis dritten Streich hast: {npc:10978} steht in {area:2255}, im Norden.",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "Verscheuche {npc:10978} mit {item:12928}",
 
@@ -121,12 +121,12 @@ return {
 
 	-- Step 28: Donova Snowden: turn in Strange Sources
 	-- {npc:9298} Donova Snowden · {quest:4842} Strange Sources
-	["{npc:9298}: turn in {quest:4842}"] = "",
+	["{npc:9298}: turn in {quest:4842}"] = "{npc:9298}: {quest:4842} abgeben",
 
 	-- Step 29: High Chief Winterfall
 	-- {npc:9298} Donova Snowden · {quest:5121} High Chief Winterfall · {area:2244} Winterfall Village · {area:2255} Everlook · {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	-- was: ["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}, this guide's last stop."] = "Eine Gruppenwahl: {npc:9298} schickt dich auf {quest:5121} (59, Elite, mit seinen Wächtern) in der Höhle im Hintergrund von {area:2244}, zurück östlich von {area:2255}; Xandivious (62) teilt die Höhle: lass ihn. Der Hoheitliche Häuptling trägt ein Holz für {npc:9298}, und sein nächster Ruf führt zu {npc:10920} am {area:2479}, dem letzten Stop dieses Guides."
-	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "",
+	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "Eine Gruppenwahl: {npc:9298} schickt dich gegen {quest:5121} (59, Elite, mit Wachen) in der Höhle hinten im {area:2244}, zurück nach Osten, an {area:2255} vorbei; Xandivious (62) ist in derselben Höhle: Lass ihn in Ruhe. Der Oberhäuptling trägt ein Logbuch für {npc:9298}, und der nächste Auftrag führt zu {npc:10920} ({area:2479}).",
 	-- {quest:5121} High Chief Winterfall
 	["{quest:5121}, in the cave"] = "{quest:5121}, in der Höhle",
 	["the log he carries"] = "das Holz, das er trägt",
@@ -141,7 +141,7 @@ return {
 
 	-- Step 31: Beads for Salfa
 	-- {item:21383} Winterfall Spirit Beads · {npc:11556} Salfa
-	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "",
+	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "Optionale wiederholbare Abgabe für die Holzschlundfeste: Falls du fünf {item:21383} von den Furbolgs erbeutet hast, gib sie jetzt bei {npc:11556} ab.",
 
 	-- Step 33: Trull Failbane
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post

@@ -58,7 +58,7 @@ return {
 	["The flight lands in {area:976}."] = "Der Flug landet in {area:976}.",
 
 	-- Step 14: Sprinkle
-	["Sprinkle"] = "",
+	["Sprinkle"] = "Sprinkle",
 	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "",
 
