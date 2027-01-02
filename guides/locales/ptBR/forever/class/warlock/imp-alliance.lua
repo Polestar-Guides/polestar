@@ -14,7 +14,7 @@ return {
 	-- {npc:459} Drusilla La Salle
 	["{npc:459} (Humans)"] = "{npc:459} (Humanos)",
 	-- {item:9576} Tainted Letter · {npc:197} Marshal McBride · {npc:459} Drusilla La Salle · {area:24} Northshire Abbey
-	["Your first letter ({item:9576}, from {npc:197} after Kobold Camp Cleanup) points you to {npc:459}, the warlock trainer in the little graveyard beside {area:24}. She asks for a book the Defias stole."] = "Sua primeira carta ({item:9576}, de {npc:197} depois de Limpeza no acampamento dos kobolds) leva você a {npc:459}, a instrutora de bruxo no cemitériozinho ao lado de {area:24}. Ela pede um livro que os Défias roubaram.",
+	["Your first letter ({item:9576}, from {npc:197} after Kobold Camp Cleanup) points you to {npc:459}, the warlock trainer in the little graveyard beside {area:24}. She asks for a book the Defias stole."] = "Sua primeira carta ({item:9576}, de {npc:197} depois de Limpeza no acampamento dos kobolds) leva você a {npc:459}, a instrutora de bruxo no cemiteriozinho ao lado de {area:24}. Ela pede um livro que os Défias roubaram.",
 
 	-- Step 2: The Stolen Books
 	-- {object:83763} Stolen Books

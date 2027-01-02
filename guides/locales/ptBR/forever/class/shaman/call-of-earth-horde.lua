@@ -56,7 +56,7 @@ return {
 	-- Step 8: Ritual Salve
 	-- {area:358} Brambleblade Ravine · {spell:403} Lightning Bolt
 	-- plural, as words: Bristleback Shamans = {npc:2953} Bristleback Shaman
-	["The Bristleback Shamans (level 3-4) stand among the quilboar huts of {area:358}, east of the camp, and throw the odd {spell:403}. Four kills in five drop a salve; they respawn in about four minutes."] = "Os Xamãs Costagulha (nível 3-4) ficam entre as cabanas dos quilboar de {area:358}, a leste do acampamento, e jogam um {spell:403} de vez em quando. Quatro mortes em cinco soltam um ungüento; voltam em cerca de quatro minutos.",
+	["The Bristleback Shamans (level 3-4) stand among the quilboar huts of {area:358}, east of the camp, and throw the odd {spell:403}. Four kills in five drop a salve; they respawn in about four minutes."] = "Os Xamãs Costagulha (nível 3-4) ficam entre as cabanas dos quilboar de {area:358}, a leste do acampamento, e jogam um {spell:403} de vez em quando. Quatro mortes em cinco soltam um unguento; voltam em cerca de quatro minutos.",
 
 	-- Step 9: Seer Ravenfeather
 	-- {area:221} Camp Narache · {quest:1462} Earth Sapta

@@ -136,7 +136,7 @@ return {
 	-- {area:369} Thunder Ridge · {area:410} Razorwind Canyon
 	["{area:369} and {area:410}"] = "{area:369} e {area:410}",
 	-- {npc:3203} Fizzle Darkstorm · {area:369} Thunder Ridge · {zone:1454} Orgrimmar · {area:410} Razorwind Canyon · {area:362} Razor Hill · {item:4891} Kron's Amulet
-	["{npc:3203} keeps a Burning Blade camp in {area:369}, south of {zone:1454}, among the thunder lizards. The supply sacks lie in {area:410}, north of {area:362}. {item:4891} drops from the crocolisks along the river to the west, about one in ten."] = "{npc:3203} mantém um acampamento da Lâmina Ardente em {area:369}, ao sul de {zone:1454}, entre os lagartos trovejantes. Os sacos de suprimentos ficam em {area:410}, ao norte de {area:362}. {item:4891} cai dos crocolriscos ao longo do rio a oeste, cerca de um em dez.",
+	["{npc:3203} keeps a Burning Blade camp in {area:369}, south of {zone:1454}, among the thunder lizards. The supply sacks lie in {area:410}, north of {area:362}. {item:4891} drops from the crocolisks along the river to the west, about one in ten."] = "{npc:3203} mantém um acampamento da Lâmina Ardente em {area:369}, ao sul de {zone:1454}, entre os lagartos trovejantes. Os sacos de suprimentos ficam em {area:410}, ao norte de {area:362}. {item:4891} cai dos crocoliscos ao longo do rio a oeste, cerca de um em dez.",
 
 	-- Step 21: Rezlak and Misha
 	-- {npc:3293} Rezlak
