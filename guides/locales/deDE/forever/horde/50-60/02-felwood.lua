@@ -8,11 +8,11 @@
 return {
 	-- Guide
 	-- {zone:1447} Azshara · {zone:1448} Felwood · {area:2255} Everlook
-	["One full {zone:1447} sweep first, then {zone:1448} and {area:2255}'s yetis at 52.5+."] = "",
+	["One full {zone:1447} sweep first, then {zone:1448} and {area:2255}'s yetis at 52.5+."] = "Zuerst eine volle Runde durch {zone:1447}, dann {zone:1448} und mit 52.5+ die Yetis bei {area:2255}.",
 
 	-- Step 1: Orgrimmar
 	-- {npc:6929} Innkeeper Gryshka · {object:172982} Valley of Strength · {zone:1456} Thunder Bluff · {zone:1452} Winterspring
-	["Bind your hearthstone at {npc:6929} in the {object:172982} so you can hearth back here from {zone:1456} at the end of the {zone:1452} guide."] = "",
+	["Bind your hearthstone at {npc:6929} in the {object:172982} so you can hearth back here from {zone:1456} at the end of the {zone:1452} guide."] = "Binde deinen Ruhestein bei {npc:6929} im {object:172982}, damit du am Ende des Guides für {zone:1452} von {zone:1456} hierher zurückkehren kannst.",
 
 	-- Step 2: Jes'rimon
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
@@ -22,16 +22,16 @@ return {
 
 	-- Step 3: Jes'rimon: Remote Contact
 	-- {object:172959} The Drag · {npc:8659} Jes'rimon · {npc:8587} Jediga · {area:1237} Valormok · {zone:1447} Azshara
-	["Upstairs in {object:172959}: {npc:8659} has a quick message for {npc:8587} in {area:1237}, right on your way into {zone:1447}."] = "",
+	["Upstairs in {object:172959}: {npc:8659} has a quick message for {npc:8587} in {area:1237}, right on your way into {zone:1447}."] = "Oben ({object:172959}): {npc:8659} hat eine kurze Nachricht für {npc:8587} in {area:1237}, direkt auf deinem Weg nach {zone:1447}.",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:91735} Remote Contact · {npc:8587} Jediga
-	["{npc:8659}, upstairs in {object:172959}: {quest:91735}, for {npc:8587}"] = "",
+	["{npc:8659}, upstairs in {object:172959}: {quest:91735}, for {npc:8587}"] = "{npc:8659}, oben ({object:172959}): {quest:91735}, für {npc:8587}",
 
 	-- Step 4: Ride into Azshara
 	-- {zone:1447} Azshara
 	["Ride into {zone:1447}"] = "Reite nach {zone:1447}",
 	-- {zone:1454} Orgrimmar · {zone:1440} Ashenvale · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Azshara Sentinels = {npc:11276} Azshara Sentinel
-	["Leave {zone:1454} north-west into {zone:1440} and follow the road east into {zone:1447}. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "",
+	["Leave {zone:1454} north-west into {zone:1440} and follow the road east into {zone:1447}. {npc:11548} waits at the {area:1235} just off the road, a few steps west of the Alliance's {area:3137}: come in from the west and keep clear of the Azshara Sentinels and Jarrodenus (elite)."] = "Verlass {zone:1454} nach Nordwesten in Richtung {zone:1440} und folge der Straße nach Osten bis {zone:1447}. {npc:11548} wartet am {area:1235} gleich neben der Straße, ein paar Schritte westlich vom Posten der Allianz ({area:3137}): Komm von Westen und halte dich von den Azshara-Schildwachen und Jarrodenus (Elite) fern.",
 
 	-- Step 5: Haldarr Encampment: kill these as you meet them
 	-- {area:1236} Haldarr Encampment
@@ -48,15 +48,15 @@ return {
 	-- {area:1237} Valormok
 	["Follow the road north to {area:1237}, the Horde camp."] = "Folge der Straße nach Norden nach {area:1237}, dem Lager der Horde.",
 	-- {npc:3621} Kurll · {quest:91488} Home on the Range · {area:1237} Valormok
-	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "",
+	["{npc:3621}: {quest:91488}, Mosshoof hides on the flats outside {area:1237}"] = "{npc:3621}: {quest:91488}, Mooshuffelle auf den Ebenen vor {area:1237}",
 	-- {npc:247473} Izvi Gildfizz · {quest:91569} Blue Gold
 	["{npc:247473}: {quest:91569}, a wand from the blood elves' arcanists"] = "{npc:247473}: {quest:91569}, ein Zauberstab von den Arkanisten der Blutelfen",
 
 	-- Step 8: Mosshoof hides
-	["Mosshoof hides"] = "",
+	["Mosshoof hides"] = "Mooshuffelle",
 	-- {area:1237} Valormok · {area:1221} Ruins of Eldarath
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
-	["Mosshoof Runners, Stags and Coursers roam the plains south and east of {area:1237} on the way to the {area:1221}."] = "",
+	["Mosshoof Runners, Stags and Coursers roam the plains south and east of {area:1237} on the way to the {area:1221}."] = "Mooshufläufer, Mooshufhirsche und Mooshufrenner streifen über die Ebenen südlich und östlich von {area:1237}, auf dem Weg zum nächsten Ziel: {area:1221}.",
 
 	-- Step 9: Ruins of Eldarath: kill these as you meet them
 	-- {area:1221} Ruins of Eldarath
@@ -65,7 +65,7 @@ return {
 
 	-- Step 10: Ruins of Eldarath
 	-- {item:10695} Box of Empty Vials · {area:1231} Southridge Beach
-	["Open Cuely's {item:10695} in your bags for the four labelled vials, then stand in each tide pool from {area:1231} north up the coast."] = "",
+	["Open Cuely's {item:10695} in your bags for the four labelled vials, then stand in each tide pool from {area:1231} north up the coast."] = "Öffne Cuelys {item:10695} in deinen Taschen für die vier beschrifteten Phiolen und stell dich dann in jeden Gezeitentümpel, vom {area:1231} die Küste hinauf nach Norden.",
 	-- {item:10691} Filled Vial Labeled #1 · {area:1231} Southridge Beach
 	["{item:10691}: the tide pool on {area:1231}"] = "{item:10691}: der Gezeitentümpel auf {area:1231}",
 	["#2, north along the shore"] = "#2, nach Norden entlang der Küste",
@@ -85,19 +85,19 @@ return {
 	-- Step 13: The Legashi satyrs
 	["The Legashi satyrs"] = "Die Satyrn der Legashi",
 	-- {npc:235903} Ekkal · {npc:235892} Prince Halanox
-	["The Legashi satyrs (51-52) hold the western Legashi camp north of the road: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands further east around 67,19 — work the western camp here and leave him be."] = "",
+	["The Legashi satyrs (51-52) hold the western Legashi camp north of the road: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands further east around 67,19 — work the western camp here and leave him be."] = "Die Satyrn der Legashi (51-52) halten das westliche Legashi-Lager nördlich der Straße: {npc:235903} will von jeder Art fünf.\nVorsicht: {npc:235892} (55, Elite) steht weiter östlich bei etwa 67,19 — bleib hier im westlichen Lager und lass ihn in Ruhe.",
 
 	-- Step 14: Ekkal: The Legashi Threat
 	-- {npc:235903} Ekkal · {quest:86746} The Legashi Threat
-	["Back south-west to {npc:235903} by the road to hand in {quest:86746}."] = "",
+	["Back south-west to {npc:235903} by the road to hand in {quest:86746}."] = "Zurück nach Südwesten zu {npc:235903} an der Straße, um {quest:86746} abzugeben.",
 
 	-- Step 15: Ekkal: Report to Rageroar
 	-- {area:1769} Timbermaw Hold · {npc:235903} Ekkal · {npc:236573} Gatekeeper Rageroar · {area:1225} Ursolan
-	["Once you are Neutral with {area:1769}, {npc:235903} opens his note for {npc:236573} at {area:1225}, just north-west of the satyr hills."] = "",
+	["Once you are Neutral with {area:1769}, {npc:235903} opens his note for {npc:236573} at {area:1225}, just north-west of the satyr hills."] = "Sobald du bei {area:1769} neutral bist, öffnet {npc:235903} seine Nachricht für {npc:236573} in {area:1225}, gleich nordwestlich der Satyrhügel.",
 
 	-- Step 16: Ursolan
 	-- {area:1225} Ursolan · {quest:86799} Encroaching Corruption · {npc:235909} Furze · {npc:235906} Elder Bramblesnap · {npc:236573} Gatekeeper Rageroar
-	["Ride north to the Timbermaw furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} and {npc:236573} just north-west of him."] = "",
+	["Ride north to the Timbermaw furbolg camp at {area:1225}: take {quest:86799} from {npc:235909} and speak with {npc:235906} and {npc:236573} just north-west of him."] = "Reite nach Norden zum Furbolglager der Holzschlundfeste in {area:1225}: Nimm {quest:86799} von {npc:235909} an und sprich mit {npc:235906} sowie mit {npc:236573} gleich nordwestlich davon.",
 	-- {npc:235906} Elder Bramblesnap · {object:506307} Legashi Cauldron (no name in this language: may be words)
 	["{npc:235906}: {object:506307} to the east"] = "{npc:235906}: der Legashikessel im Osten",
 	-- {npc:236573} Gatekeeper Rageroar · {npc:235906} Elder Bramblesnap
@@ -107,22 +107,22 @@ return {
 
 	-- Step 17: Legashi Encampment
 	-- {object:506307} Legashi Cauldron (no name in this language: may be words) · {item:235470} Satyrweed · {item:235471} Fel Mote · {npc:250023} Blackmaw Thrall
-	["Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five {item:235470} around the cauldron and the {item:235471} just south-east of the camp.\nCareful: {npc:250023} (55-57, elite) patrols west of the camp: gather {item:235470} close around the cauldron clear of him."] = "",
+	["Ride east to the {object:506307} in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five {item:235470} around the cauldron and the {item:235471} just south-east of the camp.\nCareful: {npc:250023} (55-57, elite) patrols west of the camp: gather {item:235470} close around the cauldron clear of him."] = "Reite nach Osten zum Legashikessel im Satyrlager: Töte Satyrn der Legashi (51-54) in der Nähe für das Feuerwasserrezept, sammle dann fünf {item:235470} rund um den Kessel und den {item:235471} gleich südöstlich des Lagers.\nVorsicht: {npc:250023} (55-57, Elite) patrouilliert westlich des Lagers: Sammle {item:235470} dicht am Kessel, außer Reichweite der Patrouille.",
 	-- {item:235470} Satyrweed · {object:506307} Legashi Cauldron (no name in this language: may be words)
-	["{item:235470}, around the {object:506307}"] = "",
+	["{item:235470}, around the {object:506307}"] = "{item:235470}, rund um den Legashikessel",
 	-- {quest:86927} Running Firewater · {npc:235906} Elder Bramblesnap · {area:1225} Ursolan
 	["{quest:86927}: back to {npc:235906} at {area:1225}"] = "{quest:86927}: zurück zu {npc:235906} in {area:1225}",
 
 	-- Step 18: Elder Bramblesnap: Tincture and Panacea
 	-- {npc:235906} Elder Bramblesnap
-	["{npc:235906}: Tincture and Panacea"] = "",
+	["{npc:235906}: Tincture and Panacea"] = "{npc:235906}: Tinktur und Allheilmittel",
 	-- {area:1225} Ursolan · {npc:235906} Elder Bramblesnap · {npc:235909} Furze · {area:1220} Thalassian Base Camp · {area:16234} Legashi Stronghold
-	["Ride west back to {area:1225}: test {npc:235906}'s tincture on three weakened beasts beside camp and deliver the panacea to {npc:235909} before heading to {area:1220} and {area:16234} at 52+."] = "",
+	["Ride west back to {area:1225}: test {npc:235906}'s tincture on three weakened beasts beside camp and deliver the panacea to {npc:235909} before heading to {area:1220} and {area:16234} at 52+."] = "Reite nach Westen zurück nach {area:1225}: Teste die Tinktur von {npc:235906} an drei geschwächten Wildtieren neben dem Lager und bring {npc:235909} das Allheilmittel, bevor du mit 52+ weiterziehst: {area:1220} und {area:16234}.",
 
 	-- Step 19: Kim'jael
 	-- {area:1227} Bay of Storms
 	-- was: ["Ride north-east to the goblin's camp on the cliffs above the {area:1227}, just north of the blood elves."] = "Reite nach Nordosten zum Lager des Goblins auf den Klippen über der {area:1227}, gleich nördlich der Blutelfen."
-	["Ride south-east to the goblin's camp on the cliffs above the {area:1227}, just north of the blood elves."] = "",
+	["Ride south-east to the goblin's camp on the cliffs above the {area:1227}, just north of the blood elves."] = "Reite nach Südosten zum Lager des Goblins auf den Klippen über dem Meer ({area:1227}), gleich nördlich der Blutelfen.",
 
 	-- Step 20: Thalassian Base Camp
 	-- {area:1227} Bay of Storms · {npc:8420} Kim'jael · {npc:247473} Izvi Gildfizz · {npc:250023} Blackmaw Thrall
@@ -150,9 +150,9 @@ return {
 
 	-- Step 23: Sin'dorei Tome of Summoning
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori · {area:1237} Valormok
-	["Turn in {quest:91497} and take both follow-ups from the tome; save {npc:8578} (55) for your {area:1237} return in 50-60/04 at 54+."] = "",
+	["Turn in {quest:91497} and take both follow-ups from the tome; save {npc:8578} (55) for your {area:1237} return in 50-60/04 at 54+."] = "Gib {quest:91497} ab und nimm beide Folgequests vom Folianten an; heb dir {npc:8578} (55) für deine Rückkehr nach {area:1237} in 50-60/04 mit 54+ auf.",
 	-- {quest:91500} An Explosive Gambit · {area:1237} Valormok
-	["{quest:91500}: finished on 50-60/04's {area:1237} stop at 54+"] = "",
+	["{quest:91500}: finished on 50-60/04's {area:1237} stop at 54+"] = "{quest:91500}: wird beim Halt in {area:1237} in 50-60/04 mit 54+ abgeschlossen",
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
 	["{quest:91538}: for {npc:8587} in {area:1237}"] = "{quest:91538}: für {npc:8587} in {area:1237}",
 
@@ -167,51 +167,51 @@ return {
 
 	-- Step 26: Kim'jael
 	-- {npc:8420} Kim'jael
-	["Back north to {npc:8420} with the rune."] = "",
+	["Back north to {npc:8420} with the rune."] = "Zurück nach Norden zu {npc:8420} mit der Rune.",
 
 	-- Step 27: Korsa: Legashi Stronghold
 	-- {npc:236770} Korsa · {area:16234} Legashi Stronghold · {quest:86777} Master Feardred · {quest:86792} Thinning Their Forces · {npc:235892} Prince Halanox
-	["Ride north to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54).\nCareful: {npc:235892} (55, elite) stands deep inside the eastern stronghold around 67,19: pull the Hellraisers and Soulstealers along the western edge away from him."] = "",
+	["Ride north to {npc:236770} outside {area:16234} for {quest:86777} (53) and {quest:86792} (53-54).\nCareful: {npc:235892} (55, elite) stands deep inside the eastern stronghold around 67,19: pull the Hellraisers and Soulstealers along the western edge away from him."] = "Reite nach Norden zu {npc:236770} vor der Festung ({area:16234}) für {quest:86777} (53) und {quest:86792} (53-54).\nVorsicht: {npc:235892} (55, Elite) steht tief in der östlichen Festung bei etwa 67,19: Zieh die Höllenhetzer und Seelendiebe am Westrand von ihm weg.",
 
 	-- Step 28: Legashi Blackguards
 	-- plural, as words: Legashi Blackguards = {npc:236876} Legashi Blackguard
-	["Legashi Blackguards"] = "",
+	["Legashi Blackguards"] = "Schwarzwachen der Legashi",
 	-- {npc:235892} Prince Halanox
 	-- plural, as words: Legashi Blackguards = {npc:236876} Legashi Blackguard
 	["Hunt Legashi Blackguards at the stronghold.\nCareful: watch for {npc:235892} (55, elite) inside."] = "Jag Schwarzwachen der Legashi in der Festung.\nVorsicht: Achte drinnen auf {npc:235892} (55, Elite).",
 
 	-- Step 29: Graal: Later, Satyr
 	-- {npc:237007} Graal · {area:16234} Legashi Stronghold · {npc:236770} Korsa
-	["{npc:237007} is held captive at the north end of {area:16234}: free him and escort him out, then turn all three quests in to {npc:236770}."] = "",
+	["{npc:237007} is held captive at the north end of {area:16234}: free him and escort him out, then turn all three quests in to {npc:236770}."] = "{npc:237007} wird am Nordende der Festung gefangen gehalten ({area:16234}): Befrei ihn, eskortiere ihn hinaus und gib dann alle drei Quests bei {npc:236770} ab.",
 
 	-- Step 31: Gatekeeper Rageroar
 	-- {area:1225} Ursolan · {npc:236770} Korsa · {npc:236573} Gatekeeper Rageroar · {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["Ride west back to {area:1225} to hand {npc:236770}'s report to {npc:236573} and take his letter for {npc:11555} in {area:1769}."] = "",
+	["Ride west back to {area:1225} to hand {npc:236770}'s report to {npc:236573} and take his letter for {npc:11555} in {area:1769}."] = "Reite nach Westen zurück nach {area:1225}, gib {npc:236573} den Bericht von {npc:236770} und nimm dort den Brief für {npc:11555} in der {area:1769} entgegen.",
 	-- {npc:236573} Gatekeeper Rageroar · {quest:86798} Timbermaw Reinforcements · {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["{npc:236573}: {quest:86798}, for {npc:11555} in {area:1769} on 50-60/04"] = "",
+	["{npc:236573}: {quest:86798}, for {npc:11555} in {area:1769} on 50-60/04"] = "{npc:236573}: {quest:86798}, für {npc:11555} in der {area:1769} in 50-60/04",
 
 	-- Step 32: Valormok turn-ins
 	-- {area:1237} Valormok
-	["{area:1237} turn-ins"] = "",
+	["{area:1237} turn-ins"] = "Abgaben in {area:1237}",
 	-- {area:1237} Valormok · {zone:1447} Azshara · {zone:1448} Felwood
-	["Ride back west to {area:1237} and turn in your {zone:1447} quests before heading west into {zone:1448}."] = "",
+	["Ride back west to {area:1237} and turn in your {zone:1447} quests before heading west into {zone:1448}."] = "Reite nach Westen zurück nach {area:1237} und gib deine Quests für {zone:1447} ab, bevor du weiter nach Westen in den {zone:1448} ziehst.",
 	-- {npc:3621} Kurll · {quest:91608} Gettin' Buzzed · {area:1237} Valormok
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "",
+	["{npc:3621}: {quest:91608}, Honey Wasps just west of {area:1237}"] = "{npc:3621}: {quest:91608}, Honigwespen gleich westlich von {area:1237}",
 	-- {npc:8587} Jediga · {zone:1454} Orgrimmar
-	["{npc:8587}: the tome goes to Zevrost in {zone:1454}"] = "",
+	["{npc:8587}: the tome goes to Zevrost in {zone:1454}"] = "{npc:8587}: Der Foliant geht an Zevrost in {zone:1454}",
 	-- {npc:8587} Jediga · {quest:92346} Beneath Nordrassil · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
-	["{npc:8587}: {quest:92346}, for {npc:5770} in {zone:1456}"] = "",
+	["{npc:8587}: {quest:92346}, for {npc:5770} in {zone:1456}"] = "{npc:8587}: {quest:92346}, für {npc:5770} in {zone:1456}",
 	-- {zone:1456} Thunder Bluff · {npc:8659} Jes'rimon · {zone:1454} Orgrimmar · {npc:6522} Andron Gant · {zone:1458} Undercity
-	["Keep the deliveries: Magatha and Nara are in {zone:1456} at the end of the next guide, Zevrost and {npc:8659} in {zone:1454} right after, and {npc:6522} in the {zone:1458} in 50-60/04."] = "",
+	["Keep the deliveries: Magatha and Nara are in {zone:1456} at the end of the next guide, Zevrost and {npc:8659} in {zone:1454} right after, and {npc:6522} in the {zone:1458} in 50-60/04."] = "Behalte die Lieferungen: Magatha und Nara sind am Ende des nächsten Guides in {zone:1456}, Zevrost und {npc:8659} gleich danach in {zone:1454}, und {npc:6522} in 50-60/04 in {zone:1458}.",
 
 	-- Step 33: Gettin' Buzzed
 	-- {area:1237} Valormok
-	["Ride just west of {area:1237} for the Azshara Honey Wasps and their nests in the trees."] = "",
+	["Ride just west of {area:1237} for the Azshara Honey Wasps and their nests in the trees."] = "Reite knapp westlich von {area:1237} zu den Honigwespen von Azshara und ihren Nestern in den Bäumen.",
 
 	-- Step 34: Kurll
 	-- {npc:3621} Kurll · {area:1237} Valormok
-	["{npc:3621}, back in {area:1237}"] = "",
+	["{npc:3621}, back in {area:1237}"] = "{npc:3621}, zurück in {area:1237}",
 
 	-- Step 35: Sanath Lim-yo
 	-- {area:1237} Valormok · {npc:8379} Archmage Xylem
@@ -223,7 +223,7 @@ return {
 
 	-- Step 38: Felwood
 	-- {zone:1447} Azshara · {zone:1440} Ashenvale · {zone:1448} Felwood · {area:2479} Emerald Sanctuary
-	["Ride west out of {zone:1447} along the road through northern {zone:1440} and up into {zone:1448}: the {area:2479} sits just past the border."] = "",
+	["Ride west out of {zone:1447} along the road through northern {zone:1440} and up into {zone:1448}: the {area:2479} sits just past the border."] = "Reite nach Westen aus {zone:1447} hinaus, auf der Straße durch das nördliche {zone:1440} und hinauf in den {zone:1448}: Gleich hinter der Grenze liegt das Lager der Druiden ({area:2479}).",
 
 	-- Step 39: Emerald Sanctuary
 	["The druids' camp is just past the border."] = "Das Lager der Druiden liegt gleich hinter der Grenze.",
@@ -249,10 +249,10 @@ return {
 	["Cursed Oozes"] = "Verfluchte Brühschlammer",
 	-- {area:1763} Jaedenar · {npc:10136} Chemist Fuely · {object:174848} Testing Equipment · {zone:1458} Undercity
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze · Felwood Slime Samples = {item:12230} Felwood Slime Sample
-	["Just south-east of {area:1763} around the ruins' pools: kill Cursed Oozes (49-50) for fifteen Felwood Slime Samples so {npc:10136}'s {object:174848} in {zone:1458} yields five corrupted samples cleanly."] = "",
+	["Just south-east of {area:1763} around the ruins' pools: kill Cursed Oozes (49-50) for fifteen Felwood Slime Samples so {npc:10136}'s {object:174848} in {zone:1458} yields five corrupted samples cleanly."] = "Gleich südöstlich von {area:1763}, an den Tümpeln der Ruinen: Töte Verfluchte Brühschlammer (49-50) für fünfzehn Teufelswaldschleimproben, damit {object:174848} von {npc:10136} in {zone:1458} sicher fünf verderbte Proben ergibt.",
 	-- {item:12230} Felwood Slime Sample
 	-- plural, as words: Cursed Oozes = {npc:7086} Cursed Ooze
-	["{item:12230}, from Cursed Oozes"] = "",
+	["{item:12230}, from Cursed Oozes"] = "{item:12230}, von Verfluchten Brühschlammern",
 
 	-- Step 44: The Jaedenar moonwell
 	-- {area:1763} Jaedenar
@@ -264,18 +264,18 @@ return {
 	-- {area:1763} Jaedenar
 	["The Horde camp just north of {area:1763}."] = "Das Hordelager gleich nördlich von {area:1763}.",
 	-- {npc:9620} Dreka'Sur · {npc:9464} Overlord Ror · {zone:1448} Felwood
-	["{npc:9620}: {npc:9464} waits for the ride south through {zone:1448} in the next guide"] = "",
+	["{npc:9620}: {npc:9464} waits for the ride south through {zone:1448} in the next guide"] = "{npc:9620}: {npc:9464} wartet auf den Ritt nach Süden durch den {zone:1448} im nächsten Guide",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring
 	["{npc:10306}: the owlbeasts are in {zone:1452}"] = "{npc:10306}: Die Eulenbestien sind in {zone:1452}",
 
 	-- Step 46: The Jadefire moonwell
 	["The Jadefire moonwell"] = "Der Mondbrunnen der Jadefeuersatyrn",
 	-- {npc:9996} Winna Hazzard
-	["Ride south-west to the corrupted moonwell of the Jadefire satyrs and fill {npc:9996}'s flasket there."] = "",
+	["Ride south-west to the corrupted moonwell of the Jadefire satyrs and fill {npc:9996}'s flasket there."] = "Reite nach Südwesten zum verderbten Mondbrunnen der Jadefeuersatyrn und füll dort das Fläschchen von {npc:9996}.",
 
 	-- Step 47: Winna Hazzard
 	-- {area:1997} Bloodvenom Post
-	["Back north to {area:1997}."] = "",
+	["Back north to {area:1997}."] = "Zurück nach Norden zum {area:1997}.",
 
 	-- Step 48: Winna Hazzard's kitten
 	-- {npc:9996} Winna Hazzard
@@ -300,7 +300,7 @@ return {
 
 	-- Step 52: Winna Hazzard
 	-- {area:1997} Bloodvenom Post · {npc:9996} Winna Hazzard · {area:1767} Irontree Woods
-	["Quick stop back at {area:1997} to hand {npc:9996} the bauble before heading north to {area:1767}."] = "",
+	["Quick stop back at {area:1997} to hand {npc:9996} the bauble before heading north to {area:1767}."] = "Kurzer Halt am {area:1997}, um {npc:9996} das Schmuckstück zu geben, bevor es nach Norden weitergeht: {area:1767}.",
 	-- {npc:9996} Winna Hazzard · {quest:86612} Stag Lord's Bauble
 	["{npc:9996}: the {quest:86612}"] = "{npc:9996}: {quest:86612}",
 
@@ -311,7 +311,7 @@ return {
 	-- {item:277958} Putrescent Bear Organs
 	["{item:277958}, from the Angerclaw bears"] = "{item:277958}, von den Zornklauenbären",
 	-- {item:277959} Putrescent Wolf Organs
-	["{item:277959}, from Felpaw wolves"] = "",
+	["{item:277959}, from Felpaw wolves"] = "{item:277959}, von Teufelspfotenwölfen",
 
 	-- Step 54: Irontree Woods
 	-- {area:1768} Irontree Cavern
@@ -325,14 +325,14 @@ return {
 
 	-- Step 56: Nafien
 	-- {npc:15395} Nafien · {area:1769} Timbermaw Hold · {quest:8461} Deadwood of the North · {area:1762} Felpaw Village
-	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east. Take {quest:8461} while you stand right beside {area:1762}."] = "",
+	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east. Take {quest:8461} while you stand right beside {area:1762}."] = "Die Straße endet bei {npc:15395}, vor dem Tunnel der {area:1769} ganz im Nordosten. Nimm {quest:8461} an, solange du direkt neben dem {area:1762} stehst.",
 
 	-- Step 57: Felpaw Village: Deadwood furbolgs
 	-- {area:1762} Felpaw Village
-	["{area:1762}: Deadwood furbolgs"] = "",
+	["{area:1762}: Deadwood furbolgs"] = "{area:1762}: Furbolgs der Totenwaldfelle",
 	-- {area:1762} Felpaw Village · {quest:8470} Deadwood Ritual Totem
 	-- plural, as words: Deadwood Gardeners = {npc:7154} Deadwood Gardener
-	["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "",
+	["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "Töte die Gärtner, Krieger und Pfadfinder der Totenwaldfelle am Westrand ({area:1762}; 60.9,8.4 bis 61.2,7.8), abseits der dichteren Gruppen. Falls ein {quest:8470} fällt, klick es mit rechts an; bleib nicht extra dafür hier.",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}, eine seltene Beute von den Deadwood-Furbolgs",
 
@@ -342,9 +342,9 @@ return {
 
 	-- Step 60: Moonglade flight path
 	-- {area:493} Moonglade
-	["{area:493} flight path"] = "",
+	["{area:493} flight path"] = "Flugroute: {area:493}",
 	-- {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1452} Winterspring
-	["Inside {area:1769}, dip through its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before heading out the {zone:1452} exit."] = "",
+	["Inside {area:1769}, dip through its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before heading out the {zone:1452} exit."] = "Nimm in der {area:1769} kurz den nordwestlichen Abzweig nach {area:493} und lern die Flugroute bei {npc:12740} am Seeufer ({area:656}), bevor du durch den Ausgang nach {zone:1452} gehst.",
 
 	-- Step 61: Into Winterspring
 	-- {zone:1452} Winterspring
@@ -352,28 +352,28 @@ return {
 
 	-- Step 62: Salfa
 	-- {npc:11556} Salfa · {zone:1452} Winterspring
-	["{npc:11556} stands right outside the {zone:1452} mouth of the Timbermaw tunnel."] = "",
+	["{npc:11556} stands right outside the {zone:1452} mouth of the Timbermaw tunnel."] = "{npc:11556} steht direkt vor der Tunnelöffnung der Holzschlundfeste auf der Seite von {zone:1452}.",
 
 	-- Step 63: Donova Snowden
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs · {quest:5082} Threat of the Winterfall
-	["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley. Take {quest:5082} now and leave the Frostfire camps until 50-60/05 at 56+."] = "",
+	["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley. Take {quest:5082} now and leave the Frostfire camps until 50-60/05 at 56+."] = "Reite vom Tunnel nach Süden: {npc:9298} lagert zwischen den dampfenden Becken im Westen des Tals ({area:2246}). Nimm {quest:5082} jetzt an und lass die Lager an den Quellen bis 50-60/05 mit 56+ stehen.",
 	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
-	["{quest:3909}: {npc:7775} in {zone:1444} in the next guide"] = "",
+	["{quest:3909}: {npc:7775} in {zone:1444} in the next guide"] = "{quest:3909}: {npc:7775} in {zone:1444} im nächsten Guide",
 	-- {quest:980} The New Springs
 	["{quest:980}, from Krakle in Un'Goro"] = "{quest:980}, von Krakle in Un'Goro",
 	-- {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1423} Eastern Plaguelands · {area:2255} Everlook
-	["{npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the {zone:1423} guide's {area:2255} stop."] = "",
+	["{npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the {zone:1423} guide's {area:2255} stop."] = "Der nächste Auftrag von {npc:9298}, Sonderbare Quellen, liegt am Eingang der Schlucht ({area:2256}) zwischen Elitegegnern der Stufen 59-60: Er wartet bis zum Halt in {area:2255} im Guide für {zone:1423}.",
 
 	-- Step 64: Ragged Owlbeasts
 	-- plural, as words: Ragged Owlbeasts = {npc:7450} Ragged Owlbeast
-	["Ragged Owlbeasts"] = "",
+	["Ragged Owlbeasts"] = "Struppige Eulenbestien",
 	-- {npc:9298} Donova Snowden · {area:2251} Lake Kel'Theril · {npc:10306} Trull Failbane · {quest:4521} Wild Guardians
 	-- plural, as words: Ragged Owlbeasts = {npc:7450} Ragged Owlbeast · Raging Owlbeasts = {npc:7451} Raging Owlbeast
-	["On the ride east from {npc:9298} toward {area:2251}, kill the Ragged Owlbeasts (52-54) for {npc:10306}'s {quest:4521}; leave the Raging Owlbeasts north of the lake for the next guide."] = "",
+	["On the ride east from {npc:9298} toward {area:2251}, kill the Ragged Owlbeasts (52-54) for {npc:10306}'s {quest:4521}; leave the Raging Owlbeasts north of the lake for the next guide."] = "Töte auf dem Ritt nach Osten von {npc:9298} zum {area:2251} die Struppigen Eulenbestien (52-54) für {quest:4521} von {npc:10306}; lass die Tobenden Eulenbestien nördlich des Sees für den nächsten Guide.",
 
 	-- Step 65: Everlook
 	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook
-	["Ride east along the road past {area:2251} to {area:2255} for its flight path and yeti furs."] = "",
+	["Ride east along the road past {area:2251} to {area:2255} for its flight path and yeti furs."] = "Reite auf der Straße nach Osten, am {area:2251} vorbei nach {area:2255}, für die Flugroute und die Yetifelle.",
 	["Gregor's quests lead to other zones: keep them."] = "Gregors Quests führen in andere Gebiete: Behalte sie.",
 	-- {npc:10431} Gregor Greystone
 	["{npc:10431}, inside"] = "{npc:10431}, drinnen",
@@ -382,12 +382,12 @@ return {
 	["Ice Thistle yetis"] = "Eisdistelyetis",
 	-- {area:2251} Lake Kel'Theril
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
-	["Ride west toward {area:2251}: the Rogue Ice Thistles (53-55) in the hills west of the lake drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town."] = "",
+	["Ride west toward {area:2251}: the Rogue Ice Thistles (53-55) in the hills west of the lake drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town."] = "Reite nach Westen zum {area:2251}: Die Wilden Eisdistelyetis (53-55) in den Hügeln westlich des Sees lassen das Fell fallen, und du meidest die Matriarchinnen und Patriarchen der Stufen 56-58 östlich der Stadt.",
 
 	-- Step 67: Everlook
 	-- {zone:1423} Eastern Plaguelands · {area:2255} Everlook
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Umi: keep it, the Pristine Yeti Horns come on the {zone:1423} guide's {area:2255} stop"] = "",
+	["Umi: keep it, the Pristine Yeti Horns come on the {zone:1423} guide's {area:2255} stop"] = "Umi: behalte es, die Makellosen Yetihörner kommen beim Halt in {area:2255} im Guide für {zone:1423}",
 	["The Matriarchs and Patriarchs that carry Umi's horns are 56-58: leave them for that later stop."] = "Die Matriarchinnen und Patriarchen mit Umis Hörnern sind Stufe 56-58: Heb sie dir für diesen späteren Halt auf.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
