@@ -174,7 +174,7 @@ return {
 	["Underwater"] = "Unter Wasser",
 	["Scourgestones drop only while you wear it"] = "Geißelsteine fallen nur, solange du sie trägst",
 	-- {item:12840} Minion's Scourgestone · {object:92525} Argent Dawn
-	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "",
+	["{item:12840} (optional {object:92525} rep while wearing the Commission)"] = "{item:12840} (optionaler Ruf: {object:92525}, solange du die Anstecknadel trägst)",
 
 	-- Step 37: Nathanos Blightcaller
 	-- {npc:15193} The Banshee Queen · {area:2260} Marris Stead · {area:2261} Undercroft
@@ -382,7 +382,7 @@ return {
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["Ride west out of {zone:1447} into {zone:1448} and north to {area:1763}'s {area:1770}. {npc:9861}, {npc:9860} and {npc:9517} (57) wait at the back of {area:1770}, the cave in {area:1763}'s north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The {area:1770} cultists also occasionally drop the {item:13140} (about once in thirty kills, optional) for {npc:11018}'s rescue on the way out: do not farm for it if it does not drop. The cultists drop Corrupted Soul Shards only while you carry a {item:11511}, which {npc:9529} hands out on request once Cleansing Felwood is done: without one, the shards are not there to get."] = "",
 	-- {item:13140} Blood Red Key · {area:1770} Shadow Hold
-	["{item:13140}, if one drops while clearing {area:1770}"] = "",
+	["{item:13140}, if one drops while clearing {area:1770}"] = "{item:13140}, falls beim Räumen einer fällt ({area:1770})",
 	-- {npc:9529} Maybess Riverbreeze
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["Corrupted Soul Shards from the cultists, for {npc:9529}' Salve via Hunting"] = "Verdorbene Seelensplitter von den Kultisten, für {npc:9529}s Salve via Hunting",
@@ -460,7 +460,7 @@ return {
 
 	-- Step 98: Winterspring Owls
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl
-	["Winterspring Owls"] = "",
+	["Winterspring Owls"] = "Winterspringeulen",
 	-- {area:2255} Everlook · {npc:11188} Evie Whirlbrew
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl · Winterspring Owl Feathers = {item:281242} Winterspring Owl Feather
 	["On the ride back north toward {area:2255}, kill Winterspring Owls west of town for {npc:11188}'s five Winterspring Owl Feathers."] = "",

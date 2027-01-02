@@ -179,7 +179,7 @@ return {
 	-- {area:1769} Timbermaw Hold · {npc:9298} Donova Snowden
 	["Step back into {area:1769} to hand Gorn One Eye Bloodmaw's head before crossing east to {npc:9298}."] = "",
 	-- {npc:11555} Gorn One Eye · {area:1769} Timbermaw Hold
-	["{npc:11555}, inside {area:1769}"] = "",
+	["{npc:11555}, inside {area:1769}"] = "{npc:11555}, in der {area:1769}",
 
 	-- Step 37: Donova Snowden: Mystery Goo
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs
@@ -386,7 +386,7 @@ return {
 	-- {zone:1419} Blasted Lands · {npc:7506} Bloodmage Lynnore
 	["Ride south through the canyon into the {zone:1419}: {npc:7506} stands by the road just inside."] = "",
 	-- {quest:81917} Chains That Bind
-	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "",
+	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "{quest:81917}: Kultisten der Schattenanbeter im östlichen Lager",
 
 	-- Step 85: The bloodmages
 	["The bloodmages"] = "Die Blutmagier",
@@ -409,7 +409,7 @@ return {
 	-- Step 88: Shadowsworn Cultists: Chains That Bind
 	-- {quest:81917} Chains That Bind
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
-	["Shadowsworn Cultists: {quest:81917}"] = "",
+	["Shadowsworn Cultists: {quest:81917}"] = "Kultisten der Schattenanbeter: {quest:81917}",
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist · Ashmane Boars = {npc:5992} Ashmane Boar
 	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south of the Ashmane Boars."] = "",
 
@@ -429,7 +429,7 @@ return {
 
 	-- Step 92: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
-	["{npc:7506}: {quest:81917} hand-in"] = "",
+	["{npc:7506}: {quest:81917} hand-in"] = "{npc:7506}: Abgabe von {quest:81917}",
 
 	-- Step 93: Fly to Undercity
 	-- {area:1497} Undercity
